@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "transcription-protocol-smoke-v1",
+  "synthetic": true,
+  "content_kind": "mock-response-protocol",
+  "normalization": "unicode-nfkc-casefold-punctuation-space-v1",
+  "provenance": "Original llm-eval MIT protocol fixture. WAV files contain silence, not spoken reference text. The mock adapter returns fixed responses keyed by audio hash. These check software plumbing only; no speech accuracy, model speed or hardware performance is measured.",
+  "tasks": [
+    {
+      "id": "protocol-one",
+      "category": "mock-response",
+      "media": "media/protocol-one.wav",
+      "sha256": "2976da01e205a110c9fa41d47659e238a5c6d3c3f3137582f2949853faa201dd",
+      "duration_s": 0.1,
+      "language": "en",
+      "reference": "the meeting starts at nine"
+    },
+    {
+      "id": "protocol-two",
+      "category": "mock-response",
+      "media": "media/protocol-two.wav",
+      "sha256": "946c3f59f3e671ef87ad6655ece8bfc00c451f868f751787278c2d462f4bde26",
+      "duration_s": 0.2,
+      "language": "en",
+      "reference": "send the revised draft by friday"
+    }
+  ]
+}

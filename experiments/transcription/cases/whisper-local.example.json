@@ -1,0 +1,29 @@
+{
+  "id": "whisper-local",
+  "parameters": {
+    "suite": "../../../artifacts/transcription-corpus/suite.json",
+    "synthetic": false,
+    "identity": {
+      "harness": "openai-whisper",
+      "model": "whisper-large-v3-float32"
+    },
+    "adapter": {
+      "kind": "whisper",
+      "model_id": "whisper-large-v3",
+      "model_revision": "REPLACE_WITH_EXACT_CHECKPOINT_IDENTITY",
+      "backend_version": "REPLACE_WITH_INSTALLED_OPENAI_WHISPER_VERSION",
+      "precision": "float32",
+      "device": "cpu",
+      "model": {
+        "data": "../../../artifacts/whisper/large-v3.pt",
+        "sha256": "REPLACE_WITH_CHECKPOINT_SHA256"
+      }
+    },
+    "warmups": 1,
+    "repeats": 3,
+    "timeout_s": 1800,
+    "telemetry_interval_s": 0.5,
+    "save_outputs": false,
+    "ffmpeg": "ffmpeg"
+  }
+}

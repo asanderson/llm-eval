@@ -1,0 +1,20 @@
+{
+  "id": "protocol-smoke",
+  "parameters": {
+    "suite": "../workloads/protocol-smoke.json",
+    "synthetic": true,
+    "identity": {"harness": "mock-asr", "model": "protocol-fixture"},
+    "adapter": {
+      "kind": "fixture",
+      "model_id": "protocol-fixture",
+      "model_revision": "deterministic-mock-v1",
+      "backend_version": "deterministic-mock-v1",
+      "precision": "not-applicable",
+      "device": "cpu"
+    },
+    "warmups": 1,
+    "repeats": 2,
+    "timeout_s": 30,
+    "save_outputs": false
+  }
+}

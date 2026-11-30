@@ -1,0 +1,27 @@
+{
+  "id": "granite-ollama-q8",
+  "parameters": {
+    "suite": "../../../artifacts/transcription-corpus/suite.json",
+    "synthetic": false,
+    "identity": {
+      "harness": "ollama-audio-cli",
+      "model": "granite-speech-5.0-2b-q8_0"
+    },
+    "adapter": {
+      "kind": "ollama",
+      "model_id": "granite-speech-5.0-2b",
+      "model_revision": "REPLACE_WITH_FULL_OLLAMA_MODEL_DIGEST",
+      "backend_version": "REPLACE_WITH_INSTALLED_OLLAMA_VERSION",
+      "precision": "q8_0-weights-f16-projector",
+      "device": "external",
+      "endpoint": "http://127.0.0.1:11434",
+      "served_model": "ibm/granite5-speech:2b-q8_0"
+    },
+    "warmups": 1,
+    "repeats": 3,
+    "timeout_s": 1800,
+    "telemetry_interval_s": 0.5,
+    "save_outputs": false,
+    "ffmpeg": "ffmpeg"
+  }
+}
