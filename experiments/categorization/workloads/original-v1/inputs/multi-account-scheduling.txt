@@ -1,0 +1,2 @@
+Customer: I cannot sign in because the password reset link has expired. I also need to move my installation appointment from Monday morning to Tuesday afternoon.
+Agent: We can address account recovery and the calendar change separately.

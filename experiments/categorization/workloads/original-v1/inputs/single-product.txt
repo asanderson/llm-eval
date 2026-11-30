@@ -1,0 +1,3 @@
+Customer: The desk lamp switches off after five seconds even with a new power cable.
+Agent: Does the indicator show an error?
+Customer: It blinks amber twice. What repair or setup step should I try?

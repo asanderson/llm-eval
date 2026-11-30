@@ -5,6 +5,7 @@ REGISTRY = {
     'model-offloading': 'llm_eval.experiments.model_offloading',
     'decision-models': 'llm_eval.experiments.decision_models',
     'legal-models': 'llm_eval.experiments.legal_models',
+    'categorization': 'llm_eval.experiments.categorization',
     'hardware-fit': 'llm_eval.experiments.hardware_fit',
 }
 # The former id of a renamed experiment, mapped to its current id. Campaigns planned and bundles published before the

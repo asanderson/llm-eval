@@ -1,0 +1,2 @@
+Original fictional observation fixture, not a model-produced observation.
+The left panel reads "Shipment delayed" and "Last scan: Central depot". The right panel is a device diagnostic window with "Motor stalled" and "Restart device". Both panels are fully readable.

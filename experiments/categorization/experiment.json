@@ -1,0 +1,15 @@
+{
+  "id": "categorization",
+  "version": 1,
+  "modes": [
+    "single-label",
+    "multi-label"
+  ],
+  "cases": {
+    "fixture-single": "cases/fixture-single.json",
+    "fixture-multi": "cases/fixture-multi.json",
+    "ollama-inkling2-mini": "cases/ollama-inkling2-mini.example.json",
+    "lmstudio-gemma4": "cases/lmstudio-gemma4.example.json",
+    "ollama-muse": "cases/ollama-muse.example.json"
+  }
+}

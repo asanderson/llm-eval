@@ -1,0 +1,3 @@
+Coordinator: Your service visit is booked for Thursday at nine.
+Customer: I cannot attend then. Please move the appointment to Friday afternoon.
+Coordinator: Friday at three is available.

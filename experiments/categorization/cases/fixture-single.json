@@ -1,0 +1,16 @@
+{
+  "id": "fixture-single",
+  "parameters": {
+    "identity": {
+      "harness": "fixture",
+      "model": "fixed-label-fixture-v1"
+    },
+    "suite": "../workloads/original-v1/suite.json",
+    "synthetic": true,
+    "warmups": 1,
+    "repeats": 2,
+    "max_output_tokens": 128,
+    "seed": 1,
+    "temperature": 0
+  }
+}

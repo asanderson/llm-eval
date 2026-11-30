@@ -1,0 +1,3 @@
+Caller: The sign-in screen keeps rejecting my password.
+Agent: Can you receive the recovery code?
+Caller: No. I replaced my phone and no longer have the authenticator app. I need to recover the account.

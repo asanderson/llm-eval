@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "id": "categorization-smoke",
+  "inventory": "../configs/targets/local.example.json",
+  "phases": [
+    {
+      "id": "categorize",
+      "experiments": [
+        {
+          "id": "categorization",
+          "version": 1,
+          "mode": "single-label",
+          "cases": [
+            "fixture-single"
+          ],
+          "hardware_configs": [
+            "raider-ubuntu"
+          ]
+        },
+        {
+          "id": "categorization",
+          "version": 1,
+          "mode": "multi-label",
+          "cases": [
+            "fixture-multi"
+          ],
+          "hardware_configs": [
+            "raider-ubuntu"
+          ]
+        }
+      ]
+    }
+  ],
+  "reporting": {
+    "on_experiment_end": true,
+    "include_outputs": false,
+    "publish": {
+      "mode": "none"
+    }
+  }
+}
