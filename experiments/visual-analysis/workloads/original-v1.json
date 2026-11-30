@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "id": "original-visual-v1",
+  "benchmark": "original-visual-smoke-v1",
+  "provenance": {
+    "origin": "original-generated",
+    "license": "MIT",
+    "generator": "scripts/generate_visual_fixtures.py",
+    "generator_sha256": "2d8869f3d475434ca2a5fa05583495113dcd8988035f64f72f44ed468e71a03d",
+    "description": "Original geometric scenes, bitmap lettering, bar chart and ordered frames; deterministic harness fixtures, not representative benchmark data."
+  },
+  "tasks": [
+    {
+      "id": "count-a",
+      "category": "counting",
+      "kind": "image",
+      "question": "Count the red circles and blue squares. Return integer fields red_circles and blue_squares.",
+      "expected": {
+        "red_circles": 3,
+        "blue_squares": 2
+      },
+      "frames": [
+        {
+          "file": "assets/scene-a.png",
+          "sha256": "60be635e771355b0e022d58c13dcc5b52c17e1501581e8d77930b6fe3380f33b",
+          "bytes": 295256,
+          "mime": "image/png",
+          "width": 384,
+          "height": 256,
+          "timestamp_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "spatial-a",
+      "category": "spatial",
+      "kind": "image",
+      "question": "Where is the red circle relative to the blue square (left or right)? Where is the green triangle relative to the red circle (above or below)? Return string fields circle_to_square and triangle_to_circle.",
+      "expected": {
+        "circle_to_square": "left",
+        "triangle_to_circle": "below"
+      },
+      "frames": [
+        {
+          "file": "assets/scene-b.png",
+          "sha256": "f1f2042209ef813c27a5d693e588b3e719406a13f942ad25baa2c6d1b13a12d3",
+          "bytes": 295256,
+          "mime": "image/png",
+          "width": 384,
+          "height": 256,
+          "timestamp_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "chart-a",
+      "category": "chart",
+      "kind": "image",
+      "question": "Read the labeled bar chart. Return integer fields A, B, C and string field largest naming the highest bar.",
+      "expected": {
+        "A": 7,
+        "B": 4,
+        "C": 9,
+        "largest": "C"
+      },
+      "frames": [
+        {
+          "file": "assets/scene-c.png",
+          "sha256": "6e48c160db554a9ca95b27a36e9b44f5f6d71a1c4ddc8f96877af68a00faa588",
+          "bytes": 295256,
+          "mime": "image/png",
+          "width": 384,
+          "height": 256,
+          "timestamp_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "ocr-a",
+      "category": "ocr",
+      "kind": "image",
+      "question": "Read the order card. Return the order number as string field order and the total as integer field total.",
+      "expected": {
+        "order": "4821",
+        "total": 37
+      },
+      "frames": [
+        {
+          "file": "assets/scene-d.png",
+          "sha256": "5df536b4f9cffdaec8675b8b254d10154c920eb04563dd4d0484ea1622754490",
+          "bytes": 295256,
+          "mime": "image/png",
+          "width": 384,
+          "height": 256,
+          "timestamp_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "sequence-a",
+      "category": "sequence",
+      "kind": "sequence",
+      "question": "These are ordered frames of one moving red circle. Return string fields direction (left or right), start_side and end_side (left or right of the vertical line), and integer field elapsed_ms for the interval between first and last frames.",
+      "expected": {
+        "direction": "right",
+        "start_side": "left",
+        "end_side": "right",
+        "elapsed_ms": 2000
+      },
+      "frames": [
+        {
+          "file": "assets/scene-e-01.png",
+          "sha256": "f6c77474ff592c577954d12ac5a1ca83baf08f39fea663296a6c25c419ba6b50",
+          "bytes": 295256,
+          "mime": "image/png",
+          "width": 384,
+          "height": 256,
+          "timestamp_ms": 0
+        },
+        {
+          "file": "assets/scene-e-02.png",
+          "sha256": "9a1ed6c4003868d7acaf8a4ad110b95ef709df3c45b158333cca94500b0aa329",
+          "bytes": 295256,
+          "mime": "image/png",
+          "width": 384,
+          "height": 256,
+          "timestamp_ms": 1000
+        },
+        {
+          "file": "assets/scene-e-03.png",
+          "sha256": "2ffeb1dd99a820a7cf170f91b9099344d5a5e55ef619b5e602807778a3bdbd00",
+          "bytes": 295256,
+          "mime": "image/png",
+          "width": 384,
+          "height": 256,
+          "timestamp_ms": 2000
+        }
+      ]
+    }
+  ]
+}
