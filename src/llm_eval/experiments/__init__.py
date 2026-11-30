@@ -3,6 +3,7 @@ from importlib import import_module
 
 REGISTRY = {
     'model-offloading': 'llm_eval.experiments.model_offloading',
+    'visual-analysis': 'llm_eval.experiments.visual_analysis',
     'decision-models': 'llm_eval.experiments.decision_models',
     'summarization': 'llm_eval.experiments.summarization',
     'legal-models': 'llm_eval.experiments.legal_models',

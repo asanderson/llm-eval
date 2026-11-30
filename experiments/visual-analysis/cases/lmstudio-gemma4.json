@@ -1,0 +1,37 @@
+{
+  "id": "lmstudio-gemma4-visual",
+  "parameters": {
+    "suite": "../workloads/original-v1.json",
+    "repeats": 2,
+    "warmups": 1,
+    "max_output_tokens": 256,
+    "seed": 1,
+    "temperature": 0,
+    "save_outputs": false,
+    "synthetic": false,
+    "identity": {
+      "harness": "lmstudio",
+      "model": "gemma4-26b-moe"
+    },
+    "config": {
+      "platform": "lmstudio",
+      "protocol": "openai",
+      "endpoint": "http://127.0.0.1:1234/v1/chat/completions",
+      "model_id": "gemma4-26b-moe",
+      "served_model": "REPLACE_WITH_LOADED_VISION_MODEL_IDENTIFIER",
+      "model_revision": "REPLACE_WITH_EXACT_MODEL_REVISION",
+      "model_sha256": "REPLACE_WITH_MODEL_ARTIFACT_SHA256",
+      "template_sha256": "REPLACE_WITH_ACTUAL_CHAT_TEMPLATE_SHA256",
+      "backend_version": "REPLACE_WITH_EXACT_BACKEND_VERSION",
+      "quantization": "REPLACE_WITH_ACTUAL_QUANTIZATION",
+      "context_tokens": 8192,
+      "timeout_s": 600,
+      "placement_notes": "REPLACE_WITH_CPU_GPU_LAYERS_KV_CACHE_AND_VISION_ENCODER_PLACEMENT"
+    },
+    "vision": {
+      "encoder": "separate",
+      "projector_sha256": "REPLACE_WITH_VISION_PROJECTOR_SHA256",
+      "preprocessing_notes": "REPLACE_WITH_BACKEND_IMAGE_RESIZE_CROP_AND_FRAME_LIMIT_SETTINGS"
+    }
+  }
+}

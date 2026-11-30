@@ -1,0 +1,17 @@
+{
+  "id": "original-visual-fixture",
+  "parameters": {
+    "suite": "../workloads/original-v1.json",
+    "repeats": 2,
+    "warmups": 1,
+    "max_output_tokens": 256,
+    "seed": 1,
+    "temperature": 0,
+    "save_outputs": false,
+    "synthetic": true,
+    "identity": {
+      "harness": "fixture",
+      "model": "original-visual-fixture"
+    }
+  }
+}

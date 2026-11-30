@@ -1,0 +1,13 @@
+{
+  "id": "visual-analysis",
+  "version": 1,
+  "modes": [
+    "fixture",
+    "evaluate"
+  ],
+  "cases": {
+    "original-fixture": "cases/original-fixture.json",
+    "ollama-gemma4": "cases/ollama-gemma4.json",
+    "lmstudio-gemma4": "cases/lmstudio-gemma4.json"
+  }
+}
