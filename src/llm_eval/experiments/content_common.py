@@ -1,0 +1,189 @@
+"""Local content evaluation transport and attempt accounting, shared by task plugins.
+
+Plugins own input validation, prompts and scoring. This runner never interprets gold
+answers, fetches models, launches a server, or treats fixture execution as inference.
+"""
+from __future__ import annotations
+
+from contextlib import nullcontext
+import json
+from pathlib import Path
+import re
+import time
+
+from llm_eval.adapters import HTTPAdapter, endpoint_parts
+from llm_eval.common import digest, finite_number, sha256_file, write_json
+from llm_eval.core.contracts import fields, identifier, integer, no_credentials
+from llm_eval.telemetry import Sampler, host_snapshot
+
+
+CASE_FIELDS = {'identity', 'suite', 'config', 'repeats', 'warmups', 'max_output_tokens',
+               'seed', 'temperature', 'synthetic', 'save_outputs'}
+CONFIG_REQUIRED = {'platform', 'protocol', 'endpoint', 'model_id', 'served_model',
+                   'model_revision', 'model_sha256', 'template_sha256', 'backend_version',
+                   'quantization', 'context_tokens', 'timeout_s', 'placement_notes'}
+CONFIG_FIELDS = CONFIG_REQUIRED | {'backend_pid', 'api_key_env', 'request_options',
+                                  'hardware_profile', 'os_id', 'hardware_attestation',
+                                  'ram_budget_gib', 'gpu_budget_gib'}
+CONTROLLED = {'model', 'messages', 'stream', 'options', 'seed', 'temperature', 'max_tokens',
+              'max_completion_tokens', 'stream_options', 'num_ctx', 'num_predict',
+              'prompt', 'system', 'tools', 'tool_choice', 'functions', 'function_call'}
+MEASUREMENTS = ('elapsed_s', 'first_output_s', 'first_visible_s', 'prompt_tokens',
+                'completion_tokens', 'output_tokens_per_wall_second', 'backend_decode_tps',
+                'backend_prefill_tps', 'backend_load_s', 'reasoning_chars', 'finish_reason')
+
+
+def _placeholder(value):
+    return (isinstance(value, str) and
+            (value.upper().startswith(('REPLACE', 'TODO', 'YOUR_')) or
+             value.lower() in {'latest', 'main', 'unknown', 'unavailable', 'unpinned'}))
+
+
+def validate_settings(case, mode, *, allowed_fields=(), required_fields=()):
+    """Validate an offline-plan-safe case; unresolved example pins are rejected at run time."""
+    fields(case, CASE_FIELDS | set(allowed_fields), {'identity', 'suite'} | set(required_fields))
+    fields(case['identity'], {'harness', 'model'}, {'harness', 'model'})
+    for value in case['identity'].values():
+        identifier(value)
+    if not isinstance(case['suite'], str) or not Path(case['suite']).is_file():
+        raise ValueError('suite must name an existing file')
+    for name in ('synthetic', 'save_outputs'):
+        if type(case.get(name, False)) is not bool:
+            raise ValueError(name + ' must be a boolean')
+    integer(case.get('repeats', 3), 'repeats', 1, 1000)
+    integer(case.get('warmups', 1), 'warmups', 0, 100)
+    integer(case.get('max_output_tokens', 512), 'max_output_tokens', 1, 131072)
+    integer(case.get('seed', 0), 'seed', 0, 2 ** 31 - 1)
+    finite_number(case.get('temperature', 0), 'temperature', 0, 2)
+    config = case.get('config')
+    if config is None:
+        if not case.get('synthetic', False):
+            raise ValueError('config is required for local model evaluation')
+        return
+    fields(config, CONFIG_FIELDS, CONFIG_REQUIRED)
+    no_credentials(config)
+    for key in CONFIG_REQUIRED - {'context_tokens', 'timeout_s'}:
+        if not isinstance(config[key], str) or not config[key].strip():
+            raise ValueError('config.' + key + ' must be a nonempty string')
+    if config['protocol'] not in {'ollama', 'openai'}:
+        raise ValueError('protocol must be ollama or openai')
+    endpoint_parts(config['endpoint'])
+    if not case.get('synthetic', False) and case['identity']['harness'] != config['platform']:
+        raise ValueError('identity.harness must match config.platform')
+    identifier(config['model_id'])
+    label = case['identity']['model']
+    if not case.get('synthetic', False) and label != config['model_id'] and not label.startswith(config['model_id'] + '-'):
+        raise ValueError('identity.model must match config.model_id, optionally with a quantization suffix')
+    integer(config['context_tokens'], 'context_tokens', 128, 2 ** 24)
+    if case.get('max_output_tokens', 512) >= config['context_tokens']:
+        raise ValueError('max_output_tokens must leave room for input in context_tokens')
+    finite_number(config['timeout_s'], 'timeout_s', 1, 86400)
+    for key in ('model_sha256', 'template_sha256'):
+        if not _placeholder(config[key]) and not re.fullmatch('[0-9a-fA-F]{64}', config[key]):
+            raise ValueError(key + ' must be a SHA256 or an explicit REPLACE placeholder')
+    if 'backend_pid' in config:
+        integer(config['backend_pid'], 'backend_pid', 1, 2 ** 32)
+    if 'api_key_env' in config and (not isinstance(config['api_key_env'], str) or
+                                  not re.fullmatch('[A-Za-z_][A-Za-z0-9_]*', config['api_key_env'])):
+        raise ValueError('api_key_env must name an environment variable')
+    for key in ('ram_budget_gib', 'gpu_budget_gib'):
+        if key in config:
+            finite_number(config[key], key, 0)
+    extra = config.get('request_options', {})
+    if not isinstance(extra, dict) or CONTROLLED.intersection(extra):
+        raise ValueError('request_options cannot override benchmark-controlled fields')
+    try:
+        json.dumps(extra, allow_nan=False)
+    except (TypeError, ValueError) as exc:
+        raise ValueError('request_options must contain finite JSON values') from exc
+
+
+def execute_tasks(job, output, root, tasks, *, benchmark, messages, score, fixture_response):
+    """Write every attempt, including failures, plus a pre-request task denominator.
+
+    score(None, task) supplies empty-result metrics for failed or absent tasks. A
+    scorer may return status='invalid'; that status fails the execution attempt.
+    Incorrect but well-formed answers are completed requests with failed quality.
+    """
+    case = job['parameters']
+    # Plugin validation checks its additional fields before entering this runner.
+    validate_settings(case, job.get('mode'), allowed_fields=set(case) - CASE_FIELDS)
+    synthetic = case.get('synthetic', False)
+    config = case.get('config', {})
+    if not synthetic and any(_placeholder(config[key]) for key in
+                             ('model_revision', 'model_sha256', 'template_sha256',
+                              'backend_version', 'quantization', 'placement_notes', 'served_model')):
+        raise ValueError('Replace example provenance placeholders before model evaluation')
+    if not tasks or len({task['id'] for task in tasks}) != len(tasks):
+        raise ValueError('tasks must be nonempty with unique IDs')
+    repeats, warmups = case.get('repeats', 3), case.get('warmups', 1)
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    planned = [{'task_id': task['id'], 'category': task['category'], **score(None, task)} for task in tasks]
+    suite_hash = sha256_file(case['suite'])
+    measurement = {key: case.get(key, default) for key, default in
+                   (('repeats', 3), ('warmups', 1), ('max_output_tokens', 512),
+                    ('seed', 0), ('temperature', 0), ('synthetic', False))}
+    experiment_settings = {key: value for key, value in case.items() if key not in CASE_FIELDS}
+    fingerprint = digest({'config': config, 'measurement': measurement, 'suite_sha256': suite_hash,
+                          'experiment_settings': experiment_settings})
+    metadata = {'experiment_id': job['experiment_id'], 'benchmark': benchmark, 'synthetic': synthetic,
+                'identity': case['identity'], 'config': config, 'measurement': measurement,
+                'experiment_settings': experiment_settings,
+                'suite_sha256': suite_hash, 'measurement_sha256': fingerprint,
+                'distinct_tasks': len(tasks), 'measured_requests': len(tasks) * repeats,
+                'planned_tasks': planned, 'completed_measured_requests': 0, 'failed_requests': 0,
+                'host': None if synthetic else host_snapshot(), 'telemetry': None,
+                'provenance_kind': 'user-declared; model/server identity is not independently attested'}
+    write_json(output / 'metadata.json', metadata)
+    adapter = None if synthetic else HTTPAdapter(dict(config, refuse_tool_calls=True))
+    sampler = None if synthetic else Sampler(config.get('backend_pid'))
+    failed = completed = 0
+    with (sampler if sampler else nullcontext()), (output / 'requests.jsonl').open('w', encoding='utf-8') as handle:
+        for task, empty in zip(tasks, planned):
+            for index in range(warmups + repeats):
+                warmup = index < warmups
+                row = {**empty, 'benchmark': benchmark, 'synthetic': synthetic,
+                       'warmup': warmup, 'repetition': index if warmup else index - warmups,
+                       'status': 'ok', 'quality_check_applicable': True,
+                       'suite_sha256': suite_hash, 'measurement_sha256': fingerprint,
+                       **{key: None for key in MEASUREMENTS},
+                       'token_count_source': 'not_measured' if synthetic else 'unavailable'}
+                start = time.perf_counter()
+                try:
+                    prompt = messages(task, case)
+                    row['prompt_sha256'] = digest(prompt)
+                    if synthetic:
+                        text = fixture_response(task)
+                    else:
+                        result = adapter.generate(prompt, measurement['max_output_tokens'],
+                                                  measurement['seed'], measurement['temperature'])
+                        text = result['text']
+                        row.update({key: result.get(key) for key in (*MEASUREMENTS, 'token_count_source')})
+                    if not isinstance(text, str):
+                        raise ValueError('Expected a textual model response')
+                    row['output_sha256'] = digest(text.encode('utf-8'))
+                    row.update(score(text, task))
+                    if not synthetic:
+                        prompt_count, completion_count = row.get('prompt_tokens'), row.get('completion_tokens')
+                        if prompt_count is not None and prompt_count + (completion_count or 0) > config['context_tokens']:
+                            row.update(status='invalid', error_type='ContextBudgetExceeded', quality_pass=False)
+                        elif completion_count is not None and completion_count > measurement['max_output_tokens']:
+                            row.update(status='invalid', error_type='OutputBudgetExceeded', quality_pass=False)
+                    if case.get('save_outputs', False):
+                        row['output'] = text
+                except Exception as exc:
+                    row.update(status='error', error_type=type(exc).__name__, quality_pass=False)
+                    if not synthetic:
+                        row['elapsed_s'] = time.perf_counter() - start
+                failed += row['status'] != 'ok'
+                completed += not warmup
+                handle.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + '\n')
+                handle.flush()
+    telemetry = sampler.summary() if sampler else None
+    # The generic exporter consumes this file as a list of individual samples.
+    write_json(output / 'telemetry.json', sampler.samples if sampler else [])
+    metadata.update(completed_measured_requests=completed, failed_requests=failed, telemetry=telemetry)
+    write_json(output / 'metadata.json', metadata)
+    return {'status': 'failed' if failed else 'succeeded', 'requests': len(tasks) * (warmups + repeats),
+            'failed_requests': failed, 'synthetic': synthetic}

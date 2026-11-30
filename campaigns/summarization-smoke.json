@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "summarization-smoke",
+  "inventory": "../configs/targets/local.example.json",
+  "execution": {
+    "max_parallel_jobs": 1
+  },
+  "phases": [
+    {
+      "id": "summary",
+      "experiments": [
+        {
+          "id": "summarization",
+          "version": 1,
+          "mode": "fixture",
+          "cases": [
+            "fixture"
+          ],
+          "hardware_configs": [
+            "raider-ubuntu"
+          ]
+        }
+      ]
+    }
+  ],
+  "reporting": {
+    "on_experiment_end": true,
+    "include_outputs": false
+  }
+}

@@ -1,0 +1,213 @@
+# Summarization
+
+Compare local models on summaries of frozen source text, transcripts or prepared
+visual evidence. The experiment uses the existing campaign planner, hardware
+binding, repeated requests, telemetry, report bundle and publication workflow.
+Ollama and LM Studio's OpenAI-compatible chat endpoint are supported through the
+existing streaming adapter. CPU inference and CPU/GPU spillover are valid cases.
+
+**This experiment measures automated proxies, not factual correctness.** It
+reports ROUGE-L, key-fact phrase coverage, citation identifier validity and word
+budget compliance. Factuality, omissions, negation, attribution and chronology
+remain subject to human review. A summary can pass all proxy checks while making
+an unsupported claim; a correct paraphrase can have a low lexical score.
+
+## Run the fixture campaign
+
+From the repository root, in PowerShell or a POSIX shell:
+
+```sh
+python -m pip install -e ".[telemetry,reporting]"
+python -m llm_eval plan --campaign campaigns/summarization-smoke.json
+python -m llm_eval run --campaign campaigns/summarization-smoke.json --output results/summarization
+```
+
+The four original English cases cover meeting actions, an incident timeline, a
+technical lesson and a corrected decision. They contain fictional source
+segments, editorial references and explicit response fixtures. Their timestamps
+are illustrative. They are not measured transcripts or evidence about any model.
+
+`fixture` mode requires `synthetic: true`. It does not contact a server or sample
+hardware. All inference latency, token and throughput fields remain `null`.
+Each case runs one warmup and three measured repetitions; this checks the entire
+worker/report path without turning repeated fixture answers into independent
+quality samples. The four sources produce 16 request records and four primary
+quality observations.
+
+The generated report includes `summarization-summary.json`, an experiment-specific
+Markdown table, standard summary JSON/CSV, redacted raw records, resolved config
+and the existing integrity manifest. No generic model ranking is generated.
+
+## Run a local model
+
+`evaluate` mode requires `synthetic: false` and an already-running local server.
+The harness neither installs a backend nor starts or downloads a model. Use a
+literal loopback endpoint such as `127.0.0.1`; remote hosted APIs are excluded.
+
+Examples are provided for all three Raider environments:
+
+| Environment | Ollama campaign | LM Studio campaign |
+|---|---|---|
+| Native Windows 11 | [Windows Ollama](../../configs/examples/summarization/raider-windows/campaign-ollama.json) | [Windows LM Studio](../../configs/examples/summarization/raider-windows/campaign-lmstudio.json) |
+| WSL2 Ubuntu 26.04 | [WSL Ollama](../../configs/examples/summarization/raider-wsl/campaign-ollama.json) | [WSL LM Studio](../../configs/examples/summarization/raider-wsl/campaign-lmstudio.json) |
+| Native Ubuntu 26.04 | [Ubuntu Ollama](../../configs/examples/summarization/raider-ubuntu/campaign-ollama.json) | [Ubuntu LM Studio](../../configs/examples/summarization/raider-ubuntu/campaign-lmstudio.json) |
+
+The editable model slots use the existing repository's Inkling2 Mini 26B, Gemma4
+31B and Muse Glimmer 30B candidates. They reflect the requested non-Chinese model
+preference without imposing an origin restriction on custom suites or models.
+They do not assert that every quantization fits the laptop or every backend
+version supports the selected artifact. Inspect the [model catalog](../../docs/MODELS.md)
+and [platform guide](../../docs/PLATFORMS.md), and verify the exact loaded artifact.
+
+Keep machine-specific changes under ignored `configs/local/`, so real worker
+preflight can verify a clean tracked checkout:
+
+1. Copy one environment directory to `configs/local/summary-run/`, retaining its
+   `inventory.json` and the desired `campaign-*.json` file.
+2. Copy the matching file from [cases](cases) to
+   `configs/local/summary-run/case.json`. Set its `parameters.suite` to
+   `../../../experiments/summarization/workloads/original-v1.json` or the absolute
+   path of your own suite. In the copied campaign, set `cases` to `["case.json"]`.
+3. Fill every `REPLACE_...` field with observed values. `served_model` is the
+   identifier actually loaded by the server. Record the exact source revision,
+   model artifact SHA256, effective chat template SHA256, backend version,
+   quantization and CPU/GPU layer, KV-cache and memory settings. For multi-file
+   weights, use the SHA256 of a stable manifest of all weight files and document
+   its definition in `placement_notes`. These are declared provenance, not an
+   automatic attestation of the server's loaded weights.
+4. Set matching `identity.harness` and `config.platform`. `identity.model` must
+   equal `config.model_id` or append a quantization suffix. Choose context and
+   output budgets that the loaded server actually honors. No input is silently
+   truncated by this plugin, and the configured context is not a measured token
+   count. An overlong input may be refused or truncated by a backend; inspect
+   server behavior before accepting a run.
+5. Start the selected server in the selected environment and run one backend
+   campaign at a time. The examples use 16,384 configured context tokens, at most
+   768 output tokens, seed 7 and temperature 0. Optional `backend_pid` enables
+   backend process-tree memory sampling. Record placement yourself; this plugin
+   does not certify GPU residency or the number of offloaded layers.
+
+```sh
+python -m llm_eval plan --campaign configs/local/summary-run/campaign-ollama.json
+python -m llm_eval run --campaign configs/local/summary-run/campaign-ollama.json --output results/summarization
+```
+
+For LM Studio, substitute `campaign-lmstudio.json`. To evaluate Muse, copy
+[its case](cases/ollama-muse.example.json) instead and use the Ollama campaign.
+Example placeholders are accepted by offline planning and rejected before any
+model request. `timeout_s` includes server loading/prefill; increase it for slow
+CPU spillover rather than discarding failed tasks.
+
+The Windows and WSL inventories name the same physical host and shared lock
+directory (`C:/Users/Public/llm-eval-locks` and its `/mnt/c/...` view). Ensure both
+can write that directory. A WSL loopback endpoint must be reachable within WSL;
+use a server there or configure supported mirrored networking explicitly. See
+the [WSL walkthrough](../../docs/WSL_RAIDER_WALKTHROUGH.md). Native Linux uses its
+local lock directory. Sensor scope and unavailable measurements retain the
+existing telemetry limitations, including WSL's exclusion of Windows host RAM.
+
+## Bring a transcript or document
+
+The plugin consumes **prepared source segments**, not an MP4 container. Extract
+audio and transcribe it with the transcription experiment or another local ASR
+tool; optionally add visual observations from a separate frame analysis. Keep
+each input stage fixed when comparing summarizers so changes in ASR do not get
+attributed to the summary model. Source segments may also be document paragraphs.
+
+Store each task's input in a UTF-8 JSON file next to its suite:
+
+```json
+{
+  "language": "en",
+  "segments": [
+    {"id": "s1", "text": "Mina will send the revised plan by Friday.", "start_ms": 0, "end_ms": 3000},
+    {"id": "s2", "text": "The release was postponed.", "start_ms": 3000, "end_ms": 5000}
+  ]
+}
+```
+
+Segment IDs must be unique lowercase identifiers. Timestamps are optional for
+documents; timed segments require both integer millisecond fields, positive
+intervals and nondecreasing start times. Overlapping intervals are allowed.
+Optional `media_sha256` and `upstream_output_sha256` record the original media
+and exact upstream output used to prepare the segments. Their identity is
+preserved in metrics, but the plugin cannot prove that the upstream extraction
+or transcription is accurate. The source file itself is always hash-verified.
+
+Copy [the original suite](workloads/original-v1.json) and replace its tasks.
+Each task supplies `id`, `category`, a relative source path and SHA256,
+`reference_summary`, `key_facts` with alternative phrases, and a `word_budget`.
+`fixture_response` is optional for real evaluation and required for fixtures.
+The suite declares `schema_version: 1`, an ID, license and provenance. Gold
+references, fact phrases and fixture responses are **never included in prompts**.
+
+Source paths stay within the suite directory; traversal, symlinks and altered
+hashes are rejected. A suite allows 1–128 tasks, each with 1–4096 segments and
+1–64 key facts. Every suite/source file is bounded to 2 MiB. Reference summaries
+are bounded to 4096 characters. Long videos should be divided into declared
+windows that fit the chosen context. This version does not automatically chunk,
+retrieve or merge a long video's summaries; define a separate evaluated task if
+you want to compare a second-stage summary.
+
+For a custom suite, annotate gold references independently of the model being
+tested. Include important dates, quantities, decisions, uncertainty, corrections,
+speaker attribution and negative statements. Keep several semantically correct
+phrase alternatives where useful. Original fixtures are small pipeline checks;
+they cannot establish which model is most accurate for your recordings.
+
+## Output and scoring contract
+
+The model must return only this JSON shape:
+
+```json
+{"bullets":[{"text":"Mina will send the revised plan by Friday.","source_ids":["s1"]}]}
+```
+
+Prose wrappers, duplicate JSON keys, extra fields, duplicate citation IDs and
+nonfinite numbers are invalid. At most 64 nonempty bullets are accepted. An
+empty citation list is parseable but fails citation coverage. A structurally
+invalid answer fails the attempt; a well-formed but incorrect answer remains a
+completed request with failed proxy checks.
+
+| Metric | Definition and limit |
+|---|---|
+| ROUGE-L | Whole-summary longest common subsequence against the editorial reference, with precision/recall/F1. Unicode NFKC, case folding, word tokens, no stemming, no sentence-level ROUGE-Lsum. Scores depend on reference wording. |
+| Key-fact recall | Covered annotated facts / all annotated facts. A fact is covered if an alternative token phrase appears contiguously within one bullet. No substring or cross-bullet matches. Negated or misattributed phrases can still match. |
+| Citation coverage | Bullets with at least one citation and only known source IDs / all bullets. Known IDs do not prove the cited segment supports the claim. Unknown IDs are counted separately. |
+| Length | Summary/source word counts, compression ratio and compliance with the declared word budget. Shorter is not automatically better. |
+| Proxy pass | Valid format, all key facts matched, every bullet cited with known IDs, and word budget satisfied. This is not factuality approval. |
+
+Primary quality metrics use the **first measured response per distinct task**,
+including an error or invalid answer. A later successful repetition cannot erase
+that failure. Pre-request task metadata retains completely missing tasks after
+interruption. Key-fact recall is weighted by fact counts; ROUGE-L and citation
+coverage are macro averages over all tasks, assigning zero to failed/missing
+tasks. All successful measured repetitions contribute timing. The generic report
+also shows per-request proxy passes, which have a different denominator from the
+experiment's per-task table. `distinct_sources` separately counts unique source
+SHA256 values; multiple task IDs may legitimately evaluate different summary
+objectives over the same source. Warmups and superseded attempts are excluded.
+
+Review all generated summaries for supported facts, major omissions, negation,
+attribution and chronological consistency. To retain outputs locally, set case
+`save_outputs: true`; by default only output hashes and metrics are stored. To
+include saved outputs in a report, also set campaign `reporting.include_outputs:
+true`. Default reports redact bodies. This version records review as pending; it
+does not implement a signed human adjudication or LLM-judge workflow.
+
+## Validation
+
+```sh
+python -m unittest discover -s tests -p test_summarization.py -v
+python -m unittest discover -s tests -p test_content_common.py -v
+```
+
+Tests cover known ROUGE values, normalization, lexical false positives, citation
+and length checks, strict JSON, frozen sources, prompt leakage, mode validation,
+failure/missing-task denominators, all OS example plans, and a real scheduler →
+worker → report fixture campaign with resume and bundle-integrity checks. Shared
+tests cover local endpoint/config validation, provenance refusal, error records,
+synthetic isolation, settings fingerprints and explicit output export.
+
+These checks run without model weights or a GPU. Real model accuracy and laptop
+performance remain to be measured on the target hardware.

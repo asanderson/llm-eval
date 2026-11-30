@@ -1,0 +1,23 @@
+{
+  "language": "en",
+  "segments": [
+    {
+      "id": "s1",
+      "text": "Mina will send the revised plan by Friday. The plan must include the revised staffing schedule.",
+      "start_ms": 0,
+      "end_ms": 15000
+    },
+    {
+      "id": "s2",
+      "text": "The team postponed the release to 18 December because the integration tests are unfinished.",
+      "start_ms": 15000,
+      "end_ms": 30000
+    },
+    {
+      "id": "s3",
+      "text": "The approved budget stays at 60000 dollars. Omar will review the tests on Monday.",
+      "start_ms": 30000,
+      "end_ms": 45000
+    }
+  ]
+}

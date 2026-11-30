@@ -1,0 +1,164 @@
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from llm_eval.common import read_json, write_json
+from llm_eval.experiments.content_common import execute_tasks, validate_settings
+
+
+class ContentExecutionTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.suite = self.root / 'suite.json'
+        write_json(self.suite, {'id': 'fixture', 'tasks': []})
+        self.case = {'identity': {'harness': 'fixture', 'model': 'original-fixture'},
+                     'suite': str(self.suite), 'synthetic': True, 'warmups': 1, 'repeats': 3}
+        self.tasks = [{'id': 'one', 'category': 'coverage', 'fixture_response': 'correct', 'gold': 'secret-reference'}]
+
+    def execute(self):
+        job = {'experiment_id': 'test-content', 'mode': 'fixture', 'parameters': self.case,
+               'hardware_config_id': 'fixture-host'}
+        return execute_tasks(job, self.root / 'attempt', self.root, self.tasks, benchmark='original-v1',
+                             messages=lambda task, case: [{'role': 'user', 'content': 'source text'}],
+                             score=lambda text, task: {'quality_pass': text == 'correct', 'field_total': 1,
+                                                      'field_correct': int(text == 'correct')},
+                             fixture_response=lambda task: task['fixture_response'])
+
+    def real_config(self):
+        self.case.update(synthetic=False, identity={'harness': 'ollama', 'model': 'test-model-q8'})
+        self.case['config'] = {'platform': 'ollama', 'protocol': 'ollama',
+                               'endpoint': 'http://127.0.0.1:11434/api/chat', 'model_id': 'test-model',
+                               'served_model': 'test:locked', 'model_revision': 'a' * 40,
+                               'model_sha256': 'b' * 64, 'template_sha256': 'c' * 64,
+                               'backend_version': 'test-1', 'quantization': 'Q8_0',
+                               'context_tokens': 4096, 'timeout_s': 30,
+                               'placement_notes': '20 GPU layers; remaining layers CPU'}
+
+    def test_fixture_never_calls_backend_or_records_inference_speed(self):
+        with patch('llm_eval.experiments.content_common.HTTPAdapter', side_effect=AssertionError('network')):
+            result = self.execute()
+        self.assertEqual(result['status'], 'succeeded')
+        rows = [json.loads(x) for x in (self.root / 'attempt/requests.jsonl').read_text().splitlines()]
+        self.assertEqual(len(rows), 4)
+        self.assertEqual([r['warmup'] for r in rows], [True, False, False, False])
+        self.assertTrue(all(r['quality_pass'] and r['synthetic'] for r in rows))
+        for row in rows:
+            for key in ('elapsed_s', 'first_output_s', 'first_visible_s', 'prompt_tokens',
+                        'completion_tokens', 'output_tokens_per_wall_second', 'backend_decode_tps'):
+                self.assertIsNone(row[key])
+            self.assertNotIn('output', row)
+            self.assertNotIn('secret-reference', json.dumps(row))
+        metadata = read_json(self.root / 'attempt/metadata.json')
+        self.assertEqual(metadata['distinct_tasks'], 1)
+        self.assertEqual(metadata['measured_requests'], 3)
+        self.assertIsNone(metadata['telemetry'])
+        self.assertEqual(read_json(self.root / 'attempt/telemetry.json'), [])
+        self.assertEqual(metadata['planned_tasks'][0]['task_id'], 'one')
+        self.assertEqual(metadata['planned_tasks'][0]['field_total'], 1)
+        self.assertEqual(metadata['planned_tasks'][0]['field_correct'], 0)
+
+    def test_placeholder_provenance_is_plannable_but_cannot_call_a_model(self):
+        self.real_config()
+        self.case['config']['model_revision'] = 'REPLACE_WITH_EXACT_REVISION'
+        validate_settings(self.case, 'evaluate')
+        with patch('llm_eval.experiments.content_common.HTTPAdapter', side_effect=AssertionError('network')):
+            with self.assertRaisesRegex(ValueError, 'provenance'):
+                self.execute()
+        self.assertFalse((self.root / 'attempt/requests.jsonl').exists())
+
+    def test_invalid_settings_fail_before_any_work(self):
+        for field, bad in [('repeats', True), ('warmups', -1), ('synthetic', 'false'), ('save_outputs', 1)]:
+            with self.subTest(field=field):
+                case = dict(self.case, **{field: bad})
+                with self.assertRaises(ValueError):
+                    validate_settings(case, 'fixture')
+        self.real_config()
+        self.case['config']['endpoint'] = 'http://example.org/v1/chat/completions'
+        with self.assertRaises(ValueError):
+            validate_settings(self.case, 'evaluate')
+
+    def test_context_and_request_overrides_cannot_change_the_workload(self):
+        self.real_config()
+        self.case['max_output_tokens'] = 4096
+        with self.assertRaisesRegex(ValueError, 'context'):
+            validate_settings(self.case, 'evaluate')
+        self.case['max_output_tokens'] = 128
+        self.case['config']['request_options'] = {'messages': []}
+        with self.assertRaisesRegex(ValueError, 'request_options'):
+            validate_settings(self.case, 'evaluate')
+
+    def test_http_errors_remain_in_the_request_denominator(self):
+        self.real_config()
+        with patch('llm_eval.experiments.content_common.HTTPAdapter.generate', side_effect=TimeoutError('private path')):
+            result = self.execute()
+        self.assertEqual(result['status'], 'failed')
+        rows = [json.loads(x) for x in (self.root / 'attempt/requests.jsonl').read_text().splitlines()]
+        self.assertEqual(len(rows), 4)
+        self.assertTrue(all(r['status'] == 'error' and not r['quality_pass'] for r in rows))
+        self.assertTrue(all(r['field_total'] == 1 for r in rows))
+        self.assertNotIn('private path', json.dumps(rows))
+
+    def test_saved_outputs_are_explicit_and_use_existing_export_body_key(self):
+        self.case['save_outputs'] = True
+        self.execute()
+        rows = [json.loads(x) for x in (self.root / 'attempt/requests.jsonl').read_text().splitlines()]
+        self.assertEqual(rows[1]['output'], 'correct')
+        from llm_eval.reporting.experiment import sanitize
+        self.assertNotIn('output', sanitize(rows[1], set(), False))
+
+    def test_invalid_callback_status_fails_attempt_without_losing_denominator(self):
+        result = execute_tasks(
+            {'experiment_id': 'test-content', 'mode': 'fixture', 'parameters': self.case},
+            self.root / 'invalid', self.root, self.tasks, benchmark='original-v1',
+            messages=lambda task, case: [{'role': 'user', 'content': 'source'}],
+            score=lambda text, task: {'status': 'invalid', 'quality_pass': False,
+                                     'field_total': 1, 'field_correct': 0},
+            fixture_response=lambda task: 'bad classification')
+        self.assertEqual(result['status'], 'failed')
+        rows = [json.loads(x) for x in (self.root / 'invalid/requests.jsonl').read_text().splitlines()]
+        self.assertTrue(all(row['status'] == 'invalid' for row in rows))
+        self.assertTrue(all(row['field_total'] == 1 for row in rows))
+
+    def test_plugin_settings_are_recorded_and_change_measurement_identity(self):
+        self.execute()
+        before = read_json(self.root / 'attempt/metadata.json')['measurement_sha256']
+        self.case['vision'] = {'encoder': 'separate', 'projector_sha256': 'f' * 64}
+        self.execute()
+        after = read_json(self.root / 'attempt/metadata.json')
+        self.assertNotEqual(before, after['measurement_sha256'])
+        self.assertEqual(after['experiment_settings']['vision'], self.case['vision'])
+
+    def test_model_report_label_cannot_disagree_with_serving_config(self):
+        self.real_config()
+        validate_settings(self.case, 'evaluate')  # A quantization suffix is useful.
+        self.case['config']['model_id'] = 'different-model'
+        with self.assertRaisesRegex(ValueError, 'identity.model'):
+            validate_settings(self.case, 'evaluate')
+
+    def test_reported_usage_above_declared_budgets_invalidates_requests(self):
+        self.real_config()
+        self.case.update(max_output_tokens=100, warmups=0, repeats=1)
+        self.case['config']['context_tokens'] = 128
+        for prompt, completion, error in ((100, 50, 'ContextBudgetExceeded'),
+                                           (129, None, 'ContextBudgetExceeded'),
+                                           (None, 101, 'OutputBudgetExceeded'),
+                                           (128, 0, None), (None, None, None)):
+            with self.subTest(prompt=prompt, completion=completion):
+                response = {'text': 'correct', 'prompt_tokens': prompt, 'completion_tokens': completion}
+                with patch('llm_eval.experiments.content_common.HTTPAdapter.generate', return_value=response):
+                    result = self.execute()
+                row = json.loads((self.root / 'attempt/requests.jsonl').read_text().strip())
+                self.assertEqual(row['status'], 'invalid' if error else 'ok')
+                self.assertEqual(result['status'], 'failed' if error else 'succeeded')
+                self.assertEqual(row.get('error_type'), error)
+                self.assertEqual(row['field_total'], 1)
+                if error:
+                    self.assertFalse(row['quality_pass'])
+
+
+if __name__ == '__main__':
+    unittest.main()
