@@ -4,6 +4,7 @@ from importlib import import_module
 REGISTRY = {
     'model-offloading': 'llm_eval.experiments.model_offloading',
     'decision-models': 'llm_eval.experiments.decision_models',
+    'summarization': 'llm_eval.experiments.summarization',
     'legal-models': 'llm_eval.experiments.legal_models',
     'hardware-fit': 'llm_eval.experiments.hardware_fit',
 }

@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "id": "original-summaries-v1",
+  "license": "CC0-1.0",
+  "provenance": "Original fictional English examples authored for llm-eval. Timestamps are illustrative; these are not transcripts of measured recordings. Fixture responses are editorial references, not model output.",
+  "tasks": [
+    {
+      "id": "meeting-actions",
+      "category": "meeting",
+      "source": {
+        "path": "sources/meeting-actions.json",
+        "sha256": "6090596ada8b3e34a3c78e4a8536c95c0146ce1c5c1ff7bef756c3da6f2f0a7b"
+      },
+      "reference_summary": "Mina will send the revised plan by Friday. The release moves to 18 December because integration tests are unfinished. The budget stays at 60000 dollars; Omar will review tests on Monday.",
+      "key_facts": [
+        {
+          "id": "owner",
+          "alternatives": [
+            "Mina"
+          ]
+        },
+        {
+          "id": "deadline",
+          "alternatives": [
+            "by Friday"
+          ]
+        },
+        {
+          "id": "release-date",
+          "alternatives": [
+            "18 December"
+          ]
+        },
+        {
+          "id": "blocker",
+          "alternatives": [
+            "integration tests are unfinished"
+          ]
+        },
+        {
+          "id": "budget",
+          "alternatives": [
+            "60000 dollars"
+          ]
+        },
+        {
+          "id": "reviewer",
+          "alternatives": [
+            "Omar"
+          ]
+        }
+      ],
+      "word_budget": 90,
+      "fixture_response": {
+        "bullets": [
+          {
+            "text": "Mina will send the revised plan by Friday.",
+            "source_ids": [
+              "s1"
+            ]
+          },
+          {
+            "text": "The release moves to 18 December because integration tests are unfinished.",
+            "source_ids": [
+              "s2"
+            ]
+          },
+          {
+            "text": "The budget stays at 60000 dollars; Omar will review tests on Monday.",
+            "source_ids": [
+              "s3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "incident-timeline",
+      "category": "incident",
+      "source": {
+        "path": "sources/incident-timeline.json",
+        "sha256": "502d5c935447129f4197888991fe743d9bc3a9a512098b3ecb1ac685627f012f"
+      },
+      "reference_summary": "Search errors began at 09:10. Priya disabled the new cache at 09:18; error rates recovered at 09:23. No customer records were lost. A configuration mismatch remains an unconfirmed hypothesis. Priya will finish the investigation tomorrow.",
+      "key_facts": [
+        {
+          "id": "onset",
+          "alternatives": [
+            "09:10"
+          ]
+        },
+        {
+          "id": "mitigation",
+          "alternatives": [
+            "09:18"
+          ]
+        },
+        {
+          "id": "recovery",
+          "alternatives": [
+            "09:23"
+          ]
+        },
+        {
+          "id": "impact",
+          "alternatives": [
+            "No customer records were lost"
+          ]
+        },
+        {
+          "id": "uncertainty",
+          "alternatives": [
+            "unconfirmed hypothesis"
+          ]
+        },
+        {
+          "id": "follow-up",
+          "alternatives": [
+            "investigation tomorrow"
+          ]
+        }
+      ],
+      "word_budget": 90,
+      "fixture_response": {
+        "bullets": [
+          {
+            "text": "Search errors began at 09:10. Priya disabled the new cache at 09:18; error rates recovered at 09:23.",
+            "source_ids": [
+              "s1",
+              "s2"
+            ]
+          },
+          {
+            "text": "No customer records were lost. A configuration mismatch remains an unconfirmed hypothesis.",
+            "source_ids": [
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "text": "Priya will finish the investigation tomorrow.",
+            "source_ids": [
+              "s3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "technical-lesson",
+      "category": "lecture",
+      "source": {
+        "path": "sources/technical-lesson.json",
+        "sha256": "f6ef5c7587c41693858524f6dea7f01672bcb72e3accb02d57eb744a81ded325"
+      },
+      "reference_summary": "Thirty gigabytes of weights exceed the 24 gigabyte GPU capacity before cache or buffers. CPU offloading uses system memory and can increase latency. Compare accuracy on fixed tasks when changing precision, and record context and layer placement.",
+      "key_facts": [
+        {
+          "id": "capacity",
+          "alternatives": [
+            "24 gigabyte GPU"
+          ]
+        },
+        {
+          "id": "offload",
+          "alternatives": [
+            "system memory"
+          ]
+        },
+        {
+          "id": "latency",
+          "alternatives": [
+            "can increase latency"
+          ]
+        },
+        {
+          "id": "accuracy",
+          "alternatives": [
+            "Compare accuracy on fixed tasks"
+          ]
+        },
+        {
+          "id": "placement",
+          "alternatives": [
+            "layer placement"
+          ]
+        }
+      ],
+      "word_budget": 90,
+      "fixture_response": {
+        "bullets": [
+          {
+            "text": "Thirty gigabytes of weights exceed the 24 gigabyte GPU capacity before cache or buffers.",
+            "source_ids": [
+              "s1"
+            ]
+          },
+          {
+            "text": "CPU offloading uses system memory and can increase latency.",
+            "source_ids": [
+              "s2"
+            ]
+          },
+          {
+            "text": "Compare accuracy on fixed tasks when changing precision, and record context and layer placement.",
+            "source_ids": [
+              "s3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "corrected-decision",
+      "category": "correction",
+      "source": {
+        "path": "sources/corrected-decision.json",
+        "sha256": "d146a61ecfa8f3fb7850e38bd5b0f13dc28b0d00454630b1801bb6e0c4578801"
+      },
+      "reference_summary": "The final decision is an online workshop on 12 January; it was not cancelled and registered attendees keep their places. Leah will email the access link on 10 January. Those unable to join online may request a refund by 11 January.",
+      "key_facts": [
+        {
+          "id": "decision",
+          "alternatives": [
+            "online workshop"
+          ]
+        },
+        {
+          "id": "event-date",
+          "alternatives": [
+            "12 January"
+          ]
+        },
+        {
+          "id": "negation",
+          "alternatives": [
+            "not cancelled"
+          ]
+        },
+        {
+          "id": "access",
+          "alternatives": [
+            "10 January"
+          ]
+        },
+        {
+          "id": "refund-deadline",
+          "alternatives": [
+            "11 January"
+          ]
+        }
+      ],
+      "word_budget": 90,
+      "fixture_response": {
+        "bullets": [
+          {
+            "text": "The final decision is an online workshop on 12 January; it was not cancelled and registered attendees keep their places.",
+            "source_ids": [
+              "s2"
+            ]
+          },
+          {
+            "text": "Leah will email the access link on 10 January. Those unable to join online may request a refund by 11 January.",
+            "source_ids": [
+              "s3"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

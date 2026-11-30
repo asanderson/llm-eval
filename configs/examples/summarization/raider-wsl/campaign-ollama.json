@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "summarization-raider-wsl-ollama",
+  "inventory": "inventory.json",
+  "execution": {
+    "max_parallel_jobs": 1
+  },
+  "phases": [
+    {
+      "id": "summary",
+      "experiments": [
+        {
+          "id": "summarization",
+          "version": 1,
+          "mode": "evaluate",
+          "cases": [
+            "ollama-inkling2-mini"
+          ],
+          "hardware_configs": [
+            "raider-wsl"
+          ]
+        }
+      ]
+    }
+  ],
+  "reporting": {
+    "on_experiment_end": true,
+    "include_outputs": false
+  }
+}

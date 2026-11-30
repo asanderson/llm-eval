@@ -1,0 +1,23 @@
+{
+  "language": "en",
+  "segments": [
+    {
+      "id": "s1",
+      "text": "This fictional example has a model with 30 gigabytes of weights and a GPU with 24 gigabytes of memory. Full GPU residency is impossible before accounting for cache or buffers.",
+      "start_ms": 0,
+      "end_ms": 15000
+    },
+    {
+      "id": "s2",
+      "text": "CPU offloading can keep the remaining weights in system memory. It avoids running out of GPU memory but can increase latency due to CPU computation and transfers.",
+      "start_ms": 15000,
+      "end_ms": 30000
+    },
+    {
+      "id": "s3",
+      "text": "Reducing weight precision changes the artifact. Compare answer accuracy on the same fixed tasks, and record the precision, context and actual layer placement.",
+      "start_ms": 30000,
+      "end_ms": 45000
+    }
+  ]
+}

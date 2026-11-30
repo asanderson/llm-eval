@@ -1,0 +1,14 @@
+{
+  "id": "summarization",
+  "version": 1,
+  "modes": [
+    "fixture",
+    "evaluate"
+  ],
+  "cases": {
+    "fixture": "cases/fixture.json",
+    "ollama-inkling2-mini": "cases/ollama-inkling2-mini.example.json",
+    "lmstudio-gemma4": "cases/lmstudio-gemma4.example.json",
+    "ollama-muse": "cases/ollama-muse.example.json"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "original-summaries",
+  "parameters": {
+    "suite": "../workloads/original-v1.json",
+    "repeats": 3,
+    "warmups": 1,
+    "seed": 7,
+    "temperature": 0,
+    "max_output_tokens": 768,
+    "save_outputs": false,
+    "synthetic": true,
+    "identity": {
+      "harness": "fixture",
+      "model": "original-summaries-v1"
+    }
+  }
+}

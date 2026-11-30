@@ -1,0 +1,23 @@
+{
+  "language": "en",
+  "segments": [
+    {
+      "id": "s1",
+      "text": "During the first discussion, Alex proposed cancelling the workshop and refunding all attendees. This was only a proposal.",
+      "start_ms": 0,
+      "end_ms": 15000
+    },
+    {
+      "id": "s2",
+      "text": "After checking the venue, the final decision was to move the workshop online on 12 January. It was not cancelled. Registered attendees keep their places.",
+      "start_ms": 15000,
+      "end_ms": 30000
+    },
+    {
+      "id": "s3",
+      "text": "Leah will email the access link on 10 January. Anyone who cannot join online may request a refund by 11 January.",
+      "start_ms": 30000,
+      "end_ms": 45000
+    }
+  ]
+}
