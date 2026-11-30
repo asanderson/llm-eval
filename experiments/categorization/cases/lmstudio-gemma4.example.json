@@ -1,0 +1,34 @@
+{
+  "id": "lmstudio-gemma4",
+  "parameters": {
+    "identity": {
+      "harness": "lmstudio",
+      "model": "gemma4"
+    },
+    "suite": "../workloads/original-v1/suite.json",
+    "config": {
+      "platform": "lmstudio",
+      "protocol": "openai",
+      "endpoint": "http://127.0.0.1:1234/v1/chat/completions",
+      "model_id": "gemma4",
+      "served_model": "REPLACE_WITH_EXACT_LOADED_MODEL_ID",
+      "model_revision": "REPLACE_WITH_IMMUTABLE_REVISION",
+      "model_sha256": "REPLACE_WITH_SHA256_OF_LOADED_MODEL_ARTIFACT",
+      "template_sha256": "REPLACE_WITH_SHA256_OF_ACTIVE_CHAT_TEMPLATE",
+      "backend_version": "REPLACE_WITH_EXACT_BACKEND_VERSION",
+      "quantization": "REPLACE_WITH_LOADED_PRECISION",
+      "context_tokens": 8192,
+      "timeout_s": 180,
+      "placement_notes": "REPLACE_WITH_OBSERVED_CPU_GPU_PLACEMENT",
+      "hardware_profile": "msi-raider-18-hx-ai",
+      "os_id": "ubuntu-26.04-native",
+      "hardware_attestation": "REPLACE_WITH_BIOS_POWER_MUX_SSD_AND_DRIVER_OBSERVATIONS"
+    },
+    "synthetic": false,
+    "warmups": 1,
+    "repeats": 3,
+    "max_output_tokens": 128,
+    "seed": 1,
+    "temperature": 0
+  }
+}

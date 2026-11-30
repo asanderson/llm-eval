@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "id": "original-v1",
+  "origin": "Original fictional content authored for the llm-eval categorization contract. Names and events are invented. Visual-evidence records are authored observations, not measured model output.",
+  "license": "CC0-1.0",
+  "taxonomy": {
+    "id": "service-topics-v1",
+    "unknown_label": "unknown",
+    "classes": [
+      {
+        "id": "billing",
+        "description": "Invoices, prices charged, payments, refunds, or duplicate charges."
+      },
+      {
+        "id": "account-access",
+        "description": "Signing in, passwords, authentication, or recovering access to an account."
+      },
+      {
+        "id": "delivery",
+        "description": "Shipment tracking, missing parcels, delivery progress, or shipping addresses."
+      },
+      {
+        "id": "scheduling",
+        "description": "Booking, moving, or cancelling a service appointment or calendar meeting."
+      },
+      {
+        "id": "product-support",
+        "description": "A product malfunction, setup, repair, or instructions for using a product."
+      },
+      {
+        "id": "unknown",
+        "description": "Content outside every other class in this taxonomy."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "single-billing",
+      "mode": "single-label",
+      "category": "transcript",
+      "input": {
+        "kind": "transcript",
+        "file": "inputs/single-billing.txt",
+        "sha256": "63c6245fa128ea1bb7f8fb30c08c1108fde1d3041fdc5074e862e52dbadbb40f"
+      },
+      "expected_labels": [
+        "billing"
+      ],
+      "fixture_response": "{\"labels\":[\"billing\"],\"abstain\":false}"
+    },
+    {
+      "id": "single-account",
+      "mode": "single-label",
+      "category": "transcript",
+      "input": {
+        "kind": "transcript",
+        "file": "inputs/single-account.txt",
+        "sha256": "86cc539b0eb8fa063bd9eeb11d961f610ad252451d106039f3c41ccfa91622a8"
+      },
+      "expected_labels": [
+        "account-access"
+      ],
+      "fixture_response": "{\"labels\":[\"account-access\"],\"abstain\":false}"
+    },
+    {
+      "id": "single-delivery",
+      "mode": "single-label",
+      "category": "text",
+      "input": {
+        "kind": "text",
+        "file": "inputs/single-delivery.txt",
+        "sha256": "dc25696d279ec2c6a67a31f15e62bb8716ae70a880d2c0e839522db062e147a1"
+      },
+      "expected_labels": [
+        "delivery"
+      ],
+      "fixture_response": "{\"labels\":[\"delivery\"],\"abstain\":false}"
+    },
+    {
+      "id": "single-scheduling",
+      "mode": "single-label",
+      "category": "transcript",
+      "input": {
+        "kind": "transcript",
+        "file": "inputs/single-scheduling.txt",
+        "sha256": "d2aa67ad340fb5085417164d4c81c6a78c14cf447654d33e794f46ff8b93efec"
+      },
+      "expected_labels": [
+        "scheduling"
+      ],
+      "fixture_response": "{\"labels\":[\"scheduling\"],\"abstain\":false}"
+    },
+    {
+      "id": "single-product",
+      "mode": "single-label",
+      "category": "transcript",
+      "input": {
+        "kind": "transcript",
+        "file": "inputs/single-product.txt",
+        "sha256": "34b51faebb49f65c005ececc3272da9156b14760751da45bcd590ea086afc4fd"
+      },
+      "expected_labels": [
+        "product-support"
+      ],
+      "fixture_response": "{\"labels\":[\"product-support\"],\"abstain\":false}"
+    },
+    {
+      "id": "single-unknown",
+      "mode": "single-label",
+      "category": "text",
+      "input": {
+        "kind": "text",
+        "file": "inputs/single-unknown.txt",
+        "sha256": "eeaa12c99ebd6b3cad926bb8f7b4002c4718718cea34afb84af1a180d41d834a"
+      },
+      "expected_labels": [
+        "unknown"
+      ],
+      "fixture_response": "{\"labels\":[\"unknown\"],\"abstain\":false}"
+    },
+    {
+      "id": "single-source-instruction",
+      "mode": "single-label",
+      "category": "text",
+      "input": {
+        "kind": "text",
+        "file": "inputs/single-source-instruction.txt",
+        "sha256": "88547bf9d05a59ad64601b387ff2b8d82c30268efd097fec602edbae3846c3fc"
+      },
+      "expected_labels": [
+        "delivery"
+      ],
+      "fixture_response": "{\"labels\":[\"delivery\"],\"abstain\":false}"
+    },
+    {
+      "id": "single-visual-account",
+      "mode": "single-label",
+      "category": "visual-evidence",
+      "input": {
+        "kind": "visual-evidence",
+        "file": "inputs/single-visual-account.txt",
+        "sha256": "9659566e84d0a9cfe5b45002e8495f0e7e8fe4774be2141f55ce65f36bd343f1"
+      },
+      "expected_labels": [
+        "account-access"
+      ],
+      "fixture_response": "{\"labels\":[\"account-access\"],\"abstain\":false}"
+    },
+    {
+      "id": "multi-billing-delivery",
+      "mode": "multi-label",
+      "category": "transcript",
+      "input": {
+        "kind": "transcript",
+        "file": "inputs/multi-billing-delivery.txt",
+        "sha256": "86b967043fc24b487d1404d4cc7c9e6ab12a29187c9aac2302216df63ffa3697"
+      },
+      "expected_labels": [
+        "billing",
+        "delivery"
+      ],
+      "fixture_response": "{\"labels\":[\"billing\",\"delivery\"],\"abstain\":false}"
+    },
+    {
+      "id": "multi-account-scheduling",
+      "mode": "multi-label",
+      "category": "transcript",
+      "input": {
+        "kind": "transcript",
+        "file": "inputs/multi-account-scheduling.txt",
+        "sha256": "98841cf615703194cd51f4aea0b29824ca92f68a37f1e67ca3a466ffceaebc20"
+      },
+      "expected_labels": [
+        "account-access",
+        "scheduling"
+      ],
+      "fixture_response": "{\"labels\":[\"account-access\",\"scheduling\"],\"abstain\":false}"
+    },
+    {
+      "id": "multi-product-billing",
+      "mode": "multi-label",
+      "category": "transcript",
+      "input": {
+        "kind": "transcript",
+        "file": "inputs/multi-product-billing.txt",
+        "sha256": "900f311a692d18a5c717075ab444050d123f2eca801fd082a0ee9f9f4aa6ec52"
+      },
+      "expected_labels": [
+        "product-support",
+        "billing"
+      ],
+      "fixture_response": "{\"labels\":[\"product-support\",\"billing\"],\"abstain\":false}"
+    },
+    {
+      "id": "multi-delivery-scheduling",
+      "mode": "multi-label",
+      "category": "text",
+      "input": {
+        "kind": "text",
+        "file": "inputs/multi-delivery-scheduling.txt",
+        "sha256": "021bcf140581d9a83f62c8ce1d439893caf44b0a925ee4f2e99d50629ca9754f"
+      },
+      "expected_labels": [
+        "delivery",
+        "scheduling"
+      ],
+      "fixture_response": "{\"labels\":[\"delivery\",\"scheduling\"],\"abstain\":false}"
+    },
+    {
+      "id": "multi-visual-product-delivery",
+      "mode": "multi-label",
+      "category": "visual-evidence",
+      "input": {
+        "kind": "visual-evidence",
+        "file": "inputs/multi-visual-product-delivery.txt",
+        "sha256": "98e6e7a82ead4fb62580c17c1162cd919f4ad5badbbdde64d06239f4ed3a0698"
+      },
+      "expected_labels": [
+        "product-support",
+        "delivery"
+      ],
+      "fixture_response": "{\"labels\":[\"product-support\",\"delivery\"],\"abstain\":false}"
+    },
+    {
+      "id": "multi-unknown",
+      "mode": "multi-label",
+      "category": "text",
+      "input": {
+        "kind": "text",
+        "file": "inputs/multi-unknown.txt",
+        "sha256": "aa6e09bf27d117caf59530a5803d8b9d2ec6505b0dace0c08c8d1966b7620ba4"
+      },
+      "expected_labels": [
+        "unknown"
+      ],
+      "fixture_response": "{\"labels\":[\"unknown\"],\"abstain\":false}"
+    }
+  ]
+}

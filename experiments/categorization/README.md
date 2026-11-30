@@ -1,0 +1,115 @@
+# Categorization
+
+Classify text, transcripts, or previously produced visual evidence under a fixed, explicit taxonomy. A case evaluates a local model through Ollama's chat API or an OpenAI-compatible chat endpoint such as LM Studio. The labels describe the content being evaluated; they do not select a generator or routing policy.
+
+The plugin supports `single-label` and `multi-label` modes. It records exact accuracy, macro/micro F1, class precision and recall, abstentions, invalid outputs, failed requests, missing tasks, and inference telemetry. The [original fixture suite](workloads/original-v1/suite.json) contains eight single-label and six multi-label tasks. Its six classes are `billing`, `account-access`, `delivery`, `scheduling`, `product-support`, and `unknown`.
+
+**The shipped responses are deterministic software fixtures. They do not measure model quality, GPU performance, or model compatibility.** The original fictional texts are a small contract check, not a representative or independently held-out benchmark. The two visual-evidence records are authored fictional observations, not results from a vision model. Real execution uses the same inputs but obtains responses from the configured local server.
+
+## Run the fixture campaign
+
+From the repository root, on Windows, Ubuntu, or WSL:
+
+```bash
+python -m pip install -e ".[telemetry,reporting]"
+python -m llm_eval plan --campaign campaigns/categorization-smoke.json
+python -m llm_eval run --campaign campaigns/categorization-smoke.json
+```
+
+No model server is used when `synthetic` is `true`. The fixture campaign has two jobs, one per mode, with one warmup and two measured responses per task. Requests remain marked synthetic, inference and token measurements remain `null`, and no outputs are retained by default. The fixture inventory is an execution placeholder; it is not evidence that the named Raider hardware was tested. Automatic publication is disabled.
+
+The printed campaign directory contains the normal planner, worker, scheduler, and report artifacts. To regenerate an experiment report:
+
+```bash
+python -m llm_eval report --input results/CAMPAIGN/experiments/categorize-categorization-1
+```
+
+## Local model campaigns
+
+| Host environment | Example campaign |
+|---|---|
+| Native Windows 11 | [raider-windows](../../configs/examples/categorization/raider-windows/campaign.json) |
+| WSL2 / Ubuntu 26.04 | [raider-wsl](../../configs/examples/categorization/raider-wsl/campaign.json) |
+| Native Ubuntu 26.04 | [raider-ubuntu](../../configs/examples/categorization/raider-ubuntu/campaign.json) |
+
+Each campaign defines both modes for three candidate slots: Inkling2 Mini through Ollama, Gemma4 through LM Studio, and Muse through Ollama. These are editable example identities. No model download, load, or successful run is implied by a candidate name. The experiment accepts other explicitly identified local models; there is no publisher restriction in validation.
+
+See the [copy-and-run instructions](../../configs/examples/categorization/README.md) to prepare a local case. `plan` accepts explicit `REPLACE_WITH_...` provenance placeholders so the examples can be inspected. Real execution refuses unresolved model revision, artifact hash, chat-template hash, backend version, quantization, placement, or served-model placeholders before making a request.
+
+Models are served externally. Start the selected server and load the exact model before running its job. The experiment sends streamed chat requests to literal loopback HTTP endpoints, defaults to temperature zero, refuses model tool calls, and uses the shared deadline and response-size bounds. It never installs models or starts another job's server. `setup` uses the existing runtime setup workflow; the fixture case requests no runtime setup.
+
+Every real case records the reported model revision and artifact SHA256, active template SHA256, backend build, quantization, context/output limits, placement notes, and hardware/OS selection. These are operator declarations: a supplied hash does not independently prove the identity of a model loaded by an external server. Keep the server's model selection and context settings fixed throughout a job. Backend-reported usage can be absent; missing usage stays unknown.
+
+Windows and WSL on the same laptop must use the shared host reservation described in the [WSL walkthrough](../../docs/WSL_RAIDER_WALKTHROUGH.md#share-the-windows-physical-host-reservation). All examples use `physical_host_id: raider`; the WSL inventory also names the shared-lock placeholder to complete on that host. WSL measurements do not substitute for Windows host memory observations.
+
+## Frozen suite contract
+
+The suite is versioned JSON with `schema_version: 1`, an identifier, origin/license notes, one taxonomy, and tasks. Each taxonomy class has a canonical `id` and a description; `unknown_label` names an existing class. Class identifiers and definitions are provided to the model, while gold labels and canned fixture responses are never included in the prompt.
+
+Each task has these fields:
+
+| Field | Meaning |
+|---|---|
+| `id` | Unique task identifier across the suite |
+| `mode` | `single-label` or `multi-label` |
+| `category` | Reporting cohort, such as `transcript`, `text`, or `visual-evidence` |
+| `input.kind` | `text`, `transcript`, or `visual-evidence` |
+| `input.file` | UTF-8 source file, relative to the suite using forward slashes |
+| `input.sha256` | SHA256 of the exact source bytes, including line endings |
+| `input.upstream_output_sha256` | Optional hash identifying the prior output from which evidence was frozen |
+| `input.source_media_sha256` | Optional original-media hash for a transcript or visual observation |
+| `expected_labels` | Nonempty array of distinct canonical ground-truth class IDs |
+| `fixture_response` | Literal canned response, required only for synthetic execution |
+
+Input files must remain within the suite directory, use no symlinks, and contain at most 2 MiB of nonempty UTF-8 text. Validation checks every referenced file, even when the job selects only one mode. The planner pins the suite and every referenced source. The worker and resume workflow check the same pinned bytes. Execution verifies the exact source bytes used to construct the prompt. Changes to the taxonomy, gold labels, or fixtures change the suite hash.
+
+To evaluate a prior transcription or visual-analysis output, freeze its relevant text into an input file, calculate its SHA256, select the corresponding input kind, and optionally record the prior output and original media hashes. This is an explicit input snapshot; the categorization job does not choose an earlier attempt automatically. The optional upstream/media hashes are lineage declarations, not independent verification of files that are not provided to this job.
+
+To define a new taxonomy, add it and a separately labeled corpus in a new suite. Do not tune descriptions against this suite and then interpret its score as held-out performance. Compare models only on the same suite, taxonomy hash, prompts, mode, and generation settings.
+
+## Response contract
+
+The only accepted output is one JSON object containing exactly `labels` and `abstain`:
+
+```json
+{"labels":["billing"],"abstain":false}
+```
+
+In `single-label` mode, a non-abstaining response contains exactly one class. In `multi-label` mode it contains every applicable class, in any order. Labels are compared as a set; spelling and case must exactly match the canonical IDs. Duplicate labels, invented IDs, duplicate JSON object keys, nonboolean abstention values, prose, rationale fields, and Markdown fences are invalid output. The scorer does not search free text for a label.
+
+`unknown` is a normal scored class for content outside the taxonomy. It must appear alone, including in multi-label mode. Abstention has a different meaning:
+
+```json
+{"labels":[],"abstain":true}
+```
+
+Abstention is structurally valid but is never a correct classification. Empty labels with `abstain: false` are invalid. Unknown predictions, abstentions, invalid predictions, request errors, and wholly missing planned tasks are reported separately.
+
+## Scores and denominators
+
+The primary score uses the first measured response per task. A later correct repetition cannot hide an earlier error. Warmups and superseded attempts remain in raw data but do not affect primary scores. The metadata records planned tasks before requests begin, so a task with no measured response after interruption is still counted as missing.
+
+- **Accuracy** is the fraction of all planned tasks whose accepted predicted label set exactly equals the gold label set. A partial multi-label match receives no exact-match credit.
+- **Class precision/recall/F1** use task-level true positives, false positives, and false negatives. Failed, malformed, missing, and abstained responses predict no classes, leaving all their gold labels as false negatives.
+- **Macro-F1** averages F1 over the entire fixed taxonomy, including `unknown`. A class with no true or predicted positives has F1 zero; the report includes the class count and support so this convention is visible.
+- **Micro-F1** pools TP, FP, and FN across all classes. It gives partial credit for correctly predicted labels in multi-label tasks. With abstentions or failed requests it can differ from single-label accuracy, because an unaccepted response contributes false negatives without an invented positive class.
+- **Accepted accuracy and coverage** describe valid non-abstaining responses. They supplement the score over all planned tasks; they do not replace its denominator.
+
+Single-label confusion tables include `<abstain>`, `<invalid>`, `<error>`, and `<missing>` columns. Multi-label reports use the per-class TP/FP/FN counts instead of a multiclass confusion matrix. Counts of distinct tasks and distinct source hashes remain visible when several tasks reuse content.
+
+Latency and token distributions use all successful measured repetitions, including a well-formed incorrect response or abstention. Warmups, failed/invalid requests, and all synthetic responses are excluded. Available metrics include request wall time, first output, first visible output, backend decode/prefill rates, load duration, and token counts. Unavailable observations remain `null`; the number of measurements contributing to each median/p95 is explicit. The telemetry sampler records host and backend process observations when available.
+
+## Exported evidence
+
+Each attempt writes `requests.jsonl`, `metadata.json`, and `telemetry.json`. Requests contain source, taxonomy, suite, prompt, output, and measurement-setting hashes, canonical gold/predicted IDs, status, repetition, and warmup/synthetic flags. Metadata includes the planned task denominator and operator-provided model provenance. Source text and generated output are absent from default report exports; `save_outputs` and the campaign's report-output setting are explicit controls for retaining them.
+
+The normal report bundle contains the manifest, resolved configuration, raw measurements, JSON/CSV generic summaries, a latency chart, and `categorization-summary.json`. The categorization supplement supplies the accuracy/F1 table, per-class metrics, confusion, unknown/abstention/error/missing coverage, and timing distributions. Generic summary quality-pass rates count measured requests, while the supplement's accuracy counts distinct tasks. The experiment opts out of the generic top-combinations ranking.
+
+## Verification
+
+```bash
+python -m unittest discover -s tests -p test_categorization.py -v
+python -m unittest discover -s tests
+```
+
+Tests cover strict output parsing, taxonomy validation, source-byte tampering, gold/fixture isolation from prompts, single/multi-label metric arithmetic, abstentions, errors, missing planned tasks, first-repetition selection, all three OS plans, and deterministic report/manifest exports. Shared adapter tests exercise local streaming protocols; content-runner tests cover failure accounting and provenance guards. These are CPU-only software tests; this change includes no measured model or GPU result.

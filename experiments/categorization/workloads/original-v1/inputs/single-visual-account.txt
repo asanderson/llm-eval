@@ -1,0 +1,2 @@
+Original fictional observation fixture, not a model-produced observation.
+Visible screen text: "Account locked", "Too many sign-in attempts", and "Reset password". A six-digit verification-code form is displayed.

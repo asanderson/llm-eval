@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "id": "categorization-raider-ubuntu",
+  "inventory": "inventory.json",
+  "phases": [
+    {
+      "id": "categorize",
+      "experiments": [
+        {
+          "id": "categorization",
+          "version": 1,
+          "mode": "single-label",
+          "cases": [
+            "ollama-inkling2-mini",
+            "lmstudio-gemma4",
+            "ollama-muse"
+          ],
+          "hardware_configs": [
+            "raider-ubuntu"
+          ]
+        },
+        {
+          "id": "categorization",
+          "version": 1,
+          "mode": "multi-label",
+          "cases": [
+            "ollama-inkling2-mini",
+            "lmstudio-gemma4",
+            "ollama-muse"
+          ],
+          "hardware_configs": [
+            "raider-ubuntu"
+          ]
+        }
+      ]
+    }
+  ],
+  "execution": {
+    "max_parallel_jobs": 1,
+    "measurement_isolation": "physical-host"
+  },
+  "reporting": {
+    "on_experiment_end": true,
+    "include_outputs": false,
+    "publish": {
+      "mode": "none"
+    }
+  }
+}

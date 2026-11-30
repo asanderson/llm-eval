@@ -1,0 +1,4 @@
+Agent: Welcome to the Cedar service desk.
+Caller: My invoice has two payments for the same order. The card was charged twice.
+Agent: Are you requesting a correction?
+Caller: Yes, please refund the duplicate charge.
