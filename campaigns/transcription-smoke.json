@@ -1,0 +1,10 @@
+{
+  "schema_version": 2,
+  "id": "transcription-protocol-smoke",
+  "inventory": "../configs/targets/local.example.json",
+  "phases": [{
+    "id": "transcription",
+    "experiments": [{"id": "transcription", "version": 1, "mode": "transcribe", "cases": ["protocol-smoke"], "hardware_configs": ["raider-ubuntu"]}]
+  }],
+  "reporting": {"on_experiment_end": true, "include_outputs": false}
+}

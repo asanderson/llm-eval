@@ -1,0 +1,12 @@
+{
+  "id": "transcription",
+  "version": 1,
+  "modes": ["transcribe"],
+  "description": "Local audio/video transcription: edit counts, corpus WER/CER, duration and real-time factor",
+  "cases": {
+    "protocol-smoke": "cases/protocol-smoke.json",
+    "whisper-local": "cases/whisper-local.example.json",
+    "granite-ollama-q8": "cases/granite-ollama-q8.example.json",
+    "granite-ollama-bf16": "cases/granite-ollama-bf16.example.json"
+  }
+}
