@@ -102,7 +102,7 @@ class SummaryTests(unittest.TestCase):
 
     def test_hash_pinning_and_paths(self):
         paths = input_files(self.case(), ROOT, 'fixture')
-        self.assertEqual(set(paths), {str(self.suite), str(self.source)})
+        self.assertEqual(set(paths), {str(self.suite.resolve()), str(self.source.resolve())})
         self.source.write_text('{}', encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'SHA256'):
             load_suite(self.suite)
@@ -174,7 +174,7 @@ class SummaryCampaignTests(unittest.TestCase):
                 self.assertEqual(len(plan['jobs']), 1)
                 job = plan['jobs'][0]
                 self.assertEqual(job['status'], 'planned')
-                sources = [item for item in job['input_files'] if '/sources/' in item['path']]
+                sources = [item for item in job['input_files'] if Path(item['path']).parent.name == 'sources']
                 self.assertEqual(len(sources), 4)
                 self.assertTrue(all(item['sha256'] == sha256_file(item['path']) for item in sources))
 
