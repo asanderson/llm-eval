@@ -351,6 +351,9 @@ These notes describe the dated campaigns below. Later reruns, different protocol
 
 MSI Raider 18 HX AI A2XWJG, Intel Core Ultra 9 285HX, NVIDIA RTX 5090 Laptop (24,463 MiB, driver 610.74), 63.4 GiB RAM, Phison 2 TB NVMe (NTFS), Windows 11 Pro 10.0.26300, AC power, MSI Center "Best Performance", MUX in MSHybrid mode. VMware, the consumer Ollama tray app and Teams were closed before the measured runs, with one exception: the Ollama tray app was running idle, with no model loaded, during the Gemma 4 26B A4B campaign of 2026-11-11, and a Claude Code session with background agents was reading source files on the host during that campaign.
 
+<!-- visual-analysis-windows-2026-12-02-bullet:start -->
+- **Visual analysis on Windows of 2026-12-02** ([table and notes](#visual-analysis-on-windows-of-2026-12-02)). The [visual analysis experiment](../../experiments/visual-analysis/README.md) was measured for the first time, on its five original fixture tasks (counting, spatial relations, a bar chart, OCR and a three-frame sequence). `gemma4:31b` and `muse-glimmer:30b`, both at Q4_K_M and entirely on the GPU through Ollama 0.40.19, answer all five exactly: 5 of 5 tasks, 14 of 14 fields, valid format every time. Gemma 4 31B takes a median 0.80 s per request and Muse Glimmer 30B 3.64 s, because Muse's backend counts 102 to 206 completion tokens for answers that Gemma writes in 17 to 34. The fixtures are at ceiling for both models, so they do not rank them.
+<!-- visual-analysis-windows-2026-12-02-bullet:end -->
 <!-- rerun-2026-11-15-bullet:start -->
 - **Rerun of 2026-11-15** ([table and notes](#rerun-of-2026-11-15)). All seventeen models of the matrix were measured again, the five slow ones on 2026-11-15 to 2026-11-16. 44 of 49 model and harness pairs with a succeeded run in both measurements pass the same number of checks; the others are `laguna-xs21` on LM Studio, `qwen35-35b-moe` on LM Studio, `deepseek-r1-32b` on LM Studio, `deepseek-r1-70b` on LM Studio, `nemotron-super-49b` on LM Studio. Median wall time per request differs by 2.2 % and median output rate by 1.8 %.
 <!-- rerun-2026-11-15-bullet:end -->
@@ -401,6 +404,32 @@ The laptop of `raider-windows` (MSI Raider 18 HX AI A2XWJG, Intel Core Ultra 9 2
 #### `raider-ubuntu`
 
 Synthetic fixture run only. No conclusions.
+
+<!-- visual-analysis-windows-2026-12-02:start -->
+
+### Visual analysis on Windows of 2026-12-02
+
+On 2026-12-02 (UTC) the [visual analysis experiment](../../experiments/visual-analysis/README.md) ran on `raider-windows` with real models for the first time, on code revision `329dc12`. One [report](visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) holds two jobs. The workload `original-visual-smoke-v1` has five tasks over seven frozen images: count red circles and blue squares, give two relative positions, read three bar values and the largest, read an order card, and follow a circle across a line in three timestamped frames. Each task has one warm-up and two measured requests, so each job has ten measured requests. Both models are vision-capable models of the user's own Ollama library, so nothing was downloaded. The [model origins](../MODELS.md#model-origins) list both as US models.
+
+| Model | Developer | US model | File in the store | On the GPU | Exact tasks | Fields | Valid format | Request, s: median / p95 | First output, s: median / p95 | Output tokens per wall second | Backend decode, tokens/s | Completion tokens per answer |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `gemma4-31b` | Google | yes | 18.50 GiB, Q4_K_M | 61 of 61 layers | 5/5 | 14/14 | 5/5 | 0.80 / 1.31 | 0.18 / 0.30 | 26.2 | 34.6 | 17 to 34 |
+| `muse-glimmer-30b` | Meta | yes | 15.61 GiB, Q4_K_M, plus a 1.30 GiB projector | 53 of 53 layers | 5/5 | 14/14 | 5/5 | 3.64 / 5.42 | 3.13 / 4.70 | 37.9 | 38.9 | 102 to 206 |
+
+Median request time by task, in seconds, Gemma 4 31B against Muse Glimmer 30B: counting 0.65 against 3.46, spatial 0.80 against 4.78, chart 0.90 against 3.64, OCR 0.67 against 2.71, sequence 1.31 against 5.42.
+
+What to keep in mind:
+
+- **Both models answer every task exactly, so this suite does not separate them.** Five tasks, two measured answers each, and no failed request, invalid format or missing task. The images are original geometric scenes meant to check the harness. A held-out suite of real images is needed before the result says anything about vision quality.
+- **The latency gap is generated tokens, not the images.** Prompts are of similar size (173 to 384 tokens for Gemma, 229 to 531 for Muse, images included), and Muse's prefill is faster (3,577 against 1,280 tokens/s by the backend's own counters). But Muse's backend counts 102 to 206 completion tokens for the same short JSON object that Gemma writes in 17 to 34, and `reasoning_chars` is 0 for all 30 requests: the extra tokens are not in the response. They come before the visible answer, since the first output arrives at 3.1 s of a 3.6 s request. That is consistent with a hidden reasoning phase that `think: false` does not switch off for this model. The cause was not checked. For Muse the first-output time is therefore not a time to first token.
+- **Thinking is a controlled setting.** Both cases send `think: false` in `request_options`. With Ollama's default, a probe of `gemma4:31b` on a text classification prompt, which is not part of these measurements, spent all 128 output tokens on thinking and returned empty content. That would fail every task of an experiment whose cases cap the output at 128 to 256 tokens. A run with thinking on needs a larger output budget and is a different case.
+- **The first request of each job loads the model.** Its warm-up took 11.8 s for Gemma 4 31B (10.0 s of load) and 20.9 s for Muse Glimmer 30B (17.0 s). Warm-ups are excluded from every figure above.
+- **The weights stayed in VRAM and nothing paged.** A preload at the job's context of 8,192 tokens placed 18.9 GiB (Gemma) and 15.6 GiB (Muse) entirely in VRAM, and neither job swapped (0 bytes in or out), with at least 41.8 GiB of RAM available. The sampled GPU memory is device-wide: 22,926 MiB peak during the Gemma job, 19,204 MiB during the Muse job, both with about 1.5 GiB in use by other programs. The Muse job's first sample (22,926 MiB) still saw the Gemma model, which Ollama evicts when the next one loads, so it is left out of that peak. The server process tree held at most 4.2 GiB of RAM. GPU power peaked at 130 and 140 W.
+- **Provenance is declared, not attested.** `gemma4:31b` is the Ollama library manifest `sha256:6316f0629137…` with a model layer of 19,868,969,920 bytes (SHA256 `280af6832eca23cb…`) whose vision tower is inside the GGUF. `muse-glimmer:30b` is the manifest `sha256:de878ce33ad8…` with a model layer of 16,756,681,056 bytes (SHA256 `71b5c9c9abbc2a9e…`) and a separate projector layer (SHA256 `f48b452316f9b213…`). Ollama renders both with built-in renderers, so the recorded template hash covers only the `{{ .Prompt }}` string it reports, not the renderer's behavior; the cases say so. The files are the user's own installs, shared with a second Ollama server read-only.
+- **Conditions.** Windows 11 Pro 10.0.26300, BIOS E1824IMS.318, NVIDIA driver 610.74, 63.4 GiB of RAM, AC power with the Balanced plan (never sleeps on AC), 2 TB Phison NVMe. The MSI Center profile and the MUX mode were not observed in this session. The measurements ran on a separate Ollama 0.40.19 server on port 11435 (`OLLAMA_NUM_PARALLEL=1`, `OLLAMA_MAX_LOADED_MODELS=1`, `OLLAMA_NO_CLOUD=1`). The user's VMware virtual machine was suspended and the Workstation window closed before the run (VMware's services stayed). Unlike the Windows campaigns above, Teams and the consumer Ollama tray app (idle, no model loaded) were running, as were a Brave browser, Proton VPN, and the ChatGPT and Claude desktop apps. In an idle sample before the run the host CPU was 9 to 13 % busy, mostly the Claude desktop app.
+- **Not run.** The examples' LM Studio slot (no LM Studio model files were installed), Inkling 2 Mini (not installed, and Ollama 0.40.17 could not load it), WSL2 and native Ubuntu. Run the experiment on those to compare harnesses and operating systems.
+
+<!-- visual-analysis-windows-2026-12-02:end -->
 
 <!-- hardware-fit-wsl-2026-11-24:start -->
 
