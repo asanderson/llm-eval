@@ -4,6 +4,7 @@
 
 | Experiment | Hardware | Published jobs | Matched groups | Evidence |
 |---|---|---:|---:|---|
+| [transcription](../experiment/transcription.md) | [raider-windows](../hardware/raider-windows.md) | 2 | 0 | [Results and reproduction](raider-windows/transcription.md) |
 | [hardware-fit](../experiment/hardware-fit.md) | [raider-wsl](../hardware/raider-wsl.md) | 13 | 2 | [Results and reproduction](raider-wsl/hardware-fit.md) |
 | [decision-models](../experiment/decision-models.md) | [raider-wsl](../hardware/raider-wsl.md) | 22 | 3 | [Results and reproduction](raider-wsl/decision-models.md) |
 | [model-offloading](../experiment/model-offloading.md) | [raider-wsl](../hardware/raider-wsl.md) | 54 | 0 | [Results and reproduction](raider-wsl/model-offloading.md) |

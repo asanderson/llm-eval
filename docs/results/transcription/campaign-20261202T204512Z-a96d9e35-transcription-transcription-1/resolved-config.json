@@ -1,0 +1,372 @@
+{
+  "experiment": {
+    "experiment_run_id": "transcription-transcription-1",
+    "experiment_id": "transcription",
+    "version": 1,
+    "mode": "transcribe",
+    "job_ids": [
+      "transcription-transcription-1-ed72236227f8",
+      "transcription-transcription-1-74350ec7a244"
+    ],
+    "campaign_id": "transcription-raider-windows-run5",
+    "code_revision": "fbe3c87e1a6148f5f64f115afb4b114807cbc9b1"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "transcription-transcription-1-ed72236227f8",
+      "experiment_run_id": "transcription-transcription-1",
+      "experiment_id": "transcription",
+      "experiment_version": 1,
+      "mode": "transcribe",
+      "case_id": "whisper",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native",
+        "attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 47.3 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 335 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), Microsoft Teams, VMware tray, VMware authorization service, ProtonVPN client, ChatGPT desktop app, Brave browser, Claude desktop app. No virtual machine and no LM Studio desktop app running. The user's VMware Workstation virtual machine was suspended and the Workstation window closed before the run (VMware services remain). Server: a separate Ollama 0.40.19 on 127.0.0.1:11435 started for these runs with OLLAMA_NUM_PARALLEL=1, OLLAMA_MAX_LOADED_MODELS=1, OLLAMA_NO_CLOUD=1 and OLLAMA_NOPRUNE=1, sharing the user's model store read-only."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "openai-whisper",
+          "model": "whisper-large-v3-float16"
+        },
+        "suite": "[local path omitted]",
+        "synthetic": false,
+        "warmups": 1,
+        "repeats": 3,
+        "timeout_s": 1800,
+        "telemetry_interval_s": 0.5,
+        "save_outputs": true,
+        "ffmpeg": "[local path omitted]",
+        "adapter": {
+          "kind": "whisper",
+          "model_id": "whisper-large-v3",
+          "model_revision": "sha256:e5b1a55b89c1367dacf97e3e19bfd829a01529dbfdeefa8caeb59b3f1b81dadb",
+          "backend_version": "openai-whisper 20250625, torch 2.11.0+cu128",
+          "precision": "float16",
+          "device": "cuda",
+          "model": {
+            "data": "[local path omitted]",
+            "sha256": "e5b1a55b89c1367dacf97e3e19bfd829a01529dbfdeefa8caeb59b3f1b81dadb"
+          }
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "3f9b06928d135002c1c453e8b62245ba76e037770e1e31e4665f8c1a661848fd",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "7b7bcfd1183dcf503419fd4490ed702299116eb4562204ecf932da7b386073e1"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "e5b1a55b89c1367dacf97e3e19bfd829a01529dbfdeefa8caeb59b3f1b81dadb"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "63a4b1e4c1dc655ac70961ffbf518acd249df237e5a0152faae9a4a836949715"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "4e25e22555cd16e90edb0a3b49fdcf1fe652b2a1250ab643634db33895c75b41"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "46a9d58622b4675b29564da2d9ba73e702241c5fa969f12c387cad4aa984276a"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "59bf7bb1129c11734a8dd362ad52b4e10ae31c03f0879fc92f7107ecd513513f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "60d72657439cd3092fc2313efe0fabd31f0cd2f28f8ca46a21380c290b2e031d"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "07244790e9a8300bfcbf12c28ac5230792e75238d03b2ac167a72bf3943c5404"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "870faa0669d19ca8416b9923cdf722ba9fd6ccce766a50583fa9c0f808b39eba"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "12475ade3c01c9f750bfc95e1c5a5dd05afcfe30141a0f5464da59f0c01d26e4"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "84998a43cb534e09801f5522b9ed0aa58e88035c9727bc8e4d362a7bc158d0b6"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "transcription-transcription-1-74350ec7a244",
+      "experiment_run_id": "transcription-transcription-1",
+      "experiment_id": "transcription",
+      "experiment_version": 1,
+      "mode": "transcribe",
+      "case_id": "granite",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native",
+        "attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 47.3 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 335 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), Microsoft Teams, VMware tray, VMware authorization service, ProtonVPN client, ChatGPT desktop app, Brave browser, Claude desktop app. No virtual machine and no LM Studio desktop app running. The user's VMware Workstation virtual machine was suspended and the Workstation window closed before the run (VMware services remain). Server: a separate Ollama 0.40.19 on 127.0.0.1:11435 started for these runs with OLLAMA_NUM_PARALLEL=1, OLLAMA_MAX_LOADED_MODELS=1, OLLAMA_NO_CLOUD=1 and OLLAMA_NOPRUNE=1, sharing the user's model store read-only."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "ollama-audio-cli",
+          "model": "granite-speech-5.0-2b-q8_0"
+        },
+        "suite": "[local path omitted]",
+        "synthetic": false,
+        "warmups": 1,
+        "repeats": 3,
+        "timeout_s": 1800,
+        "telemetry_interval_s": 0.5,
+        "save_outputs": true,
+        "ffmpeg": "[local path omitted]",
+        "adapter": {
+          "kind": "ollama",
+          "model_id": "granite-speech-5.0-2b",
+          "model_revision": "sha256:651595afc94725fac23a69789ca306a184635eff6ded82ffb2e529c379f6e916",
+          "backend_version": "ollama 0.40.19",
+          "precision": "q8_0-weights-f16-projector",
+          "device": "external",
+          "served_model": "ibm/granite5-speech:2b-q8_0"
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "6126c11239d502993ee8fbaa34934bb0df8d0c90e7b8d11d556261b43b8ec515",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "7b7bcfd1183dcf503419fd4490ed702299116eb4562204ecf932da7b386073e1"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "63a4b1e4c1dc655ac70961ffbf518acd249df237e5a0152faae9a4a836949715"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "4e25e22555cd16e90edb0a3b49fdcf1fe652b2a1250ab643634db33895c75b41"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "46a9d58622b4675b29564da2d9ba73e702241c5fa969f12c387cad4aa984276a"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "59bf7bb1129c11734a8dd362ad52b4e10ae31c03f0879fc92f7107ecd513513f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "60d72657439cd3092fc2313efe0fabd31f0cd2f28f8ca46a21380c290b2e031d"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "07244790e9a8300bfcbf12c28ac5230792e75238d03b2ac167a72bf3943c5404"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "870faa0669d19ca8416b9923cdf722ba9fd6ccce766a50583fa9c0f808b39eba"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "12475ade3c01c9f750bfc95e1c5a5dd05afcfe30141a0f5464da59f0c01d26e4"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "84998a43cb534e09801f5522b9ed0aa58e88035c9727bc8e4d362a7bc158d0b6"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "f16e3a5279c911ced446d1d56026c94f642a862d194b6794aa40ea6d226daadd",
+    "7f0e3216f8a499fe135c043a33e94e711faab14890c5cfe8a00feb4b3bd17f12",
+    "4150cdaa65b5390d1282c3b36400f0dcfe2cfc2b6b0af98dd6402ec3c3c2c3ea",
+    "ca1431afc9276ba730dc3985ba3bf6d5aab4ee2239ea7e94aa9994d1c824f022",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "64252e416ce53c3475010e72f01aaaa9dd62e758ed6387ec732492d1cf36dd83",
+    "7b7bcfd1183dcf503419fd4490ed702299116eb4562204ecf932da7b386073e1",
+    "e5b1a55b89c1367dacf97e3e19bfd829a01529dbfdeefa8caeb59b3f1b81dadb",
+    "63a4b1e4c1dc655ac70961ffbf518acd249df237e5a0152faae9a4a836949715",
+    "4e25e22555cd16e90edb0a3b49fdcf1fe652b2a1250ab643634db33895c75b41",
+    "46a9d58622b4675b29564da2d9ba73e702241c5fa969f12c387cad4aa984276a",
+    "59bf7bb1129c11734a8dd362ad52b4e10ae31c03f0879fc92f7107ecd513513f",
+    "60d72657439cd3092fc2313efe0fabd31f0cd2f28f8ca46a21380c290b2e031d",
+    "07244790e9a8300bfcbf12c28ac5230792e75238d03b2ac167a72bf3943c5404",
+    "870faa0669d19ca8416b9923cdf722ba9fd6ccce766a50583fa9c0f808b39eba",
+    "12475ade3c01c9f750bfc95e1c5a5dd05afcfe30141a0f5464da59f0c01d26e4",
+    "84998a43cb534e09801f5522b9ed0aa58e88035c9727bc8e4d362a7bc158d0b6"
+  ]
+}
