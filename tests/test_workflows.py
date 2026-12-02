@@ -15,7 +15,7 @@ from unittest.mock import Mock, patch
 import zipfile
 
 from llm_eval.common import read_json, write_json
-from llm_eval.launch import launch_spec, wait_port
+from llm_eval.launch import launch_spec, managed_backend, wait_port
 from llm_eval.livebench import api_base, question_manifest, result_coverage, result_label, run_livebench, upstream_commands
 from llm_eval.model_download import validate_download_spec
 from llm_eval.provision import OS_IDS, execute_install, extract_archive, https_download, install_plan
@@ -392,7 +392,7 @@ class LaunchTests(unittest.TestCase):
                                 ('--context-length', '8192'), ('--max-running-requests', '1'), ('--cpu-offload-gb', '24')]:
                 self.assertEqual(argv[argv.index(flag) + 1], value, flag)
             self.assertTrue(0 < float(argv[argv.index('--mem-fraction-static') + 1]) < 1)
-            # The KTransformers fork's flags and unreviewed model code stay out of the upstream recipe.
+            # --kt-* options select KTransformers hybrid execution, and unreviewed model code stays out of the recipe.
             self.assertFalse([a for a in argv if a.startswith('--kt-')])
             self.assertNotIn('--trust-remote-code', argv)
             c['reviewed_model_code'] = True
@@ -401,9 +401,86 @@ class LaunchTests(unittest.TestCase):
                 c['launch']['cpu_offload_gb'] = bad
                 with self.subTest(cpu_offload_gb=bad), self.assertRaisesRegex(ValueError, 'non-negative integer'):
                     launch_spec(c, state, tmp)
-            c['launch'] = {'model_dir': '.', 'extra_args': ['--model-path=/elsewhere']}
+
+    def test_sglang_offload_is_explicit_and_off_by_default(self):
+        # Any value above 0 moves that many GiB of layers to pinned host memory even when the model fits in VRAM.
+        with tempfile.TemporaryDirectory() as tmp:
+            c, state = self.config(tmp, 'sglang')
+            c['launch'] = {'model_dir': '.'}
+            argv = launch_spec(c, state, tmp)['argv']
+            self.assertEqual(argv[argv.index('--cpu-offload-gb') + 1], '0')
+            c['launch'] = {'model_dir': '.', 'cpu_offload_gb': 0}
+            self.assertEqual(launch_spec(c, state, tmp)['argv'][-1], '0')
+
+    def test_sglang_extra_args_cannot_override_or_abbreviate_controlled_options(self):
+        # SGLang parses with argparse: any unambiguous prefix of a long option is accepted and the last occurrence wins.
+        with tempfile.TemporaryDirectory() as tmp:
+            c, state = self.config(tmp, 'sglang')
+
+            def spec(*extra, offload=0):
+                c['launch'] = {'model_dir': '.', 'cpu_offload_gb': offload, 'extra_args': list(extra)}
+                return launch_spec(c, state, tmp)['argv']
+
+            for extra in (['--model-path=/elsewhere'], ['--host=0.0.0.0'], ['--trust-remote'], ['--trust-remote-code'],
+                          ['--context-len', '32768'], ['--hos=0.0.0.0'], ['--model-p=/elsewhere'], ['--served-model', 'x'],
+                          ['--api-ke', 'k'], ['--cpu-offload', '9'], ['--cpu_offload_gb', '9'], ['--max-running-requests=8'],
+                          ['--max-running', '8'], ['--mem-fraction-static', '0.99'], ['--mem-fraction', '0.99'],
+                          ['--delete-ckpt-after-loading'], ['--delete-ckpt'], ['--config', 'x.yaml'], ['--conf', 'x.yaml'], ['--']):
+                with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, 'override'):
+                    spec(*extra)
+            # Ordinary engine options, including the ones the documentation names, still pass through, in order.
+            extra = ['--attention-backend', 'triton', '--disable-radix-cache', '--enable-cache-report',
+                     '--reasoning-parser', 'qwen3', '--sampling-defaults', 'openai', '--chunked-prefill-size=2048']
+            self.assertEqual(spec(*extra)[-len(extra):], extra)
+
+    def test_sglang_rejects_kt_options_and_offload_conflicts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            c, state = self.config(tmp, 'sglang')
+
+            def spec(*extra, offload=0):
+                c['launch'] = {'model_dir': '.', 'cpu_offload_gb': offload, 'extra_args': list(extra)}
+                return launch_spec(c, state, tmp)['argv']
+
+            # Upstream SGLang has --kt-* options of its own: a KTransformers hybrid run must not be recorded as plain SGLang.
+            for extra in (['--kt-method', 'BF16'], ['--kt-num-gpu-experts=8'], ['--kt-w', 'x'], ['--kt', 'x']):
+                with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, 'ktransformers platform'):
+                    spec(*extra)
+            # The group-offload options are ignored while --cpu-offload-gb is above 0, and paged experts are unguarded there.
+            for extra in (['--offload-group-size', '4'], ['--offload-group', '4'], ['--offload-mode', 'cpu'],
+                          ['--offload-prefetch-step=2'], ['--enable-paged-experts'], ['--enable-paged', '1']):
+                with self.subTest(extra=extra):
+                    with self.assertRaisesRegex(ValueError, 'cpu_offload_gb set to 0'):
+                        spec(*extra, offload=16)
+                    self.assertEqual(spec(*extra, offload=0)[-len(extra):], extra)
+
+    def test_ktransformers_extra_args_cannot_abbreviate_controlled_options(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            c, state = self.config(tmp, 'ktransformers')
+            c['launch'] = {'model_dir': '.', 'kt_weight_path': '.', 'kt_method': 'BF16', 'extra_args': ['--hos=0.0.0.0']}
             with self.assertRaisesRegex(ValueError, 'override'):
                 launch_spec(c, state, tmp)
+            c['launch']['extra_args'] = ['--max-running-requests=4']
+            with self.assertRaisesRegex(ValueError, 'override'):
+                launch_spec(c, state, tmp)
+            c['launch']['extra_args'] = ['--disable-radix-cache']
+            self.assertEqual(launch_spec(c, state, tmp)['argv'][-1], '--disable-radix-cache')
+
+    def test_sglang_is_ready_on_the_ready_route_after_its_own_warmup(self):
+        # SGLang serves /v1/models before its warmup generation ends; /ready is 200 only afterwards.
+        for platform, launch, route in (('sglang', {'model_dir': '.'}, '/ready'),
+                                        ('llama.cpp', {'model_file': 'model.gguf'}, '/v1/models')):
+            with self.subTest(platform=platform), tempfile.TemporaryDirectory() as tmp:
+                c, state = self.config(tmp, platform)
+                c['launch'] = launch
+                seen = []
+                with patch('llm_eval.launch.subprocess.Popen') as popen, patch('llm_eval.launch.stop_owned'), \
+                        patch('llm_eval.launch.wait_port', side_effect=lambda *a, **k: seen.append(a)), \
+                        patch('llm_eval.launch.socket.socket') as sock:
+                    sock.return_value.__enter__.return_value.connect_ex.return_value = 1   # port free
+                    popen.return_value.pid = 4321
+                    with managed_backend(c, state, Path(tmp) / 'work'):
+                        pass
+                self.assertEqual([a[3] for a in seen], [route])
 
     def test_readiness_checks_http_and_passes_auth(self):
         process = Mock()

@@ -27,7 +27,7 @@ No script installs a driver/OS, requests administrator privileges, changes Secur
 
 ## Scripts for all platforms and operating systems
 
-Each linked directory contains both setup and run scripts (`.sh` for Linux/WSL, `.ps1` for native Windows). The two unsupported Windows pairs have wrappers that fail with a clear explanation; they do not silently launch WSL. Script presence does not certify every catalog model or format.
+Each linked directory contains both setup and run scripts (`.sh` for Linux/WSL, `.ps1` for native Windows). The three unsupported Windows pairs have wrappers that fail with a clear explanation; they do not silently launch WSL. Script presence does not certify every catalog model or format.
 
 | Platform | Ubuntu 26.04 native | Windows 11 native | Windows + WSL2 Ubuntu 26.04 |
 |---|---|---|---|
@@ -164,7 +164,7 @@ Use `--launch-options path.json` or a `launch` object in the run config. Example
 | llama.cpp, ik_llama.cpp, KoboldCpp, Ollama | `model_file` relative to artifact root; `threads` (1–24), `gpu_layers` (use explicit placement initially) |
 | KTransformers | `model_dir`, `kt_weight_path` inside the artifact root; `kt_method` matching prepared weights (`BF16`, `FP8`, `GPTQ_INT4`, `RAWINT4`, or model-specific `LLAMAFILE`); `gpu_experts`, `threads`, `attention_backend` |
 | vLLM | `model_dir` (default `.`), `cpu_offload_gb`; config `gpu_budget_gib` drives a fraction of the 24 GiB GPU |
-| SGLang | `model_dir` (default `.`), `cpu_offload_gb` (whole gigabytes); config `gpu_budget_gib` drives `--mem-fraction-static` |
+| SGLang | `model_dir` (default `.`), `cpu_offload_gb` (whole GiB, default 0: any positive value always parks that many GiB of layers in pinned host memory); config `gpu_budget_gib` drives `--mem-fraction-static` |
 | Strata | `strata_config`, plus config `reviewed_strata_config=true`; prepared file's absolute `exe` must equal installation state's `executable` |
 | LM Studio | `model_file` relative to artifact root; `gpu_offload` (`off`, `max`, or ratio `0`–`1`; no layer count); `import_mode` (`symbolic-link`, `hard-link`, `copy`); `extra_args` go to `lms load`; thread count is an app setting |
 | Accelerate / AirLLM | Worker `launch.threads` sets PyTorch/OMP/MKL thread counts; no HTTP server; use worker `dtype`, `loader_class`, reviewed-code/loader flags, and `allow_disk_offload` with `lane="disk"` where required |

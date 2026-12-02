@@ -16,6 +16,15 @@ import time
 from .adapters import endpoint_parts
 from .common import read_json, safe_relative
 
+# Servers whose command line is parsed by argparse (SGLang and its KTransformers fork), which accepts unambiguous prefixes.
+ARGPARSE_PLATFORMS={'sglang','ktransformers'}
+# Upstream picks OffloaderV1 first whenever --cpu-offload-gb is above 0, so the group-offload options are silently ignored,
+# and nothing guards --enable-paged-experts against it (their combination is undefined upstream).
+SGLANG_NEEDS_NO_OFFLOAD=('--offload-group-size','--offload-num-in-group','--offload-prefetch-step','--offload-mode','--enable-paged-experts')
+# Readiness routes. SGLang answers /v1/models as soon as its HTTP app is up, before its own warmup generation; /ready is 200
+# only once that warmup finished (and a failed warmup ends the server), so a ready SGLang server really can serve.
+READINESS_PATHS={'ollama':'/api/tags','sglang':'/ready'}
+
 SPLIT_GGUF = re.compile(r'^(?P<stem>.+)-(?P<index>\d{5})-of-(?P<total>\d{5})\.gguf$')
 
 
@@ -95,8 +104,10 @@ def launch_spec(config, state, workdir):
               '--cpu-offload-gb',str(launch.get('cpu_offload_gb',32))]
         if config.get('reviewed_model_code'):argv.append('--trust-remote-code')
     elif platform=='sglang':
-        # Upstream SGLang, not the sglang-kt fork below. Its --cpu-offload-gb takes whole gigabytes.
-        offload=launch.get('cpu_offload_gb',32)
+        # Upstream SGLang, not the sglang-kt fork below. A --cpu-offload-gb above 0 selects upstream's OffloaderV1: it parks
+        # that many GiB (value x 1024**3 bytes) of decoder-layer parameters in pinned host memory whether or not the model
+        # fits in VRAM, and copies them to the GPU on every forward. 0, upstream's default, keeps every weight on the GPU.
+        offload=launch.get('cpu_offload_gb',0)
         if isinstance(offload,bool) or not isinstance(offload,int) or offload<0:
             raise ValueError('launch.cpu_offload_gb must be a non-negative integer for SGLang')
         argv=[py,'-m','sglang.launch_server','--model-path',local('model_dir','.'),
@@ -155,9 +166,27 @@ def launch_spec(config, state, workdir):
     protected={'--host','--port','--listen','--bind','--model','--model-path','--model_path','-m',
                '--served-model-name','--alias','--api-key','--api_key','--trust-remote-code','--config','--script',
                '--mcp-config','--before-load','--open','--websearch','--identifier','--context-length','--bind',
-               '--ttl','--lms','--state','--artifact-id','--expected-version','--import-mode','--engine'}
-    if any(v.split('=',1)[0] in protected for v in extra):
+               '--ttl','--lms','--state','--artifact-id','--expected-version','--import-mode','--engine',
+               # Set from launch options of the SGLang and vLLM recipes; a later duplicate would win and break the recorded
+               # configuration (one request at a time, the GPU budget, the offload amount). The last one deletes the checkpoint.
+               '--cpu-offload-gb','--max-running-requests','--mem-fraction-static','--delete-ckpt-after-loading'}
+    names=[v.split('=',1)[0] for v in extra]
+    if any(n in protected for n in names):
         raise ValueError('Extra engine arguments cannot override controlled model, network, or execution options')
+    if platform in ARGPARSE_PLATFORMS:
+        # These servers parse with argparse, which accepts any unambiguous prefix of a long option and lets the last
+        # occurrence win ('--trust-remote' is '--trust-remote-code', '--context-len 32768' replaces the context).
+        flags=[n.replace('_','-') for n in names if n.startswith('--')]
+        controlled={p.replace('_','-') for p in protected if p.startswith('--')}
+        if any(f in controlled or any(p.startswith(f) for p in controlled) for f in flags):
+            raise ValueError('Extra engine arguments cannot override or abbreviate controlled model, network, or execution options')
+        if platform=='sglang':
+            # Upstream SGLang has its own --kt-* options for KTransformers hybrid execution: that is the ktransformers platform.
+            if any(f.startswith('--kt') for f in flags):
+                raise ValueError('SGLang --kt-* options select KTransformers hybrid execution; use the ktransformers platform')
+            if offload>0 and any(c.startswith(f) for f in flags for c in SGLANG_NEEDS_NO_OFFLOAD):
+                raise ValueError('SGLang --offload-* group options and --enable-paged-experts only take effect (or are only '
+                                 'defined) with launch.cpu_offload_gb set to 0')
     argv.extend(extra)
     return {'argv':argv,'cwd':cwd,'env':env,'prepare':commands,'cleanup':cleanup,'port':port}
 
@@ -225,7 +254,7 @@ def managed_backend(config, state, workdir):
             config['backend_pid']=process.pid
             key=os.environ.get(config.get('api_key_env',''))
             wait_port(process,spec['port'],config.get('load_timeout_s',900),
-                      '/api/tags' if config['platform']=='ollama' else '/v1/models',
+                      READINESS_PATHS.get(config['platform'],'/v1/models'),
                       {'Authorization':'Bearer '+key} if key else {})
             for action in spec['prepare']:
                 Path(action['file']).write_text(action['content'],encoding='utf-8')

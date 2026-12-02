@@ -31,7 +31,7 @@ The [model catalog](../../catalog/models.json) has **33 entries**: the original 
 | Telemetry | [psutil documentation][psutil]; [NVIDIA System Management Interface][nvidia-smi] | The harness uses these to sample host and GPU observations. |
 | Model files | [Hugging Face download guide][hf-download]; [model links](#model-links) | Download only the chosen variant at an immutable revision, then hash it with `llm_eval lock`. |
 
-For platform-specific releases, build instructions, and dependencies, use the ten upstream project links in [Scope](#scope) and the project's [platform setup guide](../../docs/PLATFORMS.md). These links are starting points; record the actual versions used for each experiment.
+For platform-specific releases, build instructions, and dependencies, use the eleven upstream project links in [Scope](#scope) and the project's [platform setup guide](../../docs/PLATFORMS.md). These links are starting points; record the actual versions used for each experiment.
 
 ## How the evaluation works
 
