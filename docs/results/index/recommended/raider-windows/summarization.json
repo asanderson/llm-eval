@@ -1,0 +1,82 @@
+{
+  "comparison_unit": "model package within a single publication, workload and named runtime",
+  "jobs": [
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-gemma4-31b",
+      "code_revision": "329dc126510af06807032a66bc858eff2b408ecb",
+      "cohort_digests": [],
+      "config_sha256": "0495cdf645ee0f309b7c857e0225d60215e6690522139a9dcdfdb19fb5660802",
+      "job_id": "summarization-summarization-1-ee57b8111787",
+      "model": "gemma4-31b",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "failed",
+      "suite_sha256": {
+        "all": [
+          "382f44a15dd7f392390c176458d2b2f9e0fa93a8cded91f1a515b6e121d0ec11"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-gemma4-31b-json",
+      "code_revision": "329dc126510af06807032a66bc858eff2b408ecb",
+      "cohort_digests": [],
+      "config_sha256": "685f89f9a5cce3027b9325f023a92fea0974db0af74d5e8561517f55705752ce",
+      "job_id": "summarization-summarization-1-61f3f2e16b4a",
+      "model": "gemma4-31b-json",
+      "observed_output_tokens": [
+        100,
+        130
+      ],
+      "observed_prompt_tokens": [
+        255,
+        293
+      ],
+      "report": "summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "382f44a15dd7f392390c176458d2b2f9e0fa93a8cded91f1a515b6e121d0ec11"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-muse-glimmer-30b",
+      "code_revision": "329dc126510af06807032a66bc858eff2b408ecb",
+      "cohort_digests": [],
+      "config_sha256": "b42cd1e53f5aa3a6db77ab1edbbcbf5a32d65a02d3397e3e8e58e11fba534aad",
+      "job_id": "summarization-summarization-1-08b7edcefd94",
+      "model": "muse-glimmer-30b",
+      "observed_output_tokens": [
+        276,
+        376
+      ],
+      "observed_prompt_tokens": [
+        236,
+        275
+      ],
+      "report": "summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "382f44a15dd7f392390c176458d2b2f9e0fa93a8cded91f1a515b6e121d0ec11"
+        ]
+      }
+    }
+  ],
+  "matched_groups": {},
+  "schema_version": 1
+}
