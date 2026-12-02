@@ -1,0 +1,88 @@
+{
+  "comparison_unit": "model package within a single publication, workload and named runtime",
+  "jobs": [
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-gemma4-31b",
+      "code_revision": "fbe3c87e1a6148f5f64f115afb4b114807cbc9b1",
+      "cohort_digests": [],
+      "config_sha256": "8350a969da61233b696241d8b0bd1ba89ec0b62e3046d1f0913eb8d772c5c34b",
+      "job_id": "categorization-categorization-1-ee57b8111787",
+      "model": "gemma4-31b",
+      "observed_output_tokens": [
+        13,
+        15
+      ],
+      "observed_prompt_tokens": [
+        353,
+        370
+      ],
+      "report": "categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-gemma4-31b-json",
+      "code_revision": "fbe3c87e1a6148f5f64f115afb4b114807cbc9b1",
+      "cohort_digests": [],
+      "config_sha256": "02d3e5717c58249232e9948e8fef3055b990604f34a8b4300ad7d061923275ae",
+      "job_id": "categorization-categorization-1-61f3f2e16b4a",
+      "model": "gemma4-31b-json",
+      "observed_output_tokens": [
+        13,
+        15
+      ],
+      "observed_prompt_tokens": [
+        353,
+        370
+      ],
+      "report": "categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-muse-glimmer-30b",
+      "code_revision": "fbe3c87e1a6148f5f64f115afb4b114807cbc9b1",
+      "cohort_digests": [],
+      "config_sha256": "4b0fbe9fe153cabc00b01836e82363c34d74b7f8cd2283ee6898c61e1b5d2338",
+      "job_id": "categorization-categorization-1-08b7edcefd94",
+      "model": "muse-glimmer-30b",
+      "observed_output_tokens": [
+        75,
+        101
+      ],
+      "observed_prompt_tokens": [
+        355,
+        369
+      ],
+      "report": "categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    }
+  ],
+  "matched_groups": {},
+  "schema_version": 1
+}

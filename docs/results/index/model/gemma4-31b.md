@@ -2,10 +2,11 @@
 
 [Results index](../README.md) · [Executive summary](../../README.md)
 
-10 published result(s). Generated from the published bundles by `llm-eval index-results`; do not edit by hand. Ranges are the lowest and highest category medians of a job. Quality and decision counts are passes over applicable checks.
+11 published result(s). Generated from the published bundles by `llm-eval index-results`; do not edit by hand. Ranges are the lowest and highest category medians of a job. Quality and decision counts are passes over applicable checks.
 
 | Date | Experiment | Hardware | Harness | Model | Case | Output cap | Status | Requests | Errors | Median wall s | Output tok/s | Quality | Decisions | Report |
 |---|---|---|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|
+| [2026-12-02](../date/2026-12-02.md) | [categorization](../experiment/categorization.md) | [raider-windows](../hardware/raider-windows.md) | [ollama](../harness/ollama.md) | [gemma4-31b](../model/gemma4-31b.md) | ollama-gemma4-31b | – | succeeded | 24 | 0 | 0.577–0.644 | 22.5–23.3 | 24/24 | – | [report](../../categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-1/README.md) |
 | [2026-11-22](../date/2026-11-22.md) | [model-offloading](../experiment/model-offloading.md) | [raider-wsl](../hardware/raider-wsl.md) | [lmstudio](../harness/lmstudio.md) | [gemma4-31b](../model/gemma4-31b.md) | gemma4-31b-lmstudio | 2048 | succeeded | 27 | 0 | 46–58 | 2.81–2.82 | 24/27 | – | [report](../../model-offloading/campaign-20261122T030132Z-4cfa054c-offload-model-offloading-1/README.md) |
 | [2026-11-17](../date/2026-11-17.md) | [model-offloading](../experiment/model-offloading.md) | [raider-wsl](../hardware/raider-wsl.md) | [koboldcpp](../harness/koboldcpp.md) | [gemma4-31b](../model/gemma4-31b.md) | gemma4-31b-koboldcpp | 2048 | succeeded | 27 | 0 | 0.809–1.13 | 2.29–2.65 | 21/27 | – | [report](../../model-offloading/campaign-20261117T052908Z-16a250ab-offload-model-offloading-1/README.md) |
 | [2026-11-17](../date/2026-11-17.md) | [model-offloading](../experiment/model-offloading.md) | [raider-wsl](../hardware/raider-wsl.md) | [ollama](../harness/ollama.md) | [gemma4-31b](../model/gemma4-31b.md) | gemma4-31b-ollama | 2048 | succeeded | 27 | 0 | 38.9–53.1 | 3.36 | 24/27 | – | [report](../../model-offloading/campaign-20261117T052908Z-16a250ab-offload-model-offloading-1/README.md) |
