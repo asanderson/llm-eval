@@ -255,7 +255,7 @@ def runtime_probe(root, selection, name, prefix, livebench, py):
         code += 'assert (torch.ones(1,device="cuda")+1).sum().item()==2; torch.cuda.synchronize()\n'
         modules = {'accelerate': ['transformers', 'accelerate', 'sentencepiece'],
                    'airllm': ['airllm', 'transformers', 'accelerate', 'sentencepiece'],
-                   'vllm': ['vllm'], 'ktransformers': ['kt_kernel', 'sglang']}
+                   'vllm': ['vllm'], 'sglang': ['sglang'], 'ktransformers': ['kt_kernel', 'sglang']}
         code += '\n'.join('import ' + m for m in modules[name]) + '\n'
         if name == 'ktransformers': code += 'assert "avx2" in kt_kernel.__cpu_variant__.lower()\n'
     ok, detail = python_probe(backend_py, code)

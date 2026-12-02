@@ -20,7 +20,7 @@ LIST_START, LIST_END = '<!-- results-list:start -->', '<!-- results-list:end -->
 SUMMARY_START, SUMMARY_END = '<!-- summary-recommended:start -->', '<!-- summary-recommended:end -->'
 ORIGINS = 'catalog/model-origins.json'
 PLATFORMS = {'ollama': 'Ollama', 'lmstudio': 'LM Studio', 'koboldcpp': 'KoboldCpp', 'llama.cpp': 'llama.cpp',
-             'ik_llama.cpp': 'ik_llama.cpp', 'ktransformers': 'KTransformers', 'vllm': 'vLLM', 'accelerate': 'Accelerate',
+             'ik_llama.cpp': 'ik_llama.cpp', 'ktransformers': 'KTransformers', 'vllm': 'vLLM', 'sglang': 'SGLang', 'accelerate': 'Accelerate',
              'airllm': 'AirLLM', 'strata': 'Strata'}      # display names, in the order the summary columns take
 LEGACY_LIST_HEADER = '| Experiment | Run time UTC | Status | Synthetic | Results |'
 SKELETON = f"""# Experiment results

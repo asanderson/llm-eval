@@ -7,7 +7,7 @@
 | [Experiments](#experiments) | [Hardware fit](experiments/hardware-fit/README.md) · [Model offloading](experiments/model-offloading/README.md) · [Decision models](experiments/decision-models/README.md) · [Legal models](experiments/legal-models/README.md) ([walkthrough](docs/LEGAL_MODELS_WALKTHROUGH.md)) · [Visual analysis](experiments/visual-analysis/README.md) · [Summarization](experiments/summarization/README.md) · [Categorization](experiments/categorization/README.md) · [Transcription](experiments/transcription/README.md) · [Add a new experiment](docs/NEW_EXPERIMENT.md) |
 | Summary | [Measured results](#measured-results) by hardware, workload and runtime |
 | Models | [Model catalog](docs/MODELS.md) · [Model origins and US models](docs/MODELS.md#model-origins) · [Candidate models from Ollama, Hugging Face and LM Studio](docs/MODEL_CANDIDATES.md) · [LiveBench integration](docs/LIVEBENCH.md) · [Nightly model discovery](docs/MODEL_DISCOVERY.md) · catalogs: [models](catalog/models.json), [artifact pins](catalog/model-artifacts.json), [origins](catalog/model-origins.json) |
-| Model platforms | [Setup and compatibility of every platform](docs/PLATFORMS.md): [Ollama](docs/PLATFORMS.md#ollama) · [LM Studio](docs/PLATFORMS.md#lm-studio) · [KoboldCpp](docs/PLATFORMS.md#koboldcpp) · [llama.cpp and ik_llama.cpp](docs/PLATFORMS.md#llamacpp-and-ik_llamacpp) · [KTransformers](docs/PLATFORMS.md#ktransformers) · [vLLM](docs/PLATFORMS.md#vllm) · [Hugging Face Accelerate](docs/PLATFORMS.md#hugging-face-accelerate) · [AirLLM](docs/PLATFORMS.md#airllm) · [Strata](docs/PLATFORMS.md#strata) |
+| Model platforms | [Setup and compatibility of every platform](docs/PLATFORMS.md): [Ollama](docs/PLATFORMS.md#ollama) · [LM Studio](docs/PLATFORMS.md#lm-studio) · [KoboldCpp](docs/PLATFORMS.md#koboldcpp) · [llama.cpp and ik_llama.cpp](docs/PLATFORMS.md#llamacpp-and-ik_llamacpp) · [KTransformers](docs/PLATFORMS.md#ktransformers) · [vLLM](docs/PLATFORMS.md#vllm) · [SGLang](docs/PLATFORMS.md#sglang) · [Hugging Face Accelerate](docs/PLATFORMS.md#hugging-face-accelerate) · [AirLLM](docs/PLATFORMS.md#airllm) · [Strata](docs/PLATFORMS.md#strata) |
 | Hardware configurations | [Hardware configurations](docs/HARDWARE.md): [raider-windows](docs/HARDWARE.md#raider-windows) · [raider-wsl](docs/HARDWARE.md#raider-wsl) · [raider-ubuntu](docs/HARDWARE.md#raider-ubuntu) |
 | [Running experiments](#start-here) | [Readiness checker](docs/READINESS.md) · [Campaigns, inventories, SSH and recovery](docs/CAMPAIGNS.md) · walkthroughs for [native Windows 11](docs/WINDOWS_RAIDER_WALKTHROUGH.md), [WSL2 / Ubuntu 26.04](docs/WSL_RAIDER_WALKTHROUGH.md) and [native Ubuntu 26.04](docs/UBUNTU_RAIDER_WALKTHROUGH.md) · [Original platform workflows](docs/WORKFLOWS.md) |
 | Results | [Experiment results](docs/results/README.md) · [Results index](docs/results/index/README.md) · [Setup evidence](docs/results/index/recommended/README.md) · [Report generation and results pull requests](docs/RESULTS.md) |
@@ -45,6 +45,7 @@ Jump to [raider-windows](#runs-raider-windows) · [raider-wsl](#runs-raider-wsl)
 | Experiment and hardware | Evidence available | Read the runs |
 |---|---|---|
 | [summarization · raider-windows](#runs-raider-windows-summarization) | 3 jobs (1 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/summarization.md) |
+| [visual-analysis · raider-windows](#runs-raider-windows-visual-analysis) | 2 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/visual-analysis.md) |
 | [hardware-fit · raider-wsl](#runs-raider-wsl-hardware-fit) | 11 model runs, 2 projections (1 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/hardware-fit.md) |
 | [decision-models · raider-wsl](#runs-raider-wsl-decision-models) | 22 model runs | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/decision-models.md) |
 | [model-offloading · raider-wsl](#runs-raider-wsl-model-offloading) | 54 model runs (2 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/model-offloading.md) |
@@ -62,7 +63,7 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 #### raider-windows
 
-117 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
+119 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
 
 <a id="runs-raider-windows-decision-models"></a>
 
@@ -216,6 +217,17 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 | muse-glimmer-30b | Ollama | evaluate | succeeded | 4 tasks × 3 measured attempts | 12/12 | 3/12 | 5.49 | [2026-12-02T04:07:47.388328+00:00 · summarization-summarization-1-08b7edcefd94](docs/results/summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md) |
 
 [Run settings and experiment details](docs/results/index/recommended/raider-windows/summarization.md).
+
+<a id="runs-raider-windows-visual-analysis"></a>
+
+##### visual-analysis
+
+| Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
+|---|---|---|---|---|---|---|---|---|
+| gemma4-31b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 10/10 | 0.181 | [2026-12-02T03:53:32.567934+00:00 · visualanalysis-visual-analysis-1-ee57b8111787](docs/results/visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
+| muse-glimmer-30b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 10/10 | 3.13 | [2026-12-02T03:53:32.567934+00:00 · visualanalysis-visual-analysis-1-08b7edcefd94](docs/results/visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
+
+[Run settings and experiment details](docs/results/index/recommended/raider-windows/visual-analysis.md).
 
 <a id="runs-raider-wsl"></a>
 

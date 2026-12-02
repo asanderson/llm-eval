@@ -17,6 +17,7 @@ Jump to [raider-windows](#runs-raider-windows) · [raider-wsl](#runs-raider-wsl)
 | Experiment and hardware | Evidence available | Read the runs |
 |---|---|---|
 | [summarization · raider-windows](#runs-raider-windows-summarization) | 3 jobs (1 failed) | [Evidence and reproduction](index/recommended/raider-windows/summarization.md) |
+| [visual-analysis · raider-windows](#runs-raider-windows-visual-analysis) | 2 jobs | [Evidence and reproduction](index/recommended/raider-windows/visual-analysis.md) |
 | [hardware-fit · raider-wsl](#runs-raider-wsl-hardware-fit) | 11 model runs, 2 projections (1 failed) | [Evidence and reproduction](index/recommended/raider-wsl/hardware-fit.md) |
 | [decision-models · raider-wsl](#runs-raider-wsl-decision-models) | 22 model runs | [Evidence and reproduction](index/recommended/raider-wsl/decision-models.md) |
 | [model-offloading · raider-wsl](#runs-raider-wsl-model-offloading) | 54 model runs (2 failed) | [Evidence and reproduction](index/recommended/raider-wsl/model-offloading.md) |
@@ -34,7 +35,7 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 #### raider-windows
 
-117 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
+119 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
 
 <a id="runs-raider-windows-decision-models"></a>
 
@@ -188,6 +189,17 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 | muse-glimmer-30b | Ollama | evaluate | succeeded | 4 tasks × 3 measured attempts | 12/12 | 3/12 | 5.49 | [2026-12-02T04:07:47.388328+00:00 · summarization-summarization-1-08b7edcefd94](summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md) |
 
 [Run settings and experiment details](index/recommended/raider-windows/summarization.md).
+
+<a id="runs-raider-windows-visual-analysis"></a>
+
+##### visual-analysis
+
+| Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
+|---|---|---|---|---|---|---|---|---|
+| gemma4-31b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 10/10 | 0.181 | [2026-12-02T03:53:32.567934+00:00 · visualanalysis-visual-analysis-1-ee57b8111787](visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
+| muse-glimmer-30b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 10/10 | 3.13 | [2026-12-02T03:53:32.567934+00:00 · visualanalysis-visual-analysis-1-08b7edcefd94](visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
+
+[Run settings and experiment details](index/recommended/raider-windows/visual-analysis.md).
 
 <a id="runs-raider-wsl"></a>
 
@@ -355,6 +367,9 @@ MSI Raider 18 HX AI A2XWJG, Intel Core Ultra 9 285HX, NVIDIA RTX 5090 Laptop (24
 <!-- summarization-windows-2026-12-02-bullet:start -->
 - **Summarization on Windows of 2026-12-02** ([table and notes](#summarization-on-windows-of-2026-12-02)). The [summarization experiment](../../experiments/summarization/README.md) was measured for the first time, on its four original fixture sources (a meeting, an incident timeline, a technical lesson and a corrected decision). `muse-glimmer-30b` returns valid, cited summaries for all four: 18 of 22 annotated key facts, ROUGE-L F1 0.61, and one task of four passes every proxy check. `gemma4-31b` returns none that the experiment accepts, because it wraps every answer in Markdown fences: all 16 requests are invalid, so the report is incomplete. With Ollama's `format=json` as a second controlled setting it returns valid summaries with 15 of 22 key facts and ROUGE-L F1 0.57, and no task passes every proxy check. Proxy scores are not factuality, and human review is pending for every task.
 <!-- summarization-windows-2026-12-02-bullet:end -->
+<!-- visual-analysis-windows-2026-12-02-bullet:start -->
+- **Visual analysis on Windows of 2026-12-02** ([table and notes](#visual-analysis-on-windows-of-2026-12-02)). The [visual analysis experiment](../../experiments/visual-analysis/README.md) was measured for the first time, on its five original fixture tasks (counting, spatial relations, a bar chart, OCR and a three-frame sequence). `gemma4:31b` and `muse-glimmer:30b`, both at Q4_K_M and entirely on the GPU through Ollama 0.40.19, answer all five exactly: 5 of 5 tasks, 14 of 14 fields, valid format every time. Gemma 4 31B takes a median 0.80 s per request and Muse Glimmer 30B 3.64 s, because Muse's backend counts 102 to 206 completion tokens for answers that Gemma writes in 17 to 34. The fixtures are at ceiling for both models, so they do not rank them.
+<!-- visual-analysis-windows-2026-12-02-bullet:end -->
 <!-- rerun-2026-11-15-bullet:start -->
 - **Rerun of 2026-11-15** ([table and notes](#rerun-of-2026-11-15)). All seventeen models of the matrix were measured again, the five slow ones on 2026-11-15 to 2026-11-16. 44 of 49 model and harness pairs with a succeeded run in both measurements pass the same number of checks; the others are `laguna-xs21` on LM Studio, `qwen35-35b-moe` on LM Studio, `deepseek-r1-32b` on LM Studio, `deepseek-r1-70b` on LM Studio, `nemotron-super-49b` on LM Studio. Median wall time per request differs by 2.2 % and median output rate by 1.8 %.
 <!-- rerun-2026-11-15-bullet:end -->
@@ -432,6 +447,32 @@ What to keep in mind:
 - **Not run.** The LM Studio slot of the examples (no LM Studio model files were installed), Inkling 2 Mini (not installed, and Ollama 0.40.17 could not load it), WSL2 and native Ubuntu. A first run of this campaign, with two cases and no `gemma4-31b-json`, gave the same Gemma and Muse outcomes (16 of 16 invalid, 16 of 16 valid); it was superseded by this one and stays local.
 
 <!-- summarization-windows-2026-12-02:end -->
+
+<!-- visual-analysis-windows-2026-12-02:start -->
+
+### Visual analysis on Windows of 2026-12-02
+
+On 2026-12-02 (UTC) the [visual analysis experiment](../../experiments/visual-analysis/README.md) ran on `raider-windows` with real models for the first time, on code revision `329dc12`. One [report](visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) holds two jobs. The workload `original-visual-smoke-v1` has five tasks over seven frozen images: count red circles and blue squares, give two relative positions, read three bar values and the largest, read an order card, and follow a circle across a line in three timestamped frames. Each task has one warm-up and two measured requests, so each job has ten measured requests, with a context of 8,192 tokens and at most 256 output tokens. Both models are vision-capable models of the user's own Ollama library, so nothing was downloaded. The [model origins](../MODELS.md#model-origins) list both as US models. Medians and percentiles use linear interpolation, as the report does.
+
+| Model | Developer | US model | File in the store | Layers on the GPU | Exact tasks | Fields | Valid format | Request, s: median / p95 | First output, s: median / p95 | Backend decode, tokens/s (median) | Completion tokens per answer |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `gemma4-31b` | Google | yes | 18.50 GiB, Q4_K_M | 61 of 61 | 5/5 | 14/14 | 5/5 | 0.80 / 1.31 | 0.18 / 0.30 | 34.6 | 17 to 34 |
+| `muse-glimmer-30b` | Meta | yes | 15.61 GiB, Q4_K_M, plus a 1.30 GiB projector | 53 of 53 | 5/5 | 14/14 | 5/5 | 3.64 / 5.42 | 3.13 / 4.70 | 38.9 | 102 to 206 |
+
+Median request time by task, in seconds, Gemma 4 31B against Muse Glimmer 30B: counting 0.65 against 3.46, spatial 0.80 against 4.78, chart 0.90 against 3.64, OCR 0.67 against 2.71, sequence 1.31 against 5.42. With two measured requests per task, a task's median is the mean of the two.
+
+What to keep in mind:
+
+- **Both models answer every task exactly, so this suite does not separate them.** Five tasks, two measured answers each, 14 of 14 fields in each job's first answers and 28 of 28 across all ten measured requests, and no failed request, invalid format or missing task. The images are original geometric scenes meant to check the harness. A held-out suite of real images is needed before the result says anything about vision quality.
+- **The latency gap is generated tokens, not the images.** Prompts are of similar size (173 to 384 tokens for Gemma, 229 to 531 for Muse, images included), and decode time (completion tokens divided by the backend's decode rate) is 96 to 98 % of Muse's request time and 72 to 81 % of Gemma's. But Muse's backend counts 102 to 206 completion tokens for answers that Gemma writes in 17 to 34. At Muse's decode rate only 10 to 28 tokens fit between its first visible output and the end of the request, so the rest were generated before the answer began, which is why the first output arrives at 3.1 s of a 3.6 s request. All 30 requests are graded exact, but the output text is not in the bundle, and `reasoning_chars` (0 everywhere) counts only a separate thinking stream, so it shows nothing here. The pattern is consistent with a hidden phase that `think: false` does not switch off for this model; the cause was not checked. For Muse the first-output time is therefore not a time to first token.
+- **Thinking is a controlled setting.** Both cases send `think: false` in `request_options`. With Ollama's default, a probe of `gemma4:31b` on a text classification prompt, which is not part of these measurements, spent all 128 output tokens on thinking and returned empty content. These cases cap the output at 256 tokens and Muse already uses 102 to 206 of them with thinking off, so thinking was switched off rather than the budget raised. A run with thinking on needs a larger budget and is a different case.
+- **The first request of each job loads the model.** Its warm-up took 11.8 s for Gemma 4 31B (10.0 s of load) and 20.9 s for Muse Glimmer 30B (17.0 s). Warm-ups are excluded from every figure above. The two loads are not comparable: Gemma's file was still in the page cache from the preload, while the system's disk read counter rose by 17.2 GiB during the Muse job against 0.6 GiB during the Gemma job.
+- **Placement and memory.** A preload at the job's context of 8,192 tokens put all 61 (Gemma) and 53 (Muse) layers on the GPU, and Ollama reported 18.9 GiB and 15.6 GiB resident, all of it in VRAM; the server log also lists a 1,102 MiB (Gemma) and a 721 MiB (Muse) CUDA host buffer. The preload is not in the raw records, which see placement only through device-wide GPU memory. During the jobs at least 41.8 GiB of RAM stayed available and the page file use stayed flat (0.70 to 0.72 GiB). The swap-in and swap-out counters read 0 in every sample, but psutil reports them as 0 on Windows, so they show nothing about paging. The sampled GPU memory peaked at 22,926 MiB during the Gemma job and 19,204 MiB during the Muse job, on top of a baseline of 1,479 MiB (about 1.4 GiB) in use by other programs; the Muse job's first sample (22,926 MiB) still saw the Gemma model, which Ollama evicts when the next one loads, so it is left out of that peak. The server process tree held at most 4.2 GiB of RAM (1.8 GiB in the Muse job). GPU power peaked at 130 and 140 W, above the 34 to 63 W of the CPU-split runs above, as every layer ran on the GPU here.
+- **Provenance is declared, not attested.** `gemma4:31b` is the Ollama library manifest `sha256:6316f0629137…` with a model layer of 19,868,969,920 bytes (SHA256 `280af6832eca23cb…`) whose vision tower is inside the GGUF. `muse-glimmer:30b` is the manifest `sha256:de878ce33ad8…` with a model layer of 16,756,681,056 bytes (SHA256 `71b5c9c9abbc2a9e…`) and a separate projector layer of 1,400,328,928 bytes (SHA256 `f48b452316f9b213…`). The byte counts come from the manifests; the bundle records the digests. Ollama renders both with built-in renderers, so the recorded template hash covers only the `{{ .Prompt }}` string it reports, not the renderer's behavior; the cases say so. The files are the user's own installs, shared with a second Ollama server read-only.
+- **Conditions.** Windows 11 Pro 10.0.26300, BIOS E1824IMS.318, NVIDIA driver 610.74, 63.4 GiB of RAM, AC power with the Balanced plan (never sleeps on AC), 2 TB Phison NVMe. The MSI Center profile and the MUX mode were not observed in this session. The measurements ran on a separate Ollama 0.40.19 server on port 11435 (`OLLAMA_NUM_PARALLEL=1`, `OLLAMA_MAX_LOADED_MODELS=1`, `OLLAMA_NO_CLOUD=1`, `OLLAMA_NOPRUNE=1`). The user's VMware virtual machine was suspended and the Workstation window closed before the run. Teams and the consumer Ollama tray app (idle, no model loaded) were running, as were a Brave browser, Proton VPN, and the ChatGPT and Claude desktop apps; the Windows campaigns above had Teams closed, and the tray app too except on 2026-11-11.
+- **Not run.** The examples' LM Studio slot (no LM Studio model files were installed), Inkling 2 Mini (not installed, and Ollama 0.40.17 could not load it), WSL2 and native Ubuntu. Run the experiment on those to compare harnesses and operating systems.
+
+<!-- visual-analysis-windows-2026-12-02:end -->
 
 <!-- hardware-fit-wsl-2026-11-24:start -->
 
@@ -909,11 +950,11 @@ The four legal benchmark runs that ran on the Windows host on 2026-11-15 ran aga
 
 | Category | Indexes (results) |
 |---|---|
-| Hardware configuration | [raider-ubuntu](index/hardware/raider-ubuntu.md) (1) · [raider-windows](index/hardware/raider-windows.md) (117) · [raider-wsl](index/hardware/raider-wsl.md) (93) |
-| Experiment | [decision-models](index/experiment/decision-models.md) (27) · [hardware-fit](index/experiment/hardware-fit.md) (13) · [legal-models](index/experiment/legal-models.md) (8) · [model-offloading](index/experiment/model-offloading.md) (160) · [summarization](index/experiment/summarization.md) (3) |
-| Harness | [category](index/harness/category.md) (1) · [fixture](index/harness/fixture.md) (2) · [koboldcpp](index/harness/koboldcpp.md) (55) · [lmstudio](index/harness/lmstudio.md) (54) · [ollama](index/harness/ollama.md) (97) · [projection](index/harness/projection.md) (2) |
-| Model | [category](index/model/category.md) (1) · [deepseek-r1-32b](index/model/deepseek-r1-32b.md) (12) · [deepseek-r1-70b](index/model/deepseek-r1-70b.md) (9) · [fixture](index/model/fixture.md) (2) · [gemma3-27b](index/model/gemma3-27b.md) (9) · [gemma4-26b-moe](index/model/gemma4-26b-moe.md) (11) · [gemma4-31b](index/model/gemma4-31b.md) (11) · [gemma4-31b-json](index/model/gemma4-31b-json.md) (1) · [inkling2-mini-26b-iq4_nl](index/model/inkling2-mini-26b-iq4_nl.md) (3) · [kimi-dev-72b](index/model/kimi-dev-72b.md) (10) · [kimi-linear-48b](index/model/kimi-linear-48b.md) (9) · [laguna-xs21](index/model/laguna-xs21.md) (9) · [llama3-70b](index/model/llama3-70b.md) (9) · [llama31-70b](index/model/llama31-70b.md) (9) · [llama33-70b](index/model/llama33-70b.md) (9) · [llm-eval-clef-flash:locked](index/model/llm-eval-clef-flash-locked.md) (2) · [llm-eval-clef:locked](index/model/llm-eval-clef-locked.md) (2) · [llm-eval-d1-omni:locked](index/model/llm-eval-d1-omni-locked.md) (2) · [llm-eval-d1:locked](index/model/llm-eval-d1-locked.md) (2) · [llm-eval-kimi-linear-48b:locked](index/model/llm-eval-kimi-linear-48b-locked.md) (6) · [llm-eval-laya:locked](index/model/llm-eval-laya-locked.md) (2) · [llm-eval-nimble-v3:locked](index/model/llm-eval-nimble-v3-locked.md) (2) · [llm-eval-nimble:locked](index/model/llm-eval-nimble-locked.md) (5) · [llm-eval-pplx-decider:locked](index/model/llm-eval-pplx-decider-locked.md) (2) · [llm-eval-tev1-0.8b:locked](index/model/llm-eval-tev1-0.8b-locked.md) (2) · [llm-eval-tev1:locked](index/model/llm-eval-tev1-locked.md) (5) · [measured-models-gguf](index/model/measured-models-gguf.md) (1) · [measured-models-gguf-as-found](index/model/measured-models-gguf-as-found.md) (1) · [mistral-small31](index/model/mistral-small31.md) (9) · [muse-glimmer-30b](index/model/muse-glimmer-30b.md) (1) · [muse-glimmer-30b-kquant-17gb-q4_k_m](index/model/muse-glimmer-30b-kquant-17gb-q4_k_m.md) (3) · [nemotron-nano-30b](index/model/nemotron-nano-30b.md) (9) · [nemotron-super-49b](index/model/nemotron-super-49b.md) (9) · [phi4-reasoning-plus](index/model/phi4-reasoning-plus.md) (9) · [qwen35-35b-moe](index/model/qwen35-35b-moe.md) (9) · [qwen38-27b](index/model/qwen38-27b.md) (9) · [qwen38-27b-ud-q4_k_xl](index/model/qwen38-27b-ud-q4_k_xl.md) (5) |
-| Date (UTC) | [2026-12-02](index/date/2026-12-02.md) (3) · [2026-11-24](index/date/2026-11-24.md) (28) · [2026-11-23](index/date/2026-11-23.md) (6) · [2026-11-22](index/date/2026-11-22.md) (17) · [2026-11-18](index/date/2026-11-18.md) (12) · [2026-11-17](index/date/2026-11-17.md) (30) · [2026-11-16](index/date/2026-11-16.md) (12) · [2026-11-15](index/date/2026-11-15.md) (45) · [2026-11-11](index/date/2026-11-11.md) (3) · [2026-11-10](index/date/2026-11-10.md) (30) · [2026-11-09](index/date/2026-11-09.md) (19) · [2026-11-08](index/date/2026-11-08.md) (6) |
+| Hardware configuration | [raider-ubuntu](index/hardware/raider-ubuntu.md) (1) · [raider-windows](index/hardware/raider-windows.md) (119) · [raider-wsl](index/hardware/raider-wsl.md) (93) |
+| Experiment | [decision-models](index/experiment/decision-models.md) (27) · [hardware-fit](index/experiment/hardware-fit.md) (13) · [legal-models](index/experiment/legal-models.md) (8) · [model-offloading](index/experiment/model-offloading.md) (160) · [summarization](index/experiment/summarization.md) (3) · [visual-analysis](index/experiment/visual-analysis.md) (2) |
+| Harness | [category](index/harness/category.md) (1) · [fixture](index/harness/fixture.md) (2) · [koboldcpp](index/harness/koboldcpp.md) (55) · [lmstudio](index/harness/lmstudio.md) (54) · [ollama](index/harness/ollama.md) (99) · [projection](index/harness/projection.md) (2) |
+| Model | [category](index/model/category.md) (1) · [deepseek-r1-32b](index/model/deepseek-r1-32b.md) (12) · [deepseek-r1-70b](index/model/deepseek-r1-70b.md) (9) · [fixture](index/model/fixture.md) (2) · [gemma3-27b](index/model/gemma3-27b.md) (9) · [gemma4-26b-moe](index/model/gemma4-26b-moe.md) (11) · [gemma4-31b](index/model/gemma4-31b.md) (12) · [gemma4-31b-json](index/model/gemma4-31b-json.md) (1) · [inkling2-mini-26b-iq4_nl](index/model/inkling2-mini-26b-iq4_nl.md) (3) · [kimi-dev-72b](index/model/kimi-dev-72b.md) (10) · [kimi-linear-48b](index/model/kimi-linear-48b.md) (9) · [laguna-xs21](index/model/laguna-xs21.md) (9) · [llama3-70b](index/model/llama3-70b.md) (9) · [llama31-70b](index/model/llama31-70b.md) (9) · [llama33-70b](index/model/llama33-70b.md) (9) · [llm-eval-clef-flash:locked](index/model/llm-eval-clef-flash-locked.md) (2) · [llm-eval-clef:locked](index/model/llm-eval-clef-locked.md) (2) · [llm-eval-d1-omni:locked](index/model/llm-eval-d1-omni-locked.md) (2) · [llm-eval-d1:locked](index/model/llm-eval-d1-locked.md) (2) · [llm-eval-kimi-linear-48b:locked](index/model/llm-eval-kimi-linear-48b-locked.md) (6) · [llm-eval-laya:locked](index/model/llm-eval-laya-locked.md) (2) · [llm-eval-nimble-v3:locked](index/model/llm-eval-nimble-v3-locked.md) (2) · [llm-eval-nimble:locked](index/model/llm-eval-nimble-locked.md) (5) · [llm-eval-pplx-decider:locked](index/model/llm-eval-pplx-decider-locked.md) (2) · [llm-eval-tev1-0.8b:locked](index/model/llm-eval-tev1-0.8b-locked.md) (2) · [llm-eval-tev1:locked](index/model/llm-eval-tev1-locked.md) (5) · [measured-models-gguf](index/model/measured-models-gguf.md) (1) · [measured-models-gguf-as-found](index/model/measured-models-gguf-as-found.md) (1) · [mistral-small31](index/model/mistral-small31.md) (9) · [muse-glimmer-30b](index/model/muse-glimmer-30b.md) (2) · [muse-glimmer-30b-kquant-17gb-q4_k_m](index/model/muse-glimmer-30b-kquant-17gb-q4_k_m.md) (3) · [nemotron-nano-30b](index/model/nemotron-nano-30b.md) (9) · [nemotron-super-49b](index/model/nemotron-super-49b.md) (9) · [phi4-reasoning-plus](index/model/phi4-reasoning-plus.md) (9) · [qwen35-35b-moe](index/model/qwen35-35b-moe.md) (9) · [qwen38-27b](index/model/qwen38-27b.md) (9) · [qwen38-27b-ud-q4_k_xl](index/model/qwen38-27b-ud-q4_k_xl.md) (5) |
+| Date (UTC) | [2026-12-02](index/date/2026-12-02.md) (5) · [2026-11-24](index/date/2026-11-24.md) (28) · [2026-11-23](index/date/2026-11-23.md) (6) · [2026-11-22](index/date/2026-11-22.md) (17) · [2026-11-18](index/date/2026-11-18.md) (12) · [2026-11-17](index/date/2026-11-17.md) (30) · [2026-11-16](index/date/2026-11-16.md) (12) · [2026-11-15](index/date/2026-11-15.md) (45) · [2026-11-11](index/date/2026-11-11.md) (3) · [2026-11-10](index/date/2026-11-10.md) (30) · [2026-11-09](index/date/2026-11-09.md) (19) · [2026-11-08](index/date/2026-11-08.md) (6) |
 
 ### summarization: models by harness
 
@@ -924,6 +965,15 @@ Each cell links to the report of every published run of that model on that harne
 | [gemma4-31b](index/model/gemma4-31b.md) | [2026-12-02 raider-windows failed](summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md) |
 | [gemma4-31b-json](index/model/gemma4-31b-json.md) | [2026-12-02 raider-windows](summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md) |
 | [muse-glimmer-30b](index/model/muse-glimmer-30b.md) | [2026-12-02 raider-windows](summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md) |
+
+### visual-analysis: models by harness
+
+Each cell links to the report of every published run of that model on that harness, newest first. Models are ordered by their newest run.
+
+| Model | [ollama](index/harness/ollama.md) |
+|---|---|
+| [gemma4-31b](index/model/gemma4-31b.md) | [2026-12-02 raider-windows](visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
+| [muse-glimmer-30b](index/model/muse-glimmer-30b.md) | [2026-12-02 raider-windows](visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
 
 ### hardware-fit: models by harness
 
@@ -1975,6 +2025,7 @@ Hardware configuration `raider-windows`, GPU offload ratio 0.308. The layer coun
 | Experiment | Publication time UTC | Status | Synthetic flag or execution kinds | Results |
 |---|---|---|---|---|
 | summarization | 2026-12-02T04:07:47.388328+00:00 | incomplete | False | [Report](summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md) |
+| visual-analysis | 2026-12-02T03:53:32.567934+00:00 | complete | False | [Report](visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
 | hardware-fit | 2026-11-24T23:22:44.997235+00:00 | complete | False | [Report](hardware-fit/campaign-20261124T232244Z-86c68e03-fit-hardware-fit-1/README.md) |
 | hardware-fit | 2026-11-24T23:08:11.066043+00:00 | incomplete | False | [Report](hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/README.md) |
 | hardware-fit | 2026-11-24T22:52:10.518917+00:00 | complete | False | [Report](hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1/README.md) |
