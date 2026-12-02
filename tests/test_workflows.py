@@ -381,6 +381,30 @@ class LaunchTests(unittest.TestCase):
                 with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, 'override'):
                     launch_spec(c, state, tmp)
 
+    def test_sglang_launch_uses_upstream_flags_and_whole_gigabyte_offload(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            c, state = self.config(tmp, 'sglang')
+            c['launch'] = {'model_dir': '.', 'cpu_offload_gb': 24}
+            argv = launch_spec(c, state, tmp)['argv']
+            self.assertEqual(argv[:3], ['python', '-m', 'sglang.launch_server'])
+            self.assertEqual(argv[argv.index('--model-path') + 1], str(Path(tmp).resolve()))
+            for flag, value in [('--served-model-name', 'local-model'), ('--host', '127.0.0.1'), ('--port', '8110'),
+                                ('--context-length', '8192'), ('--max-running-requests', '1'), ('--cpu-offload-gb', '24')]:
+                self.assertEqual(argv[argv.index(flag) + 1], value, flag)
+            self.assertTrue(0 < float(argv[argv.index('--mem-fraction-static') + 1]) < 1)
+            # The KTransformers fork's flags and unreviewed model code stay out of the upstream recipe.
+            self.assertFalse([a for a in argv if a.startswith('--kt-')])
+            self.assertNotIn('--trust-remote-code', argv)
+            c['reviewed_model_code'] = True
+            self.assertIn('--trust-remote-code', launch_spec(c, state, tmp)['argv'])
+            for bad in (1.5, -1, True, '8'):
+                c['launch']['cpu_offload_gb'] = bad
+                with self.subTest(cpu_offload_gb=bad), self.assertRaisesRegex(ValueError, 'non-negative integer'):
+                    launch_spec(c, state, tmp)
+            c['launch'] = {'model_dir': '.', 'extra_args': ['--model-path=/elsewhere']}
+            with self.assertRaisesRegex(ValueError, 'override'):
+                launch_spec(c, state, tmp)
+
     def test_readiness_checks_http_and_passes_auth(self):
         process = Mock()
         process.poll.return_value = None

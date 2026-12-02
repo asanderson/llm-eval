@@ -8,7 +8,7 @@ A reproducible lab for evaluating **local LLMs larger than GPU VRAM** across inf
 
 ## Scope
 
-Ten platforms: **[llama.cpp][llama-cpp], [ik_llama.cpp][ik-llama], [KTransformers][ktransformers], [Ollama][ollama], [KoboldCpp][koboldcpp], [Hugging Face Accelerate][accelerate], [AirLLM][airllm], [vLLM][vllm], [Strata][strata], and [LM Studio][lmstudio]** (free closed-source app driven through its MIT `lms` CLI).
+Eleven platforms: **[llama.cpp][llama-cpp], [ik_llama.cpp][ik-llama], [KTransformers][ktransformers], [Ollama][ollama], [KoboldCpp][koboldcpp], [Hugging Face Accelerate][accelerate], [AirLLM][airllm], [vLLM][vllm], [SGLang][sglang], [Strata][strata], and [LM Studio][lmstudio]** (free closed-source app driven through its MIT `lms` CLI).
 
 Three environments: **[native Ubuntu 26.04][ubuntu-download]**, **[native Windows 11 Pro][windows-download]**, and **[Windows 11 Pro][windows-download] + [WSL2][wsl-install] + [Ubuntu 26.04][ubuntu-download]**. Native Windows means no WSL, Linux container, or compatibility layer. WSL measurements remain a separate environment even though their user space is Ubuntu.
 
@@ -39,7 +39,7 @@ The harness validates a selected experiment, runs its workload, and records meas
 
 ![Evaluation workflow: validate an experiment, run requests, collect metrics and telemetry, and generate reports.](../../diagrams/evaluation-workflow.png)
 
-HTTP adapters cover [llama.cpp][llama-cpp], [ik_llama.cpp][ik-llama], [KTransformers][ktransformers], [Ollama][ollama], [KoboldCpp][koboldcpp], [vLLM][vllm], [Strata][strata], and [LM Studio][lmstudio]. Python workers cover [Accelerate][accelerate] and [AirLLM][airllm]. Reports exclude warmups and, by default, synthetic runs. Streaming timing and token accounting depend on what the backend actually exposes; see the [methodology](../../docs/METHODOLOGY.md).
+HTTP adapters cover [llama.cpp][llama-cpp], [ik_llama.cpp][ik-llama], [KTransformers][ktransformers], [Ollama][ollama], [KoboldCpp][koboldcpp], [vLLM][vllm], [SGLang][sglang], [Strata][strata], and [LM Studio][lmstudio]. Python workers cover [Accelerate][accelerate] and [AirLLM][airllm]. Reports exclude warmups and, by default, synthetic runs. Streaming timing and token accounting depend on what the backend actually exposes; see the [methodology](../../docs/METHODOLOGY.md).
 
 ### How models can exceed GPU VRAM
 
@@ -116,7 +116,7 @@ python scripts/run.py --non-interactive --config configs/local/deepseek-32b.json
   --context 8192 --max-tokens 512 --threads 16 --gpu-layers 20
 ```
 
-Remove `--dry-run` from setup to install. The run example requires prepared and hashed weights plus a completed config. [WORKFLOWS.md](../../docs/WORKFLOWS.md) links all **60 setup/run wrappers**, documents the three OS paths, optional downloads, platform-specific fields, multi-model runs and CLI flags. Native Windows KTransformers/vLLM wrappers report unsupported; model-specific conversions and compatibility checks remain explicit.
+Remove `--dry-run` from setup to install. The run example requires prepared and hashed weights plus a completed config. [WORKFLOWS.md](../../docs/WORKFLOWS.md) links all **66 setup/run wrappers**, documents the three OS paths, optional downloads, platform-specific fields, multi-model runs and CLI flags. Native Windows KTransformers/vLLM/SGLang wrappers report unsupported; model-specific conversions and compatibility checks remain explicit.
 
 ## LiveBench categories
 
@@ -140,7 +140,7 @@ The leaderboard review adds **[DeepSeek R1 Distill 32B][model-deepseek-r1-32b] (
 
 | Capability | Implementation |
 |---|---|
-| Platform adapters | OpenAI-compatible SSE for [llama.cpp][llama-cpp], [ik_llama.cpp][ik-llama], [KTransformers][ktransformers], [KoboldCpp][koboldcpp], [vLLM][vllm], [Strata][strata], [LM Studio][lmstudio]; native [Ollama][ollama] NDJSON; isolated Python workers for [Accelerate][accelerate] and [AirLLM][airllm] |
+| Platform adapters | OpenAI-compatible SSE for [llama.cpp][llama-cpp], [ik_llama.cpp][ik-llama], [KTransformers][ktransformers], [KoboldCpp][koboldcpp], [vLLM][vllm], [SGLang][sglang], [Strata][strata], [LM Studio][lmstudio]; native [Ollama][ollama] NDJSON; isolated Python workers for [Accelerate][accelerate] and [AirLLM][airllm] |
 | Latency | Full request time; first streamed output and first visible text separately; worker generation time and client wall time separately |
 | Throughput | Backend-reported token counts; whole-request output tokens/s; backend prefill/decode rates only when explicitly reported |
 | Memory and device telemetry | Optional [psutil][psutil] system RAM/swap/process-tree RSS; [NVIDIA CLI][nvidia-smi] memory, utilization, power, temperature, clocks; missing data remain unknown |
@@ -253,6 +253,7 @@ The project's existing [MIT license](../../LICENSE) is preserved. Backend and mo
 [accelerate]: https://github.com/huggingface/accelerate
 [airllm]: https://github.com/lyogavin/airllm
 [vllm]: https://github.com/vllm-project/vllm
+[sglang]: https://github.com/sgl-project/sglang
 [strata]: https://github.com/Niko1221/Strata
 [lmstudio]: https://lmstudio.ai/
 [model-nemotron-nano-30b]: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16

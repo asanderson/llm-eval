@@ -94,6 +94,17 @@ def launch_spec(config, state, workdir):
               '--max-model-len',ctx,'--max-num-seqs','1','--gpu-memory-utilization',str(config['gpu_budget_gib']/bounds['gpu_total_gib']),
               '--cpu-offload-gb',str(launch.get('cpu_offload_gb',32))]
         if config.get('reviewed_model_code'):argv.append('--trust-remote-code')
+    elif platform=='sglang':
+        # Upstream SGLang, not the sglang-kt fork below. Its --cpu-offload-gb takes whole gigabytes.
+        offload=launch.get('cpu_offload_gb',32)
+        if isinstance(offload,bool) or not isinstance(offload,int) or offload<0:
+            raise ValueError('launch.cpu_offload_gb must be a non-negative integer for SGLang')
+        argv=[py,'-m','sglang.launch_server','--model-path',local('model_dir','.'),
+              '--served-model-name',config['served_model'],'--host',host,'--port',str(port),
+              '--context-length',ctx,'--max-running-requests','1',
+              '--mem-fraction-static',str(config['gpu_budget_gib']/bounds['gpu_total_gib']),
+              '--cpu-offload-gb',str(offload)]
+        if config.get('reviewed_model_code'):argv.append('--trust-remote-code')
     elif platform=='ktransformers':
         method=launch.get('kt_method')
         if method not in {'BF16','FP8','GPTQ_INT4','RAWINT4','LLAMAFILE'}:

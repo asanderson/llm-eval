@@ -218,6 +218,25 @@
       ],
       "tested_version": null,
       "model_compatibility": "unverified_per_combination"
+    },
+    {
+      "id": "sglang",
+      "repository": "https://github.com/sgl-project/sglang",
+      "license": "Apache-2.0",
+      "protocol": "openai",
+      "os_support": {
+        "ubuntu-26.04-native": "conditional",
+        "windows-11-native": "unsupported",
+        "windows-11-wsl2-ubuntu-26.04": "conditional"
+      },
+      "notes": "Upstream SGLang server, separate from the sglang-kt fork that the ktransformers platform installs. PyPI publishes Linux wheels only and upstream requires a CUDA 13 environment; native Windows excluded. Safetensors checkpoints; --cpu-offload-gb and quantization kernel support must be validated on sm_120. Recipe statically reviewed at v1.0.0 (2026-12-01); nothing installed or run.",
+      "sources": [
+        "https://github.com/sgl-project/sglang",
+        "https://github.com/sgl-project/sglang/blob/v1.0.0/docs/docs/get-started/install.mdx",
+        "https://github.com/sgl-project/sglang/blob/v1.0.0/docs/docs/advanced_features/server_arguments.mdx"
+      ],
+      "tested_version": null,
+      "model_compatibility": "unverified_per_combination"
     }
   ]
 }

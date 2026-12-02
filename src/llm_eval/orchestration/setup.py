@@ -16,7 +16,7 @@ def setup_campaign(plan):
         if declared:platforms=declared(params,job['mode'])
         else:platforms=[params['config']['platform']] if 'config' in params else [params.get('router',{}).get('platform','ollama')]
         for platform in platforms:
-            if platform not in {'ollama','llama.cpp','ik_llama.cpp','ktransformers','koboldcpp','vllm','strata','accelerate','airllm','lmstudio'}:continue
+            if platform not in {'ollama','llama.cpp','ik_llama.cpp','ktransformers','koboldcpp','vllm','sglang','strata','accelerate','airllm','lmstudio'}:continue
             root=target.get('repo_root',plan['root'])
             state=params.get('installation_state')
             prefix=str(Path(state).parent) if state else root.rstrip('/\\')+'/.platforms/'+job['hardware']['os_id']+'/'+platform
