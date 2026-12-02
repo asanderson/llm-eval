@@ -96,6 +96,12 @@
         "vllm==0.34.0"
       ]
     },
+    "sglang": {
+      "kind": "pip",
+      "packages": [
+        "sglang==1.0.0"
+      ]
+    },
     "strata": {
       "kind": "strata",
       "repository": "https://github.com/Niko1221/Strata.git",

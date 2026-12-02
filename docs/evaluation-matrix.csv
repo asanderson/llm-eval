@@ -29,6 +29,9 @@ nemotron-nano-30b,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,archit
 nemotron-nano-30b,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
 nemotron-nano-30b,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
 nemotron-nano-30b,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+nemotron-nano-30b,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q8_0
+nemotron-nano-30b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q8_0
+nemotron-nano-30b,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
 nemotron-super-49b,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q5_K_M
 nemotron-super-49b,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q5_K_M
 nemotron-super-49b,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q5_K_M
@@ -59,6 +62,9 @@ nemotron-super-49b,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,archi
 nemotron-super-49b,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q5_K_M
 nemotron-super-49b,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q5_K_M
 nemotron-super-49b,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q5_K_M
+nemotron-super-49b,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q5_K_M
+nemotron-super-49b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q5_K_M
+nemotron-super-49b,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q5_K_M
 nemotron-super-120b,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,NVFP4 or separately tracked GGUF Q4
 nemotron-super-120b,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,NVFP4 or separately tracked GGUF Q4
 nemotron-super-120b,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,NVFP4 or separately tracked GGUF Q4
@@ -89,6 +95,9 @@ nemotron-super-120b,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,arch
 nemotron-super-120b,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,NVFP4 or separately tracked GGUF Q4
 nemotron-super-120b,lmstudio,windows-11-native,requires_validation,supported,,not_measured,NVFP4 or separately tracked GGUF Q4
 nemotron-super-120b,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,NVFP4 or separately tracked GGUF Q4
+nemotron-super-120b,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,NVFP4 or separately tracked GGUF Q4
+nemotron-super-120b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,NVFP4 or separately tracked GGUF Q4
+nemotron-super-120b,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,NVFP4 or separately tracked GGUF Q4
 nemotron-super-vl-120b,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 nemotron-super-vl-120b,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 nemotron-super-vl-120b,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
@@ -119,6 +128,9 @@ nemotron-super-vl-120b,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,a
 nemotron-super-vl-120b,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 nemotron-super-vl-120b,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 nemotron-super-vl-120b,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
+nemotron-super-vl-120b,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q4_K_M
+nemotron-super-vl-120b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q4_K_M
+nemotron-super-vl-120b,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
 nemotron-super-vl-120b-nvfp4,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,NVFP4 or separately tracked GGUF Q4
 nemotron-super-vl-120b-nvfp4,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,NVFP4 or separately tracked GGUF Q4
 nemotron-super-vl-120b-nvfp4,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,NVFP4 or separately tracked GGUF Q4
@@ -149,6 +161,9 @@ nemotron-super-vl-120b-nvfp4,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditi
 nemotron-super-vl-120b-nvfp4,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,NVFP4 or separately tracked GGUF Q4
 nemotron-super-vl-120b-nvfp4,lmstudio,windows-11-native,requires_validation,supported,,not_measured,NVFP4 or separately tracked GGUF Q4
 nemotron-super-vl-120b-nvfp4,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,NVFP4 or separately tracked GGUF Q4
+nemotron-super-vl-120b-nvfp4,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,NVFP4 or separately tracked GGUF Q4
+nemotron-super-vl-120b-nvfp4,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,NVFP4 or separately tracked GGUF Q4
+nemotron-super-vl-120b-nvfp4,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,NVFP4 or separately tracked GGUF Q4
 gpt-oss-120b,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,MXFP4 (native or GGUF preservation)
 gpt-oss-120b,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,MXFP4 (native or GGUF preservation)
 gpt-oss-120b,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,MXFP4 (native or GGUF preservation)
@@ -179,6 +194,9 @@ gpt-oss-120b,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architectur
 gpt-oss-120b,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,MXFP4 (native or GGUF preservation)
 gpt-oss-120b,lmstudio,windows-11-native,requires_validation,supported,,not_measured,MXFP4 (native or GGUF preservation)
 gpt-oss-120b,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,MXFP4 (native or GGUF preservation)
+gpt-oss-120b,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,MXFP4 (native or GGUF preservation)
+gpt-oss-120b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,MXFP4 (native or GGUF preservation)
+gpt-oss-120b,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,MXFP4 (native or GGUF preservation)
 gpt-oss-safeguard-120b,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,MXFP4
 gpt-oss-safeguard-120b,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,MXFP4
 gpt-oss-safeguard-120b,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,MXFP4
@@ -209,6 +227,9 @@ gpt-oss-safeguard-120b,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,a
 gpt-oss-safeguard-120b,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,MXFP4
 gpt-oss-safeguard-120b,lmstudio,windows-11-native,requires_validation,supported,,not_measured,MXFP4
 gpt-oss-safeguard-120b,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,MXFP4
+gpt-oss-safeguard-120b,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,MXFP4
+gpt-oss-safeguard-120b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,MXFP4
+gpt-oss-safeguard-120b,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,MXFP4
 gpt-oss-20b,llama.cpp,ubuntu-26.04-native,control_only,supported,,not_measured,MXFP4
 gpt-oss-20b,llama.cpp,windows-11-native,control_only,supported,,not_measured,MXFP4
 gpt-oss-20b,llama.cpp,windows-11-wsl2-ubuntu-26.04,control_only,conditional,,not_measured,MXFP4
@@ -239,6 +260,9 @@ gpt-oss-20b,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architecture
 gpt-oss-20b,lmstudio,ubuntu-26.04-native,control_only,supported,,not_measured,MXFP4
 gpt-oss-20b,lmstudio,windows-11-native,control_only,supported,,not_measured,MXFP4
 gpt-oss-20b,lmstudio,windows-11-wsl2-ubuntu-26.04,control_only,conditional,,not_measured,MXFP4
+gpt-oss-20b,sglang,ubuntu-26.04-native,control_only,conditional,,not_measured,MXFP4
+gpt-oss-20b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,MXFP4
+gpt-oss-20b,sglang,windows-11-wsl2-ubuntu-26.04,control_only,conditional,,not_measured,MXFP4
 grok-1,llama.cpp,ubuntu-26.04-native,blocked,supported,model_excluded,not_measured,Q4 hypothetical
 grok-1,llama.cpp,windows-11-native,blocked,supported,model_excluded,not_measured,Q4 hypothetical
 grok-1,llama.cpp,windows-11-wsl2-ubuntu-26.04,blocked,conditional,model_excluded,not_measured,Q4 hypothetical
@@ -269,6 +293,9 @@ grok-1,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,model_excluded;ar
 grok-1,lmstudio,ubuntu-26.04-native,blocked,supported,model_excluded,not_measured,Q4 hypothetical
 grok-1,lmstudio,windows-11-native,blocked,supported,model_excluded,not_measured,Q4 hypothetical
 grok-1,lmstudio,windows-11-wsl2-ubuntu-26.04,blocked,conditional,model_excluded,not_measured,Q4 hypothetical
+grok-1,sglang,ubuntu-26.04-native,blocked,conditional,model_excluded,not_measured,Q4 hypothetical
+grok-1,sglang,windows-11-native,blocked,unsupported,model_excluded;os_unsupported,not_measured,Q4 hypothetical
+grok-1,sglang,windows-11-wsl2-ubuntu-26.04,blocked,conditional,model_excluded,not_measured,Q4 hypothetical
 grok-2,llama.cpp,ubuntu-26.04-native,blocked,supported,model_excluded,not_measured,Published FP8 checkpoint
 grok-2,llama.cpp,windows-11-native,blocked,supported,model_excluded,not_measured,Published FP8 checkpoint
 grok-2,llama.cpp,windows-11-wsl2-ubuntu-26.04,blocked,conditional,model_excluded,not_measured,Published FP8 checkpoint
@@ -299,6 +326,9 @@ grok-2,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,model_excluded;ar
 grok-2,lmstudio,ubuntu-26.04-native,blocked,supported,model_excluded,not_measured,Published FP8 checkpoint
 grok-2,lmstudio,windows-11-native,blocked,supported,model_excluded,not_measured,Published FP8 checkpoint
 grok-2,lmstudio,windows-11-wsl2-ubuntu-26.04,blocked,conditional,model_excluded,not_measured,Published FP8 checkpoint
+grok-2,sglang,ubuntu-26.04-native,blocked,conditional,model_excluded,not_measured,Published FP8 checkpoint
+grok-2,sglang,windows-11-native,blocked,unsupported,model_excluded;os_unsupported,not_measured,Published FP8 checkpoint
+grok-2,sglang,windows-11-wsl2-ubuntu-26.04,blocked,conditional,model_excluded,not_measured,Published FP8 checkpoint
 gemma4-31b,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
 gemma4-31b,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
 gemma4-31b,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
@@ -329,6 +359,9 @@ gemma4-31b,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architecture_
 gemma4-31b,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
 gemma4-31b,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
 gemma4-31b,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+gemma4-31b,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q8_0
+gemma4-31b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q8_0
+gemma4-31b,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
 gemma4-26b-moe,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,BF16
 gemma4-26b-moe,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,BF16
 gemma4-26b-moe,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,BF16
@@ -359,6 +392,9 @@ gemma4-26b-moe,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architect
 gemma4-26b-moe,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,BF16
 gemma4-26b-moe,lmstudio,windows-11-native,requires_validation,supported,,not_measured,BF16
 gemma4-26b-moe,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,BF16
+gemma4-26b-moe,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,BF16
+gemma4-26b-moe,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,BF16
+gemma4-26b-moe,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,BF16
 gemma3-27b,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
 gemma3-27b,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
 gemma3-27b,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
@@ -389,6 +425,9 @@ gemma3-27b,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architecture_
 gemma3-27b,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
 gemma3-27b,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
 gemma3-27b,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+gemma3-27b,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q8_0
+gemma3-27b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q8_0
+gemma3-27b,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
 llama33-70b,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 llama33-70b,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 llama33-70b,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
@@ -419,6 +458,9 @@ llama33-70b,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architecture
 llama33-70b,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 llama33-70b,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 llama33-70b,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
+llama33-70b,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q4_K_M
+llama33-70b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q4_K_M
+llama33-70b,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
 llama31-70b,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 llama31-70b,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 llama31-70b,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
@@ -449,6 +491,9 @@ llama31-70b,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architecture
 llama31-70b,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 llama31-70b,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 llama31-70b,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
+llama31-70b,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q4_K_M
+llama31-70b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q4_K_M
+llama31-70b,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
 llama3-70b,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 llama3-70b,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 llama3-70b,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
@@ -479,6 +524,9 @@ llama3-70b,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architecture_
 llama3-70b,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 llama3-70b,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 llama3-70b,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
+llama3-70b,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q4_K_M
+llama3-70b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q4_K_M
+llama3-70b,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
 muse-glimmer-30b,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
 muse-glimmer-30b,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
 muse-glimmer-30b,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
@@ -509,6 +557,9 @@ muse-glimmer-30b,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,archite
 muse-glimmer-30b,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
 muse-glimmer-30b,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
 muse-glimmer-30b,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+muse-glimmer-30b,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q8_0
+muse-glimmer-30b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q8_0
+muse-glimmer-30b,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
 laguna-xs21,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0 or FP8
 laguna-xs21,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0 or FP8
 laguna-xs21,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0 or FP8
@@ -539,6 +590,9 @@ laguna-xs21,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architecture
 laguna-xs21,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0 or FP8
 laguna-xs21,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0 or FP8
 laguna-xs21,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0 or FP8
+laguna-xs21,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q8_0 or FP8
+laguna-xs21,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q8_0 or FP8
+laguna-xs21,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0 or FP8
 laguna-xs2,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0 or FP8
 laguna-xs2,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0 or FP8
 laguna-xs2,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0 or FP8
@@ -569,6 +623,9 @@ laguna-xs2,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architecture_
 laguna-xs2,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0 or FP8
 laguna-xs2,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0 or FP8
 laguna-xs2,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0 or FP8
+laguna-xs2,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q8_0 or FP8
+laguna-xs2,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q8_0 or FP8
+laguna-xs2,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0 or FP8
 laguna-s21,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 laguna-s21,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 laguna-s21,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
@@ -599,6 +656,9 @@ laguna-s21,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architecture_
 laguna-s21,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 laguna-s21,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 laguna-s21,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
+laguna-s21,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q4_K_M
+laguna-s21,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q4_K_M
+laguna-s21,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
 kimi-linear-48b,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q6_K
 kimi-linear-48b,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q6_K
 kimi-linear-48b,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q6_K
@@ -629,6 +689,9 @@ kimi-linear-48b,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architec
 kimi-linear-48b,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q6_K
 kimi-linear-48b,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q6_K
 kimi-linear-48b,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q6_K
+kimi-linear-48b,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q6_K
+kimi-linear-48b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q6_K
+kimi-linear-48b,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q6_K
 kimi-dev-72b,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 kimi-dev-72b,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 kimi-dev-72b,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
@@ -659,6 +722,9 @@ kimi-dev-72b,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architectur
 kimi-dev-72b,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 kimi-dev-72b,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 kimi-dev-72b,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
+kimi-dev-72b,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q4_K_M
+kimi-dev-72b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q4_K_M
+kimi-dev-72b,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
 kimi-vl-16b,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,BF16
 kimi-vl-16b,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,BF16
 kimi-vl-16b,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,BF16
@@ -689,6 +755,9 @@ kimi-vl-16b,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architecture
 kimi-vl-16b,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,BF16
 kimi-vl-16b,lmstudio,windows-11-native,requires_validation,supported,,not_measured,BF16
 kimi-vl-16b,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,BF16
+kimi-vl-16b,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,BF16
+kimi-vl-16b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,BF16
+kimi-vl-16b,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,BF16
 qwen38-27b,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
 qwen38-27b,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
 qwen38-27b,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
@@ -719,6 +788,9 @@ qwen38-27b,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architecture_
 qwen38-27b,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
 qwen38-27b,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
 qwen38-27b,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+qwen38-27b,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q8_0
+qwen38-27b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q8_0
+qwen38-27b,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
 qwen35-35b-moe,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
 qwen35-35b-moe,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
 qwen35-35b-moe,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
@@ -749,6 +821,9 @@ qwen35-35b-moe,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architect
 qwen35-35b-moe,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
 qwen35-35b-moe,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
 qwen35-35b-moe,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+qwen35-35b-moe,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q8_0
+qwen35-35b-moe,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q8_0
+qwen35-35b-moe,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
 qwen35-122b-moe,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 qwen35-122b-moe,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 qwen35-122b-moe,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
@@ -779,6 +854,9 @@ qwen35-122b-moe,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architec
 qwen35-122b-moe,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 qwen35-122b-moe,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 qwen35-122b-moe,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
+qwen35-122b-moe,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q4_K_M
+qwen35-122b-moe,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q4_K_M
+qwen35-122b-moe,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
 qwen38-flash-next-strata,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,Strata IQ2_XS; exact GSQ/RCO conversion recorded separately
 qwen38-flash-next-strata,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,Strata IQ2_XS; exact GSQ/RCO conversion recorded separately
 qwen38-flash-next-strata,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,Strata IQ2_XS; exact GSQ/RCO conversion recorded separately
@@ -809,6 +887,9 @@ qwen38-flash-next-strata,strata,windows-11-wsl2-ubuntu-26.04,requires_validation
 qwen38-flash-next-strata,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,Strata IQ2_XS; exact GSQ/RCO conversion recorded separately
 qwen38-flash-next-strata,lmstudio,windows-11-native,requires_validation,supported,,not_measured,Strata IQ2_XS; exact GSQ/RCO conversion recorded separately
 qwen38-flash-next-strata,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,Strata IQ2_XS; exact GSQ/RCO conversion recorded separately
+qwen38-flash-next-strata,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,Strata IQ2_XS; exact GSQ/RCO conversion recorded separately
+qwen38-flash-next-strata,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,Strata IQ2_XS; exact GSQ/RCO conversion recorded separately
+qwen38-flash-next-strata,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,Strata IQ2_XS; exact GSQ/RCO conversion recorded separately
 deepseek-r1-32b,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
 deepseek-r1-32b,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
 deepseek-r1-32b,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
@@ -839,6 +920,9 @@ deepseek-r1-32b,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architec
 deepseek-r1-32b,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
 deepseek-r1-32b,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
 deepseek-r1-32b,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+deepseek-r1-32b,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q8_0
+deepseek-r1-32b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q8_0
+deepseek-r1-32b,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
 deepseek-r1-70b,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 deepseek-r1-70b,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 deepseek-r1-70b,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
@@ -869,6 +953,9 @@ deepseek-r1-70b,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architec
 deepseek-r1-70b,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 deepseek-r1-70b,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 deepseek-r1-70b,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
+deepseek-r1-70b,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q4_K_M
+deepseek-r1-70b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q4_K_M
+deepseek-r1-70b,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
 glm45-air,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 glm45-air,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 glm45-air,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
@@ -899,6 +986,9 @@ glm45-air,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architecture_u
 glm45-air,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 glm45-air,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q4_K_M
 glm45-air,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
+glm45-air,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q4_K_M
+glm45-air,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q4_K_M
+glm45-air,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q4_K_M
 mistral-small31,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,BF16
 mistral-small31,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,BF16
 mistral-small31,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,BF16
@@ -929,6 +1019,9 @@ mistral-small31,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architec
 mistral-small31,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,BF16
 mistral-small31,lmstudio,windows-11-native,requires_validation,supported,,not_measured,BF16
 mistral-small31,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,BF16
+mistral-small31,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,BF16
+mistral-small31,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,BF16
+mistral-small31,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,BF16
 phi4-reasoning-plus,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,BF16
 phi4-reasoning-plus,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,BF16
 phi4-reasoning-plus,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,BF16
@@ -959,6 +1052,9 @@ phi4-reasoning-plus,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,arch
 phi4-reasoning-plus,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,BF16
 phi4-reasoning-plus,lmstudio,windows-11-native,requires_validation,supported,,not_measured,BF16
 phi4-reasoning-plus,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,BF16
+phi4-reasoning-plus,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,BF16
+phi4-reasoning-plus,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,BF16
+phi4-reasoning-plus,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,BF16
 inkling2-mini-26b,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
 inkling2-mini-26b,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
 inkling2-mini-26b,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
@@ -989,3 +1085,6 @@ inkling2-mini-26b,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,archit
 inkling2-mini-26b,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
 inkling2-mini-26b,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
 inkling2-mini-26b,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+inkling2-mini-26b,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q8_0
+inkling2-mini-26b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q8_0
+inkling2-mini-26b,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
