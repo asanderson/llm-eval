@@ -419,8 +419,8 @@ On 2026-12-02 (UTC) the [transcription experiment](../../experiments/transcripti
 What to keep in mind:
 
 - **The accuracy difference is three words on nine clips.** It does not rank the models. Both transcribe the `jfk` clip without error.
-- **The request times measure different things.** The Whisper wrapper starts a process and loads the 3.09 GB checkpoint for every request (median 6.0 s of load and 1.1 s of inference by its receipt, within 11.2 s). Granite stays loaded in a separately started Ollama server.
-- **Memory.** At least 40.8 GiB of RAM stayed available. The sampled device-wide GPU memory peaked at 11,220 MiB. Memory of the external Ollama server is not attributed to the Granite requests.
+- **The request times measure different things.** The Whisper wrapper starts a process and loads the checkpoint (3,087,371,615 bytes as downloaded) for every request (median 6.0 s of load and 1.1 s of inference by its receipt, within 11.2 s). Granite stays loaded in a separately started Ollama server.
+- **Memory.** At least 40.7 GiB of RAM stayed available. The sampled device-wide GPU memory peaked at 11,220 MiB. Memory of the external Ollama server is not attributed to the Granite requests.
 - **No page-outs.** A `typeperf` sampler (`Pages Output/sec`, every 2 s), not part of the bundle, read 0 in every sample. The bundle's swap counters are always 0 on Windows.
 - **An earlier attempt failed.** In the first campaign all 36 Whisper requests failed because FFmpeg, which Whisper calls by name, was not on the process PATH; Granite succeeded. This campaign reruns both, and the first stays local.
 - **Conditions.** `raider-windows`, AC power, the user's VMware virtual machine suspended; the tray Ollama app, Teams, a browser and desktop apps were open. The Granite model, the Whisper checkpoint and the clips were downloaded for this run.
