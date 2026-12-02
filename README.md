@@ -44,7 +44,7 @@ Jump to [raider-windows](#runs-raider-windows) · [raider-wsl](#runs-raider-wsl)
 
 | Experiment and hardware | Evidence available | Read the runs |
 |---|---|---|
-| [categorization · raider-windows](#runs-raider-windows-categorization) | 3 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/categorization.md) |
+| [categorization · raider-windows](#runs-raider-windows-categorization) | 6 jobs (2 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/categorization.md) |
 | [hardware-fit · raider-wsl](#runs-raider-wsl-hardware-fit) | 11 model runs, 2 projections (1 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/hardware-fit.md) |
 | [decision-models · raider-wsl](#runs-raider-wsl-decision-models) | 22 model runs | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/decision-models.md) |
 | [model-offloading · raider-wsl](#runs-raider-wsl-model-offloading) | 54 model runs (2 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/model-offloading.md) |
@@ -62,7 +62,7 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 #### raider-windows
 
-117 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
+120 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
 
 <a id="runs-raider-windows-categorization"></a>
 
@@ -71,8 +71,11 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 | Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
 |---|---|---|---|---|---|---|---|---|
 | gemma4-31b | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | 24/24 | 0.211 | [2026-12-02T16:53:37.821670+00:00 · categorization-categorization-1-ee57b8111787](docs/results/categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-1/README.md) |
+| gemma4-31b | Ollama | multi-label | failed | 6 tasks × 3 measured attempts | 18/18 | 18/18 | 0.21 | [2026-12-02T16:53:37.821670+00:00 · categorization-categorization-2-ee57b8111787](docs/results/categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-2/README.md) |
 | gemma4-31b-json | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | 24/24 | 0.21 | [2026-12-02T16:53:37.821670+00:00 · categorization-categorization-1-61f3f2e16b4a](docs/results/categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-1/README.md) |
+| gemma4-31b-json | Ollama | multi-label | succeeded | 6 tasks × 3 measured attempts | 18/18 | 18/18 | 0.223 | [2026-12-02T16:53:37.821670+00:00 · categorization-categorization-2-61f3f2e16b4a](docs/results/categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-2/README.md) |
 | muse-glimmer-30b | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | 24/24 | 2.22 | [2026-12-02T16:53:37.821670+00:00 · categorization-categorization-1-08b7edcefd94](docs/results/categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-1/README.md) |
+| muse-glimmer-30b | Ollama | multi-label | failed | 6 tasks × 3 measured attempts | 12/18 | 12/18 | 2.73 | [2026-12-02T16:53:37.821670+00:00 · categorization-categorization-2-08b7edcefd94](docs/results/categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-2/README.md) |
 
 [Run settings and experiment details](docs/results/index/recommended/raider-windows/categorization.md).
 
