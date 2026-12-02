@@ -1,0 +1,61 @@
+{
+  "comparison_unit": "model package within a single publication, workload and named runtime",
+  "jobs": [
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-gemma4-31b",
+      "code_revision": "329dc126510af06807032a66bc858eff2b408ecb",
+      "cohort_digests": [],
+      "config_sha256": "084c7a4ffb6a1188fed68f27d5f25c492aed3f952c60af11fe518ee42ad1fb10",
+      "job_id": "visualanalysis-visual-analysis-1-ee57b8111787",
+      "model": "gemma4-31b",
+      "observed_output_tokens": [
+        17,
+        34
+      ],
+      "observed_prompt_tokens": [
+        173,
+        384
+      ],
+      "report": "visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-muse-glimmer-30b",
+      "code_revision": "329dc126510af06807032a66bc858eff2b408ecb",
+      "cohort_digests": [],
+      "config_sha256": "ca178f716859652cb0973e734177381acd3b85c8e5b524548204e15ead8ec535",
+      "job_id": "visualanalysis-visual-analysis-1-08b7edcefd94",
+      "model": "muse-glimmer-30b",
+      "observed_output_tokens": [
+        102,
+        206
+      ],
+      "observed_prompt_tokens": [
+        229,
+        531
+      ],
+      "report": "visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    }
+  ],
+  "matched_groups": {},
+  "schema_version": 1
+}

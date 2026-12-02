@@ -45,6 +45,8 @@ Jump to [raider-windows](#runs-raider-windows) · [raider-wsl](#runs-raider-wsl)
 | Experiment and hardware | Evidence available | Read the runs |
 |---|---|---|
 | [categorization · raider-windows](#runs-raider-windows-categorization) | 6 jobs (2 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/categorization.md) |
+| [summarization · raider-windows](#runs-raider-windows-summarization) | 3 jobs (1 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/summarization.md) |
+| [visual-analysis · raider-windows](#runs-raider-windows-visual-analysis) | 2 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/visual-analysis.md) |
 | [hardware-fit · raider-wsl](#runs-raider-wsl-hardware-fit) | 11 model runs, 2 projections (1 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/hardware-fit.md) |
 | [decision-models · raider-wsl](#runs-raider-wsl-decision-models) | 22 model runs | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/decision-models.md) |
 | [model-offloading · raider-wsl](#runs-raider-wsl-model-offloading) | 54 model runs (2 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/model-offloading.md) |
@@ -62,7 +64,7 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 #### raider-windows
 
-120 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
+125 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
 
 <a id="runs-raider-windows-categorization"></a>
 
@@ -219,6 +221,29 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 | qwen38-27b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 16.6 | [2026-11-09T14:52:55.092230+00:00 · offload-model-offloading-1-e1feb0ce918f](docs/results/model-offloading/campaign-20261109T145255Z-9e9ae761-offload-model-offloading-1/README.md) |
 
 [Run settings and experiment details](docs/results/index/recommended/raider-windows/model-offloading.md).
+
+<a id="runs-raider-windows-summarization"></a>
+
+##### summarization
+
+| Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
+|---|---|---|---|---|---|---|---|---|
+| gemma4-31b | Ollama | evaluate | failed | 4 tasks × 3 measured attempts | 0/12 | 0/12 | not recorded | [2026-12-02T04:07:47.388328+00:00 · summarization-summarization-1-ee57b8111787](docs/results/summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md) |
+| gemma4-31b-json | Ollama | evaluate | succeeded | 4 tasks × 3 measured attempts | 12/12 | 0/12 | 0.208 | [2026-12-02T04:07:47.388328+00:00 · summarization-summarization-1-61f3f2e16b4a](docs/results/summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md) |
+| muse-glimmer-30b | Ollama | evaluate | succeeded | 4 tasks × 3 measured attempts | 12/12 | 3/12 | 5.49 | [2026-12-02T04:07:47.388328+00:00 · summarization-summarization-1-08b7edcefd94](docs/results/summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md) |
+
+[Run settings and experiment details](docs/results/index/recommended/raider-windows/summarization.md).
+
+<a id="runs-raider-windows-visual-analysis"></a>
+
+##### visual-analysis
+
+| Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
+|---|---|---|---|---|---|---|---|---|
+| gemma4-31b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 10/10 | 0.181 | [2026-12-02T03:53:32.567934+00:00 · visualanalysis-visual-analysis-1-ee57b8111787](docs/results/visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
+| muse-glimmer-30b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 10/10 | 3.13 | [2026-12-02T03:53:32.567934+00:00 · visualanalysis-visual-analysis-1-08b7edcefd94](docs/results/visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
+
+[Run settings and experiment details](docs/results/index/recommended/raider-windows/visual-analysis.md).
 
 <a id="runs-raider-wsl"></a>
 
