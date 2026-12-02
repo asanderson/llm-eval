@@ -12,10 +12,11 @@ The tables between markers are generated from published bundles. The dated field
 
 Every published job appears once below, grouped by hardware configuration and experiment. Within each experiment, find the model and harness alphabetically, then its runs newest first. Each publication time and job ID links to its source report.
 
-Jump to [raider-wsl](#runs-raider-wsl) · [raider-windows](#runs-raider-windows) · [raider-ubuntu](#runs-raider-ubuntu).
+Jump to [raider-windows](#runs-raider-windows) · [raider-wsl](#runs-raider-wsl) · [raider-ubuntu](#runs-raider-ubuntu).
 
 | Experiment and hardware | Evidence available | Read the runs |
 |---|---|---|
+| [visual-analysis · raider-windows](#runs-raider-windows-visual-analysis) | 2 jobs | [Evidence and reproduction](index/recommended/raider-windows/visual-analysis.md) |
 | [hardware-fit · raider-wsl](#runs-raider-wsl-hardware-fit) | 11 model runs, 2 projections (1 failed) | [Evidence and reproduction](index/recommended/raider-wsl/hardware-fit.md) |
 | [decision-models · raider-wsl](#runs-raider-wsl-decision-models) | 22 model runs | [Evidence and reproduction](index/recommended/raider-wsl/decision-models.md) |
 | [model-offloading · raider-wsl](#runs-raider-wsl-model-offloading) | 54 model runs (2 failed) | [Evidence and reproduction](index/recommended/raider-wsl/model-offloading.md) |
@@ -29,146 +30,11 @@ Jump to [raider-wsl](#runs-raider-wsl) · [raider-windows](#runs-raider-windows)
 
 Native Ubuntu on the Raider has fixture coverage only. A measured result there is still open.
 
-<a id="runs-raider-wsl"></a>
-
-#### raider-wsl
-
-93 published jobs · windows-11-wsl2-ubuntu-26.04 · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
-
-<a id="runs-raider-wsl-decision-models"></a>
-
-##### decision-models
-
-| Model | Harness | Mode | Status | Workload | Completed | Checks passed | Wall time (median s) | Publication / job |
-|---|---|---|---|---|---|---|---|---|
-| llm-eval-clef-flash:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0453 | [2026-11-24T22:46:34.923711+00:00 · routing-decision-models-1-0701e943af0c](decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md) |
-| llm-eval-clef-flash:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0554 | [2026-11-24T22:41:17.740366+00:00 · routing-decision-models-1-0701e943af0c](decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1/README.md) |
-| llm-eval-clef:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.441 | [2026-11-24T22:46:34.923711+00:00 · routing-decision-models-1-cff82f501cf5](decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md) |
-| llm-eval-clef:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.534 | [2026-11-24T22:41:17.740366+00:00 · routing-decision-models-1-cff82f501cf5](decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1/README.md) |
-| llm-eval-d1-omni:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0131 | [2026-11-24T22:46:34.923711+00:00 · routing-decision-models-1-473146c3e729](decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md) |
-| llm-eval-d1-omni:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0379 | [2026-11-24T22:41:17.740366+00:00 · routing-decision-models-1-473146c3e729](decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1/README.md) |
-| llm-eval-d1:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0119 | [2026-11-24T22:46:34.923711+00:00 · routing-decision-models-1-b72471bb152f](decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md) |
-| llm-eval-d1:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0177 | [2026-11-24T22:41:17.740366+00:00 · routing-decision-models-1-b72471bb152f](decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1/README.md) |
-| llm-eval-laya:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0179 | [2026-11-24T22:46:34.923711+00:00 · routing-decision-models-1-8f34219dcce9](decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md) |
-| llm-eval-laya:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0141 | [2026-11-24T22:41:17.740366+00:00 · routing-decision-models-1-8f34219dcce9](decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1/README.md) |
-| llm-eval-nimble-v3:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0442 | [2026-11-24T22:46:34.923711+00:00 · routing-decision-models-1-2cfe79fef460](decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md) |
-| llm-eval-nimble-v3:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.055 | [2026-11-24T22:41:17.740366+00:00 · routing-decision-models-1-2cfe79fef460](decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1/README.md) |
-| llm-eval-nimble:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0514 | [2026-11-24T22:46:34.923711+00:00 · routing-decision-models-1-ac901abb4fcd](decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md) |
-| llm-eval-nimble:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0519 | [2026-11-24T22:41:17.740366+00:00 · routing-decision-models-1-ac901abb4fcd](decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1/README.md) |
-| llm-eval-nimble:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0526 | [2026-11-18T05:10:19.056084+00:00 · routing-llm-routing-1-ac901abb4fcd](llm-routing/campaign-20261118T051019Z-d72bad77-routing-llm-routing-1/README.md) |
-| llm-eval-pplx-decider:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.104 | [2026-11-24T22:46:34.923711+00:00 · routing-decision-models-1-efcc2160debc](decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md) |
-| llm-eval-pplx-decider:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.103 | [2026-11-24T22:41:17.740366+00:00 · routing-decision-models-1-efcc2160debc](decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1/README.md) |
-| llm-eval-tev1-0.8b:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.017 | [2026-11-24T22:46:34.923711+00:00 · routing-decision-models-1-49a41a2986fd](decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md) |
-| llm-eval-tev1-0.8b:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0147 | [2026-11-24T22:41:17.740366+00:00 · routing-decision-models-1-49a41a2986fd](decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1/README.md) |
-| llm-eval-tev1:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0311 | [2026-11-24T22:46:34.923711+00:00 · routing-decision-models-1-c6e41214da48](decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md) |
-| llm-eval-tev1:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0265 | [2026-11-24T22:41:17.740366+00:00 · routing-decision-models-1-c6e41214da48](decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1/README.md) |
-| llm-eval-tev1:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0249 | [2026-11-18T05:10:19.056084+00:00 · routing-llm-routing-1-c6e41214da48](llm-routing/campaign-20261118T051019Z-d72bad77-routing-llm-routing-1/README.md) |
-
-[Run settings and experiment details](index/recommended/raider-wsl/decision-models.md).
-
-<a id="runs-raider-wsl-hardware-fit"></a>
-
-##### hardware-fit
-
-| Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Input / configured context (tokens) | Placement evidence | Publication / job |
-|---|---|---|---|---|---|---|---|---|---|---|
-| inkling2-mini-26b-iq4_nl | KoboldCpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 27/27 | 6.48 | 15–44 / 8192 | 49 of 49 layers reported on GPU | [2026-11-24T22:52:10.518917+00:00 · fit-hardware-fit-1-681665f3272a](hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1/README.md) |
-| inkling2-mini-26b-iq4_nl | LM Studio | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 27/27 | 1.72 | 27–56 / 8192 | fit inferred from device memory, layer count unknown | [2026-11-24T23:22:44.997235+00:00 · fit-hardware-fit-1-971aedbccee6](hardware-fit/campaign-20261124T232244Z-86c68e03-fit-hardware-fit-1/README.md) |
-| inkling2-mini-26b-iq4_nl | Ollama | measured | failed | 9 tasks × 3 measured attempts | 0/27 | 0/27 | not recorded | not recorded / 8192 | failed before any request completed | [2026-11-24T23:08:11.066043+00:00 · fit-hardware-fit-1-9aa57a544a52](hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/README.md) |
-| measured-models-gguf | projection | projection | succeeded | capacity estimates | no model call | unscored | not recorded | not recorded / not recorded | capacity estimate | [2026-11-23T06:01:20.669483+00:00 · fit-hardware-fit-1-350a43aad20a](hardware-fit/campaign-20261123T060120Z-252fece8-fit-hardware-fit-1/README.md) |
-| measured-models-gguf-as-found | projection | projection | succeeded | capacity estimates | no model call | unscored | not recorded | not recorded / not recorded | capacity estimate | [2026-11-23T06:01:20.669483+00:00 · fit-hardware-fit-1-f008c633e429](hardware-fit/campaign-20261123T060120Z-252fece8-fit-hardware-fit-1/README.md) |
-| muse-glimmer-30b-kquant-17gb-q4_k_m | KoboldCpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 0.524 | 22–45 / 8192 | 53 of 53 layers reported on GPU | [2026-11-24T22:52:10.518917+00:00 · fit-hardware-fit-1-2672aee4239f](hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1/README.md) |
-| muse-glimmer-30b-kquant-17gb-q4_k_m | LM Studio | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 4.13 | 68–91 / 8192 | fit inferred from device memory, layer count unknown | [2026-11-24T23:22:44.997235+00:00 · fit-hardware-fit-1-54cda96c277e](hardware-fit/campaign-20261124T232244Z-86c68e03-fit-hardware-fit-1/README.md) |
-| muse-glimmer-30b-kquant-17gb-q4_k_m | Ollama | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 4.05 | 68–91 / 8192 | 53 of 53 layers reported on GPU | [2026-11-24T23:08:11.066043+00:00 · fit-hardware-fit-1-82d35f1d737c](hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/README.md) |
-| qwen38-27b-ud-q4_k_xl | KoboldCpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 2.96 | 23–45 / 8192 | 66 of 66 layers reported on GPU | [2026-11-24T22:52:10.518917+00:00 · fit-hardware-fit-1-1479e5e031a5](hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1/README.md) |
-| qwen38-27b-ud-q4_k_xl | KoboldCpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 2.78 | 23–45 / 8192 | 66 of 66 layers reported on GPU | [2026-11-23T06:04:54.502356+00:00 · fit-hardware-fit-1-1479e5e031a5](hardware-fit/campaign-20261123T060454Z-d3e0de27-fit-hardware-fit-1/README.md) |
-| qwen38-27b-ud-q4_k_xl | LM Studio | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 0.886 | 66–88 / 8192 | fit inferred from device memory, layer count unknown | [2026-11-23T12:06:32.733902+00:00 · fit-hardware-fit-1-4b1c74ff0cbf](hardware-fit/campaign-20261123T120632Z-53d7833d-fit-hardware-fit-1/README.md) |
-| qwen38-27b-ud-q4_k_xl | Ollama | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 1.87 | 66–88 / 8192 | 66 of 66 layers reported on GPU | [2026-11-24T23:08:11.066043+00:00 · fit-hardware-fit-1-aca7cd52ca80](hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/README.md) |
-| qwen38-27b-ud-q4_k_xl | Ollama | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 1.88 | 66–88 / 8192 | 66 of 66 layers reported on GPU | [2026-11-23T12:06:32.733902+00:00 · fit-hardware-fit-1-aca7cd52ca80](hardware-fit/campaign-20261123T120632Z-53d7833d-fit-hardware-fit-1/README.md) |
-
-[Run settings and experiment details](index/recommended/raider-wsl/hardware-fit.md).
-
-<a id="runs-raider-wsl-legal-models"></a>
-
-##### legal-models
-
-| Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
-|---|---|---|---|---|---|---|---|---|
-| fixture | fixture | retrieval · fixture | succeeded | 16 fictional matters | not recorded | 39/56 | not recorded | [2026-11-18T06:48:54.008458+00:00 · retrieval-legal-benchmark-1-5aef2f285d5d](legal-benchmark/campaign-20261118T064854Z-6746b621-retrieval-legal-benchmark-1/README.md) |
-| llm-eval-kimi-linear-48b:locked | Ollama | score · score-only | succeeded | 16 fictional matters | not recorded | 0/32 | not recorded | [2026-11-18T07:17:04.491102+00:00 · score-legal-benchmark-1-ff60ca399ae0](legal-benchmark/campaign-20261118T071704Z-9ee36cc3-score-legal-benchmark-1/README.md) |
-| llm-eval-kimi-linear-48b:locked | Ollama | generation · measured | succeeded | 16 fictional matters | not recorded | 0/32 | not recorded | [2026-11-18T06:48:54.008458+00:00 · generation-legal-benchmark-1-727308bd9fb4](legal-benchmark/campaign-20261118T064854Z-6746b621-generation-legal-benchmark-1/README.md) |
-| llm-eval-kimi-linear-48b:locked | Ollama | workflow · measured | succeeded | 16 fictional matters | not recorded | 0/32 | not recorded | [2026-11-18T06:48:54.008458+00:00 · workflow-legal-benchmark-1-00efc50ea670](legal-benchmark/campaign-20261118T064854Z-6746b621-workflow-legal-benchmark-1/README.md) |
-
-[Run settings and experiment details](index/recommended/raider-wsl/legal-models.md).
-
-<a id="runs-raider-wsl-model-offloading"></a>
-
-##### model-offloading
-
-| Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
-|---|---|---|---|---|---|---|---|---|
-| deepseek-r1-32b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 6/27 | 87 | [2026-11-17T08:03:18.282801+00:00 · offload-model-offloading-1-be7755f6bfa6](model-offloading/campaign-20261117T080318Z-29021cec-offload-model-offloading-1/README.md) |
-| deepseek-r1-32b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 6/27 | 95.6 | [2026-11-22T03:52:37.115669+00:00 · offload-model-offloading-1-10419522d3de](model-offloading/campaign-20261122T035237Z-c1de26ec-offload-model-offloading-1/README.md) |
-| deepseek-r1-32b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 3/27 | 82.7 | [2026-11-17T08:03:18.282801+00:00 · offload-model-offloading-1-09645320a4dd](model-offloading/campaign-20261117T080318Z-29021cec-offload-model-offloading-1/README.md) |
-| deepseek-r1-70b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 3/27 | 133 | [2026-11-17T22:09:44.960621+00:00 · offload-model-offloading-1-4f5a36938fca](model-offloading/campaign-20261117T220944Z-fb65881a-offload-model-offloading-1/README.md) |
-| deepseek-r1-70b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 3/27 | 150 | [2026-11-22T10:10:18.265305+00:00 · offload-model-offloading-1-9eda56ea4102](model-offloading/campaign-20261122T101018Z-e2ea6a6f-offload-model-offloading-1/README.md) |
-| deepseek-r1-70b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 6/27 | 148 | [2026-11-17T22:09:44.960621+00:00 · offload-model-offloading-1-2321c8a27cbf](model-offloading/campaign-20261117T220944Z-fb65881a-offload-model-offloading-1/README.md) |
-| gemma3-27b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 0.524 | [2026-11-17T07:37:53.627878+00:00 · offload-model-offloading-1-3c527ba7186d](model-offloading/campaign-20261117T073753Z-bee9d8ce-offload-model-offloading-1/README.md) |
-| gemma3-27b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 0.746 | [2026-11-22T00:48:54.495143+00:00 · offload-model-offloading-1-097e8d2fdfb9](model-offloading/campaign-20261122T004854Z-df06d9cb-offload-model-offloading-1/README.md) |
-| gemma3-27b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 0.604 | [2026-11-17T07:37:53.627878+00:00 · offload-model-offloading-1-192aa0635cfc](model-offloading/campaign-20261117T073753Z-bee9d8ce-offload-model-offloading-1/README.md) |
-| gemma4-26b-moe | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 21/27 | 0.523 | [2026-11-18T05:04:51.044818+00:00 · offload-model-offloading-1-44b1e0ca0edb](model-offloading/campaign-20261118T050451Z-60d1fe39-offload-model-offloading-1/README.md) |
-| gemma4-26b-moe | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 21/27 | 14.2 | [2026-11-22T14:37:02.810790+00:00 · offload-model-offloading-1-d6bed139f905](model-offloading/campaign-20261122T143702Z-f61498fb-offload-model-offloading-1/README.md) |
-| gemma4-26b-moe | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 12.5 | [2026-11-23T10:47:21.531863+00:00 · offload-model-offloading-1-a5de5a44d6b9](model-offloading/campaign-20261123T104721Z-e2a3aa26-offload-model-offloading-1/README.md) |
-| gemma4-26b-moe | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 12.5 | [2026-11-18T12:06:58.177136+00:00 · offload-model-offloading-1-a5de5a44d6b9](model-offloading/campaign-20261118T120658Z-2f4fa5af-offload-model-offloading-1/README.md) |
-| gemma4-26b-moe | Ollama | category-smoke | failed | not recorded | not recorded | unscored | not recorded | [2026-11-18T05:04:51.044818+00:00 · offload-model-offloading-1-a5de5a44d6b9](model-offloading/campaign-20261118T050451Z-60d1fe39-offload-model-offloading-1/README.md) |
-| gemma4-31b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 21/27 | 0.524 | [2026-11-17T05:29:08.767878+00:00 · offload-model-offloading-1-9729952f4b4b](model-offloading/campaign-20261117T052908Z-16a250ab-offload-model-offloading-1/README.md) |
-| gemma4-31b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 52.6 | [2026-11-22T03:01:32.201045+00:00 · offload-model-offloading-1-3f1d0d5d9170](model-offloading/campaign-20261122T030132Z-4cfa054c-offload-model-offloading-1/README.md) |
-| gemma4-31b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 50.3 | [2026-11-17T05:29:08.767878+00:00 · offload-model-offloading-1-3a3ebc52dbf6](model-offloading/campaign-20261117T052908Z-16a250ab-offload-model-offloading-1/README.md) |
-| kimi-dev-72b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.626 | [2026-11-18T01:48:08.266672+00:00 · offload-model-offloading-1-2357915b8f64](model-offloading/campaign-20261118T014808Z-cc8eec8c-offload-model-offloading-1/README.md) |
-| kimi-dev-72b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.577 | [2026-11-22T12:48:04.925010+00:00 · offload-model-offloading-1-e5b59b4414ba](model-offloading/campaign-20261122T124804Z-80069b0a-offload-model-offloading-1/README.md) |
-| kimi-dev-72b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.473 | [2026-11-18T09:18:47.453461+00:00 · offload-model-offloading-1-83cefbf471c1](model-offloading/campaign-20261118T091847Z-e5ed63b4-offload-model-offloading-1/README.md) |
-| kimi-dev-72b | Ollama | category-smoke | failed | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.474 | [2026-11-18T01:48:08.266672+00:00 · offload-model-offloading-1-83cefbf471c1](model-offloading/campaign-20261118T014808Z-cc8eec8c-offload-model-offloading-1/README.md) |
-| kimi-linear-48b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 0.524 | [2026-11-17T04:38:57.176908+00:00 · offload-model-offloading-1-0663edde83e7](model-offloading/campaign-20261117T043857Z-d2cbbd81-offload-model-offloading-1/README.md) |
-| kimi-linear-48b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 0.0948 | [2026-11-22T00:17:56.525316+00:00 · offload-model-offloading-1-271b4a18bdab](model-offloading/campaign-20261122T001756Z-e1adff6b-offload-model-offloading-1/README.md) |
-| kimi-linear-48b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 0.0915 | [2026-11-17T04:38:57.176908+00:00 · offload-model-offloading-1-1ae17d24547e](model-offloading/campaign-20261117T043857Z-d2cbbd81-offload-model-offloading-1/README.md) |
-| laguna-xs21 | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 3/27 | 0.531 | [2026-11-17T06:17:20.323277+00:00 · offload-model-offloading-1-29fef6a4c03e](model-offloading/campaign-20261117T061720Z-22ef705a-offload-model-offloading-1/README.md) |
-| laguna-xs21 | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 15.4 | [2026-11-22T08:09:15.198976+00:00 · offload-model-offloading-1-763cbda33c3c](model-offloading/campaign-20261122T080915Z-a8f825b0-offload-model-offloading-1/README.md) |
-| laguna-xs21 | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 21/27 | 15 | [2026-11-17T06:17:20.323277+00:00 · offload-model-offloading-1-e08cf58f281b](model-offloading/campaign-20261117T061720Z-22ef705a-offload-model-offloading-1/README.md) |
-| llama3-70b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 0.566 | [2026-11-17T21:37:17.798254+00:00 · offload-model-offloading-1-cf340a409611](model-offloading/campaign-20261117T213717Z-0797f5e5-offload-model-offloading-1/README.md) |
-| llama3-70b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 0.446 | [2026-11-22T09:47:09.688631+00:00 · offload-model-offloading-1-d4a0e8e8470a](model-offloading/campaign-20261122T094709Z-cbbdfa68-offload-model-offloading-1/README.md) |
-| llama3-70b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 0.383 | [2026-11-17T21:37:17.798254+00:00 · offload-model-offloading-1-a40c31013f27](model-offloading/campaign-20261117T213717Z-0797f5e5-offload-model-offloading-1/README.md) |
-| llama31-70b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 12/27 | 0.566 | [2026-11-17T20:27:20.288013+00:00 · offload-model-offloading-1-1466120223c6](model-offloading/campaign-20261117T202720Z-89dcd579-offload-model-offloading-1/README.md) |
-| llama31-70b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.888 | [2026-11-22T09:24:00.424942+00:00 · offload-model-offloading-1-10e3fa786966](model-offloading/campaign-20261122T092400Z-30894afc-offload-model-offloading-1/README.md) |
-| llama31-70b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.767 | [2026-11-17T20:27:20.288013+00:00 · offload-model-offloading-1-52df5e5eccae](model-offloading/campaign-20261117T202720Z-89dcd579-offload-model-offloading-1/README.md) |
-| llama33-70b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 0.565 | [2026-11-17T21:03:08.664966+00:00 · offload-model-offloading-1-10b30d53fd20](model-offloading/campaign-20261117T210308Z-f839a69f-offload-model-offloading-1/README.md) |
-| llama33-70b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 0.447 | [2026-11-22T09:00:27.097149+00:00 · offload-model-offloading-1-c705435db276](model-offloading/campaign-20261122T090027Z-2fbb4fe0-offload-model-offloading-1/README.md) |
-| llama33-70b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 0.386 | [2026-11-17T21:03:08.664966+00:00 · offload-model-offloading-1-bd49a015ccb1](model-offloading/campaign-20261117T210308Z-f839a69f-offload-model-offloading-1/README.md) |
-| mistral-small31 | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 6/27 | 0.544 | [2026-11-17T19:50:01.642107+00:00 · offload-model-offloading-1-4fdd4a317ab7](model-offloading/campaign-20261117T195001Z-d94a644a-offload-model-offloading-1/README.md) |
-| mistral-small31 | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 6/27 | 0.422 | [2026-11-22T12:21:21.407264+00:00 · offload-model-offloading-1-0c83a717d527](model-offloading/campaign-20261122T122121Z-ad75034c-offload-model-offloading-1/README.md) |
-| mistral-small31 | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 6/27 | 0.357 | [2026-11-17T19:50:01.642107+00:00 · offload-model-offloading-1-6415edfa1ed2](model-offloading/campaign-20261117T195001Z-d94a644a-offload-model-offloading-1/README.md) |
-| nemotron-nano-30b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 3/27 | 0.525 | [2026-11-17T06:46:06.438005+00:00 · offload-model-offloading-1-28129d927ca2](model-offloading/campaign-20261117T064606Z-ca04bbea-offload-model-offloading-1/README.md) |
-| nemotron-nano-30b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 4.99 | [2026-11-22T00:33:48.737507+00:00 · offload-model-offloading-1-04df176a7bbb](model-offloading/campaign-20261122T003348Z-8d8d894b-offload-model-offloading-1/README.md) |
-| nemotron-nano-30b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 2.39 | [2026-11-17T06:46:06.438005+00:00 · offload-model-offloading-1-94b0edd74bf6](model-offloading/campaign-20261117T064606Z-ca04bbea-offload-model-offloading-1/README.md) |
-| nemotron-super-49b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 188 | [2026-11-17T15:25:29.656314+00:00 · offload-model-offloading-1-3143d7ff5534](model-offloading/campaign-20261117T152529Z-a4c8f742-offload-model-offloading-1/README.md) |
-| nemotron-super-49b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 12/27 | 228 | [2026-11-22T05:19:19.283193+00:00 · offload-model-offloading-1-fa9dc87abb1d](model-offloading/campaign-20261122T051919Z-18802dd7-offload-model-offloading-1/README.md) |
-| nemotron-super-49b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 12/27 | 164 | [2026-11-17T15:25:29.656314+00:00 · offload-model-offloading-1-d4bf061daedb](model-offloading/campaign-20261117T152529Z-a4c8f742-offload-model-offloading-1/README.md) |
-| phi4-reasoning-plus | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 0.524 | [2026-11-17T10:16:36.611138+00:00 · offload-model-offloading-1-26eb342f820d](model-offloading/campaign-20261117T101636Z-6ef57688-offload-model-offloading-1/README.md) |
-| phi4-reasoning-plus | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.467 | [2026-11-22T01:22:51.901483+00:00 · offload-model-offloading-1-3f84789d43f0](model-offloading/campaign-20261122T012251Z-02ce34e6-offload-model-offloading-1/README.md) |
-| phi4-reasoning-plus | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.396 | [2026-11-17T10:16:36.611138+00:00 · offload-model-offloading-1-9a6470999bac](model-offloading/campaign-20261117T101636Z-6ef57688-offload-model-offloading-1/README.md) |
-| qwen35-35b-moe | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 0.636 | [2026-11-17T07:05:52.741538+00:00 · offload-model-offloading-1-2c78be84112a](model-offloading/campaign-20261117T070552Z-eb1d47f8-offload-model-offloading-1/README.md) |
-| qwen35-35b-moe | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 27/27 | 7.48 | [2026-11-22T08:39:21.689539+00:00 · offload-model-offloading-1-2c1d7fe5267e](model-offloading/campaign-20261122T083921Z-1f20982a-offload-model-offloading-1/README.md) |
-| qwen35-35b-moe | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 21/27 | 13.2 | [2026-11-17T07:05:52.741538+00:00 · offload-model-offloading-1-117277261757](model-offloading/campaign-20261117T070552Z-eb1d47f8-offload-model-offloading-1/README.md) |
-| qwen38-27b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 23.5 | [2026-11-17T04:47:26.017294+00:00 · offload-model-offloading-1-60da8e110b61](model-offloading/campaign-20261117T044726Z-01d2a5a1-offload-model-offloading-1/README.md) |
-| qwen38-27b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 7.25 | [2026-11-22T01:07:25.413237+00:00 · offload-model-offloading-1-14e1a00935ac](model-offloading/campaign-20261122T010725Z-569a049b-offload-model-offloading-1/README.md) |
-| qwen38-27b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 16.1 | [2026-11-17T04:47:26.017294+00:00 · offload-model-offloading-1-f310d5966d5c](model-offloading/campaign-20261117T044726Z-01d2a5a1-offload-model-offloading-1/README.md) |
-
-[Run settings and experiment details](index/recommended/raider-wsl/model-offloading.md).
-
 <a id="runs-raider-windows"></a>
 
 #### raider-windows
 
-114 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
+116 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
 
 <a id="runs-raider-windows-decision-models"></a>
 
@@ -311,6 +177,152 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 [Run settings and experiment details](index/recommended/raider-windows/model-offloading.md).
 
+<a id="runs-raider-windows-visual-analysis"></a>
+
+##### visual-analysis
+
+| Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
+|---|---|---|---|---|---|---|---|---|
+| gemma4-31b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 10/10 | 0.181 | [2026-12-02T03:53:32.567934+00:00 · visualanalysis-visual-analysis-1-ee57b8111787](visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
+| muse-glimmer-30b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 10/10 | 3.13 | [2026-12-02T03:53:32.567934+00:00 · visualanalysis-visual-analysis-1-08b7edcefd94](visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
+
+[Run settings and experiment details](index/recommended/raider-windows/visual-analysis.md).
+
+<a id="runs-raider-wsl"></a>
+
+#### raider-wsl
+
+93 published jobs · windows-11-wsl2-ubuntu-26.04 · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
+
+<a id="runs-raider-wsl-decision-models"></a>
+
+##### decision-models
+
+| Model | Harness | Mode | Status | Workload | Completed | Checks passed | Wall time (median s) | Publication / job |
+|---|---|---|---|---|---|---|---|---|
+| llm-eval-clef-flash:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0453 | [2026-11-24T22:46:34.923711+00:00 · routing-decision-models-1-0701e943af0c](decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md) |
+| llm-eval-clef-flash:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0554 | [2026-11-24T22:41:17.740366+00:00 · routing-decision-models-1-0701e943af0c](decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1/README.md) |
+| llm-eval-clef:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.441 | [2026-11-24T22:46:34.923711+00:00 · routing-decision-models-1-cff82f501cf5](decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md) |
+| llm-eval-clef:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.534 | [2026-11-24T22:41:17.740366+00:00 · routing-decision-models-1-cff82f501cf5](decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1/README.md) |
+| llm-eval-d1-omni:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0131 | [2026-11-24T22:46:34.923711+00:00 · routing-decision-models-1-473146c3e729](decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md) |
+| llm-eval-d1-omni:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0379 | [2026-11-24T22:41:17.740366+00:00 · routing-decision-models-1-473146c3e729](decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1/README.md) |
+| llm-eval-d1:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0119 | [2026-11-24T22:46:34.923711+00:00 · routing-decision-models-1-b72471bb152f](decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md) |
+| llm-eval-d1:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0177 | [2026-11-24T22:41:17.740366+00:00 · routing-decision-models-1-b72471bb152f](decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1/README.md) |
+| llm-eval-laya:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0179 | [2026-11-24T22:46:34.923711+00:00 · routing-decision-models-1-8f34219dcce9](decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md) |
+| llm-eval-laya:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0141 | [2026-11-24T22:41:17.740366+00:00 · routing-decision-models-1-8f34219dcce9](decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1/README.md) |
+| llm-eval-nimble-v3:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0442 | [2026-11-24T22:46:34.923711+00:00 · routing-decision-models-1-2cfe79fef460](decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md) |
+| llm-eval-nimble-v3:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.055 | [2026-11-24T22:41:17.740366+00:00 · routing-decision-models-1-2cfe79fef460](decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1/README.md) |
+| llm-eval-nimble:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0514 | [2026-11-24T22:46:34.923711+00:00 · routing-decision-models-1-ac901abb4fcd](decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md) |
+| llm-eval-nimble:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0519 | [2026-11-24T22:41:17.740366+00:00 · routing-decision-models-1-ac901abb4fcd](decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1/README.md) |
+| llm-eval-nimble:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0526 | [2026-11-18T05:10:19.056084+00:00 · routing-llm-routing-1-ac901abb4fcd](llm-routing/campaign-20261118T051019Z-d72bad77-routing-llm-routing-1/README.md) |
+| llm-eval-pplx-decider:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.104 | [2026-11-24T22:46:34.923711+00:00 · routing-decision-models-1-efcc2160debc](decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md) |
+| llm-eval-pplx-decider:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.103 | [2026-11-24T22:41:17.740366+00:00 · routing-decision-models-1-efcc2160debc](decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1/README.md) |
+| llm-eval-tev1-0.8b:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.017 | [2026-11-24T22:46:34.923711+00:00 · routing-decision-models-1-49a41a2986fd](decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md) |
+| llm-eval-tev1-0.8b:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0147 | [2026-11-24T22:41:17.740366+00:00 · routing-decision-models-1-49a41a2986fd](decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1/README.md) |
+| llm-eval-tev1:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0311 | [2026-11-24T22:46:34.923711+00:00 · routing-decision-models-1-c6e41214da48](decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md) |
+| llm-eval-tev1:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0265 | [2026-11-24T22:41:17.740366+00:00 · routing-decision-models-1-c6e41214da48](decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1/README.md) |
+| llm-eval-tev1:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0249 | [2026-11-18T05:10:19.056084+00:00 · routing-llm-routing-1-c6e41214da48](llm-routing/campaign-20261118T051019Z-d72bad77-routing-llm-routing-1/README.md) |
+
+[Run settings and experiment details](index/recommended/raider-wsl/decision-models.md).
+
+<a id="runs-raider-wsl-hardware-fit"></a>
+
+##### hardware-fit
+
+| Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Input / configured context (tokens) | Placement evidence | Publication / job |
+|---|---|---|---|---|---|---|---|---|---|---|
+| inkling2-mini-26b-iq4_nl | KoboldCpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 27/27 | 6.48 | 15–44 / 8192 | 49 of 49 layers reported on GPU | [2026-11-24T22:52:10.518917+00:00 · fit-hardware-fit-1-681665f3272a](hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1/README.md) |
+| inkling2-mini-26b-iq4_nl | LM Studio | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 27/27 | 1.72 | 27–56 / 8192 | fit inferred from device memory, layer count unknown | [2026-11-24T23:22:44.997235+00:00 · fit-hardware-fit-1-971aedbccee6](hardware-fit/campaign-20261124T232244Z-86c68e03-fit-hardware-fit-1/README.md) |
+| inkling2-mini-26b-iq4_nl | Ollama | measured | failed | 9 tasks × 3 measured attempts | 0/27 | 0/27 | not recorded | not recorded / 8192 | failed before any request completed | [2026-11-24T23:08:11.066043+00:00 · fit-hardware-fit-1-9aa57a544a52](hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/README.md) |
+| measured-models-gguf | projection | projection | succeeded | capacity estimates | no model call | unscored | not recorded | not recorded / not recorded | capacity estimate | [2026-11-23T06:01:20.669483+00:00 · fit-hardware-fit-1-350a43aad20a](hardware-fit/campaign-20261123T060120Z-252fece8-fit-hardware-fit-1/README.md) |
+| measured-models-gguf-as-found | projection | projection | succeeded | capacity estimates | no model call | unscored | not recorded | not recorded / not recorded | capacity estimate | [2026-11-23T06:01:20.669483+00:00 · fit-hardware-fit-1-f008c633e429](hardware-fit/campaign-20261123T060120Z-252fece8-fit-hardware-fit-1/README.md) |
+| muse-glimmer-30b-kquant-17gb-q4_k_m | KoboldCpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 0.524 | 22–45 / 8192 | 53 of 53 layers reported on GPU | [2026-11-24T22:52:10.518917+00:00 · fit-hardware-fit-1-2672aee4239f](hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1/README.md) |
+| muse-glimmer-30b-kquant-17gb-q4_k_m | LM Studio | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 4.13 | 68–91 / 8192 | fit inferred from device memory, layer count unknown | [2026-11-24T23:22:44.997235+00:00 · fit-hardware-fit-1-54cda96c277e](hardware-fit/campaign-20261124T232244Z-86c68e03-fit-hardware-fit-1/README.md) |
+| muse-glimmer-30b-kquant-17gb-q4_k_m | Ollama | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 4.05 | 68–91 / 8192 | 53 of 53 layers reported on GPU | [2026-11-24T23:08:11.066043+00:00 · fit-hardware-fit-1-82d35f1d737c](hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/README.md) |
+| qwen38-27b-ud-q4_k_xl | KoboldCpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 2.96 | 23–45 / 8192 | 66 of 66 layers reported on GPU | [2026-11-24T22:52:10.518917+00:00 · fit-hardware-fit-1-1479e5e031a5](hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1/README.md) |
+| qwen38-27b-ud-q4_k_xl | KoboldCpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 2.78 | 23–45 / 8192 | 66 of 66 layers reported on GPU | [2026-11-23T06:04:54.502356+00:00 · fit-hardware-fit-1-1479e5e031a5](hardware-fit/campaign-20261123T060454Z-d3e0de27-fit-hardware-fit-1/README.md) |
+| qwen38-27b-ud-q4_k_xl | LM Studio | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 0.886 | 66–88 / 8192 | fit inferred from device memory, layer count unknown | [2026-11-23T12:06:32.733902+00:00 · fit-hardware-fit-1-4b1c74ff0cbf](hardware-fit/campaign-20261123T120632Z-53d7833d-fit-hardware-fit-1/README.md) |
+| qwen38-27b-ud-q4_k_xl | Ollama | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 1.87 | 66–88 / 8192 | 66 of 66 layers reported on GPU | [2026-11-24T23:08:11.066043+00:00 · fit-hardware-fit-1-aca7cd52ca80](hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/README.md) |
+| qwen38-27b-ud-q4_k_xl | Ollama | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 1.88 | 66–88 / 8192 | 66 of 66 layers reported on GPU | [2026-11-23T12:06:32.733902+00:00 · fit-hardware-fit-1-aca7cd52ca80](hardware-fit/campaign-20261123T120632Z-53d7833d-fit-hardware-fit-1/README.md) |
+
+[Run settings and experiment details](index/recommended/raider-wsl/hardware-fit.md).
+
+<a id="runs-raider-wsl-legal-models"></a>
+
+##### legal-models
+
+| Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
+|---|---|---|---|---|---|---|---|---|
+| fixture | fixture | retrieval · fixture | succeeded | 16 fictional matters | not recorded | 39/56 | not recorded | [2026-11-18T06:48:54.008458+00:00 · retrieval-legal-benchmark-1-5aef2f285d5d](legal-benchmark/campaign-20261118T064854Z-6746b621-retrieval-legal-benchmark-1/README.md) |
+| llm-eval-kimi-linear-48b:locked | Ollama | score · score-only | succeeded | 16 fictional matters | not recorded | 0/32 | not recorded | [2026-11-18T07:17:04.491102+00:00 · score-legal-benchmark-1-ff60ca399ae0](legal-benchmark/campaign-20261118T071704Z-9ee36cc3-score-legal-benchmark-1/README.md) |
+| llm-eval-kimi-linear-48b:locked | Ollama | generation · measured | succeeded | 16 fictional matters | not recorded | 0/32 | not recorded | [2026-11-18T06:48:54.008458+00:00 · generation-legal-benchmark-1-727308bd9fb4](legal-benchmark/campaign-20261118T064854Z-6746b621-generation-legal-benchmark-1/README.md) |
+| llm-eval-kimi-linear-48b:locked | Ollama | workflow · measured | succeeded | 16 fictional matters | not recorded | 0/32 | not recorded | [2026-11-18T06:48:54.008458+00:00 · workflow-legal-benchmark-1-00efc50ea670](legal-benchmark/campaign-20261118T064854Z-6746b621-workflow-legal-benchmark-1/README.md) |
+
+[Run settings and experiment details](index/recommended/raider-wsl/legal-models.md).
+
+<a id="runs-raider-wsl-model-offloading"></a>
+
+##### model-offloading
+
+| Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
+|---|---|---|---|---|---|---|---|---|
+| deepseek-r1-32b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 6/27 | 87 | [2026-11-17T08:03:18.282801+00:00 · offload-model-offloading-1-be7755f6bfa6](model-offloading/campaign-20261117T080318Z-29021cec-offload-model-offloading-1/README.md) |
+| deepseek-r1-32b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 6/27 | 95.6 | [2026-11-22T03:52:37.115669+00:00 · offload-model-offloading-1-10419522d3de](model-offloading/campaign-20261122T035237Z-c1de26ec-offload-model-offloading-1/README.md) |
+| deepseek-r1-32b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 3/27 | 82.7 | [2026-11-17T08:03:18.282801+00:00 · offload-model-offloading-1-09645320a4dd](model-offloading/campaign-20261117T080318Z-29021cec-offload-model-offloading-1/README.md) |
+| deepseek-r1-70b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 3/27 | 133 | [2026-11-17T22:09:44.960621+00:00 · offload-model-offloading-1-4f5a36938fca](model-offloading/campaign-20261117T220944Z-fb65881a-offload-model-offloading-1/README.md) |
+| deepseek-r1-70b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 3/27 | 150 | [2026-11-22T10:10:18.265305+00:00 · offload-model-offloading-1-9eda56ea4102](model-offloading/campaign-20261122T101018Z-e2ea6a6f-offload-model-offloading-1/README.md) |
+| deepseek-r1-70b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 6/27 | 148 | [2026-11-17T22:09:44.960621+00:00 · offload-model-offloading-1-2321c8a27cbf](model-offloading/campaign-20261117T220944Z-fb65881a-offload-model-offloading-1/README.md) |
+| gemma3-27b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 0.524 | [2026-11-17T07:37:53.627878+00:00 · offload-model-offloading-1-3c527ba7186d](model-offloading/campaign-20261117T073753Z-bee9d8ce-offload-model-offloading-1/README.md) |
+| gemma3-27b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 0.746 | [2026-11-22T00:48:54.495143+00:00 · offload-model-offloading-1-097e8d2fdfb9](model-offloading/campaign-20261122T004854Z-df06d9cb-offload-model-offloading-1/README.md) |
+| gemma3-27b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 0.604 | [2026-11-17T07:37:53.627878+00:00 · offload-model-offloading-1-192aa0635cfc](model-offloading/campaign-20261117T073753Z-bee9d8ce-offload-model-offloading-1/README.md) |
+| gemma4-26b-moe | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 21/27 | 0.523 | [2026-11-18T05:04:51.044818+00:00 · offload-model-offloading-1-44b1e0ca0edb](model-offloading/campaign-20261118T050451Z-60d1fe39-offload-model-offloading-1/README.md) |
+| gemma4-26b-moe | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 21/27 | 14.2 | [2026-11-22T14:37:02.810790+00:00 · offload-model-offloading-1-d6bed139f905](model-offloading/campaign-20261122T143702Z-f61498fb-offload-model-offloading-1/README.md) |
+| gemma4-26b-moe | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 12.5 | [2026-11-23T10:47:21.531863+00:00 · offload-model-offloading-1-a5de5a44d6b9](model-offloading/campaign-20261123T104721Z-e2a3aa26-offload-model-offloading-1/README.md) |
+| gemma4-26b-moe | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 12.5 | [2026-11-18T12:06:58.177136+00:00 · offload-model-offloading-1-a5de5a44d6b9](model-offloading/campaign-20261118T120658Z-2f4fa5af-offload-model-offloading-1/README.md) |
+| gemma4-26b-moe | Ollama | category-smoke | failed | not recorded | not recorded | unscored | not recorded | [2026-11-18T05:04:51.044818+00:00 · offload-model-offloading-1-a5de5a44d6b9](model-offloading/campaign-20261118T050451Z-60d1fe39-offload-model-offloading-1/README.md) |
+| gemma4-31b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 21/27 | 0.524 | [2026-11-17T05:29:08.767878+00:00 · offload-model-offloading-1-9729952f4b4b](model-offloading/campaign-20261117T052908Z-16a250ab-offload-model-offloading-1/README.md) |
+| gemma4-31b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 52.6 | [2026-11-22T03:01:32.201045+00:00 · offload-model-offloading-1-3f1d0d5d9170](model-offloading/campaign-20261122T030132Z-4cfa054c-offload-model-offloading-1/README.md) |
+| gemma4-31b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 50.3 | [2026-11-17T05:29:08.767878+00:00 · offload-model-offloading-1-3a3ebc52dbf6](model-offloading/campaign-20261117T052908Z-16a250ab-offload-model-offloading-1/README.md) |
+| kimi-dev-72b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.626 | [2026-11-18T01:48:08.266672+00:00 · offload-model-offloading-1-2357915b8f64](model-offloading/campaign-20261118T014808Z-cc8eec8c-offload-model-offloading-1/README.md) |
+| kimi-dev-72b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.577 | [2026-11-22T12:48:04.925010+00:00 · offload-model-offloading-1-e5b59b4414ba](model-offloading/campaign-20261122T124804Z-80069b0a-offload-model-offloading-1/README.md) |
+| kimi-dev-72b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.473 | [2026-11-18T09:18:47.453461+00:00 · offload-model-offloading-1-83cefbf471c1](model-offloading/campaign-20261118T091847Z-e5ed63b4-offload-model-offloading-1/README.md) |
+| kimi-dev-72b | Ollama | category-smoke | failed | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.474 | [2026-11-18T01:48:08.266672+00:00 · offload-model-offloading-1-83cefbf471c1](model-offloading/campaign-20261118T014808Z-cc8eec8c-offload-model-offloading-1/README.md) |
+| kimi-linear-48b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 0.524 | [2026-11-17T04:38:57.176908+00:00 · offload-model-offloading-1-0663edde83e7](model-offloading/campaign-20261117T043857Z-d2cbbd81-offload-model-offloading-1/README.md) |
+| kimi-linear-48b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 0.0948 | [2026-11-22T00:17:56.525316+00:00 · offload-model-offloading-1-271b4a18bdab](model-offloading/campaign-20261122T001756Z-e1adff6b-offload-model-offloading-1/README.md) |
+| kimi-linear-48b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 0.0915 | [2026-11-17T04:38:57.176908+00:00 · offload-model-offloading-1-1ae17d24547e](model-offloading/campaign-20261117T043857Z-d2cbbd81-offload-model-offloading-1/README.md) |
+| laguna-xs21 | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 3/27 | 0.531 | [2026-11-17T06:17:20.323277+00:00 · offload-model-offloading-1-29fef6a4c03e](model-offloading/campaign-20261117T061720Z-22ef705a-offload-model-offloading-1/README.md) |
+| laguna-xs21 | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 15.4 | [2026-11-22T08:09:15.198976+00:00 · offload-model-offloading-1-763cbda33c3c](model-offloading/campaign-20261122T080915Z-a8f825b0-offload-model-offloading-1/README.md) |
+| laguna-xs21 | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 21/27 | 15 | [2026-11-17T06:17:20.323277+00:00 · offload-model-offloading-1-e08cf58f281b](model-offloading/campaign-20261117T061720Z-22ef705a-offload-model-offloading-1/README.md) |
+| llama3-70b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 0.566 | [2026-11-17T21:37:17.798254+00:00 · offload-model-offloading-1-cf340a409611](model-offloading/campaign-20261117T213717Z-0797f5e5-offload-model-offloading-1/README.md) |
+| llama3-70b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 0.446 | [2026-11-22T09:47:09.688631+00:00 · offload-model-offloading-1-d4a0e8e8470a](model-offloading/campaign-20261122T094709Z-cbbdfa68-offload-model-offloading-1/README.md) |
+| llama3-70b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 0.383 | [2026-11-17T21:37:17.798254+00:00 · offload-model-offloading-1-a40c31013f27](model-offloading/campaign-20261117T213717Z-0797f5e5-offload-model-offloading-1/README.md) |
+| llama31-70b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 12/27 | 0.566 | [2026-11-17T20:27:20.288013+00:00 · offload-model-offloading-1-1466120223c6](model-offloading/campaign-20261117T202720Z-89dcd579-offload-model-offloading-1/README.md) |
+| llama31-70b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.888 | [2026-11-22T09:24:00.424942+00:00 · offload-model-offloading-1-10e3fa786966](model-offloading/campaign-20261122T092400Z-30894afc-offload-model-offloading-1/README.md) |
+| llama31-70b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.767 | [2026-11-17T20:27:20.288013+00:00 · offload-model-offloading-1-52df5e5eccae](model-offloading/campaign-20261117T202720Z-89dcd579-offload-model-offloading-1/README.md) |
+| llama33-70b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 0.565 | [2026-11-17T21:03:08.664966+00:00 · offload-model-offloading-1-10b30d53fd20](model-offloading/campaign-20261117T210308Z-f839a69f-offload-model-offloading-1/README.md) |
+| llama33-70b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 0.447 | [2026-11-22T09:00:27.097149+00:00 · offload-model-offloading-1-c705435db276](model-offloading/campaign-20261122T090027Z-2fbb4fe0-offload-model-offloading-1/README.md) |
+| llama33-70b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 0.386 | [2026-11-17T21:03:08.664966+00:00 · offload-model-offloading-1-bd49a015ccb1](model-offloading/campaign-20261117T210308Z-f839a69f-offload-model-offloading-1/README.md) |
+| mistral-small31 | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 6/27 | 0.544 | [2026-11-17T19:50:01.642107+00:00 · offload-model-offloading-1-4fdd4a317ab7](model-offloading/campaign-20261117T195001Z-d94a644a-offload-model-offloading-1/README.md) |
+| mistral-small31 | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 6/27 | 0.422 | [2026-11-22T12:21:21.407264+00:00 · offload-model-offloading-1-0c83a717d527](model-offloading/campaign-20261122T122121Z-ad75034c-offload-model-offloading-1/README.md) |
+| mistral-small31 | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 6/27 | 0.357 | [2026-11-17T19:50:01.642107+00:00 · offload-model-offloading-1-6415edfa1ed2](model-offloading/campaign-20261117T195001Z-d94a644a-offload-model-offloading-1/README.md) |
+| nemotron-nano-30b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 3/27 | 0.525 | [2026-11-17T06:46:06.438005+00:00 · offload-model-offloading-1-28129d927ca2](model-offloading/campaign-20261117T064606Z-ca04bbea-offload-model-offloading-1/README.md) |
+| nemotron-nano-30b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 4.99 | [2026-11-22T00:33:48.737507+00:00 · offload-model-offloading-1-04df176a7bbb](model-offloading/campaign-20261122T003348Z-8d8d894b-offload-model-offloading-1/README.md) |
+| nemotron-nano-30b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 2.39 | [2026-11-17T06:46:06.438005+00:00 · offload-model-offloading-1-94b0edd74bf6](model-offloading/campaign-20261117T064606Z-ca04bbea-offload-model-offloading-1/README.md) |
+| nemotron-super-49b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 188 | [2026-11-17T15:25:29.656314+00:00 · offload-model-offloading-1-3143d7ff5534](model-offloading/campaign-20261117T152529Z-a4c8f742-offload-model-offloading-1/README.md) |
+| nemotron-super-49b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 12/27 | 228 | [2026-11-22T05:19:19.283193+00:00 · offload-model-offloading-1-fa9dc87abb1d](model-offloading/campaign-20261122T051919Z-18802dd7-offload-model-offloading-1/README.md) |
+| nemotron-super-49b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 12/27 | 164 | [2026-11-17T15:25:29.656314+00:00 · offload-model-offloading-1-d4bf061daedb](model-offloading/campaign-20261117T152529Z-a4c8f742-offload-model-offloading-1/README.md) |
+| phi4-reasoning-plus | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 0.524 | [2026-11-17T10:16:36.611138+00:00 · offload-model-offloading-1-26eb342f820d](model-offloading/campaign-20261117T101636Z-6ef57688-offload-model-offloading-1/README.md) |
+| phi4-reasoning-plus | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.467 | [2026-11-22T01:22:51.901483+00:00 · offload-model-offloading-1-3f84789d43f0](model-offloading/campaign-20261122T012251Z-02ce34e6-offload-model-offloading-1/README.md) |
+| phi4-reasoning-plus | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.396 | [2026-11-17T10:16:36.611138+00:00 · offload-model-offloading-1-9a6470999bac](model-offloading/campaign-20261117T101636Z-6ef57688-offload-model-offloading-1/README.md) |
+| qwen35-35b-moe | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 0.636 | [2026-11-17T07:05:52.741538+00:00 · offload-model-offloading-1-2c78be84112a](model-offloading/campaign-20261117T070552Z-eb1d47f8-offload-model-offloading-1/README.md) |
+| qwen35-35b-moe | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 27/27 | 7.48 | [2026-11-22T08:39:21.689539+00:00 · offload-model-offloading-1-2c1d7fe5267e](model-offloading/campaign-20261122T083921Z-1f20982a-offload-model-offloading-1/README.md) |
+| qwen35-35b-moe | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 21/27 | 13.2 | [2026-11-17T07:05:52.741538+00:00 · offload-model-offloading-1-117277261757](model-offloading/campaign-20261117T070552Z-eb1d47f8-offload-model-offloading-1/README.md) |
+| qwen38-27b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 23.5 | [2026-11-17T04:47:26.017294+00:00 · offload-model-offloading-1-60da8e110b61](model-offloading/campaign-20261117T044726Z-01d2a5a1-offload-model-offloading-1/README.md) |
+| qwen38-27b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 7.25 | [2026-11-22T01:07:25.413237+00:00 · offload-model-offloading-1-14e1a00935ac](model-offloading/campaign-20261122T010725Z-569a049b-offload-model-offloading-1/README.md) |
+| qwen38-27b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 16.1 | [2026-11-17T04:47:26.017294+00:00 · offload-model-offloading-1-f310d5966d5c](model-offloading/campaign-20261117T044726Z-01d2a5a1-offload-model-offloading-1/README.md) |
+
+[Run settings and experiment details](index/recommended/raider-wsl/model-offloading.md).
+
 <a id="runs-raider-ubuntu"></a>
 
 #### raider-ubuntu
@@ -339,6 +351,9 @@ These notes describe the dated campaigns below. Later reruns, different protocol
 
 MSI Raider 18 HX AI A2XWJG, Intel Core Ultra 9 285HX, NVIDIA RTX 5090 Laptop (24,463 MiB, driver 610.74), 63.4 GiB RAM, Phison 2 TB NVMe (NTFS), Windows 11 Pro 10.0.26300, AC power, MSI Center "Best Performance", MUX in MSHybrid mode. VMware, the consumer Ollama tray app and Teams were closed before the measured runs, with one exception: the Ollama tray app was running idle, with no model loaded, during the Gemma 4 26B A4B campaign of 2026-11-11, and a Claude Code session with background agents was reading source files on the host during that campaign.
 
+<!-- visual-analysis-windows-2026-12-02-bullet:start -->
+- **Visual analysis on Windows of 2026-12-02** ([table and notes](#visual-analysis-on-windows-of-2026-12-02)). The [visual analysis experiment](../../experiments/visual-analysis/README.md) was measured for the first time, on its five original fixture tasks (counting, spatial relations, a bar chart, OCR and a three-frame sequence). `gemma4:31b` and `muse-glimmer:30b`, both at Q4_K_M and entirely on the GPU through Ollama 0.40.19, answer all five exactly: 5 of 5 tasks, 14 of 14 fields, valid format every time. Gemma 4 31B takes a median 0.80 s per request and Muse Glimmer 30B 3.64 s, because Muse's backend counts 102 to 206 completion tokens for answers that Gemma writes in 17 to 34. The fixtures are at ceiling for both models, so they do not rank them.
+<!-- visual-analysis-windows-2026-12-02-bullet:end -->
 <!-- rerun-2026-11-15-bullet:start -->
 - **Rerun of 2026-11-15** ([table and notes](#rerun-of-2026-11-15)). All seventeen models of the matrix were measured again, the five slow ones on 2026-11-15 to 2026-11-16. 44 of 49 model and harness pairs with a succeeded run in both measurements pass the same number of checks; the others are `laguna-xs21` on LM Studio, `qwen35-35b-moe` on LM Studio, `deepseek-r1-32b` on LM Studio, `deepseek-r1-70b` on LM Studio, `nemotron-super-49b` on LM Studio. Median wall time per request differs by 2.2 % and median output rate by 1.8 %.
 <!-- rerun-2026-11-15-bullet:end -->
@@ -389,6 +404,32 @@ The laptop of `raider-windows` (MSI Raider 18 HX AI A2XWJG, Intel Core Ultra 9 2
 #### `raider-ubuntu`
 
 Synthetic fixture run only. No conclusions.
+
+<!-- visual-analysis-windows-2026-12-02:start -->
+
+### Visual analysis on Windows of 2026-12-02
+
+On 2026-12-02 (UTC) the [visual analysis experiment](../../experiments/visual-analysis/README.md) ran on `raider-windows` with real models for the first time, on code revision `329dc12`. One [report](visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) holds two jobs. The workload `original-visual-smoke-v1` has five tasks over seven frozen images: count red circles and blue squares, give two relative positions, read three bar values and the largest, read an order card, and follow a circle across a line in three timestamped frames. Each task has one warm-up and two measured requests, so each job has ten measured requests, with a context of 8,192 tokens and at most 256 output tokens. Both models are vision-capable models of the user's own Ollama library, so nothing was downloaded. The [model origins](../MODELS.md#model-origins) list both as US models. Medians and percentiles use linear interpolation, as the report does.
+
+| Model | Developer | US model | File in the store | Layers on the GPU | Exact tasks | Fields | Valid format | Request, s: median / p95 | First output, s: median / p95 | Backend decode, tokens/s (median) | Completion tokens per answer |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `gemma4-31b` | Google | yes | 18.50 GiB, Q4_K_M | 61 of 61 | 5/5 | 14/14 | 5/5 | 0.80 / 1.31 | 0.18 / 0.30 | 34.6 | 17 to 34 |
+| `muse-glimmer-30b` | Meta | yes | 15.61 GiB, Q4_K_M, plus a 1.30 GiB projector | 53 of 53 | 5/5 | 14/14 | 5/5 | 3.64 / 5.42 | 3.13 / 4.70 | 38.9 | 102 to 206 |
+
+Median request time by task, in seconds, Gemma 4 31B against Muse Glimmer 30B: counting 0.65 against 3.46, spatial 0.80 against 4.78, chart 0.90 against 3.64, OCR 0.67 against 2.71, sequence 1.31 against 5.42. With two measured requests per task, a task's median is the mean of the two.
+
+What to keep in mind:
+
+- **Both models answer every task exactly, so this suite does not separate them.** Five tasks, two measured answers each, 14 of 14 fields in each job's first answers and 28 of 28 across all ten measured requests, and no failed request, invalid format or missing task. The images are original geometric scenes meant to check the harness. A held-out suite of real images is needed before the result says anything about vision quality.
+- **The latency gap is generated tokens, not the images.** Prompts are of similar size (173 to 384 tokens for Gemma, 229 to 531 for Muse, images included), and decode time (completion tokens divided by the backend's decode rate) is 96 to 98 % of Muse's request time and 72 to 81 % of Gemma's. But Muse's backend counts 102 to 206 completion tokens for answers that Gemma writes in 17 to 34. At Muse's decode rate only 10 to 28 tokens fit between its first visible output and the end of the request, so the rest were generated before the answer began, which is why the first output arrives at 3.1 s of a 3.6 s request. All 30 requests are graded exact, but the output text is not in the bundle, and `reasoning_chars` (0 everywhere) counts only a separate thinking stream, so it shows nothing here. The pattern is consistent with a hidden phase that `think: false` does not switch off for this model; the cause was not checked. For Muse the first-output time is therefore not a time to first token.
+- **Thinking is a controlled setting.** Both cases send `think: false` in `request_options`. With Ollama's default, a probe of `gemma4:31b` on a text classification prompt, which is not part of these measurements, spent all 128 output tokens on thinking and returned empty content. These cases cap the output at 256 tokens and Muse already uses 102 to 206 of them with thinking off, so thinking was switched off rather than the budget raised. A run with thinking on needs a larger budget and is a different case.
+- **The first request of each job loads the model.** Its warm-up took 11.8 s for Gemma 4 31B (10.0 s of load) and 20.9 s for Muse Glimmer 30B (17.0 s). Warm-ups are excluded from every figure above. The two loads are not comparable: Gemma's file was still in the page cache from the preload, while the system's disk read counter rose by 17.2 GiB during the Muse job against 0.6 GiB during the Gemma job.
+- **Placement and memory.** A preload at the job's context of 8,192 tokens put all 61 (Gemma) and 53 (Muse) layers on the GPU, and Ollama reported 18.9 GiB and 15.6 GiB resident, all of it in VRAM; the server log also lists a 1,102 MiB (Gemma) and a 721 MiB (Muse) CUDA host buffer. The preload is not in the raw records, which see placement only through device-wide GPU memory. During the jobs at least 41.8 GiB of RAM stayed available and the page file use stayed flat (0.70 to 0.72 GiB). The swap-in and swap-out counters read 0 in every sample, but psutil reports them as 0 on Windows, so they show nothing about paging. The sampled GPU memory peaked at 22,926 MiB during the Gemma job and 19,204 MiB during the Muse job, on top of a baseline of 1,479 MiB (about 1.4 GiB) in use by other programs; the Muse job's first sample (22,926 MiB) still saw the Gemma model, which Ollama evicts when the next one loads, so it is left out of that peak. The server process tree held at most 4.2 GiB of RAM (1.8 GiB in the Muse job). GPU power peaked at 130 and 140 W, above the 34 to 63 W of the CPU-split runs above, as every layer ran on the GPU here.
+- **Provenance is declared, not attested.** `gemma4:31b` is the Ollama library manifest `sha256:6316f0629137…` with a model layer of 19,868,969,920 bytes (SHA256 `280af6832eca23cb…`) whose vision tower is inside the GGUF. `muse-glimmer:30b` is the manifest `sha256:de878ce33ad8…` with a model layer of 16,756,681,056 bytes (SHA256 `71b5c9c9abbc2a9e…`) and a separate projector layer of 1,400,328,928 bytes (SHA256 `f48b452316f9b213…`). The byte counts come from the manifests; the bundle records the digests. Ollama renders both with built-in renderers, so the recorded template hash covers only the `{{ .Prompt }}` string it reports, not the renderer's behavior; the cases say so. The files are the user's own installs, shared with a second Ollama server read-only.
+- **Conditions.** Windows 11 Pro 10.0.26300, BIOS E1824IMS.318, NVIDIA driver 610.74, 63.4 GiB of RAM, AC power with the Balanced plan (never sleeps on AC), 2 TB Phison NVMe. The MSI Center profile and the MUX mode were not observed in this session. The measurements ran on a separate Ollama 0.40.19 server on port 11435 (`OLLAMA_NUM_PARALLEL=1`, `OLLAMA_MAX_LOADED_MODELS=1`, `OLLAMA_NO_CLOUD=1`, `OLLAMA_NOPRUNE=1`). The user's VMware virtual machine was suspended and the Workstation window closed before the run. Teams and the consumer Ollama tray app (idle, no model loaded) were running, as were a Brave browser, Proton VPN, and the ChatGPT and Claude desktop apps; the Windows campaigns above had Teams closed, and the tray app too except on 2026-11-11.
+- **Not run.** The examples' LM Studio slot (no LM Studio model files were installed), Inkling 2 Mini (not installed, and Ollama 0.40.17 could not load it), WSL2 and native Ubuntu. Run the experiment on those to compare harnesses and operating systems.
+
+<!-- visual-analysis-windows-2026-12-02:end -->
 
 <!-- hardware-fit-wsl-2026-11-24:start -->
 
@@ -866,11 +907,20 @@ The four legal benchmark runs that ran on the Windows host on 2026-11-15 ran aga
 
 | Category | Indexes (results) |
 |---|---|
-| Hardware configuration | [raider-ubuntu](index/hardware/raider-ubuntu.md) (1) · [raider-windows](index/hardware/raider-windows.md) (114) · [raider-wsl](index/hardware/raider-wsl.md) (93) |
-| Experiment | [decision-models](index/experiment/decision-models.md) (27) · [hardware-fit](index/experiment/hardware-fit.md) (13) · [legal-models](index/experiment/legal-models.md) (8) · [model-offloading](index/experiment/model-offloading.md) (160) |
-| Harness | [category](index/harness/category.md) (1) · [fixture](index/harness/fixture.md) (2) · [koboldcpp](index/harness/koboldcpp.md) (55) · [lmstudio](index/harness/lmstudio.md) (54) · [ollama](index/harness/ollama.md) (94) · [projection](index/harness/projection.md) (2) |
-| Model | [category](index/model/category.md) (1) · [deepseek-r1-32b](index/model/deepseek-r1-32b.md) (12) · [deepseek-r1-70b](index/model/deepseek-r1-70b.md) (9) · [fixture](index/model/fixture.md) (2) · [gemma3-27b](index/model/gemma3-27b.md) (9) · [gemma4-26b-moe](index/model/gemma4-26b-moe.md) (11) · [gemma4-31b](index/model/gemma4-31b.md) (10) · [inkling2-mini-26b-iq4_nl](index/model/inkling2-mini-26b-iq4_nl.md) (3) · [kimi-dev-72b](index/model/kimi-dev-72b.md) (10) · [kimi-linear-48b](index/model/kimi-linear-48b.md) (9) · [laguna-xs21](index/model/laguna-xs21.md) (9) · [llama3-70b](index/model/llama3-70b.md) (9) · [llama31-70b](index/model/llama31-70b.md) (9) · [llama33-70b](index/model/llama33-70b.md) (9) · [llm-eval-clef-flash:locked](index/model/llm-eval-clef-flash-locked.md) (2) · [llm-eval-clef:locked](index/model/llm-eval-clef-locked.md) (2) · [llm-eval-d1-omni:locked](index/model/llm-eval-d1-omni-locked.md) (2) · [llm-eval-d1:locked](index/model/llm-eval-d1-locked.md) (2) · [llm-eval-kimi-linear-48b:locked](index/model/llm-eval-kimi-linear-48b-locked.md) (6) · [llm-eval-laya:locked](index/model/llm-eval-laya-locked.md) (2) · [llm-eval-nimble-v3:locked](index/model/llm-eval-nimble-v3-locked.md) (2) · [llm-eval-nimble:locked](index/model/llm-eval-nimble-locked.md) (5) · [llm-eval-pplx-decider:locked](index/model/llm-eval-pplx-decider-locked.md) (2) · [llm-eval-tev1-0.8b:locked](index/model/llm-eval-tev1-0.8b-locked.md) (2) · [llm-eval-tev1:locked](index/model/llm-eval-tev1-locked.md) (5) · [measured-models-gguf](index/model/measured-models-gguf.md) (1) · [measured-models-gguf-as-found](index/model/measured-models-gguf-as-found.md) (1) · [mistral-small31](index/model/mistral-small31.md) (9) · [muse-glimmer-30b-kquant-17gb-q4_k_m](index/model/muse-glimmer-30b-kquant-17gb-q4_k_m.md) (3) · [nemotron-nano-30b](index/model/nemotron-nano-30b.md) (9) · [nemotron-super-49b](index/model/nemotron-super-49b.md) (9) · [phi4-reasoning-plus](index/model/phi4-reasoning-plus.md) (9) · [qwen35-35b-moe](index/model/qwen35-35b-moe.md) (9) · [qwen38-27b](index/model/qwen38-27b.md) (9) · [qwen38-27b-ud-q4_k_xl](index/model/qwen38-27b-ud-q4_k_xl.md) (5) |
-| Date (UTC) | [2026-11-24](index/date/2026-11-24.md) (28) · [2026-11-23](index/date/2026-11-23.md) (6) · [2026-11-22](index/date/2026-11-22.md) (17) · [2026-11-18](index/date/2026-11-18.md) (12) · [2026-11-17](index/date/2026-11-17.md) (30) · [2026-11-16](index/date/2026-11-16.md) (12) · [2026-11-15](index/date/2026-11-15.md) (45) · [2026-11-11](index/date/2026-11-11.md) (3) · [2026-11-10](index/date/2026-11-10.md) (30) · [2026-11-09](index/date/2026-11-09.md) (19) · [2026-11-08](index/date/2026-11-08.md) (6) |
+| Hardware configuration | [raider-ubuntu](index/hardware/raider-ubuntu.md) (1) · [raider-windows](index/hardware/raider-windows.md) (116) · [raider-wsl](index/hardware/raider-wsl.md) (93) |
+| Experiment | [decision-models](index/experiment/decision-models.md) (27) · [hardware-fit](index/experiment/hardware-fit.md) (13) · [legal-models](index/experiment/legal-models.md) (8) · [model-offloading](index/experiment/model-offloading.md) (160) · [visual-analysis](index/experiment/visual-analysis.md) (2) |
+| Harness | [category](index/harness/category.md) (1) · [fixture](index/harness/fixture.md) (2) · [koboldcpp](index/harness/koboldcpp.md) (55) · [lmstudio](index/harness/lmstudio.md) (54) · [ollama](index/harness/ollama.md) (96) · [projection](index/harness/projection.md) (2) |
+| Model | [category](index/model/category.md) (1) · [deepseek-r1-32b](index/model/deepseek-r1-32b.md) (12) · [deepseek-r1-70b](index/model/deepseek-r1-70b.md) (9) · [fixture](index/model/fixture.md) (2) · [gemma3-27b](index/model/gemma3-27b.md) (9) · [gemma4-26b-moe](index/model/gemma4-26b-moe.md) (11) · [gemma4-31b](index/model/gemma4-31b.md) (11) · [inkling2-mini-26b-iq4_nl](index/model/inkling2-mini-26b-iq4_nl.md) (3) · [kimi-dev-72b](index/model/kimi-dev-72b.md) (10) · [kimi-linear-48b](index/model/kimi-linear-48b.md) (9) · [laguna-xs21](index/model/laguna-xs21.md) (9) · [llama3-70b](index/model/llama3-70b.md) (9) · [llama31-70b](index/model/llama31-70b.md) (9) · [llama33-70b](index/model/llama33-70b.md) (9) · [llm-eval-clef-flash:locked](index/model/llm-eval-clef-flash-locked.md) (2) · [llm-eval-clef:locked](index/model/llm-eval-clef-locked.md) (2) · [llm-eval-d1-omni:locked](index/model/llm-eval-d1-omni-locked.md) (2) · [llm-eval-d1:locked](index/model/llm-eval-d1-locked.md) (2) · [llm-eval-kimi-linear-48b:locked](index/model/llm-eval-kimi-linear-48b-locked.md) (6) · [llm-eval-laya:locked](index/model/llm-eval-laya-locked.md) (2) · [llm-eval-nimble-v3:locked](index/model/llm-eval-nimble-v3-locked.md) (2) · [llm-eval-nimble:locked](index/model/llm-eval-nimble-locked.md) (5) · [llm-eval-pplx-decider:locked](index/model/llm-eval-pplx-decider-locked.md) (2) · [llm-eval-tev1-0.8b:locked](index/model/llm-eval-tev1-0.8b-locked.md) (2) · [llm-eval-tev1:locked](index/model/llm-eval-tev1-locked.md) (5) · [measured-models-gguf](index/model/measured-models-gguf.md) (1) · [measured-models-gguf-as-found](index/model/measured-models-gguf-as-found.md) (1) · [mistral-small31](index/model/mistral-small31.md) (9) · [muse-glimmer-30b](index/model/muse-glimmer-30b.md) (1) · [muse-glimmer-30b-kquant-17gb-q4_k_m](index/model/muse-glimmer-30b-kquant-17gb-q4_k_m.md) (3) · [nemotron-nano-30b](index/model/nemotron-nano-30b.md) (9) · [nemotron-super-49b](index/model/nemotron-super-49b.md) (9) · [phi4-reasoning-plus](index/model/phi4-reasoning-plus.md) (9) · [qwen35-35b-moe](index/model/qwen35-35b-moe.md) (9) · [qwen38-27b](index/model/qwen38-27b.md) (9) · [qwen38-27b-ud-q4_k_xl](index/model/qwen38-27b-ud-q4_k_xl.md) (5) |
+| Date (UTC) | [2026-12-02](index/date/2026-12-02.md) (2) · [2026-11-24](index/date/2026-11-24.md) (28) · [2026-11-23](index/date/2026-11-23.md) (6) · [2026-11-22](index/date/2026-11-22.md) (17) · [2026-11-18](index/date/2026-11-18.md) (12) · [2026-11-17](index/date/2026-11-17.md) (30) · [2026-11-16](index/date/2026-11-16.md) (12) · [2026-11-15](index/date/2026-11-15.md) (45) · [2026-11-11](index/date/2026-11-11.md) (3) · [2026-11-10](index/date/2026-11-10.md) (30) · [2026-11-09](index/date/2026-11-09.md) (19) · [2026-11-08](index/date/2026-11-08.md) (6) |
+
+### visual-analysis: models by harness
+
+Each cell links to the report of every published run of that model on that harness, newest first. Models are ordered by their newest run.
+
+| Model | [ollama](index/harness/ollama.md) |
+|---|---|
+| [gemma4-31b](index/model/gemma4-31b.md) | [2026-12-02 raider-windows](visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
+| [muse-glimmer-30b](index/model/muse-glimmer-30b.md) | [2026-12-02 raider-windows](visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
 
 ### hardware-fit: models by harness
 
@@ -1921,6 +1971,7 @@ Hardware configuration `raider-windows`, GPU offload ratio 0.308. The layer coun
 
 | Experiment | Publication time UTC | Status | Synthetic flag or execution kinds | Results |
 |---|---|---|---|---|
+| visual-analysis | 2026-12-02T03:53:32.567934+00:00 | complete | False | [Report](visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
 | hardware-fit | 2026-11-24T23:22:44.997235+00:00 | complete | False | [Report](hardware-fit/campaign-20261124T232244Z-86c68e03-fit-hardware-fit-1/README.md) |
 | hardware-fit | 2026-11-24T23:08:11.066043+00:00 | incomplete | False | [Report](hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/README.md) |
 | hardware-fit | 2026-11-24T22:52:10.518917+00:00 | complete | False | [Report](hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1/README.md) |
