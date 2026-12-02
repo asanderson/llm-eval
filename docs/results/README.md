@@ -351,6 +351,9 @@ These notes describe the dated campaigns below. Later reruns, different protocol
 
 MSI Raider 18 HX AI A2XWJG, Intel Core Ultra 9 285HX, NVIDIA RTX 5090 Laptop (24,463 MiB, driver 610.74), 63.4 GiB RAM, Phison 2 TB NVMe (NTFS), Windows 11 Pro 10.0.26300, AC power, MSI Center "Best Performance", MUX in MSHybrid mode. VMware, the consumer Ollama tray app and Teams were closed before the measured runs, with one exception: the Ollama tray app was running idle, with no model loaded, during the Gemma 4 26B A4B campaign of 2026-11-11, and a Claude Code session with background agents was reading source files on the host during that campaign.
 
+<!-- transcription-windows-2026-12-02-bullet:start -->
+- **Transcription on Windows of 2026-12-02** ([table and notes](#transcription-on-windows-of-2026-12-02)). First measurement of the experiment, on nine public English clips (97 s). Whisper large-v3 makes 10 word errors in 227 (WER 4.4 %) and Granite Speech 5.0 2B Q8_0 makes 13 (5.7 %); Granite has the lower character error rate, 2.2 % against 2.9 %. Median request time is 0.57 s for Granite, served by a resident model, and 11.2 s for Whisper, which reloads its checkpoint on every request, so the two times do not compare the models.
+<!-- transcription-windows-2026-12-02-bullet:end -->
 <!-- rerun-2026-11-15-bullet:start -->
 - **Rerun of 2026-11-15** ([table and notes](#rerun-of-2026-11-15)). All seventeen models of the matrix were measured again, the five slow ones on 2026-11-15 to 2026-11-16. 44 of 49 model and harness pairs with a succeeded run in both measurements pass the same number of checks; the others are `laguna-xs21` on LM Studio, `qwen35-35b-moe` on LM Studio, `deepseek-r1-32b` on LM Studio, `deepseek-r1-70b` on LM Studio, `nemotron-super-49b` on LM Studio. Median wall time per request differs by 2.2 % and median output rate by 1.8 %.
 <!-- rerun-2026-11-15-bullet:end -->
@@ -401,6 +404,29 @@ The laptop of `raider-windows` (MSI Raider 18 HX AI A2XWJG, Intel Core Ultra 9 2
 #### `raider-ubuntu`
 
 Synthetic fixture run only. No conclusions.
+
+<!-- transcription-windows-2026-12-02:start -->
+
+### Transcription on Windows of 2026-12-02
+
+On 2026-12-02 (UTC) the [transcription experiment](../../experiments/transcription/README.md) ran on `raider-windows` with real speech recognition for the first time, on code revision `fbe3c87` ([report](transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md)). The nine clips (97 s in all) are the 11 s `jfk.flac` of the openai/whisper tests and eight LibriSpeech utterances (CC BY 4.0) of one speaker from `hf-internal-testing/librispeech_asr_dummy`, with their published transcripts; the references were not re-reviewed by listening. Each clip has one warm-up and three measured requests. Error rates use the first measured request of each clip; times use all 27. The suite is not in the repository.
+
+| Model | Developer | Run as | Word errors / 227 | WER | CER | Request, s: median (range) | Real-time factor |
+|---|---|---|---:|---:|---:|---:|---:|
+| Whisper large-v3, float16 | OpenAI | `openai-whisper` 20250625 on CUDA, one process per request | 10 | 4.4 % | 2.9 % | 11.23 (10.99 to 12.64) | 1.054 |
+| Granite Speech 5.0 2B, Q8_0 | IBM | Ollama 0.40.19 audio command, resident server | 13 | 5.7 % | 2.2 % | 0.57 (0.50 to 0.87) | 0.055 |
+
+What to keep in mind:
+
+- **The accuracy difference is three words on nine clips.** It does not rank the models. Both transcribe the `jfk` clip without error.
+- **The request times measure different things.** The Whisper wrapper starts a process and loads the 3.09 GB checkpoint for every request (median 6.0 s of load and 1.1 s of inference by its receipt, within 11.2 s). Granite stays loaded in a separately started Ollama server.
+- **Memory.** At least 40.8 GiB of RAM stayed available. The sampled device-wide GPU memory peaked at 11,220 MiB. Memory of the external Ollama server is not attributed to the Granite requests.
+- **No page-outs.** A `typeperf` sampler (`Pages Output/sec`, every 2 s), not part of the bundle, read 0 in every sample. The bundle's swap counters are always 0 on Windows.
+- **An earlier attempt failed.** In the first campaign all 36 Whisper requests failed because FFmpeg, which Whisper calls by name, was not on the process PATH; Granite succeeded. This campaign reruns both, and the first stays local.
+- **Conditions.** `raider-windows`, AC power, the user's VMware virtual machine suspended; the tray Ollama app, Teams, a browser and desktop apps were open. The Granite model, the Whisper checkpoint and the clips were downloaded for this run.
+- **Not run.** Cohere Transcribe (gated on Hugging Face), Granite BF16, CPU Whisper, WSL2 and native Ubuntu.
+
+<!-- transcription-windows-2026-12-02:end -->
 
 <!-- hardware-fit-wsl-2026-11-24:start -->
 
