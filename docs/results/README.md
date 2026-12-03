@@ -393,6 +393,9 @@ These notes describe the dated campaigns below. Later reruns, different protocol
 
 MSI Raider 18 HX AI A2XWJG, Intel Core Ultra 9 285HX, NVIDIA RTX 5090 Laptop (24,463 MiB, driver 610.74), 63.4 GiB RAM, Phison 2 TB NVMe (NTFS), Windows 11 Pro 10.0.26300, AC power, MSI Center "Best Performance", MUX in MSHybrid mode. VMware, the consumer Ollama tray app and Teams were closed before the measured runs, with one exception: the Ollama tray app was running idle, with no model loaded, during the Gemma 4 26B A4B campaign of 2026-11-11, and a Claude Code session with background agents was reading source files on the host during that campaign.
 
+<!-- visual-analysis-extra-windows-2026-12-03-bullet:start -->
+- **Visual analysis of a third model on Windows, 2026-12-03** ([table and notes](#visual-analysis-of-a-third-model-on-windows-2026-12-03)). `nemotron3:33b` answers all five fixture tasks exactly, as the first two models did, with a median 0.34 s per request. Three models now; the suite is at ceiling.
+<!-- visual-analysis-extra-windows-2026-12-03-bullet:end -->
 <!-- transcription-windows-2026-12-02-bullet:start -->
 - **Transcription on Windows of 2026-12-02** ([table and notes](#transcription-on-windows-of-2026-12-02)). First measurement of the experiment, on nine public English clips (97 s). Whisper large-v3 makes 10 word errors in 227 (WER 4.4 %) and Granite Speech 5.0 2B Q8_0 makes 13 (5.7 %); Granite has the lower character error rate, 2.2 % against 2.9 %. Median request time is 0.57 s for Granite, served by a resident model, and 11.2 s for Whisper, which reloads its checkpoint on every request, so the two times do not compare the models.
 <!-- transcription-windows-2026-12-02-bullet:end -->
@@ -455,6 +458,25 @@ The laptop of `raider-windows` (MSI Raider 18 HX AI A2XWJG, Intel Core Ultra 9 2
 #### `raider-ubuntu`
 
 Synthetic fixture run only. No conclusions.
+
+<!-- visual-analysis-extra-windows-2026-12-03:start -->
+
+### Visual analysis of a third model on Windows, 2026-12-03
+
+On 2026-12-03 (UTC) `nemotron3:33b` ran the [visual analysis experiment](../../experiments/visual-analysis/README.md) on `raider-windows`, code revision `dabf6d5`, with the same five tasks, caps and server settings as [the first two models](#visual-analysis-on-windows-of-2026-12-02) ([report](visual-analysis/campaign-20261203T035704Z-e2784aeb-visualanalysis-visual-analysis-1/README.md)).
+
+| Model | Exact tasks | Fields | Valid format | Request, s (median) | First output, s (median) | Completion tokens per answer |
+|---|---:|---:|---:|---:|---:|---:|
+| `nemotron3-33b` | 5/5 | 14/14 | 5/5 | 0.34 | 0.11 | 22 to 39 |
+
+- **The suite is at ceiling for all three models**, so it does not rank their vision quality.
+- **Latency is not a controlled comparison** with the 2026-12-02 figures: another day and code revision.
+- **Placement.** A preload at 8,192 tokens put 53 of 53 layers on the GPU, but Ollama reported 24.3 GiB resident with 18.7 GiB (77 %) in VRAM.
+- **Still three models, not five.** No other vision-capable model for this experiment was installed.
+- **Conditions.** As on 2026-12-02: native Windows 11, AC power with the Balanced plan, a separate Ollama 0.40.19 server on port 11435 (one request, one loaded model, no cloud, no pruning) sharing the user's own model store, so nothing was downloaded. No virtual machine was running. Each case's attestation lists the other programs that were open. A host sampler (`typeperf`, `Pages Output/sec`, every 2 s, not part of the bundle) read 0 in all its samples. `think: false` is a controlled setting of every case.
+- **Origin records.** NVIDIA and Meta are recorded as developers in [model-origins.json](../../catalog/model-origins.json). Both Nemotron cards name third-party models, some of them Chinese, as helping to improve or teach the model; the records note this and, like the earlier Nemotron entries, do not count them as base models.
+
+<!-- visual-analysis-extra-windows-2026-12-03:end -->
 
 <!-- transcription-windows-2026-12-02:start -->
 
