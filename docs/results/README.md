@@ -398,6 +398,9 @@ These notes describe the dated campaigns below. Later reruns, different protocol
 
 MSI Raider 18 HX AI A2XWJG, Intel Core Ultra 9 285HX, NVIDIA RTX 5090 Laptop (24,463 MiB, driver 610.74), 63.4 GiB RAM, Phison 2 TB NVMe (NTFS), Windows 11 Pro 10.0.26300, AC power, MSI Center "Best Performance", MUX in MSHybrid mode. VMware, the consumer Ollama tray app and Teams were closed before the measured runs, with one exception: the Ollama tray app was running idle, with no model loaded, during the Gemma 4 26B A4B campaign of 2026-11-11, and a Claude Code session with background agents was reading source files on the host during that campaign.
 
+<!-- summarization-extra-windows-2026-12-03-bullet:start -->
+- **Summarization of three more models on Windows, 2026-12-03** ([table and notes](#summarization-of-three-more-models-on-windows-2026-12-03)). Nemotron 3 33B, Nemotron 3.5 Lightning and Llama 3.1 8B bring the experiment to five models. Each valid case passes one task of four; plain `llama3.1:8b` returns no valid summary, and does with `format: json`.
+<!-- summarization-extra-windows-2026-12-03-bullet:end -->
 <!-- transcription-windows-2026-12-02-bullet:start -->
 - **Transcription on Windows of 2026-12-02** ([table and notes](#transcription-on-windows-of-2026-12-02)). First measurement of the experiment, on nine public English clips (97 s). Whisper large-v3 makes 10 word errors in 227 (WER 4.4 %) and Granite Speech 5.0 2B Q8_0 makes 13 (5.7 %); Granite has the lower character error rate, 2.2 % against 2.9 %. Median request time is 0.57 s for Granite, served by a resident model, and 11.2 s for Whisper, which reloads its checkpoint on every request, so the two times do not compare the models.
 <!-- transcription-windows-2026-12-02-bullet:end -->
@@ -460,6 +463,29 @@ The laptop of `raider-windows` (MSI Raider 18 HX AI A2XWJG, Intel Core Ultra 9 2
 #### `raider-ubuntu`
 
 Synthetic fixture run only. No conclusions.
+
+<!-- summarization-extra-windows-2026-12-03:start -->
+
+### Summarization of three more models on Windows, 2026-12-03
+
+On 2026-12-03 (UTC) three more local models ran the [summarization experiment](../../experiments/summarization/README.md) on `raider-windows`, code revision `dabf6d5`, each with and without `format: json`, with the same four sources, caps and server settings as [the first run](#summarization-on-windows-of-2026-12-02) ([report](summarization/campaign-20261203T035809Z-5e044a3c-summarization-summarization-1/README.md)). With Gemma 4 31B and Muse Glimmer 30B that makes five models.
+
+| Case | Tasks with a valid summary | Proxy checks passed | Key facts covered | ROUGE-L F1 (macro) | Request, s (median) | Completion tokens per request |
+|---|---:|---:|---:|---:|---:|---:|
+| `nemotron3-33b` | 4/4 | 1/4 | 17/22 | 0.598 | 1.38 | 126 to 150 |
+| `nemotron3-33b-json` | 4/4 | 1/4 | 18/22 | 0.616 | 1.39 | 112 to 148 |
+| `nemotron-3.5-lightning-latest` | 4/4 | 1/4 | 16/22 | 0.594 | 0.79 | 100 to 147 |
+| `nemotron-3.5-lightning-latest-json` | 4/4 | 1/4 | 16/22 | 0.594 | 0.81 | 100 to 147 |
+| `llama3.1-8b` | 0/4 | 0/4 | 0/22 | 0.000 | no valid request | 54 to 119 |
+| `llama3.1-8b-json` | 4/4 | 1/4 | 11/22 | 0.469 | 0.64 | 55 to 120 |
+
+- **Plain `llama3.1:8b` fails on JSON syntax.** All 12 measured requests are `InvalidSummary` with finish reason `stop`. In the outputs kept locally the answers end without the closing brace of the object; the bundle holds no output text. The report is incomplete because of this job. `format: json` is a separate cohort.
+- **Proxy scores are not factuality.** No case passes more than one task of four, and human review is pending.
+- **Placement.** Preloads at 16,384 tokens: Nemotron 3 33B 77 % of 24.4 GiB in VRAM, Nemotron 3.5 Lightning 83 % of 23.9 GiB, Llama 3.1 8B all of 6.6 GiB. Request times are therefore not comparable with fully resident models as a measure of model speed.
+- **Conditions.** As on 2026-12-02: native Windows 11, AC power with the Balanced plan, a separate Ollama 0.40.19 server on port 11435 (one request, one loaded model, no cloud, no pruning) sharing the user's own model store, so nothing was downloaded. No virtual machine was running. Each case's attestation lists the other programs that were open. A host sampler (`typeperf`, `Pages Output/sec`, every 2 s, not part of the bundle) read 0 in all its samples. `think: false` is a controlled setting of every case.
+- **Origin records.** NVIDIA and Meta are recorded as developers in [model-origins.json](../../catalog/model-origins.json). Both Nemotron cards name third-party models, some of them Chinese, as helping to improve or teach the model; the records note this and, like the earlier Nemotron entries, do not count them as base models.
+
+<!-- summarization-extra-windows-2026-12-03:end -->
 
 <!-- transcription-windows-2026-12-02:start -->
 
