@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-12-02",
+  "checked_on": "2026-12-03",
   "qualification": "Recipe pins, not verified laptop installations. Transitive Python dependencies are captured with pip freeze after installation; not a fully hashed dependency lock.",
   "harness_packages": [
     "psutil==7.2.2"
@@ -22,7 +22,7 @@
     "ik_llama.cpp": {
       "kind": "cmake",
       "repository": "https://github.com/ikawrakow/ik_llama.cpp.git",
-      "revision": "02bc41b191f2dddbfa8697b507304408956fb6c5"
+      "revision": "2687d764ece35d28394e114fda251fe2888472ed"
     },
     "ktransformers": {
       "kind": "pip",
@@ -74,7 +74,7 @@
       "torch": "2.11.0",
       "torch_index": "https://download.pytorch.org/whl/cu128",
       "packages": [
-        "transformers==5.25.0",
+        "transformers==5.25.1",
         "accelerate==1.16.0",
         "sentencepiece==0.2.3"
       ]
@@ -85,7 +85,7 @@
       "torch_index": "https://download.pytorch.org/whl/cu128",
       "packages": [
         "airllm==4.0.1",
-        "transformers==5.25.0",
+        "transformers==5.25.1",
         "accelerate==1.16.0",
         "sentencepiece==0.2.3"
       ]
@@ -105,7 +105,7 @@
     "strata": {
       "kind": "strata",
       "repository": "https://github.com/Niko1221/Strata.git",
-      "revision": "4560d03793482ef367294cfbd86a4df8d5679e72"
+      "revision": "70ac2f24647cbd6c645de9e8916ea30435aa9f86"
     },
     "lmstudio": {
       "kind": "lmstudio",
