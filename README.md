@@ -44,9 +44,9 @@ Jump to [raider-windows](#runs-raider-windows) · [raider-wsl](#runs-raider-wsl)
 
 | Experiment and hardware | Evidence available | Read the runs |
 |---|---|---|
+| [visual-analysis · raider-windows](#runs-raider-windows-visual-analysis) | 6 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/visual-analysis.md) |
 | [categorization · raider-windows](#runs-raider-windows-categorization) | 18 jobs (4 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/categorization.md) |
 | [summarization · raider-windows](#runs-raider-windows-summarization) | 9 jobs (2 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/summarization.md) |
-| [visual-analysis · raider-windows](#runs-raider-windows-visual-analysis) | 3 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/visual-analysis.md) |
 | [transcription · raider-windows](#runs-raider-windows-transcription) | 2 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/transcription.md) |
 | [hardware-fit · raider-wsl](#runs-raider-wsl-hardware-fit) | 11 model runs, 2 projections (1 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/hardware-fit.md) |
 | [decision-models · raider-wsl](#runs-raider-wsl-decision-models) | 22 model runs | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/decision-models.md) |
@@ -65,7 +65,7 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 #### raider-windows
 
-146 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
+149 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
 
 <a id="runs-raider-windows-categorization"></a>
 
@@ -270,7 +270,10 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 | Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
 |---|---|---|---|---|---|---|---|---|
+| gemma3-12b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 0/10 | 0.144 | [2026-12-03T10:19:08.547429+00:00 · visualanalysis-visual-analysis-1-6ae833efba7f](docs/results/visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/README.md) |
+| gemma3-12b-json | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 10/10 | 0.155 | [2026-12-03T10:20:06.514845+00:00 · visualanalysis-visual-analysis-1-2ab761c79ff7](docs/results/visual-analysis/campaign-20261203T102006Z-dc08da07-visualanalysis-visual-analysis-1/README.md) |
 | gemma4-31b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 10/10 | 0.181 | [2026-12-02T03:53:32.567934+00:00 · visualanalysis-visual-analysis-1-ee57b8111787](docs/results/visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
+| granite3.2-vision-2b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 4/10 | 0.0485 | [2026-12-03T10:19:08.547429+00:00 · visualanalysis-visual-analysis-1-bd0ad458daec](docs/results/visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/README.md) |
 | muse-glimmer-30b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 10/10 | 3.13 | [2026-12-02T03:53:32.567934+00:00 · visualanalysis-visual-analysis-1-08b7edcefd94](docs/results/visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
 | nemotron3-33b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 10/10 | 0.108 | [2026-12-03T03:57:04.954349+00:00 · visualanalysis-visual-analysis-1-bc8cee0da84b](docs/results/visual-analysis/campaign-20261203T035704Z-e2784aeb-visualanalysis-visual-analysis-1/README.md) |
 
