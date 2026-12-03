@@ -801,9 +801,9 @@ The campaign ran twice. The [first campaign](decision-models/campaign-20261124T2
 
 | Model | Developer | US model | File in the store | Correct | Coding, router ms | Math, router ms | Ranked on: wall ms | All six, router ms: median / p95 | Brier (median) | First campaign, router ms: coding, math |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| `d1` | Liquid AI | yes | 3.47 GiB, Q8_0 | 6/6 | 12.1 | 11.7 | 11.9 | 11.9 / 15.5 | 0.0030 | 19.1, 14.0 |
+| `d1` | Liquid AI on Google base | yes | 3.47 GiB, Q8_0 | 6/6 | 12.1 | 11.7 | 11.9 | 11.9 / 15.5 | 0.0030 | 19.1, 14.0 |
 | `laya` | not recorded | not recorded | 0.79 GiB, BF16 | 6/6 | 18.8 | 8.4 | 13.6 | 17.9 / 51.3 | 0.0851 | 14.5, 13.8 |
-| `d1-omni` | Liquid AI | yes | 0.79 GiB, Q8_0 | 6/6 | 17.1 | 12.1 | 14.6 | 13.0 / 19.5 | 0.0912 | 39.8, 34.5 |
+| `d1-omni` | Liquid AI on Google, NVIDIA base | yes | 0.79 GiB, Q8_0 | 6/6 | 17.1 | 12.1 | 14.6 | 13.0 / 19.5 | 0.0912 | 39.8, 34.5 |
 | `tev1:0.8b` | Together AI on Alibaba (Qwen) base | no | 0.78 GiB, Q8_0 | 6/6 | 17.3 | 16.7 | 17.0 | 17.0 / 20.3 | 0.0216 | 23.4, 12.9 |
 | `tev1` | Together AI on Alibaba (Qwen) base | no | 4.29 GiB, Q8_0 | 6/6 | 30.8 | 31.5 | 31.1 | 31.1 / 37.6 | 0.0009 | 28.1, 26.5 |
 | `clef-flash` | Cloudflare on Alibaba (Qwen) base | no | 9.85 GiB, Q8_0 | 6/6 | 42.0 | 45.4 | 43.7 | 45.3 / 48.8 | 0.0004 | 55.7, 54.1 |
