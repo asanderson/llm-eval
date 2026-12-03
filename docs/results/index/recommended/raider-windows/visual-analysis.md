@@ -2,9 +2,9 @@
 
 [Setup evidence](../README.md) · [Results index](../../README.md)
 
-**One recent run** · 2026-12-03 · gemma3-12b on ollama. 5 tasks × 2 measured attempts. 10/10 requests completed and 0/10 checks passed.
+**One recent run** · 2026-12-03 · gemma3-12b-json on ollama. 5 tasks × 2 measured attempts. 10/10 requests completed and 10/10 checks passed.
 
-[Report](../../../visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/resolved-config.json) · [CSV](../../../visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz)
+[Report](../../../visual-analysis/campaign-20261203T102006Z-dc08da07-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261203T102006Z-dc08da07-visualanalysis-visual-analysis-1/resolved-config.json) · [CSV](../../../visual-analysis/campaign-20261203T102006Z-dc08da07-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261203T102006Z-dc08da07-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz)
 
 ## Reproduce a run
 
@@ -12,10 +12,10 @@ Choose a dated report in the table. The manifest pins the code revision. Config 
 
 [Read the reproduction recipe](../../../../REPRODUCE.md) · [Download the comparison manifest](visual-analysis.json).
 
-For the newest listed job (ollama-gemma3-12b) run this from the repository root.
+For the newest listed job (ollama-gemma3-12b-json) run this from the repository root.
 
 ```sh
-llm-eval result-inputs --input docs/results/visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1 --job visualanalysis-visual-analysis-1-6ae833efba7f
+llm-eval result-inputs --input docs/results/visual-analysis/campaign-20261203T102006Z-dc08da07-visualanalysis-visual-analysis-1 --job visualanalysis-visual-analysis-1-2ab761c79ff7
 ```
 
 ## Run history
@@ -24,6 +24,7 @@ One row per published job, newest first. A completed request can still fail its 
 
 | Date | Model / runtime | Mode and status | Actual workload | Completed | Checks passed | Median wall s | First visible text s | Backend decode tok/s | Evidence |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
+| 2026-12-03 | gemma3-12b-json · ollama | evaluate · succeeded | 5 tasks × 2 measured attempts | 10/10 | 10/10 | 0.396 | 0.155 | 84.7 | [Report](../../../visual-analysis/campaign-20261203T102006Z-dc08da07-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261203T102006Z-dc08da07-visualanalysis-visual-analysis-1/resolved-config.json) · [Manifest](../../../visual-analysis/campaign-20261203T102006Z-dc08da07-visualanalysis-visual-analysis-1/manifest.json) · [CSV](../../../visual-analysis/campaign-20261203T102006Z-dc08da07-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261203T102006Z-dc08da07-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz) |
 | 2026-12-03 | gemma3-12b · ollama | evaluate · succeeded | 5 tasks × 2 measured attempts | 10/10 | 0/10 | 0.535 | 0.144 | 81.6 | [Report](../../../visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/resolved-config.json) · [Manifest](../../../visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/manifest.json) · [CSV](../../../visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz) |
 | 2026-12-03 | granite3.2-vision-2b · ollama | evaluate · succeeded | 5 tasks × 2 measured attempts | 10/10 | 4/10 | 0.136 | 0.0485 | 320 | [Report](../../../visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/resolved-config.json) · [Manifest](../../../visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/manifest.json) · [CSV](../../../visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz) |
 | 2026-12-03 | nemotron3-33b · ollama | evaluate · succeeded | 5 tasks × 2 measured attempts | 10/10 | 10/10 | 0.34 | 0.108 | 98.7 | [Report](../../../visual-analysis/campaign-20261203T035704Z-e2784aeb-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261203T035704Z-e2784aeb-visualanalysis-visual-analysis-1/resolved-config.json) · [Manifest](../../../visual-analysis/campaign-20261203T035704Z-e2784aeb-visualanalysis-visual-analysis-1/manifest.json) · [CSV](../../../visual-analysis/campaign-20261203T035704Z-e2784aeb-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261203T035704Z-e2784aeb-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz) |
