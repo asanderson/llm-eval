@@ -44,10 +44,10 @@ Jump to [raider-windows](#runs-raider-windows) · [raider-wsl](#runs-raider-wsl)
 
 | Experiment and hardware | Evidence available | Read the runs |
 |---|---|---|
+| [transcription · raider-windows](#runs-raider-windows-transcription) | 5 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/transcription.md) |
 | [categorization · raider-windows](#runs-raider-windows-categorization) | 18 jobs (4 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/categorization.md) |
 | [summarization · raider-windows](#runs-raider-windows-summarization) | 9 jobs (2 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/summarization.md) |
 | [visual-analysis · raider-windows](#runs-raider-windows-visual-analysis) | 3 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/visual-analysis.md) |
-| [transcription · raider-windows](#runs-raider-windows-transcription) | 2 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/transcription.md) |
 | [hardware-fit · raider-wsl](#runs-raider-wsl-hardware-fit) | 11 model runs, 2 projections (1 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/hardware-fit.md) |
 | [decision-models · raider-wsl](#runs-raider-wsl-decision-models) | 22 model runs | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/decision-models.md) |
 | [model-offloading · raider-wsl](#runs-raider-wsl-model-offloading) | 54 model runs (2 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/model-offloading.md) |
@@ -65,7 +65,7 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 #### raider-windows
 
-146 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
+149 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
 
 <a id="runs-raider-windows-categorization"></a>
 
@@ -259,8 +259,11 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 | Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
 |---|---|---|---|---|---|---|---|---|
+| gemma4-e4b | ollama-api-audio | transcribe | succeeded | 9 tasks × 3 measured attempts | 27/27 | unscored | not recorded | [2026-12-03T10:41:13.668796+00:00 · transcription-transcription-1-801cc6ae0a7a](docs/results/transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md) |
 | granite-speech-5.0-2b-q8_0 | ollama-audio-cli | transcribe | succeeded | 9 tasks × 3 measured attempts | 27/27 | unscored | not recorded | [2026-12-02T20:45:12.177427+00:00 · transcription-transcription-1-74350ec7a244](docs/results/transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md) |
+| lfm3-audio-2b | ollama-api-audio | transcribe | succeeded | 9 tasks × 3 measured attempts | 27/27 | unscored | not recorded | [2026-12-03T10:41:13.668796+00:00 · transcription-transcription-1-1f3fa72fecd8](docs/results/transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md) |
 | whisper-large-v3-float16 | openai-whisper | transcribe | succeeded | 9 tasks × 3 measured attempts | 27/27 | unscored | not recorded | [2026-12-02T20:45:12.177427+00:00 · transcription-transcription-1-ed72236227f8](docs/results/transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md) |
+| whisper-large-v3-turbo-float16 | openai-whisper | transcribe | succeeded | 9 tasks × 3 measured attempts | 27/27 | unscored | not recorded | [2026-12-03T10:41:13.668796+00:00 · transcription-transcription-1-47804539b139](docs/results/transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md) |
 
 [Run settings and experiment details](docs/results/index/recommended/raider-windows/transcription.md).
 
