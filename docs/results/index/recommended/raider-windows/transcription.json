@@ -4,6 +4,69 @@
     {
       "artifact_sha256": [],
       "candidate_comparison_sha256": null,
+      "case": "gemma4-e4b",
+      "code_revision": "2e83eb4ca978d47ffefcb2851166adcaa498f252",
+      "cohort_digests": [],
+      "config_sha256": "a125e6a6424ac3858c4067ad678c154aee55aaee4db0137f13a5f4391fe1e80f",
+      "job_id": "transcription-transcription-1-801cc6ae0a7a",
+      "model": "gemma4-e4b",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama-api-audio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7b7bcfd1183dcf503419fd4490ed702299116eb4562204ecf932da7b386073e1"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "lfm3-audio",
+      "code_revision": "2e83eb4ca978d47ffefcb2851166adcaa498f252",
+      "cohort_digests": [],
+      "config_sha256": "f80f32f841387833165f33a96c76db460e310670237d2dac0584216f5afa9268",
+      "job_id": "transcription-transcription-1-1f3fa72fecd8",
+      "model": "lfm3-audio-2b",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama-api-audio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7b7bcfd1183dcf503419fd4490ed702299116eb4562204ecf932da7b386073e1"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "whisper-turbo",
+      "code_revision": "2e83eb4ca978d47ffefcb2851166adcaa498f252",
+      "cohort_digests": [],
+      "config_sha256": "787d698fcd1fadfa9addd09ff20f304019d00197690ca267b79806a117d66c0a",
+      "job_id": "transcription-transcription-1-47804539b139",
+      "model": "whisper-large-v3-turbo-float16",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md",
+      "router_revision": null,
+      "runtime": "openai-whisper",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7b7bcfd1183dcf503419fd4490ed702299116eb4562204ecf932da7b386073e1"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
       "case": "granite",
       "code_revision": "fbe3c87e1a6148f5f64f115afb4b114807cbc9b1",
       "cohort_digests": [],
