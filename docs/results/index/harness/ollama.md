@@ -2,10 +2,11 @@
 
 [Results index](../README.md) · [Executive summary](../../README.md)
 
-105 published result(s). Generated from the published bundles by `llm-eval index-results`; do not edit by hand. Ranges are the lowest and highest category medians of a job. Quality and decision counts are passes over applicable checks.
+106 published result(s). Generated from the published bundles by `llm-eval index-results`; do not edit by hand. Ranges are the lowest and highest category medians of a job. Quality and decision counts are passes over applicable checks.
 
 | Date | Experiment | Hardware | Harness | Model | Case | Output cap | Status | Requests | Errors | Median wall s | Output tok/s | Quality | Decisions | Report |
 |---|---|---|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|
+| [2026-12-03](../date/2026-12-03.md) | [visual-analysis](../experiment/visual-analysis.md) | [raider-windows](../hardware/raider-windows.md) | [ollama](../harness/ollama.md) | [nemotron3-33b](../model/nemotron3-33b.md) | ollama-nemotron3-33b | – | succeeded | 10 | 0 | 0.317–0.515 | 69.4–76.6 | 10/10 | – | [report](../../visual-analysis/campaign-20261203T035704Z-e2784aeb-visualanalysis-visual-analysis-1/README.md) |
 | [2026-12-02](../date/2026-12-02.md) | [categorization](../experiment/categorization.md) | [raider-windows](../hardware/raider-windows.md) | [ollama](../harness/ollama.md) | [gemma4-31b](../model/gemma4-31b.md) | ollama-gemma4-31b | – | succeeded | 24 | 0 | 0.577–0.644 | 22.5–23.3 | 24/24 | – | [report](../../categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-1/README.md) |
 | [2026-12-02](../date/2026-12-02.md) | [categorization](../experiment/categorization.md) | [raider-windows](../hardware/raider-windows.md) | [ollama](../harness/ollama.md) | [gemma4-31b](../model/gemma4-31b.md) | ollama-gemma4-31b | – | failed | 18 | 0 | 0.618–0.755 | 23.6–24.3 | 18/18 | – | [report](../../categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-2/README.md) |
 | [2026-12-02](../date/2026-12-02.md) | [categorization](../experiment/categorization.md) | [raider-windows](../hardware/raider-windows.md) | [ollama](../harness/ollama.md) | [gemma4-31b-json](../model/gemma4-31b-json.md) | ollama-gemma4-31b-json | – | succeeded | 24 | 0 | 0.574–0.646 | 22.7–23.2 | 24/24 | – | [report](../../categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-1/README.md) |
