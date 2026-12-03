@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "checked_on": "2026-11-24",
-  "rule": "A US model is one whose weights come only from organizations headquartered in the United States: the developer that released it and the developer of every base model it was fine-tuned, distilled or pruned from. A quantization or format conversion by a third party does not change a model's origin. A model without an entry, or an organization without a country, is not a US model.",
+  "rule": "A US model is one whose weights come only from organizations headquartered in the United States: the developer that released it and the developer of every model whose weights it contains or was fine-tuned or pruned from. A model used only to produce training data or labels, or as a teacher in distillation, does not count, wherever its developer is. A quantization or format conversion by a third party does not change a model's origin. A model without an entry, or an organization without a country, is not a US model.",
   "organizations": {
     "Alibaba (Qwen)": {"country": "CN", "headquarters": "Hangzhou, Zhejiang", "source": "https://en.wikipedia.org/wiki/Alibaba_Group"},
     "AutoTrust": {"country": null, "note": "Not checked: its decision models are fine-tuned from Qwen bases, so they are not US models whatever the developer's country."},
