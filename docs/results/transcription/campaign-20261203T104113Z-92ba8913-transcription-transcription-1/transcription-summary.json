@@ -1,0 +1,413 @@
+{
+  "benchmark": "local-transcription-v1",
+  "cohorts": [
+    {
+      "category": null,
+      "corpus": {
+        "characters": {
+          "deletions": 286,
+          "errors": 299,
+          "hypothesis": 706,
+          "insertions": 6,
+          "rate": 0.30324543610547666,
+          "reference": 986,
+          "substitutions": 7
+        },
+        "words": {
+          "deletions": 67,
+          "errors": 76,
+          "hypothesis": 161,
+          "insertions": 1,
+          "rate": 0.33480176211453744,
+          "reference": 227,
+          "substitutions": 8
+        }
+      },
+      "failed_quality_tasks": 0,
+      "failed_requests": 0,
+      "job_id": "transcription-transcription-1-1f3fa72fecd8",
+      "measured_requests": 27,
+      "missing_quality_tasks": 0,
+      "missing_requests": 0,
+      "normalization": "unicode-nfkc-casefold-punctuation-space-v1",
+      "planned_requests": 27,
+      "planned_tasks": 9,
+      "quality_tasks": 9,
+      "successful_requests": 27,
+      "synthetic": false,
+      "timing": {
+        "adapter_s_median": 0.24910719995386899,
+        "audio_duration_s_total": 292.03499999999997,
+        "preprocessing_s_median": 0.09932020003907382,
+        "requests": 27,
+        "rtf": 0.03328530963748563,
+        "wall_s_median": 0.35537040000781417,
+        "wall_s_total": 9.720475399983115
+      },
+      "warmup_requests": 9
+    },
+    {
+      "category": "read-audiobook",
+      "corpus": {
+        "characters": {
+          "deletions": 286,
+          "errors": 299,
+          "hypothesis": 623,
+          "insertions": 6,
+          "rate": 0.33111849390919157,
+          "reference": 903,
+          "substitutions": 7
+        },
+        "words": {
+          "deletions": 67,
+          "errors": 76,
+          "hypothesis": 139,
+          "insertions": 1,
+          "rate": 0.37073170731707317,
+          "reference": 205,
+          "substitutions": 8
+        }
+      },
+      "failed_quality_tasks": 0,
+      "failed_requests": 0,
+      "job_id": "transcription-transcription-1-1f3fa72fecd8",
+      "measured_requests": 24,
+      "missing_quality_tasks": 0,
+      "missing_requests": 0,
+      "normalization": "unicode-nfkc-casefold-punctuation-space-v1",
+      "planned_requests": 24,
+      "planned_tasks": 8,
+      "quality_tasks": 8,
+      "successful_requests": 24,
+      "synthetic": false,
+      "timing": {
+        "adapter_s_median": 0.26273454999318346,
+        "audio_duration_s_total": 259.03499999999997,
+        "preprocessing_s_median": 0.09953505001612939,
+        "requests": 24,
+        "rtf": 0.03359989499475899,
+        "wall_s_median": 0.35672425001394004,
+        "wall_s_total": 8.703548799967393
+      },
+      "warmup_requests": 8
+    },
+    {
+      "category": "speech-address",
+      "corpus": {
+        "characters": {
+          "deletions": 0,
+          "errors": 0,
+          "hypothesis": 83,
+          "insertions": 0,
+          "rate": 0.0,
+          "reference": 83,
+          "substitutions": 0
+        },
+        "words": {
+          "deletions": 0,
+          "errors": 0,
+          "hypothesis": 22,
+          "insertions": 0,
+          "rate": 0.0,
+          "reference": 22,
+          "substitutions": 0
+        }
+      },
+      "failed_quality_tasks": 0,
+      "failed_requests": 0,
+      "job_id": "transcription-transcription-1-1f3fa72fecd8",
+      "measured_requests": 3,
+      "missing_quality_tasks": 0,
+      "missing_requests": 0,
+      "normalization": "unicode-nfkc-casefold-punctuation-space-v1",
+      "planned_requests": 3,
+      "planned_tasks": 1,
+      "quality_tasks": 1,
+      "successful_requests": 3,
+      "synthetic": false,
+      "timing": {
+        "adapter_s_median": 0.24569100001826882,
+        "audio_duration_s_total": 33.0,
+        "preprocessing_s_median": 0.09903820004547015,
+        "requests": 3,
+        "rtf": 0.030815957576234006,
+        "wall_s_median": 0.3451055000186898,
+        "wall_s_total": 1.0169266000157222
+      },
+      "warmup_requests": 1
+    },
+    {
+      "category": null,
+      "corpus": {
+        "characters": {
+          "deletions": 26,
+          "errors": 34,
+          "hypothesis": 962,
+          "insertions": 2,
+          "rate": 0.034482758620689655,
+          "reference": 986,
+          "substitutions": 6
+        },
+        "words": {
+          "deletions": 1,
+          "errors": 12,
+          "hypothesis": 226,
+          "insertions": 0,
+          "rate": 0.05286343612334802,
+          "reference": 227,
+          "substitutions": 11
+        }
+      },
+      "failed_quality_tasks": 0,
+      "failed_requests": 0,
+      "job_id": "transcription-transcription-1-47804539b139",
+      "measured_requests": 27,
+      "missing_quality_tasks": 0,
+      "missing_requests": 0,
+      "normalization": "unicode-nfkc-casefold-punctuation-space-v1",
+      "planned_requests": 27,
+      "planned_tasks": 9,
+      "quality_tasks": 9,
+      "successful_requests": 27,
+      "synthetic": false,
+      "timing": {
+        "adapter_s_median": 6.701259299996309,
+        "audio_duration_s_total": 292.03499999999997,
+        "preprocessing_s_median": 0.09890060004545376,
+        "requests": 27,
+        "rtf": 0.631514658174955,
+        "wall_s_median": 6.804835299961269,
+        "wall_s_total": 184.42438320012297
+      },
+      "warmup_requests": 9
+    },
+    {
+      "category": "read-audiobook",
+      "corpus": {
+        "characters": {
+          "deletions": 26,
+          "errors": 34,
+          "hypothesis": 879,
+          "insertions": 2,
+          "rate": 0.03765227021040975,
+          "reference": 903,
+          "substitutions": 6
+        },
+        "words": {
+          "deletions": 1,
+          "errors": 12,
+          "hypothesis": 204,
+          "insertions": 0,
+          "rate": 0.05853658536585366,
+          "reference": 205,
+          "substitutions": 11
+        }
+      },
+      "failed_quality_tasks": 0,
+      "failed_requests": 0,
+      "job_id": "transcription-transcription-1-47804539b139",
+      "measured_requests": 24,
+      "missing_quality_tasks": 0,
+      "missing_requests": 0,
+      "normalization": "unicode-nfkc-casefold-punctuation-space-v1",
+      "planned_requests": 24,
+      "planned_tasks": 8,
+      "quality_tasks": 8,
+      "successful_requests": 24,
+      "synthetic": false,
+      "timing": {
+        "adapter_s_median": 6.698847299994668,
+        "audio_duration_s_total": 259.03499999999997,
+        "preprocessing_s_median": 0.0984819000295829,
+        "requests": 24,
+        "rtf": 0.6327862354513408,
+        "wall_s_median": 6.797931550012436,
+        "wall_s_total": 163.91378250013804
+      },
+      "warmup_requests": 8
+    },
+    {
+      "category": "speech-address",
+      "corpus": {
+        "characters": {
+          "deletions": 0,
+          "errors": 0,
+          "hypothesis": 83,
+          "insertions": 0,
+          "rate": 0.0,
+          "reference": 83,
+          "substitutions": 0
+        },
+        "words": {
+          "deletions": 0,
+          "errors": 0,
+          "hypothesis": 22,
+          "insertions": 0,
+          "rate": 0.0,
+          "reference": 22,
+          "substitutions": 0
+        }
+      },
+      "failed_quality_tasks": 0,
+      "failed_requests": 0,
+      "job_id": "transcription-transcription-1-47804539b139",
+      "measured_requests": 3,
+      "missing_quality_tasks": 0,
+      "missing_requests": 0,
+      "normalization": "unicode-nfkc-casefold-punctuation-space-v1",
+      "planned_requests": 3,
+      "planned_tasks": 1,
+      "quality_tasks": 1,
+      "successful_requests": 3,
+      "synthetic": false,
+      "timing": {
+        "adapter_s_median": 6.735754100023769,
+        "audio_duration_s_total": 33.0,
+        "preprocessing_s_median": 0.10357599996495992,
+        "requests": 3,
+        "rtf": 0.621533354544998,
+        "wall_s_median": 6.849389600043651,
+        "wall_s_total": 20.510600699984934
+      },
+      "warmup_requests": 1
+    },
+    {
+      "category": null,
+      "corpus": {
+        "characters": {
+          "deletions": 29,
+          "errors": 34,
+          "hypothesis": 958,
+          "insertions": 1,
+          "rate": 0.034482758620689655,
+          "reference": 986,
+          "substitutions": 4
+        },
+        "words": {
+          "deletions": 3,
+          "errors": 15,
+          "hypothesis": 224,
+          "insertions": 0,
+          "rate": 0.06607929515418502,
+          "reference": 227,
+          "substitutions": 12
+        }
+      },
+      "failed_quality_tasks": 0,
+      "failed_requests": 0,
+      "job_id": "transcription-transcription-1-801cc6ae0a7a",
+      "measured_requests": 27,
+      "missing_quality_tasks": 0,
+      "missing_requests": 0,
+      "normalization": "unicode-nfkc-casefold-punctuation-space-v1",
+      "planned_requests": 27,
+      "planned_tasks": 9,
+      "quality_tasks": 9,
+      "successful_requests": 27,
+      "synthetic": false,
+      "timing": {
+        "adapter_s_median": 0.292547499993816,
+        "audio_duration_s_total": 292.03499999999997,
+        "preprocessing_s_median": 0.0992532999953255,
+        "requests": 27,
+        "rtf": 0.0395976831546899,
+        "wall_s_median": 0.3929122000117786,
+        "wall_s_total": 11.563909400079865
+      },
+      "warmup_requests": 9
+    },
+    {
+      "category": "read-audiobook",
+      "corpus": {
+        "characters": {
+          "deletions": 29,
+          "errors": 34,
+          "hypothesis": 875,
+          "insertions": 1,
+          "rate": 0.03765227021040975,
+          "reference": 903,
+          "substitutions": 4
+        },
+        "words": {
+          "deletions": 3,
+          "errors": 15,
+          "hypothesis": 202,
+          "insertions": 0,
+          "rate": 0.07317073170731707,
+          "reference": 205,
+          "substitutions": 12
+        }
+      },
+      "failed_quality_tasks": 0,
+      "failed_requests": 0,
+      "job_id": "transcription-transcription-1-801cc6ae0a7a",
+      "measured_requests": 24,
+      "missing_quality_tasks": 0,
+      "missing_requests": 0,
+      "normalization": "unicode-nfkc-casefold-punctuation-space-v1",
+      "planned_requests": 24,
+      "planned_tasks": 8,
+      "quality_tasks": 8,
+      "successful_requests": 24,
+      "synthetic": false,
+      "timing": {
+        "adapter_s_median": 0.2927845499943942,
+        "audio_duration_s_total": 259.03499999999997,
+        "preprocessing_s_median": 0.09957195000606589,
+        "requests": 24,
+        "rtf": 0.04024520084220512,
+        "wall_s_median": 0.3953539000067394,
+        "wall_s_total": 10.424915600160602
+      },
+      "warmup_requests": 8
+    },
+    {
+      "category": "speech-address",
+      "corpus": {
+        "characters": {
+          "deletions": 0,
+          "errors": 0,
+          "hypothesis": 83,
+          "insertions": 0,
+          "rate": 0.0,
+          "reference": 83,
+          "substitutions": 0
+        },
+        "words": {
+          "deletions": 0,
+          "errors": 0,
+          "hypothesis": 22,
+          "insertions": 0,
+          "rate": 0.0,
+          "reference": 22,
+          "substitutions": 0
+        }
+      },
+      "failed_quality_tasks": 0,
+      "failed_requests": 0,
+      "job_id": "transcription-transcription-1-801cc6ae0a7a",
+      "measured_requests": 3,
+      "missing_quality_tasks": 0,
+      "missing_requests": 0,
+      "normalization": "unicode-nfkc-casefold-punctuation-space-v1",
+      "planned_requests": 3,
+      "planned_tasks": 1,
+      "quality_tasks": 1,
+      "successful_requests": 3,
+      "synthetic": false,
+      "timing": {
+        "adapter_s_median": 0.2791113999555819,
+        "audio_duration_s_total": 33.0,
+        "preprocessing_s_median": 0.09808590001193807,
+        "requests": 3,
+        "rtf": 0.034514963633917047,
+        "wall_s_median": 0.37719729996751994,
+        "wall_s_total": 1.1389937999192625
+      },
+      "warmup_requests": 1
+    }
+  ],
+  "normalization": "unicode-nfkc-casefold-punctuation-space-v1",
+  "quality_repetition": 0,
+  "schema_version": 1
+}

@@ -16,10 +16,10 @@ Jump to [raider-windows](#runs-raider-windows) · [raider-wsl](#runs-raider-wsl)
 
 | Experiment and hardware | Evidence available | Read the runs |
 |---|---|---|
+| [transcription · raider-windows](#runs-raider-windows-transcription) | 5 jobs | [Evidence and reproduction](index/recommended/raider-windows/transcription.md) |
 | [visual-analysis · raider-windows](#runs-raider-windows-visual-analysis) | 6 jobs | [Evidence and reproduction](index/recommended/raider-windows/visual-analysis.md) |
 | [categorization · raider-windows](#runs-raider-windows-categorization) | 18 jobs (4 failed) | [Evidence and reproduction](index/recommended/raider-windows/categorization.md) |
 | [summarization · raider-windows](#runs-raider-windows-summarization) | 9 jobs (2 failed) | [Evidence and reproduction](index/recommended/raider-windows/summarization.md) |
-| [transcription · raider-windows](#runs-raider-windows-transcription) | 2 jobs | [Evidence and reproduction](index/recommended/raider-windows/transcription.md) |
 | [hardware-fit · raider-wsl](#runs-raider-wsl-hardware-fit) | 11 model runs, 2 projections (1 failed) | [Evidence and reproduction](index/recommended/raider-wsl/hardware-fit.md) |
 | [decision-models · raider-wsl](#runs-raider-wsl-decision-models) | 22 model runs | [Evidence and reproduction](index/recommended/raider-wsl/decision-models.md) |
 | [model-offloading · raider-wsl](#runs-raider-wsl-model-offloading) | 54 model runs (2 failed) | [Evidence and reproduction](index/recommended/raider-wsl/model-offloading.md) |
@@ -37,7 +37,7 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 #### raider-windows
 
-149 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
+152 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
 
 <a id="runs-raider-windows-categorization"></a>
 
@@ -231,8 +231,11 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 | Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
 |---|---|---|---|---|---|---|---|---|
+| gemma4-e4b | ollama-api-audio | transcribe | succeeded | 9 tasks × 3 measured attempts | 27/27 | unscored | not recorded | [2026-12-03T10:41:13.668796+00:00 · transcription-transcription-1-801cc6ae0a7a](transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md) |
 | granite-speech-5.0-2b-q8_0 | ollama-audio-cli | transcribe | succeeded | 9 tasks × 3 measured attempts | 27/27 | unscored | not recorded | [2026-12-02T20:45:12.177427+00:00 · transcription-transcription-1-74350ec7a244](transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md) |
+| lfm3-audio-2b | ollama-api-audio | transcribe | succeeded | 9 tasks × 3 measured attempts | 27/27 | unscored | not recorded | [2026-12-03T10:41:13.668796+00:00 · transcription-transcription-1-1f3fa72fecd8](transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md) |
 | whisper-large-v3-float16 | openai-whisper | transcribe | succeeded | 9 tasks × 3 measured attempts | 27/27 | unscored | not recorded | [2026-12-02T20:45:12.177427+00:00 · transcription-transcription-1-ed72236227f8](transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md) |
+| whisper-large-v3-turbo-float16 | openai-whisper | transcribe | succeeded | 9 tasks × 3 measured attempts | 27/27 | unscored | not recorded | [2026-12-03T10:41:13.668796+00:00 · transcription-transcription-1-47804539b139](transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md) |
 
 [Run settings and experiment details](index/recommended/raider-windows/transcription.md).
 
@@ -414,6 +417,9 @@ These notes describe the dated campaigns below. Later reruns, different protocol
 
 MSI Raider 18 HX AI A2XWJG, Intel Core Ultra 9 285HX, NVIDIA RTX 5090 Laptop (24,463 MiB, driver 610.74), 63.4 GiB RAM, Phison 2 TB NVMe (NTFS), Windows 11 Pro 10.0.26300, AC power, MSI Center "Best Performance", MUX in MSHybrid mode. VMware, the consumer Ollama tray app and Teams were closed before the measured runs, with one exception: the Ollama tray app was running idle, with no model loaded, during the Gemma 4 26B A4B campaign of 2026-11-11, and a Claude Code session with background agents was reading source files on the host during that campaign.
 
+<!-- transcription-extra-windows-2026-12-03-bullet:start -->
+- **Transcription of three more models on Windows, 2026-12-03** ([table and notes](#transcription-of-three-more-models-on-windows-2026-12-03)). Whisper large-v3-turbo (WER 5.3 %), Gemma 4 E4B (6.6 %) and LFM3 Audio 2B (33.5 %) bring the experiment to five models on the same nine clips. LFM3 Audio's rate is mostly one 29 s clip that it did not transcribe. Gemma 4 E4B and LFM3 Audio ran through a local wrapper with reasoning off and temperature 0, so they are a separate cohort from Granite.
+<!-- transcription-extra-windows-2026-12-03-bullet:end -->
 <!-- visual-analysis-five-windows-2026-12-03-bullet:start -->
 - **Visual analysis of two more models on Windows, 2026-12-03** ([table and notes](#visual-analysis-of-two-more-models-on-windows-2026-12-03)). `gemma3:12b` and `granite3.2-vision:2b` bring the experiment to five models. Gemma 3 12B passes all five tasks only with `format: json`; Granite Vision passes two.
 <!-- visual-analysis-five-windows-2026-12-03-bullet:end -->
@@ -488,6 +494,35 @@ The laptop of `raider-windows` (MSI Raider 18 HX AI A2XWJG, Intel Core Ultra 9 2
 #### `raider-ubuntu`
 
 Synthetic fixture run only. No conclusions.
+
+<!-- transcription-extra-windows-2026-12-03:start -->
+
+### Transcription of three more models on Windows, 2026-12-03
+
+On 2026-12-03 (UTC) three more speech models ran the [transcription experiment](../../experiments/transcription/README.md) on `raider-windows`, code revision `2e83eb4`, with the same nine clips and suite as [the first run](#transcription-on-windows-of-2026-12-02): one warm-up and three measured requests per clip ([report](transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md)). With Whisper large-v3 and Granite Speech 5.0 2B that makes five models. All 81 measured requests succeeded, and the measured repeats of a clip returned the same text. Error rates use the first measured request of each clip; times use all 27 of a model.
+
+| Model | Developer | Run as | Word errors / 227 | of which "Mr." | WER | CER | Request, s: median (range) | Real-time factor |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Whisper large-v3-turbo, float16 | OpenAI | `openai-whisper` 20250625 on CUDA, one process per request | 12 | 6 | 5.3 % | 3.4 % | 6.80 (6.70 to 7.08) | 0.632 |
+| Gemma 4 E4B, Q4_K_M | Google | Ollama 0.40.19 chat API, resident server | 15 | 6 | 6.6 % | 3.4 % | 0.39 (0.34 to 0.70) | 0.040 |
+| LFM3 Audio 2B, Q4_K_M | Liquid AI | Ollama 0.40.19 chat API, resident server | 76 | 3 | 33.5 % | 30.3 % | 0.36 (0.31 to 0.44) | 0.033 |
+
+What to keep in mind:
+
+- **LFM3 Audio's rate is mostly one clip.** For the longest clip (29.4 s, 71 reference words) it returned only "The speech is in English.", a restatement of the instruction's first sentence: 69 of its 76 errors. It has 7 on the other eight clips together, and it put `Speech:` before one transcript. Why that clip fails was not investigated.
+- **"Mr." counts as an error.** The LibriSpeech references spell "MISTER" (six times) and the fixed normalization does not equate the two; those substitutions are the "of which" column. The first run has them too: 6 of Whisper large-v3's 10 errors and 4 of Granite's 13.
+- **The close results do not rank.** Whisper large-v3 (4.4 %), large-v3-turbo (5.3 %), Granite (5.7 %) and Gemma 4 E4B (6.6 %) lie within five words of each other on nine clips from two speakers.
+- **Gemma 4 E4B and LFM3 Audio are a separate cohort from Granite.** They ran through a local wrapper on the harness's `command` adapter (not in the repository; its SHA256 is in the [resolved configuration](transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/resolved-config.json)). It sends the prepared 16 kHz WAV to Ollama's `/api/chat` with `think: false`, temperature 0, seed 7, at most 1,024 tokens and the instruction text of the maintained `ollama` adapter. That adapter, which Granite used, calls `ollama run`, which printed these two models' reasoning into the transcript, and a case cannot switch that off. It also sets no sampling options, so a package's defaults apply there (for Gemma 4 E4B temperature 1, top-k 64, top-p 0.95): for Gemma the wrapper changes sampling as well as reasoning.
+- **A superseded run is not published.** Made through the maintained adapter the same day, it had reasoning text at the start of 21 of LFM3 Audio's 27 measured outputs and of 19 of the 21 that Gemma 4 E4B returned, and six failed measured Gemma requests. Its WERs were 1,078.9 % for LFM3 Audio (all nine clips) and 515.5 % for Gemma 4 E4B (the seven clips whose first request succeeded). It is kept locally.
+- **Request times measure different things.** The Whisper wrapper loads its checkpoint (1,617,941,637 bytes) on every request: median 3.2 s of load and 0.63 s of inference by its receipt, within 6.8 s. The two Ollama models stay loaded in a separately started server, whose prompt cache served every measured request: the audio was encoded for the warm-up only, so their times and real-time factors leave that step out (over the eight later clips the warm-ups took a median 0.46 s for Gemma 4 E4B and 0.40 s for LFM3 Audio, the measured requests 0.40 s and 0.36 s). One uncached Gemma warm-up differed by a word from its measured repeats ("Frederic" for "Frederick"), so identical repeats do not show a stable transcript.
+- **Nor do they compare with Granite's 0.57 s.** The maintained adapter starts `ollama show`, `ollama --version` and `ollama run` for every request. In the superseded run, measured requests that printed no reasoning took 0.55 to 0.63 s through it, against 0.31 to 0.40 s for the same clips and repetitions through the wrapper.
+- **Gemma 4 E4B ran with speculative decoding** from its package's draft model (`draft-mtp`, up to 3 draft tokens), so its request time and real-time factor include it; the [methodology](../METHODOLOGY.md) asks to disable speculation for a first controlled comparison, and the bundle does not record it. The draft model adds 79 MiB on the GPU and 68 MiB in host memory to the buffers below. LFM3 Audio had none.
+- **Placement and memory.** The server log, not part of the bundle, shows every layer of both Ollama models (43 of 43 and 25 of 25) and their audio encoders on the GPU, with part of the model buffers still in host memory: 2,730 MiB beside 3,019 MiB on the GPU for Gemma 4 E4B, 205 MiB beside 1,041 MiB for LFM3 Audio. Sampled device-wide GPU memory peaked at 7,103 MiB (1,564 MiB at the start) and at least 43.0 GiB of RAM stayed available. A `typeperf` sampler (`Pages Output/sec`, every 2 s) read 0 in all 146 samples.
+- **Conditions.** AC power with the Balanced plan; MSI Center profile and MUX mode were not recorded. The user's VMware virtual machine was suspended. The idle tray Ollama app, Teams, a browser, a VPN client and desktop apps were open. The two Ollama models, the Whisper checkpoint and the clips were downloaded for this run; the models went into the user's model store through the measurement server, so the attestation's "sharing the user's model store read-only" is not accurate. The first run's bundle carries the same sentence.
+- **Origin records.** OpenAI, IBM, Google and Liquid AI are now recorded in [model-origins.json](../../catalog/model-origins.json) for all five models; the first run's two had no entries until now. All five count as US models. IBM's card lists NVIDIA Granary data among Granite's training sets, and the Granary paper says Qwen 2.5 added its punctuation and EuroLLM its translations; the record notes this and, as for the Nemotron entries, does not count them as base models.
+- **Not run.** Cohere Transcribe (gated on Hugging Face), CPU inference, WSL2 and native Ubuntu.
+
+<!-- transcription-extra-windows-2026-12-03:end -->
 
 <!-- visual-analysis-five-windows-2026-12-03:start -->
 
@@ -1153,11 +1188,23 @@ The four legal benchmark runs that ran on the Windows host on 2026-11-15 ran aga
 
 | Category | Indexes (results) |
 |---|---|
-| Hardware configuration | [raider-ubuntu](index/hardware/raider-ubuntu.md) (1) · [raider-windows](index/hardware/raider-windows.md) (149) · [raider-wsl](index/hardware/raider-wsl.md) (93) |
-| Experiment | [categorization](index/experiment/categorization.md) (18) · [decision-models](index/experiment/decision-models.md) (27) · [hardware-fit](index/experiment/hardware-fit.md) (13) · [legal-models](index/experiment/legal-models.md) (8) · [model-offloading](index/experiment/model-offloading.md) (160) · [summarization](index/experiment/summarization.md) (9) · [transcription](index/experiment/transcription.md) (2) · [visual-analysis](index/experiment/visual-analysis.md) (6) |
-| Harness | [category](index/harness/category.md) (1) · [fixture](index/harness/fixture.md) (2) · [koboldcpp](index/harness/koboldcpp.md) (55) · [lmstudio](index/harness/lmstudio.md) (54) · [ollama](index/harness/ollama.md) (127) · [ollama-audio-cli](index/harness/ollama-audio-cli.md) (1) · [openai-whisper](index/harness/openai-whisper.md) (1) · [projection](index/harness/projection.md) (2) |
-| Model | [category](index/model/category.md) (1) · [deepseek-r1-32b](index/model/deepseek-r1-32b.md) (12) · [deepseek-r1-70b](index/model/deepseek-r1-70b.md) (9) · [fixture](index/model/fixture.md) (2) · [gemma3-12b](index/model/gemma3-12b.md) (1) · [gemma3-12b-json](index/model/gemma3-12b-json.md) (1) · [gemma3-27b](index/model/gemma3-27b.md) (9) · [gemma4-26b-moe](index/model/gemma4-26b-moe.md) (11) · [gemma4-31b](index/model/gemma4-31b.md) (14) · [gemma4-31b-json](index/model/gemma4-31b-json.md) (3) · [granite-speech-5.0-2b-q8_0](index/model/granite-speech-5.0-2b-q8_0.md) (1) · [granite3.2-vision-2b](index/model/granite3.2-vision-2b.md) (1) · [inkling2-mini-26b-iq4_nl](index/model/inkling2-mini-26b-iq4_nl.md) (3) · [kimi-dev-72b](index/model/kimi-dev-72b.md) (10) · [kimi-linear-48b](index/model/kimi-linear-48b.md) (9) · [laguna-xs21](index/model/laguna-xs21.md) (9) · [llama3-70b](index/model/llama3-70b.md) (9) · [llama3.1-8b](index/model/llama3.1-8b.md) (3) · [llama3.1-8b-json](index/model/llama3.1-8b-json.md) (3) · [llama31-70b](index/model/llama31-70b.md) (9) · [llama33-70b](index/model/llama33-70b.md) (9) · [llm-eval-clef-flash:locked](index/model/llm-eval-clef-flash-locked.md) (2) · [llm-eval-clef:locked](index/model/llm-eval-clef-locked.md) (2) · [llm-eval-d1-omni:locked](index/model/llm-eval-d1-omni-locked.md) (2) · [llm-eval-d1:locked](index/model/llm-eval-d1-locked.md) (2) · [llm-eval-kimi-linear-48b:locked](index/model/llm-eval-kimi-linear-48b-locked.md) (6) · [llm-eval-laya:locked](index/model/llm-eval-laya-locked.md) (2) · [llm-eval-nimble-v3:locked](index/model/llm-eval-nimble-v3-locked.md) (2) · [llm-eval-nimble:locked](index/model/llm-eval-nimble-locked.md) (5) · [llm-eval-pplx-decider:locked](index/model/llm-eval-pplx-decider-locked.md) (2) · [llm-eval-tev1-0.8b:locked](index/model/llm-eval-tev1-0.8b-locked.md) (2) · [llm-eval-tev1:locked](index/model/llm-eval-tev1-locked.md) (5) · [measured-models-gguf](index/model/measured-models-gguf.md) (1) · [measured-models-gguf-as-found](index/model/measured-models-gguf-as-found.md) (1) · [mistral-small31](index/model/mistral-small31.md) (9) · [muse-glimmer-30b](index/model/muse-glimmer-30b.md) (4) · [muse-glimmer-30b-kquant-17gb-q4_k_m](index/model/muse-glimmer-30b-kquant-17gb-q4_k_m.md) (3) · [nemotron-3.5-lightning-latest](index/model/nemotron-3.5-lightning-latest.md) (3) · [nemotron-3.5-lightning-latest-json](index/model/nemotron-3.5-lightning-latest-json.md) (3) · [nemotron-nano-30b](index/model/nemotron-nano-30b.md) (9) · [nemotron-super-49b](index/model/nemotron-super-49b.md) (9) · [nemotron3-33b](index/model/nemotron3-33b.md) (4) · [nemotron3-33b-json](index/model/nemotron3-33b-json.md) (3) · [phi4-reasoning-plus](index/model/phi4-reasoning-plus.md) (9) · [qwen35-35b-moe](index/model/qwen35-35b-moe.md) (9) · [qwen38-27b](index/model/qwen38-27b.md) (9) · [qwen38-27b-ud-q4_k_xl](index/model/qwen38-27b-ud-q4_k_xl.md) (5) · [whisper-large-v3-float16](index/model/whisper-large-v3-float16.md) (1) |
-| Date (UTC) | [2026-12-03](index/date/2026-12-03.md) (22) · [2026-12-02](index/date/2026-12-02.md) (13) · [2026-11-24](index/date/2026-11-24.md) (28) · [2026-11-23](index/date/2026-11-23.md) (6) · [2026-11-22](index/date/2026-11-22.md) (17) · [2026-11-18](index/date/2026-11-18.md) (12) · [2026-11-17](index/date/2026-11-17.md) (30) · [2026-11-16](index/date/2026-11-16.md) (12) · [2026-11-15](index/date/2026-11-15.md) (45) · [2026-11-11](index/date/2026-11-11.md) (3) · [2026-11-10](index/date/2026-11-10.md) (30) · [2026-11-09](index/date/2026-11-09.md) (19) · [2026-11-08](index/date/2026-11-08.md) (6) |
+| Hardware configuration | [raider-ubuntu](index/hardware/raider-ubuntu.md) (1) · [raider-windows](index/hardware/raider-windows.md) (152) · [raider-wsl](index/hardware/raider-wsl.md) (93) |
+| Experiment | [categorization](index/experiment/categorization.md) (18) · [decision-models](index/experiment/decision-models.md) (27) · [hardware-fit](index/experiment/hardware-fit.md) (13) · [legal-models](index/experiment/legal-models.md) (8) · [model-offloading](index/experiment/model-offloading.md) (160) · [summarization](index/experiment/summarization.md) (9) · [transcription](index/experiment/transcription.md) (5) · [visual-analysis](index/experiment/visual-analysis.md) (6) |
+| Harness | [category](index/harness/category.md) (1) · [fixture](index/harness/fixture.md) (2) · [koboldcpp](index/harness/koboldcpp.md) (55) · [lmstudio](index/harness/lmstudio.md) (54) · [ollama](index/harness/ollama.md) (127) · [ollama-api-audio](index/harness/ollama-api-audio.md) (2) · [ollama-audio-cli](index/harness/ollama-audio-cli.md) (1) · [openai-whisper](index/harness/openai-whisper.md) (2) · [projection](index/harness/projection.md) (2) |
+| Model | [category](index/model/category.md) (1) · [deepseek-r1-32b](index/model/deepseek-r1-32b.md) (12) · [deepseek-r1-70b](index/model/deepseek-r1-70b.md) (9) · [fixture](index/model/fixture.md) (2) · [gemma3-12b](index/model/gemma3-12b.md) (1) · [gemma3-12b-json](index/model/gemma3-12b-json.md) (1) · [gemma3-27b](index/model/gemma3-27b.md) (9) · [gemma4-26b-moe](index/model/gemma4-26b-moe.md) (11) · [gemma4-31b](index/model/gemma4-31b.md) (14) · [gemma4-31b-json](index/model/gemma4-31b-json.md) (3) · [gemma4-e4b](index/model/gemma4-e4b.md) (1) · [granite-speech-5.0-2b-q8_0](index/model/granite-speech-5.0-2b-q8_0.md) (1) · [granite3.2-vision-2b](index/model/granite3.2-vision-2b.md) (1) · [inkling2-mini-26b-iq4_nl](index/model/inkling2-mini-26b-iq4_nl.md) (3) · [kimi-dev-72b](index/model/kimi-dev-72b.md) (10) · [kimi-linear-48b](index/model/kimi-linear-48b.md) (9) · [laguna-xs21](index/model/laguna-xs21.md) (9) · [lfm3-audio-2b](index/model/lfm3-audio-2b.md) (1) · [llama3-70b](index/model/llama3-70b.md) (9) · [llama3.1-8b](index/model/llama3.1-8b.md) (3) · [llama3.1-8b-json](index/model/llama3.1-8b-json.md) (3) · [llama31-70b](index/model/llama31-70b.md) (9) · [llama33-70b](index/model/llama33-70b.md) (9) · [llm-eval-clef-flash:locked](index/model/llm-eval-clef-flash-locked.md) (2) · [llm-eval-clef:locked](index/model/llm-eval-clef-locked.md) (2) · [llm-eval-d1-omni:locked](index/model/llm-eval-d1-omni-locked.md) (2) · [llm-eval-d1:locked](index/model/llm-eval-d1-locked.md) (2) · [llm-eval-kimi-linear-48b:locked](index/model/llm-eval-kimi-linear-48b-locked.md) (6) · [llm-eval-laya:locked](index/model/llm-eval-laya-locked.md) (2) · [llm-eval-nimble-v3:locked](index/model/llm-eval-nimble-v3-locked.md) (2) · [llm-eval-nimble:locked](index/model/llm-eval-nimble-locked.md) (5) · [llm-eval-pplx-decider:locked](index/model/llm-eval-pplx-decider-locked.md) (2) · [llm-eval-tev1-0.8b:locked](index/model/llm-eval-tev1-0.8b-locked.md) (2) · [llm-eval-tev1:locked](index/model/llm-eval-tev1-locked.md) (5) · [measured-models-gguf](index/model/measured-models-gguf.md) (1) · [measured-models-gguf-as-found](index/model/measured-models-gguf-as-found.md) (1) · [mistral-small31](index/model/mistral-small31.md) (9) · [muse-glimmer-30b](index/model/muse-glimmer-30b.md) (4) · [muse-glimmer-30b-kquant-17gb-q4_k_m](index/model/muse-glimmer-30b-kquant-17gb-q4_k_m.md) (3) · [nemotron-3.5-lightning-latest](index/model/nemotron-3.5-lightning-latest.md) (3) · [nemotron-3.5-lightning-latest-json](index/model/nemotron-3.5-lightning-latest-json.md) (3) · [nemotron-nano-30b](index/model/nemotron-nano-30b.md) (9) · [nemotron-super-49b](index/model/nemotron-super-49b.md) (9) · [nemotron3-33b](index/model/nemotron3-33b.md) (4) · [nemotron3-33b-json](index/model/nemotron3-33b-json.md) (3) · [phi4-reasoning-plus](index/model/phi4-reasoning-plus.md) (9) · [qwen35-35b-moe](index/model/qwen35-35b-moe.md) (9) · [qwen38-27b](index/model/qwen38-27b.md) (9) · [qwen38-27b-ud-q4_k_xl](index/model/qwen38-27b-ud-q4_k_xl.md) (5) · [whisper-large-v3-float16](index/model/whisper-large-v3-float16.md) (1) · [whisper-large-v3-turbo-float16](index/model/whisper-large-v3-turbo-float16.md) (1) |
+| Date (UTC) | [2026-12-03](index/date/2026-12-03.md) (25) · [2026-12-02](index/date/2026-12-02.md) (13) · [2026-11-24](index/date/2026-11-24.md) (28) · [2026-11-23](index/date/2026-11-23.md) (6) · [2026-11-22](index/date/2026-11-22.md) (17) · [2026-11-18](index/date/2026-11-18.md) (12) · [2026-11-17](index/date/2026-11-17.md) (30) · [2026-11-16](index/date/2026-11-16.md) (12) · [2026-11-15](index/date/2026-11-15.md) (45) · [2026-11-11](index/date/2026-11-11.md) (3) · [2026-11-10](index/date/2026-11-10.md) (30) · [2026-11-09](index/date/2026-11-09.md) (19) · [2026-11-08](index/date/2026-11-08.md) (6) |
+
+### transcription: models by harness
+
+Each cell links to the report of every published run of that model on that harness, newest first. Models are ordered by their newest run.
+
+| Model | [ollama-api-audio](index/harness/ollama-api-audio.md) | [ollama-audio-cli](index/harness/ollama-audio-cli.md) | [openai-whisper](index/harness/openai-whisper.md) |
+|---|---|---|---|
+| [gemma4-e4b](index/model/gemma4-e4b.md) | [2026-12-03 raider-windows](transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md) | – | – |
+| [lfm3-audio-2b](index/model/lfm3-audio-2b.md) | [2026-12-03 raider-windows](transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md) | – | – |
+| [whisper-large-v3-turbo-float16](index/model/whisper-large-v3-turbo-float16.md) | – | – | [2026-12-03 raider-windows](transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md) |
+| [granite-speech-5.0-2b-q8_0](index/model/granite-speech-5.0-2b-q8_0.md) | – | [2026-12-02 raider-windows](transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md) | – |
+| [whisper-large-v3-float16](index/model/whisper-large-v3-float16.md) | – | – | [2026-12-02 raider-windows](transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md) |
 
 ### visual-analysis: models by harness
 
@@ -1203,15 +1250,6 @@ Each cell links to the report of every published run of that model on that harne
 | [gemma4-31b](index/model/gemma4-31b.md) | [2026-12-02 raider-windows failed](summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md) |
 | [gemma4-31b-json](index/model/gemma4-31b-json.md) | [2026-12-02 raider-windows](summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md) |
 | [muse-glimmer-30b](index/model/muse-glimmer-30b.md) | [2026-12-02 raider-windows](summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md) |
-
-### transcription: models by harness
-
-Each cell links to the report of every published run of that model on that harness, newest first. Models are ordered by their newest run.
-
-| Model | [ollama-audio-cli](index/harness/ollama-audio-cli.md) | [openai-whisper](index/harness/openai-whisper.md) |
-|---|---|---|
-| [granite-speech-5.0-2b-q8_0](index/model/granite-speech-5.0-2b-q8_0.md) | [2026-12-02 raider-windows](transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md) | – |
-| [whisper-large-v3-float16](index/model/whisper-large-v3-float16.md) | – | [2026-12-02 raider-windows](transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md) |
 
 ### hardware-fit: models by harness
 
@@ -2262,6 +2300,7 @@ Hardware configuration `raider-windows`, GPU offload ratio 0.308. The layer coun
 
 | Experiment | Publication time UTC | Status | Synthetic flag or execution kinds | Results |
 |---|---|---|---|---|
+| transcription | 2026-12-03T10:41:13.668796+00:00 | complete | False | [Report](transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md) |
 | visual-analysis | 2026-12-03T10:20:06.514845+00:00 | complete | False | [Report](visual-analysis/campaign-20261203T102006Z-dc08da07-visualanalysis-visual-analysis-1/README.md) |
 | visual-analysis | 2026-12-03T10:19:08.547429+00:00 | complete | False | [Report](visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/README.md) |
 | categorization | 2026-12-03T04:01:24.353106+00:00 | incomplete | False | [Report](categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md) |
