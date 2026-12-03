@@ -501,11 +501,11 @@ On 2026-12-03 (UTC) `gemma3:12b` and `granite3.2-vision:2b` ran the [visual anal
 | `gemma3-12b-json` | 5/5 | 14/14 | 5/5 | 0.40 |
 | `granite3.2-vision-2b` | 2/5 | 11/14 | 4/5 | 0.14 |
 
-- **Plain `gemma3:12b` fails on the fence, not on the images.** In the outputs kept locally every answer is a JSON object inside a Markdown fence, which the contract rejects; the bundle holds no output text. `format: json` is a separate cohort.
-- **Granite Vision 3.2 2B is the first model here below the ceiling.** From the local outputs: counting and chart are exact, one spatial relation is wrong, the OCR answer names a field `order_number` instead of the requested one, and the sequence's elapsed time is wrong.
+- **Plain `gemma3:12b` fails on the fence, not on the images.** In the outputs kept locally all 15 answers are a JSON object with the expected values inside a Markdown fence, which the contract rejects; the bundle holds no output text. `format: json` is a separate cohort.
+- **Granite Vision 3.2 2B is the only one of the five that gets content wrong.** From the local outputs: counting and chart are exact, one spatial relation is wrong, the OCR answer gives `order_number: "ORDER 4821"` where `order: "4821"` was asked (wrong name and value), and the sequence's elapsed time is wrong.
 - **Five fixture tasks are a harness check**, not a measure of vision quality, and request times from other days and revisions are not a controlled comparison.
-- **Placement.** Preloads at 8,192 tokens put every layer on the GPU with all resident memory in VRAM: 7.8 GiB for Gemma 3 12B, 2.2 GiB for Granite Vision.
-- **Conditions.** As on 2026-12-02: native Windows 11, AC power, a separate Ollama 0.40.19 server on port 11435; each case's attestation lists the other programs. The two models were downloaded from ollama.com for this run. A `typeperf` page-output sampler (not in the bundle) read 0 in all samples.
+- **Placement.** Preloads at 8,192 tokens put every layer on the GPU; Ollama reported 7.8 GiB (Gemma 3 12B) and 2.2 GiB (Granite Vision) resident, all of it in VRAM. The server log also listed CUDA host buffers of 788 MiB and 79 MiB.
+- **Conditions.** As on 2026-12-02: native Windows 11, AC power, a separate Ollama 0.40.19 server on port 11435; each case's attestation lists the other programs. The two models were downloaded from ollama.com for this run, into the user's model store through this server, so the attestation's "sharing the user's model store read-only" is not accurate. A `typeperf` page-output sampler (not in the bundle) read 0 in all samples.
 
 <!-- visual-analysis-five-windows-2026-12-03:end -->
 
