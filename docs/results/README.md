@@ -474,7 +474,7 @@ On 2026-12-03 (UTC) `nemotron3:33b` ran the [visual analysis experiment](../../e
 - **Placement.** A preload at 8,192 tokens put 53 of 53 layers on the GPU, but Ollama reported 24.3 GiB resident with 18.7 GiB (77 %) in VRAM.
 - **Still three models, not five.** No other vision-capable model for this experiment was installed.
 - **Conditions.** As on 2026-12-02: native Windows 11, AC power with the Balanced plan, a separate Ollama 0.40.19 server on port 11435 (one request, one loaded model, no cloud, no pruning) sharing the user's own model store, so nothing was downloaded. No virtual machine was running. Each case's attestation lists the other programs that were open. A host sampler (`typeperf`, `Pages Output/sec`, every 2 s, not part of the bundle) read 0 in all its samples. `think: false` is a controlled setting of every case.
-- **Origin records.** NVIDIA and Meta are recorded as developers in [model-origins.json](../../catalog/model-origins.json). Both Nemotron cards name third-party models, some of them Chinese, as helping to improve or teach the model; the records note this and, like the earlier Nemotron entries, do not count them as base models.
+- **Origin records.** NVIDIA is recorded as developer in [model-origins.json](../../catalog/model-origins.json). The Nemotron 3 Nano Omni card says the model was improved using Qwen and gpt-oss models; the record notes this and does not count them as base models.
 
 <!-- visual-analysis-extra-windows-2026-12-03:end -->
 
