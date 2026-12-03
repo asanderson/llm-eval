@@ -44,6 +44,7 @@ Jump to [raider-windows](#runs-raider-windows) · [raider-wsl](#runs-raider-wsl)
 
 | Experiment and hardware | Evidence available | Read the runs |
 |---|---|---|
+| [transcription · raider-windows](#runs-raider-windows-transcription) | 2 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/transcription.md) |
 | [categorization · raider-windows](#runs-raider-windows-categorization) | 6 jobs (2 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/categorization.md) |
 | [summarization · raider-windows](#runs-raider-windows-summarization) | 3 jobs (1 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/summarization.md) |
 | [visual-analysis · raider-windows](#runs-raider-windows-visual-analysis) | 2 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/visual-analysis.md) |
@@ -64,7 +65,7 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 #### raider-windows
 
-125 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
+127 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
 
 <a id="runs-raider-windows-categorization"></a>
 
@@ -233,6 +234,17 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 | muse-glimmer-30b | Ollama | evaluate | succeeded | 4 tasks × 3 measured attempts | 12/12 | 3/12 | 5.49 | [2026-12-02T04:07:47.388328+00:00 · summarization-summarization-1-08b7edcefd94](docs/results/summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md) |
 
 [Run settings and experiment details](docs/results/index/recommended/raider-windows/summarization.md).
+
+<a id="runs-raider-windows-transcription"></a>
+
+##### transcription
+
+| Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
+|---|---|---|---|---|---|---|---|---|
+| granite-speech-5.0-2b-q8_0 | ollama-audio-cli | transcribe | succeeded | 9 tasks × 3 measured attempts | 27/27 | unscored | not recorded | [2026-12-02T20:45:12.177427+00:00 · transcription-transcription-1-74350ec7a244](docs/results/transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md) |
+| whisper-large-v3-float16 | openai-whisper | transcribe | succeeded | 9 tasks × 3 measured attempts | 27/27 | unscored | not recorded | [2026-12-02T20:45:12.177427+00:00 · transcription-transcription-1-ed72236227f8](docs/results/transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md) |
+
+[Run settings and experiment details](docs/results/index/recommended/raider-windows/transcription.md).
 
 <a id="runs-raider-windows-visual-analysis"></a>
 

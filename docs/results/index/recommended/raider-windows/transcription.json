@@ -1,0 +1,49 @@
+{
+  "comparison_unit": "model package within a single publication, workload and named runtime",
+  "jobs": [
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "granite",
+      "code_revision": "fbe3c87e1a6148f5f64f115afb4b114807cbc9b1",
+      "cohort_digests": [],
+      "config_sha256": "6126c11239d502993ee8fbaa34934bb0df8d0c90e7b8d11d556261b43b8ec515",
+      "job_id": "transcription-transcription-1-74350ec7a244",
+      "model": "granite-speech-5.0-2b-q8_0",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama-audio-cli",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7b7bcfd1183dcf503419fd4490ed702299116eb4562204ecf932da7b386073e1"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "whisper",
+      "code_revision": "fbe3c87e1a6148f5f64f115afb4b114807cbc9b1",
+      "cohort_digests": [],
+      "config_sha256": "3f9b06928d135002c1c453e8b62245ba76e037770e1e31e4665f8c1a661848fd",
+      "job_id": "transcription-transcription-1-ed72236227f8",
+      "model": "whisper-large-v3-float16",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md",
+      "router_revision": null,
+      "runtime": "openai-whisper",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7b7bcfd1183dcf503419fd4490ed702299116eb4562204ecf932da7b386073e1"
+        ]
+      }
+    }
+  ],
+  "matched_groups": {},
+  "schema_version": 1
+}
