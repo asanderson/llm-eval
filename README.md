@@ -44,7 +44,7 @@ Jump to [raider-windows](#runs-raider-windows) · [raider-wsl](#runs-raider-wsl)
 
 | Experiment and hardware | Evidence available | Read the runs |
 |---|---|---|
-| [categorization · raider-windows](#runs-raider-windows-categorization) | 12 jobs (2 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/categorization.md) |
+| [categorization · raider-windows](#runs-raider-windows-categorization) | 18 jobs (4 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/categorization.md) |
 | [transcription · raider-windows](#runs-raider-windows-transcription) | 2 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/transcription.md) |
 | [summarization · raider-windows](#runs-raider-windows-summarization) | 3 jobs (1 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/summarization.md) |
 | [visual-analysis · raider-windows](#runs-raider-windows-visual-analysis) | 2 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/visual-analysis.md) |
@@ -65,7 +65,7 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 #### raider-windows
 
-133 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
+139 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
 
 <a id="runs-raider-windows-categorization"></a>
 
@@ -78,13 +78,19 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 | gemma4-31b-json | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | 24/24 | 0.21 | [2026-12-02T16:53:37.821670+00:00 · categorization-categorization-1-61f3f2e16b4a](docs/results/categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-1/README.md) |
 | gemma4-31b-json | Ollama | multi-label | succeeded | 6 tasks × 3 measured attempts | 18/18 | 18/18 | 0.223 | [2026-12-02T16:53:37.821670+00:00 · categorization-categorization-2-61f3f2e16b4a](docs/results/categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-2/README.md) |
 | llama3.1-8b | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | 24/24 | 0.0235 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-1-972697305412](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md) |
+| llama3.1-8b | Ollama | multi-label | failed | 6 tasks × 3 measured attempts | 15/18 | 15/18 | 0.0196 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-2-972697305412](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md) |
 | llama3.1-8b-json | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | 24/24 | 0.0292 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-1-0b82b3de2b62](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md) |
+| llama3.1-8b-json | Ollama | multi-label | failed | 6 tasks × 3 measured attempts | 15/18 | 15/18 | 0.0302 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-2-0b82b3de2b62](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md) |
 | muse-glimmer-30b | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | 24/24 | 2.22 | [2026-12-02T16:53:37.821670+00:00 · categorization-categorization-1-08b7edcefd94](docs/results/categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-1/README.md) |
 | muse-glimmer-30b | Ollama | multi-label | failed | 6 tasks × 3 measured attempts | 12/18 | 12/18 | 2.73 | [2026-12-02T16:53:37.821670+00:00 · categorization-categorization-2-08b7edcefd94](docs/results/categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-2/README.md) |
 | nemotron-3.5-lightning-latest | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | 24/24 | 0.0528 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-1-600260516dde](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md) |
+| nemotron-3.5-lightning-latest | Ollama | multi-label | succeeded | 6 tasks × 3 measured attempts | 18/18 | 18/18 | 0.0514 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-2-600260516dde](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md) |
 | nemotron-3.5-lightning-latest-json | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | 24/24 | 0.0577 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-1-eef0412959bd](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md) |
+| nemotron-3.5-lightning-latest-json | Ollama | multi-label | succeeded | 6 tasks × 3 measured attempts | 18/18 | 18/18 | 0.0663 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-2-eef0412959bd](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md) |
 | nemotron3-33b | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | 21/24 | 0.0758 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-1-bc8cee0da84b](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md) |
+| nemotron3-33b | Ollama | multi-label | succeeded | 6 tasks × 3 measured attempts | 18/18 | 18/18 | 0.0873 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-2-bc8cee0da84b](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md) |
 | nemotron3-33b-json | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | 21/24 | 0.0726 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-1-c4e0892e297b](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md) |
+| nemotron3-33b-json | Ollama | multi-label | succeeded | 6 tasks × 3 measured attempts | 18/18 | 15/18 | 0.0736 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-2-c4e0892e297b](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md) |
 
 [Run settings and experiment details](docs/results/index/recommended/raider-windows/categorization.md).
 

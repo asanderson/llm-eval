@@ -31,6 +31,33 @@
     {
       "artifact_sha256": [],
       "candidate_comparison_sha256": null,
+      "case": "ollama-llama3.1-8b",
+      "code_revision": "dabf6d5dd39ce90a28490f62c95380e3ded37f4a",
+      "cohort_digests": [],
+      "config_sha256": "9afe868b342ebae0951a09244cfeec37a19126724412f8857a1206e69e7b0267",
+      "job_id": "categorization-categorization-2-972697305412",
+      "model": "llama3.1-8b",
+      "observed_output_tokens": [
+        18,
+        22
+      ],
+      "observed_prompt_tokens": [
+        343,
+        372
+      ],
+      "report": "categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "failed",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
       "case": "ollama-llama3.1-8b-json",
       "code_revision": "dabf6d5dd39ce90a28490f62c95380e3ded37f4a",
       "cohort_digests": [],
@@ -58,6 +85,33 @@
     {
       "artifact_sha256": [],
       "candidate_comparison_sha256": null,
+      "case": "ollama-llama3.1-8b-json",
+      "code_revision": "dabf6d5dd39ce90a28490f62c95380e3ded37f4a",
+      "cohort_digests": [],
+      "config_sha256": "299a0c4d57e19874678a4112817668776e9bb1e5b0346f920bc17a449b1abad9",
+      "job_id": "categorization-categorization-2-0b82b3de2b62",
+      "model": "llama3.1-8b-json",
+      "observed_output_tokens": [
+        18,
+        22
+      ],
+      "observed_prompt_tokens": [
+        343,
+        372
+      ],
+      "report": "categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "failed",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
       "case": "ollama-nemotron-3.5-lightning-latest",
       "code_revision": "dabf6d5dd39ce90a28490f62c95380e3ded37f4a",
       "cohort_digests": [],
@@ -73,6 +127,33 @@
         370
       ],
       "report": "categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-nemotron-3.5-lightning-latest",
+      "code_revision": "dabf6d5dd39ce90a28490f62c95380e3ded37f4a",
+      "cohort_digests": [],
+      "config_sha256": "e747e5ea4edcf6939e2d3f72f6e2f5692f95882ad62200d4897fd9b1562bc4c4",
+      "job_id": "categorization-categorization-2-600260516dde",
+      "model": "nemotron-3.5-lightning-latest",
+      "observed_output_tokens": [
+        14,
+        23
+      ],
+      "observed_prompt_tokens": [
+        350,
+        380
+      ],
+      "report": "categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md",
       "router_revision": null,
       "runtime": "ollama",
       "status": "succeeded",
@@ -112,6 +193,33 @@
     {
       "artifact_sha256": [],
       "candidate_comparison_sha256": null,
+      "case": "ollama-nemotron-3.5-lightning-latest-json",
+      "code_revision": "dabf6d5dd39ce90a28490f62c95380e3ded37f4a",
+      "cohort_digests": [],
+      "config_sha256": "7f1c225093c5b55adde82f4bfc80d36b6fc4c7951ac5e95ada83abbead624131",
+      "job_id": "categorization-categorization-2-eef0412959bd",
+      "model": "nemotron-3.5-lightning-latest-json",
+      "observed_output_tokens": [
+        14,
+        23
+      ],
+      "observed_prompt_tokens": [
+        350,
+        380
+      ],
+      "report": "categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
       "case": "ollama-nemotron3-33b",
       "code_revision": "dabf6d5dd39ce90a28490f62c95380e3ded37f4a",
       "cohort_digests": [],
@@ -139,6 +247,33 @@
     {
       "artifact_sha256": [],
       "candidate_comparison_sha256": null,
+      "case": "ollama-nemotron3-33b",
+      "code_revision": "dabf6d5dd39ce90a28490f62c95380e3ded37f4a",
+      "cohort_digests": [],
+      "config_sha256": "4aacc99d0b38d626a376492f71cf35ae19021298d2085f31e6a597074c1bb9d1",
+      "job_id": "categorization-categorization-2-bc8cee0da84b",
+      "model": "nemotron3-33b",
+      "observed_output_tokens": [
+        19,
+        24
+      ],
+      "observed_prompt_tokens": [
+        393,
+        430
+      ],
+      "report": "categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
       "case": "ollama-nemotron3-33b-json",
       "code_revision": "dabf6d5dd39ce90a28490f62c95380e3ded37f4a",
       "cohort_digests": [],
@@ -154,6 +289,33 @@
         419
       ],
       "report": "categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-nemotron3-33b-json",
+      "code_revision": "dabf6d5dd39ce90a28490f62c95380e3ded37f4a",
+      "cohort_digests": [],
+      "config_sha256": "18baa46ffbe1f5e98a7aa3c738aba7fbad6cb4e607fea7664ed18cb5f9916626",
+      "job_id": "categorization-categorization-2-c4e0892e297b",
+      "model": "nemotron3-33b-json",
+      "observed_output_tokens": [
+        12,
+        19
+      ],
+      "observed_prompt_tokens": [
+        393,
+        430
+      ],
+      "report": "categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md",
       "router_revision": null,
       "runtime": "ollama",
       "status": "succeeded",
