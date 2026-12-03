@@ -4,9 +4,9 @@
 
 | Experiment | Hardware | Published jobs | Matched groups | Evidence |
 |---|---|---:|---:|---|
+| [visual-analysis](../experiment/visual-analysis.md) | [raider-windows](../hardware/raider-windows.md) | 5 | 0 | [Results and reproduction](raider-windows/visual-analysis.md) |
 | [categorization](../experiment/categorization.md) | [raider-windows](../hardware/raider-windows.md) | 18 | 0 | [Results and reproduction](raider-windows/categorization.md) |
 | [summarization](../experiment/summarization.md) | [raider-windows](../hardware/raider-windows.md) | 9 | 0 | [Results and reproduction](raider-windows/summarization.md) |
-| [visual-analysis](../experiment/visual-analysis.md) | [raider-windows](../hardware/raider-windows.md) | 3 | 0 | [Results and reproduction](raider-windows/visual-analysis.md) |
 | [transcription](../experiment/transcription.md) | [raider-windows](../hardware/raider-windows.md) | 2 | 0 | [Results and reproduction](raider-windows/transcription.md) |
 | [hardware-fit](../experiment/hardware-fit.md) | [raider-wsl](../hardware/raider-wsl.md) | 13 | 2 | [Results and reproduction](raider-wsl/hardware-fit.md) |
 | [decision-models](../experiment/decision-models.md) | [raider-wsl](../hardware/raider-wsl.md) | 22 | 3 | [Results and reproduction](raider-wsl/decision-models.md) |
