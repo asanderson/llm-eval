@@ -17,9 +17,9 @@ Jump to [raider-windows](#runs-raider-windows) · [raider-wsl](#runs-raider-wsl)
 | Experiment and hardware | Evidence available | Read the runs |
 |---|---|---|
 | [transcription · raider-windows](#runs-raider-windows-transcription) | 5 jobs | [Evidence and reproduction](index/recommended/raider-windows/transcription.md) |
+| [visual-analysis · raider-windows](#runs-raider-windows-visual-analysis) | 6 jobs | [Evidence and reproduction](index/recommended/raider-windows/visual-analysis.md) |
 | [categorization · raider-windows](#runs-raider-windows-categorization) | 18 jobs (4 failed) | [Evidence and reproduction](index/recommended/raider-windows/categorization.md) |
 | [summarization · raider-windows](#runs-raider-windows-summarization) | 9 jobs (2 failed) | [Evidence and reproduction](index/recommended/raider-windows/summarization.md) |
-| [visual-analysis · raider-windows](#runs-raider-windows-visual-analysis) | 3 jobs | [Evidence and reproduction](index/recommended/raider-windows/visual-analysis.md) |
 | [hardware-fit · raider-wsl](#runs-raider-wsl-hardware-fit) | 11 model runs, 2 projections (1 failed) | [Evidence and reproduction](index/recommended/raider-wsl/hardware-fit.md) |
 | [decision-models · raider-wsl](#runs-raider-wsl-decision-models) | 22 model runs | [Evidence and reproduction](index/recommended/raider-wsl/decision-models.md) |
 | [model-offloading · raider-wsl](#runs-raider-wsl-model-offloading) | 54 model runs (2 failed) | [Evidence and reproduction](index/recommended/raider-wsl/model-offloading.md) |
@@ -37,7 +37,7 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 #### raider-windows
 
-149 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
+152 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
 
 <a id="runs-raider-windows-categorization"></a>
 
@@ -245,7 +245,10 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 | Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
 |---|---|---|---|---|---|---|---|---|
+| gemma3-12b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 0/10 | 0.144 | [2026-12-03T10:19:08.547429+00:00 · visualanalysis-visual-analysis-1-6ae833efba7f](visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/README.md) |
+| gemma3-12b-json | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 10/10 | 0.155 | [2026-12-03T10:20:06.514845+00:00 · visualanalysis-visual-analysis-1-2ab761c79ff7](visual-analysis/campaign-20261203T102006Z-dc08da07-visualanalysis-visual-analysis-1/README.md) |
 | gemma4-31b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 10/10 | 0.181 | [2026-12-02T03:53:32.567934+00:00 · visualanalysis-visual-analysis-1-ee57b8111787](visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
+| granite3.2-vision-2b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 4/10 | 0.0485 | [2026-12-03T10:19:08.547429+00:00 · visualanalysis-visual-analysis-1-bd0ad458daec](visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/README.md) |
 | muse-glimmer-30b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 10/10 | 3.13 | [2026-12-02T03:53:32.567934+00:00 · visualanalysis-visual-analysis-1-08b7edcefd94](visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
 | nemotron3-33b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 10/10 | 0.108 | [2026-12-03T03:57:04.954349+00:00 · visualanalysis-visual-analysis-1-bc8cee0da84b](visual-analysis/campaign-20261203T035704Z-e2784aeb-visualanalysis-visual-analysis-1/README.md) |
 
@@ -417,6 +420,9 @@ MSI Raider 18 HX AI A2XWJG, Intel Core Ultra 9 285HX, NVIDIA RTX 5090 Laptop (24
 <!-- transcription-extra-windows-2026-12-03-bullet:start -->
 - **Transcription of three more models on Windows, 2026-12-03** ([table and notes](#transcription-of-three-more-models-on-windows-2026-12-03)). Whisper large-v3-turbo (WER 5.3 %), Gemma 4 E4B (6.6 %) and LFM3 Audio 2B (33.5 %) bring the experiment to five models on the same nine clips. LFM3 Audio's rate is mostly one 29 s clip that it did not transcribe. Gemma 4 E4B and LFM3 Audio ran through a local wrapper with reasoning off and temperature 0, so they are a separate cohort from Granite.
 <!-- transcription-extra-windows-2026-12-03-bullet:end -->
+<!-- visual-analysis-five-windows-2026-12-03-bullet:start -->
+- **Visual analysis of two more models on Windows, 2026-12-03** ([table and notes](#visual-analysis-of-two-more-models-on-windows-2026-12-03)). `gemma3:12b` and `granite3.2-vision:2b` bring the experiment to five models. Gemma 3 12B passes all five tasks only with `format: json`; Granite Vision passes two.
+<!-- visual-analysis-five-windows-2026-12-03-bullet:end -->
 <!-- categorization-extra-windows-2026-12-03-bullet:start -->
 - **Categorization of three more models on Windows, 2026-12-03** ([table and notes](#categorization-of-three-more-models-on-windows-2026-12-03)). Nemotron 3 33B, Nemotron 3.5 Lightning and Llama 3.1 8B bring the experiment to five models. The only misses are on the `unknown` task; Nemotron 3.5 Lightning gets everything right.
 <!-- categorization-extra-windows-2026-12-03-bullet:end -->
@@ -517,6 +523,27 @@ What to keep in mind:
 - **Not run.** Cohere Transcribe (gated on Hugging Face), CPU inference, WSL2 and native Ubuntu.
 
 <!-- transcription-extra-windows-2026-12-03:end -->
+
+<!-- visual-analysis-five-windows-2026-12-03:start -->
+
+### Visual analysis of two more models on Windows, 2026-12-03
+
+On 2026-12-03 (UTC) `gemma3:12b` and `granite3.2-vision:2b` ran the [visual analysis experiment](../../experiments/visual-analysis/README.md) on `raider-windows` with the same five tasks, caps and server settings as [the first two models](#visual-analysis-on-windows-of-2026-12-02), in a [first report](visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/README.md) with both models and a [second](visual-analysis/campaign-20261203T102006Z-dc08da07-visualanalysis-visual-analysis-1/README.md) with `gemma3:12b` under `format: json`. That makes five models.
+
+| Case | Exact tasks | Fields | Valid format | Request, s (median) |
+|---|---:|---:|---:|---:|
+| `gemma3-12b` | 0/5 | 0/14 | 0/5 | 0.54 |
+| `gemma3-12b-json` | 5/5 | 14/14 | 5/5 | 0.40 |
+| `granite3.2-vision-2b` | 2/5 | 11/14 | 4/5 | 0.14 |
+
+- **Plain `gemma3:12b` fails on the fence, not on the images.** In the outputs kept locally all 15 answers are a JSON object with the expected values inside a Markdown fence, which the contract rejects; the bundle holds no output text. `format: json` is a separate cohort.
+- **Granite Vision 3.2 2B is the only one of the five that gets content wrong.** From the local outputs: counting and chart are exact, one spatial relation is wrong, the OCR answer gives `order_number: "ORDER 4821"` where `order: "4821"` was asked (wrong name and value), and the sequence's elapsed time is wrong.
+- **Five fixture tasks are a harness check**, not a measure of vision quality, and request times from other days and revisions are not a controlled comparison.
+- **Request times are for repeated prompts.** Each measured request repeats the warm-up's prompt, images included. On the single-image tasks whose warm-ups did not also load the model (spatial, chart and OCR), first output in the measured requests came after 0.13 to 0.16 s (Gemma 3 12B, both cases) and 0.02 to 0.06 s (Granite Vision), against 0.32 to 0.36 s and 0.15 s in the warm-ups. On those tasks, prompt-evaluation time (`prompt_tokens` over `backend_prefill_tps`) was 87 to 111 ms against 257 to 286 ms for Gemma 3 and 3 to 4 ms against 87 to 91 ms for Granite. The three-image sequence task differs in the same direction. That points to reuse of the warm-up's work, nearly complete for Granite and partial for Gemma 3 (this run's server log was not kept), so the request times understate what a new image would take.
+- **Placement.** Preloads at 8,192 tokens put every layer on the GPU; Ollama reported 7.8 GiB (Gemma 3 12B) and 2.2 GiB (Granite Vision) resident, all of it in VRAM. The server log also listed CUDA host buffers of 788 MiB and 79 MiB.
+- **Conditions.** As on 2026-12-02: native Windows 11, AC power, a separate Ollama 0.40.19 server on port 11435; each case's attestation lists the other programs. The two models were downloaded from ollama.com for this run, into the user's model store through this server, so the attestation's "sharing the user's model store read-only" is not accurate. A `typeperf` page-output sampler (not in the bundle) read 0 in all samples.
+
+<!-- visual-analysis-five-windows-2026-12-03:end -->
 
 <!-- categorization-extra-windows-2026-12-03:start -->
 
@@ -1161,11 +1188,11 @@ The four legal benchmark runs that ran on the Windows host on 2026-11-15 ran aga
 
 | Category | Indexes (results) |
 |---|---|
-| Hardware configuration | [raider-ubuntu](index/hardware/raider-ubuntu.md) (1) · [raider-windows](index/hardware/raider-windows.md) (149) · [raider-wsl](index/hardware/raider-wsl.md) (93) |
-| Experiment | [categorization](index/experiment/categorization.md) (18) · [decision-models](index/experiment/decision-models.md) (27) · [hardware-fit](index/experiment/hardware-fit.md) (13) · [legal-models](index/experiment/legal-models.md) (8) · [model-offloading](index/experiment/model-offloading.md) (160) · [summarization](index/experiment/summarization.md) (9) · [transcription](index/experiment/transcription.md) (5) · [visual-analysis](index/experiment/visual-analysis.md) (3) |
-| Harness | [category](index/harness/category.md) (1) · [fixture](index/harness/fixture.md) (2) · [koboldcpp](index/harness/koboldcpp.md) (55) · [lmstudio](index/harness/lmstudio.md) (54) · [ollama](index/harness/ollama.md) (124) · [ollama-api-audio](index/harness/ollama-api-audio.md) (2) · [ollama-audio-cli](index/harness/ollama-audio-cli.md) (1) · [openai-whisper](index/harness/openai-whisper.md) (2) · [projection](index/harness/projection.md) (2) |
-| Model | [category](index/model/category.md) (1) · [deepseek-r1-32b](index/model/deepseek-r1-32b.md) (12) · [deepseek-r1-70b](index/model/deepseek-r1-70b.md) (9) · [fixture](index/model/fixture.md) (2) · [gemma3-27b](index/model/gemma3-27b.md) (9) · [gemma4-26b-moe](index/model/gemma4-26b-moe.md) (11) · [gemma4-31b](index/model/gemma4-31b.md) (14) · [gemma4-31b-json](index/model/gemma4-31b-json.md) (3) · [gemma4-e4b](index/model/gemma4-e4b.md) (1) · [granite-speech-5.0-2b-q8_0](index/model/granite-speech-5.0-2b-q8_0.md) (1) · [inkling2-mini-26b-iq4_nl](index/model/inkling2-mini-26b-iq4_nl.md) (3) · [kimi-dev-72b](index/model/kimi-dev-72b.md) (10) · [kimi-linear-48b](index/model/kimi-linear-48b.md) (9) · [laguna-xs21](index/model/laguna-xs21.md) (9) · [lfm3-audio-2b](index/model/lfm3-audio-2b.md) (1) · [llama3-70b](index/model/llama3-70b.md) (9) · [llama3.1-8b](index/model/llama3.1-8b.md) (3) · [llama3.1-8b-json](index/model/llama3.1-8b-json.md) (3) · [llama31-70b](index/model/llama31-70b.md) (9) · [llama33-70b](index/model/llama33-70b.md) (9) · [llm-eval-clef-flash:locked](index/model/llm-eval-clef-flash-locked.md) (2) · [llm-eval-clef:locked](index/model/llm-eval-clef-locked.md) (2) · [llm-eval-d1-omni:locked](index/model/llm-eval-d1-omni-locked.md) (2) · [llm-eval-d1:locked](index/model/llm-eval-d1-locked.md) (2) · [llm-eval-kimi-linear-48b:locked](index/model/llm-eval-kimi-linear-48b-locked.md) (6) · [llm-eval-laya:locked](index/model/llm-eval-laya-locked.md) (2) · [llm-eval-nimble-v3:locked](index/model/llm-eval-nimble-v3-locked.md) (2) · [llm-eval-nimble:locked](index/model/llm-eval-nimble-locked.md) (5) · [llm-eval-pplx-decider:locked](index/model/llm-eval-pplx-decider-locked.md) (2) · [llm-eval-tev1-0.8b:locked](index/model/llm-eval-tev1-0.8b-locked.md) (2) · [llm-eval-tev1:locked](index/model/llm-eval-tev1-locked.md) (5) · [measured-models-gguf](index/model/measured-models-gguf.md) (1) · [measured-models-gguf-as-found](index/model/measured-models-gguf-as-found.md) (1) · [mistral-small31](index/model/mistral-small31.md) (9) · [muse-glimmer-30b](index/model/muse-glimmer-30b.md) (4) · [muse-glimmer-30b-kquant-17gb-q4_k_m](index/model/muse-glimmer-30b-kquant-17gb-q4_k_m.md) (3) · [nemotron-3.5-lightning-latest](index/model/nemotron-3.5-lightning-latest.md) (3) · [nemotron-3.5-lightning-latest-json](index/model/nemotron-3.5-lightning-latest-json.md) (3) · [nemotron-nano-30b](index/model/nemotron-nano-30b.md) (9) · [nemotron-super-49b](index/model/nemotron-super-49b.md) (9) · [nemotron3-33b](index/model/nemotron3-33b.md) (4) · [nemotron3-33b-json](index/model/nemotron3-33b-json.md) (3) · [phi4-reasoning-plus](index/model/phi4-reasoning-plus.md) (9) · [qwen35-35b-moe](index/model/qwen35-35b-moe.md) (9) · [qwen38-27b](index/model/qwen38-27b.md) (9) · [qwen38-27b-ud-q4_k_xl](index/model/qwen38-27b-ud-q4_k_xl.md) (5) · [whisper-large-v3-float16](index/model/whisper-large-v3-float16.md) (1) · [whisper-large-v3-turbo-float16](index/model/whisper-large-v3-turbo-float16.md) (1) |
-| Date (UTC) | [2026-12-03](index/date/2026-12-03.md) (22) · [2026-12-02](index/date/2026-12-02.md) (13) · [2026-11-24](index/date/2026-11-24.md) (28) · [2026-11-23](index/date/2026-11-23.md) (6) · [2026-11-22](index/date/2026-11-22.md) (17) · [2026-11-18](index/date/2026-11-18.md) (12) · [2026-11-17](index/date/2026-11-17.md) (30) · [2026-11-16](index/date/2026-11-16.md) (12) · [2026-11-15](index/date/2026-11-15.md) (45) · [2026-11-11](index/date/2026-11-11.md) (3) · [2026-11-10](index/date/2026-11-10.md) (30) · [2026-11-09](index/date/2026-11-09.md) (19) · [2026-11-08](index/date/2026-11-08.md) (6) |
+| Hardware configuration | [raider-ubuntu](index/hardware/raider-ubuntu.md) (1) · [raider-windows](index/hardware/raider-windows.md) (152) · [raider-wsl](index/hardware/raider-wsl.md) (93) |
+| Experiment | [categorization](index/experiment/categorization.md) (18) · [decision-models](index/experiment/decision-models.md) (27) · [hardware-fit](index/experiment/hardware-fit.md) (13) · [legal-models](index/experiment/legal-models.md) (8) · [model-offloading](index/experiment/model-offloading.md) (160) · [summarization](index/experiment/summarization.md) (9) · [transcription](index/experiment/transcription.md) (5) · [visual-analysis](index/experiment/visual-analysis.md) (6) |
+| Harness | [category](index/harness/category.md) (1) · [fixture](index/harness/fixture.md) (2) · [koboldcpp](index/harness/koboldcpp.md) (55) · [lmstudio](index/harness/lmstudio.md) (54) · [ollama](index/harness/ollama.md) (127) · [ollama-api-audio](index/harness/ollama-api-audio.md) (2) · [ollama-audio-cli](index/harness/ollama-audio-cli.md) (1) · [openai-whisper](index/harness/openai-whisper.md) (2) · [projection](index/harness/projection.md) (2) |
+| Model | [category](index/model/category.md) (1) · [deepseek-r1-32b](index/model/deepseek-r1-32b.md) (12) · [deepseek-r1-70b](index/model/deepseek-r1-70b.md) (9) · [fixture](index/model/fixture.md) (2) · [gemma3-12b](index/model/gemma3-12b.md) (1) · [gemma3-12b-json](index/model/gemma3-12b-json.md) (1) · [gemma3-27b](index/model/gemma3-27b.md) (9) · [gemma4-26b-moe](index/model/gemma4-26b-moe.md) (11) · [gemma4-31b](index/model/gemma4-31b.md) (14) · [gemma4-31b-json](index/model/gemma4-31b-json.md) (3) · [gemma4-e4b](index/model/gemma4-e4b.md) (1) · [granite-speech-5.0-2b-q8_0](index/model/granite-speech-5.0-2b-q8_0.md) (1) · [granite3.2-vision-2b](index/model/granite3.2-vision-2b.md) (1) · [inkling2-mini-26b-iq4_nl](index/model/inkling2-mini-26b-iq4_nl.md) (3) · [kimi-dev-72b](index/model/kimi-dev-72b.md) (10) · [kimi-linear-48b](index/model/kimi-linear-48b.md) (9) · [laguna-xs21](index/model/laguna-xs21.md) (9) · [lfm3-audio-2b](index/model/lfm3-audio-2b.md) (1) · [llama3-70b](index/model/llama3-70b.md) (9) · [llama3.1-8b](index/model/llama3.1-8b.md) (3) · [llama3.1-8b-json](index/model/llama3.1-8b-json.md) (3) · [llama31-70b](index/model/llama31-70b.md) (9) · [llama33-70b](index/model/llama33-70b.md) (9) · [llm-eval-clef-flash:locked](index/model/llm-eval-clef-flash-locked.md) (2) · [llm-eval-clef:locked](index/model/llm-eval-clef-locked.md) (2) · [llm-eval-d1-omni:locked](index/model/llm-eval-d1-omni-locked.md) (2) · [llm-eval-d1:locked](index/model/llm-eval-d1-locked.md) (2) · [llm-eval-kimi-linear-48b:locked](index/model/llm-eval-kimi-linear-48b-locked.md) (6) · [llm-eval-laya:locked](index/model/llm-eval-laya-locked.md) (2) · [llm-eval-nimble-v3:locked](index/model/llm-eval-nimble-v3-locked.md) (2) · [llm-eval-nimble:locked](index/model/llm-eval-nimble-locked.md) (5) · [llm-eval-pplx-decider:locked](index/model/llm-eval-pplx-decider-locked.md) (2) · [llm-eval-tev1-0.8b:locked](index/model/llm-eval-tev1-0.8b-locked.md) (2) · [llm-eval-tev1:locked](index/model/llm-eval-tev1-locked.md) (5) · [measured-models-gguf](index/model/measured-models-gguf.md) (1) · [measured-models-gguf-as-found](index/model/measured-models-gguf-as-found.md) (1) · [mistral-small31](index/model/mistral-small31.md) (9) · [muse-glimmer-30b](index/model/muse-glimmer-30b.md) (4) · [muse-glimmer-30b-kquant-17gb-q4_k_m](index/model/muse-glimmer-30b-kquant-17gb-q4_k_m.md) (3) · [nemotron-3.5-lightning-latest](index/model/nemotron-3.5-lightning-latest.md) (3) · [nemotron-3.5-lightning-latest-json](index/model/nemotron-3.5-lightning-latest-json.md) (3) · [nemotron-nano-30b](index/model/nemotron-nano-30b.md) (9) · [nemotron-super-49b](index/model/nemotron-super-49b.md) (9) · [nemotron3-33b](index/model/nemotron3-33b.md) (4) · [nemotron3-33b-json](index/model/nemotron3-33b-json.md) (3) · [phi4-reasoning-plus](index/model/phi4-reasoning-plus.md) (9) · [qwen35-35b-moe](index/model/qwen35-35b-moe.md) (9) · [qwen38-27b](index/model/qwen38-27b.md) (9) · [qwen38-27b-ud-q4_k_xl](index/model/qwen38-27b-ud-q4_k_xl.md) (5) · [whisper-large-v3-float16](index/model/whisper-large-v3-float16.md) (1) · [whisper-large-v3-turbo-float16](index/model/whisper-large-v3-turbo-float16.md) (1) |
+| Date (UTC) | [2026-12-03](index/date/2026-12-03.md) (25) · [2026-12-02](index/date/2026-12-02.md) (13) · [2026-11-24](index/date/2026-11-24.md) (28) · [2026-11-23](index/date/2026-11-23.md) (6) · [2026-11-22](index/date/2026-11-22.md) (17) · [2026-11-18](index/date/2026-11-18.md) (12) · [2026-11-17](index/date/2026-11-17.md) (30) · [2026-11-16](index/date/2026-11-16.md) (12) · [2026-11-15](index/date/2026-11-15.md) (45) · [2026-11-11](index/date/2026-11-11.md) (3) · [2026-11-10](index/date/2026-11-10.md) (30) · [2026-11-09](index/date/2026-11-09.md) (19) · [2026-11-08](index/date/2026-11-08.md) (6) |
 
 ### transcription: models by harness
 
@@ -1178,6 +1205,19 @@ Each cell links to the report of every published run of that model on that harne
 | [whisper-large-v3-turbo-float16](index/model/whisper-large-v3-turbo-float16.md) | – | – | [2026-12-03 raider-windows](transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md) |
 | [granite-speech-5.0-2b-q8_0](index/model/granite-speech-5.0-2b-q8_0.md) | – | [2026-12-02 raider-windows](transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md) | – |
 | [whisper-large-v3-float16](index/model/whisper-large-v3-float16.md) | – | – | [2026-12-02 raider-windows](transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md) |
+
+### visual-analysis: models by harness
+
+Each cell links to the report of every published run of that model on that harness, newest first. Models are ordered by their newest run.
+
+| Model | [ollama](index/harness/ollama.md) |
+|---|---|
+| [gemma3-12b-json](index/model/gemma3-12b-json.md) | [2026-12-03 raider-windows](visual-analysis/campaign-20261203T102006Z-dc08da07-visualanalysis-visual-analysis-1/README.md) |
+| [gemma3-12b](index/model/gemma3-12b.md) | [2026-12-03 raider-windows](visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/README.md) |
+| [granite3.2-vision-2b](index/model/granite3.2-vision-2b.md) | [2026-12-03 raider-windows](visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/README.md) |
+| [nemotron3-33b](index/model/nemotron3-33b.md) | [2026-12-03 raider-windows](visual-analysis/campaign-20261203T035704Z-e2784aeb-visualanalysis-visual-analysis-1/README.md) |
+| [gemma4-31b](index/model/gemma4-31b.md) | [2026-12-02 raider-windows](visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
+| [muse-glimmer-30b](index/model/muse-glimmer-30b.md) | [2026-12-02 raider-windows](visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
 
 ### categorization: models by harness
 
@@ -1210,16 +1250,6 @@ Each cell links to the report of every published run of that model on that harne
 | [gemma4-31b](index/model/gemma4-31b.md) | [2026-12-02 raider-windows failed](summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md) |
 | [gemma4-31b-json](index/model/gemma4-31b-json.md) | [2026-12-02 raider-windows](summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md) |
 | [muse-glimmer-30b](index/model/muse-glimmer-30b.md) | [2026-12-02 raider-windows](summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md) |
-
-### visual-analysis: models by harness
-
-Each cell links to the report of every published run of that model on that harness, newest first. Models are ordered by their newest run.
-
-| Model | [ollama](index/harness/ollama.md) |
-|---|---|
-| [nemotron3-33b](index/model/nemotron3-33b.md) | [2026-12-03 raider-windows](visual-analysis/campaign-20261203T035704Z-e2784aeb-visualanalysis-visual-analysis-1/README.md) |
-| [gemma4-31b](index/model/gemma4-31b.md) | [2026-12-02 raider-windows](visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
-| [muse-glimmer-30b](index/model/muse-glimmer-30b.md) | [2026-12-02 raider-windows](visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
 
 ### hardware-fit: models by harness
 
@@ -2271,6 +2301,8 @@ Hardware configuration `raider-windows`, GPU offload ratio 0.308. The layer coun
 | Experiment | Publication time UTC | Status | Synthetic flag or execution kinds | Results |
 |---|---|---|---|---|
 | transcription | 2026-12-03T10:41:13.668796+00:00 | complete | False | [Report](transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md) |
+| visual-analysis | 2026-12-03T10:20:06.514845+00:00 | complete | False | [Report](visual-analysis/campaign-20261203T102006Z-dc08da07-visualanalysis-visual-analysis-1/README.md) |
+| visual-analysis | 2026-12-03T10:19:08.547429+00:00 | complete | False | [Report](visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/README.md) |
 | categorization | 2026-12-03T04:01:24.353106+00:00 | incomplete | False | [Report](categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md) |
 | categorization | 2026-12-03T04:01:24.353106+00:00 | complete | False | [Report](categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md) |
 | summarization | 2026-12-03T03:58:09.771320+00:00 | incomplete | False | [Report](summarization/campaign-20261203T035809Z-5e044a3c-summarization-summarization-1/README.md) |
