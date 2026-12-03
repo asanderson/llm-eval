@@ -4,6 +4,33 @@
     {
       "artifact_sha256": [],
       "candidate_comparison_sha256": null,
+      "case": "ollama-nemotron3-33b",
+      "code_revision": "dabf6d5dd39ce90a28490f62c95380e3ded37f4a",
+      "cohort_digests": [],
+      "config_sha256": "47d8fcb774ecce93e425ba73d0fa8459919c566e3ca8bbc8538966eb6ca4e29b",
+      "job_id": "visualanalysis-visual-analysis-1-bc8cee0da84b",
+      "model": "nemotron3-33b",
+      "observed_output_tokens": [
+        22,
+        39
+      ],
+      "observed_prompt_tokens": [
+        352,
+        917
+      ],
+      "report": "visual-analysis/campaign-20261203T035704Z-e2784aeb-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
       "case": "ollama-gemma4-31b",
       "code_revision": "329dc126510af06807032a66bc858eff2b408ecb",
       "cohort_digests": [],
