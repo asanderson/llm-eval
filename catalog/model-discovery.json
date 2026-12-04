@@ -45,6 +45,7 @@
     {"key": "hf:nvidia/CodonFM*", "decision": "rejected", "reason": "Biology models of mRNA codon sequences (codon optimization, variant effect prediction), not text models; no experiment uses RNA sequences", "decided_on": "2026-12-03"},
     {"key": "hf:microsoft/vermeer*", "decision": "rejected", "reason": "Microscopy models that generate the fluorescence channel of a protein from reference channels, by the project's README; they answer no questions about text or images", "decided_on": "2026-12-03"},
     {"key": "hf:microsoft/CogACT2*", "decision": "rejected", "reason": "Vision-language-action policies for robot manipulation that output robot actions; no experiment controls a robot", "decided_on": "2026-12-03"},
-    {"key": "hf:Qwen/Qwen4-35B-A3B-FP8", "decision": "rejected", "reason": "The publisher's FP8 build of Qwen4-35B-A3B, which the catalog has as qwen4-35b-moe; a run selects its own precision", "decided_on": "2026-12-03"}
+    {"key": "hf:Qwen/Qwen4-35B-A3B-FP8", "decision": "rejected", "reason": "The publisher's FP8 build of Qwen4-35B-A3B, which the catalog has as qwen4-35b-moe; a run selects its own precision", "decided_on": "2026-12-03"},
+    {"key": "hf:microsoft/Sico-GUI-*", "decision": "deferred", "until": "2026-12-18", "reason": "The repositories hold a card and images but no weights yet, so nothing can be run or pinned. The models are Android GUI agents fine-tuned from Qwen3.5 (0.8B to 9B) that read screenshots and output one action per step; decide once weights are published whether one can answer the visual-analysis tasks", "decided_on": "2026-12-04"}
   ]
 }
