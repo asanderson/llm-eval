@@ -6,6 +6,8 @@ Evaluate a locally served vision model on frozen images and ordered, timestamped
 
 ## Test data
 
+[See the scored task matrix and play the three-frame example](../../docs/VISUAL_GUIDE.md#why-do-answer-format-and-accuracy-get-separate-scores).
+
 [Five authored tasks](workloads/original-v1.json) use four stills and one three-frame sequence. They exercise counting, position, chart reading, OCR and ordering.
 
 Add licensed scenes, charts and legible or ambiguous text across resolutions. Keep all frames from a source video in one split. Include blank input, text-only and reversed-frame controls. Score strict output and blinded semantic content separately. Label answers that frame timestamps reveal. [Test-data reporting guide](../../docs/TEST_DATA.md).
