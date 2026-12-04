@@ -32,7 +32,7 @@ What moves automatically (policy "bump"):
     AppImage keeps sha256 null (the vendor publishes none).
 
 What is only reported (policy "report"): LiveBench, which is pinned to a
-reviewed commit, not a release; HEAD drift lands in the tracking issue, and
+reviewed v1 commit. Drift from v1-final lands in the tracking issue, and
 in the bump PR body when the same run opens or refreshes that PR.
 
 Network goes through one Net object so tests can run offline with a fake.
@@ -62,7 +62,7 @@ GITHUB_REPO = re.compile(r"^https://github\.com/([^/]+/[^/]+?)(?:\.git)?$")
 TORCH_WHEEL = re.compile(r">\s*torch-(\d+(?:\.\d+)+)(?:\+[A-Za-z0-9.]+)?(?:-\d\w*)?-(cp\d+)-[A-Za-z0-9_]+-([A-Za-z0-9_.]+)\.whl\s*<")
 # Release tags are upstream-controlled text that lands in the catalog, the PR body and the tracking issue.
 SAFE_TAG = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]*")
-# Reviewed-commit pins: report HEAD drift, never rewrite.
+# Reviewed-commit pins: report tag drift, never rewrite.
 REPORT_ONLY_SOURCES = ("livebench",)
 # Source pins that follow the default branch HEAD because upstream publishes no
 # release to follow. Every other source pin follows its newest release tag; when
@@ -386,18 +386,21 @@ def bump_source_revision(net: Net, platform: str, recipe: dict, rows: list) -> b
         return False
 
 
-def report_head_drift(net: Net, label: str, source: dict, rows: list):
+def report_tag_drift(net: Net, label: str, source: dict, tag: str, rows: list):
     repo = GITHUB_REPO.match(source["repository"]).group(1)
     row = Row(label, source["revision"][:12], "report")
     rows.append(row)
     try:
-        head = net.head_commit(repo)
-        if head == source["revision"]:
-            row.done(head[:12], "current")
+        revision = net.tag_commit(repo, tag)
+        if not re.fullmatch(r"[0-9a-f]{40}", revision):
+            raise ValueError("expected a full Git commit SHA")
+        latest = f"{tag} ({revision[:12]})"
+        if revision == source["revision"]:
+            row.done(latest, "current")
         else:
-            row.done(head[:12], "manual", "reviewed-commit pin; re-review before moving it")
+            row.done(latest, "manual", f"reviewed-commit pin; re-review {tag} before moving it")
     except Exception as exc:  # noqa: BLE001
-        row.done(None, "failed", str(exc))
+        row.done(None, "failed", f"could not resolve {tag}: {exc}")
 
 
 def lmstudio_urls(recipe: dict, version: str) -> dict:
@@ -488,7 +491,7 @@ def run(net: Net, root: pathlib.Path, apply: bool, today: str):
     for name in ("llama.cpp", "ik_llama.cpp", "strata"):
         bump_source_revision(net, name, platforms[name], rows)
     bump_lmstudio(net, platforms["lmstudio"], rows)
-    report_head_drift(net, "livebench", catalog["livebench"], rows)
+    report_tag_drift(net, "livebench", catalog["livebench"], "v1-final", rows)
 
     after = json.dumps(catalog, indent=2)
     changed = after != before
