@@ -23,7 +23,7 @@ def main():
     if command in {'report','publish-results','index-results','verify-results','result-inputs'}:
         from .reporting.cli import main as reporting_main
         raise SystemExit(reporting_main(sys.argv[1:]))
-    campaign_commands = {'experiments', 'plan', 'setup', 'status', 'resume', 'cancel', 'publish-results'}
+    campaign_commands = {'quickstart', 'experiments', 'plan', 'setup', 'status', 'resume', 'cancel', 'publish-results'}
     if command in campaign_commands or '--campaign' in sys.argv:
         from .orchestration.cli import main as campaign_main
         raise SystemExit(campaign_main(sys.argv[1:]))

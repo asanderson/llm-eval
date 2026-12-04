@@ -14,6 +14,8 @@ def main(argv, root=None):
     parser = argparse.ArgumentParser(description='Run reproducible experiment campaigns')
     parser.add_argument('--project-root', type=Path, default=root or Path(__file__).resolve().parents[3])
     sub = parser.add_subparsers(dest='command', required=True)
+    from .quickstart import configure, quickstart
+    configure(sub.add_parser('quickstart', help='Plan or run a preset or prepared campaign and locate its reports'))
     e = sub.add_parser('experiments'); e.add_argument('action', choices=['list'])
     for name in ('plan', 'run', 'setup'):
         p = sub.add_parser(name)
@@ -31,6 +33,8 @@ def main(argv, root=None):
             p.add_argument('--enable-target', action='append', default=[], help='Admit a previously unavailable target after bringing it online')
     args = parser.parse_args(argv)
     try:
+        if args.command == 'quickstart':
+            return quickstart(args)
         if args.command == 'experiments':
             print(json.dumps(list_experiments(), indent=2)); return 0
         if args.command in {'status', 'resume', 'cancel'}:
