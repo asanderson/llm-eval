@@ -365,7 +365,7 @@ def write_results_index(root):
             save(index / category / (slug(value) + '.md'),
                  f"# {title}: {_cell(value)}\n\n[Results index](../README.md) · [Executive summary](../../README.md)\n\n"
                  f"{len(chosen)} published result(s). {legend(chosen)}\n\n" + table(chosen, '../', '../../') + '\n')
-    from .recommend import experiment_guide, highlights, write_evidence
+    from .recommend import experiment_guide, highlights, overview_status, write_evidence
     write_evidence(root, records, index)
     readme = results / 'README.md'
     text = readme.read_text(encoding='utf-8') if readme.exists() else ''
@@ -378,10 +378,13 @@ def write_results_index(root):
                  '\n\nFull table and per-category pages: [results index](index/README.md). ' + RECOMMENDED.format(link='index/recommended/README.md'))
     text = _fill(text, LIST_START, LIST_END, listing(root))
     save(readme, text)
-    top = root / 'README.md'      # the repository README: only its marked block is generated
+    top = root / 'README.md'      # Preserve hand-written text outside the generated blocks.
     if top.is_file():
-        text = top.read_text(encoding='utf-8')
+        original = top.read_text(encoding='utf-8')
+        text = _fill(original, '<!-- overview-status:start -->', '<!-- overview-status:end -->', overview_status(records))
         text = _fill(text, '<!-- experiment-guide:start -->', '<!-- experiment-guide:end -->', experiment_guide(records))
         if SUMMARY_START in text and SUMMARY_END in text:
-            save(top, _fill(text, SUMMARY_START, SUMMARY_END, highlights(records, 'docs/results/index/', 'docs/results/')))
+            text = _fill(text, SUMMARY_START, SUMMARY_END, highlights(records, 'docs/results/index/', 'docs/results/'))
+        if text != original:
+            save(top, text)
     return len(records)

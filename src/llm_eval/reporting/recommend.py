@@ -138,6 +138,32 @@ EXPERIMENTS = {
 }
 
 
+def overview_status(records):
+    """Summarize published coverage, keeping fixture-only profiles explicit."""
+    if not records:
+        return 'No experiment results have been published yet.'
+    latest = records[0]  # collect() returns newest publication first
+    reports = len({r['report'] for r in records})
+    experiments = len({r['experiment'] for r in records})
+
+    def counted(n, unit):
+        return f"{n} {unit}{'s' if n != 1 else ''}"
+
+    summary = (f"**Latest published results ({_cell(latest['date'])} UTC).** "
+               f"The archive contains {counted(len(records), 'job')} across {counted(experiments, 'experiment')} "
+               f"in {counted(reports, 'report')}. [Latest report](docs/results/{latest['report']})")
+    coverage = []
+    for hardware, name in (('raider-windows', 'Native Windows'), ('raider-wsl', 'WSL2'),
+                           ('raider-ubuntu', 'Native Ubuntu')):
+        jobs = [r for r in records if r['hardware'] == hardware]
+        if jobs:
+            unit = 'synthetic fixture' if all(r['synthetic'] for r in jobs) else 'job'
+            coverage.append(f"[{name} ({counted(len(jobs), unit)})](#runs-{hardware})")
+    if coverage:
+        summary += '\n\n**Raider coverage** · ' + ' · '.join(coverage)
+    return summary
+
+
 def experiment_guide(records):
     lines = ['| Experiment | Question | Quality or fit evidence | Published coverage |', '|---|---|---|---|']
     counts = defaultdict(Counter)

@@ -94,6 +94,31 @@ class ResultsIndexTests(unittest.TestCase):
         self.assertIn('failed', kobold)
         self.assertIn('succeeded (synthetic)', (index / 'experiment/decision-models.md').read_text(encoding='utf-8'))
 
+    def test_project_overview_tracks_publications_and_fixture_only_hardware(self):
+        page = self.root / 'README.md'
+        intro = '# Project\n\n## Overview\n\nPurpose.\n\n<!-- overview-status:start -->'
+        rest = '<!-- overview-status:end -->\n\n## Contents\n\n## Experiments\n'
+        page.write_text(f'{intro}\nold status\n{rest}', encoding='utf-8')
+        write_results_index(self.root)
+        text = page.read_text(encoding='utf-8')
+        self.assertTrue(text.startswith(intro))
+        self.assertTrue(text.endswith(rest))
+        self.assertIn('4 jobs across 2 experiments in 3 reports', text)
+        self.assertIn('Latest published results (2026-11-09 UTC)', text)
+        self.assertIn('docs/results/model-offloading/campaign-b-offload/README.md', text)
+        self.assertIn('Native Ubuntu (1 synthetic fixture)', text)
+
+        ubuntu = offload_job('new', 'ollama', 'local-model', hardware_config_id='raider-ubuntu',
+                             hardware={'os_id': 'ubuntu-26.04-native'})
+        bundle(self.root, 'model-offloading', 'new-publication', '2026-11-10T07:00:00+00:00', [ubuntu], [])
+        write_results_index(self.root)
+        updated = page.read_text(encoding='utf-8')
+        self.assertIn('5 jobs across 2 experiments in 4 reports', updated)
+        self.assertIn('Latest published results (2026-11-10 UTC)', updated)
+        self.assertIn('docs/results/model-offloading/new-publication/README.md', updated)
+        self.assertIn('Native Ubuntu (2 jobs)', updated)
+        self.assertNotIn('synthetic fixture', updated)
+
     def test_executive_summary_block_is_replaced_and_the_narrative_kept(self):
         write_results_index(self.root)
         text = self.summary.read_text(encoding='utf-8')
