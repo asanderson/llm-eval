@@ -1,0 +1,39 @@
+name: Nominate a model or agent harness
+description: Propose one self-hosted comparison on a specific machine
+title: "[Candidate] "
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Candidate type
+      options:
+        - Model artifact
+        - Agent harness
+    validations:
+      required: true
+  - type: textarea
+    id: identity
+    attributes:
+      label: Upstream identity and local support
+      description: Link the publisher or project, release/revision, license, model format or local provider guide. Mark unknown details explicitly.
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Target hardware and estimated requirements
+      description: Give chip, usable memory, OS, serving runtime, intended context, concurrency and any missing platform dependency.
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: Workload, baseline and acceptance criteria
+      description: Name the experiment or proposed agent task, the current baseline, quality metric and coverage, and the performance measure used when quality qualifies.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence so far and next test
+      description: Label projections, smoke tests and graded runs separately. For agents, include allowed tools, model, endpoint type and task budget. Include a blocker or retest condition if known.

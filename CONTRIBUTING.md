@@ -2,6 +2,8 @@
 
 A first contribution can be a reproducible failure, a measurement on a supported machine, or a reference run for a new device. Use a GitHub fork for a public measurement. Keep local campaign directories, credentials and private workloads on your machine.
 
+[Find and qualify a model or agent harness for specific hardware](docs/CANDIDATE_QUALIFICATION.md).
+
 ## Try the reporting workflow
 
 1. Fork [asanderson/llm-eval](https://github.com/asanderson/llm-eval) on GitHub. Clone your fork and add the project as a read-only source. Substitute your account for `YOUR_ACCOUNT`.
