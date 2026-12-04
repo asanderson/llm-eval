@@ -6,6 +6,12 @@ The plugin supports `single-label` and `multi-label` modes. It records exact acc
 
 **The shipped responses are deterministic software fixtures. They do not measure model quality, GPU performance, or model compatibility.** The original fictional texts are a small contract check, not a representative or independently held-out benchmark. The two visual-evidence records are authored fictional observations, not results from a vision model. Real execution uses the same inputs but obtains responses from the configured local server.
 
+## Test data
+
+The [six-class service taxonomy](workloads/original-v1/suite.json) has eight single-label and six multi-label items, including unknowns.
+
+Add rare classes, overlapping labels, ambiguous and out-of-taxonomy cases plus text, transcripts and visual descriptions. Partition by original source. Publish label support, abstentions and coverage. Freeze thresholds on development data, then compare macro-F1, critical-class recall and exact-set accuracy. [Test-data reporting guide](../../docs/TEST_DATA.md).
+
 ## Run the fixture campaign
 
 From the repository root, on Windows, Ubuntu, or WSL:

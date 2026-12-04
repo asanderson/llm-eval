@@ -6,6 +6,12 @@ A reproducible lab for evaluating **local LLMs larger than GPU VRAM** across inf
 
 [Downloads](#downloads-and-setup-references) · [How it works](#how-the-evaluation-works) · [Quick start](#start-here) · [Setup/run scripts](../../docs/WORKFLOWS.md) · [LiveBench categories](../../docs/LIVEBENCH.md) · [Report card](#evaluation-report-card) · [Model links](#model-links)
 
+## Test data
+
+The published jobs used selections from seven authored category-smoke suites of three tasks each. The [four matched timing prompts](workloads/matched-v1.json) cover short input, long input and sustained output.
+
+Run the [matched 70B placement study](matched/README.md) at 20 and 32 GPU layers. Pair its timing run with the pinned upstream v1 quality release or a source-disjoint, graded task suite. Publish release, category, scoring image, eligible and failed items. Keep v2 agent and v1 one-shot results separate. [Test-data reporting guide](../../docs/TEST_DATA.md).
+
 ## Scope
 
 Eleven platforms: **[llama.cpp][llama-cpp], [ik_llama.cpp][ik-llama], [KTransformers][ktransformers], [Ollama][ollama], [KoboldCpp][koboldcpp], [Hugging Face Accelerate][accelerate], [AirLLM][airllm], [vLLM][vllm], [SGLang][sglang], [Strata][strata], and [LM Studio][lmstudio]** (free closed-source app driven through its MIT `lms` CLI).

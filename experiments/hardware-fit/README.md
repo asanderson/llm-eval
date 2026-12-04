@@ -11,6 +11,12 @@ It is the counterpart of [model offloading](../model-offloading/README.md). That
 
 Read each measured run alongside its placement evidence, the input lengths the runtime served, and the checks its answers passed. Projection rows estimate capacity without running a model. [Browse hardware-fit results](../../docs/results/index/experiment/hardware-fit.md).
 
+## Test data
+
+The measured WSL example used nine short prompts from reasoning, coding and math, each three times. The context sweep separately generates token-length probes. Projections have zero prompts.
+
+Pair actual 2K, 4K and near-8K inputs with an output reserve. Hide different facts near the beginning, middle and end, plus unanswerable controls. Grade retrieved facts and sustained residency separately. Freeze the memory forecast before measurement. [Test-data reporting guide](../../docs/TEST_DATA.md).
+
 ## The hardware configuration
 
 A job is bound to a hardware configuration of the campaign inventory, which names a hardware profile under `configs/hardware/` and an OS. The experiment reads these values from it:

@@ -4,6 +4,12 @@ This experiment measures decision models: models that answer typed questions abo
 
 Its id is `decision-models`; until 2026-11-23 it was `llm-routing`. Campaigns planned and results published under the former id keep it: their reports and published results resolve to this experiment, and the [results index](../../docs/results/README.md) lists them under the new id. A new campaign must name `decision-models`; the planner refuses the former id.
 
+## Test data
+
+[Choice smoke](workloads/decisions.json) has two items. The [family pilot](workloads/family-split.json) has eight development and 24 test items. Available replay fixtures exercise the protocol.
+
+Add newly authored families including ambiguity, clarification and plausible wrong routes. Collect answers from every feasible local generator on the same items. Freeze a best-fixed generator and a keyword router on development data. Score final-answer quality, paired regret and routing accuracy separately. [Test-data reporting guide](../../docs/TEST_DATA.md).
+
 ## Routers
 
 - `fixed`: always select the configured `choice`; useful as a baseline.

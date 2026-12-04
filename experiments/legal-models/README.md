@@ -16,6 +16,12 @@ The [legal models walkthrough](../../docs/LEGAL_MODELS_WALKTHROUGH.md) runs the 
 | `workflow` | implemented | Analyse, draft, verify, and at most one bounded revision. Local report: cohort aggregates only |
 | `score` | implemented | Grade the stored outputs of a finished `generation` or `workflow` attempt into a new attempt (CPU only, no model). Local report: cohort aggregates only |
 
+## Test data
+
+The [fictional smoke suite](workloads/original-smoke/matters.json) has 16 matters in eight paired families. Retrieval, served generation, workflow and rescoring have different denominators.
+
+Hold out entire matter families. Add superseded and missing authorities, counterfactual facts, and abstention cases. Pair no retrieval, retrieved sources and reviewer-approved sources. Two blinded reviewers grade dispositions, material claims and pinpoint support and adjudicate disagreements. Preserve the public aggregate projection. [Test-data reporting guide](../../docs/TEST_DATA.md).
+
 ## Run it
 
 ```bash

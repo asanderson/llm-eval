@@ -4,6 +4,12 @@ Evaluate a locally served vision model on frozen images and ordered, timestamped
 
 **No model or GPU measurements are shipped with this experiment.** The five original tasks and seven original PNGs are small harness fixtures. A `fixture` run supplies deterministic answers without calling a model; an `evaluate` run measures a real local model on the same images. Neither establishes accuracy on representative photographs, documents, or videos.
 
+## Test data
+
+[Five authored tasks](workloads/original-v1.json) use four stills and one three-frame sequence. They exercise counting, position, chart reading, OCR and ordering.
+
+Add licensed scenes, charts and legible or ambiguous text across resolutions. Keep all frames from a source video in one split. Include blank input, text-only and reversed-frame controls. Score strict output and blinded semantic content separately. Label answers that frame timestamps reveal. [Test-data reporting guide](../../docs/TEST_DATA.md).
+
 ## Modes and cases
 
 | Mode | Case alias | What runs |
