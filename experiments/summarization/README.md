@@ -12,6 +12,12 @@ budget compliance. Factuality, omissions, negation, attribution and chronology
 remain subject to human review. A summary can pass all proxy checks while making
 an unsupported claim; a correct paraphrase can have a low lexical score.
 
+## Test data
+
+[Four CC0 documents](workloads/original-v1.json) cover a corrected decision, incident timeline, meeting actions and a technical lesson. Published lexical, key-fact and citation checks are proxies.
+
+Add rights-cleared short and long sources across domains with distractors, negation, dates and corrected numbers. Split by original source. Annotate required facts with evidence spans and acceptable paraphrases. Blind-grade cited claim support, omissions and contradictions in free-text and structured modes. [Test-data reporting guide](../../docs/TEST_DATA.md).
+
 ## Run the fixture campaign
 
 From the repository root, in PowerShell or a POSIX shell:
@@ -209,5 +215,4 @@ worker → report fixture campaign with resume and bundle-integrity checks. Shar
 tests cover local endpoint/config validation, provenance refusal, error records,
 synthetic isolation, settings fingerprints and explicit output export.
 
-These checks run without model weights or a GPU. Real model accuracy and laptop
-performance remain to be measured on the target hardware.
+These software checks run without model weights or a GPU. Read the [published summarization measurements](../../docs/results/index/experiment/summarization.md) for model-specific proxy scores and timings. Human factuality review is recorded separately.

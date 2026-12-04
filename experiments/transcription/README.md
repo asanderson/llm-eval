@@ -4,6 +4,12 @@ Evaluate local automatic speech recognition (ASR) on frozen audio or video files
 
 **The shipped campaign is a synthetic protocol test.** Its tiny WAV files contain silence and its adapter returns fixed mock transcripts. They do not contain the reference speech and establish no model accuracy, speed or hardware capability. Real evaluation requires your own speech recordings and reviewed reference transcripts. No GPU/model benchmark results are included in this change.
 
+## Test data
+
+The [checked-in protocol fixture](workloads/protocol-smoke.json) is two silent clips with mock responses. The [published Windows audio](../../docs/results/README.md#transcription-on-windows-of-2026-12-02) is eight LibriSpeech utterances from one speaker and one speech-address clip, about 97 s and 227 reference words. The measured suite was local.
+
+Add rights-cleared, independently transcribed speakers, channels, accents, background noise, overlap, silence, names and numbers. Split by speaker and recording session. Pin audio and reference hashes, normalization and adjudicated reference variants. Report corpus WER, critical-word errors and failed audio minutes. [Test-data reporting guide](../../docs/TEST_DATA.md).
+
 ## Run the deterministic protocol check
 
 From a prepared checkout:

@@ -1,6 +1,33 @@
 # Experimental methodology
 
-## Questions and lanes
+## Choose a configuration when accuracy comes first
+
+Begin with the [test data and scoring objective for each experiment](TEST_DATA.md). Fix the physical host, OS, memory budget, target workload and mandatory service limits before choosing models. Select a reference on development data. Pair the finalists on the same unseen sources, scorer and decoding contract. Declare a maximum acceptable quality loss and critical-error and coverage floors in advance.
+
+For a higher-is-better metric, the lower bound of the paired candidate-minus-reference interval must clear the negative loss margin. For word-error rate, the upper bound on excess error must clear the allowed margin in the favorable direction. A wide interval leaves the decision open. If no quality loss is acceptable, report the best observed quality and its uncertainty. Do not infer equivalence from a nonsignificant difference.
+
+Time qualifying configurations across independent sessions with alternating run order, fixed concurrency, power mode, warmup and recorded cold starts. Choose the performance measure for the workload.
+
+| Experiment | Secondary measure after quality and coverage qualify |
+|---|---|
+| Hardware fit | Largest verified context with output reserve, GPU headroom and tail latency |
+| Model offloading | Accepted answers per minute, p95 response time and observed paging |
+| Decision models | End-to-end latency including routing, model loading/switching and generation |
+| Legal models | Reviewer minutes to acceptable memo and total workflow time |
+| Summarization | Time per acceptable document and reviewer correction time |
+| Categorization | Documents per minute and p95 at target concurrency |
+| Visual analysis | End-to-end time per image or clip, including preprocessing |
+| Transcription | Real-time factor and time to first transcript where streaming is required |
+
+### Next measurements on the Raider
+
+Start on native Windows with the same supported artifact and input suite through Ollama and LM Studio for summarization, categorization and vision. Match the tokenizer, template, quantization, modality components and actual context. Run Whisper large-v3 and Turbo on a speaker-disjoint expansion. On WSL2, compare the same GGUF through LM Studio and KoboldCpp in the fit study and run the [managed llama.cpp placement study](../experiments/model-offloading/matched/README.md). On native Ubuntu, repeat qualifying configurations on the same Raider. Add Linux serving engines such as vLLM or SGLang when concurrent demand is relevant. Label separately each tuned-stack comparison where weights, placement or precision differ.
+
+Give DGX Spark and each Mac Studio, Mac mini and MacBook Pro chip/memory combination its own profile. Record unified memory availability and actual placement. Use identical task hashes and grading for the first replication. A passing loader check establishes feasibility. An accuracy conclusion requires scored outputs on that profile.
+
+<a id="questions-and-lanes"></a>
+
+## Offloading questions and lanes
 
 1. Can this exact model artifact run with weights larger than the **24 GiB physical VRAM**, while the machine stays within **64 GiB physical RAM**?
 2. What quality is preserved at that precision, and what are prompt-processing and sustained generation latency?

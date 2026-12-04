@@ -1,5 +1,7 @@
 # Validation status
 
+The milestones below describe checks at the revision where they were performed. For current measured coverage, including subsequent hardware runs, use the [published setup evidence](results/index/recommended/README.md).
+
 ## Experiment campaign implementation
 
 The v0.3 campaign refactor adds experiment contracts, dependency scheduling, local/SSH workers, persistent host ownership, decision/replay/live routing, report generation, and results PR publication. Local validation under Python 3.12 passes **63 tests**, including a real local worker with automatic reporting, supervision dependency preflight, parallel independent hosts versus serial shared hosts, lost-run and lost-reservation recovery, unavailable-target admission, chunked artifact integrity, routing protocol/budget/fallback checks, deterministic sanitized reporting, and real temporary Git worktree/push recovery with a simulated GitHub API.
