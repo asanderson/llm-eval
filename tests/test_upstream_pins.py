@@ -120,7 +120,8 @@ class FakeNet:
         self.strata_next = PLATFORMS['strata']['revision'] if current else 'c' * 40
         self.ik_next = PLATFORMS['ik_llama.cpp']['revision'] if current else 'd' * 40
         self.tags = {('ggml-org/llama.cpp', 'b7100'): self.llama_next, ('Niko1221/Strata', 'v9.9.9'): self.strata_next}
-        self.heads = {'LiveBench/LiveBench': CATALOG['livebench']['revision'], 'ikawrakow/ik_llama.cpp': self.ik_next}
+        self.tags['LiveBench/LiveBench', 'v1-final'] = CATALOG['livebench']['revision']
+        self.heads = {'ikawrakow/ik_llama.cpp': self.ik_next}
         self.winget = [PINNED_LMSTUDIO, '0.3.9'] if current else ['0.3.9', PINNED_LMSTUDIO, NEXT_LMSTUDIO, 'not-a-version']
 
     def pypi(self, name):
@@ -473,15 +474,40 @@ class BumpTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     up.checked_tag({'tag_name': tag})
 
-    def test_livebench_head_drift_is_reported_as_a_decision_and_never_rewritten(self):
+    def test_livebench_final_tag_drift_is_reported_as_a_decision_and_never_rewritten(self):
         root, net = fixture_root(), FakeNet(current=True)
-        net.heads['LiveBench/LiveBench'] = 'e' * 40
+        net.tags['LiveBench/LiveBench', 'v1-final'] = 'e' * 40
         before = (root / 'catalog/installers.json').read_bytes()
         result = up.run(net, root, apply=True, today='2026-10-28')
-        self.assertEqual([(r.name, r.latest) for r in result['manual']], [('livebench', 'e' * 12)])
-        self.assertIn('reviewed-commit', result['manual'][0].detail)
+        self.assertEqual([(r.name, r.latest) for r in result['manual']], [('livebench', 'v1-final (' + 'e' * 12 + ')')])
+        self.assertIn('v1-final', result['manual'][0].detail)
         self.assertFalse(result['changed'])
         self.assertEqual((root / 'catalog/installers.json').read_bytes(), before)
+
+    def test_livebench_ignores_head_drift_when_final_tag_matches(self):
+        root, net = fixture_root(), FakeNet(current=True)
+        net.heads['LiveBench/LiveBench'] = 'e' * 40
+        catalog = root / 'catalog/installers.json'
+        before = catalog.read_bytes()
+        result = up.run(net, root, apply=True, today='2026-12-04')
+        row = next(r for r in result['rows'] if r.name == 'livebench')
+        self.assertEqual(row.status, 'current')
+        self.assertIn('v1-final', row.latest)
+        self.assertFalse(result['manual'])
+        self.assertFalse(result['failures'])
+        self.assertEqual(catalog.read_bytes(), before)
+
+    def test_livebench_missing_final_tag_is_a_failure_not_a_head_fallback(self):
+        root, net = fixture_root(), FakeNet(current=True)
+        net.heads['LiveBench/LiveBench'] = CATALOG['livebench']['revision']
+        del net.tags['LiveBench/LiveBench', 'v1-final']
+        catalog = root / 'catalog/installers.json'
+        before = catalog.read_bytes()
+        result = up.run(net, root, apply=True, today='2026-12-04')
+        self.assertEqual([r.name for r in result['failures']], ['livebench'])
+        self.assertIn('v1-final', result['failures'][0].detail)
+        self.assertFalse(result['manual'])
+        self.assertEqual(catalog.read_bytes(), before)
 
     def test_a_torch_index_that_cannot_be_read_is_a_failure_row_and_keeps_the_pin(self):
         root, net = fixture_root(), FakeNet()
@@ -539,9 +565,9 @@ class MainTest(unittest.TestCase):
         net.pypi_versions.pop('vllm')   # resolver raises KeyError
         self.assertEqual(self.outputs(net, '--apply'), {'changed': 'false', 'manual': 'false', 'failed': 'true'})
 
-    def test_livebench_head_drift_alone_keeps_the_decision_open(self):
+    def test_livebench_final_tag_drift_alone_keeps_the_decision_open(self):
         net = FakeNet(current=True)
-        net.heads['LiveBench/LiveBench'] = 'e' * 40
+        net.tags['LiveBench/LiveBench', 'v1-final'] = 'e' * 40
         self.assertEqual(self.outputs(net, '--apply'), {'changed': 'false', 'manual': 'true', 'failed': 'false'})
 
 
