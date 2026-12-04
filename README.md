@@ -21,6 +21,8 @@
 
 ## Experiments
 
+[Visual guide to setup, hardware coverage and reading scores](docs/VISUAL_GUIDE.md).
+
 Test which language models run on a given computer, how long they take to answer, and what their answers get right. The published results include real runs on an MSI Raider laptop and labeled fixtures for checking the software.
 
 <!-- experiment-guide:start -->
