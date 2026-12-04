@@ -1,5 +1,21 @@
 # llm-eval
 
+## Overview
+
+`llm-eval` helps you choose which language model to self-host on your hardware and which inference engine and settings to use. Start with how accurately each setup handles your workload. Among the setups that meet your quality target, compare response time, throughput, and memory use. Published reports include the configuration, scores, and raw measurements so you can reproduce the comparison.
+
+The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop GPU (24 GiB of VRAM) and 64 GiB of system RAM. You can run the same experiments on another machine using its own hardware profile. [Run an experiment](docs/RUN_AN_EXPERIMENT.md) · [Contribute hardware results](docs/HARDWARE_PARTICIPATION.md)
+
+<!-- overview-status:start -->
+
+**Latest published results (2026-12-03 UTC).** The archive contains 246 jobs across 8 experiments in 107 reports. [Latest report](docs/results/transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md)
+
+**Raider coverage** · [Native Windows (152 jobs)](#runs-raider-windows) · [WSL2 (93 jobs)](#runs-raider-wsl) · [Native Ubuntu (1 synthetic fixture)](#runs-raider-ubuntu)
+
+<!-- overview-status:end -->
+
+<a href="docs/VISUAL_GUIDE.md"><img src="diagrams/reader-guide/choose-a-path.png" width="640" alt="Two ways to use llm-eval. Run a fixture to check the workflow, or compare answers on your hardware and measure speed once a setup meets your quality target."></a>
+
 ## Contents
 
 [Choose a setup](#measured-results) · [Reproduce a run](docs/REPRODUCE.md) · [Understand the method](docs/METHODOLOGY.md) · [Run an experiment](#start-here)
@@ -23,8 +39,6 @@
 
 [Visual guide to setup, hardware coverage and reading scores](docs/VISUAL_GUIDE.md).
 
-Test which language models run on a given computer, how long they take to answer, and what their answers get right. The published results include real runs on an MSI Raider laptop and labeled fixtures for checking the software.
-
 <!-- experiment-guide:start -->
 
 | Experiment | Question | Quality or fit evidence | Published coverage |
@@ -40,7 +54,7 @@ Test which language models run on a given computer, how long they take to answer
 
 <!-- experiment-guide:end -->
 
-The original target is the MSI Raider 18 HX AI with RTX 5090 Laptop 24 GiB, 64 GiB RAM, and native Ubuntu, native Windows, or WSL. Additional machines use their own profiles and execution targets. **Fixture tests are not real hardware benchmarks.** See the [validation record](docs/VALIDATION.md) for hardware acceptance gates.
+A fixture checks that the software works. For evidence that a model ran on a particular machine, see its measured runs and the [hardware validation criteria](docs/VALIDATION.md).
 
 <a id="executive-summary"></a>
 
