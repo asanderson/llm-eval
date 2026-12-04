@@ -1,5 +1,7 @@
 # Check and install prerequisites on the test host
 
+For the shortest path from readiness to a verified report, see [Run an experiment](RUN_AN_EXPERIMENT.md).
+
 Run readiness **before setup or measurement**, on the machine and OS where the experiments will execute. It inventories required tools and libraries, lists missing or unusable dependencies, displays proposed commands, and asks `Install this now? [y/N]` for each supported installation. Answering `yes` installs that item and checks it again. A successful installer exit alone does not count as ready.
 
 Use a Git checkout of this repository; a downloaded ZIP can bootstrap tools but must be replaced by a clone before campaigns can resolve their code revision. Run from its root. The entry scripts can start before the harness is installed:

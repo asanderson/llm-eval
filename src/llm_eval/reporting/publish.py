@@ -45,6 +45,12 @@ def git(root,*args,env=None,check=True):
     return p.stdout.strip() if check else p
 
 
+def inspect_local_report(report):
+    """Check generated file hashes and return the reader's entry point."""
+    spec, _, _, _ = _inspect_bundle(report)
+    return Path(report) / 'bundle' / spec['report_path'] / 'README.md'
+
+
 def _inspect_bundle(report):
     report=Path(report);spec=read_json(report/'publication.json');bundle=report/'bundle'
     rel=Path(spec['report_path']);charts=Path(spec['chart_path'])

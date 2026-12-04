@@ -1,5 +1,7 @@
 # Experiment campaigns
 
+[Plan and execute an experiment with one command](RUN_AN_EXPERIMENT.md), or use the individual controls below.
+
 Before setup, use [readiness](READINESS.md) with `--campaign FILE` (and `--hardware-config ID` for a multi-configuration campaign) on the test host. It offers installation of missing prerequisites and rechecks them afterward.
 
 A campaign binds versioned experiment cases to actual hardware configurations. A case can refer to the same model as another case while changing its placement, workload or routing policy. Existing single-run commands remain supported.
