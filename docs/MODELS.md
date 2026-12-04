@@ -36,6 +36,8 @@ The target precision is part of the recommendation. Q4 versions of many 27–35B
 | 1 | [google/gemma-4-31B-it](https://huggingface.co/google/gemma-4-31B-it) | GGUF Q8_0 | 30.38 | candidate | Modern dense model; Q8 weight placement is a moderate offload workload. Text-only first; confirm engine architecture support. |
 | 2 | [google/gemma-4-26B-A4B-it](https://huggingface.co/google/gemma-4-26B-A4B-it) | BF16 | 46.94 | candidate | BF16 is intentionally a capacity/precision comparison. Low-bit variants generally fit VRAM and belong in the control lane; do not describe BF16 as fastest. |
 | 3 | [google/gemma-3-27b-it](https://huggingface.co/google/gemma-3-27b-it) | GGUF Q8_0 | 26.72 | candidate | Older dense regression anchor; text-only suite and exact chat template. Model-specific license rather than Apache. |
+| 4 | [google/medgemma-2-26B-A4B-it](https://huggingface.co/google/medgemma-2-26B-A4B-it) | GGUF Q8_0 | 24.94 | conditional | Medical specialist: Gemma 4 26B A4B (gemma4-26b-moe) post-trained on medical data, with image input. No experiment has medical tasks, so results describe its general ability only. Q8_0 exceeds VRAM by a small margin; 4-bit GGUF files fit in VRAM and are hardware-fit candidates. The Hugging Face repository is gated; the ggml-org GGUF files and Ollama's medgemma2:26b need no login. |
+| 5 | [google/medgemma-2-E4B-it](https://huggingface.co/google/medgemma-2-E4B-it) | GGUF Q8_0 | 7.92 | control | Medical specialist: Gemma 4 E4B post-trained on medical data, with image input and audio input (clips of up to 30 seconds). Candidate for the transcription, visual-analysis, summarization and categorization experiments. Fits in VRAM at every published precision, so it does not satisfy the >24GiB weight criterion. Google counts 4.5B effective parameters. The Hugging Face repository is gated; the ggml-org GGUF files and Ollama's medgemma2:e4b need no login. |
 
 ## Meta
 
@@ -69,6 +71,7 @@ The target precision is part of the recommendation. Q4 versions of many 27–35B
 | 1 | [Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) | GGUF Q8_0 | 27.51 | candidate | Modern moderate dense offload candidate; use its own chat template and reasoning settings. |
 | 2 | [Qwen/Qwen3.5-35B-A3B](https://huggingface.co/Qwen/Qwen3.5-35B-A3B) | GGUF Q8_0 | 34.63 | candidate | Strong architectural fit hypothesis for sparse CPU/GPU split; low-bit variants are useful in-VRAM controls, not qualifying offload runs. |
 | 3 | [Qwen/Qwen3.5-122B-A10B](https://huggingface.co/Qwen/Qwen3.5-122B-A10B) | GGUF Q4_K_M | 68.17 | conditional | High-memory tier. Require host memory <=52GiB in native profiles and avoid duplicate weights or dequantization. Start at 4K context. |
+| 4 | [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | GGUF Q8_0 | 34.63 | conditional | Hybrid linear- and sparse-attention mixture-of-experts model with image input; text-only here. The parameter count is the language model's: it leaves out a 20B n-gram embedding table and a 2B multi-token-prediction layer. The ggml-org Q8_0 GGUF is 59.4 GB, of which its card puts 37.6 GB in memory: llama.cpp reads the n-gram table from disk by default, so record that disk traffic. Conditional until a pinned engine loads it: llama.cpp gained support on 2026-12-03 (pull request 33626), after the pinned revision of 2026-11-26, and Ollama had no qwen4 page on 2026-12-03. Thinking is on by default. |
 | Strata reference | [Qwen/Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | Strata IQ2_XS; exact GSQ/RCO conversion recorded separately | conversion-specific | conditional | Additional Strata reference, not an invented fourth top-three slot. Reviewed Strata documents ~35.5GB expert RAM for IQ2_XS, GPU dense/cache allocations and SSD lookup table. Full original checkpoint is much larger; count all files and conversion steps. PLE SSD lookup is intrinsic and must be recorded. |
 
 ## Thinking Machines Lab
@@ -90,7 +93,7 @@ The target precision is part of the recommendation. Q4 versions of many 27–35B
 
 **Kimi:** Kimi-Linear and Kimi-Dev are the strongest direct candidates here. Kimi-VL is a BF16 specialist comparison. Kimi K2/K3 total weights are excluded from the practical resident-memory shortlist even though their active parameter counts are smaller.
 
-**Strata:** the extra Qwen3.8-Flash-Next entry preserves its specialized test track without replacing the three general Qwen candidates. Its reviewed engine supports this family, not every arbitrary GGUF. It has a model-specific expert/PLE layout and quantization/conversion path; document changes before attempting cross-engine quality equivalence.
+**Strata:** the extra Qwen3.8-Flash-Next entry preserves its specialized test track without replacing the four general Qwen candidates. Its reviewed engine supports this family, not every arbitrary GGUF. It has a model-specific expert/PLE layout and quantization/conversion path; document changes before attempting cross-engine quality equivalence.
 
 ## Model origins
 
@@ -117,6 +120,8 @@ Record the origin of every model added to the catalog or measured under a new id
 | `gemma4-31b` | Apache-2.0 | `842da3794eaa0b77d5f08bae87a17459d91ff475` |
 | `gemma4-26b-moe` | Apache-2.0 | `4d7ae4984b7db7de8f8457170b3f1a419ee76d52` |
 | `gemma3-27b` | Gemma Terms of Use | `005ad3404e59d6023443cb575daa05336842228a` |
+| `medgemma2-26b-moe` | Health AI Developer Foundations terms of use (gated on Hugging Face) | `7b3cfd24a9016d61812993108993b225c840f38e` |
+| `medgemma2-e4b` | Health AI Developer Foundations terms of use (gated on Hugging Face) | `394ee9f08c07a240872abc64a7b63e0bb8cbc13b` |
 | `llama33-70b` | Llama 3.3 Community License | `6f6073b423013f6a7d4d9f39144961bfbfbc386b` |
 | `llama31-70b` | Llama 3.1 Community License | `1605565b47bb9346c5515c34102e054115b4f98b` |
 | `llama3-70b` | Llama 3 Community License | `50fd307e57011801c7833c87efa1984ddf2db42f` |
@@ -130,6 +135,7 @@ Record the origin of every model added to the catalog or measured under a new id
 | `qwen38-27b` | Apache-2.0 | `37561816e66b5b9153b1b64c10968c18c1e6f4a0` |
 | `qwen35-35b-moe` | Apache-2.0 | `2508b2437e382c605eb0fc52b83f5545960f6b4a` |
 | `qwen35-122b-moe` | Apache-2.0 | `dc4d348443bc740c68e2d77492492c11606384d5` |
+| `qwen4-35b-moe` | Apache-2.0 | `c06f0c19d9411aba77f8d5948f69ae825c7161cb` |
 | `qwen38-flash-next-strata` | Apache-2.0 (verify quantization artifact terms) | `de4b8e4d43b917e7706784d8bb445c9af86a3540` |
 | `inkling2-mini-26b` | Apache-2.0 (no LICENSE file at the revision; the card links the publisher's Model Acceptable Use Policy) | `7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6` |
 
@@ -200,6 +206,6 @@ A model that returns tokens is not automatically a successful candidate: report 
 
 ## LiveBench-informed additions
 
-Five additional entries from DeepSeek, Z.AI, Mistral AI and Microsoft bring the catalog to 29; the two Nemotron 3.5 Super VL entries accepted from the 2026-10-25 LiveBench 2.0 discovery issue bring it to 31; Muse Glimmer 30B and Inkling 2 Mini, added on 2026-11-24 from the [candidate review](MODEL_CANDIDATES.md) to be measured in hardware fit, bring it to 33. See the [recommendation table and release-specific evidence](LIVEBENCH.md#additional-providers-and-models) for DeepSeek R1 Distill 32B Q8 / 70B Q4, Mistral Small 3.1 BF16, Phi-4 Reasoning Plus BF16 and conditional GLM-4.5-Air Q4. The BF16 selections are precision/capacity tests; their smaller quantizations are controls. The historical published scores guide candidate selection and are not local measurements or comparable across releases. All five remain blocked on the currently audited Strata reference lane.
+Five additional entries from DeepSeek, Z.AI, Mistral AI and Microsoft bring the catalog to 29; the two Nemotron 3.5 Super VL entries accepted from the 2026-10-25 LiveBench 2.0 discovery issue bring it to 31; Muse Glimmer 30B and Inkling 2 Mini, added on 2026-11-24 from the [candidate review](MODEL_CANDIDATES.md) to be measured in hardware fit, bring it to 33; Qwen4 35B-A3B and the two MedGemma 2 models, added on 2026-12-03 from the review of new publisher repositories that the nightly check listed or was about to list, bring it to 36. See the [recommendation table and release-specific evidence](LIVEBENCH.md#additional-providers-and-models) for DeepSeek R1 Distill 32B Q8 / 70B Q4, Mistral Small 3.1 BF16, Phi-4 Reasoning Plus BF16 and conditional GLM-4.5-Air Q4. The BF16 selections are precision/capacity tests; their smaller quantizations are controls. The historical published scores guide candidate selection and are not local measurements or comparable across releases. All five remain blocked on the currently audited Strata reference lane.
 
 New candidates are raised by the [model discovery](MODEL_DISCOVERY.md) issue; adding one still needs review of its license file, a real artifact, engine architecture support and measured fit. The `LiveBench/new-livebench` GitHub links in the evidence files are no longer reachable; the recorded tables are verified byte for byte (sha256) on `livebench.ai/v1/` instead.

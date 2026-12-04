@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-11-24",
+  "checked_on": "2026-12-03",
   "scope": "Prioritized hypotheses, not measured performance or guaranteed compatibility",
   "size_note": "Planning bits include rough quant overhead; raw bounds exclude KV, activations, staging, duplicated tensors and loader peaks. Exact locked artifact size decides >VRAM eligibility.",
   "provider_gaps": {
@@ -508,6 +508,84 @@
       "planning_weight_gib": 26.72
     },
     {
+      "id": "medgemma2-26b-moe",
+      "provider": "Google",
+      "rank": 4,
+      "upstream_repo": "google/medgemma-2-26B-A4B-it",
+      "parameters_b": 25.2,
+      "active_parameters_b": 3.8,
+      "target_precision": "GGUF Q8_0",
+      "planning_bits": 8.5,
+      "status": "conditional",
+      "lane": "offload",
+      "task_family": "medical",
+      "license": "Health AI Developer Foundations terms of use (gated on Hugging Face)",
+      "license_class": "model_specific",
+      "rationale": "Medical specialist: Gemma 4 26B A4B (gemma4-26b-moe) post-trained on medical data, with image input. No experiment has medical tasks, so results describe its general ability only. Q8_0 exceeds VRAM by a small margin; 4-bit GGUF files fit in VRAM and are hardware-fit candidates. The Hugging Face repository is gated; the ggml-org GGUF files and Ollama's medgemma2:26b need no login.",
+      "sources": [
+        "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+        "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card"
+      ],
+      "source_revision": "7b3cfd24a9016d61812993108993b225c840f38e",
+      "artifact_revision": null,
+      "artifact_status": "selection_and_hashing_required",
+      "hardware_validation": "not_measured",
+      "checked_on": "2026-12-03",
+      "max_context_for_initial_plan": 32768,
+      "default_context_tokens": 8192,
+      "upstream_metadata": {
+        "id": "google/medgemma-2-26B-A4B-it",
+        "sha": "7b3cfd24a9016d61812993108993b225c840f38e",
+        "gated": "auto",
+        "safetensors": {
+          "parameters": {
+            "BF16": 25805936206
+          },
+          "total": 25805936206
+        }
+      },
+      "planning_weight_gib": 24.94
+    },
+    {
+      "id": "medgemma2-e4b",
+      "provider": "Google",
+      "rank": 5,
+      "upstream_repo": "google/medgemma-2-E4B-it",
+      "parameters_b": 8.0,
+      "active_parameters_b": 4.5,
+      "target_precision": "GGUF Q8_0",
+      "planning_bits": 8.5,
+      "status": "control",
+      "lane": "control",
+      "task_family": "medical",
+      "license": "Health AI Developer Foundations terms of use (gated on Hugging Face)",
+      "license_class": "model_specific",
+      "rationale": "Medical specialist: Gemma 4 E4B post-trained on medical data, with image input and audio input (clips of up to 30 seconds). Candidate for the transcription, visual-analysis, summarization and categorization experiments. Fits in VRAM at every published precision, so it does not satisfy the >24GiB weight criterion. Google counts 4.5B effective parameters. The Hugging Face repository is gated; the ggml-org GGUF files and Ollama's medgemma2:e4b need no login.",
+      "sources": [
+        "https://huggingface.co/google/medgemma-2-E4B-it",
+        "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card"
+      ],
+      "source_revision": "394ee9f08c07a240872abc64a7b63e0bb8cbc13b",
+      "artifact_revision": null,
+      "artifact_status": "selection_and_hashing_required",
+      "hardware_validation": "not_measured",
+      "checked_on": "2026-12-03",
+      "max_context_for_initial_plan": 32768,
+      "default_context_tokens": 8192,
+      "upstream_metadata": {
+        "id": "google/medgemma-2-E4B-it",
+        "sha": "394ee9f08c07a240872abc64a7b63e0bb8cbc13b",
+        "gated": "auto",
+        "safetensors": {
+          "parameters": {
+            "BF16": 7996156490
+          },
+          "total": 7996156490
+        }
+      },
+      "planning_weight_gib": 7.92
+    },
+    {
       "id": "llama33-70b",
       "provider": "Meta",
       "rank": 1,
@@ -1006,6 +1084,46 @@
         }
       },
       "planning_weight_gib": 68.17
+    },
+    {
+      "id": "qwen4-35b-moe",
+      "provider": "Qwen",
+      "rank": 4,
+      "upstream_repo": "Qwen/Qwen4-35B-A3B",
+      "parameters_b": 35,
+      "active_parameters_b": 3,
+      "target_precision": "GGUF Q8_0",
+      "planning_bits": 8.5,
+      "status": "conditional",
+      "lane": "offload",
+      "task_family": "general",
+      "license": "Apache-2.0",
+      "license_class": "permissive",
+      "rationale": "Hybrid linear- and sparse-attention mixture-of-experts model with image input; text-only here. The parameter count is the language model's: it leaves out a 20B n-gram embedding table and a 2B multi-token-prediction layer. The ggml-org Q8_0 GGUF is 59.4 GB, of which its card puts 37.6 GB in memory: llama.cpp reads the n-gram table from disk by default, so record that disk traffic. Conditional until a pinned engine loads it: llama.cpp gained support on 2026-12-03 (pull request 33626), after the pinned revision of 2026-11-26, and Ollama had no qwen4 page on 2026-12-03. Thinking is on by default.",
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF"
+      ],
+      "source_revision": "c06f0c19d9411aba77f8d5948f69ae825c7161cb",
+      "artifact_revision": null,
+      "artifact_status": "selection_and_hashing_required",
+      "hardware_validation": "not_measured",
+      "checked_on": "2026-12-03",
+      "max_context_for_initial_plan": 32768,
+      "default_context_tokens": 8192,
+      "upstream_metadata": {
+        "id": "Qwen/Qwen4-35B-A3B",
+        "sha": "c06f0c19d9411aba77f8d5948f69ae825c7161cb",
+        "gated": false,
+        "safetensors": {
+          "parameters": {
+            "BF16": 56823261808,
+            "I64": 35
+          },
+          "total": 56823261843
+        }
+      },
+      "planning_weight_gib": 34.63
     },
     {
       "id": "qwen38-flash-next-strata",
