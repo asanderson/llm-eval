@@ -1,0 +1,37 @@
+# Find a model or agent harness worth testing
+
+Start with one missing result on one machine. A nomination should say which user task it could improve, what runs there today and which observation would justify a full campaign. The [existing nightly discovery](MODEL_DISCOVERY.md) already reviews LiveBench releases and maintains a tracking issue. Use the manual path below for specialty models, new hardware and agent harnesses. [Nominate a candidate](https://github.com/asanderson/llm-eval/issues/new?template=candidate.yml).
+
+## Where to look
+
+| Need | First source | What to bring back |
+|---|---|---|
+| General text, reasoning or routing | The existing LiveBench report and [model candidate catalog](MODEL_CANDIDATES.md), followed by the original publisher's model card and releases. For decision models also check the router's documented endpoint and response contract. | Exact checkpoint and scored release, category and role, available local format, license/access conditions, expected context and a pinned tokenizer/template. Hosted leaderboard scores nominate a candidate for a local test. |
+| Speech, summaries, labels or images | Search the [Hugging Face Hub](https://huggingface.co/models) by task and library. Read the publisher's model card, file inventory, processor and evaluation data. Check the corresponding [local-app compatibility](https://huggingface.co/docs/hub/en/local-apps), [Ollama library](https://ollama.com/library) or [LM Studio catalog](https://lmstudio.ai/models). | Identify the upstream revision and the actual local artifact independently. Record all shard bytes, hashes, quantization, modality encoder/projector, preprocessing and applicable languages. Check performance on data disjoint from the model card benchmarks. |
+| Tool-using models and harnesses | Read the harness's upstream repository, local-provider guide, tagged releases and example traces. Verify that the model's own template supports its tool protocol. Use community measurements as leads after checking the hardware and version. | Harness release, local provider/endpoint type, supported tool-call format, state/reset behavior, dependencies, context overhead and headless operation. Treat agent harness, serving runtime and model as three separate fields. |
+
+## Screen hardware feasibility before a long run
+
+1. **Estimate the actual resource envelope.** Record artifact and projector bytes, KV cache at the intended context and concurrency, runtime overhead, available disk and measured free memory. Include the process tree and tool context for agents. Quantized weight size and active MoE parameter count alone cannot establish residency. Unknown terms keep the result provisional.
+2. **Check native support.** On the Raider record native Windows, WSL2 or native Ubuntu, GPU layers and host RAM separately. On DGX Spark check ARM64 dependencies, backend/driver and available unified memory. On Mac Studio, Mac mini and MacBook Pro specify the chip, memory tier, macOS release and Metal/MLX or other backend. Count shared memory once. First establish a working hardware profile and telemetry where the repository lacks them. [Hardware participation guide](HARDWARE_PARTICIPATION.md)
+3. **Run a small local trial.** Use the pinned artifact at the target input length with an output reserve. Confirm expected modality and response shape, actual placement, peak memory, failure reason and absence of remote fallback. For an agent, send a deterministic tool call, inspect its result, then complete one multi-step task from a fresh workspace. Record the whole stack and available measurements.
+4. **Qualify the result.** Compare to an incumbent on paired held-out tasks. Fix the model and server when comparing harnesses. Also include direct inference with the same model. Freeze tools, prompts, budgets, retries, timeouts, seeds and initial state. Report final task correctness, coverage and incorrect tool actions first. Then report wall time, calls, context tokens, peak memory and cold start. “Measured on one profile” is distinct from a repeat on an independent machine.
+
+## Agent harness shortlist for a local pilot
+
+These are candidates for measurement. The eight existing experiment plugins keep their existing semantics.
+
+| Pilot order | Candidate and reason | Smallest decision-making trial |
+|---|---|---|
+| 1 | [smolagents](https://huggingface.co/docs/smolagents/reference/models) exposes model backends that can target a local model. A tool-calling agent allows a narrow, inspectable test. | Give it read-only lookup and arithmetic tools over fictional records. Include tasks needing no tool, one lookup, chained lookups and a missing record. Grade the final value, cited record IDs, unnecessary calls and completion. Compare with a deterministic workflow and the same model prompted directly. |
+| 2 | [Aider](https://aider.chat/docs/llms/ollama.html) documents local Ollama use. Its editing loop provides a compact code-task comparison. | Use a disposable repository with small, benign bug fixes and independently written unit tests. Pin edit format, context and model. Count solved tasks, unrelated edits, retries, elapsed time and tokens. Use a fresh checkout per attempt. |
+| 3 | [OpenHands](https://docs.openhands.dev/openhands/usage/llms/local-llms) documents local model serving. Its larger execution environment makes it a useful second code-task harness. | Repeat the same Aider tasks with matched model, budgets and sandbox resources. Record time and memory for the runtime itself. Score the final repository with the same tests. |
+| Follow-up | [Hermes Agent](https://github.com/NousResearch/hermes-agent) and [OpenClaw with Ollama](https://docs.openclaw.ai/providers/ollama) are candidates for stateful, multi-step tool use. | First prove loopback-only inference and tool compatibility on the selected release. Use the same fictional tasks and read-only tools. Compare fresh state and explicitly retained state in separate runs. Record memory writes and repeatability. |
+
+Prefer an agent workload with externally checkable end state. For example, prepare two fixture records, ask which one meets a date and quantity condition, and verify its ID and quantity. Include an unanswered case. Fix maximum turns and elapsed time, grade timeouts as failures, and keep tool traces free of private data. Long-lived agents, shell access, personal accounts and remote actions are unnecessary for this trial.
+
+## Decide what goes into the catalog
+
+Record one of **nominated**, **projected fit**, **local smoke passed**, **quality evaluated**, **replicated**, or **deferred** with the hardware and evidence link. A deferred entry should name the blocker and a retest trigger, such as an ARM64 wheel, audio adapter or smaller verified artifact. Use catalog IDs and immutable artifact revisions to deduplicate repeats. Revisit nominations on publisher releases or when a needed backend feature lands. Promote only the measured combination in the public results.
+
+**Suggested first pairing.** On the Raider, keep the already measured local server and one known model fixed. Try the read-only smolagents experiment against direct inference before changing model or OS. For a new model, try one modality-specific challenger and one catalog control through the same server. On a Mac or Spark, repeat a reference workload and prove platform support before adding a new model and harness together.
