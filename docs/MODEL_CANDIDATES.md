@@ -98,6 +98,16 @@ The legal models experiment serves its roles with models from the same catalog; 
 | Mistral Large 4 | Mistral AI | 1T (52B active) | rejected on 2026-11-10 |
 | Ornith-1.5-397B | Ornith AI | 403.4B | 93.9 GiB at 2 bits |
 
+## Announced, weights not published yet
+
+Checked on 2026-12-04. No experiment includes these models. Each has a `deferred` decision in [`catalog/model-discovery.json`](../catalog/model-discovery.json), and the nightly checks list it again after the date shown.
+
+| Model | Developer | Parameters | Expected release | Fit on the Raider | Listed again after |
+|---|---|---|---|---|---|
+| MiniMax M4 | MiniMax | 2.74T (66B active) | "Soon", by its [README](https://github.com/MiniMax-AI/MiniMax-M4); no date | Too large: 638 GiB at 2 bits | 2027-01-15 |
+| GLM-5.4 | Z.ai | about 750B | Planned, by [press coverage](https://www.vktr.com/ai-platforms/zais-glm54-runs-its-layers-twice-to-rival-2t-3t-parameter-models/); no date | Too large: about 175 GiB at 2 bits | 2027-01-15 |
+| Sico-GUI 0.8B, 2B, 4B, 9B | Microsoft | 0.8B to 9B | No date; the [repositories](https://huggingface.co/microsoft/Sico-GUI-9B) exist with a model card and no weights | Fits; Android GUI agents, to be judged against the visual-analysis tasks | 2026-12-18 |
+
 ## Repeating the review
 
 1. Ollama: the [decision search](https://ollama.com/search?q=decision) and the [newest library models](https://ollama.com/library?sort=newest); each model page names its developer, base model, sizes and minimum Ollama version, and its tags page marks the tags that need MLX (a model with no other tag does not run on the Raider).
