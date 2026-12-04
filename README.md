@@ -14,7 +14,7 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 
 <!-- overview-status:end -->
 
-<a href="docs/VISUAL_GUIDE.md"><img src="diagrams/reader-guide/choose-a-path.png" width="640" alt="Two ways to use llm-eval. Run a fixture to check the workflow, or compare answers on your hardware and measure speed once a setup meets your quality target."></a>
+[![Two ways to use llm-eval. Run a fixture to check the workflow, or compare answers on your hardware and measure speed once a setup meets your quality target.](diagrams/reader-guide/choose-a-path.png)](docs/VISUAL_GUIDE.md)
 
 ## Contents
 
