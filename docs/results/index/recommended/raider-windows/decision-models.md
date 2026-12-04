@@ -56,6 +56,28 @@ For the newest listed job (ollama-nimble) run this from the repository root.
 llm-eval result-inputs --input docs/results/llm-routing/campaign-20261115T130420Z-a4e6c761-routing-llm-routing-1 --job routing-llm-routing-1-389a241fd7b8
 ```
 
+<details><summary>Copy the input command for another job</summary>
+
+2026-11-15 · llm-eval-tev1:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/llm-routing/campaign-20261115T130420Z-a4e6c761-routing-llm-routing-1 --job routing-llm-routing-1-25eff864a7d1
+```
+
+2026-11-08 · llm-eval-nimble:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/llm-routing/campaign-20261108T035738Z-332b0246-routing-llm-routing-1 --job routing-llm-routing-1-389a241fd7b8
+```
+
+2026-11-08 · llm-eval-tev1:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/llm-routing/campaign-20261108T035738Z-332b0246-routing-llm-routing-1 --job routing-llm-routing-1-25eff864a7d1
+```
+
+</details>
+
 ## Run history
 
 One row per published job, newest first. A completed request can still fail its check. Output-cap and reload conditions can differ between rows. Use a matched group for a controlled comparison. Projection rows count candidate settings. Legal jobs expose aggregate evidence by cohort.

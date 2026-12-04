@@ -2,6 +2,10 @@
 
 ## Contents
 
+[Choose a setup](#measured-results) · [Reproduce a run](docs/REPRODUCE.md) · [Understand the method](docs/METHODOLOGY.md) · [Run an experiment](#start-here)
+
+<details><summary>All guides, platforms and reference material</summary>
+
 | Topic | Documents |
 |---|---|
 | [Experiments](#experiments) | [Hardware fit](experiments/hardware-fit/README.md) · [Model offloading](experiments/model-offloading/README.md) · [Decision models](experiments/decision-models/README.md) · [Legal models](experiments/legal-models/README.md) ([walkthrough](docs/LEGAL_MODELS_WALKTHROUGH.md)) · [Visual analysis](experiments/visual-analysis/README.md) · [Summarization](experiments/summarization/README.md) · [Categorization](experiments/categorization/README.md) · [Transcription](experiments/transcription/README.md) · [Add a new experiment](docs/NEW_EXPERIMENT.md) |
@@ -13,20 +17,26 @@
 | Results | [Experiment results](docs/results/README.md) · [Results index](docs/results/index/README.md) · [Setup evidence](docs/results/index/recommended/README.md) · [Report generation and results pull requests](docs/RESULTS.md) |
 | Reference | [Methodology](docs/METHODOLOGY.md) · [Validation record](docs/VALIDATION.md) · [Security](docs/SECURITY.md) |
 
+</details>
+
 ## Experiments
 
 Test which language models run on a given computer, how long they take to answer, and what their answers get right. The published results include real runs on an MSI Raider laptop and labeled fixtures for checking the software.
 
-| Experiment | What it evaluates | Guide |
-|---|---|---|
-| Hardware fit | Projects whether an artifact can fit in GPU memory and measures placement evidence, device memory and completion under load | [Hardware fit guide](experiments/hardware-fit/README.md) |
-| Summarization | Source-grounded summaries with ROUGE-L, key-fact coverage, citation and length checks; factuality remains subject to human review | [Summarization guide](experiments/summarization/README.md) |
-| Model offloading | Quality, latency, throughput, and CPU/GPU/disk placement for models exceeding GPU VRAM | [Original experiment and model catalog](experiments/model-offloading/README.md) |
-| Visual analysis | Image and timestamped-frame analysis with frozen original PNG fixtures, strict task/field scores, local Ollama or LM Studio inference, and telemetry; model measurements pending | [Visual analysis guide](experiments/visual-analysis/README.md) |
-| Decision models | Accuracy and latency of decision models (one choice question per task over named criteria, through Ollama's SystemOne API), replay selection quality, and the live quality, latency and API cost of the generators they route to. Formerly `llm-routing` | [Decision models guide](experiments/decision-models/README.md) |
-| Categorization | Fixed-taxonomy single-label and multi-label content classification over text, transcripts, and prior visual evidence, with accuracy, F1, abstention, and error coverage | [Categorization guide](experiments/categorization/README.md) |
-| Legal models | Retrieval of applicable law and source-grounded draft screening memos for human review, over a fictional jurisdiction; fictional fixture suite only; four runs on the Windows host and four in WSL2 published (generation and workflow on a served model, score, fixture retrieval), human review pending. Formerly `legal-benchmark` | [Legal models guide](experiments/legal-models/README.md) |
-| Transcription | Local audio/MP4 ASR with frozen media, corpus WER/CER edit counts and duration/RTF; deterministic mock-response campaign plus optional Whisper and Ollama speech wrappers | [Transcription guide](experiments/transcription/README.md) |
+<!-- experiment-guide:start -->
+
+| Experiment | Question | Quality or fit evidence | Published coverage |
+|---|---|---|---|
+| [Hardware fit](experiments/hardware-fit/README.md) | How much context fits with usable GPU headroom? | Placement, observed tokens and correct answers | [2 projections, 11 runs](docs/results/index/experiment/hardware-fit.md) |
+| [Model offloading](experiments/model-offloading/README.md) | Which memory split preserves answer quality? | Task checks or pinned benchmark score | [160 runs](docs/results/index/experiment/model-offloading.md) |
+| [Decision models](experiments/decision-models/README.md) | Does routing improve the final answer? | Decision accuracy, then downstream quality in live runs | [1 fixture, 26 runs](docs/results/index/experiment/decision-models.md) |
+| [Legal models](experiments/legal-models/README.md) | Does the memo reach a supported disposition? | Retrieval and human-reviewed matter outcomes | [2 fixtures, 4 measured runs, 2 rescores](docs/results/index/experiment/legal-models.md) |
+| [Summarization](experiments/summarization/README.md) | Does the summary retain the important facts? | Fact and citation proxies, human factuality review | [9 runs](docs/results/index/experiment/summarization.md) |
+| [Categorization](experiments/categorization/README.md) | Does the model assign the right labels? | Macro-F1, exact labels and accepted coverage | [18 runs](docs/results/index/experiment/categorization.md) |
+| [Visual analysis](experiments/visual-analysis/README.md) | Does the model read the image or ordered frames correctly? | Exact tasks, fields and valid format | [6 runs](docs/results/index/experiment/visual-analysis.md) |
+| [Transcription](experiments/transcription/README.md) | How accurately does it transcribe local audio? | Word-error rate (lower is better) | [5 runs](docs/results/index/experiment/transcription.md) |
+
+<!-- experiment-guide:end -->
 
 The original target is the MSI Raider 18 HX AI with RTX 5090 Laptop 24 GiB, 64 GiB RAM, and native Ubuntu, native Windows, or WSL. Additional machines use their own profiles and execution targets. **Fixture tests are not real hardware benchmarks.** See the [validation record](docs/VALIDATION.md) for hardware acceptance gates.
 
@@ -38,7 +48,7 @@ The original target is the MSI Raider 18 HX AI with RTX 5090 Laptop 24 GiB, 64 G
 
 ### What ran on this hardware?
 
-Every published job appears once below, grouped by hardware configuration and experiment. Within each experiment, find the model and harness alphabetically, then its runs newest first. Each publication time and job ID links to its source report.
+Every published job appears once below, grouped by hardware configuration and experiment. Within each experiment, find the model and harness alphabetically, then its runs newest first. Expand an experiment to see every model, harness and job, including failed runs. Each job links to its source report.
 
 Jump to [raider-windows](#runs-raider-windows) · [raider-wsl](#runs-raider-wsl) · [raider-ubuntu](#runs-raider-ubuntu).
 
@@ -71,32 +81,38 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 ##### categorization
 
-| Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
+<details><summary>Show all 18 published jobs</summary>
+
+| Model | Harness | Mode | Status | Workload | Completed | Task quality | First text (median s) | Publication / job |
 |---|---|---|---|---|---|---|---|---|
-| gemma4-31b | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | 24/24 | 0.211 | [2026-12-02T16:53:37.821670+00:00 · categorization-categorization-1-ee57b8111787](docs/results/categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-1/README.md) |
-| gemma4-31b | Ollama | multi-label | failed | 6 tasks × 3 measured attempts | 18/18 | 18/18 | 0.21 | [2026-12-02T16:53:37.821670+00:00 · categorization-categorization-2-ee57b8111787](docs/results/categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-2/README.md) |
-| gemma4-31b-json | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | 24/24 | 0.21 | [2026-12-02T16:53:37.821670+00:00 · categorization-categorization-1-61f3f2e16b4a](docs/results/categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-1/README.md) |
-| gemma4-31b-json | Ollama | multi-label | succeeded | 6 tasks × 3 measured attempts | 18/18 | 18/18 | 0.223 | [2026-12-02T16:53:37.821670+00:00 · categorization-categorization-2-61f3f2e16b4a](docs/results/categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-2/README.md) |
-| llama3.1-8b | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | 24/24 | 0.0235 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-1-972697305412](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md) |
-| llama3.1-8b | Ollama | multi-label | failed | 6 tasks × 3 measured attempts | 15/18 | 15/18 | 0.0196 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-2-972697305412](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md) |
-| llama3.1-8b-json | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | 24/24 | 0.0292 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-1-0b82b3de2b62](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md) |
-| llama3.1-8b-json | Ollama | multi-label | failed | 6 tasks × 3 measured attempts | 15/18 | 15/18 | 0.0302 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-2-0b82b3de2b62](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md) |
-| muse-glimmer-30b | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | 24/24 | 2.22 | [2026-12-02T16:53:37.821670+00:00 · categorization-categorization-1-08b7edcefd94](docs/results/categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-1/README.md) |
-| muse-glimmer-30b | Ollama | multi-label | failed | 6 tasks × 3 measured attempts | 12/18 | 12/18 | 2.73 | [2026-12-02T16:53:37.821670+00:00 · categorization-categorization-2-08b7edcefd94](docs/results/categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-2/README.md) |
-| nemotron-3.5-lightning-latest | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | 24/24 | 0.0528 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-1-600260516dde](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md) |
-| nemotron-3.5-lightning-latest | Ollama | multi-label | succeeded | 6 tasks × 3 measured attempts | 18/18 | 18/18 | 0.0514 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-2-600260516dde](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md) |
-| nemotron-3.5-lightning-latest-json | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | 24/24 | 0.0577 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-1-eef0412959bd](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md) |
-| nemotron-3.5-lightning-latest-json | Ollama | multi-label | succeeded | 6 tasks × 3 measured attempts | 18/18 | 18/18 | 0.0663 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-2-eef0412959bd](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md) |
-| nemotron3-33b | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | 21/24 | 0.0758 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-1-bc8cee0da84b](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md) |
-| nemotron3-33b | Ollama | multi-label | succeeded | 6 tasks × 3 measured attempts | 18/18 | 18/18 | 0.0873 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-2-bc8cee0da84b](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md) |
-| nemotron3-33b-json | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | 21/24 | 0.0726 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-1-c4e0892e297b](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md) |
-| nemotron3-33b-json | Ollama | multi-label | succeeded | 6 tasks × 3 measured attempts | 18/18 | 15/18 | 0.0736 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-2-c4e0892e297b](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md) |
+| gemma4-31b | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 100.00% on 8 tasks, macro-F1 100.00%, accepted 100.00% | 0.211 | [2026-12-02T16:53:37.821670+00:00 · categorization-categorization-1-ee57b8111787](docs/results/categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-1/README.md) |
+| gemma4-31b | Ollama | multi-label | failed (1 failed warmup) | 6 tasks × 3 measured attempts | 18/18 | exact set 100.00% on 6 tasks, macro-F1 100.00%, accepted 100.00% | 0.21 | [2026-12-02T16:53:37.821670+00:00 · categorization-categorization-2-ee57b8111787](docs/results/categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-2/README.md) |
+| gemma4-31b-json | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 100.00% on 8 tasks, macro-F1 100.00%, accepted 100.00% | 0.21 | [2026-12-02T16:53:37.821670+00:00 · categorization-categorization-1-61f3f2e16b4a](docs/results/categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-1/README.md) |
+| gemma4-31b-json | Ollama | multi-label | succeeded | 6 tasks × 3 measured attempts | 18/18 | exact set 100.00% on 6 tasks, macro-F1 100.00%, accepted 100.00% | 0.223 | [2026-12-02T16:53:37.821670+00:00 · categorization-categorization-2-61f3f2e16b4a](docs/results/categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-2/README.md) |
+| llama3.1-8b | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 100.00% on 8 tasks, macro-F1 100.00%, accepted 100.00% | 0.0235 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-1-972697305412](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md) |
+| llama3.1-8b | Ollama | multi-label | failed (1 failed warmup) | 6 tasks × 3 measured attempts | 15/18 | exact set 83.33% on 6 tasks, macro-F1 83.33%, accepted 83.33% | 0.0196 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-2-972697305412](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md) |
+| llama3.1-8b-json | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 100.00% on 8 tasks, macro-F1 100.00%, accepted 100.00% | 0.0292 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-1-0b82b3de2b62](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md) |
+| llama3.1-8b-json | Ollama | multi-label | failed (1 failed warmup) | 6 tasks × 3 measured attempts | 15/18 | exact set 83.33% on 6 tasks, macro-F1 83.33%, accepted 83.33% | 0.0302 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-2-0b82b3de2b62](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md) |
+| muse-glimmer-30b | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 100.00% on 8 tasks, macro-F1 100.00%, accepted 100.00% | 2.22 | [2026-12-02T16:53:37.821670+00:00 · categorization-categorization-1-08b7edcefd94](docs/results/categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-1/README.md) |
+| muse-glimmer-30b | Ollama | multi-label | failed (2 failed warmups) | 6 tasks × 3 measured attempts | 12/18 | exact set 66.67% on 6 tasks, macro-F1 68.89%, accepted 66.67% | 2.73 | [2026-12-02T16:53:37.821670+00:00 · categorization-categorization-2-08b7edcefd94](docs/results/categorization/campaign-20261202T165337Z-1f3a8c6c-categorization-categorization-2/README.md) |
+| nemotron-3.5-lightning-latest | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 100.00% on 8 tasks, macro-F1 100.00%, accepted 100.00% | 0.0528 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-1-600260516dde](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md) |
+| nemotron-3.5-lightning-latest | Ollama | multi-label | succeeded | 6 tasks × 3 measured attempts | 18/18 | exact set 100.00% on 6 tasks, macro-F1 100.00%, accepted 100.00% | 0.0514 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-2-600260516dde](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md) |
+| nemotron-3.5-lightning-latest-json | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 100.00% on 8 tasks, macro-F1 100.00%, accepted 100.00% | 0.0577 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-1-eef0412959bd](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md) |
+| nemotron-3.5-lightning-latest-json | Ollama | multi-label | succeeded | 6 tasks × 3 measured attempts | 18/18 | exact set 100.00% on 6 tasks, macro-F1 100.00%, accepted 100.00% | 0.0663 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-2-eef0412959bd](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md) |
+| nemotron3-33b | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 87.50% on 8 tasks, macro-F1 83.33%, accepted 87.50% | 0.0758 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-1-bc8cee0da84b](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md) |
+| nemotron3-33b | Ollama | multi-label | succeeded | 6 tasks × 3 measured attempts | 18/18 | exact set 100.00% on 6 tasks, macro-F1 100.00%, accepted 100.00% | 0.0873 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-2-bc8cee0da84b](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md) |
+| nemotron3-33b-json | Ollama | single-label | succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 87.50% on 8 tasks, macro-F1 83.33%, accepted 87.50% | 0.0726 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-1-c4e0892e297b](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md) |
+| nemotron3-33b-json | Ollama | multi-label | succeeded | 6 tasks × 3 measured attempts | 18/18 | exact set 83.33% on 6 tasks, macro-F1 83.33%, accepted 83.33% | 0.0736 | [2026-12-03T04:01:24.353106+00:00 · categorization-categorization-2-c4e0892e297b](docs/results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md) |
+
+</details>
 
 [Run settings and experiment details](docs/results/index/recommended/raider-windows/categorization.md).
 
 <a id="runs-raider-windows-decision-models"></a>
 
 ##### decision-models
+
+<details><summary>Show all 4 published jobs</summary>
 
 | Model | Harness | Mode | Status | Workload | Completed | Checks passed | Wall time (median s) | Publication / job |
 |---|---|---|---|---|---|---|---|---|
@@ -105,11 +121,15 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 | llm-eval-tev1:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0412 | [2026-11-15T13:04:20.975155+00:00 · routing-llm-routing-1-25eff864a7d1](docs/results/llm-routing/campaign-20261115T130420Z-a4e6c761-routing-llm-routing-1/README.md) |
 | llm-eval-tev1:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0284 | [2026-11-08T03:57:38.117849+00:00 · routing-llm-routing-1-25eff864a7d1](docs/results/llm-routing/campaign-20261108T035738Z-332b0246-routing-llm-routing-1/README.md) |
 
+</details>
+
 [Run settings and experiment details](docs/results/index/recommended/raider-windows/decision-models.md).
 
 <a id="runs-raider-windows-legal-models"></a>
 
 ##### legal-models
+
+<details><summary>Show all 4 published jobs</summary>
 
 | Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
 |---|---|---|---|---|---|---|---|---|
@@ -118,11 +138,15 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 | llm-eval-kimi-linear-48b:locked | Ollama | generation · measured | succeeded | 16 fictional matters | not recorded | 0/32 | not recorded | [2026-11-15T13:37:29.207211+00:00 · generation-legal-benchmark-1-282ef17525cf](docs/results/legal-benchmark/campaign-20261115T133729Z-ff84f63f-generation-legal-benchmark-1/README.md) |
 | llm-eval-kimi-linear-48b:locked | Ollama | workflow · measured | succeeded | 16 fictional matters | not recorded | 0/32 | not recorded | [2026-11-15T13:37:29.207211+00:00 · workflow-legal-benchmark-1-047c18a9ef19](docs/results/legal-benchmark/campaign-20261115T133729Z-ff84f63f-workflow-legal-benchmark-1/README.md) |
 
+</details>
+
 [Run settings and experiment details](docs/results/index/recommended/raider-windows/legal-models.md).
 
 <a id="runs-raider-windows-model-offloading"></a>
 
 ##### model-offloading
+
+<details><summary>Show all 106 published jobs</summary>
 
 | Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
 |---|---|---|---|---|---|---|---|---|
@@ -134,7 +158,7 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 | deepseek-r1-32b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 3/27 | 83.3 | [2026-11-09T11:12:25.555879+00:00 · offload-model-offloading-1-a5f32470b1c5](docs/results/model-offloading/campaign-20261109T111225Z-8bf20361-offload-model-offloading-1/README.md) |
 | deepseek-r1-32b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 3/27 | 83.2 | [2026-11-08T14:06:51.610167+00:00 · offload-model-offloading-1-db17c5930ec0](docs/results/model-offloading/campaign-20261108T140651Z-a0b0cfdf-offload-model-offloading-1/README.md) |
 | deepseek-r1-32b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 27.9 | [2026-11-08T03:57:38.117849+00:00 · offload-model-offloading-1-db17c5930ec0](docs/results/model-offloading/campaign-20261108T035738Z-332b0246-offload-model-offloading-1/README.md) |
-| deepseek-r1-32b | Ollama | category-smoke | failed | 9 tasks × 3 measured attempts | 0/27 | 0/27 | not recorded | [2026-11-08T03:53:31.395544+00:00 · offload-model-offloading-1-db17c5930ec0](docs/results/model-offloading/campaign-20261108T035331Z-833eafe8-offload-model-offloading-1/README.md) |
+| deepseek-r1-32b | Ollama | category-smoke | failed (9 failed warmups) | 9 tasks × 3 measured attempts | 0/27 | 0/27 | not recorded | [2026-11-08T03:53:31.395544+00:00 · offload-model-offloading-1-db17c5930ec0](docs/results/model-offloading/campaign-20261108T035331Z-833eafe8-offload-model-offloading-1/README.md) |
 | deepseek-r1-70b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 3/27 | 144 | [2026-11-16T02:50:21.753757+00:00 · offload-model-offloading-1-0bb8048f47a6](docs/results/model-offloading/campaign-20261116T025021Z-920ba116-offload-model-offloading-1/README.md) |
 | deepseek-r1-70b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 3/27 | 143 | [2026-11-10T14:26:45.241321+00:00 · offload-model-offloading-1-0bb8048f47a6](docs/results/model-offloading/campaign-20261110T142645Z-46f987f0-offload-model-offloading-1/README.md) |
 | deepseek-r1-70b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 3/27 | 150 | [2026-11-16T02:50:21.753757+00:00 · offload-model-offloading-1-f3eeb54d9350](docs/results/model-offloading/campaign-20261116T025021Z-920ba116-offload-model-offloading-1/README.md) |
@@ -159,11 +183,11 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 | gemma4-31b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 59.7 | [2026-11-09T15:43:41.594209+00:00 · offload-model-offloading-1-814628ba9504](docs/results/model-offloading/campaign-20261109T154341Z-1e8d354f-offload-model-offloading-1/README.md) |
 | gemma4-31b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 49.9 | [2026-11-15T14:36:06.640631+00:00 · offload-model-offloading-1-19937807a7ec](docs/results/model-offloading/campaign-20261115T143606Z-03f6333f-offload-model-offloading-1/README.md) |
 | gemma4-31b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 51.3 | [2026-11-09T18:02:47.256496+00:00 · offload-model-offloading-1-19937807a7ec](docs/results/model-offloading/campaign-20261109T180247Z-c38f462b-offload-model-offloading-1/README.md) |
-| gemma4-31b | Ollama | category-smoke | failed | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 51.2 | [2026-11-09T15:43:41.594209+00:00 · offload-model-offloading-1-19937807a7ec](docs/results/model-offloading/campaign-20261109T154341Z-1e8d354f-offload-model-offloading-1/README.md) |
+| gemma4-31b | Ollama | category-smoke | failed (1 failed warmup) | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 51.2 | [2026-11-09T15:43:41.594209+00:00 · offload-model-offloading-1-19937807a7ec](docs/results/model-offloading/campaign-20261109T154341Z-1e8d354f-offload-model-offloading-1/README.md) |
 | kimi-dev-72b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.666 | [2026-11-16T08:06:05.272633+00:00 · offload-model-offloading-1-7274223fc38b](docs/results/model-offloading/campaign-20261116T080605Z-9fa41c54-offload-model-offloading-1/README.md) |
 | kimi-dev-72b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.646 | [2026-11-10T19:41:47.897604+00:00 · offload-model-offloading-1-7274223fc38b](docs/results/model-offloading/campaign-20261110T194147Z-d3ca2090-offload-model-offloading-1/README.md) |
-| kimi-dev-72b | LM Studio | category-smoke | failed | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.566 | [2026-11-16T08:06:05.272633+00:00 · offload-model-offloading-1-d23d1c519653](docs/results/model-offloading/campaign-20261116T080605Z-9fa41c54-offload-model-offloading-1/README.md) |
-| kimi-dev-72b | LM Studio | category-smoke | failed | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.572 | [2026-11-10T19:41:47.897604+00:00 · offload-model-offloading-1-d23d1c519653](docs/results/model-offloading/campaign-20261110T194147Z-d3ca2090-offload-model-offloading-1/README.md) |
+| kimi-dev-72b | LM Studio | category-smoke | failed (1 failed warmup) | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.566 | [2026-11-16T08:06:05.272633+00:00 · offload-model-offloading-1-d23d1c519653](docs/results/model-offloading/campaign-20261116T080605Z-9fa41c54-offload-model-offloading-1/README.md) |
+| kimi-dev-72b | LM Studio | category-smoke | failed (1 failed warmup) | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.572 | [2026-11-10T19:41:47.897604+00:00 · offload-model-offloading-1-d23d1c519653](docs/results/model-offloading/campaign-20261110T194147Z-d3ca2090-offload-model-offloading-1/README.md) |
 | kimi-dev-72b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.468 | [2026-11-16T08:06:05.272633+00:00 · offload-model-offloading-1-d5ee683b6c7c](docs/results/model-offloading/campaign-20261116T080605Z-9fa41c54-offload-model-offloading-1/README.md) |
 | kimi-dev-72b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.475 | [2026-11-10T19:41:47.897604+00:00 · offload-model-offloading-1-d5ee683b6c7c](docs/results/model-offloading/campaign-20261110T194147Z-d3ca2090-offload-model-offloading-1/README.md) |
 | kimi-linear-48b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 0.574 | [2026-11-15T14:02:13.970774+00:00 · offload-model-offloading-1-82c7918309af](docs/results/model-offloading/campaign-20261115T140213Z-85f189ba-offload-model-offloading-1/README.md) |
@@ -233,23 +257,29 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 | qwen38-27b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 17.2 | [2026-11-15T22:24:22.141203+00:00 · offload-model-offloading-1-e1feb0ce918f](docs/results/model-offloading/campaign-20261115T222422Z-7671e746-offload-model-offloading-1/README.md) |
 | qwen38-27b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 16.6 | [2026-11-09T14:52:55.092230+00:00 · offload-model-offloading-1-e1feb0ce918f](docs/results/model-offloading/campaign-20261109T145255Z-9e9ae761-offload-model-offloading-1/README.md) |
 
+</details>
+
 [Run settings and experiment details](docs/results/index/recommended/raider-windows/model-offloading.md).
 
 <a id="runs-raider-windows-summarization"></a>
 
 ##### summarization
 
-| Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
+<details><summary>Show all 9 published jobs</summary>
+
+| Model | Harness | Mode | Status | Workload | Completed | Task quality | First text (median s) | Publication / job |
 |---|---|---|---|---|---|---|---|---|
-| gemma4-31b | Ollama | evaluate | failed | 4 tasks × 3 measured attempts | 0/12 | 0/12 | not recorded | [2026-12-02T04:07:47.388328+00:00 · summarization-summarization-1-ee57b8111787](docs/results/summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md) |
-| gemma4-31b-json | Ollama | evaluate | succeeded | 4 tasks × 3 measured attempts | 12/12 | 0/12 | 0.208 | [2026-12-02T04:07:47.388328+00:00 · summarization-summarization-1-61f3f2e16b4a](docs/results/summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md) |
-| llama3.1-8b | Ollama | evaluate | failed | 4 tasks × 3 measured attempts | 0/12 | 0/12 | not recorded | [2026-12-03T03:58:09.771320+00:00 · summarization-summarization-1-972697305412](docs/results/summarization/campaign-20261203T035809Z-5e044a3c-summarization-summarization-1/README.md) |
-| llama3.1-8b-json | Ollama | evaluate | succeeded | 4 tasks × 3 measured attempts | 12/12 | 3/12 | 0.0331 | [2026-12-03T03:58:09.771320+00:00 · summarization-summarization-1-0b82b3de2b62](docs/results/summarization/campaign-20261203T035809Z-5e044a3c-summarization-summarization-1/README.md) |
-| muse-glimmer-30b | Ollama | evaluate | succeeded | 4 tasks × 3 measured attempts | 12/12 | 3/12 | 5.49 | [2026-12-02T04:07:47.388328+00:00 · summarization-summarization-1-08b7edcefd94](docs/results/summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md) |
-| nemotron-3.5-lightning-latest | Ollama | evaluate | succeeded | 4 tasks × 3 measured attempts | 12/12 | 3/12 | 0.0692 | [2026-12-03T03:58:09.771320+00:00 · summarization-summarization-1-600260516dde](docs/results/summarization/campaign-20261203T035809Z-5e044a3c-summarization-summarization-1/README.md) |
-| nemotron-3.5-lightning-latest-json | Ollama | evaluate | succeeded | 4 tasks × 3 measured attempts | 12/12 | 3/12 | 0.0647 | [2026-12-03T03:58:09.771320+00:00 · summarization-summarization-1-eef0412959bd](docs/results/summarization/campaign-20261203T035809Z-5e044a3c-summarization-summarization-1/README.md) |
-| nemotron3-33b | Ollama | evaluate | succeeded | 4 tasks × 3 measured attempts | 12/12 | 3/12 | 0.0876 | [2026-12-03T03:58:09.771320+00:00 · summarization-summarization-1-bc8cee0da84b](docs/results/summarization/campaign-20261203T035809Z-5e044a3c-summarization-summarization-1/README.md) |
-| nemotron3-33b-json | Ollama | evaluate | succeeded | 4 tasks × 3 measured attempts | 12/12 | 3/12 | 0.0813 | [2026-12-03T03:58:09.771320+00:00 · summarization-summarization-1-c4e0892e297b](docs/results/summarization/campaign-20261203T035809Z-5e044a3c-summarization-summarization-1/README.md) |
+| gemma4-31b | Ollama | evaluate | failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | [2026-12-02T04:07:47.388328+00:00 · summarization-summarization-1-ee57b8111787](docs/results/summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md) |
+| gemma4-31b-json | Ollama | evaluate | succeeded | 4 tasks × 3 measured attempts | 12/12 | 0/4 proxy passes, 4 awaiting human review | 0.208 | [2026-12-02T04:07:47.388328+00:00 · summarization-summarization-1-61f3f2e16b4a](docs/results/summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md) |
+| llama3.1-8b | Ollama | evaluate | failed (3 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | [2026-12-03T03:58:09.771320+00:00 · summarization-summarization-1-972697305412](docs/results/summarization/campaign-20261203T035809Z-5e044a3c-summarization-summarization-1/README.md) |
+| llama3.1-8b-json | Ollama | evaluate | succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 0.0331 | [2026-12-03T03:58:09.771320+00:00 · summarization-summarization-1-0b82b3de2b62](docs/results/summarization/campaign-20261203T035809Z-5e044a3c-summarization-summarization-1/README.md) |
+| muse-glimmer-30b | Ollama | evaluate | succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 5.49 | [2026-12-02T04:07:47.388328+00:00 · summarization-summarization-1-08b7edcefd94](docs/results/summarization/campaign-20261202T040747Z-a6df8590-summarization-summarization-1/README.md) |
+| nemotron-3.5-lightning-latest | Ollama | evaluate | succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 0.0692 | [2026-12-03T03:58:09.771320+00:00 · summarization-summarization-1-600260516dde](docs/results/summarization/campaign-20261203T035809Z-5e044a3c-summarization-summarization-1/README.md) |
+| nemotron-3.5-lightning-latest-json | Ollama | evaluate | succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 0.0647 | [2026-12-03T03:58:09.771320+00:00 · summarization-summarization-1-eef0412959bd](docs/results/summarization/campaign-20261203T035809Z-5e044a3c-summarization-summarization-1/README.md) |
+| nemotron3-33b | Ollama | evaluate | succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 0.0876 | [2026-12-03T03:58:09.771320+00:00 · summarization-summarization-1-bc8cee0da84b](docs/results/summarization/campaign-20261203T035809Z-5e044a3c-summarization-summarization-1/README.md) |
+| nemotron3-33b-json | Ollama | evaluate | succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 0.0813 | [2026-12-03T03:58:09.771320+00:00 · summarization-summarization-1-c4e0892e297b](docs/results/summarization/campaign-20261203T035809Z-5e044a3c-summarization-summarization-1/README.md) |
+
+</details>
 
 [Run settings and experiment details](docs/results/index/recommended/raider-windows/summarization.md).
 
@@ -257,13 +287,17 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 ##### transcription
 
-| Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
+<details><summary>Show all 5 published jobs</summary>
+
+| Model | Harness | Mode | Status | Workload | Completed | Task quality | First text (median s) | Publication / job |
 |---|---|---|---|---|---|---|---|---|
-| gemma4-e4b | ollama-api-audio | transcribe | succeeded | 9 tasks × 3 measured attempts | 27/27 | unscored | not recorded | [2026-12-03T10:41:13.668796+00:00 · transcription-transcription-1-801cc6ae0a7a](docs/results/transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md) |
-| granite-speech-5.0-2b-q8_0 | ollama-audio-cli | transcribe | succeeded | 9 tasks × 3 measured attempts | 27/27 | unscored | not recorded | [2026-12-02T20:45:12.177427+00:00 · transcription-transcription-1-74350ec7a244](docs/results/transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md) |
-| lfm3-audio-2b | ollama-api-audio | transcribe | succeeded | 9 tasks × 3 measured attempts | 27/27 | unscored | not recorded | [2026-12-03T10:41:13.668796+00:00 · transcription-transcription-1-1f3fa72fecd8](docs/results/transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md) |
-| whisper-large-v3-float16 | openai-whisper | transcribe | succeeded | 9 tasks × 3 measured attempts | 27/27 | unscored | not recorded | [2026-12-02T20:45:12.177427+00:00 · transcription-transcription-1-ed72236227f8](docs/results/transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md) |
-| whisper-large-v3-turbo-float16 | openai-whisper | transcribe | succeeded | 9 tasks × 3 measured attempts | 27/27 | unscored | not recorded | [2026-12-03T10:41:13.668796+00:00 · transcription-transcription-1-47804539b139](docs/results/transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md) |
+| gemma4-e4b | ollama-api-audio | transcribe | succeeded | 9 tasks × 3 measured attempts | 27/27 | WER 6.61% (15/227 words), 9/9 clips scored, RTF 0.040 | not recorded | [2026-12-03T10:41:13.668796+00:00 · transcription-transcription-1-801cc6ae0a7a](docs/results/transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md) |
+| granite-speech-5.0-2b-q8_0 | ollama-audio-cli | transcribe | succeeded | 9 tasks × 3 measured attempts | 27/27 | WER 5.73% (13/227 words), 9/9 clips scored, RTF 0.055 | not recorded | [2026-12-02T20:45:12.177427+00:00 · transcription-transcription-1-74350ec7a244](docs/results/transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md) |
+| lfm3-audio-2b | ollama-api-audio | transcribe | succeeded | 9 tasks × 3 measured attempts | 27/27 | WER 33.48% (76/227 words), 9/9 clips scored, RTF 0.033 | not recorded | [2026-12-03T10:41:13.668796+00:00 · transcription-transcription-1-1f3fa72fecd8](docs/results/transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md) |
+| whisper-large-v3-float16 | openai-whisper | transcribe | succeeded | 9 tasks × 3 measured attempts | 27/27 | WER 4.41% (10/227 words), 9/9 clips scored, RTF 1.054 | not recorded | [2026-12-02T20:45:12.177427+00:00 · transcription-transcription-1-ed72236227f8](docs/results/transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md) |
+| whisper-large-v3-turbo-float16 | openai-whisper | transcribe | succeeded | 9 tasks × 3 measured attempts | 27/27 | WER 5.29% (12/227 words), 9/9 clips scored, RTF 0.632 | not recorded | [2026-12-03T10:41:13.668796+00:00 · transcription-transcription-1-47804539b139](docs/results/transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md) |
+
+</details>
 
 [Run settings and experiment details](docs/results/index/recommended/raider-windows/transcription.md).
 
@@ -271,14 +305,18 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 ##### visual-analysis
 
-| Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
+<details><summary>Show all 6 published jobs</summary>
+
+| Model | Harness | Mode | Status | Workload | Completed | Task quality | First text (median s) | Publication / job |
 |---|---|---|---|---|---|---|---|---|
-| gemma3-12b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 0/10 | 0.144 | [2026-12-03T10:19:08.547429+00:00 · visualanalysis-visual-analysis-1-6ae833efba7f](docs/results/visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/README.md) |
-| gemma3-12b-json | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 10/10 | 0.155 | [2026-12-03T10:20:06.514845+00:00 · visualanalysis-visual-analysis-1-2ab761c79ff7](docs/results/visual-analysis/campaign-20261203T102006Z-dc08da07-visualanalysis-visual-analysis-1/README.md) |
-| gemma4-31b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 10/10 | 0.181 | [2026-12-02T03:53:32.567934+00:00 · visualanalysis-visual-analysis-1-ee57b8111787](docs/results/visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
-| granite3.2-vision-2b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 4/10 | 0.0485 | [2026-12-03T10:19:08.547429+00:00 · visualanalysis-visual-analysis-1-bd0ad458daec](docs/results/visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/README.md) |
-| muse-glimmer-30b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 10/10 | 3.13 | [2026-12-02T03:53:32.567934+00:00 · visualanalysis-visual-analysis-1-08b7edcefd94](docs/results/visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
-| nemotron3-33b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | 10/10 | 0.108 | [2026-12-03T03:57:04.954349+00:00 · visualanalysis-visual-analysis-1-bc8cee0da84b](docs/results/visual-analysis/campaign-20261203T035704Z-e2784aeb-visualanalysis-visual-analysis-1/README.md) |
+| gemma3-12b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | exact task 0.00% on 5 tasks, valid format 0.00% | 0.144 | [2026-12-03T10:19:08.547429+00:00 · visualanalysis-visual-analysis-1-6ae833efba7f](docs/results/visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/README.md) |
+| gemma3-12b-json | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | exact task 100.00% on 5 tasks, valid format 100.00% | 0.155 | [2026-12-03T10:20:06.514845+00:00 · visualanalysis-visual-analysis-1-2ab761c79ff7](docs/results/visual-analysis/campaign-20261203T102006Z-dc08da07-visualanalysis-visual-analysis-1/README.md) |
+| gemma4-31b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | exact task 100.00% on 5 tasks, valid format 100.00% | 0.181 | [2026-12-02T03:53:32.567934+00:00 · visualanalysis-visual-analysis-1-ee57b8111787](docs/results/visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
+| granite3.2-vision-2b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | exact task 40.00% on 5 tasks, valid format 80.00% | 0.0485 | [2026-12-03T10:19:08.547429+00:00 · visualanalysis-visual-analysis-1-bd0ad458daec](docs/results/visual-analysis/campaign-20261203T101908Z-5721b5a4-visualanalysis-visual-analysis-1/README.md) |
+| muse-glimmer-30b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | exact task 100.00% on 5 tasks, valid format 100.00% | 3.13 | [2026-12-02T03:53:32.567934+00:00 · visualanalysis-visual-analysis-1-08b7edcefd94](docs/results/visual-analysis/campaign-20261202T035332Z-ebef9631-visualanalysis-visual-analysis-1/README.md) |
+| nemotron3-33b | Ollama | evaluate | succeeded | 5 tasks × 2 measured attempts | 10/10 | exact task 100.00% on 5 tasks, valid format 100.00% | 0.108 | [2026-12-03T03:57:04.954349+00:00 · visualanalysis-visual-analysis-1-bc8cee0da84b](docs/results/visual-analysis/campaign-20261203T035704Z-e2784aeb-visualanalysis-visual-analysis-1/README.md) |
+
+</details>
 
 [Run settings and experiment details](docs/results/index/recommended/raider-windows/visual-analysis.md).
 
@@ -291,6 +329,8 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 <a id="runs-raider-wsl-decision-models"></a>
 
 ##### decision-models
+
+<details><summary>Show all 22 published jobs</summary>
 
 | Model | Harness | Mode | Status | Workload | Completed | Checks passed | Wall time (median s) | Publication / job |
 |---|---|---|---|---|---|---|---|---|
@@ -317,17 +357,21 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 | llm-eval-tev1:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0265 | [2026-11-24T22:41:17.740366+00:00 · routing-decision-models-1-c6e41214da48](docs/results/decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1/README.md) |
 | llm-eval-tev1:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0249 | [2026-11-18T05:10:19.056084+00:00 · routing-llm-routing-1-c6e41214da48](docs/results/llm-routing/campaign-20261118T051019Z-d72bad77-routing-llm-routing-1/README.md) |
 
+</details>
+
 [Run settings and experiment details](docs/results/index/recommended/raider-wsl/decision-models.md).
 
 <a id="runs-raider-wsl-hardware-fit"></a>
 
 ##### hardware-fit
 
+<details><summary>Show all 13 published jobs</summary>
+
 | Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Input / configured context (tokens) | Placement evidence | Publication / job |
 |---|---|---|---|---|---|---|---|---|---|---|
 | inkling2-mini-26b-iq4_nl | KoboldCpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 27/27 | 6.48 | 15–44 / 8192 | 49 of 49 layers reported on GPU | [2026-11-24T22:52:10.518917+00:00 · fit-hardware-fit-1-681665f3272a](docs/results/hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1/README.md) |
 | inkling2-mini-26b-iq4_nl | LM Studio | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 27/27 | 1.72 | 27–56 / 8192 | fit inferred from device memory, layer count unknown | [2026-11-24T23:22:44.997235+00:00 · fit-hardware-fit-1-971aedbccee6](docs/results/hardware-fit/campaign-20261124T232244Z-86c68e03-fit-hardware-fit-1/README.md) |
-| inkling2-mini-26b-iq4_nl | Ollama | measured | failed | 9 tasks × 3 measured attempts | 0/27 | 0/27 | not recorded | not recorded / 8192 | failed before any request completed | [2026-11-24T23:08:11.066043+00:00 · fit-hardware-fit-1-9aa57a544a52](docs/results/hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/README.md) |
+| inkling2-mini-26b-iq4_nl | Ollama | measured | failed (9 failed warmups) | 9 tasks × 3 measured attempts | 0/27 | 0/27 | not recorded | not recorded / 8192 | failed before any request completed | [2026-11-24T23:08:11.066043+00:00 · fit-hardware-fit-1-9aa57a544a52](docs/results/hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/README.md) |
 | measured-models-gguf | projection | projection | succeeded | capacity estimates | no model call | unscored | not recorded | not recorded / not recorded | capacity estimate | [2026-11-23T06:01:20.669483+00:00 · fit-hardware-fit-1-350a43aad20a](docs/results/hardware-fit/campaign-20261123T060120Z-252fece8-fit-hardware-fit-1/README.md) |
 | measured-models-gguf-as-found | projection | projection | succeeded | capacity estimates | no model call | unscored | not recorded | not recorded / not recorded | capacity estimate | [2026-11-23T06:01:20.669483+00:00 · fit-hardware-fit-1-f008c633e429](docs/results/hardware-fit/campaign-20261123T060120Z-252fece8-fit-hardware-fit-1/README.md) |
 | muse-glimmer-30b-kquant-17gb-q4_k_m | KoboldCpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 0.524 | 22–45 / 8192 | 53 of 53 layers reported on GPU | [2026-11-24T22:52:10.518917+00:00 · fit-hardware-fit-1-2672aee4239f](docs/results/hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1/README.md) |
@@ -339,11 +383,15 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 | qwen38-27b-ud-q4_k_xl | Ollama | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 1.87 | 66–88 / 8192 | 66 of 66 layers reported on GPU | [2026-11-24T23:08:11.066043+00:00 · fit-hardware-fit-1-aca7cd52ca80](docs/results/hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/README.md) |
 | qwen38-27b-ud-q4_k_xl | Ollama | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 1.88 | 66–88 / 8192 | 66 of 66 layers reported on GPU | [2026-11-23T12:06:32.733902+00:00 · fit-hardware-fit-1-aca7cd52ca80](docs/results/hardware-fit/campaign-20261123T120632Z-53d7833d-fit-hardware-fit-1/README.md) |
 
+</details>
+
 [Run settings and experiment details](docs/results/index/recommended/raider-wsl/hardware-fit.md).
 
 <a id="runs-raider-wsl-legal-models"></a>
 
 ##### legal-models
+
+<details><summary>Show all 4 published jobs</summary>
 
 | Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
 |---|---|---|---|---|---|---|---|---|
@@ -352,11 +400,15 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 | llm-eval-kimi-linear-48b:locked | Ollama | generation · measured | succeeded | 16 fictional matters | not recorded | 0/32 | not recorded | [2026-11-18T06:48:54.008458+00:00 · generation-legal-benchmark-1-727308bd9fb4](docs/results/legal-benchmark/campaign-20261118T064854Z-6746b621-generation-legal-benchmark-1/README.md) |
 | llm-eval-kimi-linear-48b:locked | Ollama | workflow · measured | succeeded | 16 fictional matters | not recorded | 0/32 | not recorded | [2026-11-18T06:48:54.008458+00:00 · workflow-legal-benchmark-1-00efc50ea670](docs/results/legal-benchmark/campaign-20261118T064854Z-6746b621-workflow-legal-benchmark-1/README.md) |
 
+</details>
+
 [Run settings and experiment details](docs/results/index/recommended/raider-wsl/legal-models.md).
 
 <a id="runs-raider-wsl-model-offloading"></a>
 
 ##### model-offloading
+
+<details><summary>Show all 54 published jobs</summary>
 
 | Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
 |---|---|---|---|---|---|---|---|---|
@@ -380,7 +432,7 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 | kimi-dev-72b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.626 | [2026-11-18T01:48:08.266672+00:00 · offload-model-offloading-1-2357915b8f64](docs/results/model-offloading/campaign-20261118T014808Z-cc8eec8c-offload-model-offloading-1/README.md) |
 | kimi-dev-72b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.577 | [2026-11-22T12:48:04.925010+00:00 · offload-model-offloading-1-e5b59b4414ba](docs/results/model-offloading/campaign-20261122T124804Z-80069b0a-offload-model-offloading-1/README.md) |
 | kimi-dev-72b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.473 | [2026-11-18T09:18:47.453461+00:00 · offload-model-offloading-1-83cefbf471c1](docs/results/model-offloading/campaign-20261118T091847Z-e5ed63b4-offload-model-offloading-1/README.md) |
-| kimi-dev-72b | Ollama | category-smoke | failed | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.474 | [2026-11-18T01:48:08.266672+00:00 · offload-model-offloading-1-83cefbf471c1](docs/results/model-offloading/campaign-20261118T014808Z-cc8eec8c-offload-model-offloading-1/README.md) |
+| kimi-dev-72b | Ollama | category-smoke | failed (1 failed warmup) | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.474 | [2026-11-18T01:48:08.266672+00:00 · offload-model-offloading-1-83cefbf471c1](docs/results/model-offloading/campaign-20261118T014808Z-cc8eec8c-offload-model-offloading-1/README.md) |
 | kimi-linear-48b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 0.524 | [2026-11-17T04:38:57.176908+00:00 · offload-model-offloading-1-0663edde83e7](docs/results/model-offloading/campaign-20261117T043857Z-d2cbbd81-offload-model-offloading-1/README.md) |
 | kimi-linear-48b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 0.0948 | [2026-11-22T00:17:56.525316+00:00 · offload-model-offloading-1-271b4a18bdab](docs/results/model-offloading/campaign-20261122T001756Z-e1adff6b-offload-model-offloading-1/README.md) |
 | kimi-linear-48b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 0.0915 | [2026-11-17T04:38:57.176908+00:00 · offload-model-offloading-1-1ae17d24547e](docs/results/model-offloading/campaign-20261117T043857Z-d2cbbd81-offload-model-offloading-1/README.md) |
@@ -415,6 +467,8 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 | qwen38-27b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 7.25 | [2026-11-22T01:07:25.413237+00:00 · offload-model-offloading-1-14e1a00935ac](docs/results/model-offloading/campaign-20261122T010725Z-569a049b-offload-model-offloading-1/README.md) |
 | qwen38-27b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 16.1 | [2026-11-17T04:47:26.017294+00:00 · offload-model-offloading-1-f310d5966d5c](docs/results/model-offloading/campaign-20261117T044726Z-01d2a5a1-offload-model-offloading-1/README.md) |
 
+</details>
+
 [Run settings and experiment details](docs/results/index/recommended/raider-wsl/model-offloading.md).
 
 <a id="runs-raider-ubuntu"></a>
@@ -427,9 +481,13 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 ##### decision-models
 
+<details><summary>Show all 1 published jobs</summary>
+
 | Model | Harness | Mode | Status | Workload | Completed | Checks passed | Wall time (median s) | Publication / job |
 |---|---|---|---|---|---|---|---|---|
 | category | category | decision · fixture | succeeded | 2 tasks × 1 measured attempts | 2/2 | 2/2 | 3.39e-05 | [2026-11-08T01:38:14.202071+00:00 · routing-llm-routing-1-290257f5d5ab](docs/results/llm-routing/campaign-20261108T013814Z-7ff2610d-routing-llm-routing-1/README.md) |
+
+</details>
 
 [Run settings and experiment details](docs/results/index/recommended/raider-ubuntu/decision-models.md).
 

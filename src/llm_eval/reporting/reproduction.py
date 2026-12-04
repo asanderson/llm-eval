@@ -15,6 +15,7 @@ RUN_SETTINGS = (
     'lane', 'context_tokens', 'max_output_tokens', 'temperature', 'seed', 'repeats', 'warmups',
     'concurrency', 'gpu_budget_gib', 'ram_budget_gib', 'telemetry_interval_s', 'cache_condition',
     'reasoning_mode', 'speculative_decoding', 'launch', 'request_options',
+    'model_revision', 'model_sha256', 'template_sha256', 'quantization', 'served_model',
 )
 
 
@@ -49,13 +50,25 @@ def result_inputs(bundle, job_id=None, artifact_dir=None):
 
     config = params.get('config', {})
     result['settings'] = {k: config[k] for k in RUN_SETTINGS if k in config}
+    result['settings'].update({k: params[k] for k in ('warmups', 'repeats', 'max_output_tokens', 'seed',
+                              'temperature', 'telemetry_interval_s', 'timeout_s') if k in params})
+    if result['experiment'] == 'transcription':
+        adapter = params.get('adapter') or {}
+        result['settings']['adapter'] = {k: adapter[k] for k in ('kind', 'model_id', 'model_revision',
+                                              'backend_version', 'precision', 'device', 'served_model') if k in adapter}
+        for component in ('model', 'script'):
+            artifact = adapter.get(component)
+            if isinstance(artifact, dict) and artifact.get('sha256'):
+                result['settings']['adapter'][component + '_sha256'] = artifact['sha256']
+    if 'vision' in params:
+        result['settings']['vision'] = {k: params['vision'][k] for k in ('encoder', 'projector_sha256')
+                                        if k in params['vision']}
     if 'router' in params:
         router = params['router']
         result['router'] = {k: router[k] for k in ('kind', 'model', 'model_revision', 'platform') if k in router}
         result['candidates'] = {name: {k: candidate[k] for k in ('platform', 'model', 'model_revision',
                                 'backend_version', 'quantization', 'template_sha256') if k in candidate}
                                 for name, candidate in params.get('candidates', {}).items()}
-        result['settings'].update({k: params[k] for k in ('warmups', 'repeats') if k in params})
     result['categories'] = params.get('categories', [])
     result['configuration_source'] = 'resolved-config.json'
     artifacts, suites = {}, set()
@@ -65,6 +78,8 @@ def result_inputs(bundle, job_id=None, artifact_dir=None):
             if row['job_id'] != job_id or row['record_type'] != 'metadata' or not row.get('latest_attempt'):
                 continue
             data = row['data']
+            if data.get('normalization') and result['experiment'] == 'transcription':
+                result['settings']['normalization'] = data['normalization']
             if data.get('suite_sha256'):
                 suites.add((data.get('category') or '', data['suite_sha256']))
             if 'artifact' in data and isinstance(data['artifact'], dict):

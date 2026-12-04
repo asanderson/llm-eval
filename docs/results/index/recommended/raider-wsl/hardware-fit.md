@@ -86,6 +86,82 @@ For the newest listed job (inkling2-mini-26b-iq4_nl-lmstudio) run this from the 
 llm-eval result-inputs --input docs/results/hardware-fit/campaign-20261124T232244Z-86c68e03-fit-hardware-fit-1 --job fit-hardware-fit-1-971aedbccee6
 ```
 
+<details><summary>Copy the input command for another job</summary>
+
+2026-11-24 · muse-glimmer-30b-kquant-17gb-q4_k_m · lmstudio
+
+```sh
+llm-eval result-inputs --input docs/results/hardware-fit/campaign-20261124T232244Z-86c68e03-fit-hardware-fit-1 --job fit-hardware-fit-1-54cda96c277e
+```
+
+2026-11-24 · inkling2-mini-26b-iq4_nl · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1 --job fit-hardware-fit-1-9aa57a544a52
+```
+
+2026-11-24 · muse-glimmer-30b-kquant-17gb-q4_k_m · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1 --job fit-hardware-fit-1-82d35f1d737c
+```
+
+2026-11-24 · qwen38-27b-ud-q4_k_xl · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1 --job fit-hardware-fit-1-aca7cd52ca80
+```
+
+2026-11-24 · inkling2-mini-26b-iq4_nl · koboldcpp
+
+```sh
+llm-eval result-inputs --input docs/results/hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1 --job fit-hardware-fit-1-681665f3272a
+```
+
+2026-11-24 · muse-glimmer-30b-kquant-17gb-q4_k_m · koboldcpp
+
+```sh
+llm-eval result-inputs --input docs/results/hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1 --job fit-hardware-fit-1-2672aee4239f
+```
+
+2026-11-24 · qwen38-27b-ud-q4_k_xl · koboldcpp
+
+```sh
+llm-eval result-inputs --input docs/results/hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1 --job fit-hardware-fit-1-1479e5e031a5
+```
+
+2026-11-23 · qwen38-27b-ud-q4_k_xl · lmstudio
+
+```sh
+llm-eval result-inputs --input docs/results/hardware-fit/campaign-20261123T120632Z-53d7833d-fit-hardware-fit-1 --job fit-hardware-fit-1-4b1c74ff0cbf
+```
+
+2026-11-23 · qwen38-27b-ud-q4_k_xl · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/hardware-fit/campaign-20261123T120632Z-53d7833d-fit-hardware-fit-1 --job fit-hardware-fit-1-aca7cd52ca80
+```
+
+2026-11-23 · qwen38-27b-ud-q4_k_xl · koboldcpp
+
+```sh
+llm-eval result-inputs --input docs/results/hardware-fit/campaign-20261123T060454Z-d3e0de27-fit-hardware-fit-1 --job fit-hardware-fit-1-1479e5e031a5
+```
+
+2026-11-23 · measured-models-gguf · projection
+
+```sh
+llm-eval result-inputs --input docs/results/hardware-fit/campaign-20261123T060120Z-252fece8-fit-hardware-fit-1 --job fit-hardware-fit-1-350a43aad20a
+```
+
+2026-11-23 · measured-models-gguf-as-found · projection
+
+```sh
+llm-eval result-inputs --input docs/results/hardware-fit/campaign-20261123T060120Z-252fece8-fit-hardware-fit-1 --job fit-hardware-fit-1-f008c633e429
+```
+
+</details>
+
 ## Run history
 
 One row per published job, newest first. A completed request can still fail its check. Output-cap and reload conditions can differ between rows. Use a matched group for a controlled comparison. Projection rows count candidate settings. Legal jobs expose aggregate evidence by cohort.
@@ -94,7 +170,7 @@ One row per published job, newest first. A completed request can still fail its 
 |---|---|---|---|---:|---:|---:|---:|---:|---|
 | 2026-11-24 | inkling2-mini-26b-iq4_nl · lmstudio | measured · succeeded | 9 tasks × 3 measured attempts | 27/27 | 27/27 | 1.75 | 1.72 | not recorded | [Report](../../../hardware-fit/campaign-20261124T232244Z-86c68e03-fit-hardware-fit-1/README.md) · [Config](../../../hardware-fit/campaign-20261124T232244Z-86c68e03-fit-hardware-fit-1/resolved-config.json) · [Manifest](../../../hardware-fit/campaign-20261124T232244Z-86c68e03-fit-hardware-fit-1/manifest.json) · [CSV](../../../hardware-fit/campaign-20261124T232244Z-86c68e03-fit-hardware-fit-1/summary.csv) · [Raw](../../../hardware-fit/campaign-20261124T232244Z-86c68e03-fit-hardware-fit-1/raw/measurements.jsonl.gz) |
 | 2026-11-24 | muse-glimmer-30b-kquant-17gb-q4_k_m · lmstudio | measured · succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 4.16 | 4.13 | not recorded | [Report](../../../hardware-fit/campaign-20261124T232244Z-86c68e03-fit-hardware-fit-1/README.md) · [Config](../../../hardware-fit/campaign-20261124T232244Z-86c68e03-fit-hardware-fit-1/resolved-config.json) · [Manifest](../../../hardware-fit/campaign-20261124T232244Z-86c68e03-fit-hardware-fit-1/manifest.json) · [CSV](../../../hardware-fit/campaign-20261124T232244Z-86c68e03-fit-hardware-fit-1/summary.csv) · [Raw](../../../hardware-fit/campaign-20261124T232244Z-86c68e03-fit-hardware-fit-1/raw/measurements.jsonl.gz) |
-| 2026-11-24 | inkling2-mini-26b-iq4_nl · ollama | measured · failed | 9 tasks × 3 measured attempts | 0/27 | 0/27 | not recorded | not recorded | not recorded | [Report](../../../hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/README.md) · [Config](../../../hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/resolved-config.json) · [Manifest](../../../hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/manifest.json) · [CSV](../../../hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/summary.csv) · [Raw](../../../hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/raw/measurements.jsonl.gz) |
+| 2026-11-24 | inkling2-mini-26b-iq4_nl · ollama | measured · failed (9 failed warmups) | 9 tasks × 3 measured attempts | 0/27 | 0/27 | not recorded | not recorded | not recorded | [Report](../../../hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/README.md) · [Config](../../../hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/resolved-config.json) · [Manifest](../../../hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/manifest.json) · [CSV](../../../hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/summary.csv) · [Raw](../../../hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/raw/measurements.jsonl.gz) |
 | 2026-11-24 | muse-glimmer-30b-kquant-17gb-q4_k_m · ollama | measured · succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 4.07 | 4.05 | 37.9 | [Report](../../../hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/README.md) · [Config](../../../hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/resolved-config.json) · [Manifest](../../../hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/manifest.json) · [CSV](../../../hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/summary.csv) · [Raw](../../../hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/raw/measurements.jsonl.gz) |
 | 2026-11-24 | qwen38-27b-ud-q4_k_xl · ollama | measured · succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 1.97 | 1.87 | 35.8 | [Report](../../../hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/README.md) · [Config](../../../hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/resolved-config.json) · [Manifest](../../../hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/manifest.json) · [CSV](../../../hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/summary.csv) · [Raw](../../../hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/raw/measurements.jsonl.gz) |
 | 2026-11-24 | inkling2-mini-26b-iq4_nl · koboldcpp | measured · succeeded | 9 tasks × 3 measured attempts | 27/27 | 27/27 | 6.64 | 6.48 | not recorded | [Report](../../../hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1/README.md) · [Config](../../../hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1/resolved-config.json) · [Manifest](../../../hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1/manifest.json) · [CSV](../../../hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1/summary.csv) · [Raw](../../../hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1/raw/measurements.jsonl.gz) |

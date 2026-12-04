@@ -22,6 +22,7 @@ class Evidence:
     paging: dict = field(default_factory=dict)
     fit: dict = field(default_factory=dict)
     legal: dict = field(default_factory=dict)
+    warmup_failures: int = 0
     peaks: dict = field(default_factory=dict)
 
     def read(self, record):
@@ -29,6 +30,8 @@ class Evidence:
         kind = record.get('record_type')
         if kind == 'request' and data.get('warmup') is False:
             self.requests.append(data)
+        elif kind == 'request' and data.get('warmup') is True and data.get('status') not in (None, 'ok'):
+            self.warmup_failures += 1
         elif kind == 'telemetry':
             used = [g['used_mib'] for g in data.get('gpus') or [] if number(g.get('used_mib'))]
             for key, value in (('backend_rss_gib', data.get('backend_tree_rss_gib')),
@@ -70,7 +73,7 @@ class Evidence:
             'prompt_range': [min(prompts), max(prompts)] if prompts else [], 'prompt_n': len(prompts),
             'output_range': [min(output_tokens), max(output_tokens)] if output_tokens else [],
             'visible_s': midpoint('first_visible_s'), 'decode_tps': midpoint('backend_decode_tps'),
-            'wall_s': midpoint('elapsed_s'), 'fit': self.fit,
+            'warmup_failures': self.warmup_failures, 'wall_s': midpoint('elapsed_s'), 'fit': self.fit,
             'artifacts': sorted(self.artifacts), 'suites': {k: sorted(v) for k, v in self.suites.items()},
         }
 
