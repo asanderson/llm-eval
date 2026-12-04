@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import median
 
+from . import task_scores
 from .index import CHARTS, PLATFORMS, _cell, _link, matched, slug, table, us_model
 
 UNKNOWN = 'not recorded'
@@ -64,8 +65,16 @@ def completion(r):
     return f"{obs['completed']}/{obs['observations']}" if obs['completed'] is not None else UNKNOWN
 
 
+def status(r):
+    failures = r['observation'].get('warmup_failures', 0)
+    label = _cell(r['status'])
+    if failures:
+        label += f" ({failures} failed warmup{'s' if failures != 1 else ''})"
+    return label
+
+
 def checks(r):
-    return _cell(r['decisions'] or r['quality'] or 'unscored')
+    return _cell(task_scores.headline(r) or r['decisions'] or r['quality'] or 'unscored')
 
 
 def workload(r):
@@ -95,7 +104,8 @@ def hardware_run_rows(records, report_prefix):
     experiment = records[0]['experiment']
     fit = experiment == FIT
     latency_label, latency_key = ('Wall time (median s)', 'wall_s') if experiment == 'decision-models' else ('First text (median s)', 'visible_s')
-    columns = ['Model', 'Harness', 'Mode', 'Status', 'Workload', 'Completed', 'Checks passed', latency_label]
+    quality_label = 'Task quality' if experiment in task_scores.SUPPLEMENTS else 'Checks passed'
+    columns = ['Model', 'Harness', 'Mode', 'Status', 'Workload', 'Completed', quality_label, latency_label]
     if fit:
         columns += ['Input / configured context (tokens)', 'Placement evidence']
     columns.append('Publication / job')
@@ -107,13 +117,41 @@ def hardware_run_rows(records, report_prefix):
         if kind and kind != r['mode']:
             mode += ' · ' + _cell(kind)
         obs = r['observation']
-        cells = [_cell(r['model']), _cell(PLATFORMS.get(r['harness'], r['harness'])), mode, _cell(r['status']),
+        cells = [_cell(r['model']), _cell(PLATFORMS.get(r['harness'], r['harness'])), mode, status(r),
                  workload(r), completion(r), checks(r), value(obs[latency_key])]
         if fit:
             cells += [f"{span(obs['prompt_range'])} / {value(r['context'])}", placement(r)]
         cells.append(f"[{_cell(r['created'])} · {_cell(r['job_id'])}]({report_prefix}{r['report']})")
         lines.append('| ' + ' | '.join(cells) + ' |')
     return lines
+
+
+EXPERIMENTS = {
+    'hardware-fit': ('Hardware fit', 'How much context fits with usable GPU headroom?', 'Placement, observed tokens and correct answers'),
+    'model-offloading': ('Model offloading', 'Which memory split preserves answer quality?', 'Task checks or pinned benchmark score'),
+    'decision-models': ('Decision models', 'Does routing improve the final answer?', 'Decision accuracy, then downstream quality in live runs'),
+    'legal-models': ('Legal models', 'Does the memo reach a supported disposition?', 'Retrieval and human-reviewed matter outcomes'),
+    'summarization': ('Summarization', 'Does the summary retain the important facts?', 'Fact and citation proxies, human factuality review'),
+    'categorization': ('Categorization', 'Does the model assign the right labels?', 'Macro-F1, exact labels and accepted coverage'),
+    'visual-analysis': ('Visual analysis', 'Does the model read the image or ordered frames correctly?', 'Exact tasks, fields and valid format'),
+    'transcription': ('Transcription', 'How accurately does it transcribe local audio?', 'Word-error rate (lower is better)'),
+}
+
+
+def experiment_guide(records):
+    lines = ['| Experiment | Question | Quality or fit evidence | Published coverage |', '|---|---|---|---|']
+    counts = defaultdict(Counter)
+    for r in records:
+        kind = r['class'] or ('fixture' if r['synthetic'] else r['mode'] if r['mode'] in ('projection', 'replay') else 'run')
+        counts[r['experiment']][kind] += 1
+    labels = {'measured': 'measured run', 'score-only': 'rescore', 'legacy': 'legacy job', 'invalid': 'invalid job'}
+    for key, (name, question, metric) in EXPERIMENTS.items():
+        runs = counts[key]
+        evidence = ', '.join(f'{n} {labels.get(kind, kind)}' + ('s' if n != 1 else '') for kind, n in sorted(runs.items()))
+        if runs:
+            evidence = f'[{evidence}](docs/results/index/experiment/{key}.md)'
+        lines.append(f'| [{name}](experiments/{key}/README.md) | {question} | {metric} | {evidence or "No published jobs"} |')
+    return '\n'.join(lines)
 
 
 def highlights(records, index, report_prefix):
@@ -125,7 +163,7 @@ def highlights(records, index, report_prefix):
         by_hardware[r['hardware']][r['experiment']].append(r)
     lines += ['Every published job appears once below, grouped by hardware configuration and experiment. '
               'Within each experiment, find the model and harness alphabetically, then its runs newest first. '
-              'Each publication time and job ID links to its source report.', '',
+              'Expand an experiment to see every model, harness and job, including failed runs. Each job links to its source report.', '',
               'Jump to ' + ' · '.join(f'[{_cell(h)}](#runs-{slug(h)})' for h in by_hardware) + '.', '']
     lines += ['| Experiment and hardware | Evidence available | Read the runs |', '|---|---|---|']
     for (experiment, hardware), group in pairs(records).items():
@@ -157,7 +195,8 @@ def highlights(records, index, report_prefix):
                               *(_cell(os_id) for os_id in systems), *gpus])]
         for experiment, group in sorted(experiments.items()):
             lines += ['', f'<a id="runs-{slug(hardware)}-{slug(experiment)}"></a>', '', f'##### {_cell(experiment)}', '',
-                      *hardware_run_rows(group, report_prefix), '',
+                      f'<details><summary>Show all {len(group)} published jobs</summary>', '',
+                      *hardware_run_rows(group, report_prefix), '', '</details>', '',
                       f'[Run settings and experiment details]({detail(group[0], index)}).']
     lines += ['', f'[Browse by model, date or runtime]({index}README.md) · [US model results]({index}origin/us.md).']
     return '\n'.join(lines)
@@ -286,6 +325,9 @@ def example(records, prefix):
             return ['These runs exercised a synthetic fixture. A measured model run on this configuration is still open.']
         return []
     r, o = measured, measured['observation']
+    if r['experiment'] in task_scores.SUPPLEMENTS:
+        return [f"**One recent run** · {_cell(r['date'])} · {_cell(r['model'])} on {_cell(r['harness'])}. "
+                f"{workload(r)}. {completion(r)} measured requests completed. {checks(r)}.", '', sources(r, prefix)]
     lines = [f"**One recent run** · {_cell(r['date'])} · {_cell(r['model'])} on {_cell(r['harness'])}. "
              f"{workload(r)}. {completion(r)} requests completed and {checks(r)} checks passed."]
     if r['mode'] == 'decision':
@@ -302,7 +344,42 @@ def example(records, prefix):
     return lines + ['', sources(r, prefix)]
 
 
-def page(records, chart):
+def speech_evidence(records, directory, page_dir):
+    from . import charts
+    from .evidence import number
+    groups = defaultdict(list)
+    for r in records:
+        if r.get('audio_workload'):
+            row = r['task_scores'][0]
+            wer = ((row.get('corpus') or {}).get('words') or {}).get('rate')
+            rtf = (row.get('timing') or {}).get('rtf')
+            if number(wer) and number(rtf) and rtf > 0:
+                groups[r['audio_workload']].append(r)
+    lines = []
+    for key, group in sorted(groups.items()):
+        if len(group) < 2:
+            continue
+        group.sort(key=lambda r: r['task_scores'][0]['corpus']['words']['rate'])
+        first = group[0]['task_scores'][0]
+        lines += ['', f"### Same {value(first.get('planned_tasks'))} clips · {len(group)} measured jobs", '',
+                  'Word-error rate (WER) counts word edits per reference word. Real-time factor (RTF) is processing '
+                  'seconds per second of audio. Lower values are better for both. Jobs below share the scored clips, '
+                  'reference hashes, suite, normalization and planned request count. Each row describes its complete pipeline.', '',
+                  '| Model and runtime | Word errors / reference words | WER | RTF | Source |', '|---|---:|---:|---:|---|']
+        for r in group:
+            row = r['task_scores'][0]
+            words = row['corpus']['words']
+            lines.append(f"| {_cell(r['model'])} · {_cell(r['harness'])} | {value(words.get('errors'))}/{value(words.get('reference'))} "
+                         f"| {task_scores.percent(words['rate'])} | {row['timing']['rtf']:.3f} | {sources(r, '../../../', ('Report',))} |")
+        image = directory / f"transcription-{slug(group[0]['hardware'])}-{key[:12]}.png"
+        if charts.speech_tradeoff(group, image):
+            relative = Path(os.path.relpath(image, page_dir)).as_posix()
+            lines += ['', f'![Word-error rate versus real-time factor for the pipelines in the preceding table.]({relative})']
+        lines += ['', 'Use fresh speakers and recordings to assess whether small error differences generalize.']
+    return lines
+
+
+def page(records, chart, speech=()):
     r = records[0]
     base = '../../../'
     docs = '../../../../'
@@ -313,6 +390,8 @@ def page(records, chart):
         lines += ['', *fit_memory(records)]
         if chart:
             lines += ['', f'![Free GPU memory at the sampled job peak across the short prompt ranges listed above.]({chart})']
+    elif speech:
+        lines += list(speech)
     elif r['experiment'] != 'legal-models':
         lines += ['', *example(records, base)]
     if any(v['legal_rows'] for v in records):
@@ -329,15 +408,23 @@ def page(records, chart):
     if re.fullmatch(r'[\w./-]+', bundle) and re.fullmatch(r'[\w.-]+', r['job_id']):
         lines += ['', f"For the newest listed job ({_cell(r['case'])}) run this from the repository root.", '',
                   '```sh', f"llm-eval result-inputs --input {bundle} --job {r['job_id']}", '```']
+    commands = []
+    for job in records[1:]:
+        location = 'docs/results/' + job['report'].rsplit('/', 1)[0]
+        if re.fullmatch(r'[\w./-]+', location) and re.fullmatch(r'[\w.-]+', job['job_id']):
+            commands += [f"{_cell(job['date'])} · {_cell(job['model'])} · {_cell(job['harness'])}", '',
+                         '```sh', f"llm-eval result-inputs --input {location} --job {job['job_id']}", '```', '']
+    if commands:
+        lines += ['', '<details><summary>Copy the input command for another job</summary>', '', *commands, '</details>']
     lines += ['', '## Run history', '', 'One row per published job, newest first. A completed request can still fail its check. '
               'Output-cap and reload conditions can differ between rows. Use a matched group for a controlled comparison. '
               'Projection rows count candidate settings. Legal jobs expose aggregate evidence by cohort.', '',
-              '| Date | Model / runtime | Mode and status | Actual workload | Completed | Checks passed | Median wall s | First visible text s | Backend decode tok/s | Evidence |',
+              f"| Date | Model / runtime | Mode and status | Actual workload | Completed | {'Task quality' if r['experiment'] in task_scores.SUPPLEMENTS else 'Checks passed'} | Median wall s | First visible text s | Backend decode tok/s | Evidence |",
               '|---|---|---|---|---:|---:|---:|---:|---:|---|']
     for v in records:
         o = v['observation']
         kind = v['class'] or ('fixture' if v['synthetic'] else v['mode'])
-        lines.append(f"| {_cell(v['date'])} | {_cell(v['model'])} · {_cell(v['harness'])} | {_cell(kind)} · {_cell(v['status'])} | "
+        lines.append(f"| {_cell(v['date'])} | {_cell(v['model'])} · {_cell(v['harness'])} | {_cell(kind)} · {status(v)} | "
                      f"{workload(v)} | {completion(v)} | {checks(v)} | {value(o['wall_s'])} | {value(o['visible_s'])} | "
                      f"{value(o['decode_tps'])} | {sources(v, base, ('Report', 'Config', 'Manifest', 'CSV', 'Raw', 'Cohorts'))} |")
     return '\n'.join(lines) + '\n'
@@ -371,7 +458,8 @@ def write_evidence(root, records, index):
             image = chart_dir / f'{slug(experiment)}-{slug(hardware)}.png'
             if fit_chart(group, image):
                 chart = Path(os.path.relpath(image, path.parent)).as_posix()
-        path.write_text(page(group, chart), encoding='utf-8', newline='\n')
+        speech = speech_evidence(group, chart_dir, path.parent) if experiment == 'transcription' else []
+        path.write_text(page(group, chart, speech), encoding='utf-8', newline='\n')
         path.with_suffix('.json').write_text(json.dumps(manifest(group), indent=2, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
         lines.append(f"| {_link('experiment', experiment, '../')} | {_link('hardware', hardware, '../')} | {len(group)} | "
                      f"{len(matched(group))} | [Results and reproduction]({path.relative_to(directory).as_posix()}) |")

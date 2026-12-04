@@ -31,6 +31,28 @@ For the newest listed job (legal-score) run this from the repository root.
 llm-eval result-inputs --input docs/results/legal-benchmark/campaign-20261118T071704Z-9ee36cc3-score-legal-benchmark-1 --job score-legal-benchmark-1-ff60ca399ae0
 ```
 
+<details><summary>Copy the input command for another job</summary>
+
+2026-11-18 · fixture · fixture
+
+```sh
+llm-eval result-inputs --input docs/results/legal-benchmark/campaign-20261118T064854Z-6746b621-retrieval-legal-benchmark-1 --job retrieval-legal-benchmark-1-5aef2f285d5d
+```
+
+2026-11-18 · llm-eval-kimi-linear-48b:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/legal-benchmark/campaign-20261118T064854Z-6746b621-generation-legal-benchmark-1 --job generation-legal-benchmark-1-727308bd9fb4
+```
+
+2026-11-18 · llm-eval-kimi-linear-48b:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/legal-benchmark/campaign-20261118T064854Z-6746b621-workflow-legal-benchmark-1 --job workflow-legal-benchmark-1-00efc50ea670
+```
+
+</details>
+
 ## Run history
 
 One row per published job, newest first. A completed request can still fail its check. Output-cap and reload conditions can differ between rows. Use a matched group for a controlled comparison. Projection rows count candidate settings. Legal jobs expose aggregate evidence by cohort.

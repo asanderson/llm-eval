@@ -103,6 +103,136 @@ For the newest listed job (ollama-clef-flash) run this from the repository root.
 llm-eval result-inputs --input docs/results/decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1 --job routing-decision-models-1-0701e943af0c
 ```
 
+<details><summary>Copy the input command for another job</summary>
+
+2026-11-24 · llm-eval-clef:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1 --job routing-decision-models-1-cff82f501cf5
+```
+
+2026-11-24 · llm-eval-d1-omni:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1 --job routing-decision-models-1-473146c3e729
+```
+
+2026-11-24 · llm-eval-d1:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1 --job routing-decision-models-1-b72471bb152f
+```
+
+2026-11-24 · llm-eval-laya:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1 --job routing-decision-models-1-8f34219dcce9
+```
+
+2026-11-24 · llm-eval-nimble-v3:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1 --job routing-decision-models-1-2cfe79fef460
+```
+
+2026-11-24 · llm-eval-nimble:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1 --job routing-decision-models-1-ac901abb4fcd
+```
+
+2026-11-24 · llm-eval-pplx-decider:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1 --job routing-decision-models-1-efcc2160debc
+```
+
+2026-11-24 · llm-eval-tev1-0.8b:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1 --job routing-decision-models-1-49a41a2986fd
+```
+
+2026-11-24 · llm-eval-tev1:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1 --job routing-decision-models-1-c6e41214da48
+```
+
+2026-11-24 · llm-eval-clef-flash:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1 --job routing-decision-models-1-0701e943af0c
+```
+
+2026-11-24 · llm-eval-clef:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1 --job routing-decision-models-1-cff82f501cf5
+```
+
+2026-11-24 · llm-eval-d1-omni:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1 --job routing-decision-models-1-473146c3e729
+```
+
+2026-11-24 · llm-eval-d1:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1 --job routing-decision-models-1-b72471bb152f
+```
+
+2026-11-24 · llm-eval-laya:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1 --job routing-decision-models-1-8f34219dcce9
+```
+
+2026-11-24 · llm-eval-nimble-v3:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1 --job routing-decision-models-1-2cfe79fef460
+```
+
+2026-11-24 · llm-eval-nimble:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1 --job routing-decision-models-1-ac901abb4fcd
+```
+
+2026-11-24 · llm-eval-pplx-decider:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1 --job routing-decision-models-1-efcc2160debc
+```
+
+2026-11-24 · llm-eval-tev1-0.8b:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1 --job routing-decision-models-1-49a41a2986fd
+```
+
+2026-11-24 · llm-eval-tev1:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1 --job routing-decision-models-1-c6e41214da48
+```
+
+2026-11-18 · llm-eval-nimble:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/llm-routing/campaign-20261118T051019Z-d72bad77-routing-llm-routing-1 --job routing-llm-routing-1-ac901abb4fcd
+```
+
+2026-11-18 · llm-eval-tev1:locked · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/llm-routing/campaign-20261118T051019Z-d72bad77-routing-llm-routing-1 --job routing-llm-routing-1-c6e41214da48
+```
+
+</details>
+
 ## Run history
 
 One row per published job, newest first. A completed request can still fail its check. Output-cap and reload conditions can differ between rows. Use a matched group for a controlled comparison. Projection rows count candidate settings. Legal jobs expose aggregate evidence by cohort.

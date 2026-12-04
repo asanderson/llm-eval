@@ -98,3 +98,32 @@ def summary_chart(records, path, title):
         fig.savefig(path, dpi=160, facecolor=SURFACE, metadata={'Software': 'llm-eval'})
         plt.close(fig)
     return [p[0] for p in panels]
+
+
+def speech_tradeoff(records, path):
+    """Plot matched audio pipelines, with a numbered key for closely spaced points."""
+    if not available():
+        return False
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    fig, (ax, key) = plt.subplots(1, 2, figsize=(10, max(3, .38 * len(records) + 1.4)),
+                                  gridspec_kw={'width_ratios': [1, 1.2]}, layout='constrained')
+    key.axis('off')
+    for i, r in enumerate(records, 1):
+        row = r['task_scores'][0]
+        wer = 100 * row['corpus']['words']['rate']
+        rtf = row['timing']['rtf']
+        ax.scatter(rtf, wer, color='#23537d')
+        ax.annotate(str(i), (rtf, wer), xytext=(4, 5), textcoords='offset points', fontsize=8)
+        key.text(.01, 1 - i / (len(records) + 1), f"{i}. {r['model']} · {r['harness']}",
+                 fontsize=8, va='center', parse_math=False)
+    ax.axvline(1, color='#646464', linestyle='--', label='Real time')
+    ax.set(xscale='log', xlabel='Real-time factor (lower is faster)', ylabel='Word-error rate (%)',
+           title='Accuracy and processing speed')
+    ax.margins(.2)
+    ax.legend(loc='best', fontsize=8)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=140, metadata={'Software': 'llm-eval'})
+    plt.close(fig)
+    return True

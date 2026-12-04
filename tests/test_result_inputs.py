@@ -60,6 +60,18 @@ class ResultInputTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'digest'):
             result_inputs(self.bundle, 'selected')
 
+    def test_audio_recipe_uses_adapter_and_top_level_schedule_only(self):
+        self.manifest['experiment_id'] = 'transcription'
+        self.job['parameters'] = {'adapter': {'kind': 'whisper', 'model_revision': 'v',
+                                  'model': {'data': '/local/private', 'sha256': 'a' * 64},
+                                  'args': ['private value']}, 'repeats': 3, 'warmups': 1}
+        self.metadata['normalization'] = 'norm-v1'
+        self.write_config()
+        self.write_rows()
+        settings = result_inputs(self.bundle, 'selected')['settings']
+        self.assertEqual(settings, {'adapter': {'kind': 'whisper', 'model_revision': 'v', 'model_sha256': 'a' * 64},
+                                    'repeats': 3, 'warmups': 1, 'normalization': 'norm-v1'})
+
     def test_legal_projection_never_uses_generic_raw_artifact(self):
         self.manifest['experiment_id'] = 'legal-benchmark'
         self.job['parameters'] = {'cohorts': ['public-cohort'], 'execution_kind': 'model-run'}

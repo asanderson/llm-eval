@@ -12,7 +12,7 @@ from pathlib import Path
 
 from llm_eval.common import digest
 from llm_eval.experiments import canonical
-from . import evidence
+from . import evidence, task_scores
 
 TOP_START, TOP_END = '<!-- results-top:start -->', '<!-- results-top:end -->'
 START, END = '<!-- results-index:start -->', '<!-- results-index:end -->'
@@ -162,6 +162,7 @@ def collect(root):
         legal_rows = _read(legal_path).get('cohorts', []) if legal_path.is_file() else []
         downloads = [name for name in ('resolved-config.json', 'manifest.json', 'summary.csv', 'raw/measurements.jsonl.gz',
                                        'legal-summary.json') if (bundle / name).is_file()]
+        scores = task_scores.read_scores(bundle, canonical(manifest['experiment_id']))
         names = _identities(manifest, resolved)
         for job in resolved.get('jobs', []):
             rows = [r for r in summary if r.get('job_id') == job['job_id']]
@@ -198,10 +199,12 @@ def collect(root):
                 'context': config.get('context_tokens'), 'protocol': config.get('protocol') or (parameters.get('router') or {}).get('kind'),
                 'backend_version': config.get('backend_version'), 'gpu': (job.get('hardware_profile') or {}).get('gpu') or {},
                 'reason': (coverage.get(job['job_id']) or {}).get('reason'), 'observation': raw.measured(),
-                'legal': raw.legal, 'legal_rows': [l for l in legal_rows if l.get('job_id') == job['job_id']],
+                'task_scores': scores[job['job_id']], 'legal': raw.legal, 'legal_rows': [l for l in legal_rows if l.get('job_id') == job['job_id']],
                 'launch': config.get('launch') or {}, 'config_sha256': job.get('config_sha256'),
                 'model_revision': (parameters.get('router') or {}).get('model_revision'),
             }
+            if record['experiment'] == 'transcription':
+                record['audio_workload'] = task_scores.audio_workload(record, raw.requests)
             controls = evidence.comparison_controls(manifest, job, raw, record)
             record['comparison'] = digest(controls) if controls else None
             record['controls'] = controls
@@ -234,7 +237,7 @@ def table(records, index_prefix, report_prefix):
             _link('date', r['date'], index_prefix), _link('experiment', r['experiment'], index_prefix),
             _link('hardware', r['hardware'], index_prefix), _link('harness', r['harness'], index_prefix),
             _link('model', r['model'], index_prefix), _cell(r['case']), _cell(r['output_cap']), status,
-            str(r['requests']), str(r['errors']), _cell(r['wall_s']), _cell(r['tokens_per_s']), _cell(r['quality']),
+            str(r['requests']), str(r['errors']), _cell(r['wall_s']), _cell(r['tokens_per_s']), _cell(task_scores.headline(r) or r['quality']),
             _cell(r['decisions']), f"[report]({report_prefix}{r['report']})"]) + ' |')
     return '\n'.join(lines)
 
@@ -347,15 +350,22 @@ def write_results_index(root):
 
     note = ('Generated from the published bundles by `llm-eval index-results`; do not edit by hand. Ranges are the '
             'lowest and highest category medians of a job. Quality and decision counts are passes over applicable checks.')
-    save(index / 'README.md', '# Results index\n\n' + note + '\n\n' + RECOMMENDED.format(link='recommended/README.md') +
+    def legend(group):
+        if any(r['experiment'] in task_scores.SUPPLEMENTS for r in group):
+            return (note.split(' Quality and decision counts')[0] +
+                    ' Task-specific quality uses the experiment scorer and its stated denominator. '
+                    'Other quality and decision counts describe applicable checks.')
+        return note
+
+    save(index / 'README.md', '# Results index\n\n' + legend(records) + '\n\n' + RECOMMENDED.format(link='recommended/README.md') +
          '\n\n## Navigate\n\n' + overview(records, '', '../') + '\n\n## All results\n\n' + table(records, '', '../') + '\n')
     for category, title in CATEGORIES:
         for value in sorted({r[category] for r in records}):
             chosen = [r for r in records if r[category] == value]
             save(index / category / (slug(value) + '.md'),
                  f"# {title}: {_cell(value)}\n\n[Results index](../README.md) · [Executive summary](../../README.md)\n\n"
-                 f"{len(chosen)} published result(s). {note}\n\n" + table(chosen, '../', '../../') + '\n')
-    from .recommend import highlights, write_evidence
+                 f"{len(chosen)} published result(s). {legend(chosen)}\n\n" + table(chosen, '../', '../../') + '\n')
+    from .recommend import experiment_guide, highlights, write_evidence
     write_evidence(root, records, index)
     readme = results / 'README.md'
     text = readme.read_text(encoding='utf-8') if readme.exists() else ''
@@ -371,6 +381,7 @@ def write_results_index(root):
     top = root / 'README.md'      # the repository README: only its marked block is generated
     if top.is_file():
         text = top.read_text(encoding='utf-8')
+        text = _fill(text, '<!-- experiment-guide:start -->', '<!-- experiment-guide:end -->', experiment_guide(records))
         if SUMMARY_START in text and SUMMARY_END in text:
             save(top, _fill(text, SUMMARY_START, SUMMARY_END, highlights(records, 'docs/results/index/', 'docs/results/')))
     return len(records)

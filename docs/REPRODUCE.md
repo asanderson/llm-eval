@@ -42,3 +42,9 @@ Empty artifact or suite lists mean the public job did not supply this evidence. 
    ```
 
 4. **Compare the evidence.** Check artifact files, task hashes, output cap, template, runtime, actual token lengths, power mode and placement evidence. For this reference, 27 checks came from nine prompts, each repeated three times. The LM Studio report inferred residency from device-wide GPU memory. A run on another OS, power mode, placement method or device is valuable as a declared variant. Follow the [submission instructions](../CONTRIBUTING.md) to contribute a confirmation, a conflicting result or a documented failure.
+
+## Reading a task-scored run
+
+On the [hardware evidence page](results/index/recommended/README.md), use the case, publication and job ID for the model of interest. Run `llm-eval result-inputs --input BUNDLE --job JOB_ID` with those values. Record the measured code revision, suite hashes and applicable settings. For audio this includes the adapter, model revision, precision, device and text normalization. For vision also record the encoder and projector identity. Empty artifact locks mean that local byte verification through `--artifact-dir` is unavailable. A named revision or adapter checksum can still support a manual check.
+
+Review the linked resolved configuration for preprocessing, backend-specific decoding options, local input bindings and setup notes. Use the scorer at the measured revision and the experiment-specific score supplement. Record any differences when exact media, licensing or missing input hashes limit reconstruction.
