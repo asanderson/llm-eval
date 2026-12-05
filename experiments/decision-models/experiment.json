@@ -18,6 +18,10 @@
     "ollama-clef-flash": "cases/ollama-clef-flash.json",
     "ollama-d1": "cases/ollama-d1.json",
     "ollama-d1-omni": "cases/ollama-d1-omni.json",
-    "ollama-laya": "cases/ollama-laya.json"
+    "ollama-laya": "cases/ollama-laya.json",
+    "ollama-d3-4b-q8-0": "cases/ollama-d3-4b-q8-0.json",
+    "ollama-d3-9b-q8-0": "cases/ollama-d3-9b-q8-0.json",
+    "ollama-kev-4b-q8-0": "cases/ollama-kev-4b-q8-0.json",
+    "ollama-kev-9b-q8-0": "cases/ollama-kev-9b-q8-0.json"
   }
 }

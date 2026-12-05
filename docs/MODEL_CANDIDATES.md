@@ -64,7 +64,7 @@ Models whose weights exceed 24 GiB of VRAM but fit in VRAM and RAM together.
 
 ## Decision models
 
-Official decision models of the Ollama library on 2026-11-23. The harness serves decision models through Ollama's SystemOne endpoint (`/v1/systemone`), and the pinned Ollama 0.40.17 meets every minimum version listed. LM Studio's catalog lists no decision model. Each runnable model has a case template in the [decision models experiment](../experiments/decision-models/README.md#decision-models-and-case-templates).
+Official decision models of the Ollama library on 2026-11-23, and `d3` and `kev`, recorded on 2026-12-05. The harness serves decision models through Ollama's SystemOne endpoint (`/v1/systemone`), and the pinned Ollama 0.40.21 meets every minimum version listed. LM Studio's catalog lists no decision model. Each runnable model has a case template in the [decision models experiment](../experiments/decision-models/README.md#decision-models-and-case-templates).
 
 | Ollama tag | Developer | Base model | Sizes | License | US model | Note |
 |---|---|---|---|---|---|---|
@@ -80,6 +80,8 @@ Official decision models of the Ollama library on 2026-11-23. The harness serves
 | `autotrust-jev` | AutoTrust | Qwen3.5-9B, Qwen3.8-27B, Qwen3.5-35B-A3B | 9B, 27B-VL, 35B | Apache 2.0 | no | Bases from the Hugging Face cards of AutoTrust's decider models. MLX on Apple silicon only (all eleven tags on 2026-11-24): not runnable on the Raider, so no template |
 | `laya` | Convai Innovations | ModernBERT-large (421M), mmBERT-base (322M multilingual) | 421M; 322M multilingual | Apache 2.0 | not recorded | Ollama 0.40.0 or later; an encoder with no text generation |
 | `strands-decider` | Strands Agents | Qwen3.5-2B-Base | 2B | Apache 2.0 | no | MLX on Apple silicon only: not runnable on the Raider, so no template |
+| `d3` | vLLM Semantic Router | Qwen3.5-4B (4B), Qwen3.5-9B (9B) | 2B, 4B, 9B, 27B | Apache 2.0 | no | Text, structured state and still images; Ollama 0.40.9 or later. Outside Apple silicon its tags select Q8_0 files. Bases from the GGUF metadata of the 4B and 9B `q8_0` tags, which have templates |
+| `kev` | Jared Palmer | Qwen3.5-4B-Base (4B), Qwen3.5-9B-Base (9B) | 0.8B, 4B, 9B, 27B | Apache 2.0 | no | Text only. The default tag (9B, NVFP4) and the `mlx` tags need the MLX runner; the 4B and 9B `q8_0` tags run with llama.cpp and have templates. Bases from their GGUF metadata; the page says that the 0.8B, 4B and 9B weights merge the publisher's adapters with Qwen3.5 bases and that 27B is its full checkpoint |
 
 Community uploads with a decision tag (for example `aminroudaki/decisio-v3` and `nsru/winit`) are not official listings and were not reviewed.
 
