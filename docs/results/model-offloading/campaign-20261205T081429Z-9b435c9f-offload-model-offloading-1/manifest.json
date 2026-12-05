@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "experiment_id": "model-offloading",
+  "experiment_run_id": "offload-model-offloading-1",
+  "publication_id": "campaign-20261205T081429Z-9b435c9f-offload-model-offloading-1",
+  "campaign_id": "matrix-glm45-air",
+  "created_utc": "2026-12-05T08:14:29.822537+00:00",
+  "code_revision": "67b4a1b981e645953478a21d94fc5eb5fd7b308b",
+  "status": "complete",
+  "synthetic": false,
+  "coverage": [
+    {
+      "job_id": "offload-model-offloading-1-c0b9eb6e4e0e",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "offload-model-offloading-1-dce5411f982c",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "offload-model-offloading-1-1bf6aee4763f",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    }
+  ],
+  "raw_records": 4128,
+  "removed_fields": [
+    "Reasoning",
+    "absolute_path_values",
+    "artifact_lock",
+    "artifact_root",
+    "backend_pid",
+    "endpoint",
+    "host",
+    "offload_dir",
+    "python"
+  ],
+  "files": {
+    "diagrams/results/model-offloading/campaign-20261205T081429Z-9b435c9f-offload-model-offloading-1/latency.png": "c137862aff02f21ffb1fad8e352ed4d70cd84e5eaf65f2f1bb3de0def76de470",
+    "docs/results/model-offloading/campaign-20261205T081429Z-9b435c9f-offload-model-offloading-1/benchmark-summary.csv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/results/model-offloading/campaign-20261205T081429Z-9b435c9f-offload-model-offloading-1/benchmark-summary.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "docs/results/model-offloading/campaign-20261205T081429Z-9b435c9f-offload-model-offloading-1/raw/measurements.jsonl.gz": "3abd65386e318f862c4b1cf6a43e5367847966dc1cf6bd404d273c0baa722ca4",
+    "docs/results/model-offloading/campaign-20261205T081429Z-9b435c9f-offload-model-offloading-1/README.md": "139431a9b4d3375a64f68161c6daad8eb8e22a5c8c636297ef11d18fa1261eb4",
+    "docs/results/model-offloading/campaign-20261205T081429Z-9b435c9f-offload-model-offloading-1/resolved-config.json": "43bf4f0af77febe00cb60573b5bd2db891a3495d6fd89c2fce70c3859ac91d8e",
+    "docs/results/model-offloading/campaign-20261205T081429Z-9b435c9f-offload-model-offloading-1/summary.csv": "918af740a3de5e0d30c68118cc0ba7a2617a2a6f376fba95a0fa981cdb087730",
+    "docs/results/model-offloading/campaign-20261205T081429Z-9b435c9f-offload-model-offloading-1/summary.json": "f48641b274fa75562bf03227d51190e6651332e1c65285e35439bd70a04ac036"
+  },
+  "report_fingerprint": "1b5e19cdeca437a6c3f780e4836e046d77cafe8cb0a34aa49ad98597c311e55c"
+}
