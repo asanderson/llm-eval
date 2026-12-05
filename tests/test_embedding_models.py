@@ -52,5 +52,65 @@ class VectorTests(unittest.TestCase):
         self.assertEqual(digest(vector), '5a675792ca8408e5fea8646bc2bd25f423f8e8668c4b3f96c7108e99386566ac')
 
 
+class MetricTests(unittest.TestCase):
+    def test_known_values_with_graded_relevance(self):
+        from llm_eval.experiments.embedding_models.metrics import query_metrics
+        relevant = {'p1': 2, 'p2': 1}
+        scores = query_metrics(['p3', 'p1', 'p9', 'p2', 'p7'], relevant)
+        self.assertAlmostEqual(scores['ndcg_at_10'], 0.643322, places=6)
+        self.assertEqual((scores['recall_at_1'], scores['recall_at_5'], scores['recall_at_10']), (0.0, 1.0, 1.0))
+        self.assertEqual((scores['reciprocal_rank_at_10'], scores['first_relevant_rank'], scores['quality_pass']), (0.5, 2, False))
+        self.assertEqual(query_metrics(['p1', 'p2', 'p3'], relevant)['ndcg_at_10'], 1.0)
+        self.assertAlmostEqual(query_metrics(['p2', 'p1', 'p3'], relevant)['ndcg_at_10'], 0.859719, places=6)
+        self.assertTrue(query_metrics(['p2', 'p8'], relevant)['quality_pass'])
+
+    def test_a_late_or_absent_hit_scores_zero_within_the_cutoff(self):
+        from llm_eval.experiments.embedding_models.metrics import query_metrics
+        late = query_metrics([f'x{i}' for i in range(10)] + ['p1'], {'p1': 1})
+        self.assertEqual((late['ndcg_at_10'], late['recall_at_10'], late['reciprocal_rank_at_10'], late['first_relevant_rank']),
+                         (0.0, 0.0, 0.0, 11))
+        absent = query_metrics(None, {'p1': 1})
+        self.assertEqual((absent['ndcg_at_10'], absent['recall_at_1'], absent['first_relevant_rank'], absent['quality_pass']),
+                         (0.0, 0.0, None, False))
+
+    def row(self, task, ndcg, *, status='ok', repetition=0, warmup=False, elapsed=0.01, top=('p1',), category='c'):
+        return {'task_id': task, 'category': category, 'status': status, 'repetition': repetition, 'warmup': warmup,
+                'elapsed_s': elapsed, 'prompt_tokens': 9, 'top_ids': list(top), 'ndcg_at_10': ndcg, 'recall_at_1': ndcg,
+                'recall_at_5': ndcg, 'recall_at_10': ndcg, 'reciprocal_rank_at_10': ndcg, 'quality_pass': ndcg == 1.0}
+
+    def test_first_measured_repetition_decides_quality_and_failures_stay_in_the_denominator(self):
+        from llm_eval.experiments.embedding_models.metrics import aggregate
+        planned = [{'task_id': t, 'category': 'c'} for t in ('a', 'b', 'c', 'd')]
+        rows = [self.row('a', 1.0), self.row('a', 1.0, repetition=1, elapsed=0.03, top=('p2',)),
+                self.row('b', 0.0, status='error', elapsed=None), self.row('b', 1.0, repetition=1, elapsed=0.02),
+                self.row('c', 0.5), self.row('c', 0.5, repetition=1, elapsed=0.04),
+                self.row('a', 0.0, warmup=True, elapsed=9.0)]
+        result = aggregate(rows, planned, repeats=2)
+        self.assertEqual((result['planned_queries'], result['scored_queries'], result['failed_queries'], result['missing_queries']),
+                         (4, 2, 1, 1))
+        self.assertEqual((result['ndcg_at_10'], result['top1_rate']), (0.375, 0.25))
+        self.assertEqual((result['planned_requests'], result['successful_requests']), (8, 5))
+        self.assertEqual(result['query_latency']['requests'], 5)
+        self.assertAlmostEqual(result['query_latency']['p50_s'], 0.02)
+        self.assertEqual(result['ranking_stability'], {'queries_repeated': 2, 'queries_with_changed_top10': 1})
+
+    def test_indexing_throughput_uses_completed_measured_passes_only(self):
+        from llm_eval.experiments.embedding_models.metrics import indexing_summary
+
+        def batch(seconds, tokens=100):
+            return {'texts': 10, 'elapsed_s': seconds, 'prompt_tokens': tokens, 'backend_load_s': None, 'backend_total_s': None}
+        passes = [{'warmup': True, 'repetition': 0, 'status': 'ok', 'passages': 20, 'batches': [batch(3.0), batch(1.0)]},
+                  {'warmup': False, 'repetition': 0, 'status': 'ok', 'passages': 20, 'batches': [batch(0.5), batch(0.5)]},
+                  {'warmup': False, 'repetition': 1, 'status': 'error', 'passages': 20, 'batches': [batch(0.5)]}]
+        result = indexing_summary(passes)
+        self.assertEqual((result['measured_passes'], result['completed_passes'], result['passages_per_pass']), (2, 1, 20))
+        self.assertEqual((result['passages_per_s'], result['tokens_per_s'], result['tokens_per_passage']), (20.0, 200.0, 10.0))
+        self.assertEqual((result['batch_p50_s'], result['pass_median_s']), (0.5, 1.0))
+        self.assertEqual(result['first_pass_slowdown'], 2.0)
+        untimed = indexing_summary([{'warmup': False, 'repetition': 0, 'status': 'ok', 'passages': 10,
+                                     'batches': [{'texts': 10, 'elapsed_s': None, 'prompt_tokens': None}]}])
+        self.assertEqual((untimed['completed_passes'], untimed['passages_per_s'], untimed['tokens_per_s']), (1, None, None))
+
+
 if __name__ == '__main__':
     unittest.main()
