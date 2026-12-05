@@ -1,0 +1,10 @@
+{
+  "id": "embedding-models",
+  "version": 1,
+  "modes": [
+    "retrieval"
+  ],
+  "cases": {
+    "fixture": "cases/fixture.json"
+  }
+}

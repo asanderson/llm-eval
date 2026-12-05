@@ -349,5 +349,224 @@ class ClientTests(unittest.TestCase):
                 embed(self.config(server, 'openai'), ['one', 'two'], self.SETTINGS)
 
 
+def fixture_job():
+    from llm_eval.orchestration.planner import compile_campaign
+    return compile_campaign(ROOT / 'campaigns/embedding-models-smoke.json', ROOT)['jobs'][0]
+
+
+def rows_of(directory):
+    return [json.loads(line) for line in (Path(directory) / 'requests.jsonl').read_text(encoding='utf-8').splitlines()]
+
+
+class RunnerTests(unittest.TestCase):
+    def test_fixture_run_writes_every_attempt_without_invented_measurements(self):
+        from llm_eval.experiments.embedding_models import execute
+        from llm_eval.experiments.embedding_models.metrics import aggregate
+        job = fixture_job()
+        self.assertEqual(sorted(Path(f['path']).name for f in job['input_files']),
+                         ['corpus.jsonl', 'original-v1.json', 'queries.jsonl'])
+        with tempfile.TemporaryDirectory() as directory:
+            result = execute(job, Path(directory), ROOT)
+            rows, metadata = rows_of(directory), read_json(Path(directory) / 'metadata.json')
+            self.assertEqual(read_json(Path(directory) / 'telemetry.json'), [])
+        self.assertEqual(result, {'status': 'succeeded', 'requests': 72, 'failed_requests': 0, 'synthetic': True})
+        self.assertEqual((len(rows), sum(r['warmup'] for r in rows)), (72, 24))
+        self.assertTrue(all(r['synthetic'] and r['elapsed_s'] is None and r['prompt_tokens'] is None for r in rows))
+        self.assertTrue(all(r['token_count_source'] == 'not_measured' and len(r['top_ids']) == 10 for r in rows))
+        self.assertEqual([(p['warmup'], p['repetition'], p['status'], len(p['batches'])) for p in metadata['indexing']],
+                         [(True, 0, 'ok', 3), (False, 0, 'ok', 3), (False, 1, 'ok', 3)])
+        self.assertEqual((metadata['vector_checks']['vectors'], metadata['host'], metadata['telemetry']), (216, None, None))
+        self.assertEqual(metadata['inputs'], {'max_input_chars': None, 'longest_passage_chars': 194, 'longest_query_chars': 80,
+                                              'passages_cut': 0, 'queries_cut': 0})
+        self.assertEqual(metadata['input_probe'], {'input_chars': 194, 'first_request_s': None, 'backend_load_s': None,
+                                                   'reported_model': None, 'appended': 'changed', 'prepended': 'changed'})
+        summary = aggregate(rows, metadata['planned_tasks'], 2)
+        self.assertAlmostEqual(summary['ndcg_at_10'], 0.700481, places=6)
+        self.assertEqual((summary['scored_queries'], summary['top1_rate']), (24, 0.625))
+        self.assertEqual(summary['ranking_stability'], {'queries_repeated': 24, 'queries_with_changed_top10': 0})
+        first = next(r for r in rows if r['task_id'] == 'q01' and not r['warmup'])
+        self.assertEqual((first['top_ids'][0], first['quality_pass'], first['relevant_passages']), ('kiln-error-codes', True, 1))
+
+    def test_gold_judgments_never_reach_the_embedder(self):
+        from llm_eval.experiments.embedding_models import execute
+        from llm_eval.experiments.embedding_models.client import fixture_embed
+        seen = []
+
+        def spy(texts, settings):
+            seen.extend(texts)
+            return fixture_embed(texts, settings)
+        with tempfile.TemporaryDirectory() as directory, \
+                patch('llm_eval.experiments.embedding_models.client.fixture_embed', side_effect=spy):
+            execute(fixture_job(), Path(directory), ROOT)
+        self.assertEqual(len(seen), 3 + 3 * (48 + 24))          # three probe inputs, then three passes
+        self.assertFalse(any('relevant' in text or 'kiln-error-codes' in text for text in seen))
+
+    def test_a_failed_index_pass_fails_its_queries_and_keeps_the_denominator(self):
+        from llm_eval.experiments.embedding_models import execute
+        from llm_eval.experiments.embedding_models.client import fixture_embed
+        from llm_eval.experiments.embedding_models.metrics import aggregate
+        calls = []
+
+        def flaky(texts, settings):
+            calls.append(len(texts))
+            if len(calls) == 7:           # 3 probe calls, 3 passage batches, then the first query of the warmup pass
+                raise ValueError('fixture query')
+            if len(calls) == 32:          # 3 probe calls, 27 warmup calls, then the second passage batch of repetition 0
+                raise TimeoutError('fixture')
+            return fixture_embed(texts, settings)
+        with tempfile.TemporaryDirectory() as directory, redirect_stderr(io.StringIO()) as log, \
+                patch('llm_eval.experiments.embedding_models.client.fixture_embed', side_effect=flaky):
+            result = execute(fixture_job(), Path(directory), ROOT)
+            rows, metadata = rows_of(directory), read_json(Path(directory) / 'metadata.json')
+        # A campaign keeps only the type of an error. Standard error, which it keeps in worker.log, names each
+        # failed batch and query once; the queries that fail only because their pass has no index add nothing.
+        self.assertIn('Pass 1 of 3, query id q01: ValueError: fixture query\n', log.getvalue())
+        self.assertIn('Pass 2 of 3, passages 17 to 32 of 48: TimeoutError: fixture\n', log.getvalue())
+        self.assertNotIn('IndexUnavailable', log.getvalue())
+        self.assertEqual((result['status'], result['failed_requests']), ('failed', 25))
+        broken = [r for r in rows if not r['warmup'] and r['repetition'] == 0]
+        self.assertTrue(all(r['status'] == 'error' and r['error_type'] == 'IndexUnavailable' and r['ndcg_at_10'] == 0 for r in broken))
+        self.assertEqual([(p['status'], p.get('error_type')) for p in metadata['indexing']],
+                         [('ok', None), ('error', 'TimeoutError'), ('ok', None)])
+        summary = aggregate(rows, metadata['planned_tasks'], 2)
+        self.assertEqual((summary['scored_queries'], summary['failed_queries'], summary['ndcg_at_10']), (0, 24, 0.0))
+        self.assertEqual(summary['successful_requests'], 24)
+
+    def test_measured_run_over_both_protocols_records_timing_tokens_and_norms(self):
+        from llm_eval.experiments.embedding_models import execute
+        for protocol, platform, path in (('ollama', 'ollama', '/api/embed'), ('openai', 'lmstudio', '/v1/embeddings')):
+            with self.subTest(protocol=protocol), serving(stub_reply) as server, tempfile.TemporaryDirectory() as directory:
+                case = measured_case(f'http://127.0.0.1:{server.server_address[1]}{path}', protocol, platform)
+                job = {'experiment_id': 'embedding-models', 'mode': 'retrieval', 'parameters': case}
+                with patch('llm_eval.experiments.embedding_models.runtime.host_snapshot', return_value={'system': 'test'}):
+                    result = execute(job, Path(directory), ROOT)
+                rows, metadata = rows_of(directory), read_json(Path(directory) / 'metadata.json')
+                payloads = [payload for _, payload in server.requests]
+                self.assertEqual(result['status'], 'succeeded')
+                self.assertEqual(len(payloads), 3 + 3 * (3 + 24))
+                self.assertEqual([len(p['input']) for p in payloads[:7]], [1, 1, 1, 20, 20, 8, 1])
+                self.assertTrue(payloads[3]['input'][0].startswith('passage: On weekdays the Brindle Point ferry'))
+                self.assertEqual(payloads[6]['input'], ['query: What does error code E4 on the kiln controller mean?'])
+                probe = metadata['input_probe']
+                self.assertEqual((probe['input_chars'], probe['appended'], probe['prepended']), (203, 'changed', 'changed'))
+                self.assertGreater(probe['first_request_s'], 0)
+                self.assertTrue(all(r['status'] == 'ok' and r['elapsed_s'] > 0 and r['vector_norm'] > 0 for r in rows))
+                counted = protocol == 'ollama'
+                self.assertTrue(all((r['prompt_tokens'] is not None) == counted for r in rows))
+                self.assertEqual({r['token_count_source'] for r in rows}, {'backend_usage' if counted else 'unavailable'})
+                self.assertEqual(metadata['vector_checks']['vectors'], 3 * (48 + 24))
+                self.assertGreater(metadata['vector_checks']['norm_max'], metadata['vector_checks']['norm_min'])
+                self.assertEqual(metadata['indexing'][0]['batches'][0]['backend_load_s'], 2.0 if counted else None)
+                self.assertEqual((probe['backend_load_s'], probe['reported_model']),
+                                 (2.0, 'tiny-embed:q8') if counted else (None, None))
+                self.assertIsInstance(read_json(Path(directory) / 'telemetry.json'), list)
+
+    def run_against(self, reply, directory, **embedding):
+        from llm_eval.experiments.embedding_models import execute
+        with serving(reply) as server:
+            case = measured_case(f'http://127.0.0.1:{server.server_address[1]}/api/embed', **embedding)
+            job = {'experiment_id': 'embedding-models', 'mode': 'retrieval', 'parameters': case}
+            with patch('llm_eval.experiments.embedding_models.runtime.host_snapshot', return_value={'system': 'test'}), \
+                    redirect_stderr(io.StringIO()) as log:
+                try:
+                    outcome = execute(job, Path(directory), ROOT)
+                except Exception as exc:
+                    outcome = exc
+            if isinstance(outcome, Exception):      # a campaign keeps only the type; worker.log keeps standard error
+                self.assertIn(f'{type(outcome).__name__}: {outcome}\n', log.getvalue())
+            return outcome, server.requests
+
+    def test_a_server_that_drops_input_silently_fails_before_measuring(self):
+        from llm_eval.experiments.embedding_models.runtime import InputsTruncated
+
+        def keeps_the_first_80_characters(path, payload):
+            return stub_reply(path, {**payload, 'input': [text[:80] for text in payload['input']]})
+
+        def keeps_the_last_80_characters(path, payload):
+            return stub_reply(path, {**payload, 'input': [text[-80:] for text in payload['input']]})
+        for reply, where in ((keeps_the_first_80_characters, 'after'), (keeps_the_last_80_characters, 'before')):
+            with self.subTest(reply=reply.__name__), tempfile.TemporaryDirectory() as directory:
+                outcome, requests = self.run_against(reply, directory)
+                self.assertIsInstance(outcome, InputsTruncated)
+                self.assertIn(f'text was added {where} it', str(outcome))
+                self.assertEqual((len(requests), list(Path(directory).iterdir())), (3, []))
+        with tempfile.TemporaryDirectory() as directory:      # the cap makes every input fit, and says what it cut
+            outcome, requests = self.run_against(keeps_the_first_80_characters, directory, max_input_chars=60)
+            metadata = read_json(Path(directory) / 'metadata.json')
+        self.assertEqual(outcome['status'], 'succeeded')
+        self.assertEqual(max(len(text) for _, payload in requests[3:] for text in payload['input']), len('passage: ') + 60)
+        self.assertEqual(metadata['inputs'], {'max_input_chars': 60, 'longest_passage_chars': 194, 'longest_query_chars': 80,
+                                              'passages_cut': 48, 'queries_cut': 5})
+        self.assertEqual((metadata['input_probe']['input_chars'], metadata['embedding']['max_input_chars']), (69, 60))
+
+    def test_a_server_that_answers_as_another_model_fails_before_measuring(self):
+        from llm_eval.experiments.embedding_models.runtime import WrongModel
+
+        def answers_as_another_model(path, payload):
+            status, reply = stub_reply(path, payload)
+            return status, {**reply, 'model': 'another-embedder'}
+        with tempfile.TemporaryDirectory() as directory:
+            outcome, requests = self.run_against(answers_as_another_model, directory)
+            self.assertIsInstance(outcome, WrongModel)
+            self.assertIn("'another-embedder'", str(outcome))
+            self.assertEqual((len(requests), list(Path(directory).iterdir())), (3, []))
+
+    def test_a_server_that_does_not_embed_the_longest_input_fails_with_the_cause(self):
+        from llm_eval.experiments.embedding_models.runtime import FirstRequestFailed
+
+        def refuses_everything(path, payload):
+            return 400, {'error': 'the input length exceeds the context length'}
+
+        def answers_with_an_empty_vector(path, payload):
+            return 200, {'model': payload['model'], 'embeddings': [[] for _ in payload['input']]}
+        for reply, cause in ((refuses_everything, 'RuntimeError: Backend HTTP status 400'),
+                             (answers_with_an_empty_vector, 'ValueError: Returned vector length differs')):
+            with self.subTest(reply=reply.__name__), tempfile.TemporaryDirectory() as directory:
+                outcome, requests = self.run_against(reply, directory)
+                self.assertIsInstance(outcome, FirstRequestFailed)
+                self.assertIn('(203 characters): ' + cause, str(outcome))
+                self.assertIn('embedding.max_input_chars', str(outcome))
+                self.assertNotIn('exceeds the context length', str(outcome))      # the server's own text is not copied
+                self.assertEqual((len(requests), list(Path(directory).iterdir())), (1, []))
+
+    def test_a_server_that_refuses_longer_input_passes_the_probe(self):
+        def refuses_more_than_the_longest_passage(path, payload):
+            if any(len(text) > len('passage: ') + 194 for text in payload['input']):
+                return 400, {'error': 'the input length exceeds the context length'}
+            return stub_reply(path, payload)
+        with tempfile.TemporaryDirectory() as directory:
+            outcome, requests = self.run_against(refuses_more_than_the_longest_passage, directory)
+            probe = read_json(Path(directory) / 'metadata.json')['input_probe']
+        self.assertEqual((outcome['status'], outcome['failed_requests']), ('succeeded', 0))
+        self.assertEqual((probe['appended'], probe['prepended']), ('refused', 'refused'))
+
+    def test_a_query_never_retrieves_the_passage_with_its_own_id_when_the_suite_says_so(self):
+        from llm_eval.experiments.embedding_models import execute
+        passages = [{'id': 'a1', 'text': 'Night ferries should stay because shift workers need them.'},
+                    {'id': 'a2', 'text': 'Night ferries should end because they run nearly empty.'},
+                    {'id': 'a3', 'text': 'The bakery opens before sunrise on market days.'}]
+        queries = [{'id': 'a1', 'category': 'counter', 'text': passages[0]['text'], 'relevant': {'a2': 1}}]
+        for flag, first in ((True, 'a2'), (False, 'a1')):
+            with self.subTest(ignore_identical_ids=flag), tempfile.TemporaryDirectory() as directory:
+                path = write_suite(Path(directory), passages, queries, **({'ignore_identical_ids': True} if flag else {}))
+                case = {'identity': {'harness': 'fixture', 'model': 'hashed-words-v1'}, 'suite': str(path), 'synthetic': True,
+                        'repeats': 1, 'warmups': 0}
+                execute({'experiment_id': 'embedding-models', 'mode': 'retrieval', 'parameters': case},
+                        Path(directory) / 'run', ROOT)
+                row = rows_of(Path(directory) / 'run')[0]
+                self.assertEqual((row['top_ids'][0], len(row['top_ids']), row['quality_pass']), (first, 2 if flag else 3, flag))
+                self.assertEqual(read_json(Path(directory) / 'run/metadata.json')['suite']['ignore_identical_ids'], flag)
+
+    def test_unresolved_pins_are_refused_before_any_request(self):
+        from llm_eval.experiments.embedding_models import execute
+        with serving(stub_reply) as server, tempfile.TemporaryDirectory() as directory:
+            case = measured_case(f'http://127.0.0.1:{server.server_address[1]}/api/embed')
+            case['config']['model_revision'] = 'REPLACE_WITH_IMMUTABLE_REVISION'
+            with self.assertRaisesRegex(ValueError, 'placeholders'), redirect_stderr(io.StringIO()) as log:
+                execute({'experiment_id': 'embedding-models', 'mode': 'retrieval', 'parameters': case}, Path(directory), ROOT)
+            self.assertEqual(server.requests, [])
+            self.assertIn('ValueError: Replace example provenance placeholders before model evaluation\n', log.getvalue())
+
+
 if __name__ == '__main__':
     unittest.main()
