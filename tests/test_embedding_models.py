@@ -568,5 +568,101 @@ class RunnerTests(unittest.TestCase):
             self.assertIn('ValueError: Replace example provenance placeholders before model evaluation\n', log.getvalue())
 
 
+class ReportTests(unittest.TestCase):
+    def test_fixture_campaign_exports_the_supplement_and_a_stable_bundle(self):
+        from llm_eval.experiments.embedding_models import execute
+        from llm_eval.orchestration.planner import compile_campaign
+        from llm_eval.orchestration.scheduler import initialize
+        from llm_eval.reporting.experiment import build_report
+        from llm_eval.reporting.publish import validate_bundle
+        plan = compile_campaign(ROOT / 'campaigns/embedding-models-smoke.json', ROOT)
+        self.assertEqual([(j['mode'], j['status']) for j in plan['jobs']], [('retrieval', 'planned')])
+        with tempfile.TemporaryDirectory() as directory:
+            campaign = initialize(plan, directory)
+            state = read_json(campaign / 'campaign.json')
+            job = plan['jobs'][0]
+            relative = f"experiments/{job['experiment_run_id']}/jobs/{job['job_id']}/attempt-fixture"
+            attempt = campaign / relative
+            attempt.mkdir(parents=True)
+            result = execute(job, attempt, ROOT)
+            write_json(attempt / 'job.json', job)
+            write_json(attempt / 'result.json', result)
+            state['jobs'][job['job_id']] = {'status': 'succeeded', 'attempts': [
+                {'attempt_id': 'attempt-fixture', 'output': relative, 'status': 'succeeded'}]}
+            write_json(campaign / 'campaign.json', state)
+            report = build_report(campaign / 'experiments' / job['experiment_run_id'])
+            spec, manifest, _ = validate_bundle(report)
+            destination = report / 'bundle' / spec['report_path']
+            supplement = read_json(destination / 'embedding-models-summary.json')
+            whole = next(j for j in supplement['jobs'] if j['category'] is None)
+            self.assertEqual((supplement['benchmark'], supplement['quality_repetition'], len(supplement['jobs'])),
+                             ('embedding-retrieval-v1', 0, 7))
+            self.assertAlmostEqual(whole['ndcg_at_10'], 0.700481, places=6)
+            self.assertEqual((whole['planned_queries'], whole['query_latency']['requests'], whole['indexing']['passages_per_s']),
+                             (24, 0, None))
+            self.assertEqual((whole['suite']['passages'], whole['vectors']['dimensions'], whole['published']), (48, 256, None))
+            self.assertEqual((whole['inputs']['passages_cut'], whole['input_probe']['appended']), (0, 'changed'))
+            paraphrase = next(j for j in supplement['jobs'] if j['category'] == 'paraphrase')
+            self.assertEqual((paraphrase['planned_queries'], paraphrase['top1_rate']), (4, 0.25))
+            self.assertNotIn('indexing', paraphrase)
+            self.assertTrue(manifest['synthetic'])
+            text = (destination / 'README.md').read_text(encoding='utf-8')
+            self.assertIn('embedding-models-summary.json', text)
+            self.assertIn('| all categories | 24 / 24 | 0.7005 |', text)
+            self.assertIn('| none | 0 | 0 | 194 | changed / changed | unavailable | unavailable |', text)
+            raw = gzip.decompress((destination / 'raw/measurements.jsonl.gz').read_bytes()).decode()
+            self.assertNotIn('Brindle Point', raw)
+            self.assertIn('kiln-error-codes', raw)
+            fingerprint = manifest['report_fingerprint']
+            build_report(campaign / 'experiments' / job['experiment_run_id'])
+            self.assertEqual(validate_bundle(report)[1]['report_fingerprint'], fingerprint)
+
+    def test_published_score_is_compared_and_older_attempts_are_ignored(self):
+        from llm_eval.experiments.embedding_models import report_supplement
+        from llm_eval.experiments.embedding_models.runtime import BENCHMARK
+        row = {'task_id': 'q', 'category': 'lexical', 'benchmark': BENCHMARK, 'status': 'ok', 'warmup': False, 'repetition': 0,
+               'elapsed_s': 0.004, 'prompt_tokens': 7, 'top_ids': ['p'], 'ndcg_at_10': 0.5, 'recall_at_1': 0.0, 'recall_at_5': 1.0,
+               'recall_at_10': 1.0, 'reciprocal_rank_at_10': 0.5, 'quality_pass': False}
+        info = {'benchmark': BENCHMARK, 'synthetic': False, 'measurement': {'repeats': 1},
+                'planned_tasks': [{'task_id': 'q', 'category': 'lexical'}], 'published': {'ndcg_at_10': 0.75, 'citation': 'model card'},
+                'inputs': {'max_input_chars': 1200, 'passages_cut': 3, 'queries_cut': 0},
+                'input_probe': {'input_chars': 1209, 'appended': 'refused', 'prepended': 'changed', 'first_request_s': 2.5,
+                                'backend_load_s': 2.25, 'reported_model': 'tiny-embed:q8'},
+                'indexing': [{'warmup': False, 'repetition': 0, 'status': 'ok', 'passages': 4,
+                              'batches': [{'texts': 4, 'elapsed_s': 0.5, 'prompt_tokens': 100}]}]}
+        records = [{'job_id': 'j', 'record_type': 'request', 'latest_attempt': True, 'data': row},
+                   {'job_id': 'j', 'record_type': 'request', 'latest_attempt': False, 'data': {**row, 'ndcg_at_10': 1.0}},
+                   {'job_id': 'j', 'record_type': 'metadata', 'latest_attempt': True, 'source_file': 'metadata.json', 'data': info},
+                   {'job_id': 'j', 'record_type': 'metadata', 'latest_attempt': True, 'source_file': 'job.json', 'data': {}}]
+        value, markdown = report_supplement(records)
+        whole = value['jobs'][0]
+        self.assertEqual((whole['ndcg_at_10'], whole['ndcg_at_10_minus_published'], whole['indexing']['passages_per_s']), (0.5, -0.25, 8.0))
+        self.assertIn('| j | all categories | 1 / 1 | 0.5 | 0 / 1 / 1 | 0.5 | 4 / 4 | 8 | 200 |', markdown)
+        self.assertIn('| j | 1200 | 3 | 0 | 1209 | refused / changed | 2.5 | tiny-embed:q8 |', markdown)
+        self.assertEqual(whole['input_probe']['backend_load_s'], 2.25)
+        bare = [dict(r, data={k: v for k, v in r['data'].items() if k not in ('inputs', 'input_probe')}) for r in records]
+        self.assertIn('| j | none | unavailable | unavailable | unavailable | unavailable / unavailable | unavailable | unavailable |',
+                      report_supplement(bare)[1])
+        self.assertEqual(report_supplement([r for r in records if r['record_type'] == 'request']), (None, ''))
+        named = {**info, 'input_probe': {**info['input_probe'], 'reported_model': 'odd | name\n## heading'}}
+        odd = [dict(r, data=named) if r.get('source_file') == 'metadata.json' else r for r in records]
+        self.assertIn('| 2.5 | odd \\| name ## heading |', report_supplement(odd)[1])      # one table cell, whatever the server says
+
+    def test_results_index_reads_the_job_total_and_names_the_experiment(self):
+        from llm_eval.orchestration.quickstart import PRESETS
+        from llm_eval.reporting import recommend, task_scores
+        row = {'job_id': 'j', 'category': None, 'ndcg_at_10': 0.7742, 'planned_queries': 300, 'recall_at_10': 0.9,
+               'indexing': {'passages_per_s': 412.6}}
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / 'embedding-models-summary.json').write_text(
+                json.dumps({'jobs': [row, {**row, 'category': 'lexical'}]}), encoding='utf-8')
+            self.assertEqual(task_scores.read_scores(Path(directory), 'embedding-models')['j'], [row])
+        self.assertEqual(task_scores.describe('embedding-models', row),
+                         'nDCG@10 77.42% on 300 queries, recall@10 90.00%, 413 passages/s indexed')
+        self.assertIn('indexing speed unavailable', task_scores.describe('embedding-models', {}))
+        self.assertEqual(recommend.EXPERIMENTS['embedding-models'][0], 'Embedding models')
+        self.assertEqual(PRESETS['embedding-models'], 'campaigns/embedding-models-smoke.json')
+
+
 if __name__ == '__main__':
     unittest.main()

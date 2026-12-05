@@ -9,6 +9,7 @@ SUPPLEMENTS = {
     'summarization': 'jobs',
     'categorization': None,
     'visual-analysis': None,
+    'embedding-models': 'jobs',
 }
 
 
@@ -50,6 +51,11 @@ def describe(experiment, row):
         metric = 'exact set' if row.get('classification_mode') == 'multi-label' else 'correct label'
         return (f"{metric} {percent(row.get('accuracy'))} on {count(row.get('unique_tasks'))} tasks, "
                 f"macro-F1 {percent(row.get('macro_f1'))}, accepted {percent(row.get('accepted_share'))}")
+    if experiment == 'embedding-models':
+        speed = (row.get('indexing') or {}).get('passages_per_s')
+        rate = f'{speed:.3g} passages/s indexed' if number(speed) else 'indexing speed unavailable'
+        return (f"nDCG@10 {percent(row.get('ndcg_at_10'))} on {count(row.get('planned_queries'))} queries, "
+                f"recall@10 {percent(row.get('recall_at_10'))}, {rate}")
     return (f"exact task {percent(row.get('task_accuracy'))} on {count(row.get('unique_tasks'))} tasks, "
             f"valid format {percent(row.get('format_valid_rate'))}")
 

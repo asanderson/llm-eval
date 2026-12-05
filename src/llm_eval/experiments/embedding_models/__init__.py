@@ -1,4 +1,5 @@
 """Retrieval quality and speed of local embedding models behind Ollama or OpenAI-compatible servers."""
+from .reporting import report_supplement
 from .runtime import execute
 from .settings import validate_settings
 from .workload import load_suite
