@@ -112,5 +112,73 @@ class MetricTests(unittest.TestCase):
         self.assertEqual((untimed['completed_passes'], untimed['passages_per_s'], untimed['tokens_per_s']), (1, None, None))
 
 
+def write_suite(base, passages, queries, **suite):
+    (base / 'corpus.jsonl').write_bytes(''.join(json.dumps(p) + '\n' for p in passages).encode())
+    (base / 'queries.jsonl').write_bytes(''.join(json.dumps(q) + '\n' for q in queries).encode())
+    value = {'schema_version': 1, 'id': 'tiny', 'origin': 'test', 'license': 'CC0-1.0',
+             'corpus': {'file': 'corpus.jsonl', 'sha256': sha256_file(base / 'corpus.jsonl')},
+             'queries': {'file': 'queries.jsonl', 'sha256': sha256_file(base / 'queries.jsonl')}, **suite}
+    write_json(base / 'suite.json', value)
+    return base / 'suite.json'
+
+
+class SuiteTests(unittest.TestCase):
+    def test_bundled_suite_is_frozen_and_balanced(self):
+        from llm_eval.experiments.embedding_models.workload import load_suite
+        suite = load_suite(SUITE)
+        self.assertEqual((len(suite['passages']), len(suite['queries'])), (48, 24))
+        categories = [query['category'] for query in suite['queries']]
+        self.assertEqual({c: categories.count(c) for c in set(categories)},
+                         dict.fromkeys(('lexical', 'paraphrase', 'hard-negative', 'numeric-detail', 'negation', 'multi-relevant'), 4))
+        self.assertEqual(suite['sha256']['corpus'], sha256_file(SUITE.parent / 'original-v1/corpus.jsonl'))
+        self.assertEqual(sorted(Path(p).name for p in suite['files']), ['corpus.jsonl', 'queries.jsonl'])
+        self.assertNotIn(b'\r', (SUITE.parent / 'original-v1/corpus.jsonl').read_bytes())
+
+    def test_titles_join_text_and_every_judgment_is_checked(self):
+        from llm_eval.experiments.embedding_models.workload import load_suite
+        passages = [{'id': 'MED-1', 'title': 'Ferry', 'text': 'It leaves at nine.'}, {'id': 'p2', 'text': 'A bakery.'}]
+        queries = [{'id': 'PLAIN-7', 'category': 'lexical', 'text': 'When does it leave?', 'relevant': {'MED-1': 2}}]
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            suite = load_suite(write_suite(base, passages, queries))
+            self.assertEqual([p['input'] for p in suite['passages']], ['Ferry It leaves at nine.', 'A bakery.'])
+            self.assertEqual(suite['queries'][0]['relevant'], {'MED-1': 2})
+            self.assertIs(suite['ignore_identical_ids'], False)
+            self.assertIs(load_suite(write_suite(base, passages, queries, ignore_identical_ids=True))['ignore_identical_ids'], True)
+            with self.assertRaises(ValueError):
+                load_suite(write_suite(base, passages, queries, ignore_identical_ids='yes'))
+            for change in ('duplicate-passage', 'unknown-relevant', 'zero-grade', 'no-relevant', 'empty-text', 'one-passage',
+                           'bad-id', 'duplicate-key', 'duplicate-query', 'extra-field'):
+                p, q = deepcopy(passages), deepcopy(queries)
+                if change == 'duplicate-passage': p.append(deepcopy(p[0]))
+                if change == 'unknown-relevant': q[0]['relevant'] = {'p9': 1}
+                if change == 'zero-grade': q[0]['relevant'] = {'MED-1': 0}
+                if change == 'no-relevant': q[0]['relevant'] = {}
+                if change == 'empty-text': p[1]['text'] = '  '
+                if change == 'one-passage': p.pop()
+                if change == 'bad-id': p[1]['id'] = 'has space'
+                if change == 'duplicate-query': q.append(deepcopy(q[0]))
+                if change == 'extra-field': q[0]['answer'] = 'nine'
+                path = write_suite(base, p, q)
+                if change == 'duplicate-key':
+                    (base / 'corpus.jsonl').write_bytes(b'{"id":"a","id":"b","text":"x"}\n{"id":"c","text":"y"}\n')
+                    path = self.write_hashes(base)
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    load_suite(path)
+            path = write_suite(base, passages, queries)
+            (base / 'corpus.jsonl').write_bytes(b'{"id":"MED-1","text":"changed"}\n{"id":"p2","text":"A bakery."}\n')
+            with self.assertRaisesRegex(ValueError, 'SHA256'):
+                load_suite(path)
+            for name in ('../corpus.jsonl', str(base / 'corpus.jsonl'), 'sub\\corpus.jsonl'):
+                with self.subTest(name=name), self.assertRaises(ValueError):
+                    load_suite(write_suite(base, passages, queries, corpus={'file': name, 'sha256': 'a' * 64}))
+
+    def write_hashes(self, base):
+        suite = read_json(base / 'suite.json')
+        suite['corpus']['sha256'] = sha256_file(base / 'corpus.jsonl')
+        write_json(base / 'suite.json', suite)
+        return base / 'suite.json'
+
+
 if __name__ == '__main__':
     unittest.main()
