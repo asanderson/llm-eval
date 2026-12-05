@@ -87,6 +87,29 @@ Community uploads with a decision tag (for example `aminroudaki/decisio-v3` and 
 
 The legal models experiment serves its roles with models from the same catalog; its published runs use `kimi-linear-48b` (Moonshot AI), which is not a US model. US models that the offload and hardware-fit runs measured or that this review found (Nemotron 3 Nano 30B, the Gemma 4 models, gpt-oss-20b, Inkling 2 Mini, Muse Glimmer 30B) are the candidates for a US-only legal run.
 
+## Embedding models
+
+Review of 2026-12-04 for the [embedding models experiment](../experiments/embedding-models/README.md): text embedding models with open weights and a GGUF file. Nothing in this table has been measured for publication. A size is the size of the file that Hugging Face or the Ollama library lists. The first five rows have an [example case](../experiments/embedding-models/README.md#local-model-campaigns) and an entry in [`catalog/model-origins.json`](../catalog/model-origins.json).
+
+| Model | Developer | Base model | Parameters | Dimensions | Context (tokens) | GGUF file and size | License | US model | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| [EmbeddingGemma 2](https://huggingface.co/google/embeddinggemma-2) | Google | Gemma 4 architecture | 270M (text path) | 768 | 8,192 | [ggml-org](https://huggingface.co/ggml-org/embeddinggemma-2-GGUF) Q8_0, 0.310 GB | Apache 2.0 | yes | Ollama tag `embeddinggemma-2:270m-q8_0-text`. Its card says to run it in bfloat16 or float32, never float16. Architecture `gemma-embedding2`: support in KoboldCpp 1.125.1 and LM Studio 0.4.29 is unverified |
+| [nomic-embed-text v1.5](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5) | Nomic AI | none listed | 137M | 768 | 2,048 in the GGUF (8,192 on the card) | [official](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF) Q8_0, 0.146 GB | Apache 2.0 | yes | Example case on all three servers: the oldest and best supported encoder here |
+| [Granite Embedding 311M multilingual R2](https://huggingface.co/ibm-granite/granite-embedding-311m-multilingual-r2) | IBM | none named; ModernBERT architecture | 312M | 768 | 32,768 | [community](https://huggingface.co/mykor/granite-embedding-311m-multilingual-r2-GGUF) Q8_0, 0.347 GB | Apache 2.0 | yes | No prefix. Its card says Ollama does not support ModernBERT models; untested on Ollama 0.40.21 |
+| [LFM2.5-Embedding-350M](https://huggingface.co/LiquidAI/LFM2.5-Embedding-350M) | Liquid AI | LFM2.5-350M-Base | 354M | 1,024 | 512 | [official](https://huggingface.co/LiquidAI/LFM2.5-Embedding-350M-GGUF) Q8_0, 0.379 GB | LFM Open License v1.0 | yes | Commercial use only below a revenue of 10 million dollars a year. Not in the Ollama library |
+| [llama-nemotron-embed-1b-v2](https://huggingface.co/nvidia/llama-nemotron-embed-1b-v2) | NVIDIA | Llama 3.2 1B (Meta) | 1.24B | 2,048 | 8,192 | [community](https://huggingface.co/mykor/llama-nemotron-embed-1b-v2-GGUF) Q8_0, 1.321 GB | NVIDIA Open Model License with the Llama 3.2 Community License | yes | Bidirectional attention with mean pooling; the community conversion is unverified |
+| EmbeddingGemma 300m | Google | Gemma 3 | 303M | 768 | 2,048 | Ollama tag `embeddinggemma:300m-qat-q8_0`, 338 MB | Gemma terms | yes | Gated on Hugging Face; the Ollama tag is not. Predecessor of EmbeddingGemma 2 |
+| [nomic-embed-text v2 MoE](https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe) | Nomic AI | XLM-RoBERTa base (Meta) | 475M (305M active) | 768 | 512 | [official](https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe-GGUF) Q8_0, 0.512 GB | Apache 2.0 | yes | Architecture `nomic-bert-moe`: KoboldCpp support unverified |
+| [Granite Embedding English R2](https://huggingface.co/ibm-granite/granite-embedding-english-r2) | IBM | none named; ModernBERT architecture | 149M | 768 | 8,192 | [community](https://huggingface.co/mradermacher/granite-embedding-english-r2-GGUF) Q8_0, 0.160 GB | Apache 2.0 | yes | English only |
+| [harrier-oss-v1-270m](https://huggingface.co/microsoft/harrier-oss-v1-270m) | Microsoft | Gemma 3 270M (Google), inferred from its configuration | 268M | 640 | 32,768 | community only, 0.292 to 0.300 GB at Q8_0 | MIT | yes, if the inferred base is right | Needs last-token pooling, which neither community GGUF records |
+| [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) | Alibaba (Qwen) | Qwen3-0.6B-Base | 0.6B | 1,024 | 32K | [official](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF) Q8_0, 0.639 GB | Apache 2.0 | no | Last-token pooling and an instruction on queries only. Also 4B and 8B |
+| [voyage-4-nano](https://huggingface.co/MongoDB/voyage-4-nano-GGUF) | Voyage AI (MongoDB) | Qwen 3 (Alibaba) | 346M | 2,048 | 32,000 | official Q8_0, 0.374 GB | Apache 2.0 | no | Needs llama.cpp b11729 or newer and Ollama 0.40.7 or newer |
+| Nemotron-3-Embed-1B | NVIDIA | Ministral 3 3B (Mistral AI) | 1.14B | 2,048 | 32,768 | community only, 1.220 GB at Q8_0 | OpenMDW-1.1 | no | NVIDIA lists PyTorch and vLLM as its runtimes |
+| snowflake-arctic-embed-l-v2.0 | Snowflake | bge-m3-retromae (BAAI) | 568M | 1,024 | 8,192 | Ollama tag `snowflake-arctic-embed2`, 1.2 GB | Apache 2.0 | no | |
+| bge-m3 | BAAI | XLM-RoBERTa large (Meta) | 567M | 1,024 | 8,192 | Ollama tag `bge-m3`, 1.2 GB | MIT | no | |
+
+No open text embedding weights were found from OpenAI, Cohere (nothing after 2023), Meta, Salesforce (nothing after the noncommercial SFR-Embedding-2_R) or Mistral AI (its 2026 embedder is multimodal). LM Studio's web catalog lists no embedding model, so each one is loaded there from a GGUF file. Scores on the model cards use different benchmarks and versions and are not compared here.
+
 ## Too large for the Raider
 
 | Model | Developer | Parameters | Smallest weights considered |
