@@ -16,6 +16,10 @@ Nothing here was measured when the review was written; the note below says what 
 - *Decision models* ([results](results/README.md#decision-models-in-wsl2-of-2026-11-24)). The ten case templates, nine models of the table below with `tev1` at both sizes, choose the right category in six of six decisions (two prompts, three times each) on Ollama 0.40.16, at 12 ms (`d1`) to 0.3 to 0.5 s (`clef`) per decision. The 2B sizes of `d1` and `d1-omni` and the multilingual `laya` were not run.
 - *Model offloading and legal models.* Not measured yet for any model this review found.
 
+**Measured on 2026-12-05, on Windows.**
+
+- *Decision models* ([results](results/README.md#decision-models-on-windows-2026-12-05)). All fourteen case templates, the ten above and `d3` and `kev` at 4B and 9B, choose the right category in six of six decisions on Ollama 0.40.21, at 15 ms (`d1-omni`) to 0.47 s (`clef`) per decision. `d3` and `kev` take 27 to 61 ms. `clef` and `clef-flash` ran with only 4 of 65 and 10 of 33 layers on the GPU.
+
 ## Why these models were missing
 
 **Only two decision models.** The decision-models experiment (then `llm-routing`) was written on 2026-10-08 from Ollama's [launch post](https://ollama.com/blog/ollama-now-supports-jev-style-decision-models), which named three models: `nimble` (9B, Bespoke Labs), `tev1` (4B, Together AI) and `tev1:0.8b`. Case templates were written for `nimble` and `tev1` only, and no source the repository reads lists decision models since: LiveBench does not score them, so the nightly discovery never raises one. On 2026-11-23 Ollama's library lists twelve official decision models ([table below](#decision-models)); nine have case templates (`tev1` one for each of its two sizes). The other three (`strands-decider`, `pplx-decider-flash` and `autotrust-jev`) run only with MLX on Apple silicon.
@@ -69,7 +73,7 @@ Official decision models of the Ollama library on 2026-11-23, and `d3` and `kev`
 | Ollama tag | Developer | Base model | Sizes | License | US model | Note |
 |---|---|---|---|---|---|---|
 | `nimble` | Bespoke Labs | Qwen3.5-9B | 9B | Apache 2.0 | no | Measured on Windows and WSL2 (6 of 6 decisions) |
-| `tev1` | Together AI | Qwen3.5 | 4B, 0.8B | not stated on its page | no | 4B measured on Windows and WSL2 (6 of 6); 0.8B not yet |
+| `tev1` | Together AI | Qwen3.5 | 4B, 0.8B | not stated on its page | no | Both sizes measured on Windows and WSL2 (6 of 6 decisions) |
 | `nimble-v3` | Bespoke Labs | Qwen3.5-9B | 9B | CC BY-NC 4.0, noncommercial use only | no | Ollama 0.40.4 or later |
 | `pplx-decider` | Perplexity | Qwen3.8-27B | 27B | Apache 2.0 | no | Text, JSON and images |
 | `pplx-decider-flash` | Perplexity | Qwen3.5-4B | 4B | Apache 2.0 | no | Distilled from `pplx-decider`. MLX on Apple silicon only (all five tags on 2026-11-24): not runnable on the Raider, so no template |

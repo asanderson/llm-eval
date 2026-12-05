@@ -501,6 +501,9 @@ These notes describe the dated campaigns below. Later reruns, different protocol
 
 MSI Raider 18 HX AI A2XWJG, Intel Core Ultra 9 285HX, NVIDIA RTX 5090 Laptop (24,463 MiB, driver 610.74), 63.4 GiB RAM, Phison 2 TB NVMe (NTFS), Windows 11 Pro 10.0.26300, AC power, MSI Center "Best Performance", MUX in MSHybrid mode. VMware, the consumer Ollama tray app and Teams were closed before the measured runs, with one exception: the Ollama tray app was running idle, with no model loaded, during the Gemma 4 26B A4B campaign of 2026-11-11, and a Claude Code session with background agents was reading source files on the host during that campaign. The sections from 2026-12-02 on state their own conditions, and the attestations of those runs list the other programs that were running.
 
+<!-- decision-models-windows-2026-12-05-bullet:start -->
+- **Decision models on Windows, 2026-12-05** ([table and notes](#decision-models-on-windows-2026-12-05)). All fourteen case templates of the experiment, the ten of the WSL2 run of 2026-11-24 and four new ones for `d3` and `kev` at 4B and 9B, choose the right category in six of six decisions on Ollama 0.40.21. `d1-omni`, `laya` and `d1` decide in 15 to 18 ms, `d3` and `kev` in 27 to 61 ms. `clef-flash` and `clef` take 0.17 and 0.47 s with only 10 of 33 and 4 of 65 layers on the GPU: Ollama started them with a micro-batch of their whole 16,384-token context, and llama.cpp's compute buffer for it left little room for weights. The two US models, `d1` and `d1-omni` of Liquid AI, are among the three fastest. The host did not page.
+<!-- decision-models-windows-2026-12-05-bullet:end -->
 <!-- hardware-fit-windows-2026-12-04-bullet:start -->
 - **Hardware fit of gpt-oss-20b and MedGemma 2 E4B on Windows, 2026-12-04** ([tables and notes](#hardware-fit-of-gpt-oss-20b-and-medgemma-2-e4b-on-windows-2026-12-04)). The first published hardware-fit runs on native Windows. gpt-oss-20b at MXFP4 stays inside VRAM on Ollama 0.40.21, KoboldCpp 1.125.1 and LM Studio 0.4.29+2 (sampled peaks of 12,776 to 13,356 of 24,463 MiB) and passes 24 of 27 checks on Ollama and LM Studio at 169 to 186 output tokens per second; on KoboldCpp, which builds its own chat prompt, it answers without reasoning and passes 15. MedGemma 2 E4B at Q8_0 has every layer on the GPU, but llama.cpp keeps its two embedding tables, 3,536 MiB of the 7,633 MiB of weights, in host memory. The rise check therefore cannot confirm a fit, and its three jobs are recorded as failed with the verdict `not_assessed`. It passes 18 of 27 on Ollama and LM Studio and 6 of 27 on KoboldCpp.
 <!-- hardware-fit-windows-2026-12-04-bullet:end -->
@@ -581,6 +584,50 @@ The laptop of `raider-windows` (MSI Raider 18 HX AI A2XWJG, Intel Core Ultra 9 2
 #### `raider-ubuntu`
 
 Synthetic fixture run only. No conclusions.
+
+<!-- decision-models-windows-2026-12-05:start -->
+
+### Decision models on Windows, 2026-12-05
+
+All fourteen case templates of the [decision models experiment](../../experiments/decision-models/README.md) ran on `raider-windows` on 2026-12-05 (UTC), in [one campaign](decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md) on Ollama 0.40.21, the version the installer catalog pins, and code revision `b05e213`. Ten are the templates of the [WSL2 run of 2026-11-24](#decision-models-in-wsl2-of-2026-11-24). Four are new, for the `q8_0` tags of `d3` (vLLM Semantic Router) and `kev` (Jared Palmer) at 4B and 9B, two decision models of the library that the [candidate review](../MODEL_CANDIDATES.md#decision-models) recorded on 2026-12-05. On Windows only `nimble` and `tev1` had been measured before, on Ollama 0.40.15 on 2026-11-08 and 2026-11-15. The other sizes of `d3` and `kev`, the 2B sizes of `d1` and `d1-omni`, the multilingual `laya` and the three decision models that Ollama publishes for its MLX runner only have no template and were not run ([case templates](../../experiments/decision-models/README.md#decision-models-and-case-templates)).
+
+Each router chooses one of three categories (coding, math or general) in six labelled decisions: the workload `original-routing-smoke` has one coding and one math prompt, and each is decided three times after one warm-up. Each model is a locked alias in the harness's private Ollama store, pulled from the library on the day of the run, and is identified by the digest the store reports. The ten models of the WSL2 run have the same digests as then, and `nimble` and `tev1` the same as in the earlier Windows runs. The service that held the store ran on its own port, beside the consumer Ollama tray app.
+
+The table is ordered, as the WSL2 one, by the median of the two category medians of wall time per request, which are over three decisions each (Ranked on). The other latencies are the time of the SystemOne call as the router measures it; the wall time of a request exceeds it by less than 0.6 ms.
+
+| Model | Developer | US model | File in the store | Correct | Coding, router ms | Math, router ms | Ranked on: wall ms | All six, router ms: median / p95 | Brier (median) | WSL2 of 2026-11-24, router ms: coding, math |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `d1-omni` | Liquid AI on Google, NVIDIA base | yes | 0.79 GiB, Q8_0 | 6/6 | 15.4 | 14.5 | 15.0 | 15.0 / 30.8 | 0.0929 | 17.1, 12.1 |
+| `laya` | not recorded | not recorded | 0.79 GiB, BF16 | 6/6 | 17.3 | 14.6 | 16.0 | 15.9 / 37.1 | 0.0841 | 18.8, 8.4 |
+| `d1` | Liquid AI on Google base | yes | 3.47 GiB, Q8_0 | 6/6 | 15.5 | 19.6 | 17.6 | 18.0 / 30.6 | 0.0029 | 12.1, 11.7 |
+| `tev1:0.8b` | Together AI on Alibaba (Qwen) base | no | 0.78 GiB, Q8_0 | 6/6 | 27.0 | 15.4 | 21.2 | 21.2 / 30.4 | 0.0179 | 17.3, 16.7 |
+| `kev:4b-q8_0` | Jared Palmer on Alibaba (Qwen) base | no | 4.18 GiB, Q8_0 | 6/6 | 26.3 | 27.1 | 26.7 | 26.7 / 41.2 | 0.0698 | not run |
+| `d3:4b-q8_0` | vLLM Semantic Router on Alibaba (Qwen) base | no | 5.43 GiB, Q8_0 | 6/6 | 35.6 | 33.1 | 34.4 | 33.9 / 48.1 | <0.0001 | not run |
+| `kev:9b-q8_0` | Jared Palmer on Alibaba (Qwen) base | no | 8.88 GiB, Q8_0 | 6/6 | 45.2 | 28.6 | 36.9 | 33.1 / 47.3 | 0.0181 | not run |
+| `tev1` | Together AI on Alibaba (Qwen) base | no | 4.29 GiB, Q8_0 | 6/6 | 46.5 | 43.3 | 44.9 | 44.8 / 46.7 | 0.0009 | 30.8, 31.5 |
+| `nimble` | Bespoke Labs on Alibaba (Qwen) base | no | 8.87 GiB, Q8_0 | 6/6 | 52.9 | 50.8 | 51.9 | 52.3 / 68.8 | <0.0001 | 52.3, 50.4 |
+| `nimble-v3` | Bespoke Labs on Alibaba (Qwen) base | no | 8.87 GiB, Q8_0 | 6/6 | 64.1 | 51.3 | 57.7 | 62.3 / 65.5 | <0.0001 | 43.2, 44.6 |
+| `d3:9b-q8_0` | vLLM Semantic Router on Alibaba (Qwen) base | no | 9.73 GiB, Q8_0 | 6/6 | 60.1 | 61.2 | 60.7 | 60.6 / 64.4 | <0.0001 | not run |
+| `pplx-decider` | Perplexity on Alibaba (Qwen) base | no | 16.27 GiB, Q4_K_M | 6/6 | 109.9 | 133.5 | 122.0 | 112.5 / 133.6 | <0.0001 | 94.0, 104.4 |
+| `clef-flash` | Cloudflare on Alibaba (Qwen) base | no | 9.85 GiB, Q8_0 | 6/6 | 165.8 | 177.1 | 171.5 | 173.8 / 180.0 | 0.0004 | 42.0, 45.4 |
+| `clef` | Cloudflare on Alibaba (Qwen) base | no | 18.78 GiB, Q4_K_M | 6/6 | 477.0 | 470.7 | 473.9 | 473.8 / 494.0 | <0.0001 | 483.1, 314.4 |
+
+What to keep in mind:
+
+- **Every router gets all six decisions right.** Accuracy and macro F1 are 1.0 for all fourteen, so the smoke set does not separate them, and every repetition of a prompt returned the same probabilities. Six labelled decisions on two prompts show that a model answers through the SystemOne API with the right label on easy prompts. They do not establish routing quality on real traffic.
+- **`d3` and `kev` decide in 27 to 61 ms.** At 4B, `kev` takes 27 ms and `d3` 34 ms, both less than the 4B `tev1` (45 ms). At 9B, `kev` takes 37 ms, less than `nimble` and `nimble-v3` on the same Qwen3.5-9B base (52 and 58 ms), and `d3` 61 ms. By the token counts in the responses, `kev` reads the two prompts as 54 and 58 input tokens, the fewest of the fourteen, where `d3` reads 129 and 134 and `nimble` 213 and 218. `d3` puts almost all probability on its choices (median Brier score below 0.0001 at both sizes); `kev:4b-q8_0`, at 0.0698, is among the least sure of the fourteen.
+- **`clef` and `clef-flash` ran mostly outside the GPU.** Ollama 0.40.21 on Windows runs each model in a llama.cpp `llama-server` process. Its service log, which the bundle does not carry, shows that it started that server for `clef`, `clef-flash` and `d1-omni` with a batch and a micro-batch of 16,384 tokens, their whole context; for the two `d3` models with 4,096, also their context; and for the other nine with 512. The library sets only the context of those three models, as it does for `pplx-decider`, which ran with 512. With the large micro-batch, llama.cpp reserved compute buffers of 18,645 MiB on the GPU for `clef` and 18,072 MiB for `clef-flash`; the other twelve reserved 25 to 2,144 MiB (`d1-omni` the most). Its automatic fit to free memory then found room for only 4 of the 65 layers of `clef` and 10 of the 33 of `clef-flash`, and kept 16,528 MiB and 6,173 MiB of their weights in host memory, where the other models keep 68 to 1,031 MiB. Every other model had all of its layers on the GPU.
+- **`clef-flash` is four times slower than in WSL2, `clef` about as slow.** `clef-flash` decides in 166 and 177 ms (category medians), against 42 and 45 ms in WSL2, where every layer was on the GPU. `clef` takes 477 and 471 ms, against 483 and 314 ms in WSL2 with 58 of its 65 layers on the GPU, and `pplx-decider`, on the same Qwen3.8-27B base with every layer on the GPU in both runs, 110 and 134 ms. The bundles do not show where `clef` spends its time in either run.
+- **Every model of the WSL2 run is slower here, by 1 % (`nimble`) to four times (`clef-flash`).** By the ranked figure, the four smallest models are 0.4 to 5.7 ms slower (`d1-omni` 15.0 against 14.6 ms, `d1` 17.6 against 11.9), `tev1` 44 %, `nimble-v3` 31 %, `pplx-decider` 23 % and `clef` 19 %. The two runs differ in operating system and in Ollama version (0.40.16 in WSL2), so the differences cannot be attributed to either. The probabilities differ slightly too: the median Brier score of `tev1:0.8b` is 0.0179 here and 0.0216 in WSL2.
+- **Against the earlier Windows runs.** With the same digests, `nimble` takes 52.9 ms for coding and 50.8 ms for math (49.4 and 49.6 on 2026-11-08, 61.0 and 59.4 on 2026-11-15, on Ollama 0.40.15), and `tev1` 46.5 and 43.3 ms (27.4 and 29.0, then 28.7 and 44.6). Each figure is the median router call time of three decisions; single decisions of `tev1` range from 30 to 47 ms in this run.
+- **Calibration differs by orders of magnitude.** All choices are right, but the median Brier score runs from below 0.0001 (both sizes of `d3`, `nimble`, `nimble-v3`, `pplx-decider`, `clef`) to 0.09 (`laya`, `d1-omni`).
+- **Sampled GPU memory is not a per-model figure.** The sampler reads the device-wide VRAM use during each job, and Ollama keeps the model of the previous job loaded until the next one loads. `d1`, a 3.47 GiB file, reads 23,466 MiB at its first sample, what `clef-flash` left behind, and 5,086 MiB at its last. The highest reading of the campaign, 23,466 of 24,463 MiB, is that of `clef-flash` itself.
+- **The host did not page.** A sampler on the host (`typeperf`, pages written out per second, every 2 s) took 64 samples from 12:16:08 to 12:18:17 UTC, the whole campaign, and every one is 0. By the harness's telemetry, available host memory stayed at or above 31.5 GiB during the `clef` and `clef-flash` jobs and at or above 41.9 GiB in the others, and page-file use stayed at 0.19 GiB. The fourteen jobs finished between 12:16:12 and 12:18:16 UTC. The sampler's file and the service log are not part of the bundle.
+- **Conditions.** Decision cases carry no hardware attestation. During the campaign the consumer Ollama tray app ran with its own store, as did LM Studio's service process (`LM Studio.exe --run-as-service`), the ProtonVPN client and the Claude desktop app, which drove the run; no virtual machine was running. The first sample of the first job read 884 MiB of GPU memory in use.
+- **Model files.** The fourteen models, 100.99 GiB in the store, were pulled from the Ollama library on 2026-12-05 and deleted after the run.
+- **Not run.** WSL2 and native Ubuntu on Ollama 0.40.21.
+
+<!-- decision-models-windows-2026-12-05:end -->
 
 <!-- hardware-fit-windows-2026-12-04:start -->
 
@@ -1503,6 +1550,31 @@ Full table and per-category pages: [results index](index/README.md). Inspect wor
 ### Experiment `decision-models`, formerly `llm-routing` (mode `decision`)
 
 A router model picks the category of each prompt; decisions are scored against labels. Workload `original-routing-smoke`, 3 requests in each of the coding and math categories.
+
+#### Harness: Ollama 0.40.21 (SystemOne API)
+
+##### Models: the fourteen case templates, eleven decision models of the Ollama library with `tev1`, `d3` and `kev` at two sizes
+
+Hardware configuration `raider-windows`, [run of 2026-12-05 12:16](decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md) ([notes](#decision-models-on-windows-2026-12-05)). Latency is over the six decisions of each model.
+
+| Model | Decisions | Accuracy | Macro F1 | Brier (median) | Router latency s (median / p95) |
+|---|---:|---:|---:|---:|---:|
+| `llm-eval-d1-omni:locked` | 6 | 1.00 | 1.00 | 0.0929 | 0.015 / 0.031 |
+| `llm-eval-laya:locked` | 6 | 1.00 | 1.00 | 0.0841 | 0.016 / 0.037 |
+| `llm-eval-d1:locked` | 6 | 1.00 | 1.00 | 0.0029 | 0.018 / 0.031 |
+| `llm-eval-tev1-0.8b:locked` | 6 | 1.00 | 1.00 | 0.0179 | 0.021 / 0.030 |
+| `llm-eval-kev-4b-q8-0:locked` | 6 | 1.00 | 1.00 | 0.0698 | 0.027 / 0.041 |
+| `llm-eval-d3-4b-q8-0:locked` | 6 | 1.00 | 1.00 | <0.0001 | 0.034 / 0.048 |
+| `llm-eval-kev-9b-q8-0:locked` | 6 | 1.00 | 1.00 | 0.0181 | 0.033 / 0.047 |
+| `llm-eval-tev1:locked` | 6 | 1.00 | 1.00 | 0.0009 | 0.045 / 0.047 |
+| `llm-eval-nimble:locked` | 6 | 1.00 | 1.00 | <0.0001 | 0.052 / 0.069 |
+| `llm-eval-nimble-v3:locked` | 6 | 1.00 | 1.00 | <0.0001 | 0.062 / 0.065 |
+| `llm-eval-d3-9b-q8-0:locked` | 6 | 1.00 | 1.00 | <0.0001 | 0.061 / 0.064 |
+| `llm-eval-pplx-decider:locked` | 6 | 1.00 | 1.00 | <0.0001 | 0.112 / 0.134 |
+| `llm-eval-clef-flash:locked` | 6 | 1.00 | 1.00 | 0.0004 | 0.174 / 0.180 |
+| `llm-eval-clef:locked` | 6 | 1.00 | 1.00 | <0.0001 | 0.474 / 0.494 |
+
+All fourteen routers classify the smoke prompts perfectly with no abstentions and no fallbacks. `d1-omni`, `laya` and `d1` decide in under 20 ms; `clef-flash` and `clef` take 0.17 and 0.47 s, because Ollama placed only 10 of 33 and 4 of 65 of their layers on the GPU. `d1-omni`, `laya` and `kev:4b-q8_0` are the least sure of their right choices. Six labelled decisions per router is a smoke-level sample and does not establish routing quality on real traffic.
 
 #### Harness: Ollama 0.40.16 (SystemOne API)
 
