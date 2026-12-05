@@ -1,0 +1,78 @@
+{
+  "by_runtime": [
+    {
+      "assessed_predicted_fits": 0,
+      "attempts": 1,
+      "backend_version": "1.125.1",
+      "false_fits": 0,
+      "headroom_error_pairs": 0,
+      "matched_predictions": 0,
+      "mean_absolute_headroom_error_mib": null,
+      "mean_headroom_error_mib": null,
+      "platform": "koboldcpp"
+    },
+    {
+      "assessed_predicted_fits": 0,
+      "attempts": 1,
+      "backend_version": "0.4.29+2",
+      "false_fits": 0,
+      "headroom_error_pairs": 0,
+      "matched_predictions": 0,
+      "mean_absolute_headroom_error_mib": null,
+      "mean_headroom_error_mib": null,
+      "platform": "lmstudio"
+    },
+    {
+      "assessed_predicted_fits": 0,
+      "attempts": 1,
+      "backend_version": "0.40.21",
+      "false_fits": 0,
+      "headroom_error_pairs": 0,
+      "matched_predictions": 0,
+      "mean_absolute_headroom_error_mib": null,
+      "mean_headroom_error_mib": null,
+      "platform": "ollama"
+    }
+  ],
+  "jobs": [
+    {
+      "configured_context_tokens": 4096,
+      "failure_stage": null,
+      "fit_class": "backend_confirmed",
+      "headroom_mib": 9639.0,
+      "job": "fit-hardware-fit-1-6606b76c7d4d",
+      "measured_requests": 27,
+      "prompt_counted_requests": 27,
+      "prompt_tokens_max": 103,
+      "prompt_tokens_min": 79,
+      "reason": null,
+      "synthetic": false
+    },
+    {
+      "configured_context_tokens": 4096,
+      "failure_stage": null,
+      "fit_class": "backend_confirmed",
+      "headroom_mib": 9059.0,
+      "job": "fit-hardware-fit-1-8587148155bf",
+      "measured_requests": 27,
+      "prompt_counted_requests": 27,
+      "prompt_tokens_max": 57,
+      "prompt_tokens_min": 33,
+      "reason": null,
+      "synthetic": false
+    },
+    {
+      "configured_context_tokens": 4096,
+      "failure_stage": null,
+      "fit_class": "telemetry_consistent",
+      "headroom_mib": 9628.0,
+      "job": "fit-hardware-fit-1-ac8e9fc2194f",
+      "measured_requests": 27,
+      "prompt_counted_requests": 27,
+      "prompt_tokens_max": 103,
+      "prompt_tokens_min": 79,
+      "reason": null,
+      "synthetic": false
+    }
+  ]
+}

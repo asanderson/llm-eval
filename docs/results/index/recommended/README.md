@@ -4,6 +4,7 @@
 
 | Experiment | Hardware | Published jobs | Matched groups | Evidence |
 |---|---|---:|---:|---|
+| [hardware-fit](../experiment/hardware-fit.md) | [raider-windows](../hardware/raider-windows.md) | 6 | 0 | [Results and reproduction](raider-windows/hardware-fit.md) |
 | [transcription](../experiment/transcription.md) | [raider-windows](../hardware/raider-windows.md) | 5 | 0 | [Results and reproduction](raider-windows/transcription.md) |
 | [visual-analysis](../experiment/visual-analysis.md) | [raider-windows](../hardware/raider-windows.md) | 6 | 0 | [Results and reproduction](raider-windows/visual-analysis.md) |
 | [categorization](../experiment/categorization.md) | [raider-windows](../hardware/raider-windows.md) | 18 | 0 | [Results and reproduction](raider-windows/categorization.md) |

@@ -1,0 +1,78 @@
+{
+  "by_runtime": [
+    {
+      "assessed_predicted_fits": 0,
+      "attempts": 1,
+      "backend_version": "1.125.1",
+      "false_fits": 0,
+      "headroom_error_pairs": 0,
+      "matched_predictions": 0,
+      "mean_absolute_headroom_error_mib": null,
+      "mean_headroom_error_mib": null,
+      "platform": "koboldcpp"
+    },
+    {
+      "assessed_predicted_fits": 0,
+      "attempts": 1,
+      "backend_version": "0.4.29+2",
+      "false_fits": 0,
+      "headroom_error_pairs": 0,
+      "matched_predictions": 0,
+      "mean_absolute_headroom_error_mib": null,
+      "mean_headroom_error_mib": null,
+      "platform": "lmstudio"
+    },
+    {
+      "assessed_predicted_fits": 0,
+      "attempts": 1,
+      "backend_version": "0.40.21",
+      "false_fits": 0,
+      "headroom_error_pairs": 0,
+      "matched_predictions": 0,
+      "mean_absolute_headroom_error_mib": null,
+      "mean_headroom_error_mib": null,
+      "platform": "ollama"
+    }
+  ],
+  "jobs": [
+    {
+      "configured_context_tokens": 4096,
+      "failure_stage": "fit_check",
+      "fit_class": "inconclusive",
+      "headroom_mib": 15802.0,
+      "job": "fit-hardware-fit-1-aa2ebcbf6f59",
+      "measured_requests": 27,
+      "prompt_counted_requests": 27,
+      "prompt_tokens_max": 53,
+      "prompt_tokens_min": 30,
+      "reason": "gpu_use_below_weights",
+      "synthetic": false
+    },
+    {
+      "configured_context_tokens": 4096,
+      "failure_stage": "fit_check",
+      "fit_class": "inconclusive",
+      "headroom_mib": 15096.0,
+      "job": "fit-hardware-fit-1-c80026de3b59",
+      "measured_requests": 27,
+      "prompt_counted_requests": 27,
+      "prompt_tokens_max": 46,
+      "prompt_tokens_min": 23,
+      "reason": "gpu_use_below_weights",
+      "synthetic": false
+    },
+    {
+      "configured_context_tokens": 4096,
+      "failure_stage": "fit_check",
+      "fit_class": "inconclusive",
+      "headroom_mib": 15804.0,
+      "job": "fit-hardware-fit-1-02af95d1512b",
+      "measured_requests": 27,
+      "prompt_counted_requests": 27,
+      "prompt_tokens_max": 53,
+      "prompt_tokens_min": 30,
+      "reason": "gpu_use_below_weights",
+      "synthetic": false
+    }
+  ]
+}
