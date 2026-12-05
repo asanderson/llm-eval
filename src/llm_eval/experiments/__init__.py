@@ -10,6 +10,7 @@ REGISTRY = {
     'categorization': 'llm_eval.experiments.categorization',
     'hardware-fit': 'llm_eval.experiments.hardware_fit',
     'transcription': 'llm_eval.experiments.transcription',
+    'embedding-models': 'llm_eval.experiments.embedding_models',
 }
 # The former id of a renamed experiment, mapped to its current id. Campaigns planned and bundles published before the
 # rename carry the former id; their plugin, reports and published results resolve through this map. A new campaign

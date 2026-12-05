@@ -15,6 +15,7 @@ PRESETS = {
     'categorization': 'campaigns/categorization-smoke.json',
     'visual-analysis': 'configs/examples/visual-analysis/fixture-campaign.json',
     'transcription': 'campaigns/transcription-smoke.json',
+    'embedding-models': 'campaigns/embedding-models-smoke.json',
 }
 
 
