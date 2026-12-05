@@ -58,7 +58,7 @@ Models are served externally. Start the selected server and load the exact model
 | `published` | Optional. `ndcg_at_10` and `citation` of a published score for the same model and dataset. `embedding-models-summary.json` gives the difference. |
 | `repeats`, `warmups` | Measured and warmup passes, defaults 3 and 1. A pass embeds every passage and then every query. |
 
-A passage is sent as its title, one space and its text (the BEIR convention), after the document prefix. The gold judgments never reach the request code.
+A passage is sent as its title, one space and its text (the BEIR convention), after the document prefix; a passage with a title and no text is sent as its title. The gold judgments never reach the request code.
 
 ## Truncated input and the wrong model
 

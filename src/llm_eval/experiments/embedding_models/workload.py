@@ -101,12 +101,16 @@ def load_suite(path):
         if row['id'] in known:
             raise ValueError('Duplicate passage id')
         known.add(row['id'])
-        _text(row['text'], 'passage text')
-        title = row.get('title', '')
+        text, title = row['text'], row.get('title', '')
+        if not isinstance(text, str) or len(text) > MAX_TEXT_CHARS:
+            raise ValueError('passage text must be bounded text')
         if not isinstance(title, str) or len(title) > 1000:
             raise ValueError('passage title must be bounded text')
-        # The BEIR convention: title, one space, text.
-        passages.append({'id': row['id'], 'input': (title + ' ' + row['text']).strip()})
+        # The BEIR convention: title, one space, text. A passage with only a title is embedded as its title.
+        joined = (title + ' ' + text).strip()
+        if not joined:
+            raise ValueError('A passage needs nonempty text or a title')
+        passages.append({'id': row['id'], 'input': joined})
     tasks, seen = [], set()
     for row in queries:
         fields(row, {'id', 'category', 'text', 'relevant'}, {'id', 'category', 'text', 'relevant'})

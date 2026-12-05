@@ -142,13 +142,15 @@ class SuiteTests(unittest.TestCase):
             base = Path(directory)
             suite = load_suite(write_suite(base, passages, queries))
             self.assertEqual([p['input'] for p in suite['passages']], ['Ferry It leaves at nine.', 'A bakery.'])
+            titled = load_suite(write_suite(base, [*passages, {'id': 'p3', 'title': 'Harbour notice', 'text': ''}], queries))
+            self.assertEqual(titled['passages'][2]['input'], 'Harbour notice')     # BEIR embeds such a passage as its title
             self.assertEqual(suite['queries'][0]['relevant'], {'MED-1': 2})
             self.assertIs(suite['ignore_identical_ids'], False)
             self.assertIs(load_suite(write_suite(base, passages, queries, ignore_identical_ids=True))['ignore_identical_ids'], True)
             with self.assertRaises(ValueError):
                 load_suite(write_suite(base, passages, queries, ignore_identical_ids='yes'))
             for change in ('duplicate-passage', 'unknown-relevant', 'zero-grade', 'no-relevant', 'empty-text', 'one-passage',
-                           'bad-id', 'duplicate-key', 'duplicate-query', 'extra-field'):
+                           'bad-id', 'duplicate-key', 'duplicate-query', 'extra-field', 'blank-title-and-text'):
                 p, q = deepcopy(passages), deepcopy(queries)
                 if change == 'duplicate-passage': p.append(deepcopy(p[0]))
                 if change == 'unknown-relevant': q[0]['relevant'] = {'p9': 1}
@@ -159,6 +161,7 @@ class SuiteTests(unittest.TestCase):
                 if change == 'bad-id': p[1]['id'] = 'has space'
                 if change == 'duplicate-query': q.append(deepcopy(q[0]))
                 if change == 'extra-field': q[0]['answer'] = 'nine'
+                if change == 'blank-title-and-text': p[1].update(title=' ', text='')
                 path = write_suite(base, p, q)
                 if change == 'duplicate-key':
                     (base / 'corpus.jsonl').write_bytes(b'{"id":"a","id":"b","text":"x"}\n{"id":"c","text":"y"}\n')
@@ -712,6 +715,22 @@ class PrepareTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'not in the corpus'):
                 convert(source, 'test', 'tiny-three', 'x', 'y', Path(directory) / 'third')
             self.assertFalse((Path(directory) / 'third').exists())       # a refused dataset leaves no output directory
+
+    def test_a_passage_with_only_a_title_is_kept(self):
+        from llm_eval.experiments.embedding_models.prepare import convert
+        from llm_eval.experiments.embedding_models.workload import load_suite
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'beir'
+            (source / 'qrels').mkdir(parents=True)
+            (source / 'corpus.jsonl').write_text(
+                '{"_id": "d1", "title": "Ferry times", "text": "The ferry leaves at nine."}\n'
+                '{"_id": "d2", "title": "Bakery opening hours on market days", "text": ""}\n', encoding='utf-8')
+            (source / 'queries.jsonl').write_text('{"_id": "q1", "text": "When does the bakery open?"}\n', encoding='utf-8')
+            (source / 'qrels/test.tsv').write_text('query-id\tcorpus-id\tscore\nq1\td2\t1\n', encoding='utf-8')
+            kept = convert(source, 'test', 'title-only', 'x', 'y', Path(directory) / 'frozen')
+            self.assertEqual((kept['passages'], kept['queries']), (2, 1))
+            self.assertEqual([p['input'] for p in load_suite(kept['suite'])['passages']],
+                             ['Ferry times The ferry leaves at nine.', 'Bakery opening hours on market days'])
 
     def test_judgments_in_json_lines_with_whole_number_scores_are_read(self):
         from llm_eval.experiments.embedding_models.prepare import convert
