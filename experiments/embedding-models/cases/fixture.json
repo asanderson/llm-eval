@@ -1,0 +1,13 @@
+{
+  "id": "original-retrieval",
+  "parameters": {
+    "suite": "../workloads/original-v1.json",
+    "repeats": 2,
+    "warmups": 1,
+    "synthetic": true,
+    "identity": {
+      "harness": "fixture",
+      "model": "hashed-words-v1"
+    }
+  }
+}

@@ -180,5 +180,70 @@ class SuiteTests(unittest.TestCase):
         return base / 'suite.json'
 
 
+def measured_case(endpoint='http://127.0.0.1:11434/api/embed', protocol='ollama', platform='ollama', **embedding):
+    return {'identity': {'harness': platform, 'model': 'tiny-embed'}, 'suite': str(SUITE), 'repeats': 2, 'warmups': 1,
+            'synthetic': False,
+            'embedding': {'dimensions': 4, 'query_prefix': 'query: ', 'document_prefix': 'passage: ', 'batch_size': 20, **embedding},
+            'config': {'platform': platform, 'protocol': protocol, 'endpoint': endpoint, 'model_id': 'tiny-embed',
+                       'served_model': 'tiny-embed:q8', 'model_revision': 'rev-1', 'model_sha256': 'a' * 64,
+                       'backend_version': '1.0', 'quantization': 'Q8_0', 'context_tokens': 512, 'timeout_s': 10,
+                       'placement_notes': 'all layers on GPU'}}
+
+
+class SettingsTests(unittest.TestCase):
+    def test_fixture_and_measured_cases_validate_offline(self):
+        from llm_eval.experiments.embedding_models import host_requirements, setup_platforms, validate
+        fixture = read_json(EXPERIMENT / 'cases/fixture.json')['parameters']
+        fixture['suite'] = str(SUITE)
+        self.assertIsNone(validate(fixture, ROOT, 'retrieval'))
+        self.assertEqual(setup_platforms(fixture, 'retrieval'), [])
+        case = measured_case()
+        self.assertIsNone(validate(case, ROOT))
+        self.assertEqual(setup_platforms(case, 'retrieval'), ['ollama'])
+        self.assertEqual(host_requirements(case, 'retrieval'), {'gpu': True})
+        self.assertEqual(host_requirements({**case, 'require_gpu': False}, 'retrieval'), {'gpu': False})
+        tuned = measured_case(max_input_chars=1200)
+        tuned['config']['request_options'] = {'keep_alive': '10m', 'options': {'num_gpu': 0}}
+        self.assertIsNone(validate(tuned, ROOT))
+        placeholders = measured_case()
+        placeholders['config'].update(model_sha256='REPLACE_WITH_SHA256', model_revision='REPLACE_WITH_REVISION')
+        self.assertIsNone(validate(placeholders, ROOT))
+        with self.assertRaises(ValueError):
+            validate(case, ROOT, 'evaluate')
+
+    def test_invalid_settings_are_refused(self):
+        from llm_eval.experiments.embedding_models import validate
+        changes = {
+            'missing-dimensions': lambda c: c['embedding'].pop('dimensions'),
+            'missing-prefix': lambda c: c['embedding'].pop('query_prefix'),
+            'wide-truncation': lambda c: c['embedding'].update(output_dimensions=5),
+            'reply-too-large': lambda c: c['embedding'].update(dimensions=8192, batch_size=256),
+            'unknown-field': lambda c: c.update(temperature=0),
+            'chat-template': lambda c: c['config'].update(template_sha256='a' * 64),
+            'controlled-option': lambda c: c['config'].update(request_options={'input': ['x']}),
+            'server-side-dimensions': lambda c: c['config'].update(request_options={'dimensions': 2}),
+            'ollama-context-option': lambda c: c['config'].update(request_options={'options': {'num_ctx': 4096}}),
+            'options-outside-ollama': lambda c: c['config'].update(protocol='openai', request_options={'options': {'num_gpu': 0}}),
+            'empty-cap': lambda c: c['embedding'].update(max_input_chars=0),
+            'nan-option': lambda c: c['config'].update(request_options={'x': float('nan')}),
+            'remote-endpoint': lambda c: c['config'].update(endpoint='http://10.0.0.5:11434/api/embed'),
+            'protocol': lambda c: c['config'].update(protocol='grpc'),
+            'harness-mismatch': lambda c: c['identity'].update(harness='lmstudio'),
+            'model-mismatch': lambda c: c['identity'].update(model='other'),
+            'bad-hash': lambda c: c['config'].update(model_sha256='abc'),
+            'credential': lambda c: c['config'].update(api_key='secret'),
+            'no-config': lambda c: c.pop('config'),
+            'published-range': lambda c: c.update(published={'ndcg_at_10': 77.4, 'citation': 'model card'}),
+            'published-citation': lambda c: c.update(published={'ndcg_at_10': 0.774, 'citation': ' '}),
+            'missing-suite': lambda c: c.update(suite=str(ROOT / 'absent.json')),
+            'boolean': lambda c: c.update(synthetic='no'),
+        }
+        for name, change in changes.items():
+            case = measured_case()
+            change(case)
+            with self.subTest(change=name), self.assertRaises(ValueError):
+                validate(case, ROOT)
+
+
 if __name__ == '__main__':
     unittest.main()
