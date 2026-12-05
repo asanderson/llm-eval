@@ -664,5 +664,83 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(PRESETS['embedding-models'], 'campaigns/embedding-models-smoke.json')
 
 
+class PrepareTests(unittest.TestCase):
+    def test_a_beir_directory_becomes_a_frozen_suite(self):
+        from llm_eval.experiments.embedding_models import execute
+        from llm_eval.experiments.embedding_models.prepare import convert, main
+        from llm_eval.experiments.embedding_models.workload import load_suite
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'beir'
+            (source / 'qrels').mkdir(parents=True)
+            (source / 'corpus.jsonl').write_text(
+                '{"_id": "MED-1", "title": "Ferry times", "text": "The ferry leaves at nine.", "metadata": {}}\n'
+                '{"_id": "MED-2", "title": "", "text": "The bakery opens before sunrise."}\n'
+                '{"_id": 3, "text": "Storms close the harbour."}\n', encoding='utf-8')
+            (source / 'queries.jsonl').write_text(
+                '{"_id": "PLAIN-1", "text": "When does the ferry leave?"}\n'
+                '{"_id": "PLAIN-2", "text": "Who owns the bakery?"}\n'
+                '{"_id": "PLAIN-3", "text": "Why is the harbour closed?"}\n', encoding='utf-8')
+            (source / 'qrels/test.tsv').write_text(
+                'query-id\tcorpus-id\tscore\nPLAIN-1\tMED-1\t2\nPLAIN-1\tMED-2\t0\nPLAIN-2\tMED-2\t0\nPLAIN-3\t3\t1\n', encoding='utf-8')
+            output = Path(directory) / 'frozen'
+            kept = convert(source, 'test', 'tiny-beir', 'CC BY-SA 4.0 (stated by the publisher)', 'test fixture', output)
+            path = kept['suite']
+            self.assertEqual(kept, {'suite': output / 'suite.json', 'passages': 3, 'queries': 2, 'unjudged_queries': 1})
+            self.assertNotIn(b'\r', path.read_bytes())      # the same bytes, and the same SHA-256, on every system
+            suite = load_suite(path)
+            self.assertIs(suite['ignore_identical_ids'], False)
+            self.assertEqual([p['input'] for p in suite['passages']],
+                             ['Ferry times The ferry leaves at nine.', 'The bakery opens before sunrise.', 'Storms close the harbour.'])
+            self.assertEqual([(q['id'], q['category'], q['relevant']) for q in suite['queries']],
+                             [('PLAIN-1', 'tiny-beir', {'MED-1': 2}), ('PLAIN-3', 'tiny-beir', {'3': 1})])
+            self.assertEqual(suite['license'], 'CC BY-SA 4.0 (stated by the publisher)')
+            with self.assertRaises(FileExistsError):
+                convert(source, 'test', 'tiny-beir', 'x', 'y', output)
+            case = {'identity': {'harness': 'fixture', 'model': 'hashed-words-v1'}, 'suite': str(path), 'synthetic': True,
+                    'repeats': 1, 'warmups': 0}
+            run = Path(directory) / 'run'
+            result = execute({'experiment_id': 'embedding-models', 'mode': 'retrieval', 'parameters': case}, run, ROOT)
+            self.assertEqual((result['status'], result['requests']), ('succeeded', 2))
+            self.assertEqual([r['top_ids'][0] for r in rows_of(run)], ['MED-1', '3'])
+            with patch('builtins.print') as shown:
+                main(['--beir', str(source), '--id', 'tiny-two', '--license', 'x', '--origin', 'y', '--ignore-identical-ids',
+                      '--output', str(Path(directory) / 'second')])
+            self.assertEqual(shown.call_args.args[0], f"{Path(directory) / 'second/suite.json'}: 3 passages, 2 queries, "
+                                                      '1 queries without a relevant passage left out')
+            self.assertIs(load_suite(Path(directory) / 'second/suite.json')['ignore_identical_ids'], True)
+            (source / 'qrels/test.tsv').write_text('query-id\tcorpus-id\tscore\nPLAIN-1\tMED-9\t1\n', encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'not in the corpus'):
+                convert(source, 'test', 'tiny-three', 'x', 'y', Path(directory) / 'third')
+            self.assertFalse((Path(directory) / 'third').exists())       # a refused dataset leaves no output directory
+
+    def test_judgments_in_json_lines_with_whole_number_scores_are_read(self):
+        from llm_eval.experiments.embedding_models.prepare import convert
+        from llm_eval.experiments.embedding_models.workload import load_suite
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'hub'
+            (source / 'qrels').mkdir(parents=True)
+            (source / 'corpus.jsonl').write_text(
+                '{"_id": "riLRc3", "title": "", "text": "By using the service you agree to these terms."}\n'
+                '{"_id": "OZM4Ot", "title": "", "text": "Some features need an account."}\n', encoding='utf-8')
+            (source / 'queries.jsonl').write_text(
+                '{"_id": "00000", "text": "Using it means you accept the terms."}\n'
+                '{"_id": "00001", "text": "Who owns the bakery?"}\n', encoding='utf-8')
+            (source / 'qrels/test.jsonl').write_text(
+                '{"query-id": "00000", "corpus-id": "riLRc3", "score": 1.0}\n'
+                '{"query-id": "00001", "corpus-id": "OZM4Ot", "score": 0.0}\n', encoding='utf-8')
+            kept = convert(source, 'test', 'tiny-hub', 'Apache-2.0 (stated by the publisher)', 'test fixture',
+                           Path(directory) / 'frozen')
+            self.assertEqual((kept['passages'], kept['queries'], kept['unjudged_queries']), (2, 1, 1))
+            self.assertEqual(load_suite(kept['suite'])['queries'][0]['relevant'], {'riLRc3': 1})
+            (source / 'qrels/test.jsonl').write_text('{"query-id": "00000", "corpus-id": "riLRc3", "score": 0.5}\n',
+                                                     encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'whole numbers'):
+                convert(source, 'test', 'tiny-half', 'x', 'y', Path(directory) / 'half')
+            (source / 'qrels/test.jsonl').unlink()
+            with self.assertRaisesRegex(ValueError, 'qrels/test.tsv or qrels/test.jsonl'):
+                convert(source, 'test', 'tiny-none', 'x', 'y', Path(directory) / 'none')
+            self.assertEqual(sorted(p.name for p in Path(directory).iterdir()), ['frozen', 'hub'])
+
+
 if __name__ == '__main__':
     unittest.main()
