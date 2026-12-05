@@ -742,5 +742,37 @@ class PrepareTests(unittest.TestCase):
             self.assertEqual(sorted(p.name for p in Path(directory).iterdir()), ['frozen', 'hub'])
 
 
+class ExampleTests(unittest.TestCase):
+    def test_every_os_example_plans_five_models_on_three_servers_with_recorded_origins(self):
+        from llm_eval.orchestration.planner import compile_campaign
+        from llm_eval.reporting.index import origins
+        known = origins(ROOT)
+        for platform in ('raider-windows', 'raider-wsl', 'raider-ubuntu'):
+            with self.subTest(platform=platform):
+                jobs = compile_campaign(ROOT / f'configs/examples/embedding-models/{platform}/campaign.json', ROOT)['jobs']
+                self.assertEqual(len(jobs), 7)
+                self.assertTrue(all(job['status'] == 'planned' and job['hardware_config_id'] == platform for job in jobs))
+                identities = [job['parameters']['identity'] for job in jobs]
+                self.assertEqual({identity['harness'] for identity in identities}, {'ollama', 'lmstudio', 'koboldcpp'})
+                models = {identity['model'] for identity in identities}
+                self.assertGreaterEqual(len(models), 5)
+                self.assertEqual(models - set(known), set())      # a model without an origin shows as "not recorded"
+                suites = [p for job in jobs for p in job['input_files'] if p['path'].endswith('.jsonl')]
+                self.assertEqual(len(suites), 14)
+                self.assertTrue(all(p['sha256'] == sha256_file(p['path']) for p in suites))
+
+    def test_example_cases_refuse_to_run_until_their_pins_are_resolved(self):
+        from llm_eval.experiments.embedding_models import execute
+        from llm_eval.orchestration.planner import compile_campaign
+        jobs = compile_campaign(ROOT / 'configs/examples/embedding-models/raider-windows/campaign.json', ROOT)['jobs']
+        for job in jobs:
+            with self.subTest(case=job['case_id']), tempfile.TemporaryDirectory() as directory:
+                with patch('llm_eval.experiments.embedding_models.client.embed') as embed, redirect_stderr(io.StringIO()):
+                    with self.assertRaisesRegex(ValueError, 'placeholders'):
+                        execute(job, Path(directory), ROOT)
+                embed.assert_not_called()
+                self.assertEqual(list(Path(directory).iterdir()), [])
+
+
 if __name__ == '__main__':
     unittest.main()
