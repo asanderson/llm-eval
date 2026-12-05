@@ -90,7 +90,7 @@ Each attempt writes `requests.jsonl`, `metadata.json` and `telemetry.json`.
 
 - A request row holds the query id and category, the ten best passage ids with their scores, the scores of the query, the request time, the token count where the server gives one, and hashes of the prompt, the suite and the measurement settings.
 - Metadata holds the planned queries, every indexing pass with its batch times, the three checks, the counts of cut passages and queries, the vector checks and the model provenance the operator declares.
-- A failed batch or query records only the type of its error, and the job goes on. The job prints the type and the message to standard error, which a campaign keeps in the job's `worker.log`, outside the exported evidence.
+- A failed batch or query records only the type of its error, and the job goes on. The job prints the type and the message of each failed batch, and of each failed query of a pass whose passages were all embedded, to standard error, which a campaign keeps in the job's `worker.log`, outside the exported evidence.
 - Passage and query text is not exported. Gold judgments never reach the request code.
 
 The report supplement `embedding-models-summary.json` gives the scores for all queries and for each category, the query latency (p50 and p95), the indexing throughput, the cut counts, the check results and, when a case states a published nDCG@10 with its citation, the difference from it.

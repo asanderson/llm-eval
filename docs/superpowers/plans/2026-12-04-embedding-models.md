@@ -21,7 +21,7 @@
 - Quality uses the first measured repetition of every planned query; a failed or absent query scores zero. Query latency uses every successful measured request; indexing throughput uses the batches of the measured passes that completed.
 - A fixture run records `null` for time and tokens. It never invents a measurement, and its scores describe no model.
 - Relevance judgments never reach the request code. Passage and query text never enters a report.
-- A job prints every error to standard error with its type and message: the check that stops it, or each failed batch and query. A campaign records only the type, and keeps standard error in the job's `worker.log`.
+- A job prints its errors to standard error with their type and message: the check that stops it, each failed batch, and each failed query of a pass whose passages were all embedded. A campaign records only the type, and keeps standard error in the job's `worker.log`.
 - Files in the repository are UTF-8 with LF line endings and one final line break. The two `.jsonl` suite files must match their SHA-256 byte for byte.
 - Part A needs no model and no GPU. Only `git fetch`, `git push` and `gh` use the network.
 - Part B downloads a file only after the owner has approved it by name, source and size, and deletes every downloaded model after its runs.
@@ -1462,7 +1462,7 @@ Expected: PASS. The last command prints nothing: the working tree is clean.
 - Consumes: everything from Tasks 1 to 5; `llm_eval.common.digest` and `write_json`; `llm_eval.telemetry.Sampler(backend_pid)` (a context manager with `samples` and `summary()`) and `host_snapshot()` (both exist). The planner gives `execute` a job with the keys `experiment_id`, `mode` and `parameters` (the case).
 - Produces, in `runtime.py`:
   - `execute(job, output, root) -> {'status': 'succeeded' | 'failed', 'requests': int, 'failed_requests': int, 'synthetic': bool}`. It writes `metadata.json`, `requests.jsonl` and `telemetry.json` into `output`.
-  - The exceptions `FirstRequestFailed`, `InputsTruncated` and `WrongModel` (raised before anything is written) and `IndexUnavailable` (recorded on every query of a pass whose passages were not all embedded). `execute` prints the type and the message of an exception it raises to standard error before it raises it again. A failed batch or query does not stop the job; it prints one line, `Pass N of M, batch from passage K: TYPE: MESSAGE` or `Pass N of M, query ID: TYPE: MESSAGE`, where N counts the warmup passes first.
+  - The exceptions `FirstRequestFailed`, `InputsTruncated` and `WrongModel` (raised before anything is written) and `IndexUnavailable` (recorded on every query of a pass whose passages were not all embedded). `execute` prints the type and the message of an exception it raises to standard error before it raises it again. A failed batch or query does not stop the job; it prints one line, `Pass N of M, passages K to L of P: TYPE: MESSAGE`, where K, L and P are positions in the suite counted from 1, or `Pass N of M, query id ID: TYPE: MESSAGE`. N counts the warmup passes first.
   - `BENCHMARK = 'embedding-retrieval-v1'`, `TOP = 10` and `TIMING_SCOPE`.
 - Produces: the registry entry, `experiment.json` with the `fixture` case, and the fixture campaign.
 
@@ -1544,8 +1544,8 @@ class RunnerTests(unittest.TestCase):
             rows, metadata = rows_of(directory), read_json(Path(directory) / 'metadata.json')
         # A campaign keeps only the type of an error. Standard error, which it keeps in worker.log, names each
         # failed batch and query once; the queries that fail only because their pass has no index add nothing.
-        self.assertIn('Pass 1 of 3, query q01: ValueError: fixture query\n', log.getvalue())
-        self.assertIn('Pass 2 of 3, batch from passage 17: TimeoutError: fixture\n', log.getvalue())
+        self.assertIn('Pass 1 of 3, query id q01: ValueError: fixture query\n', log.getvalue())
+        self.assertIn('Pass 2 of 3, passages 17 to 32 of 48: TimeoutError: fixture\n', log.getvalue())
         self.assertNotIn('IndexUnavailable', log.getvalue())
         self.assertEqual((result['status'], result['failed_requests']), ('failed', 25))
         broken = [r for r in rows if not r['warmup'] and r['repetition'] == 0]
@@ -1865,7 +1865,8 @@ def _measure(job, output, root):
                 except Exception as exc:
                     record.update(status='error', error_type=type(exc).__name__)
                     vectors = None
-                    print(f'Pass {index + 1} of {warmups + repeats}, batch from passage {start + 1}: '
+                    last = min(start + settings['batch_size'], len(bodies))       # positions in the suite, from 1
+                    print(f'Pass {index + 1} of {warmups + repeats}, passages {start + 1} to {last} of {len(bodies)}: '
                           f'{type(exc).__name__}: {exc}', file=sys.stderr)
                 metadata['indexing'].append(record)
                 write_json(output / 'metadata.json', metadata)      # indexing evidence survives an interrupted job
@@ -1898,7 +1899,7 @@ def _measure(job, output, root):
                         if not synthetic and row['elapsed_s'] is None:
                             row['elapsed_s'] = time.perf_counter() - begin
                         if not isinstance(exc, IndexUnavailable):      # the failed batch was reported already
-                            print(f'Pass {index + 1} of {warmups + repeats}, query {query["id"]}: '
+                            print(f'Pass {index + 1} of {warmups + repeats}, query id {query["id"]}: '
                                   f'{type(exc).__name__}: {exc}', file=sys.stderr)
                     failed += row['status'] != 'ok'
                     completed += not warmup
@@ -3319,7 +3320,7 @@ An embedding server can drop part of an input, or answer with another model, wit
 - **First request.** Before the first pass the job embeds the longest input as it will be sent. If the server does not embed it, the job fails with `FirstRequestFailed` and writes none of its own files. The message names the error, such as the HTTP status. The usual causes are a server that is not running, a model name the server does not know, a wrong `embedding.dimensions`, and an input longer than the loaded context.
 - **Input probe.** The job then embeds the same input with text of another passage added after it, and then with that text added before it. If a vector does not change, the server dropped the added text, so it does not read the longest input whole either. The job fails with `InputsTruncated` and writes none of its own files. A server that rejects the longer input with an error has a loud limit; the report shows `refused`.
 - **Model name.** When the reply names a model and the name differs from `config.served_model`, the job fails with `WrongModel` and writes none of its own files. The message names the model the server reported.
-- **Where the message is.** A campaign records only the type of the error in the job's result. The job also prints the type and the message to standard error, which the campaign keeps in `worker.log` in the job's attempt directory, under `experiments/RUN/jobs/JOB/` of the campaign. A failed batch or query after the checks does not stop the job, and it prints a line of its own that starts with the pass, counting the warmup passes first, and the first passage of the batch or the query id. On Ollama and KoboldCpp, an input that does not fit fails at the same batch in every pass.
+- **Where the message is.** A campaign records only the type of the error in the job's result. The job also prints the type and the message to standard error, which the campaign keeps in `worker.log` in the job's attempt directory, under `experiments/RUN/jobs/JOB/` of the campaign. A failed batch or query after the checks does not stop the job, and it prints a line of its own that starts with the pass, counting the warmup passes first, and then names the positions of the batch's passages in the suite, counted from 1, or the query id. A query that fails only because its pass could not embed every passage prints nothing more. On Ollama and KoboldCpp, an input that does not fit fails at the same batch in every pass.
 - **Character cap.** `embedding.max_input_chars` makes over-long inputs fit. It cuts the end of the text in the client, so every server receives the same input, and the report states how many passages and queries were cut. As a starting point, allow three characters for each token of context: about 6,000 characters for a 2,048-token context.
 
 The probe covers the longest input by characters. A shorter input with unusually many tokens for its length can still exceed the context. Ollama and KoboldCpp fail such a request; LM Studio would cut it without an error. Run a model on Ollama or KoboldCpp with the same context length and cap before trusting an LM Studio result on a new dataset.
@@ -3346,7 +3347,7 @@ The same text gave the same vector on all three servers (cosine 1.000000 between
 
 On the first run of Ollama and of KoboldCpp, three of the first 25 inputs took 4 to 20 seconds each; a second run of the same server showed none. The warmup pass absorbs such stalls: keep `warmups` at 1 or more.
 
-Ollama on Windows opens about three loopback connections for each embedded input, and Windows keeps each one in the `TIME_WAIT` state after it closes. In a run of 20,732 inputs at 182 inputs a second, the count of such sockets rose within 27 seconds to about 16,400, the number of ports Windows hands out, and then stayed between 16,000 and 20,000 for the remaining 87 seconds. No request failed. [Ollama issue 18392](https://github.com/ollama/ollama/issues/18392) reports HTTP 400 errors that name `connectex` under such a load. If a pass fails on Windows with Ollama, look for `connectex` in the server log. KoboldCpp and LM Studio leave one socket for each request, which is the client's own connection.
+Ollama on Windows opens about three loopback connections for each embedded input, and Windows keeps each one in the `TIME_WAIT` state after it closes. In a run of 20,732 inputs at 182 inputs a second, the count of such sockets rose within 27 seconds to about 16,400, the number of ports Windows hands out, and then stayed between 16,000 and 20,000 for the remaining 87 seconds. No request failed. [Ollama issue 18392](https://github.com/ollama/ollama/issues/18392) reports HTTP 400 errors that name `connectex` under such a load. The reason is in the body of the reply, which the client does not keep, and Ollama's log records a failed request only by its status. If passes fail at different batches on Windows with Ollama, count the sockets in `TIME_WAIT` while a pass runs, for example with `netstat -an | grep -c TIME_WAIT` in Git Bash: a count near the size of the dynamic port range points to this limit. KoboldCpp and LM Studio leave one socket for each request, which is the client's own connection.
 
 ## Scores and denominators
 
@@ -3644,7 +3645,7 @@ git log --oneline origin/main..HEAD
 git rev-parse "HEAD^{tree}"
 ```
 
-Expected: PASS. The first two commands print nothing. The third lists the ten commits of Tasks 1 to 10, the newest first. The fourth prints the id of the committed file tree. The output contains: `Document the embedding models experiment`; `Add vector checks and exact cosine ranking for embedding retrieval`; `0bc41d054373e18df14e4dbeba5b5e8c209c83bc`.
+Expected: PASS. The first two commands print nothing. The third lists the ten commits of Tasks 1 to 10, the newest first. The fourth prints the id of the committed file tree. The output contains: `Document the embedding models experiment`; `Add vector checks and exact cosine ranking for embedding retrieval`; `3c3b91c952a4c27b65298763f80e7d569925499d`.
 
 The tree id depends only on the content of the files, not on the commits. It is the id above when the branch started from `main` at `67b4a1b` and every file matches this plan. If `main` had moved when you branched, the id differs for that reason alone: skip it. Otherwise another id means that a file differs from its block, most often by a line ending or a final line break.
 
@@ -3724,7 +3725,7 @@ sha256sum *.gguf
 cd -
 ```
 
-Expected: the five SHA-256 values of the table in Task 12. Delete a file with another hash and report it; never load it. A file of the optional table that the owner approved is fetched into the same directory in the same way. Leave out the lines of a file that the owner did not approve:
+Expected: the five SHA-256 values of the table in Task 12. Delete a file with another hash and report it; never load it. A file of the optional table that the owner approved is fetched into the same directory in the same way. Leave out the `curl` line of a file that the owner did not approve, and its name in the `sha256sum` line:
 
 ```bash
 cd configs/local/embedding-models/models
@@ -3823,11 +3824,14 @@ printf 'FROM %s\n' "$(pwd -W)/configs/local/embedding-models/models/nomic-embed-
 Ollama loads a model at its first request. Send one with the context length of the case, as the job's own requests do (`num_ctx` and `num_batch` both equal `context_tokens`), and see where the model runs:
 
 ```bash
-curl -s http://127.0.0.1:11435/api/embed -d '{"model": "nomic-embed-text-v1.5-q8", "input": ["probe"], "truncate": false, "options": {"num_ctx": 2048, "num_batch": 2048}}' > /dev/null
+curl -s -o configs/local/embedding-models/first-reply.json -w '%{http_code}\n' http://127.0.0.1:11435/api/embed \
+  -d '{"model": "nomic-embed-text-v1.5-q8", "input": ["probe"], "truncate": false, "options": {"num_ctx": 2048, "num_batch": 2048}}'
 "$OLLAMA" ps
 ```
 
-In the case: `served_model` is the name given to `create`, `endpoint` is `http://127.0.0.1:11435/api/embed`, `backend_version` is `ollama 0.40.21`, and `placement_notes` states what `ps` showed (for example `100% GPU`) together with the context length. An Ollama tag of the optional table is fetched into the same store with `"$OLLAMA" pull TAG`. If `create` fails, first check that the path in the Modelfile exists. A model that this Ollama cannot load fails at `create` or at the first request: write down the error line and continue with Step 5 of Task 15. Status: the live check used these environment variables, `ollama create` from a Modelfile with a `C:/...` path and `/api/embed` for nomic-embed-text v1.5 at Q4_K_M, started from a script, with the server's output in a file. The shell forms above, `ps`, `pull` and the other models have not been run.
+Expected: `curl` prints `200`. Another status means that the model did not load or did not embed: `configs/local/embedding-models/first-reply.json` holds Ollama's reason, which its log does not record, and `ollama-serve.log` holds the messages of the load.
+
+In the case: `served_model` is the name given to `create`, `endpoint` is `http://127.0.0.1:11435/api/embed`, `backend_version` is `ollama 0.40.21`, and `placement_notes` states what `ps` showed (for example `100% GPU`) together with the context length. An Ollama tag of the optional table is fetched into the same store with `"$OLLAMA" pull TAG`. If `create` fails, first check that the path in the Modelfile exists. A model that this Ollama cannot load fails at `create` or at the first request: write down the error that `create` prints or that `first-reply.json` holds, and continue with Step 5 of Task 15. Status: the live check used these environment variables, `ollama create` from a Modelfile with a `C:/...` path and `/api/embed` for nomic-embed-text v1.5 at Q4_K_M, started from a script, with the server's output in a file. The shell forms above, `ps`, `pull` and the other models have not been run.
 
 - [ ] **Step 3: Serve a file with KoboldCpp**
 
@@ -3838,7 +3842,7 @@ Start KoboldCpp in a terminal of its own. It writes its log to `koboldcpp-serve.
   --embeddingsgpu --embeddingsmaxctx 2048 --port 5011 --host 127.0.0.1 --skiplauncher --quiet > configs/local/embedding-models/koboldcpp-serve.log 2>&1
 ```
 
-The server is ready when `curl -s http://127.0.0.1:5011/api/extra/version` answers. It serves one embedding model: stop it with Ctrl+C in its terminal, and start it again for the next file. `--embeddingsmaxctx` is the `context_tokens` of the case. In the case: `platform` is `koboldcpp`, `protocol` is `openai`, `endpoint` is `http://127.0.0.1:5011/v1/embeddings`, `served_model` is the file name without `.gguf`, `backend_version` is `koboldcpp` and the version that `/api/extra/version` reports (`koboldcpp 1.125.1`), and `placement_notes` states the request and what the log shows, which `grep offloaded configs/local/embedding-models/koboldcpp-serve.log` prints: for example `Requested the GPU for the embedding model (--embeddingsgpu), context 2048; the log shows offloaded 13/13 layers to GPU.` Without `--embeddingsgpu` the model runs on the CPU.
+The server is ready when `curl -s http://127.0.0.1:5011/api/extra/version` answers. If it does not answer, or the process ends, `koboldcpp-serve.log` holds the messages of the load and the reason it failed. It serves one embedding model: stop it with Ctrl+C in its terminal, and start it again for the next file. `--embeddingsmaxctx` is the `context_tokens` of the case. In the case: `platform` is `koboldcpp`, `protocol` is `openai`, `endpoint` is `http://127.0.0.1:5011/v1/embeddings`, `served_model` is the file name without `.gguf`, `backend_version` is `koboldcpp` and the version that `/api/extra/version` reports (`koboldcpp 1.125.1`), and `placement_notes` states the request and what the log shows, which `grep offloaded configs/local/embedding-models/koboldcpp-serve.log` prints: for example `Requested the GPU for the embedding model (--embeddingsgpu), context 2048; the log shows offloaded 13/13 layers to GPU.` Without `--embeddingsgpu` the model runs on the CPU.
 
 Each start unpacks KoboldCpp, about 1 GiB, into a folder `_MEI...` of the temporary directory, and a stop that is forced leaves the folder there. After each stop, list the folders that hold KoboldCpp:
 
@@ -3905,7 +3909,7 @@ Run nomic-embed-text v1.5 on Ollama, LM Studio and KoboldCpp against the origina
 
 Ollama answers an input that does not fit with an error, so it is the reference. Run the case without `embedding.max_input_chars`. If the job fails with `FirstRequestFailed`, read the last line of its `worker.log`, in the job's attempt directory under `results/CAMPAIGN/experiments/RUN/jobs/JOB/`. `Backend HTTP status 400` there means that the input does not fit the context: set the cap to three times `context_tokens` and run again. Another cause, such as status 404 for a model name that Ollama does not know, has to be fixed first.
 
-The first request covers the longest input by characters, so a pass can still fail at a shorter input with many tokens. The job then goes on, and `worker.log` has a line such as `Pass 2 of 4, batch from passage 161: RuntimeError: Backend HTTP status 400; redirects are not followed`. An input that does not fit fails at the same batch in every pass: lower the cap by a tenth and run again. A failure at a different batch in each pass has another cause, such as the limit of Step 4; a lower cap does not fix it. Use the cap that works on the other servers too, and report it.
+The first request covers the longest input by characters, so a pass can still fail at a shorter input with many tokens. The job then goes on, and `worker.log` has a line such as `Pass 2 of 4, passages 161 to 176 of 5183: RuntimeError: Backend HTTP status 400; redirects are not followed`. An input that does not fit fails at the same batch in every pass: lower the cap by a tenth and run again. A failure at a different batch in each pass has another cause, such as the limit of Step 4; a lower cap does not fix it. Use the cap that works on the other servers too, and report it.
 
 If Ollama cannot load the model, find the cap on KoboldCpp in the same way: it answers an input that does not fit with an empty vector, which the message names as `Returned vector length differs`, and its log has a line that starts with `embeddingstype_generate: number of tokens in an input`. LM Studio cuts such an input without an error. Publish an LM Studio score only for a model, context length and cap that passed on Ollama or KoboldCpp, and mark any other LM Studio score as unchecked for truncation.
 
@@ -3918,11 +3922,17 @@ python -m llm_eval run --campaign configs/local/embedding-models/campaign.json
 python -m llm_eval status --campaign-dir results/CAMPAIGN
 ```
 
-One campaign can hold every Ollama case, because Ollama loads each model on request. KoboldCpp and LM Studio serve one file at a time: use one campaign for each file there. Do not open the files of a running campaign; read them when it has ended. A job's `worker.log` has a line for each error: the check that stopped the job, or each failed batch and query. A job that the campaign blocks before it starts, for example on battery power or with changed tracked files, has no `worker.log`; Task 12, Step 2 checks both. Each job runs one warmup pass and three measured passes. Expect minutes for a SciFact job: the live check embedded 109 to 227 short passages a second, SciFact has 5,183 longer ones, and ranking adds 2 to 6 minutes outside the timers. Measure the first job before estimating the rest. Status: `execute` ran against all three live servers in the live check, called from a script; a campaign with a live server has not been run.
+One campaign can hold every Ollama case, because Ollama loads each model on request. KoboldCpp and LM Studio serve one file at a time: use one campaign for each file there. Do not open the files of a running campaign; read them when it has ended. A job's `worker.log` has a line for each error: the check that stopped the job, each failed batch, and each failed query of a pass whose passages were all embedded. A job that the campaign blocks before it starts, for example on battery power or with changed tracked files, has no `worker.log`; Task 12, Step 2 checks both. Each job runs one warmup pass and three measured passes. Expect minutes for a SciFact job: the live check embedded 109 to 227 short passages a second, SciFact has 5,183 longer ones, and ranking adds 2 to 6 minutes outside the timers. Measure the first job before estimating the rest. Status: `execute` ran against all three live servers in the live check, called from a script; a campaign with a live server has not been run.
 
 - [ ] **Step 4: Watch for the known Windows limit of Ollama**
 
-Ollama on Windows leaves about three sockets in `TIME_WAIT` for each embedded input. No request failed in the live check (20,732 inputs), but [Ollama issue 18392](https://github.com/ollama/ollama/issues/18392) reports failures that name `connectex` under such a load. If passes fail at different batches, look for `connectex` in `configs/local/embedding-models/ollama-serve.log` and report it. Do not change the Windows port range without asking the owner.
+Ollama on Windows leaves about three sockets in `TIME_WAIT` for each embedded input. No request failed in the live check (20,732 inputs), but [Ollama issue 18392](https://github.com/ollama/ollama/issues/18392) reports failures that name `connectex` under such a load. The reason is in the body of the reply, which the client does not keep, and Ollama's log records a failed request only by its status (`| 400 |`). If passes fail at different batches, run the job again and count the sockets in `TIME_WAIT` while its passes run:
+
+```bash
+netstat -an | grep -c TIME_WAIT
+```
+
+A count near 16,400, the size of the Windows dynamic port range on this machine, points to this limit: report it. Do not change the Windows port range without asking the owner.
 
 - [ ] **Step 5: Keep at least five models**
 
@@ -3997,7 +4007,7 @@ Run the LM Studio cleanup command of Task 14, or the `unload` and `server stop` 
 
 - [ ] **Step 2: Delete the downloads and the imports**
 
-Delete `configs/local/embedding-models/models`, `configs/local/embedding-models/ollama-store`, the downloaded archives and unpacked datasets, and the KoboldCpp folders of Task 14, Step 3 that are still there. Delete the LM Studio imports of Part B: the folders `~/.lmstudio/models/llm-eval/ID`, one for each file served there, where `ID` is the first twelve characters of its SHA-256. List them before you delete them, and leave any other folder under `llm-eval/` alone: it belongs to another run. Remove the worktree of Task 16 once the owner has merged the pull request. Keep the frozen suites only if the owner wants to repeat the run. Report what was deleted and how much space it freed.
+Delete `configs/local/embedding-models/models`, `configs/local/embedding-models/ollama-store`, the downloaded archives and unpacked datasets, and the KoboldCpp folders of Task 14, Step 3 that are still there. Delete the LM Studio imports of Part B: the folders `~/.lmstudio/models/llm-eval/ID`, one for each file served there, where `ID` is the first twelve characters of its SHA-256. List them before you delete them, and leave any other folder under `llm-eval/` alone: it belongs to another run. Remove the worktree of Task 16 once the owner has merged the pull request. Delete the server logs and `first-reply.json` of Task 14 once the notes are published. Keep the frozen suites only if the owner wants to repeat the run. Report what was deleted and how much space it freed.
 
 - [ ] **Step 3: Restore LM Studio**
 
@@ -4005,14 +4015,14 @@ If LM Studio did not run at Task 12, quit it (its tray icon, Quit) and check wit
 
 ## Validation evidence
 
-Checked on 2026-12-04 on Windows 11 (Git Bash) with Python 3.12.10, in the project's virtual environment. The pull request that adds this document holds documents only, so its checks do not run the code in the blocks above. The evidence for that code is this:
+Checked on 2026-12-05 on Windows 11 (Git Bash) with Python 3.12.10, in the project's virtual environment. The pull request that adds this document holds documents only, so its checks do not run the code in the blocks above. The evidence for that code is this:
 
 - **The prototype.** Part A was first written test first in a worktree of its own. Every file block of this plan is the text of that prototype. A script built the plan from it and checked that the instructions, applied to `main` at `67b4a1b`, give exactly the 45 files the prototype adds or changes.
 - **The plan, executed.** A second script read this Markdown file, applied the 61 file instructions of Part A to a new worktree of `main` at `67b4a1b`, and ran the 35 `Run:` blocks in Git Bash, with `PYTHONPATH` and the long-path setting of "How to read a step" exported. Every command ended with the exit status of its Expected line, and every string after "The output contains" was in its output. The working tree was clean after each of the ten commits.
 - **No task leaves the repository broken.** After each of the ten commits, the 30 other test modules passed, 736 tests each time. These are all modules except the experiment's own and the three slowest (`test_legal_publication`, `test_legal_workflow`, `test_legal_routing`), which ran with the whole suite.
-- **The whole suite** (Task 11, Step 1) on the finished tree: `Ran 975 tests`, `OK (skipped=5)`, in 430 seconds. `main` at `67b4a1b` has 944 tests, and this plan adds 31.
+- **The whole suite** (Task 11, Step 1) on the finished tree: `Ran 975 tests`, `OK (skipped=5)`, in 436 seconds. `main` at `67b4a1b` has 944 tests, and this plan adds 31.
 - **The fixture campaign** (Task 11, Step 2) succeeded and printed the report row that the step states.
-- **The result is the prototype.** The committed file tree after Task 10 has the git tree id `0bc41d054373e18df14e4dbeba5b5e8c209c83bc`, which is also the tree id of the prototype.
+- **The result is the prototype.** The committed file tree after Task 10 has the git tree id `3c3b91c952a4c27b65298763f80e7d569925499d`, which is also the tree id of the prototype.
 - **A temporary directory with a short name.** The Windows runners of CI have a temporary directory with an 8.3 name. With `TEMP` and `TMP` set to such a path, the four test modules of Task 10, Step 4 passed: `Ran 71 tests`, `OK`.
 - **Linux.** A clone of the finished tree in Ubuntu 26.04 LTS under WSL2 with Python 3.12.16: the four test modules of Task 10, Step 4 passed, 71 tests in all. With Python 3.14.4 and none of the project's optional packages installed, 30 of the 31 tests of the experiment passed; the remaining one draws the report chart and needs `matplotlib`.
 
