@@ -297,6 +297,28 @@ class InstallSafetyTests(unittest.TestCase):
             runners = [Path(c[0]) for c in calls if c[1:5] == ['-m', 'pip', 'install', '-r']]
             self.assertEqual([r.is_relative_to(created) for r in runners], [True, True])
 
+    def test_ollama_install_takes_the_archive_pins_from_the_catalog(self):
+        # Readiness checks the extractor against the catalog's archive pins, so the install must use the same pins.
+        # Nothing is downloaded or installed: every command is recorded, so the install stops at the missing executable.
+        with tempfile.TemporaryDirectory() as tmp:
+            plan = install_plan(ROOT, 'ollama', OS_IDS[0], Path(tmp) / 'prefix')
+            calls = []
+
+            def record(argv, **kwargs):
+                calls.append([str(a) for a in argv])
+                return SimpleNamespace(stdout='')
+            with patch('llm_eval.provision.environment_kind', return_value=OS_IDS[0]), \
+                    patch('llm_eval.provision.https_download'), patch('llm_eval.provision.invoke', side_effect=record):
+                with self.assertRaisesRegex(ValueError, 'Ollama executable absent'):
+                    execute_install(plan, ROOT)
+            pins = read_json(ROOT / 'catalog/installers.json')['archive_packages']
+            extract = next(i for i, c in enumerate(calls) if c[1:4] == ['-m', 'llm_eval.provision', 'extract'])
+            self.assertTrue(pins)
+            self.assertEqual(calls[extract - 1][1:], ['-m', 'pip', 'install', *pins])
+            # They go into the environment this install created, whose interpreter runs the extraction.
+            created = next(Path(c[3]) for c in calls if c[1:3] == ['-m', 'venv'])
+            self.assertTrue(Path(calls[extract - 1][0]).is_relative_to(created))
+
 
 class LaunchTests(unittest.TestCase):
     def config(self, tmp, platform='llama.cpp'):
