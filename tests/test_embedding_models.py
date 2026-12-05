@@ -245,5 +245,109 @@ class SettingsTests(unittest.TestCase):
                 validate(case, ROOT)
 
 
+@contextmanager
+def serving(reply):
+    """A loopback server whose POST replies come from `reply(path, payload) -> (status, body)`."""
+    class Handler(BaseHTTPRequestHandler):
+        protocol_version = 'HTTP/1.1'
+
+        def log_message(self, *args):
+            pass
+
+        def do_POST(self):
+            payload = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+            self.server.requests.append((self.path, payload))
+            status, value = reply(self.path, payload)
+            body = json.dumps(value).encode()
+            self.send_response(status)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Content-Length', str(len(body)))
+            self.send_header('Connection', 'close')
+            self.end_headers()
+            self.wfile.write(body)
+            self.close_connection = True
+    server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+    server.requests = []
+    thread = threading.Thread(target=server.serve_forever, kwargs={'poll_interval': 0.01}, daemon=True)
+    thread.start()
+    try:
+        yield server
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
+
+
+def word_vector(text):
+    """Four buckets by text length and letters: enough for a stub server to return distinct, finite vectors."""
+    return [float(len(text)), float(text.count('e') + 1), float(text.count('a') + 1), float(len(text.split()))]
+
+
+def stub_reply(path, payload):
+    texts = payload['input']
+    if path == '/api/embed':
+        return 200, {'model': payload['model'], 'embeddings': [word_vector(t) for t in texts],
+                     'prompt_eval_count': sum(len(t.split()) for t in texts), 'load_duration': 2_000_000_000,
+                     'total_duration': 2_500_000_000}
+    items = [{'object': 'embedding', 'index': i, 'embedding': word_vector(t)} for i, t in enumerate(texts)]
+    return 200, {'object': 'list', 'data': items[::-1], 'usage': {'prompt_tokens': 0, 'total_tokens': 0}}
+
+
+class ClientTests(unittest.TestCase):
+    SETTINGS = {'dimensions': 4, 'output_dimensions': None, 'query_prefix': '', 'document_prefix': '', 'batch_size': 16,
+                'max_input_chars': None}
+
+    def config(self, server, protocol):
+        path = '/api/embed' if protocol == 'ollama' else '/v1/embeddings'
+        case = measured_case(f'http://127.0.0.1:{server.server_address[1]}{path}', protocol)
+        options = {'options': {'num_gpu': 0}} if protocol == 'ollama' else {}
+        return {**case['config'], 'request_options': {'keep_alive': '10m', **options}}
+
+    def test_both_protocols_send_only_inputs_and_keep_input_order(self):
+        from llm_eval.experiments.embedding_models.client import embed
+        texts = ['passage: a harbour ferry', 'passage: an early bakery opens']
+        with serving(stub_reply) as server:
+            ollama = embed(self.config(server, 'ollama'), texts, self.SETTINGS)
+            openai = embed(self.config(server, 'openai'), texts, self.SETTINGS)
+            (first_path, first), (second_path, second) = server.requests
+        self.assertEqual((first_path, second_path), ('/api/embed', '/v1/embeddings'))
+        self.assertEqual(first, {'model': 'tiny-embed:q8', 'input': texts, 'truncate': False,
+                                 'options': {'num_gpu': 0, 'num_ctx': 512, 'num_batch': 512}, 'keep_alive': '10m'})
+        self.assertEqual(second, {'model': 'tiny-embed:q8', 'input': texts, 'encoding_format': 'float', 'truncate': False,
+                                  'keep_alive': '10m'})
+        for result in (ollama, openai):
+            self.assertEqual([list(v) for v in result['vectors']], [list(v) for v in ollama['vectors']])
+            self.assertAlmostEqual(math.fsum(x * x for x in result['vectors'][0]), 1.0)
+            self.assertEqual(result['norms'], [math.sqrt(math.fsum(x * x for x in word_vector(t))) for t in texts])
+            self.assertGreater(result['elapsed_s'], 0)
+        self.assertEqual((ollama['prompt_tokens'], ollama['backend_load_s'], ollama['backend_total_s']), (9, 2.0, 2.5))
+        self.assertEqual((openai['prompt_tokens'], openai['backend_load_s']), (None, None))
+        self.assertEqual((ollama['reported_model'], openai['reported_model']), ('tiny-embed:q8', None))
+
+    def test_malformed_replies_never_become_vectors(self):
+        from llm_eval.experiments.embedding_models.client import embed
+        replies = {
+            'http-error': (500, {'error': 'model not loaded'}),
+            'error-body': (200, {'error': 'model not loaded'}),
+            'not-an-object': (200, [[1.0, 0.0, 0.0, 0.0]]),
+            'too-few': (200, {'embeddings': [[1.0, 0.0, 0.0, 0.0]]}),
+            'wrong-length': (200, {'embeddings': [[1.0, 0.0, 0.0], [1.0, 0.0, 0.0]]}),
+            'zero': (200, {'embeddings': [[0.0] * 4, [1.0, 0.0, 0.0, 0.0]]}),
+            'text-values': (200, {'embeddings': [['1', '0', '0', '0'], [1.0, 0.0, 0.0, 0.0]]}),
+            'null-vector': (200, {'embeddings': [None, [1.0, 0.0, 0.0, 0.0]]}),
+        }
+        for name, answer in replies.items():
+            with self.subTest(reply=name), serving(lambda path, payload: answer) as server, \
+                    self.assertRaises((RuntimeError, ValueError)):
+                embed(self.config(server, 'ollama'), ['one', 'two'], self.SETTINGS)
+        vector = [1.0, 0.0, 0.0, 0.0]
+        for name, items in {'repeated-index': [{'index': 0, 'embedding': vector}, {'index': 0, 'embedding': vector}],
+                            'missing-index': [{'embedding': vector}, {'embedding': vector}],
+                            'no-embedding': [{'index': 0}, {'index': 1}], 'not-a-list': {'index': 0}}.items():
+            with self.subTest(reply=name), serving(lambda path, payload: (200, {'data': items})) as server, \
+                    self.assertRaises((RuntimeError, ValueError)):
+                embed(self.config(server, 'openai'), ['one', 'two'], self.SETTINGS)
+
+
 if __name__ == '__main__':
     unittest.main()
