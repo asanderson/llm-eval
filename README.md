@@ -8,9 +8,9 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 
 <!-- overview-status:start -->
 
-**Latest published results (2026-12-03 UTC).** The archive contains 246 jobs across 8 experiments in 107 reports. [Latest report](docs/results/transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md)
+**Latest published results (2026-12-04 UTC).** The archive contains 252 jobs across 8 experiments in 109 reports. [Latest report](docs/results/hardware-fit/campaign-20261204T134548Z-10e4ab89-fit-hardware-fit-1/README.md)
 
-**Raider coverage** · [Native Windows (152 jobs)](#runs-raider-windows) · [WSL2 (93 jobs)](#runs-raider-wsl) · [Native Ubuntu (1 synthetic fixture)](#runs-raider-ubuntu)
+**Raider coverage** · [Native Windows (158 jobs)](#runs-raider-windows) · [WSL2 (93 jobs)](#runs-raider-wsl) · [Native Ubuntu (1 synthetic fixture)](#runs-raider-ubuntu)
 
 <!-- overview-status:end -->
 
@@ -43,7 +43,7 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 
 | Experiment | Question | Quality or fit evidence | Published coverage |
 |---|---|---|---|
-| [Hardware fit](experiments/hardware-fit/README.md) | How much context fits with usable GPU headroom? | Placement, observed tokens and correct answers | [2 projections, 11 runs](docs/results/index/experiment/hardware-fit.md) |
+| [Hardware fit](experiments/hardware-fit/README.md) | How much context fits with usable GPU headroom? | Placement, observed tokens and correct answers | [2 projections, 17 runs](docs/results/index/experiment/hardware-fit.md) |
 | [Model offloading](experiments/model-offloading/README.md) | Which memory split preserves answer quality? | Task checks or pinned benchmark score | [160 runs](docs/results/index/experiment/model-offloading.md) |
 | [Decision models](experiments/decision-models/README.md) | Does routing improve the final answer? | Decision accuracy, then downstream quality in live runs | [1 fixture, 26 runs](docs/results/index/experiment/decision-models.md) |
 | [Legal models](experiments/legal-models/README.md) | Does the memo reach a supported disposition? | Retrieval and human-reviewed matter outcomes | [2 fixtures, 4 measured runs, 2 rescores](docs/results/index/experiment/legal-models.md) |
@@ -71,6 +71,7 @@ Jump to [raider-windows](#runs-raider-windows) · [raider-wsl](#runs-raider-wsl)
 
 | Experiment and hardware | Evidence available | Read the runs |
 |---|---|---|
+| [hardware-fit · raider-windows](#runs-raider-windows-hardware-fit) | 6 model runs (3 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/hardware-fit.md) |
 | [transcription · raider-windows](#runs-raider-windows-transcription) | 5 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/transcription.md) |
 | [visual-analysis · raider-windows](#runs-raider-windows-visual-analysis) | 6 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/visual-analysis.md) |
 | [categorization · raider-windows](#runs-raider-windows-categorization) | 18 jobs (4 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/categorization.md) |
@@ -92,7 +93,7 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 #### raider-windows
 
-152 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
+158 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
 
 <a id="runs-raider-windows-categorization"></a>
 
@@ -141,6 +142,25 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 </details>
 
 [Run settings and experiment details](docs/results/index/recommended/raider-windows/decision-models.md).
+
+<a id="runs-raider-windows-hardware-fit"></a>
+
+##### hardware-fit
+
+<details><summary>Show all 6 published jobs</summary>
+
+| Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Input / configured context (tokens) | Placement evidence | Publication / job |
+|---|---|---|---|---|---|---|---|---|---|---|
+| gpt-oss-20b-mxfp4 | KoboldCpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 0.574 | 33–57 / 4096 | 25 of 25 layers reported on GPU | [2026-12-04T13:36:48.124308+00:00 · fit-hardware-fit-1-8587148155bf](docs/results/hardware-fit/campaign-20261204T133648Z-f313683c-fit-hardware-fit-1/README.md) |
+| gpt-oss-20b-mxfp4 | LM Studio | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 0.505 | 79–103 / 4096 | fit inferred from device memory, layer count unknown | [2026-12-04T13:36:48.124308+00:00 · fit-hardware-fit-1-ac8e9fc2194f](docs/results/hardware-fit/campaign-20261204T133648Z-f313683c-fit-hardware-fit-1/README.md) |
+| gpt-oss-20b-mxfp4 | Ollama | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 0.419 | 79–103 / 4096 | 25 of 25 layers reported on GPU | [2026-12-04T13:36:48.124308+00:00 · fit-hardware-fit-1-6606b76c7d4d](docs/results/hardware-fit/campaign-20261204T133648Z-f313683c-fit-hardware-fit-1/README.md) |
+| medgemma2-e4b-q8_0 | KoboldCpp | measured | failed | 9 tasks × 3 measured attempts | 27/27 | 6/27 | 0.582 | 23–46 / 4096 | 43 of 43 layers reported on GPU | [2026-12-04T13:45:49.012279+00:00 · fit-hardware-fit-1-c80026de3b59](docs/results/hardware-fit/campaign-20261204T134548Z-10e4ab89-fit-hardware-fit-1/README.md) |
+| medgemma2-e4b-q8_0 | LM Studio | measured | failed | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 1.94 | 30–53 / 4096 | layer placement unknown | [2026-12-04T13:45:49.012279+00:00 · fit-hardware-fit-1-02af95d1512b](docs/results/hardware-fit/campaign-20261204T134548Z-10e4ab89-fit-hardware-fit-1/README.md) |
+| medgemma2-e4b-q8_0 | Ollama | measured | failed | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 1.84 | 30–53 / 4096 | 43 of 43 layers reported on GPU | [2026-12-04T13:45:49.012279+00:00 · fit-hardware-fit-1-aa2ebcbf6f59](docs/results/hardware-fit/campaign-20261204T134548Z-10e4ab89-fit-hardware-fit-1/README.md) |
+
+</details>
+
+[Run settings and experiment details](docs/results/index/recommended/raider-windows/hardware-fit.md).
 
 <a id="runs-raider-windows-legal-models"></a>
 
