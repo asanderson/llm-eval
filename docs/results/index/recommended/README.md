@@ -5,7 +5,7 @@
 | Experiment | Hardware | Published jobs | Matched groups | Evidence |
 |---|---|---:|---:|---|
 | [decision-models](../experiment/decision-models.md) | [raider-windows](../hardware/raider-windows.md) | 18 | 3 | [Results and reproduction](raider-windows/decision-models.md) |
-| [model-offloading](../experiment/model-offloading.md) | [raider-windows](../hardware/raider-windows.md) | 118 | 0 | [Results and reproduction](raider-windows/model-offloading.md) |
+| [model-offloading](../experiment/model-offloading.md) | [raider-windows](../hardware/raider-windows.md) | 127 | 0 | [Results and reproduction](raider-windows/model-offloading.md) |
 | [hardware-fit](../experiment/hardware-fit.md) | [raider-windows](../hardware/raider-windows.md) | 6 | 0 | [Results and reproduction](raider-windows/hardware-fit.md) |
 | [transcription](../experiment/transcription.md) | [raider-windows](../hardware/raider-windows.md) | 5 | 0 | [Results and reproduction](raider-windows/transcription.md) |
 | [visual-analysis](../experiment/visual-analysis.md) | [raider-windows](../hardware/raider-windows.md) | 6 | 0 | [Results and reproduction](raider-windows/visual-analysis.md) |
