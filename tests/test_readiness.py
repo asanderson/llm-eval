@@ -147,7 +147,8 @@ class RuntimeTests(unittest.TestCase):
             state = {'status': 'installed', 'plan_sha256': digest(expected), 'python': str(backend_py)}
             state_file = prefix/'state.json'; state_file.write_text(json.dumps(state))
             runtime = next(c for c in r.build_checks(ROOT, selection) if c.id == 'runtime-0')
-            self.assertTrue(any('zstandard==0.25.0' in c for c in runtime.commands))
+            pins = json.loads((ROOT/'catalog/installers.json').read_text(encoding='utf-8'))['archive_packages']
+            self.assertTrue(pins and all(any(pin in c for c in runtime.commands) for pin in pins))
             self.assertFalse(any('setup.py' in str(c) for c in runtime.commands))
             self.assertEqual(json.loads(state_file.read_text()), state)
             state['plan_sha256'] = 'different'; state_file.write_text(json.dumps(state))
