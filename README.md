@@ -8,9 +8,9 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 
 <!-- overview-status:start -->
 
-**Latest published results (2026-12-03 UTC).** The archive contains 246 jobs across 8 experiments in 107 reports. [Latest report](docs/results/transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md)
+**Latest published results (2026-12-04 UTC).** The archive contains 258 jobs across 8 experiments in 111 reports. [Latest report](docs/results/model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/README.md)
 
-**Raider coverage** · [Native Windows (152 jobs)](#runs-raider-windows) · [WSL2 (93 jobs)](#runs-raider-wsl) · [Native Ubuntu (1 synthetic fixture)](#runs-raider-ubuntu)
+**Raider coverage** · [Native Windows (164 jobs)](#runs-raider-windows) · [WSL2 (93 jobs)](#runs-raider-wsl) · [Native Ubuntu (1 synthetic fixture)](#runs-raider-ubuntu)
 
 <!-- overview-status:end -->
 
@@ -44,7 +44,7 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 | Experiment | Question | Quality or fit evidence | Published coverage |
 |---|---|---|---|
 | [Hardware fit](experiments/hardware-fit/README.md) | How much context fits with usable GPU headroom? | Placement, observed tokens and correct answers | [2 projections, 11 runs](docs/results/index/experiment/hardware-fit.md) |
-| [Model offloading](experiments/model-offloading/README.md) | Which memory split preserves answer quality? | Task checks or pinned benchmark score | [160 runs](docs/results/index/experiment/model-offloading.md) |
+| [Model offloading](experiments/model-offloading/README.md) | Which memory split preserves answer quality? | Task checks or pinned benchmark score | [172 runs](docs/results/index/experiment/model-offloading.md) |
 | [Decision models](experiments/decision-models/README.md) | Does routing improve the final answer? | Decision accuracy, then downstream quality in live runs | [1 fixture, 26 runs](docs/results/index/experiment/decision-models.md) |
 | [Legal models](experiments/legal-models/README.md) | Does the memo reach a supported disposition? | Retrieval and human-reviewed matter outcomes | [2 fixtures, 4 measured runs, 2 rescores](docs/results/index/experiment/legal-models.md) |
 | [Summarization](experiments/summarization/README.md) | Does the summary retain the important facts? | Fact and citation proxies, human factuality review | [9 runs](docs/results/index/experiment/summarization.md) |
@@ -70,6 +70,7 @@ Jump to [raider-windows](#runs-raider-windows) · [raider-wsl](#runs-raider-wsl)
 
 | Experiment and hardware | Evidence available | Read the runs |
 |---|---|---|
+| [model-offloading · raider-windows](#runs-raider-windows-model-offloading) | 118 model runs (7 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/model-offloading.md) |
 | [transcription · raider-windows](#runs-raider-windows-transcription) | 5 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/transcription.md) |
 | [visual-analysis · raider-windows](#runs-raider-windows-visual-analysis) | 6 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/visual-analysis.md) |
 | [categorization · raider-windows](#runs-raider-windows-categorization) | 18 jobs (4 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/categorization.md) |
@@ -78,7 +79,6 @@ Jump to [raider-windows](#runs-raider-windows) · [raider-wsl](#runs-raider-wsl)
 | [decision-models · raider-wsl](#runs-raider-wsl-decision-models) | 22 model runs | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/decision-models.md) |
 | [model-offloading · raider-wsl](#runs-raider-wsl-model-offloading) | 54 model runs (2 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/model-offloading.md) |
 | [legal-models · raider-wsl](#runs-raider-wsl-legal-models) | 1 fixture, 2 measured model runs, 1 rescore | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/legal-models.md) |
-| [model-offloading · raider-windows](#runs-raider-windows-model-offloading) | 106 model runs (6 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/model-offloading.md) |
 | [legal-models · raider-windows](#runs-raider-windows-legal-models) | 1 fixture, 2 measured model runs, 1 rescore | [Evidence and reproduction](docs/results/index/recommended/raider-windows/legal-models.md) |
 | [decision-models · raider-windows](#runs-raider-windows-decision-models) | 4 model runs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/decision-models.md) |
 | [decision-models · raider-ubuntu](#runs-raider-ubuntu-decision-models) | 1 fixture | [Evidence and reproduction](docs/results/index/recommended/raider-ubuntu/decision-models.md) |
@@ -91,7 +91,7 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 #### raider-windows
 
-152 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
+164 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
 
 <a id="runs-raider-windows-categorization"></a>
 
@@ -162,7 +162,7 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 ##### model-offloading
 
-<details><summary>Show all 106 published jobs</summary>
+<details><summary>Show all 118 published jobs</summary>
 
 | Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
 |---|---|---|---|---|---|---|---|---|
@@ -200,6 +200,9 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 | gemma4-31b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 49.9 | [2026-11-15T14:36:06.640631+00:00 · offload-model-offloading-1-19937807a7ec](docs/results/model-offloading/campaign-20261115T143606Z-03f6333f-offload-model-offloading-1/README.md) |
 | gemma4-31b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 51.3 | [2026-11-09T18:02:47.256496+00:00 · offload-model-offloading-1-19937807a7ec](docs/results/model-offloading/campaign-20261109T180247Z-c38f462b-offload-model-offloading-1/README.md) |
 | gemma4-31b | Ollama | category-smoke | failed (1 failed warmup) | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 51.2 | [2026-11-09T15:43:41.594209+00:00 · offload-model-offloading-1-19937807a7ec](docs/results/model-offloading/campaign-20261109T154341Z-1e8d354f-offload-model-offloading-1/README.md) |
+| inkling2-mini-26b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 8.68 | [2026-12-04T14:25:52.903589+00:00 · offload-model-offloading-1-8ae344a3999b](docs/results/model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1/README.md) |
+| inkling2-mini-26b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 27/27 | 11.6 | [2026-12-04T14:25:52.903589+00:00 · offload-model-offloading-1-43d615bb4763](docs/results/model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1/README.md) |
+| inkling2-mini-26b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 27/27 | 10.4 | [2026-12-04T14:25:52.903589+00:00 · offload-model-offloading-1-0846483be630](docs/results/model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1/README.md) |
 | kimi-dev-72b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.666 | [2026-11-16T08:06:05.272633+00:00 · offload-model-offloading-1-7274223fc38b](docs/results/model-offloading/campaign-20261116T080605Z-9fa41c54-offload-model-offloading-1/README.md) |
 | kimi-dev-72b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.646 | [2026-11-10T19:41:47.897604+00:00 · offload-model-offloading-1-7274223fc38b](docs/results/model-offloading/campaign-20261110T194147Z-d3ca2090-offload-model-offloading-1/README.md) |
 | kimi-dev-72b | LM Studio | category-smoke | failed (1 failed warmup) | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.566 | [2026-11-16T08:06:05.272633+00:00 · offload-model-offloading-1-d23d1c519653](docs/results/model-offloading/campaign-20261116T080605Z-9fa41c54-offload-model-offloading-1/README.md) |
@@ -236,12 +239,18 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 | llama33-70b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 0.455 | [2026-11-10T11:36:59.213334+00:00 · offload-model-offloading-1-0390c62a7124](docs/results/model-offloading/campaign-20261110T113659Z-f9bb2ca8-offload-model-offloading-1/README.md) |
 | llama33-70b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 0.414 | [2026-11-15T20:15:25.393388+00:00 · offload-model-offloading-1-691c92382f24](docs/results/model-offloading/campaign-20261115T201525Z-d393f04a-offload-model-offloading-1/README.md) |
 | llama33-70b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 0.394 | [2026-11-10T11:36:59.213334+00:00 · offload-model-offloading-1-691c92382f24](docs/results/model-offloading/campaign-20261110T113659Z-f9bb2ca8-offload-model-offloading-1/README.md) |
+| medgemma2-26b-moe | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 21/27 | 0.579 | [2026-12-04T14:03:52.221545+00:00 · offload-model-offloading-1-c552cf9ecb5f](docs/results/model-offloading/campaign-20261204T140352Z-de5f7fa8-offload-model-offloading-1/README.md) |
+| medgemma2-26b-moe | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 21/27 | 5.47 | [2026-12-04T14:03:52.221545+00:00 · offload-model-offloading-1-678e365a89fa](docs/results/model-offloading/campaign-20261204T140352Z-de5f7fa8-offload-model-offloading-1/README.md) |
+| medgemma2-26b-moe | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 21/27 | 4.67 | [2026-12-04T14:03:52.221545+00:00 · offload-model-offloading-1-84fd8f928b2a](docs/results/model-offloading/campaign-20261204T140352Z-de5f7fa8-offload-model-offloading-1/README.md) |
 | mistral-small31 | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 6/27 | 0.583 | [2026-11-15T18:49:31.853876+00:00 · offload-model-offloading-1-129abf22eb9d](docs/results/model-offloading/campaign-20261115T184931Z-b2407d9b-offload-model-offloading-1/README.md) |
 | mistral-small31 | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 6/27 | 0.583 | [2026-11-10T08:34:34.409387+00:00 · offload-model-offloading-1-129abf22eb9d](docs/results/model-offloading/campaign-20261110T083434Z-6ad3fdfe-offload-model-offloading-1/README.md) |
 | mistral-small31 | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 6/27 | 0.46 | [2026-11-15T18:49:31.853876+00:00 · offload-model-offloading-1-d7be41a213b0](docs/results/model-offloading/campaign-20261115T184931Z-b2407d9b-offload-model-offloading-1/README.md) |
 | mistral-small31 | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 6/27 | 0.451 | [2026-11-10T08:34:34.409387+00:00 · offload-model-offloading-1-d7be41a213b0](docs/results/model-offloading/campaign-20261110T083434Z-6ad3fdfe-offload-model-offloading-1/README.md) |
 | mistral-small31 | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 6/27 | 0.369 | [2026-11-15T18:49:31.853876+00:00 · offload-model-offloading-1-7fe65a7e7e83](docs/results/model-offloading/campaign-20261115T184931Z-b2407d9b-offload-model-offloading-1/README.md) |
 | mistral-small31 | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 6/27 | 0.363 | [2026-11-10T08:34:34.409387+00:00 · offload-model-offloading-1-7fe65a7e7e83](docs/results/model-offloading/campaign-20261110T083434Z-6ad3fdfe-offload-model-offloading-1/README.md) |
+| muse-glimmer-30b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 0.582 | [2026-12-04T16:28:33.876245+00:00 · offload-model-offloading-1-1cdda96dd020](docs/results/model-offloading/campaign-20261204T162833Z-08666272-offload-model-offloading-1/README.md) |
+| muse-glimmer-30b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 45.3 | [2026-12-04T16:28:33.876245+00:00 · offload-model-offloading-1-8b6c78ec4977](docs/results/model-offloading/campaign-20261204T162833Z-08666272-offload-model-offloading-1/README.md) |
+| muse-glimmer-30b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 33.1 | [2026-12-04T16:28:33.876245+00:00 · offload-model-offloading-1-644ff6254d23](docs/results/model-offloading/campaign-20261204T162833Z-08666272-offload-model-offloading-1/README.md) |
 | nemotron-nano-30b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 3/27 | 0.58 | [2026-11-15T17:29:56.449469+00:00 · offload-model-offloading-1-d181c9d1571a](docs/results/model-offloading/campaign-20261115T172956Z-1be0350b-offload-model-offloading-1/README.md) |
 | nemotron-nano-30b | KoboldCpp | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 3/27 | 0.582 | [2026-11-09T17:49:15.300387+00:00 · offload-model-offloading-1-d181c9d1571a](docs/results/model-offloading/campaign-20261109T174915Z-128e3dcf-offload-model-offloading-1/README.md) |
 | nemotron-nano-30b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 4.53 | [2026-11-15T17:29:56.449469+00:00 · offload-model-offloading-1-efb881da8017](docs/results/model-offloading/campaign-20261115T172956Z-1be0350b-offload-model-offloading-1/README.md) |
@@ -272,6 +281,9 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 | qwen38-27b | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 7.27 | [2026-11-09T14:52:55.092230+00:00 · offload-model-offloading-1-fac3127225ae](docs/results/model-offloading/campaign-20261109T145255Z-9e9ae761-offload-model-offloading-1/README.md) |
 | qwen38-27b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 17.2 | [2026-11-15T22:24:22.141203+00:00 · offload-model-offloading-1-e1feb0ce918f](docs/results/model-offloading/campaign-20261115T222422Z-7671e746-offload-model-offloading-1/README.md) |
 | qwen38-27b | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 16.6 | [2026-11-09T14:52:55.092230+00:00 · offload-model-offloading-1-e1feb0ce918f](docs/results/model-offloading/campaign-20261109T145255Z-9e9ae761-offload-model-offloading-1/README.md) |
+| qwen4-35b-moe | KoboldCpp | category-smoke | failed | not recorded | not recorded | unscored | not recorded | [2026-12-04T17:39:15.830608+00:00 · offload-model-offloading-1-d9cdcd4bc318](docs/results/model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/README.md) |
+| qwen4-35b-moe | LM Studio | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 12/27 | 1.26 | [2026-12-04T17:39:15.830608+00:00 · offload-model-offloading-1-13f18504a3fa](docs/results/model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/README.md) |
+| qwen4-35b-moe | Ollama | category-smoke | succeeded | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 1.17 | [2026-12-04T17:39:15.830608+00:00 · offload-model-offloading-1-f8423907224f](docs/results/model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/README.md) |
 
 </details>
 
