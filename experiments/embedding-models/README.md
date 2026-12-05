@@ -75,9 +75,9 @@ The probe covers the longest input by characters. A shorter input with unusually
 
 ### What the pinned servers do
 
-Measured on 2026-12-04 on native Windows 11 with one model file on all three servers: nomic-embed-text v1.5 at Q4_K_M, loaded with a 2,048-token context.
+Measured on 2026-12-04 on native Windows 11 with one model file on all three servers: nomic-embed-text v1.5 at Q4_K_M, loaded with a 2,048-token context. KoboldCpp was measured that day at 1.125.1 and again on 2026-12-05 at 1.126, the pinned version, with the same file and the same checks. The two versions differ only in speed: every other row is the same, and they returned the same vectors (cosine 1.000000, no value more than 0.000001 apart).
 
-| Behaviour | Ollama 0.40.21, `/api/embed` | LM Studio 0.4.29+2, `/v1/embeddings` | KoboldCpp 1.125.1, `/v1/embeddings` |
+| Behaviour | Ollama 0.40.21, `/api/embed` | LM Studio 0.4.29+2, `/v1/embeddings` | KoboldCpp 1.126, `/v1/embeddings` |
 |---|---|---|---|
 | Over-long input with `truncate: false` | HTTP 400 | Embeds the first 2,048 tokens, no error | HTTP 200 with an empty vector, which the client refuses |
 | Over-long input without that field | Embeds the first 2,048 tokens | Embeds the first 2,048 tokens | Embeds the last 2,047 tokens |
@@ -88,12 +88,12 @@ Measured on 2026-12-04 on native Windows 11 with one model file on all three ser
 | Vector length | 1 | 1 | 1, printed with six decimals |
 | A batch of 16 against one input at a time | Same vectors | Same vectors | Same vectors |
 | Sockets left in `TIME_WAIT` for each embedded input | About 3.3 | One for each request | One for each request |
-| Passages embedded per second (about 40 tokens each, batches of 16) | 170 to 192 | 208 to 227 | 109 to 132 |
+| Passages embedded per second (about 40 tokens each, batches of 16) | 170 to 192 | 208 to 227 | 133 to 144 (109 to 132 on 1.125.1) |
 | nDCG@10 on the original suite | 0.9334 | 0.9334 | 0.9334 |
 
 The same text gave the same vector on all three servers (cosine 1.000000 between any two), with and without a prefix, so no server adds a prefix of its own.
 
-On the first run of Ollama and of KoboldCpp, three of the first 25 inputs took 4 to 20 seconds each; a second run of the same server showed none. The warmup pass absorbs such stalls: keep `warmups` at 1 or more.
+On the first run of Ollama and of each KoboldCpp version, three of the first eight requests (25 inputs in all) took 4 to 20 seconds each; a second run of the same server showed none. The warmup pass absorbs such stalls: keep `warmups` at 1 or more.
 
 Ollama on Windows opens about three loopback connections for each embedded input, and Windows keeps each one in the `TIME_WAIT` state after it closes. In a run of 20,732 inputs at 182 inputs a second, the count of such sockets rose within 27 seconds to about 16,400, the number of ports Windows hands out, and then stayed between 16,000 and 20,000 for the remaining 87 seconds. No request failed. [Ollama issue 18392](https://github.com/ollama/ollama/issues/18392) reports HTTP 400 errors that name `connectex` under such a load. The reason is in the body of the reply, which the client does not keep, and Ollama's log records a failed request only by its status. If passes fail at different batches on Windows with Ollama, count the sockets in `TIME_WAIT` while a pass runs, for example with `netstat -an | grep -c TIME_WAIT` in Git Bash: a count near the size of the dynamic port range points to this limit. KoboldCpp and LM Studio leave one socket for each request, which is the client's own connection.
 
