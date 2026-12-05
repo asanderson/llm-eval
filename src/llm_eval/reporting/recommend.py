@@ -103,7 +103,7 @@ def hardware_run_rows(records, report_prefix):
     """List every published job in a hardware/experiment group, including reruns."""
     experiment = records[0]['experiment']
     fit = experiment == FIT
-    latency_label, latency_key = ('Wall time (median s)', 'wall_s') if experiment == 'decision-models' else ('First text (median s)', 'visible_s')
+    latency_label, latency_key = ('Wall time (median s)', 'wall_s') if experiment in ('decision-models', 'embedding-models') else ('First text (median s)', 'visible_s')
     quality_label = 'Task quality' if experiment in task_scores.SUPPLEMENTS else 'Checks passed'
     columns = ['Model', 'Harness', 'Mode', 'Status', 'Workload', 'Completed', quality_label, latency_label]
     if fit:
@@ -135,6 +135,7 @@ EXPERIMENTS = {
     'categorization': ('Categorization', 'Does the model assign the right labels?', 'Macro-F1, exact labels and accepted coverage'),
     'visual-analysis': ('Visual analysis', 'Does the model read the image or ordered frames correctly?', 'Exact tasks, fields and valid format'),
     'transcription': ('Transcription', 'How accurately does it transcribe local audio?', 'Word-error rate (lower is better)'),
+    'embedding-models': ('Embedding models', 'Does the model retrieve the right passage, and how fast?', 'nDCG@10, recall and MRR on judged queries'),
 }
 
 

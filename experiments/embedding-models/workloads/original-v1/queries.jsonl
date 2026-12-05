@@ -1,0 +1,24 @@
+{"id": "q01", "category": "lexical", "text": "What does error code E4 on the kiln controller mean?", "relevant": {"kiln-error-codes": 2}}
+{"id": "q02", "category": "lexical", "text": "For how many days can library books be borrowed?", "relevant": {"library-loans": 2}}
+{"id": "q03", "category": "lexical", "text": "What is the annual fee for a full plot in the community garden?", "relevant": {"garden-plot-fees": 2}}
+{"id": "q04", "category": "lexical", "text": "Which file types and file size does the Tallybook import accept?", "relevant": {"tallybook-import": 2}}
+{"id": "q05", "category": "paraphrase", "text": "Will a loaf last longer if I chill it?", "relevant": {"bakery-storing-bread": 2}}
+{"id": "q06", "category": "paraphrase", "text": "How soon will I hear what the laboratory found in my sample?", "relevant": {"clinic-test-results": 2}}
+{"id": "q07", "category": "paraphrase", "text": "May I burn cut branches on my allotment?", "relevant": {"garden-bonfires": 2}}
+{"id": "q08", "category": "paraphrase", "text": "The email for choosing a new login secret no longer works. Why?", "relevant": {"tallybook-password-reset": 2}}
+{"id": "q09", "category": "hard-negative", "text": "At what times does the ferry leave on a Sunday?", "relevant": {"ferry-weekends": 2}}
+{"id": "q10", "category": "hard-negative", "text": "Where in the library can a group study together?", "relevant": {"library-group-rooms": 2}}
+{"id": "q11", "category": "hard-negative", "text": "Until when can a reservation at the hut be cancelled without losing the deposit?", "relevant": {"hut-reservations": 2}}
+{"id": "q12", "category": "hard-negative", "text": "Which Tallybook version takes away the old sync server?", "relevant": {"tallybook-3-3": 2}}
+{"id": "q13", "category": "numeric-detail", "text": "Which boat leaves the quay at 23:15?", "relevant": {"ferry-night-boat": 2}}
+{"id": "q14", "category": "numeric-detail", "text": "What costs 0.40 crowns per page?", "relevant": {"library-printing": 2}}
+{"id": "q15", "category": "numeric-detail", "text": "What has to fall below 120 °C before it may be opened?", "relevant": {"kiln-cooling": 2}}
+{"id": "q16", "category": "numeric-detail", "text": "What lapses after 14 days without an answer?", "relevant": {"garden-waiting-list": 2}}
+{"id": "q17", "category": "negation", "text": "Where on the ferry are dogs not allowed?", "relevant": {"ferry-dogs": 2}}
+{"id": "q18", "category": "negation", "text": "In which library room is group study not permitted?", "relevant": {"library-silent-room": 2}}
+{"id": "q19", "category": "negation", "text": "Which request does the clinic not accept by phone?", "relevant": {"clinic-prescriptions": 2}}
+{"id": "q20", "category": "negation", "text": "Which baked item is made without eggs?", "relevant": {"bakery-oat-biscuits": 2}}
+{"id": "q21", "category": "multi-relevant", "text": "When does the Brindle Point ferry sail?", "relevant": {"ferry-weekdays": 2, "ferry-weekends": 2, "ferry-night-boat": 1}}
+{"id": "q22", "category": "multi-relevant", "text": "How do I keep a sourdough starter alive and my bread fresh?", "relevant": {"bakery-starter-care": 2, "bakery-storing-bread": 2}}
+{"id": "q23", "category": "multi-relevant", "text": "What does the library charge money for?", "relevant": {"library-late-fees": 2, "library-printing": 2}}
+{"id": "q24", "category": "multi-relevant", "text": "What should I know before walking up to the Corrie Hut in summer?", "relevant": {"hut-route": 2, "hut-weather": 2, "hut-season": 1}}

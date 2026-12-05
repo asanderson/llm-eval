@@ -1,0 +1,17 @@
+{
+  "id": "embedding-models",
+  "version": 1,
+  "modes": [
+    "retrieval"
+  ],
+  "cases": {
+    "fixture": "cases/fixture.json",
+    "ollama-embeddinggemma-2": "cases/ollama-embeddinggemma-2.example.json",
+    "ollama-nomic-embed-text": "cases/ollama-nomic-embed-text.example.json",
+    "lmstudio-nomic-embed-text": "cases/lmstudio-nomic-embed-text.example.json",
+    "koboldcpp-nomic-embed-text": "cases/koboldcpp-nomic-embed-text.example.json",
+    "ollama-granite-embedding-r2": "cases/ollama-granite-embedding-r2.example.json",
+    "ollama-lfm25-embedding": "cases/ollama-lfm25-embedding.example.json",
+    "ollama-llama-nemotron-embed": "cases/ollama-llama-nemotron-embed.example.json"
+  }
+}

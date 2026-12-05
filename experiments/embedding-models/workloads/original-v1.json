@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "embedding-original-v1",
+  "origin": "Original fictional passages, queries and relevance judgments written for this experiment",
+  "license": "CC0-1.0",
+  "corpus": {
+    "file": "original-v1/corpus.jsonl",
+    "sha256": "721d1dde279494958c9028ce8259d1ef095fded87db5ed880524f28373232068"
+  },
+  "queries": {
+    "file": "original-v1/queries.jsonl",
+    "sha256": "188da33a2dfef145d348423dedcad26ad73052082502c9f80933abcb01e15ab4"
+  }
+}

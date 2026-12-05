@@ -3,6 +3,7 @@
 *.md text eol=lf
 *.json text eol=lf
 experiments/categorization/workloads/**/*.txt text eol=lf
+experiments/embedding-models/workloads/**/*.jsonl text eol=lf
 *.csv text eol=lf
 *.yml text eol=lf
 experiments/legal-models/workloads/*/raw/** -text

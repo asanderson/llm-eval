@@ -18,6 +18,7 @@ Time qualifying configurations across independent sessions with alternating run 
 | Categorization | Documents per minute and p95 at target concurrency |
 | Visual analysis | End-to-end time per image or clip, including preprocessing |
 | Transcription | Real-time factor and time to first transcript where streaming is required |
+| Embedding models | Passages indexed per second and p95 time to embed one query |
 
 ### Next measurements on the Raider
 

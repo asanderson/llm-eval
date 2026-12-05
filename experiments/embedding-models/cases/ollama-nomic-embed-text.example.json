@@ -1,0 +1,36 @@
+{
+  "id": "ollama-nomic-embed-text",
+  "parameters": {
+    "identity": {
+      "harness": "ollama",
+      "model": "nomic-embed-text-v1.5"
+    },
+    "suite": "../workloads/original-v1.json",
+    "config": {
+      "platform": "ollama",
+      "protocol": "ollama",
+      "endpoint": "http://127.0.0.1:11434/api/embed",
+      "model_id": "nomic-embed-text-v1.5",
+      "served_model": "REPLACE_WITH_THE_MODEL_NAME_THE_SERVER_REPORTS",
+      "model_revision": "REPLACE_WITH_IMMUTABLE_REVISION",
+      "model_sha256": "REPLACE_WITH_SHA256_OF_LOADED_MODEL_ARTIFACT",
+      "backend_version": "REPLACE_WITH_EXACT_BACKEND_VERSION",
+      "quantization": "REPLACE_WITH_LOADED_PRECISION",
+      "context_tokens": 2048,
+      "timeout_s": 120,
+      "placement_notes": "REPLACE_WITH_OBSERVED_CPU_GPU_PLACEMENT",
+      "hardware_profile": "msi-raider-18-hx-ai",
+      "os_id": "ubuntu-26.04-native",
+      "hardware_attestation": "REPLACE_WITH_BIOS_POWER_MUX_SSD_AND_DRIVER_OBSERVATIONS"
+    },
+    "embedding": {
+      "dimensions": 768,
+      "query_prefix": "search_query: ",
+      "document_prefix": "search_document: ",
+      "batch_size": 16
+    },
+    "synthetic": false,
+    "warmups": 1,
+    "repeats": 3
+  }
+}

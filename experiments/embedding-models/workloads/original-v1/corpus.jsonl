@@ -1,0 +1,48 @@
+{"id": "ferry-weekdays", "text": "On weekdays the Brindle Point ferry leaves the north quay at 07:10, 09:40 and 16:25. The crossing takes thirty-five minutes, and boarding closes five minutes before departure."}
+{"id": "ferry-weekends", "text": "On Saturdays and Sundays the Brindle Point ferry sails only twice, at 08:30 and at 17:00. There is no early crossing at the weekend, and the ticket office opens half an hour before each sailing."}
+{"id": "ferry-refunds", "text": "Ferry tickets are refunded in full when the harbour master closes the port because the wind is above forty knots. In all other cases a ticket cannot be refunded once boarding has begun."}
+{"id": "ferry-bicycles", "text": "Bicycles travel free on the ferry outside the morning peak. Between 07:00 and 09:00 a bicycle needs a supplement of two crowns, paid at the ticket office before boarding."}
+{"id": "ferry-dogs", "text": "Dogs are welcome on the car deck of the ferry if they are kept on a lead. Dogs are not allowed in the upper lounge, where food is served."}
+{"id": "ferry-night-boat", "text": "A night boat runs only during the Lantern Festival. It leaves the north quay at 23:15 and returns at one in the morning, and ordinary day tickets are not valid on it."}
+{"id": "library-loans", "text": "Library books can be borrowed for twenty-one days and films for seven days. A loan can be renewed twice unless another member has reserved the item."}
+{"id": "library-late-fees", "text": "An overdue library item costs 0.20 crowns for each day it is late, up to a limit of six crowns per item. Cards held by children are exempt from late fees."}
+{"id": "library-silent-room", "text": "The east reading room of the library is a silent room. Phones must be switched off there, and group study is not permitted in it at any time."}
+{"id": "library-group-rooms", "text": "Groups who want to study together can book one of the glass rooms on the second floor of the library for up to two hours. Conversation is expected in these rooms."}
+{"id": "library-printing", "text": "Printing at the library costs 0.10 crowns per page in black and 0.40 crowns per page in colour. Members get their first twenty pages of each month free."}
+{"id": "library-seeds", "text": "The library keeps a seed collection. A member may take up to five packets each season and is asked to bring back seeds saved from the harvest."}
+{"id": "kiln-temperatures", "text": "The studio fires bisque ware to 950 °C. Earthenware glaze firings run to 1060 °C and stoneware glaze firings to 1240 °C, each with a short hold at the top temperature."}
+{"id": "kiln-cooling", "text": "Do not open the kiln lid until the display shows a temperature below 120 °C. Opening it earlier lets cold air in, which cracks glazes and can damage the elements."}
+{"id": "kiln-loading", "text": "When loading the kiln, leave a finger width between pieces. Glazed surfaces must never touch a shelf, and every shelf needs a fresh coat of kiln wash."}
+{"id": "kiln-error-codes", "text": "If the kiln controller shows error code E4, the thermocouple has failed: switch the kiln off and call a technician. Error code E7 means that the door switch is open."}
+{"id": "kiln-ventilation", "text": "The extractor fan in the kiln room must run for the whole firing and for two hours after it ends. Never fire the kiln while the fan is out of order."}
+{"id": "kiln-clay-storage", "text": "Wrap unused clay tightly in plastic and store it in the cool cupboard. Clay that has dried out can be reclaimed by soaking it in water and wedging it again."}
+{"id": "clinic-booking", "text": "Appointments at the clinic can be booked by phone from 08:00 or through the website at any time. Same-day appointments are released at 08:00 each morning."}
+{"id": "clinic-cancelling", "text": "Please cancel a clinic appointment at least four hours before it starts. A patient who misses three appointments in one year receives a warning letter."}
+{"id": "clinic-prescriptions", "text": "A repeat prescription takes two working days to prepare. Ask for it at the pharmacy or with the online form; repeat prescriptions are not accepted by phone."}
+{"id": "clinic-flu-vaccine", "text": "From October the clinic offers the flu vaccine to adults over sixty and to people with asthma. On Saturdays no appointment is needed for it."}
+{"id": "clinic-test-results", "text": "Results of a blood test are ready three working days after the sample is taken. The clinic calls you only when a result needs a follow-up."}
+{"id": "clinic-travel-advice", "text": "Advice on staying healthy abroad is given by appointment only. Book it at least six weeks before you leave, because some vaccines need several doses."}
+{"id": "hut-season", "text": "The Corrie Hut is staffed from the middle of June to the end of September. Outside that season only the winter room is open, with six bunks and no heating."}
+{"id": "hut-route", "text": "The climb from Alder Bridge to the Corrie Hut takes about three and a half hours. The path is marked with red and white stripes, and the Stone Spring is the last place to fill a bottle."}
+{"id": "hut-weather", "text": "In July and August thunderstorms are common around the Corrie Hut in the afternoon. Set out before seven and turn back if clouds are building by midday."}
+{"id": "hut-reservations", "text": "A group of more than six people needs a reservation at the Corrie Hut, with a deposit of ten crowns per person. The deposit is returned if you cancel at least two days ahead."}
+{"id": "hut-meals", "text": "Dinner at the Corrie Hut is served at 18:30 and breakfast from 05:30. Say when you book if you need a vegetarian meal."}
+{"id": "hut-rubbish", "text": "Nothing is collected from the Corrie Hut, so carry all your rubbish back down to the valley. Empty gas canisters must not be left behind."}
+{"id": "tallybook-3-2", "text": "Tallybook version 3.2 adds export to CSV files and corrects a rounding fault in tax totals. Reports now open on the month that was viewed last."}
+{"id": "tallybook-3-3", "text": "Tallybook version 3.3 removes the legacy sync server. Anyone who still uses it has to move to account sync before the first of March, or their devices will stop updating."}
+{"id": "tallybook-password-reset", "text": "A password reset link for Tallybook stops working thirty minutes after it is sent. If yours has expired, ask for a new link from the sign-in page."}
+{"id": "tallybook-backups", "text": "Tallybook makes an automatic backup every night at 02:00 and keeps the backups of the last 14 days. A backup that you start yourself is kept until you delete it."}
+{"id": "tallybook-import", "text": "Tallybook imports CSV and OFX files of up to 10 MB. It recognises a duplicate transaction by its date, amount and payee and skips it."}
+{"id": "tallybook-two-step", "text": "Two-step sign-in for Tallybook is switched on under Security. The recovery codes are shown once, when you switch it on, and cannot be displayed again."}
+{"id": "bakery-rye-loaf", "text": "For the rye loaf mix 500 g of rye flour, 350 g of water, 100 g of sourdough starter and 10 g of salt. Let the dough rise for four hours and bake it for fifty minutes at 220 °C."}
+{"id": "bakery-storing-bread", "text": "Keep bread in a cloth bag at room temperature and eat it within three days. Do not put it in the refrigerator, where it goes stale faster; freeze slices instead."}
+{"id": "bakery-starter-care", "text": "Feed a sourdough starter with equal weights of flour and water once a day if it stands in the kitchen, or once a week if it is kept in the fridge."}
+{"id": "bakery-oat-biscuits", "text": "The oat biscuits are made from oats, butter, sugar and golden syrup and contain no eggs. Bake them for twelve minutes at 180 °C until the edges turn brown."}
+{"id": "bakery-crumb-faults", "text": "A dense crumb usually means that the dough rose for too short a time or had too little water. A gummy crumb means the loaf was cut while it was still hot."}
+{"id": "bakery-allergens", "text": "The seeded roll contains wheat and sesame. The oat biscuit contains gluten and milk but no nuts. Ask at the counter for the full list of ingredients."}
+{"id": "garden-watering", "text": "From May to September a hose may be used in the community garden only before 09:00 and after 19:00. Watering cans may be used at any time of day."}
+{"id": "garden-plot-fees", "text": "The annual fee for the community garden is 30 crowns for a half plot and 55 crowns for a full plot. Fees are due by 31 January."}
+{"id": "garden-compost", "text": "Green waste and plain cardboard are welcome in the compost bays of the garden. Cooked food, meat and dairy must not be put in them, because they attract rats."}
+{"id": "garden-bonfires", "text": "Bonfires are not permitted in the community garden at any time of year. Woody prunings can be left at the tool shed, where they are chipped for the paths."}
+{"id": "garden-bees", "text": "Beehives may be kept in the community garden only with the written consent of the committee. No plot may hold more than two hives."}
+{"id": "garden-waiting-list", "text": "Free plots in the community garden are offered in the order in which people applied. An offer lapses if it is not answered within 14 days."}

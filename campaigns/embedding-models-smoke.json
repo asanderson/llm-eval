@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "embedding-models-smoke",
+  "inventory": "../configs/targets/local.example.json",
+  "phases": [
+    {
+      "id": "embed",
+      "experiments": [
+        {
+          "id": "embedding-models",
+          "version": 1,
+          "mode": "retrieval",
+          "cases": [
+            "fixture"
+          ],
+          "hardware_configs": [
+            "raider-ubuntu"
+          ]
+        }
+      ]
+    }
+  ],
+  "reporting": {
+    "on_experiment_end": true,
+    "include_outputs": false,
+    "publish": {
+      "mode": "none"
+    }
+  }
+}
