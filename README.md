@@ -8,9 +8,9 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 
 <!-- overview-status:start -->
 
-**Latest published results (2026-12-04 UTC).** The archive contains 252 jobs across 8 experiments in 109 reports. [Latest report](docs/results/hardware-fit/campaign-20261204T134548Z-10e4ab89-fit-hardware-fit-1/README.md)
+**Latest published results (2026-12-05 UTC).** The archive contains 266 jobs across 8 experiments in 110 reports. [Latest report](docs/results/decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md)
 
-**Raider coverage** · [Native Windows (158 jobs)](#runs-raider-windows) · [WSL2 (93 jobs)](#runs-raider-wsl) · [Native Ubuntu (1 synthetic fixture)](#runs-raider-ubuntu)
+**Raider coverage** · [Native Windows (172 jobs)](#runs-raider-windows) · [WSL2 (93 jobs)](#runs-raider-wsl) · [Native Ubuntu (1 synthetic fixture)](#runs-raider-ubuntu)
 
 <!-- overview-status:end -->
 
@@ -45,7 +45,7 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 |---|---|---|---|
 | [Hardware fit](experiments/hardware-fit/README.md) | How much context fits with usable GPU headroom? | Placement, observed tokens and correct answers | [2 projections, 17 runs](docs/results/index/experiment/hardware-fit.md) |
 | [Model offloading](experiments/model-offloading/README.md) | Which memory split preserves answer quality? | Task checks or pinned benchmark score | [160 runs](docs/results/index/experiment/model-offloading.md) |
-| [Decision models](experiments/decision-models/README.md) | Does routing improve the final answer? | Decision accuracy, then downstream quality in live runs | [1 fixture, 26 runs](docs/results/index/experiment/decision-models.md) |
+| [Decision models](experiments/decision-models/README.md) | Does routing improve the final answer? | Decision accuracy, then downstream quality in live runs | [1 fixture, 40 runs](docs/results/index/experiment/decision-models.md) |
 | [Legal models](experiments/legal-models/README.md) | Does the memo reach a supported disposition? | Retrieval and human-reviewed matter outcomes | [2 fixtures, 4 measured runs, 2 rescores](docs/results/index/experiment/legal-models.md) |
 | [Summarization](experiments/summarization/README.md) | Does the summary retain the important facts? | Fact and citation proxies, human factuality review | [9 runs](docs/results/index/experiment/summarization.md) |
 | [Categorization](experiments/categorization/README.md) | Does the model assign the right labels? | Macro-F1, exact labels and accepted coverage | [18 runs](docs/results/index/experiment/categorization.md) |
@@ -70,6 +70,7 @@ Jump to [raider-windows](#runs-raider-windows) · [raider-wsl](#runs-raider-wsl)
 
 | Experiment and hardware | Evidence available | Read the runs |
 |---|---|---|
+| [decision-models · raider-windows](#runs-raider-windows-decision-models) | 18 model runs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/decision-models.md) |
 | [hardware-fit · raider-windows](#runs-raider-windows-hardware-fit) | 6 model runs (3 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/hardware-fit.md) |
 | [transcription · raider-windows](#runs-raider-windows-transcription) | 5 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/transcription.md) |
 | [visual-analysis · raider-windows](#runs-raider-windows-visual-analysis) | 6 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/visual-analysis.md) |
@@ -81,7 +82,6 @@ Jump to [raider-windows](#runs-raider-windows) · [raider-wsl](#runs-raider-wsl)
 | [legal-models · raider-wsl](#runs-raider-wsl-legal-models) | 1 fixture, 2 measured model runs, 1 rescore | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/legal-models.md) |
 | [model-offloading · raider-windows](#runs-raider-windows-model-offloading) | 106 model runs (6 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/model-offloading.md) |
 | [legal-models · raider-windows](#runs-raider-windows-legal-models) | 1 fixture, 2 measured model runs, 1 rescore | [Evidence and reproduction](docs/results/index/recommended/raider-windows/legal-models.md) |
-| [decision-models · raider-windows](#runs-raider-windows-decision-models) | 4 model runs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/decision-models.md) |
 | [decision-models · raider-ubuntu](#runs-raider-ubuntu-decision-models) | 1 fixture | [Evidence and reproduction](docs/results/index/recommended/raider-ubuntu/decision-models.md) |
 
 **Human review is pending** in 6 published legal jobs on fictional matters. See the [review denominators](docs/results/index/recommended/raider-wsl/legal-models.md#legal-evaluation).
@@ -92,7 +92,7 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 #### raider-windows
 
-158 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
+172 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
 
 <a id="runs-raider-windows-categorization"></a>
 
@@ -129,12 +129,26 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 ##### decision-models
 
-<details><summary>Show all 4 published jobs</summary>
+<details><summary>Show all 18 published jobs</summary>
 
 | Model | Harness | Mode | Status | Workload | Completed | Checks passed | Wall time (median s) | Publication / job |
 |---|---|---|---|---|---|---|---|---|
+| llm-eval-clef-flash:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.174 | [2026-12-05T12:16:06.637772+00:00 · routing-decision-models-1-53692552efaa](docs/results/decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md) |
+| llm-eval-clef:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.474 | [2026-12-05T12:16:06.637772+00:00 · routing-decision-models-1-a1e2ba931f57](docs/results/decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md) |
+| llm-eval-d1-omni:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.015 | [2026-12-05T12:16:06.637772+00:00 · routing-decision-models-1-90cc75dfb194](docs/results/decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md) |
+| llm-eval-d1:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.018 | [2026-12-05T12:16:06.637772+00:00 · routing-decision-models-1-5ade21e0220c](docs/results/decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md) |
+| llm-eval-d3-4b-q8-0:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0339 | [2026-12-05T12:16:06.637772+00:00 · routing-decision-models-1-b292eafaafa5](docs/results/decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md) |
+| llm-eval-d3-9b-q8-0:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0607 | [2026-12-05T12:16:06.637772+00:00 · routing-decision-models-1-abe4b38f4468](docs/results/decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md) |
+| llm-eval-kev-4b-q8-0:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0267 | [2026-12-05T12:16:06.637772+00:00 · routing-decision-models-1-5ef4489def37](docs/results/decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md) |
+| llm-eval-kev-9b-q8-0:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0331 | [2026-12-05T12:16:06.637772+00:00 · routing-decision-models-1-74eb85d60232](docs/results/decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md) |
+| llm-eval-laya:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.016 | [2026-12-05T12:16:06.637772+00:00 · routing-decision-models-1-092a8887aaae](docs/results/decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md) |
+| llm-eval-nimble-v3:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0623 | [2026-12-05T12:16:06.637772+00:00 · routing-decision-models-1-03dec26b1639](docs/results/decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md) |
+| llm-eval-nimble:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0524 | [2026-12-05T12:16:06.637772+00:00 · routing-decision-models-1-389a241fd7b8](docs/results/decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md) |
 | llm-eval-nimble:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0602 | [2026-11-15T13:04:20.975155+00:00 · routing-llm-routing-1-389a241fd7b8](docs/results/llm-routing/campaign-20261115T130420Z-a4e6c761-routing-llm-routing-1/README.md) |
 | llm-eval-nimble:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0496 | [2026-11-08T03:57:38.117849+00:00 · routing-llm-routing-1-389a241fd7b8](docs/results/llm-routing/campaign-20261108T035738Z-332b0246-routing-llm-routing-1/README.md) |
+| llm-eval-pplx-decider:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.113 | [2026-12-05T12:16:06.637772+00:00 · routing-decision-models-1-7e8302fbb63e](docs/results/decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md) |
+| llm-eval-tev1-0.8b:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0213 | [2026-12-05T12:16:06.637772+00:00 · routing-decision-models-1-e1434f47a6fe](docs/results/decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md) |
+| llm-eval-tev1:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0448 | [2026-12-05T12:16:06.637772+00:00 · routing-decision-models-1-25eff864a7d1](docs/results/decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md) |
 | llm-eval-tev1:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0412 | [2026-11-15T13:04:20.975155+00:00 · routing-llm-routing-1-25eff864a7d1](docs/results/llm-routing/campaign-20261115T130420Z-a4e6c761-routing-llm-routing-1/README.md) |
 | llm-eval-tev1:locked | Ollama | decision | succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0284 | [2026-11-08T03:57:38.117849+00:00 · routing-llm-routing-1-25eff864a7d1](docs/results/llm-routing/campaign-20261108T035738Z-332b0246-routing-llm-routing-1/README.md) |
 

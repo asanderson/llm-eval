@@ -2,10 +2,11 @@
 
 [Results index](../README.md) · [Executive summary](../../README.md)
 
-5 published result(s). Generated from the published bundles by `llm-eval index-results`; do not edit by hand. Ranges are the lowest and highest category medians of a job. Quality and decision counts are passes over applicable checks.
+6 published result(s). Generated from the published bundles by `llm-eval index-results`; do not edit by hand. Ranges are the lowest and highest category medians of a job. Quality and decision counts are passes over applicable checks.
 
 | Date | Experiment | Hardware | Harness | Model | Case | Output cap | Status | Requests | Errors | Median wall s | Output tok/s | Quality | Decisions | Report |
 |---|---|---|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|
+| [2026-12-05](../date/2026-12-05.md) | [decision-models](../experiment/decision-models.md) | [raider-windows](../hardware/raider-windows.md) | [ollama](../harness/ollama.md) | [llm-eval-nimble:locked](../model/llm-eval-nimble-locked.md) | ollama-nimble | – | succeeded | 6 | 0 | 0.0509–0.0529 | – | – | 6/6 | [report](../../decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md) |
 | [2026-11-24](../date/2026-11-24.md) | [decision-models](../experiment/decision-models.md) | [raider-wsl](../hardware/raider-wsl.md) | [ollama](../harness/ollama.md) | [llm-eval-nimble:locked](../model/llm-eval-nimble-locked.md) | ollama-nimble | – | succeeded | 6 | 0 | 0.0505–0.0523 | – | – | 6/6 | [report](../../decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md) |
 | [2026-11-24](../date/2026-11-24.md) | [decision-models](../experiment/decision-models.md) | [raider-wsl](../hardware/raider-wsl.md) | [ollama](../harness/ollama.md) | [llm-eval-nimble:locked](../model/llm-eval-nimble-locked.md) | ollama-nimble | – | succeeded | 6 | 0 | 0.0444–0.0527 | – | – | 6/6 | [report](../../decision-models/campaign-20261124T224117Z-ce08f5a6-routing-decision-models-1/README.md) |
 | [2026-11-18](../date/2026-11-18.md) | [decision-models](../experiment/decision-models.md) | [raider-wsl](../hardware/raider-wsl.md) | [ollama](../harness/ollama.md) | [llm-eval-nimble:locked](../model/llm-eval-nimble-locked.md) | ollama-nimble | – | succeeded | 6 | 0 | 0.0507–0.0554 | – | – | 6/6 | [report](../../llm-routing/campaign-20261118T051019Z-d72bad77-routing-llm-routing-1/README.md) |
