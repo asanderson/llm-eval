@@ -225,7 +225,8 @@ def execute_install(plan, root):
             https_download(asset['url'],asset['sha256'],archive)
             runtime=prefix/'runtime'
             if kind=='archive':
-                invoke([py,'-m','pip','install','zstandard==0.25.0'])
+                # The extractor gets the catalog's archive pins, the versions readiness checks it against.
+                invoke([py,'-m','pip','install',*read_json(Path(root)/'catalog/installers.json')['archive_packages']])
                 invoke([py,'-m','llm_eval.provision','extract',archive,runtime])
                 candidates=[runtime/'ollama.exe',runtime/'bin/ollama']
                 exe=next((p for p in candidates if p.is_file()),None)
