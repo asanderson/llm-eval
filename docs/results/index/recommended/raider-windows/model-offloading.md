@@ -2,13 +2,13 @@
 
 [Setup evidence](../README.md) · [Results index](../../README.md)
 
-**One recent run** · 2026-11-16 · nemotron-super-49b on koboldcpp. 9 tasks × 3 measured attempts. 27/27 requests completed and 15/27 checks passed.
+**One recent run** · 2026-12-04 · qwen4-35b-moe on lmstudio. 9 tasks × 3 measured attempts. 27/27 requests completed and 12/27 checks passed.
 
-The median time until text appeared was 181 s. The observed prompts used 28–52 tokens and the outputs used 402–1260 tokens. The deterministic checks cover the short answers in this workload.
+The median time until text appeared was 1.26 s. The observed prompts used 36–58 tokens and the outputs used 20–171 tokens. The deterministic checks cover the short answers in this workload.
 
-Requested context 4096 tokens, output cap 2048 tokens. Requested GPU layers 20, GPU share not recorded. Observed placement: layer placement unknown.
+Requested context 4096 tokens, output cap 2048 tokens. Requested GPU layers not recorded, GPU share 0.476. Observed placement: layer placement unknown.
 
-[Report](../../../model-offloading/campaign-20261116T201001Z-56cd5073-offload-model-offloading-1/README.md) · [Config](../../../model-offloading/campaign-20261116T201001Z-56cd5073-offload-model-offloading-1/resolved-config.json) · [CSV](../../../model-offloading/campaign-20261116T201001Z-56cd5073-offload-model-offloading-1/summary.csv) · [Raw](../../../model-offloading/campaign-20261116T201001Z-56cd5073-offload-model-offloading-1/raw/measurements.jsonl.gz)
+[Report](../../../model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/README.md) · [Config](../../../model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/resolved-config.json) · [CSV](../../../model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/summary.csv) · [Raw](../../../model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/raw/measurements.jsonl.gz)
 
 ## Matched model comparisons
 
@@ -22,13 +22,85 @@ Choose a dated report in the table. The manifest pins the code revision. Config 
 
 [Read the reproduction recipe](../../../../REPRODUCE.md) · [Download the comparison manifest](model-offloading.json).
 
-For the newest listed job (nemotron-super-49b-koboldcpp) run this from the repository root.
+For the newest listed job (qwen4-35b-moe-koboldcpp) run this from the repository root.
+
+```sh
+llm-eval result-inputs --input docs/results/model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1 --job offload-model-offloading-1-d9cdcd4bc318
+```
+
+<details><summary>Copy the input command for another job</summary>
+
+2026-12-04 · qwen4-35b-moe · lmstudio
+
+```sh
+llm-eval result-inputs --input docs/results/model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1 --job offload-model-offloading-1-13f18504a3fa
+```
+
+2026-12-04 · qwen4-35b-moe · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1 --job offload-model-offloading-1-f8423907224f
+```
+
+2026-12-04 · muse-glimmer-30b · koboldcpp
+
+```sh
+llm-eval result-inputs --input docs/results/model-offloading/campaign-20261204T162833Z-08666272-offload-model-offloading-1 --job offload-model-offloading-1-1cdda96dd020
+```
+
+2026-12-04 · muse-glimmer-30b · lmstudio
+
+```sh
+llm-eval result-inputs --input docs/results/model-offloading/campaign-20261204T162833Z-08666272-offload-model-offloading-1 --job offload-model-offloading-1-8b6c78ec4977
+```
+
+2026-12-04 · muse-glimmer-30b · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/model-offloading/campaign-20261204T162833Z-08666272-offload-model-offloading-1 --job offload-model-offloading-1-644ff6254d23
+```
+
+2026-12-04 · inkling2-mini-26b · koboldcpp
+
+```sh
+llm-eval result-inputs --input docs/results/model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1 --job offload-model-offloading-1-8ae344a3999b
+```
+
+2026-12-04 · inkling2-mini-26b · lmstudio
+
+```sh
+llm-eval result-inputs --input docs/results/model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1 --job offload-model-offloading-1-43d615bb4763
+```
+
+2026-12-04 · inkling2-mini-26b · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1 --job offload-model-offloading-1-0846483be630
+```
+
+2026-12-04 · medgemma2-26b-moe · koboldcpp
+
+```sh
+llm-eval result-inputs --input docs/results/model-offloading/campaign-20261204T140352Z-de5f7fa8-offload-model-offloading-1 --job offload-model-offloading-1-c552cf9ecb5f
+```
+
+2026-12-04 · medgemma2-26b-moe · lmstudio
+
+```sh
+llm-eval result-inputs --input docs/results/model-offloading/campaign-20261204T140352Z-de5f7fa8-offload-model-offloading-1 --job offload-model-offloading-1-678e365a89fa
+```
+
+2026-12-04 · medgemma2-26b-moe · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/model-offloading/campaign-20261204T140352Z-de5f7fa8-offload-model-offloading-1 --job offload-model-offloading-1-84fd8f928b2a
+```
+
+2026-11-16 · nemotron-super-49b · koboldcpp
 
 ```sh
 llm-eval result-inputs --input docs/results/model-offloading/campaign-20261116T201001Z-56cd5073-offload-model-offloading-1 --job offload-model-offloading-1-e10f80682fcb
 ```
-
-<details><summary>Copy the input command for another job</summary>
 
 2026-11-16 · nemotron-super-49b · lmstudio
 
@@ -668,6 +740,18 @@ One row per published job, newest first. A completed request can still fail its 
 
 | Date | Model / runtime | Mode and status | Actual workload | Completed | Checks passed | Median wall s | First visible text s | Backend decode tok/s | Evidence |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
+| 2026-12-04 | qwen4-35b-moe · koboldcpp | category-smoke · failed | not recorded | not recorded | unscored | not recorded | not recorded | not recorded | [Report](../../../model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/README.md) · [Config](../../../model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/resolved-config.json) · [Manifest](../../../model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/manifest.json) · [CSV](../../../model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/summary.csv) · [Raw](../../../model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/raw/measurements.jsonl.gz) |
+| 2026-12-04 | qwen4-35b-moe · lmstudio | category-smoke · succeeded | 9 tasks × 3 measured attempts | 27/27 | 12/27 | 1.41 | 1.26 | not recorded | [Report](../../../model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/README.md) · [Config](../../../model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/resolved-config.json) · [Manifest](../../../model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/manifest.json) · [CSV](../../../model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/summary.csv) · [Raw](../../../model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/raw/measurements.jsonl.gz) |
+| 2026-12-04 | qwen4-35b-moe · ollama | category-smoke · succeeded | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 1.67 | 1.17 | 32.9 | [Report](../../../model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/README.md) · [Config](../../../model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/resolved-config.json) · [Manifest](../../../model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/manifest.json) · [CSV](../../../model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/summary.csv) · [Raw](../../../model-offloading/campaign-20261204T173915Z-2821e3c3-offload-model-offloading-1/raw/measurements.jsonl.gz) |
+| 2026-12-04 | muse-glimmer-30b · koboldcpp | category-smoke · succeeded | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 0.74 | 0.582 | not recorded | [Report](../../../model-offloading/campaign-20261204T162833Z-08666272-offload-model-offloading-1/README.md) · [Config](../../../model-offloading/campaign-20261204T162833Z-08666272-offload-model-offloading-1/resolved-config.json) · [Manifest](../../../model-offloading/campaign-20261204T162833Z-08666272-offload-model-offloading-1/manifest.json) · [CSV](../../../model-offloading/campaign-20261204T162833Z-08666272-offload-model-offloading-1/summary.csv) · [Raw](../../../model-offloading/campaign-20261204T162833Z-08666272-offload-model-offloading-1/raw/measurements.jsonl.gz) |
+| 2026-12-04 | muse-glimmer-30b · lmstudio | category-smoke · succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 45.7 | 45.3 | not recorded | [Report](../../../model-offloading/campaign-20261204T162833Z-08666272-offload-model-offloading-1/README.md) · [Config](../../../model-offloading/campaign-20261204T162833Z-08666272-offload-model-offloading-1/resolved-config.json) · [Manifest](../../../model-offloading/campaign-20261204T162833Z-08666272-offload-model-offloading-1/manifest.json) · [CSV](../../../model-offloading/campaign-20261204T162833Z-08666272-offload-model-offloading-1/summary.csv) · [Raw](../../../model-offloading/campaign-20261204T162833Z-08666272-offload-model-offloading-1/raw/measurements.jsonl.gz) |
+| 2026-12-04 | muse-glimmer-30b · ollama | category-smoke · succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 33.3 | 33.1 | 4.14 | [Report](../../../model-offloading/campaign-20261204T162833Z-08666272-offload-model-offloading-1/README.md) · [Config](../../../model-offloading/campaign-20261204T162833Z-08666272-offload-model-offloading-1/resolved-config.json) · [Manifest](../../../model-offloading/campaign-20261204T162833Z-08666272-offload-model-offloading-1/manifest.json) · [CSV](../../../model-offloading/campaign-20261204T162833Z-08666272-offload-model-offloading-1/summary.csv) · [Raw](../../../model-offloading/campaign-20261204T162833Z-08666272-offload-model-offloading-1/raw/measurements.jsonl.gz) |
+| 2026-12-04 | inkling2-mini-26b · koboldcpp | category-smoke · succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 27 | 8.68 | not recorded | [Report](../../../model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1/README.md) · [Config](../../../model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1/resolved-config.json) · [Manifest](../../../model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1/manifest.json) · [CSV](../../../model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1/summary.csv) · [Raw](../../../model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1/raw/measurements.jsonl.gz) |
+| 2026-12-04 | inkling2-mini-26b · lmstudio | category-smoke · succeeded | 9 tasks × 3 measured attempts | 27/27 | 27/27 | 12.3 | 11.6 | not recorded | [Report](../../../model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1/README.md) · [Config](../../../model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1/resolved-config.json) · [Manifest](../../../model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1/manifest.json) · [CSV](../../../model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1/summary.csv) · [Raw](../../../model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1/raw/measurements.jsonl.gz) |
+| 2026-12-04 | inkling2-mini-26b · ollama | category-smoke · succeeded | 9 tasks × 3 measured attempts | 27/27 | 27/27 | 10.7 | 10.4 | 8.54 | [Report](../../../model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1/README.md) · [Config](../../../model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1/resolved-config.json) · [Manifest](../../../model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1/manifest.json) · [CSV](../../../model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1/summary.csv) · [Raw](../../../model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1/raw/measurements.jsonl.gz) |
+| 2026-12-04 | medgemma2-26b-moe · koboldcpp | category-smoke · succeeded | 9 tasks × 3 measured attempts | 27/27 | 21/27 | 0.579 | 0.579 | not recorded | [Report](../../../model-offloading/campaign-20261204T140352Z-de5f7fa8-offload-model-offloading-1/README.md) · [Config](../../../model-offloading/campaign-20261204T140352Z-de5f7fa8-offload-model-offloading-1/resolved-config.json) · [Manifest](../../../model-offloading/campaign-20261204T140352Z-de5f7fa8-offload-model-offloading-1/manifest.json) · [CSV](../../../model-offloading/campaign-20261204T140352Z-de5f7fa8-offload-model-offloading-1/summary.csv) · [Raw](../../../model-offloading/campaign-20261204T140352Z-de5f7fa8-offload-model-offloading-1/raw/measurements.jsonl.gz) |
+| 2026-12-04 | medgemma2-26b-moe · lmstudio | category-smoke · succeeded | 9 tasks × 3 measured attempts | 27/27 | 21/27 | 5.52 | 5.47 | not recorded | [Report](../../../model-offloading/campaign-20261204T140352Z-de5f7fa8-offload-model-offloading-1/README.md) · [Config](../../../model-offloading/campaign-20261204T140352Z-de5f7fa8-offload-model-offloading-1/resolved-config.json) · [Manifest](../../../model-offloading/campaign-20261204T140352Z-de5f7fa8-offload-model-offloading-1/manifest.json) · [CSV](../../../model-offloading/campaign-20261204T140352Z-de5f7fa8-offload-model-offloading-1/summary.csv) · [Raw](../../../model-offloading/campaign-20261204T140352Z-de5f7fa8-offload-model-offloading-1/raw/measurements.jsonl.gz) |
+| 2026-12-04 | medgemma2-26b-moe · ollama | category-smoke · succeeded | 9 tasks × 3 measured attempts | 27/27 | 21/27 | 4.72 | 4.67 | 40.6 | [Report](../../../model-offloading/campaign-20261204T140352Z-de5f7fa8-offload-model-offloading-1/README.md) · [Config](../../../model-offloading/campaign-20261204T140352Z-de5f7fa8-offload-model-offloading-1/resolved-config.json) · [Manifest](../../../model-offloading/campaign-20261204T140352Z-de5f7fa8-offload-model-offloading-1/manifest.json) · [CSV](../../../model-offloading/campaign-20261204T140352Z-de5f7fa8-offload-model-offloading-1/summary.csv) · [Raw](../../../model-offloading/campaign-20261204T140352Z-de5f7fa8-offload-model-offloading-1/raw/measurements.jsonl.gz) |
 | 2026-11-16 | nemotron-super-49b · koboldcpp | category-smoke · succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 183 | 181 | not recorded | [Report](../../../model-offloading/campaign-20261116T201001Z-56cd5073-offload-model-offloading-1/README.md) · [Config](../../../model-offloading/campaign-20261116T201001Z-56cd5073-offload-model-offloading-1/resolved-config.json) · [Manifest](../../../model-offloading/campaign-20261116T201001Z-56cd5073-offload-model-offloading-1/manifest.json) · [CSV](../../../model-offloading/campaign-20261116T201001Z-56cd5073-offload-model-offloading-1/summary.csv) · [Raw](../../../model-offloading/campaign-20261116T201001Z-56cd5073-offload-model-offloading-1/raw/measurements.jsonl.gz) |
 | 2026-11-16 | nemotron-super-49b · lmstudio | category-smoke · succeeded | 9 tasks × 3 measured attempts | 27/27 | 9/27 | 240 | 192 | not recorded | [Report](../../../model-offloading/campaign-20261116T201001Z-56cd5073-offload-model-offloading-1/README.md) · [Config](../../../model-offloading/campaign-20261116T201001Z-56cd5073-offload-model-offloading-1/resolved-config.json) · [Manifest](../../../model-offloading/campaign-20261116T201001Z-56cd5073-offload-model-offloading-1/manifest.json) · [CSV](../../../model-offloading/campaign-20261116T201001Z-56cd5073-offload-model-offloading-1/summary.csv) · [Raw](../../../model-offloading/campaign-20261116T201001Z-56cd5073-offload-model-offloading-1/raw/measurements.jsonl.gz) |
 | 2026-11-16 | nemotron-super-49b · ollama | category-smoke · succeeded | 9 tasks × 3 measured attempts | 27/27 | 12/27 | 160 | 144 | 3.08 | [Report](../../../model-offloading/campaign-20261116T201001Z-56cd5073-offload-model-offloading-1/README.md) · [Config](../../../model-offloading/campaign-20261116T201001Z-56cd5073-offload-model-offloading-1/resolved-config.json) · [Manifest](../../../model-offloading/campaign-20261116T201001Z-56cd5073-offload-model-offloading-1/manifest.json) · [CSV](../../../model-offloading/campaign-20261116T201001Z-56cd5073-offload-model-offloading-1/summary.csv) · [Raw](../../../model-offloading/campaign-20261116T201001Z-56cd5073-offload-model-offloading-1/raw/measurements.jsonl.gz) |
