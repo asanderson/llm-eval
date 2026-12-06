@@ -1,0 +1,79 @@
+{
+  "comparison_unit": "model package within a single publication, workload and named runtime",
+  "jobs": [
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-nomic-embed-text-v1.5-legal",
+      "code_revision": "4b66d4a90cf6b6b16a2d64dc416c2bd57eeaa80b",
+      "cohort_digests": [],
+      "config_sha256": "6a209a6d1f6485f444d71f01d91cb75b03eb777be94facb75d85a7ec0a395493",
+      "job_id": "embed-embedding-models-1-b5353e391d19",
+      "model": "nomic-embed-text-v1.5",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [
+        10,
+        91
+      ],
+      "report": "embedding-models/campaign-20261205T135852Z-4f6e24bc-embed-embedding-models-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "1733e4de8896e16da5ce7e2d63409ae2995338ec2e6b228efb431299e2fe24a5"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-nomic-embed-text-v1.5-original",
+      "code_revision": "4b66d4a90cf6b6b16a2d64dc416c2bd57eeaa80b",
+      "cohort_digests": [],
+      "config_sha256": "ea3adcca11e3b5d702575f233c37e520495a8769ee5a4824008c8c477a8879a7",
+      "job_id": "embed-embedding-models-1-18e2d3bd4530",
+      "model": "nomic-embed-text-v1.5",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [
+        14,
+        21
+      ],
+      "report": "embedding-models/campaign-20261205T135852Z-4f6e24bc-embed-embedding-models-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "9f2f179c10e4061b3ff7b26042f1788daeaa88da394bd90e44f0baaaa777fc91"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-nomic-embed-text-v1.5-scifact",
+      "code_revision": "4b66d4a90cf6b6b16a2d64dc416c2bd57eeaa80b",
+      "cohort_digests": [],
+      "config_sha256": "eba8b436ddedf60be2d222040ea5198229b601dfbede8ad7ee65613879d43637",
+      "job_id": "embed-embedding-models-1-f9f1015098ca",
+      "model": "nomic-embed-text-v1.5",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [
+        11,
+        68
+      ],
+      "report": "embedding-models/campaign-20261205T135852Z-4f6e24bc-embed-embedding-models-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "541abde718e44305bcdbb488fd96a96e4109f12a3562f938ea8cd94fe6a06b5f"
+        ]
+      }
+    }
+  ],
+  "matched_groups": {},
+  "schema_version": 1
+}

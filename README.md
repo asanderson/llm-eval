@@ -8,9 +8,9 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 
 <!-- overview-status:start -->
 
-**Latest published results (2026-12-05 UTC).** The archive contains 287 jobs across 8 experiments in 117 reports. [Latest report](docs/results/decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md)
+**Latest published results (2026-12-05 UTC).** The archive contains 290 jobs across 9 experiments in 118 reports. [Latest report](docs/results/embedding-models/campaign-20261205T135852Z-4f6e24bc-embed-embedding-models-1/README.md)
 
-**Raider coverage** · [Native Windows (193 jobs)](#runs-raider-windows) · [WSL2 (93 jobs)](#runs-raider-wsl) · [Native Ubuntu (1 synthetic fixture)](#runs-raider-ubuntu)
+**Raider coverage** · [Native Windows (196 jobs)](#runs-raider-windows) · [WSL2 (93 jobs)](#runs-raider-wsl) · [Native Ubuntu (1 synthetic fixture)](#runs-raider-ubuntu)
 
 <!-- overview-status:end -->
 
@@ -51,7 +51,7 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 | [Categorization](experiments/categorization/README.md) | Does the model assign the right labels? | Macro-F1, exact labels and accepted coverage | [18 runs](docs/results/index/experiment/categorization.md) |
 | [Visual analysis](experiments/visual-analysis/README.md) | Does the model read the image or ordered frames correctly? | Exact tasks, fields and valid format | [6 runs](docs/results/index/experiment/visual-analysis.md) |
 | [Transcription](experiments/transcription/README.md) | How accurately does it transcribe local audio? | Word-error rate (lower is better) | [5 runs](docs/results/index/experiment/transcription.md) |
-| [Embedding models](experiments/embedding-models/README.md) | Does the model retrieve the right passage, and how fast? | nDCG@10, recall and MRR on judged queries | No published jobs |
+| [Embedding models](experiments/embedding-models/README.md) | Does the model retrieve the right passage, and how fast? | nDCG@10, recall and MRR on judged queries | [3 runs](docs/results/index/experiment/embedding-models.md) |
 
 <!-- experiment-guide:end -->
 
@@ -71,6 +71,7 @@ Jump to [raider-windows](#runs-raider-windows) · [raider-wsl](#runs-raider-wsl)
 
 | Experiment and hardware | Evidence available | Read the runs |
 |---|---|---|
+| [embedding-models · raider-windows](#runs-raider-windows-embedding-models) | 3 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/embedding-models.md) |
 | [decision-models · raider-windows](#runs-raider-windows-decision-models) | 18 model runs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/decision-models.md) |
 | [model-offloading · raider-windows](#runs-raider-windows-model-offloading) | 127 model runs (7 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/model-offloading.md) |
 | [hardware-fit · raider-windows](#runs-raider-windows-hardware-fit) | 6 model runs (3 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/hardware-fit.md) |
@@ -93,7 +94,7 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 #### raider-windows
 
-193 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
+196 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
 
 <a id="runs-raider-windows-categorization"></a>
 
@@ -156,6 +157,22 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 </details>
 
 [Run settings and experiment details](docs/results/index/recommended/raider-windows/decision-models.md).
+
+<a id="runs-raider-windows-embedding-models"></a>
+
+##### embedding-models
+
+<details><summary>Show all 3 published jobs</summary>
+
+| Model | Harness | Mode | Status | Workload | Completed | Task quality | Wall time (median s) | Publication / job |
+|---|---|---|---|---|---|---|---|---|
+| nomic-embed-text-v1.5 | Ollama | retrieval | succeeded | 284 tasks × 3 measured attempts | 852/852 | nDCG@10 61.47% on 284 queries, recall@10 76.30%, 147 passages/s indexed | 0.0255 | [2026-12-05T13:58:52.473234+00:00 · embed-embedding-models-1-b5353e391d19](docs/results/embedding-models/campaign-20261205T135852Z-4f6e24bc-embed-embedding-models-1/README.md) |
+| nomic-embed-text-v1.5 | Ollama | retrieval | succeeded | 24 tasks × 3 measured attempts | 72/72 | nDCG@10 92.71% on 24 queries, recall@10 100.00%, 178 passages/s indexed | 0.0112 | [2026-12-05T13:58:52.473234+00:00 · embed-embedding-models-1-18e2d3bd4530](docs/results/embedding-models/campaign-20261205T135852Z-4f6e24bc-embed-embedding-models-1/README.md) |
+| nomic-embed-text-v1.5 | Ollama | retrieval | succeeded | 300 tasks × 3 measured attempts | 900/900 | nDCG@10 70.49% on 300 queries, recall@10 84.29%, 130 passages/s indexed | 0.0287 | [2026-12-05T13:58:52.473234+00:00 · embed-embedding-models-1-f9f1015098ca](docs/results/embedding-models/campaign-20261205T135852Z-4f6e24bc-embed-embedding-models-1/README.md) |
+
+</details>
+
+[Run settings and experiment details](docs/results/index/recommended/raider-windows/embedding-models.md).
 
 <a id="runs-raider-windows-hardware-fit"></a>
 
