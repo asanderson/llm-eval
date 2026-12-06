@@ -24,7 +24,7 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 
 | Topic | Documents |
 |---|---|
-| [Experiments](#experiments) | [Hardware fit](experiments/hardware-fit/README.md) · [Model offloading](experiments/model-offloading/README.md) · [Decision models](experiments/decision-models/README.md) · [Legal models](experiments/legal-models/README.md) ([walkthrough](docs/LEGAL_MODELS_WALKTHROUGH.md)) · [Visual analysis](experiments/visual-analysis/README.md) · [Summarization](experiments/summarization/README.md) · [Categorization](experiments/categorization/README.md) · [Transcription](experiments/transcription/README.md) · [Embedding models](experiments/embedding-models/README.md) · [Add a new experiment](docs/NEW_EXPERIMENT.md) |
+| [Experiments](#experiments) | [Categorization](experiments/categorization/README.md) · [Decision models](experiments/decision-models/README.md) · [Embedding models](experiments/embedding-models/README.md) · [Hardware fit](experiments/hardware-fit/README.md) · [Legal models](experiments/legal-models/README.md) ([walkthrough](docs/LEGAL_MODELS_WALKTHROUGH.md)) · [Model offloading](experiments/model-offloading/README.md) · [Summarization](experiments/summarization/README.md) · [Transcription](experiments/transcription/README.md) · [Visual analysis](experiments/visual-analysis/README.md) · [Add a new experiment](docs/NEW_EXPERIMENT.md) |
 | Summary | [Measured results](#measured-results) by hardware, workload and runtime |
 | Models | [Model catalog](docs/MODELS.md) · [Model origins and US models](docs/MODELS.md#model-origins) · [Candidate models from Ollama, Hugging Face and LM Studio](docs/MODEL_CANDIDATES.md) · [LiveBench integration](docs/LIVEBENCH.md) · [Nightly model discovery](docs/MODEL_DISCOVERY.md) · catalogs: [models](catalog/models.json), [artifact pins](catalog/model-artifacts.json), [origins](catalog/model-origins.json) |
 | Model platforms | [Setup and compatibility of every platform](docs/PLATFORMS.md): [Ollama](docs/PLATFORMS.md#ollama) · [LM Studio](docs/PLATFORMS.md#lm-studio) · [KoboldCpp](docs/PLATFORMS.md#koboldcpp) · [llama.cpp and ik_llama.cpp](docs/PLATFORMS.md#llamacpp-and-ik_llamacpp) · [KTransformers](docs/PLATFORMS.md#ktransformers) · [vLLM](docs/PLATFORMS.md#vllm) · [SGLang](docs/PLATFORMS.md#sglang) · [Hugging Face Accelerate](docs/PLATFORMS.md#hugging-face-accelerate) · [AirLLM](docs/PLATFORMS.md#airllm) · [Strata](docs/PLATFORMS.md#strata) |
@@ -43,15 +43,15 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 
 | Experiment | Question | Quality or fit evidence | Published coverage |
 |---|---|---|---|
-| [Hardware fit](experiments/hardware-fit/README.md) | How much context fits with usable GPU headroom? | Placement, observed tokens and correct answers | [2 projections, 17 runs](docs/results/index/experiment/hardware-fit.md) |
-| [Model offloading](experiments/model-offloading/README.md) | Which memory split preserves answer quality? | Task checks or pinned benchmark score | [181 runs](docs/results/index/experiment/model-offloading.md) |
-| [Decision models](experiments/decision-models/README.md) | Does routing improve the final answer? | Decision accuracy, then downstream quality in live runs | [1 fixture, 40 runs](docs/results/index/experiment/decision-models.md) |
-| [Legal models](experiments/legal-models/README.md) | Does the memo reach a supported disposition? | Retrieval and human-reviewed matter outcomes | [2 fixtures, 4 measured runs, 2 rescores](docs/results/index/experiment/legal-models.md) |
-| [Summarization](experiments/summarization/README.md) | Does the summary retain the important facts? | Fact and citation proxies, human factuality review | [9 runs](docs/results/index/experiment/summarization.md) |
 | [Categorization](experiments/categorization/README.md) | Does the model assign the right labels? | Macro-F1, exact labels and accepted coverage | [18 runs](docs/results/index/experiment/categorization.md) |
-| [Visual analysis](experiments/visual-analysis/README.md) | Does the model read the image or ordered frames correctly? | Exact tasks, fields and valid format | [6 runs](docs/results/index/experiment/visual-analysis.md) |
-| [Transcription](experiments/transcription/README.md) | How accurately does it transcribe local audio? | Word-error rate (lower is better) | [5 runs](docs/results/index/experiment/transcription.md) |
+| [Decision models](experiments/decision-models/README.md) | Does routing improve the final answer? | Decision accuracy, then downstream quality in live runs | [1 fixture, 40 runs](docs/results/index/experiment/decision-models.md) |
 | [Embedding models](experiments/embedding-models/README.md) | Does the model retrieve the right passage, and how fast? | nDCG@10, recall and MRR on judged queries | [93 runs](docs/results/index/experiment/embedding-models.md) |
+| [Hardware fit](experiments/hardware-fit/README.md) | How much context fits with usable GPU headroom? | Placement, observed tokens and correct answers | [2 projections, 17 runs](docs/results/index/experiment/hardware-fit.md) |
+| [Legal models](experiments/legal-models/README.md) | Does the memo reach a supported disposition? | Retrieval and human-reviewed matter outcomes | [2 fixtures, 4 measured runs, 2 rescores](docs/results/index/experiment/legal-models.md) |
+| [Model offloading](experiments/model-offloading/README.md) | Which memory split preserves answer quality? | Task checks or pinned benchmark score | [181 runs](docs/results/index/experiment/model-offloading.md) |
+| [Summarization](experiments/summarization/README.md) | Does the summary retain the important facts? | Fact and citation proxies, human factuality review | [9 runs](docs/results/index/experiment/summarization.md) |
+| [Transcription](experiments/transcription/README.md) | How accurately does it transcribe local audio? | Word-error rate (lower is better) | [5 runs](docs/results/index/experiment/transcription.md) |
+| [Visual analysis](experiments/visual-analysis/README.md) | Does the model read the image or ordered frames correctly? | Exact tasks, fields and valid format | [6 runs](docs/results/index/experiment/visual-analysis.md) |
 
 <!-- experiment-guide:end -->
 
