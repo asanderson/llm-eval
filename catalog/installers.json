@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-12-05",
+  "checked_on": "2026-12-06",
   "qualification": "Recipe pins, not verified laptop installations. Transitive Python dependencies are captured with pip freeze after installation; not a fully hashed dependency lock.",
   "harness_packages": [
     "psutil==7.2.2"
@@ -22,7 +22,7 @@
     "ik_llama.cpp": {
       "kind": "cmake",
       "repository": "https://github.com/ikawrakow/ik_llama.cpp.git",
-      "revision": "0ca5f15b31c296215f49ed1f48c98bb59b9382ef"
+      "revision": "d6960b3b0d2e8eb8068ea9866d0069bf12aa2e2f"
     },
     "ktransformers": {
       "kind": "pip",
@@ -53,18 +53,18 @@
     },
     "koboldcpp": {
       "kind": "executable",
-      "version": "1.126",
+      "version": "1.126.1",
       "assets": {
         "linux": {
-          "url": "https://github.com/LostRuins/koboldcpp/releases/download/v1.126/koboldcpp-linux-x64",
-          "sha256": "a310730b82278e6f3f75262e38506c98ff380e7bd6f3658b6ee9da8adae7f3db",
-          "bytes": 675382080,
+          "url": "https://github.com/LostRuins/koboldcpp/releases/download/v1.126.1/koboldcpp-linux-x64",
+          "sha256": "f41400bfdc972e239af328bd1e88b3aa401b28b54d494a0b55face015ec420d5",
+          "bytes": 675387280,
           "filename": "koboldcpp-linux-x64"
         },
         "windows": {
-          "url": "https://github.com/LostRuins/koboldcpp/releases/download/v1.126/koboldcpp.exe",
-          "sha256": "cf5afa46815d2f54ccdf5f8010cffac0725d26e3953cee9711e245430eef3d49",
-          "bytes": 667674548,
+          "url": "https://github.com/LostRuins/koboldcpp/releases/download/v1.126.1/koboldcpp.exe",
+          "sha256": "4ae233989a2e67d5ea0934f22c6fa9dd4a754dca1b76967238532f1d1a171cd3",
+          "bytes": 667675389,
           "filename": "koboldcpp.exe"
         }
       }
@@ -105,12 +105,12 @@
     "strata": {
       "kind": "strata",
       "repository": "https://github.com/Niko1221/Strata.git",
-      "revision": "117c554a849ee34b46be7055de552d32fb1aa2b1"
+      "revision": "e654c31512de7dce66cd767c210ffb28d8e26fb9"
     },
     "lmstudio": {
       "kind": "lmstudio",
-      "version": "0.4.29+2",
-      "release_date": "2026-11-25",
+      "version": "0.4.30+2",
+      "release_date": "2026-12-05",
       "installation": "operator-installed; setup verifies the lms CLI and launch verifies the running app/daemon version",
       "cli_paths": {
         "linux": "~/.lmstudio/bin/lms",
@@ -119,15 +119,15 @@
       "winget_id": "ElementLabs.LMStudio",
       "assets": {
         "windows": {
-          "url": "https://installers.lmstudio.ai/win32/x64/0.4.29-2/LM-Studio-0.4.29-2-x64.exe",
-          "sha256": "969dc4f02f44b215fc68e3ba71f6832359b688e71fd7b0c02d863fbb536c9647",
-          "filename": "LM-Studio-0.4.29-2-x64.exe",
-          "sha256_source": "https://github.com/microsoft/winget-pkgs/blob/master/manifests/e/ElementLabs/LMStudio/0.4.29%2B2/ElementLabs.LMStudio.installer.yaml"
+          "url": "https://installers.lmstudio.ai/win32/x64/0.4.30-2/LM-Studio-0.4.30-2-x64.exe",
+          "sha256": "efecb2fdda3caf1d54176af498181b4b84331c2e1e7a01201d2d3712cab4191c",
+          "filename": "LM-Studio-0.4.30-2-x64.exe",
+          "sha256_source": "https://github.com/microsoft/winget-pkgs/blob/master/manifests/e/ElementLabs/LMStudio/0.4.30%2B2/ElementLabs.LMStudio.installer.yaml"
         },
         "linux": {
-          "url": "https://installers.lmstudio.ai/linux/x64/0.4.29-2/LM-Studio-0.4.29-2-x64.AppImage",
+          "url": "https://installers.lmstudio.ai/linux/x64/0.4.30-2/LM-Studio-0.4.30-2-x64.AppImage",
           "sha256": null,
-          "filename": "LM-Studio-0.4.29-2-x64.AppImage",
+          "filename": "LM-Studio-0.4.30-2-x64.AppImage",
           "sha256_source": "vendor publishes no checksum; record the observed hash in placement_notes"
         }
       },
