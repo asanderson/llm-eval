@@ -27,7 +27,7 @@
 - Work on a branch or worktree of your own, never on `main`. Commit once for each task with the repository's configured identity. The commit commands below give the subject line only: if your session's instructions ask for an attribution trailer, add it with a second `-m` option.
 - No closing keyword (`close`, `fix`, `resolve`) before an issue number in a commit message or a pull request body.
 - Open the pull request as a draft when Part A is complete, not earlier. The owner merges.
-- The [financial analysis plan](2026-12-05-financial-analysis.md) of the same date adds lines at the same places of ten shared files: `.gitattributes`, `.github/workflows/experiment-smoke.yml`, `src/llm_eval/experiments/__init__.py`, `src/llm_eval/orchestration/quickstart.py`, `src/llm_eval/reporting/recommend.py`, `src/llm_eval/reporting/task_scores.py`, `README.md`, `docs/METHODOLOGY.md`, `docs/TEST_DATA.md`, `docs/VISUAL_GUIDE.md`. Either plan can be carried out first. Each replace instruction keeps its anchor text and adds after it, so the anchor still occurs once after the other plan, and the lines of the plan carried out second come first.
+- The [financial analysis plan](2026-12-05-financial-analysis.md) of the same date adds lines at the same places of ten shared files: `.gitattributes`, `.github/workflows/experiment-smoke.yml`, `src/llm_eval/experiments/__init__.py`, `src/llm_eval/orchestration/quickstart.py`, `src/llm_eval/reporting/recommend.py`, `src/llm_eval/reporting/task_scores.py`, `README.md`, `docs/METHODOLOGY.md`, `docs/TEST_DATA.md`, `docs/VISUAL_GUIDE.md`. Either plan can be carried out first. Each replace instruction keeps its anchor text and adds after it, so the anchor still occurs once after the other plan, and the lines of the plan carried out second come first. The one exception is the row of experiments in the contents table of `README.md`, which is in alphabetical order: each plan adds its link at its alphabetical place, so Entity recognition comes before Financial analysis whichever plan is carried out first.
 
 ## How to read a step
 
@@ -2435,18 +2435,18 @@ For a software-only check without a model server, use [the fixture campaign](../
 | Entity recognition | Precision versus recall, one point for each model, with micro-F1 contours and the text-only F1 beside each point. | Same frozen suite and type descriptions, support for each type, unsupported and undeclared-type mentions, and texts scored out of texts planned. |
 ```
 
-In the contents table of the root `README.md`, the new guide goes after the Embedding models link. The link also starts a row of the experiment table further down, so the text to find includes the link before it:
+The contents table of the root `README.md` lists the experiments in alphabetical order (`tests/test_experiment_guide.py` checks it), so the new guide goes after the Embedding models link. The link also starts a row of the experiment table further down, so the text to find includes the link before it:
 
 **In** `README.md`**, replace this text (it occurs once):**
 
 ```markdown
-[Transcription](experiments/transcription/README.md) · [Embedding models](experiments/embedding-models/README.md)
+[Decision models](experiments/decision-models/README.md) · [Embedding models](experiments/embedding-models/README.md)
 ```
 
 **with:**
 
 ```markdown
-[Transcription](experiments/transcription/README.md) · [Embedding models](experiments/embedding-models/README.md) · [Entity recognition](experiments/entity-recognition/README.md)
+[Decision models](experiments/decision-models/README.md) · [Embedding models](experiments/embedding-models/README.md) · [Entity recognition](experiments/entity-recognition/README.md)
 ```
 
 - [ ] **Step 3: Regenerate the experiment table of the root README**
@@ -2938,6 +2938,7 @@ Checked on 2026-12-05 on Windows 11 (Git Bash) with Python 3.12.10, in the proje
 - **The whole suite** (Task 8, Step 1) on the finished tree: `Ran 996 tests`, `OK (skipped=5)`, in 430 seconds. `main` at `4ee364d` has 977 tests, and this plan adds 19.
 - **The fixture campaign** (Task 8, Step 2) succeeded and printed the report row that the step states.
 - **The result is the prototype.** The committed file tree after Task 7 has the git tree id `3bcec5bc1868b58de8583db46035a860f1327ddd`, the id that the build script computed for these instructions.
+- **Changed after these checks (2026-12-06).** Pull request #169 sorted the row of experiments in the contents table of the root `README.md` alphabetically, so the `README.md` instruction of Task 7, Step 2 now finds the Decision models and Embedding models links instead of the Transcription and Embedding models links. That one instruction no longer applies to `main` at `4ee364d`, and the tree id above is that of the plan before the change. Applied in memory to the `README.md` of #169, the `README.md` instructions of this plan and the financial analysis plan, in either order, each found their text once and kept the row alphabetical.
 - **A temporary directory with a short name.** The Windows runners of CI have a temporary directory with an 8.3 name. With `TEMP` and `TMP` set to such a path, the four test modules of Task 7, Step 4 passed: `Ran 59 tests`, `OK`.
 - **Linux.** A clone of the finished tree in Ubuntu 26.04 LTS under WSL2 with Python 3.12.16: the four test modules of Task 7, Step 4 passed, 59 tests in all, and the suite's record file is checked out with LF line endings. With Python 3.14.4 and none of the project's optional packages installed, 18 of the 19 tests of the experiment passed; the remaining one exports the fixture report and needs `matplotlib`.
 
