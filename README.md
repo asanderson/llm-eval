@@ -43,15 +43,15 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 
 | Experiment | Question | Quality or fit evidence | Published coverage |
 |---|---|---|---|
-| [Hardware fit](experiments/hardware-fit/README.md) | How much context fits with usable GPU headroom? | Placement, observed tokens and correct answers | [2 projections, 17 runs](docs/results/index/experiment/hardware-fit.md) |
-| [Model offloading](experiments/model-offloading/README.md) | Which memory split preserves answer quality? | Task checks or pinned benchmark score | [181 runs](docs/results/index/experiment/model-offloading.md) |
-| [Decision models](experiments/decision-models/README.md) | Does routing improve the final answer? | Decision accuracy, then downstream quality in live runs | [1 fixture, 40 runs](docs/results/index/experiment/decision-models.md) |
-| [Legal models](experiments/legal-models/README.md) | Does the memo reach a supported disposition? | Retrieval and human-reviewed matter outcomes | [2 fixtures, 4 measured runs, 2 rescores](docs/results/index/experiment/legal-models.md) |
-| [Summarization](experiments/summarization/README.md) | Does the summary retain the important facts? | Fact and citation proxies, human factuality review | [9 runs](docs/results/index/experiment/summarization.md) |
 | [Categorization](experiments/categorization/README.md) | Does the model assign the right labels? | Macro-F1, exact labels and accepted coverage | [18 runs](docs/results/index/experiment/categorization.md) |
-| [Visual analysis](experiments/visual-analysis/README.md) | Does the model read the image or ordered frames correctly? | Exact tasks, fields and valid format | [6 runs](docs/results/index/experiment/visual-analysis.md) |
-| [Transcription](experiments/transcription/README.md) | How accurately does it transcribe local audio? | Word-error rate (lower is better) | [5 runs](docs/results/index/experiment/transcription.md) |
+| [Decision models](experiments/decision-models/README.md) | Does routing improve the final answer? | Decision accuracy, then downstream quality in live runs | [1 fixture, 40 runs](docs/results/index/experiment/decision-models.md) |
 | [Embedding models](experiments/embedding-models/README.md) | Does the model retrieve the right passage, and how fast? | nDCG@10, recall and MRR on judged queries | No published jobs |
+| [Hardware fit](experiments/hardware-fit/README.md) | How much context fits with usable GPU headroom? | Placement, observed tokens and correct answers | [2 projections, 17 runs](docs/results/index/experiment/hardware-fit.md) |
+| [Legal models](experiments/legal-models/README.md) | Does the memo reach a supported disposition? | Retrieval and human-reviewed matter outcomes | [2 fixtures, 4 measured runs, 2 rescores](docs/results/index/experiment/legal-models.md) |
+| [Model offloading](experiments/model-offloading/README.md) | Which memory split preserves answer quality? | Task checks or pinned benchmark score | [181 runs](docs/results/index/experiment/model-offloading.md) |
+| [Summarization](experiments/summarization/README.md) | Does the summary retain the important facts? | Fact and citation proxies, human factuality review | [9 runs](docs/results/index/experiment/summarization.md) |
+| [Transcription](experiments/transcription/README.md) | How accurately does it transcribe local audio? | Word-error rate (lower is better) | [5 runs](docs/results/index/experiment/transcription.md) |
+| [Visual analysis](experiments/visual-analysis/README.md) | Does the model read the image or ordered frames correctly? | Exact tasks, fields and valid format | [6 runs](docs/results/index/experiment/visual-analysis.md) |
 
 <!-- experiment-guide:end -->
 

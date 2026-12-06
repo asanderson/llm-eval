@@ -172,7 +172,7 @@ def experiment_guide(records):
         kind = r['class'] or ('fixture' if r['synthetic'] else r['mode'] if r['mode'] in ('projection', 'replay') else 'run')
         counts[r['experiment']][kind] += 1
     labels = {'measured': 'measured run', 'score-only': 'rescore', 'legacy': 'legacy job', 'invalid': 'invalid job'}
-    for key, (name, question, metric) in EXPERIMENTS.items():
+    for key, (name, question, metric) in sorted(EXPERIMENTS.items(), key=lambda item: item[1][0].casefold()):
         runs = counts[key]
         evidence = ', '.join(f'{n} {labels.get(kind, kind)}' + ('s' if n != 1 else '') for kind, n in sorted(runs.items()))
         if runs:
