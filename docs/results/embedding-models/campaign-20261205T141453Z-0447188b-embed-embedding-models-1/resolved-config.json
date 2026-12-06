@@ -1,0 +1,478 @@
+{
+  "experiment": {
+    "experiment_run_id": "embed-embedding-models-1",
+    "experiment_id": "embedding-models",
+    "version": 1,
+    "mode": "retrieval",
+    "job_ids": [
+      "embed-embedding-models-1-feea70f748b6",
+      "embed-embedding-models-1-d7666284b687",
+      "embed-embedding-models-1-f37bc28b542a"
+    ],
+    "campaign_id": "embedding-models-lmstudio-nomic-embed-text-v1.5",
+    "code_revision": "4b66d4a90cf6b6b16a2d64dc416c2bd57eeaa80b"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "embed-embedding-models-1-feea70f748b6",
+      "experiment_run_id": "embed-embedding-models-1",
+      "experiment_id": "embedding-models",
+      "experiment_version": 1,
+      "mode": "retrieval",
+      "case_id": "lmstudio-nomic-embed-text-v1.5-original",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "lmstudio",
+          "model": "nomic-embed-text-v1.5"
+        },
+        "suite": "[local path omitted]",
+        "config": {
+          "platform": "lmstudio",
+          "protocol": "openai",
+          "model_id": "nomic-embed-text-v1.5",
+          "served_model": "nomic-embed-text-v1.5-q8",
+          "model_revision": "huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF@0188c9bf409793f810680a5a431e7b899c46104c nomic-embed-text-v1.5.Q8_0.gguf",
+          "model_sha256": "3e24342164b3d94991ba9692fdc0dd08e3fd7362e0aacc396a9a5c54a544c3b7",
+          "backend_version": "lmstudio 0.4.29+2",
+          "quantization": "Q8_0",
+          "context_tokens": 2048,
+          "timeout_s": 120,
+          "placement_notes": "Requested every layer on the GPU (--gpu max), context 2048; lms ps listed the model as an embedding model on the llama.cpp engine with context 2048. LM Studio reports no layer placement for an embedding model.",
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 51.9 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 503 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: LM Studio 0.4.29+2 on 127.0.0.1:1234, started by the repository supervisor (python -m llm_eval.lmstudio serve), which imported the file by hard link and loaded it alone with --gpu max. The separate Ollama 0.40.21 of these runs on 127.0.0.1:11435 kept running with no model loaded."
+        },
+        "embedding": {
+          "dimensions": 768,
+          "query_prefix": "search_query: ",
+          "document_prefix": "search_document: ",
+          "batch_size": 16
+        },
+        "synthetic": false,
+        "warmups": 1,
+        "repeats": 3
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "faa811da572e6b764db4295db07684ddd921d58093c5bc0663c5a8505a67997a",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "9f2f179c10e4061b3ff7b26042f1788daeaa88da394bd90e44f0baaaa777fc91"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "721d1dde279494958c9028ce8259d1ef095fded87db5ed880524f28373232068"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "188da33a2dfef145d348423dedcad26ad73052082502c9f80933abcb01e15ab4"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "embed-embedding-models-1-d7666284b687",
+      "experiment_run_id": "embed-embedding-models-1",
+      "experiment_id": "embedding-models",
+      "experiment_version": 1,
+      "mode": "retrieval",
+      "case_id": "lmstudio-nomic-embed-text-v1.5-scifact",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "lmstudio",
+          "model": "nomic-embed-text-v1.5"
+        },
+        "suite": "[local path omitted]",
+        "config": {
+          "platform": "lmstudio",
+          "protocol": "openai",
+          "model_id": "nomic-embed-text-v1.5",
+          "served_model": "nomic-embed-text-v1.5-q8",
+          "model_revision": "huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF@0188c9bf409793f810680a5a431e7b899c46104c nomic-embed-text-v1.5.Q8_0.gguf",
+          "model_sha256": "3e24342164b3d94991ba9692fdc0dd08e3fd7362e0aacc396a9a5c54a544c3b7",
+          "backend_version": "lmstudio 0.4.29+2",
+          "quantization": "Q8_0",
+          "context_tokens": 2048,
+          "timeout_s": 120,
+          "placement_notes": "Requested every layer on the GPU (--gpu max), context 2048; lms ps listed the model as an embedding model on the llama.cpp engine with context 2048. LM Studio reports no layer placement for an embedding model.",
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 51.9 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 503 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: LM Studio 0.4.29+2 on 127.0.0.1:1234, started by the repository supervisor (python -m llm_eval.lmstudio serve), which imported the file by hard link and loaded it alone with --gpu max. The separate Ollama 0.40.21 of these runs on 127.0.0.1:11435 kept running with no model loaded."
+        },
+        "embedding": {
+          "dimensions": 768,
+          "query_prefix": "search_query: ",
+          "document_prefix": "search_document: ",
+          "batch_size": 16
+        },
+        "synthetic": false,
+        "warmups": 1,
+        "repeats": 3,
+        "published": {
+          "ndcg_at_10": 0.70275,
+          "citation": "MTEB results repository at f19e32b2, results/nomic-ai__nomic-embed-text-v1.5/external/SciFact.json, scores.test[0].ndcg_at_10, read 2026-12-05; imported author-reported score, no dataset revision recorded"
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "924a1a82e0eee2549a3bab204c7cfc56ed0e289f5f7da68ebb7aa9d8dad5fb87",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "541abde718e44305bcdbb488fd96a96e4109f12a3562f938ea8cd94fe6a06b5f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "a709af1800e845f0c26cec7550aaef9b6eb230c29648cf0d8a129309cc6cf447"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "90e38eafe42489ed5154ce2d788c2f35cc68ff30b41003aff1cbc66e9fb5bc3e"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "embed-embedding-models-1-f37bc28b542a",
+      "experiment_run_id": "embed-embedding-models-1",
+      "experiment_id": "embedding-models",
+      "experiment_version": 1,
+      "mode": "retrieval",
+      "case_id": "lmstudio-nomic-embed-text-v1.5-legal",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "lmstudio",
+          "model": "nomic-embed-text-v1.5"
+        },
+        "suite": "[local path omitted]",
+        "config": {
+          "platform": "lmstudio",
+          "protocol": "openai",
+          "model_id": "nomic-embed-text-v1.5",
+          "served_model": "nomic-embed-text-v1.5-q8",
+          "model_revision": "huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF@0188c9bf409793f810680a5a431e7b899c46104c nomic-embed-text-v1.5.Q8_0.gguf",
+          "model_sha256": "3e24342164b3d94991ba9692fdc0dd08e3fd7362e0aacc396a9a5c54a544c3b7",
+          "backend_version": "lmstudio 0.4.29+2",
+          "quantization": "Q8_0",
+          "context_tokens": 2048,
+          "timeout_s": 120,
+          "placement_notes": "Requested every layer on the GPU (--gpu max), context 2048; lms ps listed the model as an embedding model on the llama.cpp engine with context 2048. LM Studio reports no layer placement for an embedding model.",
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 51.9 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 503 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: LM Studio 0.4.29+2 on 127.0.0.1:1234, started by the repository supervisor (python -m llm_eval.lmstudio serve), which imported the file by hard link and loaded it alone with --gpu max. The separate Ollama 0.40.21 of these runs on 127.0.0.1:11435 kept running with no model loaded."
+        },
+        "embedding": {
+          "dimensions": 768,
+          "query_prefix": "search_query: ",
+          "document_prefix": "search_document: ",
+          "batch_size": 16
+        },
+        "synthetic": false,
+        "warmups": 1,
+        "repeats": 3,
+        "published": {
+          "ndcg_at_10": 0.60585,
+          "citation": "MTEB results repository at f19e32b2, results/nomic-ai__nomic-embed-text-v1.5/b0753ae76394dd36bcfb912a46018088bca48be0/LegalSummarization.json, scores.test[0].ndcg_at_10 (mteb 1.18.0), read 2026-12-05"
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "a01624b7cfd15d697eb99225f7ec9a00956fa86b56f03660ce83be69675b4816",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "1733e4de8896e16da5ce7e2d63409ae2995338ec2e6b228efb431299e2fe24a5"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "9bed785303059a1c05fa5b0f0325729920387a7c41ebd1a775e144e4a3fb8d32"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "fa0b67d4010c096ba22a1cd14d4c9b9a60a5a113880af1376e22e603272e2c5f"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "a1d8f6329fdc0afd83ba4c2d92873cff8a268a51211f08c261e1e0900eabb325",
+    "bcbfec5820ac47ccd0cf4be492ea915ddccf17c4c0aa6be114e7744052abb747",
+    "451f08ef102c5e90ff67788ce5b08ea0c68e51e786686df02aa4f0d7e0ba6821",
+    "743eb33a35d813f0ba8f99275a162dfb3db41e0a68a837e9ee3f0f41106a22b3",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "33ab9a9ecfc457745a84d99bca505d66db0008a205cb5712a1aa77ace51e1bc0",
+    "2ab726890bd15252cfe4e8cab47835568f8d001024cfdd24c7781c569c0057e4",
+    "9f2f179c10e4061b3ff7b26042f1788daeaa88da394bd90e44f0baaaa777fc91",
+    "721d1dde279494958c9028ce8259d1ef095fded87db5ed880524f28373232068",
+    "188da33a2dfef145d348423dedcad26ad73052082502c9f80933abcb01e15ab4",
+    "541abde718e44305bcdbb488fd96a96e4109f12a3562f938ea8cd94fe6a06b5f",
+    "a709af1800e845f0c26cec7550aaef9b6eb230c29648cf0d8a129309cc6cf447",
+    "90e38eafe42489ed5154ce2d788c2f35cc68ff30b41003aff1cbc66e9fb5bc3e",
+    "1733e4de8896e16da5ce7e2d63409ae2995338ec2e6b228efb431299e2fe24a5",
+    "9bed785303059a1c05fa5b0f0325729920387a7c41ebd1a775e144e4a3fb8d32",
+    "fa0b67d4010c096ba22a1cd14d4c9b9a60a5a113880af1376e22e603272e2c5f"
+  ]
+}

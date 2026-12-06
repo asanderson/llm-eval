@@ -1,0 +1,266 @@
+{
+  "schema_version": 2,
+  "experiment_id": "embedding-models",
+  "experiment_run_id": "embed-embedding-models-1",
+  "publication_id": "campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1",
+  "campaign_id": "embedding-models-ollama-models",
+  "created_utc": "2026-12-05T14:21:54.897739+00:00",
+  "code_revision": "4b66d4a90cf6b6b16a2d64dc416c2bd57eeaa80b",
+  "status": "incomplete",
+  "synthetic": false,
+  "coverage": [
+    {
+      "job_id": "embed-embedding-models-1-0c9069efb513",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-e44f8a0eb004",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-966ee337afb6",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-1aa7b3661eb8",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-c53bc9bc73f6",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-eca1f028cc14",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-dbbbf9f972df",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-3b2d22102f80",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-08c0ab7d883c",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-a92e620e7775",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-190db6647eaf",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-c143880b6771",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-940b5782c370",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-2adffa1143b1",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-04b69b7dcd42",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-e5a08a64da97",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-e19ed37fb7f6",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-cc20a782e40f",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-bcd2a5716851",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-af1d46262aaf",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-f355f24c6cca",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-5db683d638e1",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-906d42008477",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-60eec540309f",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-49f71a9745da",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-4add20d6028c",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 2
+    },
+    {
+      "job_id": "embed-embedding-models-1-db7cf8f51412",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-bb961a212401",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-6e07a81f5d74",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-60a7590d08be",
+      "status": "failed",
+      "reason": null,
+      "attempts": 2
+    },
+    {
+      "job_id": "embed-embedding-models-1-45e880e2adfa",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-52d24a6df985",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-47ab5043d97a",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-d0d2a690f996",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-202c4f3470b4",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-307e5002bd0c",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-addb7bd92165",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-184915f38855",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-e3a38bc91915",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    }
+  ],
+  "raw_records": 43964,
+  "removed_fields": [
+    "absolute_path_values",
+    "endpoint",
+    "host",
+    "python"
+  ],
+  "files": {
+    "diagrams/results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/latency.png": "e087ceabe6c0c6163de2d71aea852b72a44b75a2ac0dc40dea0d4102635b3143",
+    "docs/results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/benchmark-summary.csv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/benchmark-summary.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "docs/results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/embedding-models-summary.json": "4349a2059752a165a3f4f6b107aff541d21bf72846058950d4ec3fd67d401642",
+    "docs/results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/raw/measurements.jsonl.gz": "2ed96923b04456b137c12676a335615bdf3c324b65f97801640cf5e199574fc9",
+    "docs/results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md": "4abd1654ed2590a4d2c1a17311b1b2b4c0a9dc8980575240702b68a1f1034fd1",
+    "docs/results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/resolved-config.json": "7dce2d267601f59b035d8e6db11ab0262fa0cb0677201f5a4ec1f31038f89452",
+    "docs/results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/summary.csv": "cc0a1a168436ab3b84cc4a7185599cb0d3c2bafedd4b99ecd80453d0e641957d",
+    "docs/results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/summary.json": "67240d85e1c8d154badb7f858579a0a76f18f94e9b37b598063af3985abc97de"
+  },
+  "report_fingerprint": "9b13c77717d897df3ffebb6454d3a4a20ae88bc8e64a46c04adba6f6e9f3f3a0"
+}

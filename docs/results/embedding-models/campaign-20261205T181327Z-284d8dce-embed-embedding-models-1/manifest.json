@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "experiment_id": "embedding-models",
+  "experiment_run_id": "embed-embedding-models-1",
+  "publication_id": "campaign-20261205T181327Z-284d8dce-embed-embedding-models-1",
+  "campaign_id": "embedding-models-koboldcpp-nomic-embed-text-v2-moe",
+  "created_utc": "2026-12-05T18:13:27.704194+00:00",
+  "code_revision": "4b66d4a90cf6b6b16a2d64dc416c2bd57eeaa80b",
+  "status": "complete",
+  "synthetic": false,
+  "coverage": [
+    {
+      "job_id": "embed-embedding-models-1-3b12e258ff9b",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-9d0ef8313983",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-a10621d41113",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    }
+  ],
+  "raw_records": 2853,
+  "removed_fields": [
+    "absolute_path_values",
+    "endpoint",
+    "host",
+    "python"
+  ],
+  "files": {
+    "diagrams/results/embedding-models/campaign-20261205T181327Z-284d8dce-embed-embedding-models-1/latency.png": "86b6c2c6800e16c242ba1791ced0d9302ab3a687655076498896c8a72c2722f1",
+    "docs/results/embedding-models/campaign-20261205T181327Z-284d8dce-embed-embedding-models-1/benchmark-summary.csv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/results/embedding-models/campaign-20261205T181327Z-284d8dce-embed-embedding-models-1/benchmark-summary.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "docs/results/embedding-models/campaign-20261205T181327Z-284d8dce-embed-embedding-models-1/embedding-models-summary.json": "d43e89246d1555dcbb1a667bfdd8228b3716762eef0f54ceeac1a73a8d1da4a1",
+    "docs/results/embedding-models/campaign-20261205T181327Z-284d8dce-embed-embedding-models-1/raw/measurements.jsonl.gz": "9922b36285596bff4825e5269152816e6365699427b06eaaf7f862f48dd10850",
+    "docs/results/embedding-models/campaign-20261205T181327Z-284d8dce-embed-embedding-models-1/README.md": "ccb2c8bfb344b88f82ce377ba0c03b429e6acca777ff35afe26dbc2338c7f344",
+    "docs/results/embedding-models/campaign-20261205T181327Z-284d8dce-embed-embedding-models-1/resolved-config.json": "61326f7ed8014347d6007834b12223fb754eb16f98c9feec351b5867deb60fe1",
+    "docs/results/embedding-models/campaign-20261205T181327Z-284d8dce-embed-embedding-models-1/summary.csv": "bdf234a045d3b083dcf5af3deb7d85055f57ebbf1f374a6e250cbc41b9983644",
+    "docs/results/embedding-models/campaign-20261205T181327Z-284d8dce-embed-embedding-models-1/summary.json": "cb3ef43e8cf98c75fb3cb0101573f002c8bde0c3da7757529a67a36bedcbe9be"
+  },
+  "report_fingerprint": "74b2710800eac75056f519534a658ad0d86e83967d39d0377f6ca85d3b58d8a9"
+}

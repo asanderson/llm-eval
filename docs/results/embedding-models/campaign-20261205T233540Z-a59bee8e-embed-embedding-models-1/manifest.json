@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "experiment_id": "embedding-models",
+  "experiment_run_id": "embed-embedding-models-1",
+  "publication_id": "campaign-20261205T233540Z-a59bee8e-embed-embedding-models-1",
+  "campaign_id": "embedding-models-lmstudio-nomic-embed-text-v2-moe",
+  "created_utc": "2026-12-05T23:35:40.825426+00:00",
+  "code_revision": "4b66d4a90cf6b6b16a2d64dc416c2bd57eeaa80b",
+  "status": "complete",
+  "synthetic": false,
+  "coverage": [
+    {
+      "job_id": "embed-embedding-models-1-37de99b49711",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-c70b2dd05a5a",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "embed-embedding-models-1-c308df1c735f",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    }
+  ],
+  "raw_records": 2752,
+  "removed_fields": [
+    "absolute_path_values",
+    "endpoint",
+    "host",
+    "python"
+  ],
+  "files": {
+    "diagrams/results/embedding-models/campaign-20261205T233540Z-a59bee8e-embed-embedding-models-1/latency.png": "6526e6eed5fac5314d7b3c99f8a6c8241749d703c24b9bfd605bd57a22a56027",
+    "docs/results/embedding-models/campaign-20261205T233540Z-a59bee8e-embed-embedding-models-1/benchmark-summary.csv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/results/embedding-models/campaign-20261205T233540Z-a59bee8e-embed-embedding-models-1/benchmark-summary.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "docs/results/embedding-models/campaign-20261205T233540Z-a59bee8e-embed-embedding-models-1/embedding-models-summary.json": "b4cc425c15928e919d96ed52efa99ab4119e14ae9b7fc07aa9ea07f6a0887d94",
+    "docs/results/embedding-models/campaign-20261205T233540Z-a59bee8e-embed-embedding-models-1/raw/measurements.jsonl.gz": "ecd4114e312d8e653d96192db63eb3323bce6bb425bd44fd2b790a165cd4e8b6",
+    "docs/results/embedding-models/campaign-20261205T233540Z-a59bee8e-embed-embedding-models-1/README.md": "335f3ddb06b5d36846619b54faac07ae5770f0d72cd35d78af35840f267c3983",
+    "docs/results/embedding-models/campaign-20261205T233540Z-a59bee8e-embed-embedding-models-1/resolved-config.json": "1c9afd19d2dd5c37236dfab9e3571be3e3ca84420e226ef98ad94c4904880e1e",
+    "docs/results/embedding-models/campaign-20261205T233540Z-a59bee8e-embed-embedding-models-1/summary.csv": "2f67e86e71ec710eba3c0f2466a6b836917db20a6da6ad845ade37fccd8ab163",
+    "docs/results/embedding-models/campaign-20261205T233540Z-a59bee8e-embed-embedding-models-1/summary.json": "0f3b2a7ecae12880fbd13be04691d4ba14122b8291aee948168595ba3ec99997"
+  },
+  "report_fingerprint": "233173f431d3f7cc2a1f64a91fd270faad1c3cfc89694679a7c333a17581578b"
+}
