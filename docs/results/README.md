@@ -629,6 +629,9 @@ These notes describe the dated campaigns below. Later reruns, different protocol
 
 MSI Raider 18 HX AI A2XWJG, Intel Core Ultra 9 285HX, NVIDIA RTX 5090 Laptop (24,463 MiB, driver 610.74), 63.4 GiB RAM, Phison 2 TB NVMe (NTFS), Windows 11 Pro 10.0.26300, AC power, MSI Center "Best Performance", MUX in MSHybrid mode. VMware, the consumer Ollama tray app and Teams were closed before the measured runs, with one exception: the Ollama tray app was running idle, with no model loaded, during the Gemma 4 26B A4B campaign of 2026-11-11, and a Claude Code session with background agents was reading source files on the host during that campaign. The sections from 2026-12-02 on state their own conditions, and the attestations of those runs list the other programs that were running.
 
+<!-- embedding-models-windows-2026-12-05-bullet:start -->
+- **Embedding models on Windows, 2026-12-05** ([tables and notes](#embedding-models-on-windows-2026-12-05)). The first measurement of the experiment: fourteen embedding models on three retrieval suites, every model on Ollama 0.40.21, ten on KoboldCpp 1.126 and seven on LM Studio 0.4.29+2, 93 jobs in 19 campaigns. On the mean nDCG@10 of SciFact and LegalSummarization, Qwen3-Embedding-8B (0.7453), EmbeddingGemma 2 (0.7437) and Llama Nemotron Embed 1B v2 (0.7434) lead, within 0.002 of each other; the last two are US models and index SciFact about five times as fast as Qwen3-Embedding-8B. LM Studio gives Ollama's scores to four decimals for all seven models it ran; KoboldCpp differs on four of its ten models, by up to 0.0154, and indexes the Qwen3 models at 4 to 6 passages per second. Ollama's runner failed three times with a CUDA error and a reset of the GPU, on the 16-bit library models `snowflake-arctic-embed2` and `bge-m3`; one job is recorded as failed. The host wrote to its page file in one 2-second sample of 24,918.
+<!-- embedding-models-windows-2026-12-05-bullet:end -->
 <!-- decision-models-windows-2026-12-05-bullet:start -->
 - **Decision models on Windows, 2026-12-05** ([table and notes](#decision-models-on-windows-2026-12-05)). All fourteen case templates of the experiment, the ten of the WSL2 run of 2026-11-24 and four new ones for `d3` and `kev` at 4B and 9B, choose the right category in six of six decisions on Ollama 0.40.21. `d1-omni`, `laya` and `d1` decide in 15 to 18 ms, `d3` and `kev` in 27 to 61 ms. `clef-flash` and `clef` take 0.17 and 0.47 s with only 10 of 33 and 4 of 65 layers on the GPU: Ollama started them with a micro-batch of their whole 16,384-token context, and llama.cpp's compute buffer for it left little room for weights. The two US models, `d1` and `d1-omni` of Liquid AI, are among the three fastest. The host did not page.
 <!-- decision-models-windows-2026-12-05-bullet:end -->
@@ -718,6 +721,125 @@ The laptop of `raider-windows` (MSI Raider 18 HX AI A2XWJG, Intel Core Ultra 9 2
 #### `raider-ubuntu`
 
 Synthetic fixture run only. No conclusions.
+
+<!-- embedding-models-windows-2026-12-05:start -->
+
+### Embedding models on Windows, 2026-12-05
+
+The [embedding models experiment](../../experiments/embedding-models/README.md) was measured for the first time on `raider-windows`, from 13:58 UTC on 2026-12-05 to 01:36 UTC on 2026-12-06, on code revision `4b66d4a`, in 19 campaigns of 93 jobs. Fourteen embedding models ran on three retrieval suites: every model on Ollama 0.40.21, ten on KoboldCpp 1.126 and seven on LM Studio 0.4.29+2, the versions the installer catalog pins. A job embeds every passage of its suite in batches of 16 and then each query alone, and ranks the passages for each query. It makes one warm-up pass and three measured passes; the scores use the first measured pass and count every planned query, a failed one as zero ([scores and denominators](../../experiments/embedding-models/README.md#scores-and-denominators)). Each model used the query and passage prefixes of its model card; the three Qwen3 models used a task instruction for each suite. Every job scored all of its planned queries, no query's first ten passages changed between the measured passes of any job, and 92 jobs succeeded. The LegalSummarization job of `bge-m3` on Ollama is recorded as failed because its warm-up pass failed (see the GPU faults below).
+
+The campaigns, one bundle each:
+
+- Ollama: [`nomic-embed-text-v1.5`](embedding-models/campaign-20261205T135852Z-4f6e24bc-embed-embedding-models-1/README.md) and [the other thirteen models](embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md).
+- KoboldCpp, one model each: [`bge-m3`](embedding-models/campaign-20261205T195330Z-9afa3c02-embed-embedding-models-1/README.md), [`granite-embedding-311m-multilingual-r2`](embedding-models/campaign-20261205T171725Z-3ab3e0d1-embed-embedding-models-1/README.md), [`granite-embedding-english-r2`](embedding-models/campaign-20261205T182128Z-04d0644a-embed-embedding-models-1/README.md), [`lfm2.5-embedding-350m`](embedding-models/campaign-20261205T172628Z-122167b5-embed-embedding-models-1/README.md), [`llama-nemotron-embed-1b-v2`](embedding-models/campaign-20261205T174132Z-4bd29d68-embed-embedding-models-1/README.md), [`nomic-embed-text-v1.5`](embedding-models/campaign-20261205T140705Z-70ee9649-embed-embedding-models-1/README.md), [`nomic-embed-text-v2-moe`](embedding-models/campaign-20261205T181327Z-284d8dce-embed-embedding-models-1/README.md), [`qwen3-embedding-0.6b`](embedding-models/campaign-20261205T183022Z-7feeb9d2-embed-embedding-models-1/README.md), [`qwen3-embedding-4b`](embedding-models/campaign-20261205T201053Z-38736270-embed-embedding-models-1/README.md), [`qwen3-embedding-8b`](embedding-models/campaign-20261205T214210Z-6cad8dcf-embed-embedding-models-1/README.md).
+- LM Studio, one model each: [`bge-m3`](embedding-models/campaign-20261205T235229Z-cd36faec-embed-embedding-models-1/README.md), [`embeddinggemma-2`](embedding-models/campaign-20261205T232614Z-47ce908a-embed-embedding-models-1/README.md), [`nomic-embed-text-v1.5`](embedding-models/campaign-20261205T141453Z-0447188b-embed-embedding-models-1/README.md), [`nomic-embed-text-v2-moe`](embedding-models/campaign-20261205T233540Z-a59bee8e-embed-embedding-models-1/README.md), [`qwen3-embedding-0.6b`](embedding-models/campaign-20261205T234145Z-481e42a9-embed-embedding-models-1/README.md), [`qwen3-embedding-4b`](embedding-models/campaign-20261206T000233Z-102b4db2-embed-embedding-models-1/README.md), [`qwen3-embedding-8b`](embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/README.md).
+
+The suites, frozen on 2026-12-05. The bundles record the SHA-256 of their files but none of their text.
+
+- **Original** (`embedding-original-v1`): the experiment's 48 fictional passages and 24 queries, four queries in each of six categories, CC0-1.0.
+- **SciFact** (`scifact-test`): the test split of SciFact in BEIR's `scifact.zip` from public.ukp.informatik.tu-darmstadt.de, 5,183 abstracts and 300 claims. The publisher gives CC BY 4.0 for the claims and ODC-By 1.0 for the abstracts; other listings name other licences.
+- **LegalSummarization** (`legal-summarization-test`): `mteb/legal_summarization` at `3bb1a05c` on Hugging Face, 438 passages and 284 queries, Apache-2.0 as the dataset card states.
+
+Table 1 has one row per model, from its jobs on Ollama, the one server that loaded all fourteen. It is ranked on the mean nDCG@10 of SciFact and LegalSummarization (Ranked on). In brackets are the published scores of the MTEB results repository at commit `f19e32b2`, read on 2026-12-05; each bundle's `embedding-models-summary.json` cites the file and the `mteb` version of each. Developer and US model follow `catalog/model-origins.json`. Speeds are client wall time: SciFact passages indexed per second over the three measured passes, in batches of 16, and the median time of a request that embeds one query.
+
+| Model | Developer | US model | File | Context, character cap | Ranked on: mean nDCG@10 | SciFact nDCG@10 (published) | LegalSummarization nDCG@10 (published) | Original nDCG@10 | SciFact passages/s | SciFact query ms, median |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| `qwen3-embedding-8b` | Alibaba (Qwen) | no | 7,674 MiB, Q8_0 | 8,192, none | 0.7453 | 0.7855 (0.7846) | 0.7052 (0.7074) | 0.9598 | 12.3 | 41.3 |
+| `embeddinggemma-2` | Google | yes | 296 MiB, Q8_0 | 8,192, none | 0.7437 | 0.8660 | 0.6214 | 0.9776 | 65.6 | 34.1 |
+| `llama-nemotron-embed-1b-v2` | NVIDIA on Meta base | yes | 1,260 MiB, Q8_0 | 8,192, none | 0.7434 | 0.7763 | 0.7106 | 0.9794 | 64.1 | 75.8 |
+| `embeddinggemma-300m` | Google | yes | 322 MiB, Q8_0 (quantization-aware trained) | 2,048, none | 0.7359 | 0.7865 (0.7867) | 0.6853 (0.6850) | 0.9720 | 71.3 | 31.0 |
+| `voyage-4-nano` | MongoDB (Voyage AI) on Alibaba (Qwen) base | no | 357 MiB, Q8_0 | 8,192, none | 0.7355 | 0.7497 | 0.7212 | 0.9717 | 98.8 | 33.6 |
+| `qwen3-embedding-4b` | Alibaba (Qwen) | no | 4,081 MiB, Q8_0 | 8,192, none | 0.7235 | 0.7848 (0.7833) | 0.6622 (0.6639) | 0.9616 | 20.8 | 32.8 |
+| `granite-embedding-english-r2` | IBM | yes | 153 MiB, Q8_0 | 8,192, none | 0.6918 | 0.7592 (0.7580) | 0.6244 (0.6238) | 0.9232 | 98.4 | 30.1 |
+| `snowflake-arctic-embed2` | Snowflake on BAAI, Meta base | no | 1,107 MiB, F16 | 8,192, none | 0.6852 | 0.7091 (0.7090) | 0.6614 (0.6615) | 0.9704 | 67.9 | 52.3 |
+| `granite-embedding-311m-multilingual-r2` | IBM | yes | 331 MiB, Q8_0 | 8,192, none | 0.6637 | 0.7092 (0.7079) | 0.6183 (0.6167) | 0.9378 | 94.6 | 28.7 |
+| `nomic-embed-text-v2-moe` | Nomic AI on Meta base | yes | 488 MiB, Q8_0 | 512, 732 (SciFact), 1,536 (legal) | 0.6626 | 0.6735 | 0.6517 (0.6488) | 0.9768 | 142.8 | 34.7 |
+| `nomic-embed-text-v1.5` | Nomic AI | yes | 139 MiB, Q8_0 | 2,048, none | 0.6598 | 0.7049 (0.7027) | 0.6147 (0.6058) | 0.9271 | 130.0 | 28.7 |
+| `qwen3-embedding-0.6b` | Alibaba (Qwen) | no | 610 MiB, Q8_0 | 8,192, none | 0.6589 | 0.6974 (0.6972) | 0.6205 (0.6230) | 0.9553 | 64.7 | 49.8 |
+| `lfm2.5-embedding-350m` | Liquid AI | yes | 362 MiB, Q8_0 | 512, 1,118 (SciFact), 1,536 (legal) | 0.6567 | 0.7015 | 0.6118 | 0.9539 | 110.5 | 37.4 |
+| `bge-m3` | BAAI on Meta base | no | 1,104 MiB, F16 | 8,192, none | 0.6374 | 0.6435 (0.6437) | 0.6313 (0.6325) | 0.9798 | 68.0 | 52.7 |
+
+The files. Each had the same SHA-256 on every server that loaded it; the first twelve characters are shown, and each job's `resolved-config.json` holds the full hash and source.
+
+| Model | Source | SHA-256, first 12 | Servers |
+|---|---|---|---|
+| `qwen3-embedding-8b` | `huggingface.co/Qwen/Qwen3-Embedding-8B-GGUF` at `69d0e58a`, `Qwen3-Embedding-8B-Q8_0.gguf` | `d20ddc71e8a5` | Ollama, KoboldCpp, LM Studio |
+| `embeddinggemma-2` | `huggingface.co/ggml-org/embeddinggemma-2-GGUF` at `6ea3e3a3`, `embeddinggemma-2-Q8_0.gguf` | `2188ac1deca4` | Ollama, LM Studio |
+| `llama-nemotron-embed-1b-v2` | `huggingface.co/mykor/llama-nemotron-embed-1b-v2-GGUF` at `bf7c9832`, `llama-nemotron-embed-1B-v2-Q8_0.gguf` | `c152563d01ae` | Ollama, KoboldCpp |
+| `embeddinggemma-300m` | `ollama.com/library/embeddinggemma:300m-qat-q8_0`, manifest `sha256:e84a7acc2394` | `ed705a9a986a` | Ollama |
+| `voyage-4-nano` | `huggingface.co/MongoDB/voyage-4-nano-GGUF` at `03547551`, `voyage-4-nano-Q8_0.gguf` | `c6ed6cc898d5` | Ollama |
+| `qwen3-embedding-4b` | `huggingface.co/Qwen/Qwen3-Embedding-4B-GGUF` at `f4602530`, `Qwen3-Embedding-4B-Q8_0.gguf` | `b60ae5ce2dd6` | Ollama, KoboldCpp, LM Studio |
+| `granite-embedding-english-r2` | `huggingface.co/mradermacher/granite-embedding-english-r2-GGUF` at `0b0294d7`, `granite-embedding-english-r2.Q8_0.gguf` | `373ac6269efc` | Ollama, KoboldCpp |
+| `snowflake-arctic-embed2` | `ollama.com/library/snowflake-arctic-embed2:latest`, manifest `sha256:5de93a84837d` | `8c625c9569c3` | Ollama |
+| `granite-embedding-311m-multilingual-r2` | `huggingface.co/mykor/granite-embedding-311m-multilingual-r2-GGUF` at `4413a1d4`, `granite-embedding-311M-multilingual-r2-Q8_0.gguf` | `960116d274ff` | Ollama, KoboldCpp |
+| `nomic-embed-text-v2-moe` | `huggingface.co/nomic-ai/nomic-embed-text-v2-moe-GGUF` at `ffbcf4c9`, `nomic-embed-text-v2-moe.Q8_0.gguf` | `06e7a7e594a2` | Ollama, KoboldCpp, LM Studio |
+| `nomic-embed-text-v1.5` | `huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF` at `0188c9bf`, `nomic-embed-text-v1.5.Q8_0.gguf` | `3e24342164b3` | Ollama, KoboldCpp, LM Studio |
+| `qwen3-embedding-0.6b` | `huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF` at `370f27d7`, `Qwen3-Embedding-0.6B-Q8_0.gguf` | `06507c7b4268` | Ollama, KoboldCpp, LM Studio |
+| `lfm2.5-embedding-350m` | `huggingface.co/LiquidAI/LFM2.5-Embedding-350M-GGUF` at `a80de9c5`, `LFM2.5-Embedding-350M-Q8_0.gguf` | `6ec5f8e8750d` | Ollama, KoboldCpp |
+| `bge-m3` | `ollama.com/library/bge-m3:latest`, manifest `sha256:790764642607` | `daec91ffb5dd` | Ollama, KoboldCpp, LM Studio |
+
+Table 2 compares the servers on each model that more than one server loaded: nDCG@10, then passages indexed per second.
+
+| Model | Suite | Ollama | KoboldCpp | LM Studio |
+|---|---|---:|---:|---:|
+| `qwen3-embedding-8b` | SciFact | 0.7855; 12.3 | 0.7855; 4.4 | 0.7855; 12.1 |
+| `qwen3-embedding-8b` | LegalSummarization | 0.7052; 25.1 | 0.7052; 5.4 | 0.7052; 24.7 |
+| `qwen3-embedding-8b` | Original | 0.9598; 38.1 | 0.9598; 5.8 | 0.9598; 37.4 |
+| `embeddinggemma-2` | SciFact | 0.8660; 65.6 | not run | 0.8660; 69.1 |
+| `embeddinggemma-2` | LegalSummarization | 0.6214; 75.8 | not run | 0.6214; 83.5 |
+| `embeddinggemma-2` | Original | 0.9776; 85.4 | not run | 0.9776; 86.7 |
+| `llama-nemotron-embed-1b-v2` | SciFact | 0.7763; 64.1 | 0.7763; 18.0 | not run |
+| `llama-nemotron-embed-1b-v2` | LegalSummarization | 0.7106; 95.2 | 0.7106; 19.8 | not run |
+| `llama-nemotron-embed-1b-v2` | Original | 0.9794; 116.4 | 0.9794; 20.1 | not run |
+| `qwen3-embedding-4b` | SciFact | 0.7848; 20.8 | 0.7869; 5.0 | 0.7848; 20.4 |
+| `qwen3-embedding-4b` | LegalSummarization | 0.6622; 39.3 | 0.6629; 5.7 | 0.6622; 38.5 |
+| `qwen3-embedding-4b` | Original | 0.9616; 57.9 | 0.9462; 6.0 | 0.9616; 55.1 |
+| `granite-embedding-english-r2` | SciFact | 0.7592; 98.4 | 0.7592; 84.6 | not run |
+| `granite-embedding-english-r2` | LegalSummarization | 0.6244; 115.9 | 0.6244; 98.4 | not run |
+| `granite-embedding-english-r2` | Original | 0.9232; 142.3 | 0.9232; 102.5 | not run |
+| `granite-embedding-311m-multilingual-r2` | SciFact | 0.7092; 94.6 | 0.7092; 82.0 | not run |
+| `granite-embedding-311m-multilingual-r2` | LegalSummarization | 0.6183; 115.2 | 0.6183; 97.8 | not run |
+| `granite-embedding-311m-multilingual-r2` | Original | 0.9378; 128.8 | 0.9378; 98.1 | not run |
+| `nomic-embed-text-v2-moe` | SciFact | 0.6735; 142.8 | 0.6689; 113.2 | 0.6735; 162.8 |
+| `nomic-embed-text-v2-moe` | LegalSummarization | 0.6517; 146.9 | 0.6528; 114.2 | 0.6517; 175.6 |
+| `nomic-embed-text-v2-moe` | Original | 0.9768; 160.8 | 0.9713; 128.9 | 0.9768; 192.5 |
+| `nomic-embed-text-v1.5` | SciFact | 0.7049; 130.0 | 0.7049; 106.7 | 0.7049; 150.2 |
+| `nomic-embed-text-v1.5` | LegalSummarization | 0.6147; 147.1 | 0.6147; 121.2 | 0.6147; 171.4 |
+| `nomic-embed-text-v1.5` | Original | 0.9271; 178.2 | 0.9271; 126.0 | 0.9271; 200.5 |
+| `qwen3-embedding-0.6b` | SciFact | 0.6974; 64.7 | 0.6974; 5.4 | 0.6974; 59.6 |
+| `qwen3-embedding-0.6b` | LegalSummarization | 0.6205; 83.5 | 0.6205; 5.9 | 0.6205; 80.3 |
+| `qwen3-embedding-0.6b` | Original | 0.9553; 92.9 | 0.9553; 5.8 | 0.9553; 88.2 |
+| `lfm2.5-embedding-350m` | SciFact | 0.7015; 110.5 | 0.7034; 42.1 | not run |
+| `lfm2.5-embedding-350m` | LegalSummarization | 0.6118; 119.4 | 0.6115; 49.7 | not run |
+| `lfm2.5-embedding-350m` | Original | 0.9539; 142.8 | 0.9539; 52.2 | not run |
+| `bge-m3` | SciFact | 0.6435; 68.0 | 0.6427; 33.0 | 0.6435; 72.2 |
+| `bge-m3` | LegalSummarization | 0.6313; 58.4 | 0.6360; 46.1 | 0.6313; 91.6 |
+| `bge-m3` | Original | 0.9798; 94.1 | 0.9798; 52.1 | 0.9798; 102.2 |
+
+Not measured, with the reason each server gave:
+
+- **KoboldCpp 1.126.** `embeddinggemma-2` and `voyage-4-nano` loaded, but returned vectors of 512 and 1,024 values where their model cards give 768 and 2,048, so they were not measured. `snowflake-arctic-embed2` and `embeddinggemma-300m`, the model blobs of their Ollama library tags, did not start: `error loading model vocabulary: invalid gguf type for tokenizer.ggml.precompiled_charsmap` and `done_getting_tensors: wrong number of tensors; expected 316, got 314`.
+- **LM Studio 0.4.29+2.** It loaded `granite-embedding-311m-multilingual-r2`, `granite-embedding-english-r2`, `lfm2.5-embedding-350m`, `llama-nemotron-embed-1b-v2` and `voyage-4-nano` as text-generation models (`type: llm` in `lms ps`), not as embedding models, so they were not measured. It refused `snowflake-arctic-embed2` and `embeddinggemma-300m` with the same two errors as KoboldCpp.
+
+What to keep in mind:
+
+- **Three models lead, within 0.002 of each other.** Qwen3-Embedding-8B (0.7453), EmbeddingGemma 2 (0.7437) and Llama Nemotron Embed 1B v2 (0.7434) have the best mean of the two public suites. The two US models among them index SciFact at 65.6 and 64.1 passages per second, about five times the 12.3 of Qwen3-Embedding-8B, from files of 296 and 1,260 MiB against 7,674 MiB. EmbeddingGemma 2 has the best SciFact score by 0.08 (0.8660, against 0.7865 for EmbeddingGemma 300m) but only the tenth best LegalSummarization score of the fourteen; `voyage-4-nano` has the best LegalSummarization score (0.7212). The experiment has no published score to compare with for EmbeddingGemma 2, Llama Nemotron Embed 1B v2, `voyage-4-nano` and LFM2.5-Embedding-350M, nor for nomic-embed-text v2 MoE on SciFact.
+- **The original suite does not separate the models.** All fourteen score 0.9232 to 0.9798 on its 24 queries.
+- **Ollama and LM Studio agree; KoboldCpp does not always.** For the seven models that both ran, LM Studio gives Ollama's nDCG@10 to four decimals on every suite. KoboldCpp gives Ollama's scores for six of its ten models, including `nomic-embed-text-v1.5`, which scores 0.9271 on the original suite on all three servers. For `lfm2.5-embedding-350m`, `nomic-embed-text-v2-moe`, `bge-m3` and `qwen3-embedding-4b` it differs on some suites, by 0.0004 to 0.0154, the most for Qwen3-Embedding-4B on the original suite (0.9462 against 0.9616). The servers read the same files with the same context lengths and caps; the bundles do not show the reason.
+- **Published scores.** Nineteen of the Ollama scores have a published counterpart (Table 1, in brackets). They differ from it by −0.0025 to +0.0089, sixteen of them by 0.0022 or less. The largest difference is `nomic-embed-text-v1.5` on LegalSummarization, 0.6147 against 0.6058, a score computed with `mteb` 1.18.0; the next are `nomic-embed-text-v2-moe` on LegalSummarization (+0.0029), which ran with a character cap, and `qwen3-embedding-0.6b` on LegalSummarization (−0.0025). Differences of this size are expected: the files are Q8_0 or F16 GGUF conversions run by llama.cpp builds rather than the original weights in the reference library, two models ran with character caps, and the published scores come from other versions of `mteb`. The SciFact score of `nomic-embed-text-v1.5` is a figure imported from its authors, with no recorded dataset revision.
+- **Character caps cut the passages of two models.** LFM2.5-Embedding-350M and nomic-embed-text v2 MoE ran with a context of 512 tokens, and Ollama refuses an input that does not fit. They therefore ran with character caps at which Ollama accepted every input: 1,118 and 732 characters for SciFact, 1,536 for LegalSummarization. The caps cut 3,910 and 4,959 of the 5,183 SciFact abstracts and 34 of the 438 LegalSummarization passages; no query was cut. Their SciFact scores therefore rank the beginnings of most abstracts. The other twelve models read every input whole.
+- **Every LM Studio score is checked for truncation.** LM Studio cuts an input that does not fit without an error. Each of its 21 jobs ran a file, context length and cap with which Ollama, which refuses such an input, scored every query, and each gives Ollama's nDCG@10 to four decimals. No LM Studio score is marked as unchecked.
+- **The input probe.** In every job, adding the text of another passage before or after the longest input changed its vector, or the server refused the longer input: Ollama and KoboldCpp did for `nomic-embed-text-v1.5` on SciFact, and Ollama for `embeddinggemma-300m` on SciFact, both with a context of 2,048 tokens. On LM Studio the probe is weaker: the longer input of `nomic-embed-text-v1.5` on SciFact, which the other two servers refused, changed in both directions there. The check against Ollama in the previous point is what covers LM Studio.
+- **Speed.** On Ollama, SciFact indexing runs from 12.3 passages per second (`qwen3-embedding-8b`) to 142.8 (`nomic-embed-text-v2-moe`), and the median query takes 28.7 to 75.8 ms. LM Studio indexes the four smaller models it ran 1.5 to 57 % faster than Ollama, and the three Qwen3 models 2 to 8 % slower. KoboldCpp indexes every model more slowly than Ollama: the three Qwen3 models at 4.4 to 6.0 passages per second, against 12.1 to 92.9 on the other two servers, Llama Nemotron Embed at 18.0 to 20.1 against 64.1 to 116.4, and LFM2.5 at 42.1 to 52.2 against 110.5 to 142.8. Its median query takes up to 226.9 ms. The bundles do not show why.
+- **GPU faults on Ollama.** Ollama's runner failed three times with a CUDA error, and each time the NVIDIA driver logged a reset of the GPU (events 14 and 153 of `nvlddmkm` in the System log, which has no such event from 2026-12-01 until the first). At 15:43:18 UTC, in the SciFact job of `snowflake-arctic-embed2`, Ollama's log shows `an internal operation failed` in a cuBLAS matrix product while the second measured pass embedded passages 5,153 to 5,168; the server answered with status 400, the runner (`llama-server.exe`) exited and was reloaded, and the 300 queries of that pass failed. At 15:56:35 UTC, in the LegalSummarization job of `bge-m3`, `an illegal memory access was encountered` failed the first measured pass at passages 321 to 336. A second attempt of both jobs from 01:25:45 UTC on 2026-12-06 completed `snowflake-arctic-embed2` without a failed request. `bge-m3` failed again with the same error at 01:34:57 UTC, at the first batch of its warm-up pass, and its three measured passes then completed: its scores come from those passes and equal LM Studio's to four decimals, but the job is recorded as failed. KoboldCpp and LM Studio embedded the same `bge-m3` file on all three suites without a fault. The job was not tried a third time, because each failure resets the GPU.
+- **Sockets in `TIME_WAIT`.** While Ollama ran, the count of sockets in `TIME_WAIT`, sampled every 15 seconds, reached 25,872 in the campaign of thirteen models and 16,463 in that of `nomic-embed-text-v1.5`, above the roughly 16,400 ports that Windows hands out ([experiment notes](../../experiments/embedding-models/README.md)). No request failed with a connection error: the three failed passes are the GPU faults above. During the KoboldCpp and LM Studio campaigns the count stayed at or below 5,255.
+- **Memory and paging.** A sampler on the host (`typeperf`, every 2 seconds) ran from 14:28:15 UTC until after the last campaign and took 24,918 samples. One showed pages written to the page file, 466 per second at 22:25:02 UTC during the KoboldCpp campaign of `qwen3-embedding-8b`, with 49.8 GiB available; available memory never fell below 43.2 GiB. The first three campaigns and the first six minutes of the Ollama campaign of thirteen models ran before the sampler started.
+- **Community conversions.** The GGUF files of the two Granite models and of Llama Nemotron Embed 1B v2 are conversions by community accounts on Hugging Face (`mykor` and `mradermacher`), not by IBM or NVIDIA, and nobody compared their vectors with those of the original weights. The Granite scores are within 0.0017 of the published ones; the experiment has no published score for Llama Nemotron Embed. The EmbeddingGemma 2 file comes from `ggml-org`, the account of the llama.cpp project, and `bge-m3`, `snowflake-arctic-embed2` and `embeddinggemma-300m` from the Ollama library; the other files come from the developers' own accounts.
+- **Conditions.** Each job's hardware attestation lists the programs running when it started: the consumer Ollama tray app (idle, with no model loaded), the VMware tray and authorization service with no virtual machine, LM Studio's service process, the ProtonVPN client and the Claude desktop app, which drove the runs. The MSI Center profile and the MUX mode were not observed. The Ollama of these runs, with its own port and store, stayed up without a model loaded during the KoboldCpp and LM Studio campaigns. The same session also merged `main` into a results branch twice, with `index-results` and `verify-results` runs, from 14:49 to 14:51 and 15:29 to 15:32 UTC during the Ollama campaign; ran two web research tasks, network only, from 16:09 and about 18:30 UTC; and ran CPU-only unit tests of other experiments from 00:49 to 01:01 UTC, during the LM Studio campaign of `qwen3-embedding-8b`.
+- **Model files.** The model files were deleted after the run.
+- **Not run.** A CPU arm, WSL2 and native Ubuntu.
+
+<!-- embedding-models-windows-2026-12-05:end -->
 
 <!-- decision-models-windows-2026-12-05:start -->
 
