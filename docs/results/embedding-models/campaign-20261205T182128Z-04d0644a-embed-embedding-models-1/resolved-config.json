@@ -1,0 +1,478 @@
+{
+  "experiment": {
+    "experiment_run_id": "embed-embedding-models-1",
+    "experiment_id": "embedding-models",
+    "version": 1,
+    "mode": "retrieval",
+    "job_ids": [
+      "embed-embedding-models-1-b832d7edd402",
+      "embed-embedding-models-1-5110c1b73a58",
+      "embed-embedding-models-1-a3ae510f0e7d"
+    ],
+    "campaign_id": "embedding-models-koboldcpp-granite-embedding-english-r2",
+    "code_revision": "4b66d4a90cf6b6b16a2d64dc416c2bd57eeaa80b"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "embed-embedding-models-1-b832d7edd402",
+      "experiment_run_id": "embed-embedding-models-1",
+      "experiment_id": "embedding-models",
+      "experiment_version": 1,
+      "mode": "retrieval",
+      "case_id": "koboldcpp-granite-embedding-english-r2-original",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "koboldcpp",
+          "model": "granite-embedding-english-r2"
+        },
+        "suite": "[local path omitted]",
+        "config": {
+          "platform": "koboldcpp",
+          "protocol": "openai",
+          "model_id": "granite-embedding-english-r2",
+          "served_model": "granite-embedding-english-r2.Q8_0",
+          "model_revision": "huggingface.co/mradermacher/granite-embedding-english-r2-GGUF@0b0294d75be1ecfaea0ed5464b7c1cd3e2c15538 granite-embedding-english-r2.Q8_0.gguf",
+          "model_sha256": "373ac6269efc6d96993a482d0d8c739e66d28551e5e2d57e56810242f8ba1d6f",
+          "backend_version": "koboldcpp 1.126",
+          "quantization": "Q8_0",
+          "context_tokens": 8192,
+          "timeout_s": 120,
+          "placement_notes": "Requested the GPU for the embedding model (--embeddingsgpu), context 8192 (--embeddingsmaxctx); the log shows offloaded 23/23 layers to GPU.",
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 52.3 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 501 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: KoboldCpp 1.126 (the pinned runtime) on 127.0.0.1:5011, serving one embedding model (--embeddingsmodel with --embeddingsgpu) and no text model. The separate Ollama 0.40.21 of these runs on 127.0.0.1:11435 kept running with no model loaded."
+        },
+        "embedding": {
+          "dimensions": 768,
+          "query_prefix": "",
+          "document_prefix": "",
+          "batch_size": 16
+        },
+        "synthetic": false,
+        "warmups": 1,
+        "repeats": 3
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "b56e1d7781c708928266eb1749d4d3abdb39a315fb14317c74fdf07b27cd1abd",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "9f2f179c10e4061b3ff7b26042f1788daeaa88da394bd90e44f0baaaa777fc91"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "721d1dde279494958c9028ce8259d1ef095fded87db5ed880524f28373232068"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "188da33a2dfef145d348423dedcad26ad73052082502c9f80933abcb01e15ab4"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "embed-embedding-models-1-5110c1b73a58",
+      "experiment_run_id": "embed-embedding-models-1",
+      "experiment_id": "embedding-models",
+      "experiment_version": 1,
+      "mode": "retrieval",
+      "case_id": "koboldcpp-granite-embedding-english-r2-scifact",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "koboldcpp",
+          "model": "granite-embedding-english-r2"
+        },
+        "suite": "[local path omitted]",
+        "config": {
+          "platform": "koboldcpp",
+          "protocol": "openai",
+          "model_id": "granite-embedding-english-r2",
+          "served_model": "granite-embedding-english-r2.Q8_0",
+          "model_revision": "huggingface.co/mradermacher/granite-embedding-english-r2-GGUF@0b0294d75be1ecfaea0ed5464b7c1cd3e2c15538 granite-embedding-english-r2.Q8_0.gguf",
+          "model_sha256": "373ac6269efc6d96993a482d0d8c739e66d28551e5e2d57e56810242f8ba1d6f",
+          "backend_version": "koboldcpp 1.126",
+          "quantization": "Q8_0",
+          "context_tokens": 8192,
+          "timeout_s": 120,
+          "placement_notes": "Requested the GPU for the embedding model (--embeddingsgpu), context 8192 (--embeddingsmaxctx); the log shows offloaded 23/23 layers to GPU.",
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 52.3 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 501 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: KoboldCpp 1.126 (the pinned runtime) on 127.0.0.1:5011, serving one embedding model (--embeddingsmodel with --embeddingsgpu) and no text model. The separate Ollama 0.40.21 of these runs on 127.0.0.1:11435 kept running with no model loaded."
+        },
+        "embedding": {
+          "dimensions": 768,
+          "query_prefix": "",
+          "document_prefix": "",
+          "batch_size": 16
+        },
+        "synthetic": false,
+        "warmups": 1,
+        "repeats": 3,
+        "published": {
+          "ndcg_at_10": 0.75797,
+          "citation": "MTEB results repository at f19e32b2, results/ibm-granite__granite-embedding-english-r2/6e7b8ce0e76270394ac4669ba4bbd7133b60b7f9/SciFact.json, scores.test[0].ndcg_at_10 (mteb 1.36.8), read 2026-12-05"
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "eb5d54495230a10e309fc71fd2439286c7ba1bbf7dbcc5804d0aeec5243f435d",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "541abde718e44305bcdbb488fd96a96e4109f12a3562f938ea8cd94fe6a06b5f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "a709af1800e845f0c26cec7550aaef9b6eb230c29648cf0d8a129309cc6cf447"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "90e38eafe42489ed5154ce2d788c2f35cc68ff30b41003aff1cbc66e9fb5bc3e"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "embed-embedding-models-1-a3ae510f0e7d",
+      "experiment_run_id": "embed-embedding-models-1",
+      "experiment_id": "embedding-models",
+      "experiment_version": 1,
+      "mode": "retrieval",
+      "case_id": "koboldcpp-granite-embedding-english-r2-legal",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "koboldcpp",
+          "model": "granite-embedding-english-r2"
+        },
+        "suite": "[local path omitted]",
+        "config": {
+          "platform": "koboldcpp",
+          "protocol": "openai",
+          "model_id": "granite-embedding-english-r2",
+          "served_model": "granite-embedding-english-r2.Q8_0",
+          "model_revision": "huggingface.co/mradermacher/granite-embedding-english-r2-GGUF@0b0294d75be1ecfaea0ed5464b7c1cd3e2c15538 granite-embedding-english-r2.Q8_0.gguf",
+          "model_sha256": "373ac6269efc6d96993a482d0d8c739e66d28551e5e2d57e56810242f8ba1d6f",
+          "backend_version": "koboldcpp 1.126",
+          "quantization": "Q8_0",
+          "context_tokens": 8192,
+          "timeout_s": 120,
+          "placement_notes": "Requested the GPU for the embedding model (--embeddingsgpu), context 8192 (--embeddingsmaxctx); the log shows offloaded 23/23 layers to GPU.",
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 52.3 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 501 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: KoboldCpp 1.126 (the pinned runtime) on 127.0.0.1:5011, serving one embedding model (--embeddingsmodel with --embeddingsgpu) and no text model. The separate Ollama 0.40.21 of these runs on 127.0.0.1:11435 kept running with no model loaded."
+        },
+        "embedding": {
+          "dimensions": 768,
+          "query_prefix": "",
+          "document_prefix": "",
+          "batch_size": 16
+        },
+        "synthetic": false,
+        "warmups": 1,
+        "repeats": 3,
+        "published": {
+          "ndcg_at_10": 0.62381,
+          "citation": "MTEB results repository at f19e32b2, results/ibm-granite__granite-embedding-english-r2/6e7b8ce0e76270394ac4669ba4bbd7133b60b7f9/LegalSummarization.json, scores.test[0].ndcg_at_10 (mteb 2.1.10), read 2026-12-05"
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "1bce6ad16cb57d1d1a86618ba71ec008925f4ee91cb15fb22cc3d59b37ef6093",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "1733e4de8896e16da5ce7e2d63409ae2995338ec2e6b228efb431299e2fe24a5"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "9bed785303059a1c05fa5b0f0325729920387a7c41ebd1a775e144e4a3fb8d32"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "fa0b67d4010c096ba22a1cd14d4c9b9a60a5a113880af1376e22e603272e2c5f"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "93aeca0f99261cafb050e633c06d6462e144cd47ad1074d04c6016ed1a9cc033",
+    "bcbfec5820ac47ccd0cf4be492ea915ddccf17c4c0aa6be114e7744052abb747",
+    "451f08ef102c5e90ff67788ce5b08ea0c68e51e786686df02aa4f0d7e0ba6821",
+    "42049472a3c27980393cb1519599ae9f1e5f522050bc4e465ccd69a0385d7e1e",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "2d6a4989c433233382e41da6df76c68e60e4aa0f7fafd48b2aae92d0ace92b03",
+    "e4e1cee92f3a1dc4b042b5f7c7d5bf2d550e99b007abb61a08ca5b2337cbdf0a",
+    "9f2f179c10e4061b3ff7b26042f1788daeaa88da394bd90e44f0baaaa777fc91",
+    "721d1dde279494958c9028ce8259d1ef095fded87db5ed880524f28373232068",
+    "188da33a2dfef145d348423dedcad26ad73052082502c9f80933abcb01e15ab4",
+    "541abde718e44305bcdbb488fd96a96e4109f12a3562f938ea8cd94fe6a06b5f",
+    "a709af1800e845f0c26cec7550aaef9b6eb230c29648cf0d8a129309cc6cf447",
+    "90e38eafe42489ed5154ce2d788c2f35cc68ff30b41003aff1cbc66e9fb5bc3e",
+    "1733e4de8896e16da5ce7e2d63409ae2995338ec2e6b228efb431299e2fe24a5",
+    "9bed785303059a1c05fa5b0f0325729920387a7c41ebd1a775e144e4a3fb8d32",
+    "fa0b67d4010c096ba22a1cd14d4c9b9a60a5a113880af1376e22e603272e2c5f"
+  ]
+}

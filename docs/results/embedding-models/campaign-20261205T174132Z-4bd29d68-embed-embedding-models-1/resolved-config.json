@@ -1,0 +1,470 @@
+{
+  "experiment": {
+    "experiment_run_id": "embed-embedding-models-1",
+    "experiment_id": "embedding-models",
+    "version": 1,
+    "mode": "retrieval",
+    "job_ids": [
+      "embed-embedding-models-1-ac5aef26274c",
+      "embed-embedding-models-1-6521f97011e8",
+      "embed-embedding-models-1-f7d6885dd908"
+    ],
+    "campaign_id": "embedding-models-koboldcpp-llama-nemotron-embed-1b-v2",
+    "code_revision": "4b66d4a90cf6b6b16a2d64dc416c2bd57eeaa80b"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "embed-embedding-models-1-ac5aef26274c",
+      "experiment_run_id": "embed-embedding-models-1",
+      "experiment_id": "embedding-models",
+      "experiment_version": 1,
+      "mode": "retrieval",
+      "case_id": "koboldcpp-llama-nemotron-embed-1b-v2-original",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "koboldcpp",
+          "model": "llama-nemotron-embed-1b-v2"
+        },
+        "suite": "[local path omitted]",
+        "config": {
+          "platform": "koboldcpp",
+          "protocol": "openai",
+          "model_id": "llama-nemotron-embed-1b-v2",
+          "served_model": "llama-nemotron-embed-1B-v2-Q8_0",
+          "model_revision": "huggingface.co/mykor/llama-nemotron-embed-1b-v2-GGUF@bf7c9832b1d76f86777379e58b7b74805ee58006 llama-nemotron-embed-1B-v2-Q8_0.gguf",
+          "model_sha256": "c152563d01ae4d06d55540753a82490466a47a119b7090540db21e3d77d67b1a",
+          "backend_version": "koboldcpp 1.126",
+          "quantization": "Q8_0",
+          "context_tokens": 8192,
+          "timeout_s": 120,
+          "placement_notes": "Requested the GPU for the embedding model (--embeddingsgpu), context 8192 (--embeddingsmaxctx); the log shows offloaded 17/17 layers to GPU.",
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 51.4 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 501 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: KoboldCpp 1.126 (the pinned runtime) on 127.0.0.1:5011, serving one embedding model (--embeddingsmodel with --embeddingsgpu) and no text model. The separate Ollama 0.40.21 of these runs on 127.0.0.1:11435 kept running with no model loaded."
+        },
+        "embedding": {
+          "dimensions": 2048,
+          "query_prefix": "query: ",
+          "document_prefix": "passage: ",
+          "batch_size": 16
+        },
+        "synthetic": false,
+        "warmups": 1,
+        "repeats": 3
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "76fdabfc674a543549498dfec44576e4b4e45cad6262e19fe5e73c176c47b872",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "9f2f179c10e4061b3ff7b26042f1788daeaa88da394bd90e44f0baaaa777fc91"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "721d1dde279494958c9028ce8259d1ef095fded87db5ed880524f28373232068"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "188da33a2dfef145d348423dedcad26ad73052082502c9f80933abcb01e15ab4"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "embed-embedding-models-1-6521f97011e8",
+      "experiment_run_id": "embed-embedding-models-1",
+      "experiment_id": "embedding-models",
+      "experiment_version": 1,
+      "mode": "retrieval",
+      "case_id": "koboldcpp-llama-nemotron-embed-1b-v2-scifact",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "koboldcpp",
+          "model": "llama-nemotron-embed-1b-v2"
+        },
+        "suite": "[local path omitted]",
+        "config": {
+          "platform": "koboldcpp",
+          "protocol": "openai",
+          "model_id": "llama-nemotron-embed-1b-v2",
+          "served_model": "llama-nemotron-embed-1B-v2-Q8_0",
+          "model_revision": "huggingface.co/mykor/llama-nemotron-embed-1b-v2-GGUF@bf7c9832b1d76f86777379e58b7b74805ee58006 llama-nemotron-embed-1B-v2-Q8_0.gguf",
+          "model_sha256": "c152563d01ae4d06d55540753a82490466a47a119b7090540db21e3d77d67b1a",
+          "backend_version": "koboldcpp 1.126",
+          "quantization": "Q8_0",
+          "context_tokens": 8192,
+          "timeout_s": 120,
+          "placement_notes": "Requested the GPU for the embedding model (--embeddingsgpu), context 8192 (--embeddingsmaxctx); the log shows offloaded 17/17 layers to GPU.",
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 51.4 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 501 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: KoboldCpp 1.126 (the pinned runtime) on 127.0.0.1:5011, serving one embedding model (--embeddingsmodel with --embeddingsgpu) and no text model. The separate Ollama 0.40.21 of these runs on 127.0.0.1:11435 kept running with no model loaded."
+        },
+        "embedding": {
+          "dimensions": 2048,
+          "query_prefix": "query: ",
+          "document_prefix": "passage: ",
+          "batch_size": 16
+        },
+        "synthetic": false,
+        "warmups": 1,
+        "repeats": 3
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "e87eacb1d484a5786001491501e9ad61add6c25356a2f526a8a24caffb22e0dc",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "541abde718e44305bcdbb488fd96a96e4109f12a3562f938ea8cd94fe6a06b5f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "a709af1800e845f0c26cec7550aaef9b6eb230c29648cf0d8a129309cc6cf447"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "90e38eafe42489ed5154ce2d788c2f35cc68ff30b41003aff1cbc66e9fb5bc3e"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "embed-embedding-models-1-f7d6885dd908",
+      "experiment_run_id": "embed-embedding-models-1",
+      "experiment_id": "embedding-models",
+      "experiment_version": 1,
+      "mode": "retrieval",
+      "case_id": "koboldcpp-llama-nemotron-embed-1b-v2-legal",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "koboldcpp",
+          "model": "llama-nemotron-embed-1b-v2"
+        },
+        "suite": "[local path omitted]",
+        "config": {
+          "platform": "koboldcpp",
+          "protocol": "openai",
+          "model_id": "llama-nemotron-embed-1b-v2",
+          "served_model": "llama-nemotron-embed-1B-v2-Q8_0",
+          "model_revision": "huggingface.co/mykor/llama-nemotron-embed-1b-v2-GGUF@bf7c9832b1d76f86777379e58b7b74805ee58006 llama-nemotron-embed-1B-v2-Q8_0.gguf",
+          "model_sha256": "c152563d01ae4d06d55540753a82490466a47a119b7090540db21e3d77d67b1a",
+          "backend_version": "koboldcpp 1.126",
+          "quantization": "Q8_0",
+          "context_tokens": 8192,
+          "timeout_s": 120,
+          "placement_notes": "Requested the GPU for the embedding model (--embeddingsgpu), context 8192 (--embeddingsmaxctx); the log shows offloaded 17/17 layers to GPU.",
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 51.4 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 501 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: KoboldCpp 1.126 (the pinned runtime) on 127.0.0.1:5011, serving one embedding model (--embeddingsmodel with --embeddingsgpu) and no text model. The separate Ollama 0.40.21 of these runs on 127.0.0.1:11435 kept running with no model loaded."
+        },
+        "embedding": {
+          "dimensions": 2048,
+          "query_prefix": "query: ",
+          "document_prefix": "passage: ",
+          "batch_size": 16
+        },
+        "synthetic": false,
+        "warmups": 1,
+        "repeats": 3
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "12ac1474b964213bd168bd2bea84adc773b4ff0a53d305767571ae2125f9a292",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "1733e4de8896e16da5ce7e2d63409ae2995338ec2e6b228efb431299e2fe24a5"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "9bed785303059a1c05fa5b0f0325729920387a7c41ebd1a775e144e4a3fb8d32"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "fa0b67d4010c096ba22a1cd14d4c9b9a60a5a113880af1376e22e603272e2c5f"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "33bdc9fe73d6c504f0836b3596a9784ccc3c67a5ebaeff56a056e086433a1303",
+    "bcbfec5820ac47ccd0cf4be492ea915ddccf17c4c0aa6be114e7744052abb747",
+    "451f08ef102c5e90ff67788ce5b08ea0c68e51e786686df02aa4f0d7e0ba6821",
+    "385c3d0a32bcf0cdab03e8cd81b572338f8dac330effdb0671b5c9deb871e1c9",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "66c5f2d73dd6d1107a235b7eeb7736f8a7178620b06a2ebde11e692465577f3b",
+    "8ab79adae1826e54a72b9baaf04954800038db2d5c796c6d9738fdd64594d67c",
+    "9f2f179c10e4061b3ff7b26042f1788daeaa88da394bd90e44f0baaaa777fc91",
+    "721d1dde279494958c9028ce8259d1ef095fded87db5ed880524f28373232068",
+    "188da33a2dfef145d348423dedcad26ad73052082502c9f80933abcb01e15ab4",
+    "541abde718e44305bcdbb488fd96a96e4109f12a3562f938ea8cd94fe6a06b5f",
+    "a709af1800e845f0c26cec7550aaef9b6eb230c29648cf0d8a129309cc6cf447",
+    "90e38eafe42489ed5154ce2d788c2f35cc68ff30b41003aff1cbc66e9fb5bc3e",
+    "1733e4de8896e16da5ce7e2d63409ae2995338ec2e6b228efb431299e2fe24a5",
+    "9bed785303059a1c05fa5b0f0325729920387a7c41ebd1a775e144e4a3fb8d32",
+    "fa0b67d4010c096ba22a1cd14d4c9b9a60a5a113880af1376e22e603272e2c5f"
+  ]
+}

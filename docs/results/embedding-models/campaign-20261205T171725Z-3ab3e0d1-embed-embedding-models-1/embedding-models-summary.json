@@ -1,0 +1,488 @@
+{
+  "benchmark": "embedding-retrieval-v1",
+  "definitions": {
+    "denominator": "every planned query; a failed or absent query scores zero",
+    "mrr_at_10": "mean of 1 / rank of the first relevant passage, 0 when none is in the top 10",
+    "ndcg_at_10": "DCG@10 / ideal DCG@10; gain is the relevance grade, discount log2(rank + 1)",
+    "recall_at_k": "judged-relevant passages in the top k / all judged-relevant passages of the query",
+    "top1_rate": "share of planned queries whose first passage is judged relevant"
+  },
+  "jobs": [
+    {
+      "category": null,
+      "embedding": {
+        "batch_size": 16,
+        "dimensions": 768,
+        "document_prefix": "",
+        "max_input_chars": null,
+        "output_dimensions": null,
+        "query_prefix": ""
+      },
+      "failed_queries": 0,
+      "indexing": {
+        "batch_p50_s": 0.1600654000067152,
+        "batch_p95_s": 0.1866231599706225,
+        "completed_passes": 3,
+        "first_pass_slowdown": 0.9364783768657201,
+        "measured_passes": 3,
+        "pass_median_s": 0.48797079996438697,
+        "passages_per_pass": 48,
+        "passages_per_s": 98.10507994024202,
+        "tokens_per_passage": 36.583333333333336,
+        "tokens_per_s": 3589.010841147187
+      },
+      "input_probe": {
+        "appended": "changed",
+        "backend_load_s": null,
+        "first_request_s": 0.08827770000789315,
+        "input_chars": 194,
+        "prepended": "changed",
+        "reported_model": "granite-embedding-311M-multilingual-r2-Q8_0"
+      },
+      "inputs": {
+        "longest_passage_chars": 194,
+        "longest_query_chars": 80,
+        "max_input_chars": null,
+        "passages_cut": 0,
+        "queries_cut": 0
+      },
+      "job_id": "embed-embedding-models-1-5ee4701fb930",
+      "missing_queries": 0,
+      "mrr_at_10": 0.9201388888888888,
+      "ndcg_at_10": 0.9378489087157043,
+      "ndcg_at_10_minus_published": null,
+      "planned_queries": 24,
+      "planned_requests": 72,
+      "published": null,
+      "query_latency": {
+        "p50_s": 0.06303945000399835,
+        "p95_s": 0.0649875700037228,
+        "requests": 72
+      },
+      "query_tokens_median": 12.0,
+      "ranking_stability": {
+        "queries_repeated": 24,
+        "queries_with_changed_top10": 0
+      },
+      "recall_at_1": 0.7777777777777778,
+      "recall_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "scored_queries": 24,
+      "successful_requests": 72,
+      "suite": {
+        "id": "embedding-original-v1",
+        "ignore_identical_ids": false,
+        "license": "CC0-1.0",
+        "origin": "Original fictional passages, queries and relevance judgments written for this experiment",
+        "passages": 48,
+        "queries": 24,
+        "sha256": {
+          "corpus": "721d1dde279494958c9028ce8259d1ef095fded87db5ed880524f28373232068",
+          "queries": "188da33a2dfef145d348423dedcad26ad73052082502c9f80933abcb01e15ab4",
+          "suite": "9f2f179c10e4061b3ff7b26042f1788daeaa88da394bd90e44f0baaaa777fc91"
+        }
+      },
+      "synthetic": false,
+      "top1_rate": 0.875,
+      "vectors": {
+        "dimensions": 768,
+        "norm_max": 1.0000007204877406,
+        "norm_min": 0.999998957774957,
+        "ranked_dimensions": 768,
+        "vectors": 288
+      }
+    },
+    {
+      "category": "hard-negative",
+      "failed_queries": 0,
+      "job_id": "embed-embedding-models-1-5ee4701fb930",
+      "missing_queries": 0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "planned_queries": 4,
+      "planned_requests": 12,
+      "query_latency": {
+        "p50_s": 0.06307020000531338,
+        "p95_s": 0.06444477001205087,
+        "requests": 12
+      },
+      "query_tokens_median": 12.5,
+      "ranking_stability": {
+        "queries_repeated": 4,
+        "queries_with_changed_top10": 0
+      },
+      "recall_at_1": 1.0,
+      "recall_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "scored_queries": 4,
+      "successful_requests": 12,
+      "synthetic": false,
+      "top1_rate": 1.0
+    },
+    {
+      "category": "lexical",
+      "failed_queries": 0,
+      "job_id": "embed-embedding-models-1-5ee4701fb930",
+      "missing_queries": 0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "planned_queries": 4,
+      "planned_requests": 12,
+      "query_latency": {
+        "p50_s": 0.06344249998801388,
+        "p95_s": 0.06405482503469102,
+        "requests": 12
+      },
+      "query_tokens_median": 14.0,
+      "ranking_stability": {
+        "queries_repeated": 4,
+        "queries_with_changed_top10": 0
+      },
+      "recall_at_1": 1.0,
+      "recall_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "scored_queries": 4,
+      "successful_requests": 12,
+      "synthetic": false,
+      "top1_rate": 1.0
+    },
+    {
+      "category": "multi-relevant",
+      "failed_queries": 0,
+      "job_id": "embed-embedding-models-1-5ee4701fb930",
+      "missing_queries": 0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.9866918743830126,
+      "planned_queries": 4,
+      "planned_requests": 12,
+      "query_latency": {
+        "p50_s": 0.06295655001304112,
+        "p95_s": 0.0649875700037228,
+        "requests": 12
+      },
+      "query_tokens_median": 12.0,
+      "ranking_stability": {
+        "queries_repeated": 4,
+        "queries_with_changed_top10": 0
+      },
+      "recall_at_1": 0.41666666666666663,
+      "recall_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "scored_queries": 4,
+      "successful_requests": 12,
+      "synthetic": false,
+      "top1_rate": 1.0
+    },
+    {
+      "category": "negation",
+      "failed_queries": 0,
+      "job_id": "embed-embedding-models-1-5ee4701fb930",
+      "missing_queries": 0,
+      "mrr_at_10": 0.6875,
+      "ndcg_at_10": 0.7654015779112127,
+      "planned_queries": 4,
+      "planned_requests": 12,
+      "query_latency": {
+        "p50_s": 0.0628069500089623,
+        "p95_s": 0.06564331999106798,
+        "requests": 12
+      },
+      "query_tokens_median": 10.5,
+      "ranking_stability": {
+        "queries_repeated": 4,
+        "queries_with_changed_top10": 0
+      },
+      "recall_at_1": 0.5,
+      "recall_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "scored_queries": 4,
+      "successful_requests": 12,
+      "synthetic": false,
+      "top1_rate": 0.5
+    },
+    {
+      "category": "numeric-detail",
+      "failed_queries": 0,
+      "job_id": "embed-embedding-models-1-5ee4701fb930",
+      "missing_queries": 0,
+      "mrr_at_10": 0.8333333333333334,
+      "ndcg_at_10": 0.875,
+      "planned_queries": 4,
+      "planned_requests": 12,
+      "query_latency": {
+        "p50_s": 0.06303945000399835,
+        "p95_s": 0.06415895000682212,
+        "requests": 12
+      },
+      "query_tokens_median": 13.0,
+      "ranking_stability": {
+        "queries_repeated": 4,
+        "queries_with_changed_top10": 0
+      },
+      "recall_at_1": 0.75,
+      "recall_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "scored_queries": 4,
+      "successful_requests": 12,
+      "synthetic": false,
+      "top1_rate": 0.75
+    },
+    {
+      "category": "paraphrase",
+      "failed_queries": 0,
+      "job_id": "embed-embedding-models-1-5ee4701fb930",
+      "missing_queries": 0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "planned_queries": 4,
+      "planned_requests": 12,
+      "query_latency": {
+        "p50_s": 0.06279105000430718,
+        "p95_s": 0.06448856502247509,
+        "requests": 12
+      },
+      "query_tokens_median": 12.5,
+      "ranking_stability": {
+        "queries_repeated": 4,
+        "queries_with_changed_top10": 0
+      },
+      "recall_at_1": 1.0,
+      "recall_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "scored_queries": 4,
+      "successful_requests": 12,
+      "synthetic": false,
+      "top1_rate": 1.0
+    },
+    {
+      "category": null,
+      "embedding": {
+        "batch_size": 16,
+        "dimensions": 768,
+        "document_prefix": "",
+        "max_input_chars": null,
+        "output_dimensions": null,
+        "query_prefix": ""
+      },
+      "failed_queries": 0,
+      "indexing": {
+        "batch_p50_s": 0.19440030000987463,
+        "batch_p95_s": 0.2135375450103311,
+        "completed_passes": 3,
+        "first_pass_slowdown": 1.0005777372166238,
+        "measured_passes": 3,
+        "pass_median_s": 63.11429999984102,
+        "passages_per_pass": 5183,
+        "passages_per_s": 81.99024109964107,
+        "tokens_per_passage": 309.1607177310438,
+        "tokens_per_s": 25348.161785306358
+      },
+      "input_probe": {
+        "appended": "changed",
+        "backend_load_s": null,
+        "first_request_s": 0.5225852000294253,
+        "input_chars": 10127,
+        "prepended": "changed",
+        "reported_model": "granite-embedding-311M-multilingual-r2-Q8_0"
+      },
+      "inputs": {
+        "longest_passage_chars": 10127,
+        "longest_query_chars": 204,
+        "max_input_chars": null,
+        "passages_cut": 0,
+        "queries_cut": 0
+      },
+      "job_id": "embed-embedding-models-1-6d7cbb2bcbb5",
+      "missing_queries": 0,
+      "mrr_at_10": 0.674542328042328,
+      "ndcg_at_10": 0.7092004583577788,
+      "ndcg_at_10_minus_published": 0.0012904583577787454,
+      "planned_queries": 300,
+      "planned_requests": 900,
+      "published": {
+        "citation": "MTEB results repository at f19e32b2, results/ibm-granite__granite-embedding-311m-multilingual-r2/dba7b0ee9d789f330fecfb85df57699f9e7d9c42/SciFact.json, scores.test[0].ndcg_at_10 (mteb 2.4.2), read 2026-12-05",
+        "ndcg_at_10": 0.70791
+      },
+      "query_latency": {
+        "p50_s": 0.02396329998737201,
+        "p95_s": 0.035818840021966024,
+        "requests": 900
+      },
+      "query_tokens_median": 17.0,
+      "ranking_stability": {
+        "queries_repeated": 300,
+        "queries_with_changed_top10": 0
+      },
+      "recall_at_1": 0.5642777777777778,
+      "recall_at_10": 0.8435555555555555,
+      "recall_at_5": 0.7759444444444444,
+      "scored_queries": 300,
+      "successful_requests": 900,
+      "suite": {
+        "id": "scifact-test",
+        "ignore_identical_ids": false,
+        "license": "CC BY 4.0 (claims) and ODC-By 1.0 (abstracts), as the publisher states; other listings name other licences",
+        "origin": "BEIR scifact.zip from public.ukp.informatik.tu-darmstadt.de, fetched 2026-12-05",
+        "passages": 5183,
+        "queries": 300,
+        "sha256": {
+          "corpus": "a709af1800e845f0c26cec7550aaef9b6eb230c29648cf0d8a129309cc6cf447",
+          "queries": "90e38eafe42489ed5154ce2d788c2f35cc68ff30b41003aff1cbc66e9fb5bc3e",
+          "suite": "541abde718e44305bcdbb488fd96a96e4109f12a3562f938ea8cd94fe6a06b5f"
+        }
+      },
+      "synthetic": false,
+      "top1_rate": 0.5966666666666667,
+      "vectors": {
+        "dimensions": 768,
+        "norm_max": 1.0000011524633359,
+        "norm_min": 0.9999989975949977,
+        "ranked_dimensions": 768,
+        "vectors": 21932
+      }
+    },
+    {
+      "category": "scifact-test",
+      "failed_queries": 0,
+      "job_id": "embed-embedding-models-1-6d7cbb2bcbb5",
+      "missing_queries": 0,
+      "mrr_at_10": 0.674542328042328,
+      "ndcg_at_10": 0.7092004583577788,
+      "planned_queries": 300,
+      "planned_requests": 900,
+      "query_latency": {
+        "p50_s": 0.02396329998737201,
+        "p95_s": 0.035818840021966024,
+        "requests": 900
+      },
+      "query_tokens_median": 17.0,
+      "ranking_stability": {
+        "queries_repeated": 300,
+        "queries_with_changed_top10": 0
+      },
+      "recall_at_1": 0.5642777777777778,
+      "recall_at_10": 0.8435555555555555,
+      "recall_at_5": 0.7759444444444444,
+      "scored_queries": 300,
+      "successful_requests": 900,
+      "synthetic": false,
+      "top1_rate": 0.5966666666666667
+    },
+    {
+      "category": null,
+      "embedding": {
+        "batch_size": 16,
+        "dimensions": 768,
+        "document_prefix": "",
+        "max_input_chars": null,
+        "output_dimensions": null,
+        "query_prefix": ""
+      },
+      "failed_queries": 0,
+      "indexing": {
+        "batch_p50_s": 0.15041904998361133,
+        "batch_p95_s": 0.2881658850208618,
+        "completed_passes": 3,
+        "first_pass_slowdown": 0.9927711099607176,
+        "measured_passes": 3,
+        "pass_median_s": 4.4561623999034055,
+        "passages_per_pass": 438,
+        "passages_per_s": 97.76072293672644,
+        "tokens_per_passage": 110.26712328767124,
+        "tokens_per_s": 10779.793688755884
+      },
+      "input_probe": {
+        "appended": "changed",
+        "backend_load_s": null,
+        "first_request_s": 0.04791020002448931,
+        "input_chars": 6496,
+        "prepended": "changed",
+        "reported_model": "granite-embedding-311M-multilingual-r2-Q8_0"
+      },
+      "inputs": {
+        "longest_passage_chars": 6496,
+        "longest_query_chars": 466,
+        "max_input_chars": null,
+        "passages_cut": 0,
+        "queries_cut": 0
+      },
+      "job_id": "embed-embedding-models-1-871168ea6822",
+      "missing_queries": 0,
+      "mrr_at_10": 0.5961602951039571,
+      "ndcg_at_10": 0.6182968143349719,
+      "ndcg_at_10_minus_published": 0.0016468143349718245,
+      "planned_queries": 284,
+      "planned_requests": 852,
+      "published": {
+        "citation": "MTEB results repository at f19e32b2, results/ibm-granite__granite-embedding-311m-multilingual-r2/dba7b0ee9d789f330fecfb85df57699f9e7d9c42/LegalSummarization.json, scores.test[0].ndcg_at_10 (mteb 2.4.2), read 2026-12-05",
+        "ndcg_at_10": 0.61665
+      },
+      "query_latency": {
+        "p50_s": 0.056479499995475635,
+        "p95_s": 0.0717799099831609,
+        "requests": 852
+      },
+      "query_tokens_median": 16.0,
+      "ranking_stability": {
+        "queries_repeated": 284,
+        "queries_with_changed_top10": 0
+      },
+      "recall_at_1": 0.43685598439119566,
+      "recall_at_10": 0.7653813029693312,
+      "recall_at_5": 0.660666270349369,
+      "scored_queries": 284,
+      "successful_requests": 852,
+      "suite": {
+        "id": "legal-summarization-test",
+        "ignore_identical_ids": false,
+        "license": "Apache-2.0, as the dataset card states",
+        "origin": "mteb/legal_summarization at 3bb1a05c on Hugging Face, fetched 2026-12-05",
+        "passages": 438,
+        "queries": 284,
+        "sha256": {
+          "corpus": "9bed785303059a1c05fa5b0f0325729920387a7c41ebd1a775e144e4a3fb8d32",
+          "queries": "fa0b67d4010c096ba22a1cd14d4c9b9a60a5a113880af1376e22e603272e2c5f",
+          "suite": "1733e4de8896e16da5ce7e2d63409ae2995338ec2e6b228efb431299e2fe24a5"
+        }
+      },
+      "synthetic": false,
+      "top1_rate": 0.4859154929577465,
+      "vectors": {
+        "dimensions": 768,
+        "norm_max": 1.0000009029915922,
+        "norm_min": 0.9999988139677967,
+        "ranked_dimensions": 768,
+        "vectors": 2888
+      }
+    },
+    {
+      "category": "legal-summarization-test",
+      "failed_queries": 0,
+      "job_id": "embed-embedding-models-1-871168ea6822",
+      "missing_queries": 0,
+      "mrr_at_10": 0.5961602951039571,
+      "ndcg_at_10": 0.6182968143349719,
+      "planned_queries": 284,
+      "planned_requests": 852,
+      "query_latency": {
+        "p50_s": 0.056479499995475635,
+        "p95_s": 0.0717799099831609,
+        "requests": 852
+      },
+      "query_tokens_median": 16.0,
+      "ranking_stability": {
+        "queries_repeated": 284,
+        "queries_with_changed_top10": 0
+      },
+      "recall_at_1": 0.43685598439119566,
+      "recall_at_10": 0.7653813029693312,
+      "recall_at_5": 0.660666270349369,
+      "scored_queries": 284,
+      "successful_requests": 852,
+      "synthetic": false,
+      "top1_rate": 0.4859154929577465
+    }
+  ],
+  "quality_repetition": 0,
+  "schema_version": 1
+}
