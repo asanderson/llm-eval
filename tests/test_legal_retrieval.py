@@ -805,8 +805,7 @@ class ArmTests(unittest.TestCase):
         self.assertEqual(roles['embedder']['profile_sha256'], profiles.profile_digest(EMBEDDER))
         self.assertEqual(set(roles['embedder']), {'profile_sha256', 'role', 'serving', 'capability', 'platform', 'backend_version', 'model', 'model_revision',
                                                   'artifact_sha256', 'quantization', 'protocol', 'accelerator', 'context_tokens', 'max_output_tokens',
-                                                  'dimensions', 'reasoning', 'qualified', 'qualified_by_attestation', 'serving_profile_sha256'})
-        self.assertIsNone(roles['embedder']['reasoning'])      # a chat role's level only
+                                                  'dimensions', 'qualified', 'qualified_by_attestation', 'serving_profile_sha256'})
         self.assertEqual(metadata['retrieval'], {**metadata['retrieval'], 'backend': 'memory', 'top_k': 4, 'token_budget': 1200, 'tokenizer': 'legal-terms-1',
                                                  'chunking': 'span', 'embedder_sha256': profiles.profile_digest(EMBEDDER),
                                                  'reranker_sha256': profiles.profile_digest(RERANKER)})

@@ -1739,6 +1739,19 @@ class ProfileFixTests(TempCase):
         with self.assertRaisesRegex(ValueError, 'reasoning is unavailable in the locked profile'):
             profiles.bind(bound_role('x.json'), broken)
 
+    def test_a_profile_frozen_before_reasoning_levels_still_loads_but_binds_no_chat_role(self):
+        old = self.freeze('old')
+        del old['runtime']['reasoning']      # the shape of every profile frozen before levels existed
+        path = self.path / 'old.json'
+        profiles.write_profile(old, path)
+        loaded, _ = profiles.load_profile(path)
+        self.assertNotIn('reasoning', loaded['runtime'])
+        role = bound_role(str(path))
+        # An earlier attempt that pinned the file is still read the same way (`grading` recomputes this view).
+        self.assertIs(profiles.public_role(role)['qualified_by_attestation'], True)
+        with self.assertRaisesRegex(ValueError, 'reasoning is unavailable in the locked profile'):
+            profiles.bind(role, loaded)
+
     def test_the_reasoning_level_comes_from_the_qualification_request_options_and_binds(self):
         # The qualification run asked for the level through its request options; the role must ask for the same one.
         cases = ((None, None, 'default'), ('openai', {'keep_alive': '5m'}, 'default'), ('openai', {'reasoning_effort': 'none'}, 'off'),

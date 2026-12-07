@@ -167,7 +167,8 @@ def _serving_profile_sha256(profile, input_files):
 def profile_digest(profile, input_files=()) -> str:
     """Stable identity of a role: everything but the transport details. The qualification enters by the digest that the
     job's `input_files` recorded for it, so the file is never re-read and the digest can be recomputed from `job.json`."""
-    identity = {k: v for k, v in profile.items() if k not in UNDIGESTED}
+    # `reasoning: default` is the absent key: leaving it out keeps the digests of roles written before levels existed.
+    identity = {k: v for k, v in profile.items() if k not in UNDIGESTED and not (k == 'reasoning' and v == 'default')}
     identity['qualification'] = {'serving_profile_sha256': _serving_profile_sha256(profile, input_files)}
     return digest(identity)
 
@@ -186,11 +187,14 @@ def public_role(profile, input_files=()) -> dict:
     `qualified` and names its locked serving profile by the digest the job's `input_files` recorded; `qualified_by_attestation`
     says that the qualification rests on an operator attestation (paging or placement), so it is never presented as measured."""
     qualified = isinstance(profile.get('qualification'), dict)
-    reasoning = profile.get('reasoning', 'default') if CAPABILITY.get(profile.get('role')) == 'chat' else None
-    return {'profile_sha256': profile_digest(profile, input_files), **{k: profile.get(k) for k in PUBLIC_KEYS}, 'reasoning': reasoning,
-            'qualified': qualified,
+    view = {'profile_sha256': profile_digest(profile, input_files), **{k: profile.get(k) for k in PUBLIC_KEYS}, 'qualified': qualified,
             'qualified_by_attestation': _attested_qualification(profile) if qualified else False,
             'serving_profile_sha256': _serving_profile_sha256(profile, input_files) if qualified else None}
+    # Only a level other than `default` is shown: the view of a role without one stays the view recorded before levels
+    # existed, which `grading` compares with the metadata of earlier attempts.
+    if profile.get('reasoning', 'default') != 'default':
+        view['reasoning'] = profile['reasoning']
+    return view
 
 
 def bound_digest(profile) -> str:
@@ -272,6 +276,9 @@ SWAP_UNOBSERVABLE = ('windows-11-native', 'windows-11-wsl2-ubuntu-26.04')
 SWAP_COUNTERS = ('swap_in_bytes', 'swap_out_bytes')
 LEAF_GROUPS = {'os': ('os_id', 'environment_kind', 'os_build'), 'runtime': ('platform', 'backend_version', 'reasoning'),
                'artifact': ('artifact_sha256', 'source_revision', 'quantization'), 'template': ('chat_template_sha256', 'tokenizer_revision')}
+# A profile frozen before reasoning levels existed has no `runtime.reasoning`: it still loads (earlier attempts that pinned it
+# stay readable), and a chat role cannot bind to it, as its level is unavailable.
+OPTIONAL_LEAVES = {('runtime', 'reasoning')}
 PEAKS = {'system_used_gib': 'system_used_gib_peak', 'swap_used_gib': 'swap_used_gib_peak', 'backend_tree_rss_gib': 'backend_tree_rss_gib_peak',
          'gpu_used_mib': 'gpu_used_mib_peak'}
 TOTALS = ('host_ram_gib', 'gpu_vram_mib')
@@ -303,6 +310,12 @@ def _hex64(value):
 
 def _leaf(value, nature):
     return {'value': None, 'nature': 'unavailable'} if value is None else {'value': value, 'nature': nature}
+
+
+def _leaf_value(profile, group, key):
+    """The value of a profile leaf; None when it is unavailable or, for an optional leaf, absent."""
+    leaf = profile[group].get(key)
+    return leaf['value'] if isinstance(leaf, dict) else None
 
 
 def _object(value):
@@ -558,10 +571,11 @@ def validate_profile(profile) -> dict:
             if profile[key] is not None and _token(profile[key]) is None:
                 raise ValueError('Malformed serving profile ' + key)
         for group, keys in LEAF_GROUPS.items():
-            fields(profile[group], keys, keys)
+            fields(profile[group], keys, [k for k in keys if (group, k) not in OPTIONAL_LEAVES])
             for key in keys:
-                _check_leaf(profile[group][key], group + '.' + key)
-        if profile['runtime']['reasoning']['value'] not in (None, *REASONING_LEVELS):
+                if key in profile[group]:
+                    _check_leaf(profile[group][key], group + '.' + key)
+        if _leaf_value(profile, 'runtime', 'reasoning') not in (None, *REASONING_LEVELS):
             raise ValueError('Unknown reasoning level in the serving profile')
         _check_leaf(profile['driver'], 'driver')
         placement = profile['placement']
@@ -636,7 +650,7 @@ def bind(role_profile, serving_profile) -> None:
     s = serving_profile
     chat = CAPABILITY.get(role_profile.get('role')) == 'chat'
     for field, group in BIND_REQUIRED:
-        if (chat or field not in CHAT_ONLY) and s[group][field]['value'] is None:
+        if (chat or field not in CHAT_ONLY) and _leaf_value(s, group, field) is None:
             raise ValueError(field + ' is unavailable in the locked profile')
     requested = s['placement']['requested']
     compared = [('platform', s['runtime']['platform']['value']), ('backend_version', s['runtime']['backend_version']['value']),
@@ -654,7 +668,7 @@ def bind(role_profile, serving_profile) -> None:
         limit = requested['max_output_tokens']
         if _number(role_profile.get('max_output_tokens')) is None or _number(limit) is None or role_profile['max_output_tokens'] > limit:
             mismatch('max_output_tokens')
-        if role_profile.get('reasoning', 'default') != s['runtime']['reasoning']['value']:
+        if role_profile.get('reasoning', 'default') != _leaf_value(s, 'runtime', 'reasoning'):
             mismatch('reasoning')      # the role asks of the model what its qualification asked
     for key, value in (role_profile.get('placement') or {}).items():
         if value is not None and requested.get(key) != value:

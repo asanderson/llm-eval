@@ -373,12 +373,18 @@ class PromptTests(unittest.TestCase):
         for bad in ('none', 'OFF', False, None, 'minimal'):
             with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, 'reasoning must be one of'):
                 profiles.validate_role(generator(reasoning=bad), 'generator')
-        self.assertEqual(profiles.public_role(profiles.validate_role(generator(), 'generator'))['reasoning'], 'default')
+        # `default`, written or not, is the role as it was before levels existed: same digest, same public view, so the
+        # metadata of earlier attempts still matches the view `grading` recomputes from their job.
+        before = {'profile_sha256', *profiles.PUBLIC_KEYS, 'qualified', 'qualified_by_attestation', 'serving_profile_sha256'}
+        for role in (generator(), generator(reasoning='default')):
+            self.assertEqual(set(profiles.public_role(profiles.validate_role(role, 'generator'))), before)
+        self.assertEqual(profiles.profile_digest(generator(reasoning='default')), profiles.profile_digest(generator()))
+        self.assertNotEqual(profiles.profile_digest(generator(reasoning='off')), profiles.profile_digest(generator()))
         self.assertEqual(profiles.public_role(profiles.validate_role(generator(reasoning='off'), 'generator'))['reasoning'], 'off')
         embedder = {'role': 'embedder', 'serving': 'external', 'capability': 'embedding', 'deployment_id': 'local-embedder',
                     'platform': 'fake-embed', 'backend_version': '1.0', 'model': 'fake-embed', 'model_revision': 'r1', 'protocol': 'json',
                     'endpoint': 'http://127.0.0.1:9/v1/embeddings', 'accelerator': 'cpu', 'timeout_s': 10, 'dimensions': 8}
-        self.assertIsNone(profiles.public_role(profiles.validate_role(embedder, 'embedder'))['reasoning'])
+        self.assertEqual(set(profiles.public_role(profiles.validate_role(embedder, 'embedder'))), before)
         with self.assertRaisesRegex(ValueError, 'Only chat roles have a reasoning level'):
             profiles.validate_role({**embedder, 'reasoning': 'off'}, 'embedder')
 
