@@ -250,9 +250,14 @@ class ProfileTests(unittest.TestCase):
         config = profiles.adapter_config(profile)
         self.assertEqual(config, {'protocol': 'openai', 'endpoint': profile['endpoint'], 'api_key_env': 'LEGAL_TEST_KEY',
                                   'served_model': 'fake-chat', 'timeout_s': 10, 'connect_timeout_s': 5, 'context_tokens': 8192,
-                                  'request_usage': True, 'refuse_tool_calls': True})
-        self.assertNotIn('request_options', config)
+                                  'request_usage': True, 'refuse_tool_calls': True, 'request_options': {}})
         self.assertNotIn('network', config)
+        # The only request option is the field of the role's reasoning level; `default` sends none.
+        for protocol, level, options in (('openai', 'off', {'reasoning_effort': 'none'}), ('openai', 'low', {'reasoning_effort': 'low'}),
+                                         ('ollama', 'off', {'think': False}), ('ollama', 'high', {'think': 'high'}), ('ollama', 'default', {})):
+            with self.subTest(protocol=protocol, level=level):
+                role = profiles.validate_role(generator(protocol=protocol, reasoning=level), 'generator')
+                self.assertEqual(profiles.adapter_config(role)['request_options'], options)
         self.assertEqual(profiles.adapter_config({k: v for k, v in profile.items() if k != 'connect_timeout_s'})['connect_timeout_s'], 10)
         adapters.HTTPAdapter(config)      # the shared adapter accepts it: loopback endpoint, no remote network
         self.assertEqual(profiles.TOKEN_SAFETY, 1.5)
@@ -348,6 +353,34 @@ class PromptTests(unittest.TestCase):
         self.assertNotIn('ADVERSE', text.upper().replace('ADVERSE_', ''))
         block = text[text.index('AUTHORITIES'):text.index('EVIDENCE')]
         self.assertEqual(block.count('<<<BEGIN '), 2)
+
+    def test_the_reasoning_level_is_the_one_extra_field_of_every_request(self):
+        w = workflow()
+        matter = self.matters['f1-ledger-a']
+        for level, extra in (('default', {}), ('off', {'reasoning_effort': 'none'})):
+            with self.subTest(level=level), FakeGenerator(respond=lambda body: 'garbage') as fake:
+                roles = {'generator': generator(fake.endpoint, reasoning=level)}
+                w.run_matter(self.view, matter, 'lexical-eligible', roles, settings([fake.endpoint], parse_retries=1), 'generation')
+                self.assertEqual(len(fake.requests), 2)      # the first request and its repair carry the same field
+                for request in fake.requests:
+                    body = request['body']
+                    self.assertEqual({k: v for k, v in body.items() if k not in ('messages', 'stream_options')},
+                                     {'model': 'fake-chat', 'stream': True, 'max_tokens': 1024, 'seed': 1, 'temperature': 0, **extra})
+
+    def test_a_reasoning_level_is_validated_and_belongs_to_chat_roles(self):
+        for level in profiles.REASONING_LEVELS:
+            self.assertEqual(profiles.validate_role(generator(reasoning=level), 'generator')['reasoning'], level)
+        for bad in ('none', 'OFF', False, None, 'minimal'):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, 'reasoning must be one of'):
+                profiles.validate_role(generator(reasoning=bad), 'generator')
+        self.assertEqual(profiles.public_role(profiles.validate_role(generator(), 'generator'))['reasoning'], 'default')
+        self.assertEqual(profiles.public_role(profiles.validate_role(generator(reasoning='off'), 'generator'))['reasoning'], 'off')
+        embedder = {'role': 'embedder', 'serving': 'external', 'capability': 'embedding', 'deployment_id': 'local-embedder',
+                    'platform': 'fake-embed', 'backend_version': '1.0', 'model': 'fake-embed', 'model_revision': 'r1', 'protocol': 'json',
+                    'endpoint': 'http://127.0.0.1:9/v1/embeddings', 'accelerator': 'cpu', 'timeout_s': 10, 'dimensions': 8}
+        self.assertIsNone(profiles.public_role(profiles.validate_role(embedder, 'embedder'))['reasoning'])
+        with self.assertRaisesRegex(ValueError, 'Only chat roles have a reasoning level'):
+            profiles.validate_role({**embedder, 'reasoning': 'off'}, 'embedder')
 
     def test_arms_share_model_template_and_output_budget(self):
         w = workflow()

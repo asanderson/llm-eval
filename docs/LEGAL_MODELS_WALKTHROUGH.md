@@ -51,6 +51,8 @@ llm-eval run --campaign configs/local/legal/qualification-campaign.json
 
 The output of this stage is one succeeded attempt directory, `CAMPAIGN_DIR/experiments/RUN_ID/jobs/JOB_ID/ATTEMPT_ID`, with its job and attempt ids in `campaign.json`.
 
+**Reasoning.** A model that reasons by default can spend the whole 1,024-token output cap of a legal reply on reasoning. To run it with reasoning off, the qualification run asks for that in its `request_options` (`{"think": false}` with `protocol: ollama`, `{"reasoning_effort": "none"}` with `protocol: openai`; other keys such as `keep_alive` may stay), and the chat roles of stage 3 declare `"reasoning": "off"`. The frozen profile records the level as `runtime.reasoning`, and a role that asks for another level does not bind. See "Reasoning level" under [Retrieval and eligibility](../experiments/legal-models/README.md#retrieval-and-eligibility) in the experiment README.
+
 ## 2. Locked serving profile
 
 Freeze the profile from that one named attempt. The offload result has no observed placement, so the operator attests the placement that was observed (`--observed-placement`, written as `key=value` pairs such as the run file's `gpu_layers` and `threads`); without it the profile's probe is `inconclusive` (`placement_unobserved`) and cannot qualify a role. The output must lie outside any repository, attempt directory and any directory named `reports` or `model_judgment`.

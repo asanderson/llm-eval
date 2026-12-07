@@ -27,13 +27,42 @@ IN_PROCESS_KEYS = ('role', 'serving', 'platform', 'model', 'model_revision', 'ca
 PROFILE_KEYS = ('role', 'serving', 'capability', 'deployment_id', 'platform', 'backend_version', 'model', 'model_revision',
                 'artifact_sha256', 'template_sha256', 'quantization', 'tokenizer_revision', 'protocol', 'endpoint', 'network',
                 'api_key_env', 'context_tokens', 'max_output_tokens', 'dimensions', 'timeout_s', 'connect_timeout_s', 'accelerator',
-                'placement', 'resource_host', 'qualification')
+                'placement', 'resource_host', 'qualification', 'reasoning')
+# The reasoning a chat role asks of its model. `default` sends no field (the model's own behaviour); the others send the
+# protocol's field (`reasoning_options`). A server or model can ignore the field: the level is what was asked, not what ran.
+REASONING_LEVELS = ('default', 'off', 'low', 'medium', 'high')
+REASONING_FIELDS = {'ollama': 'think', 'openai': 'reasoning_effort'}
 # Transport details: they decide where a request goes, not what answers it, so they are not part of the identity.
 UNDIGESTED = ('endpoint', 'network', 'api_key_env', 'timeout_s', 'connect_timeout_s')
 PUBLIC_KEYS = ('role', 'serving', 'capability', 'platform', 'backend_version', 'model', 'model_revision', 'artifact_sha256',
                'quantization', 'protocol', 'accelerator', 'context_tokens', 'max_output_tokens', 'dimensions')
 HEX64 = re.compile(r'[0-9a-f]{64}')
 ENV_NAME = re.compile(r'[A-Z_][A-Z0-9_]{0,127}')
+
+
+def reasoning_options(protocol, level) -> dict:
+    """The request field a chat role on `protocol` sends for `level`: nothing for `default`; on `ollama` the field `think`
+    (false for `off`, else the level), on `openai` the field `reasoning_effort` (`none` for `off`, else the level)."""
+    if level == 'default':
+        return {}
+    if protocol == 'ollama':
+        return {'think': False if level == 'off' else level}
+    return {'reasoning_effort': 'none' if level == 'off' else level}
+
+
+def reasoning_level(protocol, request_options):
+    """The level a run's `request_options` on `protocol` ask for (`reasoning_options` inverted): `default` when they carry
+    no reasoning field of any protocol; None when they carry a field that is not `protocol`'s, or a value no level sends."""
+    options = request_options if isinstance(request_options, dict) else {}
+    present = [f for f in REASONING_FIELDS.values() if f in options]
+    if not present:
+        return 'default'
+    field = REASONING_FIELDS.get(protocol)
+    if present != [field]:
+        return None
+    value = options[field]
+    return next((level for level in REASONING_LEVELS[1:] if type(value) is type(reasoning_options(protocol, level)[field])
+                 and reasoning_options(protocol, level)[field] == value), None)
 
 
 def _string(profile, key):
@@ -100,6 +129,11 @@ def validate_role(profile, role) -> dict:
             raise ValueError('max_output_tokens must be below context_tokens')
     elif 'context_tokens' in profile or 'max_output_tokens' in profile:
         raise ValueError('Only chat roles have context and output budgets')
+    if 'reasoning' in profile:
+        if CAPABILITY[role] != 'chat':
+            raise ValueError('Only chat roles have a reasoning level')
+        if profile['reasoning'] not in REASONING_LEVELS:
+            raise ValueError('reasoning must be one of: ' + ', '.join(REASONING_LEVELS))
     finite_number(profile['timeout_s'], 'timeout_s', 0.1, 3600)
     finite_number(profile.get('connect_timeout_s', 10), 'connect_timeout_s', 0.1, 30)
     if profile['accelerator'] not in ('cpu', 'gpu'):
@@ -152,7 +186,9 @@ def public_role(profile, input_files=()) -> dict:
     `qualified` and names its locked serving profile by the digest the job's `input_files` recorded; `qualified_by_attestation`
     says that the qualification rests on an operator attestation (paging or placement), so it is never presented as measured."""
     qualified = isinstance(profile.get('qualification'), dict)
-    return {'profile_sha256': profile_digest(profile, input_files), **{k: profile.get(k) for k in PUBLIC_KEYS}, 'qualified': qualified,
+    reasoning = profile.get('reasoning', 'default') if CAPABILITY.get(profile.get('role')) == 'chat' else None
+    return {'profile_sha256': profile_digest(profile, input_files), **{k: profile.get(k) for k in PUBLIC_KEYS}, 'reasoning': reasoning,
+            'qualified': qualified,
             'qualified_by_attestation': _attested_qualification(profile) if qualified else False,
             'serving_profile_sha256': _serving_profile_sha256(profile, input_files) if qualified else None}
 
@@ -193,10 +229,12 @@ TOKEN_SAFETY = 1.5        # model tokens per whitespace token, used by the conte
 
 def adapter_config(profile) -> dict:
     """The shared `adapters.HTTPAdapter` config of a chat role: both deadlines, usage requested, tool calls refused. No
-    `network` key (legal roles are local) and no `request_options` (the payload is the adapter's)."""
+    `network` key (legal roles are local). The only request option is the field of the role's reasoning level
+    (`reasoning_options`); every other field of the payload is the adapter's."""
     return {'protocol': profile['protocol'], 'endpoint': profile['endpoint'], 'api_key_env': profile.get('api_key_env'),
             'served_model': profile['model'], 'timeout_s': profile['timeout_s'], 'connect_timeout_s': profile.get('connect_timeout_s', 10),
-            'context_tokens': profile['context_tokens'], 'request_usage': True, 'refuse_tool_calls': True}
+            'context_tokens': profile['context_tokens'], 'request_usage': True, 'refuse_tool_calls': True,
+            'request_options': reasoning_options(profile['protocol'], profile.get('reasoning', 'default'))}
 
 
 def check_revisions(roles) -> None:
@@ -232,7 +270,7 @@ PAGING_ATTESTATION = {'none': False, 'observed': True}
 # paging the VM: on both, sampled counters prove nothing and paging needs the operator's attestation.
 SWAP_UNOBSERVABLE = ('windows-11-native', 'windows-11-wsl2-ubuntu-26.04')
 SWAP_COUNTERS = ('swap_in_bytes', 'swap_out_bytes')
-LEAF_GROUPS = {'os': ('os_id', 'environment_kind', 'os_build'), 'runtime': ('platform', 'backend_version'),
+LEAF_GROUPS = {'os': ('os_id', 'environment_kind', 'os_build'), 'runtime': ('platform', 'backend_version', 'reasoning'),
                'artifact': ('artifact_sha256', 'source_revision', 'quantization'), 'template': ('chat_template_sha256', 'tokenizer_revision')}
 PEAKS = {'system_used_gib': 'system_used_gib_peak', 'swap_used_gib': 'swap_used_gib_peak', 'backend_tree_rss_gib': 'backend_tree_rss_gib_peak',
          'gpu_used_mib': 'gpu_used_mib_peak'}
@@ -245,8 +283,9 @@ SOURCE_KEYS = ('campaign_id', 'campaign_dir', 'plan_sha256', 'experiment_run_id'
 MEMORY_KEYS = ('reserve', 'totals', 'peaks', 'paging_observed', 'reserve_checked')
 # Profile values a role must not bind to while they are unavailable: (field, group).
 BIND_REQUIRED = (('platform', 'runtime'), ('backend_version', 'runtime'), ('artifact_sha256', 'artifact'), ('chat_template_sha256', 'template'),
-                 ('quantization', 'artifact'), ('tokenizer_revision', 'template'), ('source_revision', 'artifact'))
-CHAT_ONLY = ('chat_template_sha256', 'tokenizer_revision')      # an embedder, reranker or selector has no chat template
+                 ('quantization', 'artifact'), ('tokenizer_revision', 'template'), ('source_revision', 'artifact'), ('reasoning', 'runtime'))
+# An embedder, reranker or selector has no chat template and sends no reasoning field.
+CHAT_ONLY = ('chat_template_sha256', 'tokenizer_revision', 'reasoning')
 WORKLOAD_BENCHMARK = 'legal-shaped'
 
 
@@ -451,7 +490,9 @@ def freeze(campaign_dir, job_id, attempt_id, measurement=None, observed_placemen
                'os_build': _leaf(_token(attestation.get('os_build')), 'attested')},
         'driver': _leaf(observed_driver, 'observed') if observed_driver else _leaf(_token(attestation.get('nvidia_driver')), 'attested'),
         'runtime': {'platform': _leaf(_token(config.get('platform')), 'declared'),
-                    'backend_version': _leaf(_token(config.get('backend_version')), 'attested')},
+                    'backend_version': _leaf(_token(config.get('backend_version')), 'attested'),
+                    # what the qualification run asked of the model, read from its request options; not what the model did
+                    'reasoning': _leaf(reasoning_level(config.get('protocol'), config.get('request_options')), 'declared')},
         'artifact': {'artifact_sha256': _leaf(_hex64(metadata.get('artifact_sha256')), 'observed'),
                      'source_revision': _leaf(_token(artifact.get('source_revision')), 'declared'),
                      'quantization': _leaf(_token(artifact.get('precision')), 'declared')},
@@ -520,6 +561,8 @@ def validate_profile(profile) -> dict:
             fields(profile[group], keys, keys)
             for key in keys:
                 _check_leaf(profile[group][key], group + '.' + key)
+        if profile['runtime']['reasoning']['value'] not in (None, *REASONING_LEVELS):
+            raise ValueError('Unknown reasoning level in the serving profile')
         _check_leaf(profile['driver'], 'driver')
         placement = profile['placement']
         fields(placement, ['requested', 'observed'], ['requested', 'observed'])
@@ -611,6 +654,8 @@ def bind(role_profile, serving_profile) -> None:
         limit = requested['max_output_tokens']
         if _number(role_profile.get('max_output_tokens')) is None or _number(limit) is None or role_profile['max_output_tokens'] > limit:
             mismatch('max_output_tokens')
+        if role_profile.get('reasoning', 'default') != s['runtime']['reasoning']['value']:
+            mismatch('reasoning')      # the role asks of the model what its qualification asked
     for key, value in (role_profile.get('placement') or {}).items():
         if value is not None and requested.get(key) != value:
             mismatch('placement')

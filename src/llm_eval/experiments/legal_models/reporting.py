@@ -31,7 +31,7 @@ from pathlib import Path
 from llm_eval.common import digest, sha256_file
 from llm_eval.core.contracts import identifier
 
-from . import MODE_MODULES, _module, authority, contracts, fixture, grading, retrieval, routing, workflow
+from . import MODE_MODULES, _module, authority, contracts, fixture, grading, profiles, retrieval, routing, workflow
 
 PROJECTION = {'id': 'legal-projection', 'version': 1}
 LEVELS = ('approved', 'declared', 'refused')
@@ -260,10 +260,12 @@ REQUEST = _object({**PUBLIC_REQUEST[1], 'decision_correct': _null(BOOL)}, PUBLIC
 PUBLIC_REQUEST = _object({**PUBLIC_REQUEST[1], 'error_type': _null(_enum(*ERROR_TYPES)), 'route_error_type': _null(_enum(*ERROR_TYPES))},
                          PUBLIC_REQUEST[2])
 VERSION = _null(_p('version'))
-ROLE = _object({'profile_sha256': SHA, 'role': _enum(*workflow.ROLE_SET), 'serving': ID, 'capability': ID, 'platform': VERSION,
+_ROLE_FIELDS = {'profile_sha256': SHA, 'role': _enum(*workflow.ROLE_SET), 'serving': ID, 'capability': ID, 'platform': VERSION,
                 'backend_version': VERSION, 'model': VERSION, 'model_revision': VERSION, 'artifact_sha256': _null(SHA), 'quantization': VERSION,
                 'protocol': _null(ID), 'accelerator': _null(_enum('cpu', 'gpu')), 'context_tokens': _null(COUNT), 'max_output_tokens': _null(COUNT),
-                'dimensions': _null(COUNT), 'qualified': BOOL, 'qualified_by_attestation': BOOL, 'serving_profile_sha256': _null(SHA)})
+                'dimensions': _null(COUNT), 'qualified': BOOL, 'qualified_by_attestation': BOOL, 'serving_profile_sha256': _null(SHA)}
+# `reasoning` (a chat role's level, null for other roles) is optional: bundles published before it existed have none.
+ROLE = _object({**_ROLE_FIELDS, 'reasoning': _null(_enum(*profiles.REASONING_LEVELS))}, tuple(_ROLE_FIELDS))
 TELEMETRY = _object({'memory_scope': _enum('host', 'wsl_guest'), **{k: _null(NUMBER) for k in (
     'system_used_gib_peak', 'swap_used_gib_peak', 'gpu_used_mib_peak', 'gpu_power_w_peak', 'gpu_temperature_c_peak')},
     'disk_read_bytes': _null(COUNT), 'samples': COUNT})

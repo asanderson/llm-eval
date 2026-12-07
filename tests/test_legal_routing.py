@@ -260,7 +260,8 @@ class ProfileTests(TempCase):
                                          'os_build': {'value': '26100.4061', 'nature': 'attested'}})
         self.assertEqual(profile['driver'], {'value': '610.74', 'nature': 'observed'})
         self.assertEqual(profile['runtime'], {'platform': {'value': 'lmstudio', 'nature': 'declared'},
-                                              'backend_version': {'value': '0.4.28+2', 'nature': 'attested'}})
+                                              'backend_version': {'value': '0.4.28+2', 'nature': 'attested'},
+                                              'reasoning': {'value': 'default', 'nature': 'declared'}})
         self.assertEqual(profile['artifact'], {'artifact_sha256': {'value': '5' * 64, 'nature': 'observed'},
                                                'source_revision': {'value': '4' * 40, 'nature': 'declared'},
                                                'quantization': {'value': 'Q8_0', 'nature': 'declared'}})
@@ -1733,6 +1734,41 @@ class ProfileFixTests(TempCase):
         with self.assertRaisesRegex(ValueError, 'does not match its locked serving profile: model_revision'):
             profiles.bind(bound_role('x.json', model_revision='5' * 40), good)
         profiles.bind(bound_role('x.json'), good)
+        broken = copy.deepcopy(good)
+        broken['runtime']['reasoning'] = unavailable
+        with self.assertRaisesRegex(ValueError, 'reasoning is unavailable in the locked profile'):
+            profiles.bind(bound_role('x.json'), broken)
+
+    def test_the_reasoning_level_comes_from_the_qualification_request_options_and_binds(self):
+        # The qualification run asked for the level through its request options; the role must ask for the same one.
+        cases = ((None, None, 'default'), ('openai', {'keep_alive': '5m'}, 'default'), ('openai', {'reasoning_effort': 'none'}, 'off'),
+                 ('ollama', {'think': False, 'keep_alive': '30m'}, 'off'), ('ollama', {'think': 'low'}, 'low'),
+                 ('openai', {'reasoning_effort': 'high'}, 'high'), ('ollama', {'think': True}, None), ('ollama', {'think': 0}, None),
+                 ('openai', {'think': False}, None), ('ollama', {'think': False, 'reasoning_effort': 'none'}, None),
+                 ('openai', {'reasoning_effort': 'minimal'}, None))
+        for index, (protocol, options, level) in enumerate(cases):
+            with self.subTest(protocol=protocol, options=options):
+                metadata = offload_metadata()
+                metadata['config'] = {**metadata['config'], **({'protocol': protocol} if protocol else {}),
+                                      **({'request_options': options} if options is not None else {})}
+                profile = self.freeze(f'reasoning-{index}', metadata=metadata)
+                self.assertEqual(profile['runtime']['reasoning'], {'value': level, 'nature': 'declared' if level else 'unavailable'})
+        metadata = offload_metadata()
+        metadata['config'] = {**metadata['config'], 'protocol': 'openai', 'request_options': {'reasoning_effort': 'none'}}
+        off = self.freeze('reasoning-off', metadata=metadata)
+        profiles.bind(bound_role('x.json', reasoning='off'), off)
+        for asked in ('default', 'low'):
+            with self.subTest(asked=asked), self.assertRaisesRegex(ValueError, 'does not match its locked serving profile: reasoning'):
+                profiles.bind(bound_role('x.json', reasoning=asked), off)
+        with self.assertRaisesRegex(ValueError, 'does not match its locked serving profile: reasoning'):
+            profiles.bind(bound_role('x.json'), off)      # a role without a level asks for the default
+        written = self.path / 'off.json'
+        profiles.write_profile(off, written)
+        self.assertEqual(profiles.load_profile(written)[0]['runtime']['reasoning'], {'value': 'off', 'nature': 'declared'})
+        bad = copy.deepcopy(off)
+        bad['runtime']['reasoning'] = {'value': 'minimal', 'nature': 'declared'}
+        with self.assertRaisesRegex(ValueError, 'Unknown reasoning level in the serving profile'):
+            profiles.validate_profile(bad)
 
     def test_non_chat_roles_bind(self):
         _, path = frozen(self.path)
