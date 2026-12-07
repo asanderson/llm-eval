@@ -498,8 +498,9 @@ def _telemetry(samples, scope):
     first = samples[0].get('system_disk_read_bytes') if samples else None
     last = samples[-1].get('system_disk_read_bytes') if samples else None
     counted = all(isinstance(v, int) and not isinstance(v, bool) for v in (first, last))
+    gpu_peak = telemetry.gpu_used_peak(gpus)      # unknown, not a lower reading, when one figure was impossible
     return {'memory_scope': scope, 'system_used_gib_peak': _peak(s.get('system_used_gib') for s in samples),
-            'swap_used_gib_peak': _peak(s.get('swap_used_gib') for s in samples), 'gpu_used_mib_peak': _peak(g.get('used_mib') for g in gpus),
+            'swap_used_gib_peak': _peak(s.get('swap_used_gib') for s in samples), 'gpu_used_mib_peak': _peak([gpu_peak]),
             'gpu_power_w_peak': _peak(g.get('power_w') for g in gpus), 'gpu_temperature_c_peak': _peak(g.get('temperature_c') for g in gpus),
             'disk_read_bytes': last - first if counted else None, 'samples': len(samples)}
 

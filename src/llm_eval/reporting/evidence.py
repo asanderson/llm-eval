@@ -16,11 +16,11 @@ def number(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
-def used_mib(gpu):
-    """A published reading of device memory in use, or None. Raw telemetry published before the harness dropped
-    impossible readings can still hold one, so the same rule applies here."""
-    total = gpu.get('total_mib')
-    return gpu_memory_used(gpu['used_mib'], total if number(total) else None) if number(gpu.get('used_mib')) else None
+def impossible_gpu_reading(gpu):
+    """True for a published GPU row whose memory in use was impossible: flagged when read (`used_mib_reported`), or, in raw
+    telemetry published before the harness checked readings, a figure below zero or above the card's total."""
+    used, total = gpu.get('used_mib'), gpu.get('total_mib')
+    return gpu.get('used_mib_reported') is not None or (number(used) and gpu_memory_used(used, total if number(total) else None) is None)
 
 
 @dataclass
@@ -33,6 +33,7 @@ class Evidence:
     legal: dict = field(default_factory=dict)
     warmup_failures: int = 0
     peaks: dict = field(default_factory=dict)
+    gpu_unobserved: bool = False      # one impossible GPU reading makes the job's GPU peak unknown
 
     def read(self, record):
         data = record.get('data') or {}
@@ -42,9 +43,13 @@ class Evidence:
         elif kind == 'request' and data.get('warmup') is True and data.get('status') not in (None, 'ok'):
             self.warmup_failures += 1
         elif kind == 'telemetry':
-            used = [mib for mib in map(used_mib, data.get('gpus') or []) if mib is not None]
+            gpus = [g for g in data.get('gpus') or [] if isinstance(g, dict)]
+            if any(map(impossible_gpu_reading, gpus)):
+                self.gpu_unobserved = True
+                self.peaks.pop('gpu_gib', None)
+            used = [g['used_mib'] for g in gpus if number(g.get('used_mib'))]
             for key, value in (('backend_rss_gib', data.get('backend_tree_rss_gib')),
-                               ('gpu_gib', sum(used) / 1024 if used else None)):
+                               ('gpu_gib', None if self.gpu_unobserved else sum(used) / 1024 if used else None)):
                 if number(value):
                     self.peaks[key] = max(self.peaks.get(key, 0), value)
         elif kind == 'metadata':

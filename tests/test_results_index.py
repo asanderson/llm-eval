@@ -216,17 +216,27 @@ class ResultsIndexTests(unittest.TestCase):
         self.assertEqual((records[0]['backend_rss_gib'], round(records[0]['gpu_gib'], 2)), (24.6, 11.8))
         self.assertEqual((records[1]['backend_rss_gib'], records[1]['gpu_gib']), (None, None))
 
-    def test_peak_gpu_memory_skips_readings_outside_the_card_total(self):
-        # Bundles of 2026-12-06 keep such readings in their raw telemetry: nvidia-smi reported nearly 2**64 bytes in use.
+    def gpu_peak(self, readings):
+        """`gpu_gib` of a bundle whose one job sampled one card with `readings` (one telemetry record each)."""
         raw = self.root / 'docs/results/model-offloading/campaign-b-offload/raw'
-        raw.mkdir()
-        readings = [{'total_mib': 24463.0, 'used_mib': 17592181874386.0}, {'total_mib': 24463.0, 'used_mib': -1.0},
-                    {'total_mib': 24463.0, 'used_mib': 12084.0}, {'used_mib': 9000.0}]
+        raw.mkdir(exist_ok=True)
         with gzip.open(raw / 'measurements.jsonl.gz', 'wt', encoding='utf-8') as out:
             out.write(json.dumps({'record_type': 'request', 'job_id': 'b1', 'latest_attempt': True, 'data': {}}) + '\n')
             for gpu in readings:
                 out.write(json.dumps({'record_type': 'telemetry', 'job_id': 'b1', 'latest_attempt': True, 'data': {'gpus': [gpu]}}) + '\n')
-        self.assertEqual(round(collect(self.root)[0]['gpu_gib'], 2), 11.8)
+        return collect(self.root)[0]['gpu_gib']
+
+    def test_one_impossible_gpu_reading_makes_the_peak_unknown(self):
+        # Bundles of 2026-12-06 keep such readings in their raw telemetry: nvidia-smi reported nearly 2**64 bytes in use.
+        # The lower readings around one are no peak, before or after it.
+        for impossible in ({'total_mib': 24463.0, 'used_mib': 17592181874386.0}, {'total_mib': 24463.0, 'used_mib': -1.0},
+                           {'used_mib': -1.0}, {'total_mib': 24463.0, 'used_mib': None, 'used_mib_reported': 17592181874386.0}):
+            with self.subTest(impossible=impossible):
+                self.assertIsNone(self.gpu_peak([{'total_mib': 24463.0, 'used_mib': 12084.0}, impossible, {'total_mib': 24463.0, 'used_mib': 900.0}]))
+                self.assertIsNone(self.gpu_peak([impossible, {'total_mib': 24463.0, 'used_mib': 12084.0}]))
+
+    def test_a_gpu_reading_without_a_total_still_counts(self):
+        self.assertEqual(round(self.gpu_peak([{'total_mib': 24463.0, 'used_mib': 12084.0}, {'used_mib': 13000.0}, {'used_mib': None}]), 2), 12.7)
 
     def test_a_readme_without_markers_is_left_alone(self):
         self.summary.write_text('# Results\n\nhand written\n', encoding='utf-8')
