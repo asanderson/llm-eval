@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-12-06",
+  "checked_on": "2026-12-07",
   "qualification": "Recipe pins, not verified laptop installations. Transitive Python dependencies are captured with pip freeze after installation; not a fully hashed dependency lock.",
   "harness_packages": [
     "psutil==7.2.2"
@@ -22,7 +22,7 @@
     "ik_llama.cpp": {
       "kind": "cmake",
       "repository": "https://github.com/ikawrakow/ik_llama.cpp.git",
-      "revision": "d6960b3b0d2e8eb8068ea9866d0069bf12aa2e2f"
+      "revision": "c1ff7dc1a9967d4d3750ed4b7225dc21054e715d"
     },
     "ktransformers": {
       "kind": "pip",
@@ -53,18 +53,18 @@
     },
     "koboldcpp": {
       "kind": "executable",
-      "version": "1.126.1",
+      "version": "1.126.2",
       "assets": {
         "linux": {
-          "url": "https://github.com/LostRuins/koboldcpp/releases/download/v1.126.1/koboldcpp-linux-x64",
-          "sha256": "f41400bfdc972e239af328bd1e88b3aa401b28b54d494a0b55face015ec420d5",
-          "bytes": 675387280,
+          "url": "https://github.com/LostRuins/koboldcpp/releases/download/v1.126.2/koboldcpp-linux-x64",
+          "sha256": "13c5fc9bb3b389a1b6faf390a08c8c6eb7447e161b02b00161919dbfebdd654d",
+          "bytes": 668218528,
           "filename": "koboldcpp-linux-x64"
         },
         "windows": {
-          "url": "https://github.com/LostRuins/koboldcpp/releases/download/v1.126.1/koboldcpp.exe",
-          "sha256": "4ae233989a2e67d5ea0934f22c6fa9dd4a754dca1b76967238532f1d1a171cd3",
-          "bytes": 667675389,
+          "url": "https://github.com/LostRuins/koboldcpp/releases/download/v1.126.2/koboldcpp.exe",
+          "sha256": "2307290b5dd7d8a2c37975344627a10af892393c8dcf9a565ebe49b3e4406847",
+          "bytes": 660626255,
           "filename": "koboldcpp.exe"
         }
       }
