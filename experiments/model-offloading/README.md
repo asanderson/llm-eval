@@ -149,7 +149,7 @@ The leaderboard review adds **[DeepSeek R1 Distill 32B][model-deepseek-r1-32b] (
 | Platform adapters | OpenAI-compatible SSE for [llama.cpp][llama-cpp], [ik_llama.cpp][ik-llama], [KTransformers][ktransformers], [KoboldCpp][koboldcpp], [vLLM][vllm], [SGLang][sglang], [Strata][strata], [LM Studio][lmstudio]; native [Ollama][ollama] NDJSON; isolated Python workers for [Accelerate][accelerate] and [AirLLM][airllm] |
 | Latency | Full request time; first streamed output and first visible text separately; worker generation time and client wall time separately |
 | Throughput | Backend-reported token counts; whole-request output tokens/s; backend prefill/decode rates only when explicitly reported |
-| Memory and device telemetry | Optional [psutil][psutil] system RAM/swap/process-tree RSS; [NVIDIA CLI][nvidia-smi] memory, utilization, power, temperature, clocks; missing data remain unknown |
+| Memory and device telemetry | Optional [psutil][psutil] system RAM/swap/process-tree RSS; [NVIDIA CLI][nvidia-smi] memory, utilization, power, temperature, clocks; missing data, and memory in use below zero or above the card's total, remain unknown |
 | Reproducibility | Model file hashes, source revision, engine version, template/tokenizer identity, OS/driver observations, run config, suite hashes |
 | Quality | Seven original category smoke suites, existing smoke/context/safety suites; optional upstream LiveBench with isolated regular grading and separate agentic opt-in |
 | Reporting | JSONL requests, JSON metadata/telemetry, task/category JSON and CSV summaries; warmups excluded; incompatible cohorts kept separate |

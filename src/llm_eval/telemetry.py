@@ -1,6 +1,7 @@
 """Optional process/system telemetry; missing sensors remain null, never zero."""
 import csv
 import io
+import math
 import platform
 import threading
 import time
@@ -11,6 +12,15 @@ try:
     import psutil
 except ImportError:
     psutil = None
+
+
+def gpu_memory_used(used_mib, total_mib):
+    """`used_mib` when a card could be using that much: a finite figure from zero up to `total_mib` (any finite figure
+    from zero when the total is unknown); None otherwise. nvidia-smi on Windows has reported just under 2**64 bytes in use,
+    as from an unsigned underflow, while LM Studio held a model. Such a figure is no reading, not a peak."""
+    if used_mib is None or not math.isfinite(used_mib) or used_mib < 0 or (total_mib is not None and used_mib > total_mib):
+        return None
+    return used_mib
 
 
 def gpu_snapshot():
@@ -29,6 +39,7 @@ def gpu_snapshot():
                 row[key] = float(row[key])
             except ValueError:
                 row[key] = None
+        row["used_mib"] = gpu_memory_used(row["used_mib"], row["total_mib"])
         rows.append(row)
     return rows
 

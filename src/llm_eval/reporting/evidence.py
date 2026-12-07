@@ -9,9 +9,18 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from statistics import median
 
+from llm_eval.telemetry import gpu_memory_used
+
 
 def number(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def used_mib(gpu):
+    """A published reading of device memory in use, or None. Raw telemetry published before the harness dropped
+    impossible readings can still hold one, so the same rule applies here."""
+    total = gpu.get('total_mib')
+    return gpu_memory_used(gpu['used_mib'], total if number(total) else None) if number(gpu.get('used_mib')) else None
 
 
 @dataclass
@@ -33,7 +42,7 @@ class Evidence:
         elif kind == 'request' and data.get('warmup') is True and data.get('status') not in (None, 'ok'):
             self.warmup_failures += 1
         elif kind == 'telemetry':
-            used = [g['used_mib'] for g in data.get('gpus') or [] if number(g.get('used_mib'))]
+            used = [mib for mib in map(used_mib, data.get('gpus') or []) if mib is not None]
             for key, value in (('backend_rss_gib', data.get('backend_tree_rss_gib')),
                                ('gpu_gib', sum(used) / 1024 if used else None)):
                 if number(value):

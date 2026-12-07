@@ -216,6 +216,18 @@ class ResultsIndexTests(unittest.TestCase):
         self.assertEqual((records[0]['backend_rss_gib'], round(records[0]['gpu_gib'], 2)), (24.6, 11.8))
         self.assertEqual((records[1]['backend_rss_gib'], records[1]['gpu_gib']), (None, None))
 
+    def test_peak_gpu_memory_skips_readings_outside_the_card_total(self):
+        # Bundles of 2026-12-06 keep such readings in their raw telemetry: nvidia-smi reported nearly 2**64 bytes in use.
+        raw = self.root / 'docs/results/model-offloading/campaign-b-offload/raw'
+        raw.mkdir()
+        readings = [{'total_mib': 24463.0, 'used_mib': 17592181874386.0}, {'total_mib': 24463.0, 'used_mib': -1.0},
+                    {'total_mib': 24463.0, 'used_mib': 12084.0}, {'used_mib': 9000.0}]
+        with gzip.open(raw / 'measurements.jsonl.gz', 'wt', encoding='utf-8') as out:
+            out.write(json.dumps({'record_type': 'request', 'job_id': 'b1', 'latest_attempt': True, 'data': {}}) + '\n')
+            for gpu in readings:
+                out.write(json.dumps({'record_type': 'telemetry', 'job_id': 'b1', 'latest_attempt': True, 'data': {'gpus': [gpu]}}) + '\n')
+        self.assertEqual(round(collect(self.root)[0]['gpu_gib'], 2), 11.8)
+
     def test_a_readme_without_markers_is_left_alone(self):
         self.summary.write_text('# Results\n\nhand written\n', encoding='utf-8')
         write_results_index(self.root)
