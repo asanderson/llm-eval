@@ -60,7 +60,8 @@ class LegalFixtureTests(unittest.TestCase):
         self.assertEqual(REGISTRY['legal-models'], 'llm_eval.experiments.legal_models')
         self.assertIn(legal.MANIFEST, list_experiments())
         bundled = read_json(ROOT / 'experiments/legal-models/experiment.json')
-        self.assertEqual((bundled['id'], bundled['version'], bundled['modes']), ('legal-models', 1, ['smoke', 'retrieval', 'generation', 'workflow', 'score']))
+        self.assertEqual((bundled['id'], bundled['version'], bundled['modes']), ('legal-models', 2, ['smoke', 'retrieval', 'generation', 'workflow', 'score']))
+        self.assertEqual(legal.MANIFEST['version'], bundled['version'])      # the planner reads the code's manifest
         self.assertEqual(legal.MANIFEST['modes'], ['smoke', 'retrieval', 'generation', 'workflow', 'score'])
         # The digest that approves a suite for reporting and publication is the shipped lock, which pins every suite file.
         self.assertIn(sha256_file(LOCK), contracts.approved_suites())
@@ -667,7 +668,7 @@ class LegalCampaignTests(unittest.TestCase):
             'hardware_configs': {'native': {'target': 'local', 'hardware_profile': 'msi-raider-18-hx-ai', 'os_id': 'ubuntu-26.04-native'}}})
         self.case = {'id': 'copied-smoke', 'parameters': {'suite': 'suite/suite.lock.json', 'synthetic': True}}
         self.campaign = {'schema_version': 2, 'id': 'legal-test', 'inventory': 'inventory.json', 'phases': [
-            {'id': 'legal', 'experiments': [{'id': 'legal-models', 'version': 1, 'mode': 'smoke', 'cases': ['case.json'],
+            {'id': 'legal', 'experiments': [{'id': 'legal-models', 'version': 2, 'mode': 'smoke', 'cases': ['case.json'],
                                              'hardware_configs': ['native']}]}]}
 
     def plan(self):

@@ -186,7 +186,7 @@ class TempCase(unittest.TestCase):
         self.inventory(os_id, **inventory)
         write_json(self.path / f'{name}.json', {'id': name, 'parameters': parameters})
         write_json(self.path / f'{name}-campaign.json', {'schema_version': 2, 'id': name, 'inventory': 'inventory.json', 'phases': [
-            {'id': 'legal', 'experiments': [{'id': 'legal-models', 'version': 1, 'mode': mode, 'cases': [f'{name}.json'],
+            {'id': 'legal', 'experiments': [{'id': 'legal-models', 'version': 2, 'mode': mode, 'cases': [f'{name}.json'],
                                              'hardware_configs': ['native']}]}]})
         return compile_campaign(self.path / f'{name}-campaign.json', ROOT)
 

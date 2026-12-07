@@ -324,8 +324,9 @@ class PromptTests(unittest.TestCase):
         self.assertIn(matter['operative_date'], text)
         self.assertIn(matter['venue'], text)
         for p in evidence['authorities']:
-            header = (f"[{p['authority_id']}@{p['version']}] {p['citation']}, {p['pinpoint']}; issuer {p['issuer']}; "
-                      f"venues {', '.join(p['venues'])}; effective {p['effective_from']} to {p['effective_to'] or 'open'}; status {p['status']}")
+            header = (f"[{p['authority_id']}@{p['version']}] authority_id {p['authority_id']}; version {p['version']}; {p['citation']}, "
+                      f"{p['pinpoint']}; issuer {p['issuer']}; venues {', '.join(p['venues'])}; effective {p['effective_from']} to "
+                      f"{p['effective_to'] or 'open'}; status {p['status']}")
             self.assertIn(header + '\n', text)
             for e in p['elements']:
                 self.assertIn(f"\n{e['element_id']}: {e['description']}\n", text)
@@ -348,6 +349,25 @@ class PromptTests(unittest.TestCase):
         self.assertNotIn('ADVERSE', text.upper().replace('ADVERSE_', ''))
         block = text[text.index('AUTHORITIES'):text.index('EVIDENCE')]
         self.assertEqual(block.count('<<<BEGIN '), 2)
+
+    def test_the_authority_ids_a_prompt_lists_are_the_ones_a_reply_cites(self):
+        # Template 1 listed an authority only as its passage label `id@version`, while a reply cites `authority_id` and
+        # `version` apart: a model that copied the label cited an id the corpus does not have (`fabricated_citation`), and one
+        # that guessed the version from the effective date cited a version it does not have.
+        w = workflow()
+        cited = {(a['authority_id'], a['version']) for a in self.suite['corpus']['authorities']}
+        for matter in self.suite['matters']['matters']:
+            for arm in ('lexical-eligible', 'reference'):
+                evidence = retrieval.retrieve(self.view, matter, arm, settings(())) if arm != 'reference' else \
+                    {**retrieval.reference_passages(self.suite, matter), 'prior_briefs': []}
+                text = w.build_messages(matter, evidence)[1]['content']
+                listed = re.findall(r'^\[([^\]\n]+)\] authority_id (\S+); version (\S+);', text, re.M)
+                self.assertEqual(len(listed), len(evidence['authorities']) + len(evidence['adverse']), (matter['matter_id'], arm))
+                for label, authority_id, version in listed:
+                    self.assertEqual(label, authority_id + '@' + version)
+                    self.assertIn((authority_id, version), cited)
+        for system in (w.SYSTEM_DRAFT, w.SYSTEM_ANALYZE):
+            self.assertIn('Cite an authority by the authority_id and version in its header line, not by the bracketed label', system)
 
     def test_arms_share_model_template_and_output_budget(self):
         w = workflow()
@@ -1774,7 +1794,7 @@ class CampaignBase(unittest.TestCase):
     def plan(self, name, mode, parameters):
         write_json(self.path / f'{name}.json', {'id': name, 'parameters': parameters})
         write_json(self.path / f'{name}-campaign.json', {'schema_version': 2, 'id': name, 'inventory': 'inventory.json', 'phases': [
-            {'id': 'legal', 'experiments': [{'id': 'legal-models', 'version': 1, 'mode': mode, 'cases': [f'{name}.json'],
+            {'id': 'legal', 'experiments': [{'id': 'legal-models', 'version': 2, 'mode': mode, 'cases': [f'{name}.json'],
                                              'hardware_configs': ['native']}]}]})
         return compile_campaign(self.path / f'{name}-campaign.json', ROOT)
 

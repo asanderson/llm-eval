@@ -120,7 +120,7 @@ class Base(unittest.TestCase):
         parameters = {'suite': str(LOCK), 'synthetic': True} if parameters is None else parameters
         write_json(self.path / f'{name}.json', {'id': case_id or name, 'parameters': parameters})
         campaign = {'schema_version': 2, 'id': name, 'inventory': 'inventory.json', 'phases': [
-            {'id': phase, 'experiments': [{'id': 'legal-models', 'version': 1, 'mode': mode, 'cases': [f'{name}.json'],
+            {'id': phase, 'experiments': [{'id': 'legal-models', 'version': 2, 'mode': mode, 'cases': [f'{name}.json'],
                                            'hardware_configs': [hardware]}]}]}
         if reporting is not None:
             campaign['reporting'] = reporting
@@ -2142,7 +2142,7 @@ class SchemaTests(Base):
         write_json(self.path / 'a.json', {'id': 'approved', 'parameters': {'suite': str(LOCK), 'synthetic': True}})
         write_json(self.path / 'b.json', {'id': 'declared', 'parameters': {'suite': str(copy_lock), 'synthetic': True}})
         write_json(self.path / 'two.json', {'schema_version': 2, 'id': 'two', 'inventory': 'inventory.json', 'phases': [
-            {'id': 'legal', 'experiments': [{'id': 'legal-models', 'version': 1, 'mode': 'smoke', 'cases': ['a.json', 'b.json'],
+            {'id': 'legal', 'experiments': [{'id': 'legal-models', 'version': 2, 'mode': 'smoke', 'cases': ['a.json', 'b.json'],
                                              'hardware_configs': ['native']}]}]})
         directory, code = self.run_plan(compile_campaign(self.path / 'two.json', ROOT), 'two')
         self.assertEqual(code, 0)
