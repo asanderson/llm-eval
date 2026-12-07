@@ -1758,7 +1758,10 @@ class ProfileFixTests(TempCase):
                  ('ollama', {'think': False, 'keep_alive': '30m'}, 'off'), ('ollama', {'think': 'low'}, 'low'),
                  ('openai', {'reasoning_effort': 'high'}, 'high'), ('ollama', {'think': True}, None), ('ollama', {'think': 0}, None),
                  ('openai', {'think': False}, None), ('ollama', {'think': False, 'reasoning_effort': 'none'}, None),
-                 ('openai', {'reasoning_effort': 'minimal'}, None))
+                 ('openai', {'reasoning_effort': 'minimal'}, None),
+                 # Another option could switch reasoning, or change replies, in a way no legal role can ask for.
+                 ('openai', {'chat_template_kwargs': {'enable_thinking': False}}, None), ('openai', {'reasoning': {'effort': 'none'}}, None),
+                 ('ollama', {'keep_alive': '30m', 'format': 'json'}, None), ('openai', {'reasoning_effort': 'none', 'top_p': 0.9}, None))
         for index, (protocol, options, level) in enumerate(cases):
             with self.subTest(protocol=protocol, options=options):
                 metadata = offload_metadata()

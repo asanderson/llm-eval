@@ -32,6 +32,10 @@ PROFILE_KEYS = ('role', 'serving', 'capability', 'deployment_id', 'platform', 'b
 # protocol's field (`reasoning_options`). A server or model can ignore the field: the level is what was asked, not what ran.
 REASONING_LEVELS = ('default', 'off', 'low', 'medium', 'high')
 REASONING_FIELDS = {'ollama': 'think', 'openai': 'reasoning_effort'}
+# The only other request option a qualification run may carry for its level to be known: it keeps the model loaded and
+# changes nothing a reply holds. Any other option (`chat_template_kwargs`, `reasoning`, `format`, ...) could change what the
+# model does in a way a legal role cannot ask for, so the level is then unavailable.
+NEUTRAL_OPTIONS = ('keep_alive',)
 # Transport details: they decide where a request goes, not what answers it, so they are not part of the identity.
 UNDIGESTED = ('endpoint', 'network', 'api_key_env', 'timeout_s', 'connect_timeout_s')
 PUBLIC_KEYS = ('role', 'serving', 'capability', 'platform', 'backend_version', 'model', 'model_revision', 'artifact_sha256',
@@ -52,8 +56,11 @@ def reasoning_options(protocol, level) -> dict:
 
 def reasoning_level(protocol, request_options):
     """The level a run's `request_options` on `protocol` ask for (`reasoning_options` inverted): `default` when they carry
-    no reasoning field of any protocol; None when they carry a field that is not `protocol`'s, or a value no level sends."""
+    no reasoning field of any protocol; None when they carry a field that is not `protocol`'s, a value no level sends, or
+    any option besides the reasoning field and `NEUTRAL_OPTIONS`."""
     options = request_options if isinstance(request_options, dict) else {}
+    if set(options) - set(REASONING_FIELDS.values()) - set(NEUTRAL_OPTIONS):
+        return None
     present = [f for f in REASONING_FIELDS.values() if f in options]
     if not present:
         return 'default'

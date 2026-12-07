@@ -29,7 +29,7 @@ Every campaign file has `"publish": {"mode": "none"}`.
    `PRIVATE_DIR` is a directory outside any repository: the command refuses an output inside one.
 
    Nothing picks "the newest" campaign, job, attempt or measurement. A profile whose probe is not `passed` cannot qualify a role.
-2. **Bind the roles.** Copy the profile next to the case and set `"qualification": {"serving_profile": "serving-profile.json"}` in the role; platform, backend version, artifact, quantization, template, tokenizer, context, output budget and placement of the role must equal the profile's. The planner pins the file by digest; a changed byte stops the coordinator and the worker. The phase dependency only orders jobs; the profile is always passed by name.
+2. **Bind the roles.** Copy the profile next to the case and set `"qualification": {"serving_profile": "serving-profile.json"}` in the role; platform, backend version, artifact, quantization, template, tokenizer, context, output budget, placement and reasoning level (`reasoning`, `default` when absent) of the role must equal the profile's. The planner pins the file by digest; a changed byte stops the coordinator and the worker. The phase dependency only orders jobs; the profile is always passed by name.
 3. **Evaluate.** Plan and run `evaluation-campaign.json`, or the `legal-evaluation-campaign.json` of your host OS copied under `configs/local/` with its host id filled in.
 4. **Score.** Fill `score-case.json` with the attempt's `local/output-manifest.json`, then plan and run `score-campaign.json`.
 5. **Routing replay (optional).** Export the routing suite of an approved fixture suite, build the replay manifest from scored attempts, and verify it:
