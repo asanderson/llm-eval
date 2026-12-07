@@ -1,6 +1,7 @@
 """Optional process/system telemetry; missing sensors remain null, never zero."""
 import csv
 import io
+import math
 import platform
 import threading
 import time
@@ -11,6 +12,28 @@ try:
     import psutil
 except ImportError:
     psutil = None
+
+
+def gpu_memory_used(used_mib, total_mib):
+    """`used_mib` when a card could be using that much: a finite figure from zero up to `total_mib` (any finite figure
+    from zero when the total is unknown); None otherwise. nvidia-smi on Windows has reported just under 2**64 bytes in use,
+    as from an unsigned underflow, while LM Studio held a model. Such a figure is no reading."""
+    if used_mib is None or not math.isfinite(used_mib) or used_mib < 0 or (total_mib is not None and used_mib > total_mib):
+        return None
+    return used_mib
+
+
+def gpu_used_peak(rows):
+    """Highest memory in use over GPU rows (of one card or several, from any number of samples), or None when no row read
+    it or any row's figure was impossible (`used_mib_reported`). While a card reports an impossible figure its use is
+    unknown, so a lower reading taken before or after is no peak: the peak of that window is unknown."""
+    values = []
+    for row in rows:
+        if row.get("used_mib_reported") is not None:
+            return None
+        if row.get("used_mib") is not None:
+            values.append(row["used_mib"])
+    return max(values) if values else None
 
 
 def gpu_snapshot():
@@ -29,6 +52,10 @@ def gpu_snapshot():
                 row[key] = float(row[key])
             except ValueError:
                 row[key] = None
+        used = gpu_memory_used(row["used_mib"], row["total_mib"])
+        if used is None and row["used_mib"] is not None and math.isfinite(row["used_mib"]):
+            row["used_mib_reported"] = row["used_mib"]      # evidence of the impossible figure; never a reading
+        row["used_mib"] = used
         rows.append(row)
     return rows
 
@@ -105,10 +132,9 @@ class Sampler:
         def peak(key):
             values = [s[key] for s in self.samples if s.get(key) is not None]
             return max(values) if values else None
-        gpu_used = [g["used_mib"] for s in self.samples for g in s["gpus"] if g["used_mib"] is not None]
         return {"samples": len(self.samples), "interval_s": self.interval,
                 "system_used_gib_peak": peak("system_used_gib"), "swap_used_gib_peak": peak("swap_used_gib"),
                 "backend_tree_rss_gib_peak": peak("backend_tree_rss_gib"),
-                "gpu_used_mib_peak": max(gpu_used) if gpu_used else None,
+                "gpu_used_mib_peak": gpu_used_peak(g for s in self.samples for g in s["gpus"]),
                 "backend_pid_supplied": self.pid is not None,
                 "limitations": "Sampled peaks can miss transients; GPU/system counters include other applications; RSS may double count shared pages; WSL excludes Windows host usage."}

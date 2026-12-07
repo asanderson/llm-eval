@@ -1,6 +1,6 @@
 {
   "id": "legal-models",
-  "version": 1,
+  "version": 2,
   "modes": [
     "smoke",
     "retrieval",

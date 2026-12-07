@@ -1250,7 +1250,7 @@ class RetrievalCampaignTests(unittest.TestCase):
         self.case = {'id': 'copied-retrieval', 'parameters': {'suite': 'suite/suite.lock.json', 'synthetic': True,
                                                               'arms': ['no-context', 'filters-only', 'lexical', 'lexical-eligible', 'reference']}}
         self.campaign = {'schema_version': 2, 'id': 'legal-retrieval-test', 'inventory': 'inventory.json', 'phases': [
-            {'id': 'legal', 'experiments': [{'id': 'legal-models', 'version': 1, 'mode': 'retrieval', 'cases': ['case.json'],
+            {'id': 'legal', 'experiments': [{'id': 'legal-models', 'version': 2, 'mode': 'retrieval', 'cases': ['case.json'],
                                              'hardware_configs': ['native']}]}]}
 
     def plan(self):

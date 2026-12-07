@@ -17,7 +17,7 @@ from . import fixture
 from .contracts import EXPERIMENT_ID, load_suite, pinned_files
 
 MODE_MODULES = {'smoke': 'fixture', 'retrieval': 'retrieval', 'generation': 'workflow', 'workflow': 'workflow', 'score': 'grading'}
-MANIFEST = {'id': EXPERIMENT_ID, 'version': 1, 'modes': list(MODE_MODULES),
+MANIFEST = {'id': EXPERIMENT_ID, 'version': 2, 'modes': list(MODE_MODULES),      # 2: prompt template legal-screening-2
             'description': 'Legal retrieval, evidence-grounded analysis and draft screening memos for human review'}
 BENCHMARK = 'legal-smoke'
 # Legal results stay out of the generic top-combinations ranking of the results index (read through `plugin_hook`).

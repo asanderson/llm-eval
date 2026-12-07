@@ -267,7 +267,7 @@ SERVING_KIND = 'legal-serving-profile'
 NATURES = ('observed', 'attested', 'declared', 'unavailable')
 PROBE_OUTCOMES = ('passed', 'failed', 'inconclusive')
 FAILED_REASONS = ('job_not_succeeded', 'request_errors', 'paging_observed', 'placement_mismatch', 'memory_reserve_exceeded')
-INCONCLUSIVE_REASONS = ('paging_unknown', 'placement_unobserved', 'all_responses_truncated', 'no_measured_requests')
+INCONCLUSIVE_REASONS = ('paging_unknown', 'placement_unobserved', 'gpu_memory_unobserved', 'all_responses_truncated', 'no_measured_requests')
 PROBE_REASONS = FAILED_REASONS + INCONCLUSIVE_REASONS
 PLACEMENT_KEYS = ('gpu_layers', 'gpu_offload', 'threads')
 REQUESTED_KEYS = PLACEMENT_KEYS + ('context_tokens', 'max_output_tokens')
@@ -421,6 +421,8 @@ def _probe(profile):
         reasons.append('paging_unknown')
     if observed is None:
         reasons.append('placement_unobserved')
+    if memory['totals']['gpu_vram_mib']['value'] is not None and memory['peaks']['gpu_used_mib']['value'] is None:
+        reasons.append('gpu_memory_unobserved')      # a card is there, but its peak is unknown: the reserve is unchecked
     ok = throughput['requests'] - throughput['errors']
     if ok == 0:
         reasons.append('no_measured_requests')

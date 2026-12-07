@@ -13,7 +13,7 @@
       "experiments": [
         {
           "id": "legal-models",
-          "version": 1,
+          "version": 2,
           "mode": "score",
           "cases": [
             "score-case.json"

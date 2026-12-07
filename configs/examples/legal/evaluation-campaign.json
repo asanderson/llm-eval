@@ -13,7 +13,7 @@
       "experiments": [
         {
           "id": "legal-models",
-          "version": 1,
+          "version": 2,
           "mode": "retrieval",
           "cases": [
             "retrieval-case.json"
@@ -32,7 +32,7 @@
       "experiments": [
         {
           "id": "legal-models",
-          "version": 1,
+          "version": 2,
           "mode": "generation",
           "cases": [
             "generation-case.json"
@@ -51,7 +51,7 @@
       "experiments": [
         {
           "id": "legal-models",
-          "version": 1,
+          "version": 2,
           "mode": "workflow",
           "cases": [
             "workflow-case.json"
