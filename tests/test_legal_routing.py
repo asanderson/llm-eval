@@ -350,7 +350,7 @@ class ProfileTests(TempCase):
         sparse['config']['hardware_attestation'] = {'paging': 'none'}
         campaign, _ = offload_attempt(self.path / 'sparse', metadata=sparse, rows=[])
         profile = profiles.freeze(campaign, JOB_ID, ATTEMPT_ID)
-        self.assertEqual(profile['probe'], {'outcome': 'inconclusive', 'reason_codes': ['placement_unobserved', 'no_measured_requests']})
+        self.assertEqual(profile['probe'], {'outcome': 'inconclusive', 'reason_codes': ['placement_unobserved', 'gpu_memory_unobserved', 'no_measured_requests']})
         self.assertFalse(profile['memory']['reserve_checked'])
         for leaf in (profile['artifact']['artifact_sha256'], profile['memory']['reserve']['host_reserve_gib'], profile['memory']['peaks']['gpu_used_mib'],
                      profile['throughput']['elapsed_s_median']):
@@ -1844,6 +1844,19 @@ class ProfileFixTests(TempCase):
         profile = self.freeze('no-totals', host={'environment_kind': 'windows-11-native', 'gpus': [{'driver_version': '610.74'}]})
         self.assertEqual((profile['memory']['reserve_checked'], profile['memory']['totals']['host_ram_gib'], profile['probe']['outcome']),
                          (False, {'value': None, 'nature': 'unavailable'}, 'passed'))
+
+    def test_a_card_without_a_known_peak_leaves_the_probe_inconclusive(self):
+        # The sampler gives no GPU peak when nvidia-smi reported an impossible figure (or none): the GPU reserve is then
+        # unchecked, so the profile cannot pass on the card's memory.
+        metadata = offload_metadata()
+        metadata['telemetry'] = {**metadata['telemetry'], 'gpu_used_mib_peak': None}
+        profile = self.freeze('unknown-peak', metadata=metadata)
+        self.assertEqual((profile['probe'], profile['memory']['reserve_checked'], profile['memory']['peaks']['gpu_used_mib']),
+                         ({'outcome': 'inconclusive', 'reason_codes': ['gpu_memory_unobserved']}, False, {'value': None, 'nature': 'unavailable'}))
+        profiles.write_profile(profile, self.path / 'unknown-peak.json')
+        self.assertEqual(profiles.load_profile(self.path / 'unknown-peak.json')[0]['probe'], profile['probe'])      # it follows from the values
+        metadata['telemetry']['system_used_gib_peak'] = 52.0      # a failure still decides first
+        self.assertEqual(self.freeze('ram-too', metadata=metadata)['probe'], {'outcome': 'failed', 'reason_codes': ['memory_reserve_exceeded']})
 
 
 class RoutingFixTests(RoutedCase):

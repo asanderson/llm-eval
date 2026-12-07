@@ -1262,6 +1262,25 @@ class MeasuredRunTests(MeasuredCase):
                          {'status': 'failed', 'reason': 'placement_unobserved', 'result_path': 'measurements', 'benchmark': 'category-smoke'})
         self.assertEqual(self.evidence('verdict', 'require_layer_evidence'), {'verdict': 'not_assessed', 'require_layer_evidence': True})
 
+    def test_an_impossible_reading_while_loaded_leaves_the_peak_unobserved(self):
+        # While LM Studio held a model, nvidia-smi on Windows reported nearly 2**64 bytes in use (telemetry.gpu_snapshot keeps
+        # that as used_mib_reported). A reading before the load or on the way up is no peak: the run is not judged on it.
+        config = dict(platform='lmstudio', protocol='openai', endpoint=self.endpoint.replace('/api/chat', '/v1/chat/completions'),
+                      launch={'model_file': 'm.gguf', 'gpu_offload': 'max'})
+        identity = {'harness': 'lmstudio', 'model': 'qwen38-27b-q4_k_m'}
+        idle = {'index': '0', 'name': GPU_NAME, 'total_mib': 24463.0, 'used_mib': 1000.0}
+        held = {**idle, 'used_mib': None, 'used_mib_reported': 17592181874342.0}
+        result = self.run_real(self.real_case(config=config, identity=identity), log=LOG_LMSTUDIO, readings=lambda loaded: [held if loaded else idle])
+        self.assertEqual(result, {'status': 'failed', 'reason': 'gpu_memory_unobserved', 'result_path': 'measurements', 'benchmark': 'category-smoke'})
+        self.assertEqual(self.evidence('verdict', 'reason', 'baseline_used_mib', 'peak_used_mib', 'gpu_rise_mib', 'capacity_ok', 'evidence_basis'), {
+            'verdict': 'not_assessed', 'reason': 'gpu_memory_unobserved', 'baseline_used_mib': 1000.0, 'peak_used_mib': None,
+            'gpu_rise_mib': None, 'capacity_ok': None, 'evidence_basis': []})
+        # Before this rule the readings before and after the hold were the peak (1000 MiB, gpu_use_below_weights), or a reading
+        # on the way up passed the run on weights alone: neither is a peak once one figure of the window is impossible.
+        ramp = [{'gpus': [idle]}, {'gpus': [{**idle, 'used_mib': 18500.0}]}, {'gpus': [held]}, {'gpus': [idle]}]
+        self.assertIsNone(evidence.peak_used_mib(ramp, '0'))
+        self.assertEqual(evidence.peak_used_mib(ramp[:2] + ramp[3:], '0'), 18500.0)
+
     def test_an_unanswered_ollama_status_is_recorded_as_null(self):
         port = self.server.server_port
         self.assertEqual(measured.ollama_ps(port), Fixture.ps)

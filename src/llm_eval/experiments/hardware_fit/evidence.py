@@ -78,9 +78,11 @@ def device(rows, gpu_name, index=0):
 
 
 def peak_used_mib(samples, index):
-    """Highest sampled memory use of one device, or None when no sample read it. Device-wide: every process counts."""
-    values = [g['used_mib'] for s in samples for g in s.get('gpus') or [] if g.get('index') == index and g.get('used_mib') is not None]
-    return max(values) if values else None
+    """Highest sampled memory use of one device, or None when no sample read it or one of its figures was impossible
+    (`telemetry.gpu_used_peak`): the run then cannot pass, and is never judged on a lower reading (`verdict` gives
+    `gpu_memory_unobserved` unless placement fails it first). Device-wide: every process counts."""
+    from llm_eval.telemetry import gpu_used_peak
+    return gpu_used_peak(g for s in samples for g in s.get('gpus') or [] if g.get('index') == index)
 
 
 def exceeds_free_vram(weight_bytes, total_mib, reserve_mib, baseline_used_mib):
