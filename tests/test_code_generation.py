@@ -269,5 +269,166 @@ class ScoreTests(unittest.TestCase):
         self.assertEqual(report_supplement([]), (None, ''))
 
 
+class TierTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+
+    def lock(self, gib, parts=1):
+        path = self.root / f'{gib}-{parts}.lock.json'
+        write_json(path, lock_of(gib, parts))
+        return path, read_json(path)
+
+    def case(self, tier, gib=None, platform='llama.cpp', launch=None, **config):
+        from llm_eval.experiments.code_generation import placement as tiers
+        full = {'gpu_offload': 'max'} if platform == 'lmstudio' else {'gpu_layers': 999}
+        split = {'gpu_offload': 0.4} if platform == 'lmstudio' else {'gpu_layers': 24}
+        path, lock = self.lock(gib) if gib is not None else (self.root / 'absent.lock.json', None)
+        return {'config': {'platform': platform, 'endpoint': 'http://127.0.0.1:8120/v1/chat/completions',
+                           'model_sha256': tiers.artifact_identity(lock) if lock else 'REPLACE_WITH_LOCKED_WEIGHT_SHA256', **config},
+                'placement': {'tier': tier, 'artifact_root': str(self.root / 'model'), 'artifact_lock': str(path),
+                              'launch': {'model_file': 'model.gguf', **(full if tier in tiers.IN_VRAM else split), **(launch or {})}}}
+
+    def test_tiers_follow_the_profile_budgets(self):
+        from llm_eval.experiments.code_generation import placement as tiers
+        self.assertEqual(tiers.boundaries(BOUNDS), {'small': [0, 6.0], 'medium': [6.0, 12.0], 'large': [12.0, 18.7],
+                                                    'xlarge': [24, 74], '2xlarge': [74, None]})
+        for gib, tier in ((0.4, 'small'), (6, 'small'), (6.1, 'medium'), (12, 'medium'), (12.1, 'large'), (18.7, 'large'),
+                          (18.8, None), (24, None), (24.1, 'xlarge'), (74, 'xlarge'), (74.1, '2xlarge'), (130, '2xlarge')):
+            with self.subTest(gib=gib):
+                self.assertEqual(tiers.tier_of(int(gib * GIB), BOUNDS), tier)
+        wsl = dict(BOUNDS, ram_budget_gib=46)
+        self.assertEqual((tiers.tier_of(70 * GIB, BOUNDS), tiers.tier_of(70 * GIB, wsl)), ('xlarge', '2xlarge'))
+        self.assertEqual((tiers.LANES['large'], tiers.LANES['xlarge'], tiers.LANES['2xlarge']), ('control', 'offload', 'disk'))
+
+    def test_a_case_plans_before_its_lock_exists_and_checks_it_once_it_does(self):
+        from llm_eval.experiments.code_generation import placement as tiers
+        self.assertIsNone(tiers.check_placement(self.case('small'), ROOT))
+        self.assertEqual(tiers.check_placement(self.case('small', 4.4), ROOT)['weight_bytes'], int(4.4 * GIB))
+        self.assertIsNotNone(tiers.check_placement(self.case('xlarge', 40), ROOT))
+        self.assertIsNotNone(tiers.check_placement(self.case('2xlarge', 100), ROOT))
+        with self.assertRaisesRegex(ValueError, 'tier medium .* not small'):
+            tiers.check_placement(self.case('small', 8), ROOT)
+        with self.assertRaisesRegex(ValueError, 'belong to no tier'):
+            tiers.check_placement(self.case('large', 21), ROOT)
+        wsl = self.case('xlarge', 70, os_id='windows-11-wsl2-ubuntu-26.04')
+        with self.assertRaisesRegex(ValueError, 'tier 2xlarge .* not xlarge'):
+            tiers.check_placement(wsl, ROOT)
+
+    def test_model_sha256_is_bound_to_the_lock(self):
+        from llm_eval.experiments.code_generation import placement as tiers
+        case = self.case('small', 4.4)
+        case['config']['model_sha256'] = 'b' * 64
+        with self.assertRaisesRegex(ValueError, 'model_sha256 .* expected ' + f'{1:064x}'):      # the error names the value to state
+            tiers.check_placement(case, ROOT)
+        case['config']['model_sha256'] = 'REPLACE_WITH_LOCKED_WEIGHT_SHA256'
+        self.assertIsNotNone(tiers.check_placement(case, ROOT))
+        case['placement']['launch']['model_file'] = 'other.gguf'
+        with self.assertRaisesRegex(ValueError, 'weight file of the lock, such as model.gguf'):
+            tiers.check_placement(case, ROOT)
+        case['placement']['launch']['model_file'] = 'REPLACE_WITH_WEIGHT_FILE_NAME.gguf'      # an example plans with it
+        self.assertIsNotNone(tiers.check_placement(case, ROOT))
+        split = lock_of(100, parts=3)
+        self.assertEqual(tiers.artifact_identity(split), digest(split))      # a split GGUF has no single file hash
+        self.assertEqual(tiers.artifact_identity(lock_of(4.4)), f'{1:064x}')
+
+    def test_launch_settings_match_the_tier(self):
+        from llm_eval.experiments.code_generation import placement as tiers
+        for change, message in (({'gpu_layers': 40}, 'every layer on the GPU'), ({'gpu_layers': 999.0}, 'every layer on the GPU'),
+                                ({'gpu_offload': 'max'}, 'does not apply'), ({'extra_args': ['-ngl', '0']}, 'Unknown fields'),
+                                ({'threads': 0}, 'threads'), ({'threads': 32}, 'threads'), ({'import_mode': 'copy'}, 'LM Studio')):
+            with self.subTest(change=change):      # what the launcher would refuse is refused when the case is planned
+                with self.assertRaisesRegex(ValueError, message):
+                    tiers.check_placement(self.case('small', launch=change), ROOT)
+        self.assertIsNone(tiers.check_placement(self.case('small', launch={'threads': 24}), ROOT))      # the profile has 24 threads
+        self.assertIsNone(tiers.check_placement(self.case('small', platform='lmstudio', launch={'import_mode': 'copy'}), ROOT))
+        with self.assertRaisesRegex(ValueError, 'LM Studio'):
+            tiers.check_placement(self.case('small', platform='lmstudio', launch={'import_mode': 'move'}), ROOT)
+        with self.assertRaisesRegex(ValueError, '127.0.0.1'):
+            tiers.check_placement(self.case('small', endpoint='http://127.0.0.2:8120/v1/chat/completions'), ROOT)
+        for change in ({'gpu_layers': 999}, {'gpu_layers': True}, {'gpu_layers': -1}):
+            with self.subTest(change=change):
+                with self.assertRaisesRegex(ValueError, 'from 0 to 998'):
+                    tiers.check_placement(self.case('xlarge', launch=change), ROOT)
+        self.assertIsNone(tiers.check_placement(self.case('medium', platform='lmstudio'), ROOT))
+        self.assertIsNone(tiers.check_placement(self.case('xlarge', platform='lmstudio'), ROOT))
+        with self.assertRaisesRegex(ValueError, 'below 1'):
+            tiers.check_placement(self.case('2xlarge', platform='lmstudio', launch={'gpu_offload': 'max'}), ROOT)
+        with self.assertRaisesRegex(ValueError, 'in this version'):
+            tiers.check_placement(self.case('small', platform='vllm'), ROOT)
+        for key, value in (('lane', 'control'), ('installation_state', 'state.json')):
+            case = self.case('small')
+            case['placement'][key] = value      # the lane follows from the tier; the installation state is a field of the case
+            with self.assertRaisesRegex(ValueError, 'Unknown fields'):
+                tiers.check_placement(case, ROOT)
+        case = self.case('2xlarge')
+        case['placement']['load_timeout_s'] = 7200
+        self.assertIsNone(tiers.check_placement(case, ROOT))
+        case['placement']['load_timeout_s'] = 5
+        with self.assertRaisesRegex(ValueError, 'load_timeout_s'):
+            tiers.check_placement(case, ROOT)
+
+    def samples(self, used, swap=(0, 0), disk=(0, 5 * GIB)):
+        return [{'gpus': [{'index': '0', 'used_mib': value, 'total_mib': 24463.0}], 'swap_in_bytes': swap[i], 'swap_out_bytes': 0,
+                 'system_disk_read_bytes': disk[i]} for i, value in enumerate(used)]
+
+    def record(self, tier, gib, used, log, ps=None, baseline=1000.0, os_id='ubuntu-26.04-native', **sample):
+        from llm_eval.experiments.code_generation import placement as tiers
+        case = self.case(tier, gib, os_id=os_id)
+        device = {'index': '0', 'name': GPU_NAME, 'total_mib': 24463.0}
+        return tiers.record(case, read_json(case['placement']['artifact_lock']), BOUNDS, device, baseline,
+                            self.samples(used, **sample), log, ps or {'size': None, 'size_vram': None})
+
+    def test_in_vram_tiers_use_the_hardware_fit_verdict(self):
+        fit = self.record('small', 4.4, (1000.0, 6200.0), LOG_FULL)
+        self.assertEqual((fit['verdict'], fit['reason'], fit['conforms'], fit['lane'], fit['placement']),
+                         ('in_vram', None, True, 'control', 'all_layers_on_gpu'))
+        self.assertEqual((fit['gpu_rise_mib'], fit['capacity_ok'], fit['weight_files']), (5200.0, True, 1))
+        spilled = self.record('small', 4.4, (1000.0, 3000.0), 'load_tensors: offloaded 10/29 layers to GPU\n')
+        self.assertEqual((spilled['verdict'], spilled['reason'], spilled['conforms']), ('not_in_vram', 'layers_on_cpu', False))
+        low = self.record('medium', 11, (1000.0, 2000.0), '')
+        self.assertEqual((low['verdict'], low['reason']), ('not_in_vram', 'gpu_use_below_weights'))
+        unobserved = self.record('medium', 11, (None, None), LOG_FULL)
+        self.assertEqual((unobserved['verdict'], unobserved['reason']), ('not_in_vram', 'gpu_memory_unobserved'))
+        over = self.record('large', 18.5, (1000.0, 23500.0), LOG_FULL)
+        self.assertEqual((over['verdict'], over['reason']), ('not_in_vram', 'vram_reserve_exceeded'))
+        reported = self.record('small', 4.4, (1000.0, 6200.0), '', ps={'size': 5 * GIB, 'size_vram': 5 * GIB})
+        self.assertEqual((reported['verdict'], reported['placement']), ('in_vram', 'reported_in_vram'))
+
+    def test_offloaded_tier_reports_host_paging_and_never_claims_vram(self):
+        resident = self.record('xlarge', 40, (1000.0, 21000.0), LOG_SPLIT)
+        self.assertEqual((resident['verdict'], resident['lane'], resident['placement'], resident['conforms']),
+                         ('offloaded_resident', 'offload', 'layers_on_cpu', True))
+        self.assertEqual((resident['layers_offloaded'], resident['layers_total'], resident['host_paging']), (24, 81, 'none_detected'))
+        paging = self.record('xlarge', 40, (1000.0, 21000.0), LOG_SPLIT, swap=(0, 4096))
+        self.assertEqual((paging['verdict'], paging['conforms']), ('offloaded_paging', True))
+        windows = self.record('xlarge', 40, (1000.0, 21000.0), LOG_SPLIT, os_id='windows-11-native')
+        self.assertEqual((windows['verdict'], windows['host_paging']), ('offloaded_unknown', 'unknown'))
+        over = self.record('xlarge', 40, (1000.0, 24000.0), LOG_SPLIT)
+        self.assertEqual((over['reason'], over['conforms']), ('vram_reserve_exceeded', False))
+
+    def test_disk_tier_reports_what_was_read_from_disk(self):
+        streamed = self.record('2xlarge', 100, (1000.0, 21000.0), LOG_SPLIT, disk=(0, 900 * GIB))
+        self.assertEqual((streamed['verdict'], streamed['lane'], streamed['disk_read_gib'], streamed['conforms']),
+                         ('disk_streamed', 'disk', 900.0, True))
+        blind = self.record('2xlarge', 100, (1000.0, 21000.0), LOG_SPLIT, disk=(None, None))
+        self.assertEqual((blind['verdict'], blind['disk_read_gib']), ('disk_unobserved', None))
+
+    def test_a_backend_that_never_served_is_recorded_as_a_load_failure(self):
+        from llm_eval.experiments.code_generation import placement as tiers
+        case = self.case('2xlarge', 100)
+        lock = read_json(case['placement']['artifact_lock'])
+        device = {'index': '0', 'name': GPU_NAME, 'total_mib': 24463.0}
+        record = tiers.unstarted(case, lock, BOUNDS, device, 1000.0, [],
+                                 'llama_model_load: error loading model: unable to allocate CUDA0 buffer\n', 'RuntimeError')
+        self.assertEqual((record['verdict'], record['reason'], record['error_type'], record['conforms']),
+                         ('load_failed', 'model_load_failed', 'RuntimeError', False))
+        self.assertEqual(tiers.unstarted(case, lock, BOUNDS, {}, None, [], '', 'TimeoutError')['reason'], 'backend_start_failed')
+        refused = tiers.refused(self.case('large', 18.5), lock_of(18.5), BOUNDS, device, 9000.0, 'artifact_exceeds_free_vram')
+        self.assertEqual((refused['verdict'], refused['reason'], refused['conforms'], refused['peak_used_mib']),
+                         ('not_in_vram', 'artifact_exceeds_free_vram', False, None))
+
+
 if __name__ == '__main__':
     unittest.main()
