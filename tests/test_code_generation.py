@@ -716,5 +716,312 @@ class ContainerEntryPointTests(unittest.TestCase):
                 self.assertEqual((result['passed'], result['failures'], result['load_error']), (result['total'], [], None))
 
 
+class Model(BaseHTTPRequestHandler):
+    """A loopback server that answers each task with its reference solution, as an OpenAI-compatible stream."""
+    protocol_version = 'HTTP/1.1'
+    replies = {}
+
+    def log_message(self, *args):
+        pass
+
+    def do_POST(self):
+        payload = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+        prompt = payload['messages'][-1]['content']
+        answer = next((reply for signature, reply in self.replies.items() if signature in prompt), 'no code')
+        events = [{'choices': [{'delta': {'content': answer}}]},
+                  {'choices': [{'delta': {}, 'finish_reason': 'stop'}], 'usage': {'prompt_tokens': 120, 'completion_tokens': 40}}]
+        body = (''.join('data: ' + json.dumps(event) + '\n\n' for event in events) + 'data: [DONE]\n\n').encode()
+        self.send_response(200)
+        self.send_header('Content-Type', 'text/event-stream')
+        self.send_header('Connection', 'close')
+        self.end_headers()
+        self.wfile.write(body)
+        self.close_connection = True
+
+
+class GenerateTests(unittest.TestCase):
+    def setUp(self):
+        from llm_eval.experiments.code_generation.workload import fixture_response, load_suite
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = Path(self.tmp.name)
+        self.handler = type('PerTestModel', (Model,), {'replies': {
+            f'def {task["entry_point"]}(': fixture_response(task) for task in load_suite(SUITE)['tasks']}})
+        self.server = ThreadingHTTPServer(('127.0.0.1', 0), self.handler)
+        thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        thread.start()
+        self.addCleanup(thread.join)
+        self.addCleanup(self.server.server_close)
+        self.addCleanup(self.server.shutdown)
+        self.state = self.dir / 'state.json'
+        write_json(self.state, {'plan': {'platform': 'llama.cpp', 'os_id': 'ubuntu-26.04-native'}, 'python': sys.executable})
+
+    def case(self, tier='small', gib=4.4, **changes):
+        write_json(self.dir / 'model.lock.json', lock_of(gib))
+        case = {'identity': {'harness': 'llama.cpp', 'model': 'fixture-coder'}, 'suite': str(SUITE), 'synthetic': False,
+                'save_outputs': True, 'repeats': 1, 'warmups': 0, 'max_output_tokens': 512,
+                'config': {'platform': 'llama.cpp', 'protocol': 'openai',
+                           'endpoint': f'http://127.0.0.1:{self.server.server_port}/v1/chat/completions',
+                           'model_id': 'fixture-coder', 'served_model': 'fixture-coder', 'model_revision': 'a' * 40,
+                           'model_sha256': f'{1:064x}', 'template_sha256': 'c' * 64, 'backend_version': 'protocol-test',
+                           'quantization': 'Q4_K_M', 'context_tokens': 4096, 'timeout_s': 5, 'os_id': 'ubuntu-26.04-native',
+                           'hardware_profile': 'msi-raider-18-hx-ai', 'placement_notes': 'Protocol fixture server; scripted GPU readings'},
+                'installation_state': str(self.state),
+                'placement': {'tier': tier, 'artifact_root': str(self.dir / 'model'), 'artifact_lock': str(self.dir / 'model.lock.json'),
+                              'launch': {'model_file': 'model.gguf', 'gpu_layers': 999 if tier in ('small', 'medium', 'large') else 24}}}
+        case.update(changes)
+        return case
+
+    def run_case(self, case, used=(1000.0, 6200.0), log=LOG_FULL, failure=None, image=None):
+        from llm_eval.experiments import code_generation as plugin
+        from llm_eval.experiments.code_generation import grade as grading
+        self.events, loaded = [], []
+
+        def snapshot():
+            return [{'index': '0', 'name': GPU_NAME, 'driver_version': '999.99', 'total_mib': 24463.0,
+                     'used_mib': used[1] if loaded else used[0], 'utilization_pct': 0.0, 'power_w': None, 'temperature_c': None, 'sm_clock_mhz': None}]
+
+        @contextlib.contextmanager
+        def backend(config, state, workdir):
+            self.events.append('backend start')
+            self.launched = dict(config)
+            workdir.mkdir(parents=True)
+            (workdir / 'backend.log').write_text(log, encoding='utf-8')
+            if failure:
+                raise failure
+            config['backend_pid'] = 4242
+            loaded.append(True)
+            try:
+                yield
+            finally:
+                loaded.clear()
+                self.events.append('backend stop')
+
+        def runner(solution, tests, entry_point, timeout, count):
+            self.events.append('grade ' + entry_point)
+            return {'kind': 'result', 'total': count, 'passed': count, 'failures': [], 'load_error': None}
+        job = {'job_id': 'job-1', 'experiment_id': 'code-generation', 'mode': 'generate', 'parameters': case}
+        self.out = self.dir / 'attempt'
+        with patch('llm_eval.telemetry.gpu_snapshot', side_effect=snapshot), patch('llm_eval.launch.managed_backend', side_effect=backend), \
+                patch('llm_eval.artifacts.verify_artifact', return_value=1) as self.verified, \
+                patch.object(grading, 'image_id', side_effect=image or (lambda name: IMAGE_ID)), \
+                patch.object(grading, 'docker_runner', return_value=runner):
+            return plugin.execute(job, self.out, ROOT)
+
+    def rows(self):
+        return [json.loads(line) for line in (self.out / 'requests.jsonl').read_text(encoding='utf-8').splitlines()]
+
+    def test_small_tier_is_measured_inside_vram_through_a_managed_backend(self):
+        result = self.run_case(self.case())
+        self.assertEqual(result['status'], 'succeeded')
+        placement = result['placement']
+        self.assertEqual((placement['tier'], placement['lane'], placement['verdict'], placement['placement'], placement['conforms']),
+                         ('small', 'control', 'in_vram', 'all_layers_on_gpu', True))
+        self.assertEqual((placement['baseline_used_mib'], placement['peak_used_mib'], placement['gpu_rise_mib']), (1000.0, 6200.0, 5200.0))
+        self.assertEqual(self.events, ['backend start', 'backend stop'])
+        self.assertEqual((self.launched['artifact_root'], self.launched['launch']['gpu_layers'], self.launched['artifact_lock']),
+                         (str(self.dir / 'model'), 999, str(self.dir / 'model.lock.json')))
+        self.verified.assert_called_once()
+        self.assertEqual(self.verified.call_args.args[2:], (False, 24))      # an in-VRAM tier does not ask for weights beyond VRAM
+        rows = self.rows()
+        self.assertEqual(len(rows), 6)
+        self.assertTrue(all(row['status'] == 'ok' and row['static_pass'] and row['output'].startswith('```python') for row in rows))
+        self.assertTrue(all(row['grade_status'] is None and row['completion_tokens'] == 40 for row in rows))
+        metadata = read_json(self.out / 'metadata.json')
+        self.assertEqual(metadata['experiment_settings']['placement']['tier'], 'small')
+        self.assertEqual(metadata['config']['backend_pid'], 4242)
+        self.assertNotIn('launch', metadata['config'])
+
+    def test_a_graded_run_tests_the_programs_after_the_backend_stopped(self):
+        from llm_eval.experiments.code_generation.metrics import report_supplement
+        result = self.run_case(self.case(grade={'timeout_s': 5}))
+        self.assertEqual(result['status'], 'succeeded')
+        self.assertEqual(self.events[:2], ['backend start', 'backend stop'])
+        self.assertEqual(len(self.events), 8)
+        rows = self.rows()
+        self.assertTrue(all(row['grade_status'] == 'passed' and row['tests_pass'] and row['quality_basis'] == 'hidden_tests' for row in rows))
+        record = read_json(self.out / 'metadata.json')['grading']
+        self.assertEqual((record['image_id'], record['graded_rows'], record['per_call_timeout_s']), (IMAGE_ID, 6, 5))
+        self.assertEqual(result['grading'], record)
+        data, markdown = report_supplement(
+            [{'job_id': 'job-1', 'attempt_id': 'a', 'record_type': 'request', 'data': row} for row in rows]
+            + [{'job_id': 'job-1', 'attempt_id': 'a', 'record_type': 'metadata', 'data': read_json(self.out / 'metadata.json')},
+               {'job_id': 'job-1', 'attempt_id': 'a', 'record_type': 'metadata', 'data': result}])
+        self.assertEqual((data['jobs'][0]['pass_at_1'], data['jobs'][0]['tier'], data['jobs'][0]['placement_verdict']), (1, 'small', 'in_vram'))
+        self.assertIn('| job-1 | generate | small | in_vram | 6 | 6/6 | 6/6 | 6/6 |', markdown)
+
+    def test_a_missing_grading_image_stops_the_job_before_the_model_is_loaded(self):
+        def missing(name):
+            raise ValueError('Cannot resolve the grading image ' + name)
+        with self.assertRaisesRegex(ValueError, 'grading image'):
+            self.run_case(self.case(grade={}), image=missing)
+        self.assertEqual(self.events, [])
+
+    def test_a_run_that_cannot_end_inside_vram_starts_no_server(self):
+        from llm_eval.experiments.code_generation.metrics import report_supplement
+        result = self.run_case(self.case(), used=(None, None))      # no reading to judge the run by
+        self.assertEqual((result['status'], result['reason'], result['placement']['verdict']), ('failed', 'gpu_memory_unobserved', 'not_in_vram'))
+        self.assertEqual(self.events, [])
+        self.verified.assert_not_called()      # and the artifact was not hashed for nothing
+        self.assertEqual(len(read_json(self.out / 'metadata.json')['planned_tasks']), 6)
+        shutil.rmtree(self.out)
+        result = self.run_case(self.case('large', 18.5), used=(9000.0, 9000.0))      # 18.5 GiB do not fit beside 9 GiB in use
+        self.assertEqual((result['reason'], self.events), ('artifact_exceeds_free_vram', []))
+        data, _ = report_supplement([{'job_id': 'job-1', 'attempt_id': 'a', 'record_type': 'metadata', 'data': read_json(self.out / 'metadata.json')},
+                                     {'job_id': 'job-1', 'attempt_id': 'a', 'record_type': 'metadata', 'data': result}])
+        self.assertEqual((data['jobs'][0]['tier'], data['jobs'][0]['placement_verdict'], data['jobs'][0]['failed_or_missing_tasks']),
+                         ('large', 'not_in_vram', 6))
+
+    def test_a_line_separator_in_a_reply_does_not_split_its_row(self):
+        signature = 'def collapse_spaces('
+        self.handler.replies[signature] = self.handler.replies[signature].replace('```python\n', '```python\n# first\u2028second\n')
+        result = self.run_case(self.case())
+        self.assertEqual(result['status'], 'succeeded')
+        text = (self.out / 'requests.jsonl').read_text(encoding='utf-8')
+        self.assertNotIn('\u2028', text)      # written escaped, so the report builder reads one row for one line
+        self.assertEqual(len(text.splitlines()), 6)
+        self.assertTrue(any('\u2028' in row['output'] for row in self.rows()))      # and the reply itself is unchanged
+
+    def test_a_run_that_left_vram_fails_its_tier(self):
+        result = self.run_case(self.case(), used=(1000.0, 3000.0), log='load_tensors: offloaded 10/29 layers to GPU\n')
+        self.assertEqual((result['status'], result['reason'], result['placement']['verdict']), ('failed', 'layers_on_cpu', 'not_in_vram'))
+        self.assertEqual(len(self.rows()), 6)      # the measurements are kept; the tier claim is not
+
+    def test_offloaded_tier_requires_weights_beyond_vram_and_reports_paging(self):
+        result = self.run_case(self.case('xlarge', 40), used=(1000.0, 21000.0), log=LOG_SPLIT)
+        self.assertEqual((result['status'], result['placement']['lane'], result['placement']['verdict'][:10]), ('succeeded', 'offload', 'offloaded_'))
+        self.assertEqual(self.verified.call_args.args[2:], (True, 24))      # the model-offloading rule: weights must exceed VRAM
+        self.assertEqual((self.launched['launch']['gpu_layers'], self.launched['load_timeout_s']), (24, 900))
+
+    def test_a_backend_that_cannot_load_the_tier_keeps_the_denominators(self):
+        from llm_eval.experiments.code_generation.metrics import report_supplement
+        result = self.run_case(self.case('2xlarge', 100), log='error loading model: failed to allocate\n', failure=RuntimeError('exited'))
+        self.assertEqual((result['status'], result['reason'], result['placement']['verdict'], result['placement']['error_type']),
+                         ('failed', 'model_load_failed', 'load_failed', 'RuntimeError'))
+        metadata = read_json(self.out / 'metadata.json')
+        self.assertEqual(len(metadata['planned_tasks']), 6)
+        self.assertEqual(self.rows(), [])
+        data, _ = report_supplement([{'job_id': 'job-1', 'attempt_id': 'a', 'record_type': 'metadata', 'data': metadata},
+                                     {'job_id': 'job-1', 'attempt_id': 'a', 'record_type': 'metadata', 'data': result}])
+        self.assertEqual((data['jobs'][0]['distinct_tasks'], data['jobs'][0]['failed_or_missing_tasks'], data['jobs'][0]['placement_verdict']),
+                         (6, 6, 'load_failed'))
+
+    def test_a_slow_load_is_a_tier_result_and_a_wrong_case_is_not(self):
+        case = self.case('2xlarge', 100)
+        case['placement']['load_timeout_s'] = 7200
+        result = self.run_case(case, failure=TimeoutError('Backend startup deadline exceeded'))
+        self.assertEqual((result['placement']['verdict'], result['placement']['reason'], result['placement']['error_type']),
+                         ('load_failed', 'backend_start_failed', 'TimeoutError'))
+        self.assertEqual(self.launched['load_timeout_s'], 7200)
+        shutil.rmtree(self.out)
+        with self.assertRaisesRegex(ValueError, 'already in use'):      # a fault of the setup is an error, never a result
+            self.run_case(self.case('2xlarge', 100), failure=ValueError('Selected port is already in use'))
+        self.assertFalse((self.out / 'metadata.json').exists())
+        state = self.state
+        self.state = self.dir / 'absent-state.json'
+        with self.assertRaisesRegex(ValueError, 'No installation state'):
+            self.run_case(self.case())
+        self.state = state
+
+    def test_unresolved_examples_and_missing_locks_never_start_a_backend(self):
+        for key, value in (('model_revision', 'REPLACE_WITH_EXACT_MODEL_REVISION'), ('backend_version', 'unknown'), ('served_model', 'latest')):
+            case = self.case()
+            case['config'][key] = value      # every value the shared request loop would refuse, before a model is loaded
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'placeholders'):
+                self.run_case(case)
+        case = self.case()
+        case['placement']['launch']['model_file'] = 'REPLACE_WITH_WEIGHT_FILE_NAME.gguf'
+        with self.assertRaisesRegex(ValueError, 'placeholders'):
+            self.run_case(case)
+        case = self.case()
+        case['placement']['artifact_lock'] = str(self.dir / 'absent.lock.json')
+        with self.assertRaisesRegex(ValueError, 'must exist at run time'):
+            self.run_case(case)
+        self.assertEqual(self.events, [])
+
+    def test_validation_separates_the_modes(self):
+        from llm_eval.experiments import code_generation as plugin
+        plugin.validate(self.case(), ROOT, 'generate')
+        for change, message in (({'save_outputs': False}, 'save_outputs'), ({'synthetic': True}, 'synthetic'), ({'grade': {'network': 'host'}}, 'Unknown fields')):
+            with self.subTest(change=change):
+                with self.assertRaisesRegex(ValueError, message):
+                    plugin.validate(self.case(**change), ROOT, 'generate')
+        case = self.case()
+        del case['placement']
+        with self.assertRaises(ValueError):
+            plugin.validate(case, ROOT, 'generate')
+        fixture = {'identity': {'harness': 'fixture', 'model': 'original-code-v1'}, 'suite': str(SUITE), 'synthetic': True}
+        plugin.validate(fixture, ROOT, 'fixture')
+        with self.assertRaisesRegex(ValueError, 'no placement'):
+            plugin.validate(dict(fixture, placement=self.case()['placement']), ROOT, 'fixture')
+        with self.assertRaisesRegex(ValueError, 'no installation state'):
+            plugin.validate(dict(fixture, installation_state=str(self.state)), ROOT, 'fixture')
+        with self.assertRaisesRegex(ValueError, 'save_outputs'):
+            plugin.validate(dict(fixture, grade={}), ROOT, 'fixture')
+        grade = {'identity': {'harness': 'llama.cpp', 'model': 'm'}, 'suite': str(SUITE), 'output_manifest': str(self.dir / 'a/requests.jsonl')}
+        plugin.validate(grade, ROOT, 'grade')
+        for change in ({'output_manifest': str(self.dir / 'a/metadata.json')}, {'synthetic': True}, {'placement': {}}, {'grade': {'image': '-v'}}):
+            with self.subTest(change=change):
+                with self.assertRaises(ValueError):
+                    plugin.validate(dict(grade, **change), ROOT, 'grade')
+        self.assertEqual(plugin.setup_platforms(self.case(), 'generate'), ['llama.cpp'])
+        self.assertEqual((plugin.setup_platforms(fixture, 'fixture'), plugin.setup_platforms(grade, 'grade')), ([], []))
+        self.assertEqual((plugin.host_requirements({}, 'generate'), plugin.host_requirements({}, 'grade')), ({'gpu': True}, {'gpu': False}))
+        self.assertEqual(len(plugin.input_files(fixture, ROOT, 'fixture')), 13)      # the suite, six test files, six solutions
+
+
+class CampaignTests(unittest.TestCase):
+    def test_registered_with_a_preset_and_an_index_line(self):
+        from llm_eval.experiments import REGISTRY
+        from llm_eval.orchestration.quickstart import PRESETS
+        from llm_eval.reporting.recommend import EXPERIMENTS
+        from llm_eval.reporting.task_scores import SUPPLEMENTS, describe
+        self.assertEqual(REGISTRY['code-generation'], 'llm_eval.experiments.code_generation')
+        self.assertEqual(PRESETS['code-generation'], 'campaigns/code-generation-smoke.json')
+        self.assertEqual(EXPERIMENTS['code-generation'][0], 'Code generation')
+        self.assertEqual(SUPPLEMENTS['code-generation'], 'jobs')
+        graded = {'graded_tasks': 6, 'tests_pass_tasks': 5, 'distinct_tasks': 6, 'static_pass_tasks': 6, 'tier': 'xlarge', 'placement_verdict': 'offloaded_resident'}
+        self.assertEqual(describe('code-generation', graded),
+                         '5/6 tasks pass hidden tests, static checks 6/6, tier xlarge (offloaded_resident)')
+        self.assertEqual(describe('code-generation', {'graded_tasks': 0, 'distinct_tasks': 6, 'static_pass_tasks': 4}),
+                         'hidden tests not run, static checks 4/6, tier n/a (placement not recorded)')
+
+    def test_fixture_scheduler_report_and_redaction(self):
+        from llm_eval.orchestration.planner import compile_campaign
+        from llm_eval.orchestration.scheduler import initialize, run_campaign
+        from llm_eval.reporting.publish import validate_bundle
+        with tempfile.TemporaryDirectory() as temp:
+            # Exercise the real worker subprocess. The synthetic flag bypasses only hardware preflight.
+            inventory = read_json(ROOT / 'configs/targets/local.example.json')
+            inventory['targets']['raider']['lock_root'] = str(Path(temp) / 'locks')
+            write_json(Path(temp) / 'inventory.json', inventory)
+            campaign = read_json(ROOT / 'campaigns/code-generation-smoke.json')
+            campaign['inventory'] = 'inventory.json'
+            write_json(Path(temp) / 'campaign.json', campaign)
+            plan = compile_campaign(Path(temp) / 'campaign.json', ROOT)
+            job = plan['jobs'][0]
+            self.assertEqual(sum(Path(item['path']).parent.name in ('tests', 'solutions') for item in job['input_files']), 12)
+            directory = initialize(plan, Path(temp) / 'runs')
+            self.assertEqual(run_campaign(directory), 0)
+            self.assertEqual(run_campaign(directory), 0)
+            experiment = directory / 'experiments' / plan['experiments'][0]['experiment_run_id']
+            spec, manifest, _ = validate_bundle(experiment / 'report')
+            destination = experiment / 'report/bundle' / spec['report_path']
+            data = read_json(destination / 'code-generation-summary.json')['jobs'][0]
+            self.assertEqual((data['kind'], data['distinct_tasks'], data['static_pass_rate'], data['format_valid_tasks']), ('fixture', 6, 1, 6))
+            self.assertEqual((data['graded_tasks'], data['pass_at_1'], data['tier']), (0, None, None))
+            self.assertEqual(data['timing_all_measured_repetitions']['requests'], 0)
+            self.assertTrue(manifest['synthetic'])
+            raw = gzip.decompress((destination / 'raw/measurements.jsonl.gz').read_bytes()).decode()
+            rows = [json.loads(line)['data'] for line in raw.splitlines() if json.loads(line)['record_type'] == 'request']
+            self.assertEqual(len(rows), 12)
+            self.assertTrue(all(row['elapsed_s'] is None and 'output' not in row for row in rows))
+            self.assertNotIn('def collapse_spaces', raw)      # a published bundle holds hashes, never programs
+            attempt = next((directory / 'experiments').glob('*/jobs/*/*/requests.jsonl'))
+            self.assertIn('def collapse_spaces', attempt.read_text(encoding='utf-8'))      # the local attempt keeps them for grading
+            state = read_json(directory / 'campaign.json')
+            self.assertEqual(len(state['jobs'][job['job_id']]['attempts']), 1)
+
+
 if __name__ == '__main__':
     unittest.main()

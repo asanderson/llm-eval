@@ -136,6 +136,7 @@ EXPERIMENTS = {
     'visual-analysis': ('Visual analysis', 'Does the model read the image or ordered frames correctly?', 'Exact tasks, fields and valid format'),
     'transcription': ('Transcription', 'How accurately does it transcribe local audio?', 'Word-error rate (lower is better)'),
     'embedding-models': ('Embedding models', 'Does the model retrieve the right passage, and how fast?', 'nDCG@10, recall and MRR on judged queries'),
+    'code-generation': ('Code generation', 'Does the program pass its hidden tests, and at what size tier?', 'Tests passed in an isolated container, static checks, tier placement'),
 }
 
 

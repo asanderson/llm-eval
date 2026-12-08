@@ -1,0 +1,13 @@
+{
+  "id": "code-generation",
+  "version": 1,
+  "modes": [
+    "fixture",
+    "generate",
+    "grade"
+  ],
+  "cases": {
+    "fixture": "cases/fixture.json",
+    "grade": "cases/grade.example.json"
+  }
+}
