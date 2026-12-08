@@ -1269,20 +1269,36 @@ class CohortTests(CohortCase):
             self.assertEqual(entry['metrics'][name]['value'], 0)
         self.assertEqual(entry['run_status'], 'complete')
 
-    def test_replies_with_reasoning_text_are_a_rate_and_flagged_when_the_roles_asked_for_none(self):
+    def test_replies_with_reasoning_text_are_a_rate_and_a_size_and_flagged_when_the_called_roles_asked_for_none(self):
         self.suite = contracts.load_suite(LOCK)
         draft = self.respond
         thought = 'Weigh the ledger entries first.'
-        for level, reasoning, value in (('off', thought, 1.0), ('off', '', 0.0), ('default', thought, 1.0), ('low', thought, 1.0)):
-            with self.subTest(level=level, reasoning=bool(reasoning)):
+        notice = '\n(Reasoning budget exceeded)\nTime to respond now.\n'      # KoboldCpp's own text when the budget is zero
+        off, ollama = generator('FAKE_ENDPOINT', reasoning='off'), generator('FAKE_ENDPOINT', reasoning='off', protocol='ollama')
+        cases = (('off', {'generator': off}, thought, 1.0, len(thought)),
+                 ('off-empty', {'generator': off}, '', 0.0, None),
+                 ('off-notice', {'generator': off}, notice, 1.0, 50),
+                 ('off-ollama', {'generator': ollama}, thought, 1.0, len(thought)),
+                 # A generation job never calls its analyst, so the analyst's level does not decide.
+                 ('off-idle-analyst', {'generator': off, 'analyst': generator('FAKE_ENDPOINT', role='analyst')}, thought, 1.0, len(thought)),
+                 ('default', {'generator': generator('FAKE_ENDPOINT')}, thought, 1.0, len(thought)),
+                 ('low', {'generator': generator('FAKE_ENDPOINT', reasoning='low')}, thought, 1.0, len(thought)))
+        for name, roles, reasoning, value, size in cases:
+            with self.subTest(name):
                 self.respond = lambda body: {'text': draft(body), 'reasoning': reasoning}
-                directory = self.run_mode(f'reasoning-{level}-{int(bool(reasoning))}', 'generation',
-                                          {'arms': ['no-context'], 'roles': {'generator': generator('FAKE_ENDPOINT', reasoning=level)}}, lock=LOCK)
+                directory = self.run_mode(f'reasoning-{name}', 'generation', {'arms': ['no-context'], 'roles': roles}, lock=LOCK)
                 dest, _ = bundle_dir(self.report(directory))
-                metric = read_json(dest / 'legal-summary.json')['cohorts'][0]['metrics']['rate.reasoning']
-                self.assertEqual((metric['value'], metric['n'], metric['missing']), (value, 16, 0))
+                metrics = read_json(dest / 'legal-summary.json')['cohorts'][0]['metrics']
+                rate, median = metrics['rate.reasoning'], metrics['reasoning_chars.median']
+                self.assertEqual((rate['value'], rate['n'], rate['missing']), (value, 16, 0))
+                self.assertEqual((median['value'], median['n'], metrics['reasoning_chars.p95']['value']),
+                                 (size, 16 if size else 0, size))
                 readme = (dest / 'README.md').read_text(encoding='utf-8')
-                self.assertEqual('asked for reasoning `off`, yet' in readme, level == 'off' and value > 0)
+                flagged = name.startswith('off') and value > 0
+                self.assertEqual('asked for reasoning `off`, yet' in readme, flagged)
+                if flagged:
+                    self.assertIn(f'with a median of {size} characters', readme)
+                self.assertNotIn('ignored the request', readme)
                 self.assertIn('`rate.reasoning` is the share of rows', readme)
 
     def test_projection_reports_only_checkable_pinpoints_and_keeps_v1_metrics(self):

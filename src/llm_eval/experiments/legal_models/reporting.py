@@ -38,10 +38,12 @@ LEVELS = ('approved', 'declared', 'refused')
 REASON_CODES = tuple(dict.fromkeys(authority.REASONS + retrieval.REASONS + workflow.REASONS + grading.REASONS + routing.REASONS))
 STATUSES = ('ok', 'invalid', 'error', 'missing')      # a row status: an answer, an invalid answer, an execution failure, no answer
 TIMINGS = ('elapsed_s', 'first_output_s', 'first_visible_s', 'usable_memo_s')
-# `reasoning`: rows whose last reply carried reasoning text, whatever level the role asked for (`_row_metrics`).
+# `reasoning`: rows whose last reply carried reasoning text, whatever level the role asked for; `reasoning_chars`: the size of
+# that text in those replies (`_row_metrics`), which tells a server's short notice from a model's reasoning.
 RATES = ('truncated', 'revised', 'route_fallback', 'selector_deferral', 'reasoning')
 ROW_METRICS = (*('status.' + s for s in STATUSES), *('retrieval.' + m for m in retrieval.PUBLIC_METRICS),
-               *(f'{t}.{q}' for t in TIMINGS for q in ('median', 'p95')), *('rate.' + r for r in RATES))
+               *(f'{t}.{q}' for t in TIMINGS for q in ('median', 'p95')), *('rate.' + r for r in RATES),
+               'reasoning_chars.median', 'reasoning_chars.p95')
 CLASSIFICATION = ('approved', 'not_approved', 'unknown_mode', 'lock_missing', 'planned_digest_mismatch', 'lock_invalid', 'private_matter',
                   'dataset_gate_blocked')
 # The reason codes of `verify_publication`, in the order its checks run.
@@ -529,10 +531,16 @@ def _row_metrics(rows):
     deferred = sum(r['category'] == 'routed-defer' for r in routed)
     out['rate.selector_deferral'] = (_metric(round(deferred / len(routed), 6) if routed else None, len(routed), len(rows) - len(routed)),
                                      ids(routed))
-    # What the replies did, not what the role asked: a server or model can ignore a reasoning level (`_readme` flags `off`).
+    # What the replies did, not what the role asked: a server or model can ignore a reasoning level (`_readme` flags `off`),
+    # and a server can write its own text in the reasoning channel (KoboldCpp's notice that a zero budget was spent), which
+    # only the size tells apart.
     counted = [r for r in rows if type(r.get('reasoning_chars')) is int]
     out['rate.reasoning'] = (_metric(round(sum(r['reasoning_chars'] > 0 for r in counted) / len(counted), 6) if counted else None,
                                      len(counted), len(rows) - len(counted)), ids(counted))
+    carried = [r for r in counted if r['reasoning_chars'] > 0]
+    sizes = [r['reasoning_chars'] for r in carried]
+    for q, label in ((0.5, 'median'), (0.95, 'p95')):
+        out[f'reasoning_chars.{label}'] = (_metric(_nearest(sizes, q) if sizes else None, len(sizes), len(rows) - len(sizes)), ids(carried))
     return out
 
 
@@ -668,7 +676,7 @@ def _project(campaign_dir, plan, state, exp, create_salt):
     salt = _salt(experiment_dir, create_salt) if reduced else None
     records, cohorts, paired, summary_records, public_jobs, coverage = [], [], [], [], [], []
     small_jobs = set()      # jobs of a reduced projection with a cohort of fewer than MIN_COHORT matters: no generic summary row
-    unasked = set()      # (job, arm) whose chat roles all asked for reasoning `off` and whose replies still carried some
+    unasked = set()      # (job, arm) whose called chat roles all asked for reasoning `off` and whose replies still carried some
     for job in jobs:
         c, jid, mode = classes[job['job_id']], job['job_id'], job['mode']
         exact = not reduced
@@ -793,8 +801,11 @@ def _project(campaign_dir, plan, state, exp, create_salt):
                                 any(0 < len(ids) < MIN_COHORT for name, (_, ids) in computed.items() if name in grading.CITATION_METRICS))
                 if reduced and sparse_audit:
                     metrics.update({name: dict(SMALL_METRIC) for name in grading.CITATION_METRICS})
-                chat = [r for name, r in (latest_metadata.get('roles') or {}).items() if name in workflow.CHAT_ROLES]
-                if chat and all(r.get('reasoning') == 'off' for r in chat) and (metrics['rate.reasoning']['value'] or 0) > 0:
+                # The chat roles this mode calls: the generator, and in a workflow the analyst (the generator analyses
+                # when there is none). A role the mode never calls asks nothing of the replies counted here.
+                roles = latest_metadata.get('roles') or {}
+                called = [roles[name] for name in ('generator', 'analyst') if name in roles and (name == 'generator' or mode == 'workflow')]
+                if called and all(r.get('reasoning') == 'off' for r in called) and (metrics['rate.reasoning']['value'] or 0) > 0:
                     unasked.add((jid, arm))
                 cohorts.append({'job_id': jid, 'arm': arm, 'cohort_sha256': sha, 'cohort': public, 'suppressed': False,
                                 'run_status': 'complete' if complete else 'incomplete', 'metrics': metrics})
@@ -850,7 +861,7 @@ def _fmt(value):
 def _readme(generic, manifest, coverage, jobs, cohorts, paired, reduced, experiment_id, unasked=frozenset()):
     """Fixed sentences and projected values only. `experiment_id` is the id the campaign was planned with (validated against
     `contracts.EXPERIMENT_IDS`), so the report of a campaign planned under the former id is the bytes it always was.
-    `unasked`: the (job, arm) cohorts whose chat roles all asked for reasoning `off` and whose replies still carried some."""
+    `unasked`: the (job, arm) cohorts whose called chat roles all asked for reasoning `off` and whose replies still carried some."""
     status = 'complete' if all(c['status'] in ('succeeded', 'skipped') for c in coverage) else 'incomplete'
     modes = {j['job_id']: j for j in jobs}
     text = (f"# {experiment_id} results\n\nStatus: **{status}**. Execution classes: **{', '.join(manifest['execution_kinds'])}**. "
@@ -877,9 +888,11 @@ def _readme(generic, manifest, coverage, jobs, cohorts, paired, reduced, experim
         for name, m in c['metrics'].items():
             text += f"| {name} | {_fmt(m['value'])} | {m['n']} | {_fmt(m['low'])} | {_fmt(m['high'])} | {m['missing']} |\n"
         if (c['job_id'], c['arm']) in unasked:
-            m = c['metrics']['rate.reasoning']
-            text += (f"\nEvery chat role of this job asked for reasoning `off`, yet replies carried reasoning text (`rate.reasoning` "
-                     f"{_fmt(m['value'])} over {m['n']} rows): the server or the model ignored the request.\n")
+            m, size = c['metrics']['rate.reasoning'], c['metrics']['reasoning_chars.median']
+            text += (f"\nEvery chat role this job calls asked for reasoning `off`, yet replies carried reasoning text: `rate.reasoning` is "
+                     f"{_fmt(m['value'])} over {m['n']} rows, with a median of {_fmt(size['value'])} characters in the replies that "
+                     'carried any. A level is what was asked: a server or a model can ignore it, and a server can also write its own '
+                     'text there, such as a notice that a reasoning budget of zero was spent.\n')
     text += '\n## Paired differences\n\n'
     if paired:
         text += '| Job | Arm A | Arm B | Metric | Mean (A minus B) | Pairs | Low | High | Missing |\n|---|---|---|---|---:|---:|---:|---:|---:|\n'
@@ -893,7 +906,8 @@ def _readme(generic, manifest, coverage, jobs, cohorts, paired, reduced, experim
              'rows publish no number. For a retrieval job the generic quality pass rate is the exact-version pass rate and its cohort '
              'has no pass rate of its own. Per-matter rows are published for the fixture smoke mode only; the retrieval, generation, '
              'workflow and score modes publish cohort aggregates. `rate.reasoning` is the share of rows whose last reply carried '
-             'reasoning text, whatever reasoning level the role asked for.')
+             'reasoning text, whatever reasoning level the role asked for, and `reasoning_chars.median` and `reasoning_chars.p95` '
+             'are the size of that text, in characters, in the replies that carried any.')
     if reduced:
         text += (' This is a reduced projection of a suite that is not approved: identifiers are pseudonyms, decision and quality '
                  'values are aggregated, the generic summary has no quality pass rate, and the strings of the suite lock are omitted.')
