@@ -185,5 +185,89 @@ class SuiteTests(unittest.TestCase):
                 self.assertGreaterEqual(len(task['_tests']['calls']), 6)
 
 
+class ScoreTests(unittest.TestCase):
+    def setUp(self):
+        from llm_eval.experiments.code_generation.workload import fixture_response, load_suite
+        self.task = next(task for task in load_suite(SUITE)['tasks'] if task['id'] == 'collapse-spaces')
+        self.reply = fixture_response(self.task)
+
+    def test_static_pass_needs_every_check_and_never_claims_tests(self):
+        from llm_eval.experiments.code_generation.metrics import score
+        row = score(self.reply, self.task)
+        self.assertTrue(row['static_pass'] and row['quality_pass'] and row['format_valid'])
+        self.assertEqual((row['tests_passed'], row['tests_pass'], row['grade_status'], row['quality_basis']),
+                         (None, None, None, 'static_checks'))
+        self.assertEqual(row['tests_total'], len(self.task['_tests']['calls']))
+        self.assertEqual(row['code_sha256'], digest(self.task['_solution'].rstrip('\n').encode() + b'\n'))
+        long = score(fence('def collapse_spaces(text):\n' + '    text = text\n' * 20 + '    return text'), self.task)
+        self.assertEqual((long['within_line_budget'], long['static_pass']), (False, False))
+        unsafe = score(fence('import os\ndef collapse_spaces(text):\n    return text'), self.task)
+        self.assertEqual((unsafe.get('status'), unsafe['static_pass'], unsafe['forbidden_names']), (None, False, ['import os']))
+        wrong = score(fence('def collapse(text):\n    return text'), self.task)
+        self.assertEqual((wrong['parses'], wrong['entry_point_defined'], wrong['static_pass']), (True, False, False))
+
+    def test_a_reply_without_a_program_is_invalid_and_keeps_the_denominators(self):
+        from llm_eval.experiments.code_generation.metrics import score
+        for bad in ('I cannot help with that.', '```\ndef collapse_spaces(text): return text\n```', '', 'x' * 300000):
+            with self.subTest(bad=bad[:30]):
+                row = score(bad, self.task)
+                self.assertEqual(row['status'], 'invalid')
+                self.assertFalse(row['quality_pass'])
+                self.assertEqual(row['tests_total'], len(self.task['_tests']['calls']))
+        self.assertNotIn('status', score(None, self.task))
+
+    def test_first_failed_repetition_and_missing_tasks_remain_denominators(self):
+        from llm_eval.experiments.code_generation.metrics import aggregate, score
+        empty = {'task_id': self.task['id'], 'category': self.task['category'], **score(None, self.task)}
+        good = dict(empty, **score(self.reply, self.task))
+        rows = [dict(empty, status='error', warmup=False, repetition=0, synthetic=False),
+                dict(good, status='ok', warmup=False, repetition=1, synthetic=False, elapsed_s=2.0, output_tokens_per_wall_second=40.0),
+                dict(good, status='ok', warmup=True, repetition=0, synthetic=False, elapsed_s=9.0)]
+        totals = aggregate(rows, [empty, dict(empty, task_id='absent')])
+        self.assertEqual((totals['distinct_tasks'], totals['static_pass_tasks'], totals['failed_or_missing_tasks']), (2, 0, 2))
+        self.assertEqual(totals['timing_all_measured_repetitions'],
+                         {'requests': 1, 'median_s': 2.0, 'p95_s': 2.0, 'output_tokens_per_wall_second_median': 40.0})
+        self.assertEqual((totals['graded_tasks'], totals['pass_at_1']), (0, None))
+
+    def test_pass_at_one_counts_graded_first_repetitions_over_all_tasks(self):
+        from llm_eval.experiments.code_generation.metrics import aggregate
+        base = {'task_id': 't1', 'status': 'ok', 'warmup': False, 'synthetic': False, 'static_pass': True, 'format_valid': True,
+                'parses': True, 'tests_total': 4}
+        rows = [dict(base, repetition=0, grade_status='passed', tests_passed=4, tests_pass=True),
+                dict(base, repetition=1, grade_status='failed', tests_passed=3, tests_pass=False),
+                dict(base, task_id='t2', repetition=0, grade_status='failed', tests_passed=1, tests_pass=False),
+                dict(base, task_id='t3', repetition=0, grade_status='not_run', tests_passed=0, tests_pass=False, static_pass=False)]
+        totals = aggregate(rows, [{'task_id': 't4'}])
+        self.assertEqual((totals['distinct_tasks'], totals['graded_tasks'], totals['tests_pass_tasks']), (4, 3, 1))
+        self.assertEqual(totals['pass_at_1'], .25)
+        self.assertEqual(totals['hidden_tests_passed_share'], 5 / 12)
+        self.assertEqual(totals['tasks_passing_every_repetition'], 0)
+
+    def test_report_keeps_latest_attempts_and_labels_static_checks(self):
+        from llm_eval.experiments.code_generation.metrics import report_supplement, score
+        row = dict(score(self.reply, self.task), task_id='collapse-spaces', status='ok', warmup=False,
+                   repetition=0, synthetic=False, elapsed_s=1.5, output_tokens_per_wall_second=30.0)
+        placement = {'record': 'placement', 'tier': 'small', 'lane': 'control', 'verdict': 'in_vram', 'weight_gib': 4.4,
+                     'host_paging': 'none_detected', 'disk_read_gib': 4.5}
+        records = [{'job_id': 'j', 'attempt_id': 'new', 'latest_attempt': True, 'record_type': 'request', 'data': row},
+                   {'job_id': 'j', 'attempt_id': 'new', 'latest_attempt': True, 'record_type': 'metadata',
+                    'data': {'planned_tasks': [{'task_id': 'collapse-spaces'}, {'task_id': 'absent'}], 'synthetic': False,
+                             'experiment_settings': {'placement': {'tier': 'small'}}}},
+                   {'job_id': 'j', 'attempt_id': 'new', 'latest_attempt': True, 'record_type': 'metadata',
+                    'data': {'status': 'succeeded', 'placement': placement}},
+                   {'job_id': 'j', 'attempt_id': 'old', 'latest_attempt': False, 'record_type': 'request', 'data': dict(row, task_id='stale')},
+                   {'job_id': 'unloadable', 'attempt_id': 'a', 'latest_attempt': True, 'record_type': 'metadata',
+                    'data': {'status': 'failed', 'placement': dict(placement, tier='2xlarge', lane='disk', verdict='load_failed')}}]
+        data, markdown = report_supplement(records)
+        job, unloadable = data['jobs']
+        self.assertEqual((job['kind'], job['tier'], job['lane'], job['placement_verdict'], job['distinct_tasks'], job['static_pass_tasks']),
+                         ('generate', 'small', 'control', 'in_vram', 2, 1))
+        self.assertEqual((unloadable['tier'], unloadable['placement_verdict'], unloadable['distinct_tasks']), ('2xlarge', 'load_failed', 0))
+        self.assertFalse(data['static_checks_establish_correctness'])
+        self.assertIn('do not establish that a program is correct', markdown)
+        self.assertIn('| j | generate | small | in_vram | 2 | 1/2 | 1/2 | n/a | 1.500 | 30.000 |', markdown)
+        self.assertEqual(report_supplement([]), (None, ''))
+
+
 if __name__ == '__main__':
     unittest.main()
