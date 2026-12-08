@@ -12,7 +12,7 @@ flowchart TD
   xxlarge["2xlarge: above 74 GiB (68 under WSL2)"]
   control["control lane: every layer on the GPU verdict in_vram or not_in_vram"]
   offload["offload lane: GPU layers and host RAM verdict offloaded_resident, offloaded_paging or offloaded_unknown"]
-  disk["disk lane: weights read from the drive while it runs; verdict disk_streamed, disk_unobserved or load_failed"]
+  disk["disk lane: weights left on the drive; verdict disk_streamed, disk_read_once, disk_unobserved or load_failed"]
   run["Managed server on the locked file: frozen suite, warmups and measured requests, static checks of every reply"]
   grade["Isolated container, after the server stopped: hidden tests of the saved programs"]
   report["Report row for each job: tier, placement verdict, static checks, hidden tests passed, speed"]

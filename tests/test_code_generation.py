@@ -6,12 +6,14 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import signal
 import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from unittest.mock import patch
 
@@ -54,6 +56,15 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(extract_code('```\nx = 1\n```\n', ('python',)), (None, 1))      # an untagged block is not read as code
         self.assertEqual(extract_code('```python\nx = 1\n', ('python',)), (None, 0))      # a reply cut off before the closing fence
         self.assertEqual(extract_code('def add(a, b): return a + b', ('python',)), (None, 0))
+
+    def test_fences_are_read_in_one_pass_and_lose_their_indentation(self):
+        from llm_eval.experiments.code_generation.checks import extract_code
+        indented = '1. The module:\n   ```python\n   def add(a, b):\n       return a + b\n   ```\n'
+        self.assertEqual(extract_code(indented, ('python',)), ('def add(a, b):\n    return a + b\n', 1))      # as Markdown reads it
+        self.assertEqual(extract_code('\t```py\n\tx = 1\n  y = 2\nz = 3\n\t```\n', ('py',)), ('x = 1\n y = 2\nz = 3\n', 1))
+        start = time.perf_counter()
+        self.assertEqual(extract_code('```a\n' * 52000, ('python',)), (None, 0))      # 260,000 characters of opening fences
+        self.assertLess(time.perf_counter() - start, 5)      # the time is linear in the length of the reply
 
     def test_signature_and_placeholder_are_read_from_the_tree(self):
         from llm_eval.experiments.code_generation.checks import analyze_python
@@ -126,6 +137,14 @@ class SuiteTests(unittest.TestCase):
         self.assertIn('10 non-blank lines', prompt)
         self.assertNotIn('SECRET_', prompt)
         self.assertNotIn('TypeError', prompt)
+
+    def test_prompt_states_every_name_the_static_checks_refuse(self):
+        from llm_eval.experiments.code_generation import checks
+        from llm_eval.experiments.code_generation.workload import messages
+        system = messages(self.loaded(), {})[0]['content']
+        for name in sorted(checks.FORBIDDEN_MODULES | checks.FORBIDDEN_CALLS | checks.FORBIDDEN_NAMES):
+            with self.subTest(name=name):      # a program fails for a rule only when the prompt gave that rule
+                self.assertRegex(system, r'(?<![A-Za-z0-9_])' + re.escape(name) + r'(?![A-Za-z0-9_])')
 
     def test_fixture_is_the_reference_solution_in_one_fenced_block(self):
         from llm_eval.experiments.code_generation.workload import fixture_response
@@ -268,6 +287,20 @@ class ScoreTests(unittest.TestCase):
         self.assertIn('| j | generate | small | in_vram | 2 | 1/2 | 1/2 | n/a | 1.500 | 30.000 |', markdown)
         self.assertEqual(report_supplement([]), (None, ''))
 
+    def test_report_table_takes_values_as_text_and_tolerates_a_malformed_manifest(self):
+        from llm_eval.experiments.code_generation.metrics import planned_tasks, report_supplement
+        from llm_eval.experiments.code_generation.workload import load_suite
+        planned = planned_tasks(load_suite(SUITE))
+        self.assertEqual((len(planned), planned[0]['task_id'], planned[0]['static_pass'], planned[0]['tests_passed']),
+                         (6, 'collapse-spaces', False, None))
+        hostile = 'in_vram | 6/6 |\n\n<img src=x>\n# Heading'      # a value as a tampered attempt directory could hold it
+        records = [{'job_id': 'h', 'attempt_id': 'a', 'record_type': 'metadata',
+                    'data': {'planned_tasks': ['not a task'], 'synthetic': False,
+                             'experiment_settings': {'graded_job_id': 'x', 'tier': 'small', 'placement_verdict': hostile}}}]
+        data, markdown = report_supplement(records)
+        self.assertIn('| h | grade | small | in_vram \\| 6/6 \\|  &lt;img src=x&gt; # Heading | 0 |', markdown)
+        self.assertEqual(data['jobs'][0]['distinct_tasks'], 0)      # a malformed list of planned tasks does not stop the report
+
 
 class TierTests(unittest.TestCase):
     def setUp(self):
@@ -373,9 +406,9 @@ class TierTests(unittest.TestCase):
         return [{'gpus': [{'index': '0', 'used_mib': value, 'total_mib': 24463.0}], 'swap_in_bytes': swap[i], 'swap_out_bytes': 0,
                  'system_disk_read_bytes': disk[i]} for i, value in enumerate(used)]
 
-    def record(self, tier, gib, used, log, ps=None, baseline=1000.0, os_id='ubuntu-26.04-native', **sample):
+    def record(self, tier, gib, used, log, ps=None, baseline=1000.0, os_id='ubuntu-26.04-native', attestation=None, **sample):
         from llm_eval.experiments.code_generation import placement as tiers
-        case = self.case(tier, gib, os_id=os_id)
+        case = self.case(tier, gib, os_id=os_id, **({'hardware_attestation': attestation} if attestation else {}))
         device = {'index': '0', 'name': GPU_NAME, 'total_mib': 24463.0}
         return tiers.record(case, read_json(case['placement']['artifact_lock']), BOUNDS, device, baseline,
                             self.samples(used, **sample), log, ps or {'size': None, 'size_vram': None})
@@ -408,12 +441,51 @@ class TierTests(unittest.TestCase):
         over = self.record('xlarge', 40, (1000.0, 24000.0), LOG_SPLIT)
         self.assertEqual((over['reason'], over['conforms']), ('vram_reserve_exceeded', False))
 
+    def test_under_wsl2_the_guest_can_show_paging_and_only_the_host_can_rule_it_out(self):
+        wsl, used = 'windows-11-wsl2-ubuntu-26.04', (1000.0, 21000.0)
+        unknown = self.record('xlarge', 40, used, LOG_SPLIT, os_id=wsl)
+        self.assertEqual((unknown['verdict'], unknown['host_paging'], unknown['sampled_swap_activity'], unknown['sample_scope']),
+                         ('offloaded_unknown', 'unknown', 'none_detected', 'wsl_guest'))      # the guest cannot see the Windows host
+        attested = self.record('xlarge', 40, used, LOG_SPLIT, os_id=wsl, attestation={'paging': 'none', 'windows_host_used_gib_peak': 61.2})
+        self.assertEqual((attested['verdict'], attested['host_paging_basis'], attested['windows_host_used_gib_peak_attested']),
+                         ('offloaded_resident', 'operator_attestation', 61.2))
+        swapped = self.record('xlarge', 40, used, LOG_SPLIT, os_id=wsl, attestation={'paging': 'none'}, swap=(0, 4096))
+        self.assertEqual((swapped['verdict'], swapped['host_paging'], swapped['sampled_swap_activity']),
+                         ('offloaded_paging', 'none', 'observed'))      # the server runs in the guest: its swap is paging of the run
+
     def test_disk_tier_reports_what_was_read_from_disk(self):
         streamed = self.record('2xlarge', 100, (1000.0, 21000.0), LOG_SPLIT, disk=(0, 900 * GIB))
         self.assertEqual((streamed['verdict'], streamed['lane'], streamed['disk_read_gib'], streamed['conforms']),
                          ('disk_streamed', 'disk', 900.0, True))
         blind = self.record('2xlarge', 100, (1000.0, 21000.0), LOG_SPLIT, disk=(None, None))
         self.assertEqual((blind['verdict'], blind['disk_read_gib']), ('disk_unobserved', None))
+        once = self.record('2xlarge', 100, (1000.0, 21000.0), LOG_SPLIT, disk=(0, 60 * GIB))
+        self.assertEqual((once['verdict'], once['conforms']), ('disk_read_once', True))      # fewer bytes than the weights hold
+
+    def test_disk_reads_are_split_into_the_load_and_the_run(self):
+        from llm_eval.experiments.code_generation import placement as tiers
+        case = self.case('2xlarge', 100)
+        lock, device = read_json(case['placement']['artifact_lock']), {'index': '0', 'name': GPU_NAME, 'total_mib': 24463.0}
+
+        def record(*read_gib):      # readings before the launch, when the server was ready, and after its last request
+            samples = [{'gpus': [{'index': '0', 'used_mib': 21000.0, 'total_mib': 24463.0}], 'swap_in_bytes': 0, 'swap_out_bytes': 0,
+                        'system_disk_read_bytes': value * GIB} for value in read_gib]
+            return tiers.record(case, lock, BOUNDS, device, 1000.0, samples, LOG_SPLIT, {'size': None, 'size_vram': None}, (2, 3))
+        loaded = record(0, 110, 115)
+        self.assertEqual((loaded['disk_read_load_gib'], loaded['disk_read_run_gib'], loaded['disk_read_gib'], loaded['verdict']),
+                         (110.0, 5.0, 115.0, 'disk_read_once'))      # reading the file once to load it is not streaming
+        streamed = record(0, 110, 900)
+        self.assertEqual((streamed['disk_read_run_gib'], streamed['verdict']), (790.0, 'disk_streamed'))
+
+        def run_reads(*read_gib):      # the run window alone: the reading at readiness and those after it
+            samples = [{'gpus': [], 'system_disk_read_bytes': None if value is None else value * GIB} for value in read_gib]
+            return tiers.record(case, lock, BOUNDS, device, 1000.0, samples, LOG_SPLIT, {'size': None, 'size_vram': None},
+                                (1, len(samples)))['disk_read_run_gib']
+        self.assertEqual(run_reads(10, None, 400), 390.0)      # one unreadable sample between readable ends keeps the figure
+        self.assertIsNone(run_reads(10, 5, 400))      # a counter that went backwards gives no figure, not an undercount
+        self.assertIsNone(run_reads(None, 10, 400))      # and neither does a window whose first reading is missing
+        self.assertEqual(set(tiers.VERDICTS), {'in_vram', 'not_in_vram', 'offloaded_resident', 'offloaded_paging', 'offloaded_unknown',
+                                               'disk_streamed', 'disk_read_once', 'disk_unobserved', 'load_failed'})
 
     def test_a_backend_that_never_served_is_recorded_as_a_load_failure(self):
         from llm_eval.experiments.code_generation import placement as tiers
@@ -425,6 +497,8 @@ class TierTests(unittest.TestCase):
         self.assertEqual((record['verdict'], record['reason'], record['error_type'], record['conforms']),
                          ('load_failed', 'model_load_failed', 'RuntimeError', False))
         self.assertEqual(tiers.unstarted(case, lock, BOUNDS, {}, None, [], '', 'TimeoutError')['reason'], 'backend_start_failed')
+        silent = tiers.unstarted(case, lock, BOUNDS, device, 1000.0, [], '', None, 'no_served_requests')
+        self.assertEqual((silent['verdict'], silent['reason'], silent['disk_read_run_gib']), ('load_failed', 'no_served_requests', None))
         refused = tiers.refused(self.case('large', 18.5), lock_of(18.5), BOUNDS, device, 9000.0, 'artifact_exceeds_free_vram')
         self.assertEqual((refused['verdict'], refused['reason'], refused['conforms'], refused['peak_used_mib']),
                          ('not_in_vram', 'artifact_exceeds_free_vram', False, None))
@@ -510,6 +584,7 @@ class GradeTests(unittest.TestCase):
         self.assertEqual(argv[-5:], [IMAGE_ID, '/work/solution.py', '/work/tests.json', 'f', '5'])
         self.assertEqual(sum(part.endswith(',readonly') for part in argv), 2)
         self.assertEqual(timeout, 5 * 3 + 60)
+        self.assertEqual(argv[argv.index('--ulimit') + 1], 'cpu=75:75')      # the kernel enforces the same seconds as processor time
         source = Path('/data/runs/a/s.py').resolve()      # Windows puts a drive before the path and writes its own separators
         self.assertEqual(grading.mount('/data/runs/a/s.py', '/work/solution.py'), f'type=bind,source={source},target=/work/solution.py,readonly')
         self.assertIn('"source=', grading.mount('/data/runs, 2026/s.py', '/work/solution.py'))      # docker reads the value as CSV
@@ -542,6 +617,20 @@ class GradeTests(unittest.TestCase):
         self.assertEqual(run(self.dir / 's.py', self.dir / 't.json', 'f', 5, 2), {'kind': 'no_result', 'exit_code': 1})
         killed = grading.docker_runner(IMAGE_ID, lambda argv, timeout: (137, ''), lambda argv, **options: None)
         self.assertEqual(killed(self.dir / 's.py', self.dir / 't.json', 'f', 5, 2), {'kind': 'crashed', 'exit_code': 137})
+
+    def test_a_container_that_started_the_program_and_gave_no_result_counts_against_the_program(self):
+        from llm_eval.experiments.code_generation import grade as grading
+        good = '{"total": 2, "passed": 2, "failures": [], "load_error": null}'
+        self.assertEqual(grading.parse_result(grading.STARTED + '\n' + good + '\n', 2)['passed'], 2)
+        paths = (self.dir / 's.py', self.dir / 't.json', 'f', 5, 2)
+        for status, text in ((1, grading.STARTED + '\n'), (139, grading.STARTED + '\nSegmentation fault\n'),
+                             (0, grading.STARTED + '\n{"total": 9}\n')):
+            with self.subTest(status=status):      # the script wrote its start line: only the program can have ended it
+                run = grading.docker_runner(IMAGE_ID, lambda argv, timeout, reply=(status, text): reply, lambda argv, **options: None)
+                self.assertEqual(run(*paths), {'kind': 'crashed', 'exit_code': status})
+        refused = grading.docker_runner(IMAGE_ID, lambda argv, timeout: (125, 'docker: Error response from daemon\n'), lambda argv, **options: None)
+        self.assertEqual(refused(*paths), {'kind': 'no_result', 'exit_code': 125})      # no start line: the lane failed, not the program
+        self.assertEqual(grading.lifetime_s(10, 11), 180)
 
     def test_container_output_is_read_up_to_a_limit(self):
         from llm_eval.experiments.code_generation import grade as grading
@@ -645,6 +734,30 @@ class GradeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'identity must be that of the graded attempt'):      # no result under another model's name
             self.late(attempt, self.runner())
 
+    def test_late_grading_takes_only_known_forms_from_the_attempt(self):
+        attempt = self.attempt()
+        write_json(attempt / 'result.json', {'status': 'succeeded', 'placement': {
+            'tier': 'small | x', 'lane': '<b>', 'verdict': 'in_vram |\n\n# Heading', 'weight_gib': 'heavy'}})
+        metadata = read_json(attempt / 'metadata.json')
+        write_json(attempt / 'metadata.json', dict(metadata, planned_tasks=['not a task'], benchmark='<script>', measurement_sha256='x'))
+        self.assertEqual(self.late(attempt, self.runner(self.passed()))['status'], 'succeeded')
+        graded = read_json(self.dir / 'graded/metadata.json')
+        settings = graded['experiment_settings']
+        self.assertEqual((settings['tier'], settings['lane'], settings['placement_verdict'], settings['weight_gib'],
+                          settings['graded_measurement_sha256']), ('small', 'control', None, None, None))      # the tier the job declared
+        self.assertEqual((graded['benchmark'], len(graded['planned_tasks'])), ('original-code-v1', 6))      # from the suite, not the attempt
+
+    def test_late_grading_refuses_rows_and_job_ids_it_cannot_use(self):
+        attempt = self.attempt()
+        rows = (attempt / 'requests.jsonl').read_text(encoding='utf-8')
+        (attempt / 'requests.jsonl').write_text(rows + json.dumps({'task_id': 'another-task', 'status': 'ok'}) + '\n', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'not requests of this suite'):
+            self.late(attempt, self.runner())
+        (attempt / 'requests.jsonl').write_text(rows, encoding='utf-8')
+        write_json(attempt / 'job.json', {'job_id': 'job | 1', 'experiment_id': 'code-generation', 'mode': 'generate'})
+        with self.assertRaisesRegex(ValueError, 'job_id'):
+            self.late(attempt, self.runner())
+
     def test_grader_failure_fails_the_job_not_the_program(self):
         result = self.late(self.attempt(), self.runner({'kind': 'no_result', 'exit_code': 125}))
         self.assertEqual((result['status'], result['grading']['grader_errors']), ('failed', 1))
@@ -661,14 +774,18 @@ class ContainerEntryPointTests(unittest.TestCase):
         write_json(self.tests, {'calls': [{'args': [1, 2], 'expected': 3}, {'args': [1.5, 1.5], 'expected': 3.0},
                                           {'args': [[1], [2]], 'expected': [1, 2]}, {'args': ['a', 1], 'raises': 'TypeError'}]})
 
-    def run_tests(self, code, entry='add', timeout=2):
+    def script(self, code, entry='add', timeout=2):
         solution = self.dir / 'solution.py'
         solution.write_text(code, encoding='utf-8')
-        done = subprocess.run([sys.executable, '-s', '-P', str(RUN_TESTS), str(solution), str(self.tests), entry, str(timeout)],
-                              capture_output=True, text=True, timeout=60, env=dict(os.environ, PYTHONHASHSEED='0'))
+        return subprocess.run([sys.executable, '-s', '-P', str(RUN_TESTS), str(solution), str(self.tests), entry, str(timeout)],
+                              capture_output=True, text=True, timeout=180, env=dict(os.environ, PYTHONHASHSEED='0'))
+
+    def run_tests(self, code, entry='add', timeout=2):
+        done = self.script(code, entry, timeout)
         self.assertEqual(done.returncode, 0, done.stderr)
-        self.assertEqual(len(done.stdout.splitlines()), 1)      # one JSON line, whatever the program printed
-        return json.loads(done.stdout)
+        lines = done.stdout.splitlines()
+        self.assertEqual((lines[0], len(lines)), ('{"started": true}', 2))      # the start line and one result, whatever the program printed
+        return json.loads(lines[1])
 
     def test_counts_results_exceptions_and_wrong_types(self):
         self.assertEqual(self.run_tests('def add(a, b):\n    return a + b\n'), {'total': 4, 'passed': 4, 'failures': [], 'load_error': None})
@@ -677,6 +794,13 @@ class ContainerEntryPointTests(unittest.TestCase):
         self.assertEqual(self.run_tests('def add(a, b):\n    return str(a + b)\n')['passed'], 1)      # '3' is not 3
         raised = self.run_tests('def add(a, b):\n    raise KeyError(a)\n')
         self.assertEqual((raised['passed'], raised['failures'][0]['kind']), (0, 'exception:KeyError'))
+
+    def test_an_expected_exception_is_matched_as_except_would_match_it(self):
+        guard = 'def add(a, b):\n    if isinstance(a, str):\n        raise {0}(a)\n    return a + b\n'
+        subclass = self.run_tests('class Refused(TypeError):\n    pass\n' + guard.format('Refused'))
+        self.assertEqual(subclass['passed'], 4)      # a subclass of TypeError is a TypeError
+        namesake = self.run_tests('class TypeError(Exception):\n    pass\n' + guard.format('TypeError'))
+        self.assertEqual((namesake['passed'], namesake['failures'][0]['kind']), (3, 'exception:TypeError'))      # a class of the same name is not
 
     def test_load_errors_exits_and_hangs_are_contained(self):
         self.assertEqual(self.run_tests('def other():\n    pass\n')['load_error'], 'NameError')
@@ -693,10 +817,25 @@ class ContainerEntryPointTests(unittest.TestCase):
         named = self.run_tests('def add(a, b):\n    raise type("report | <b>text</b>", (Exception,), {})()\n')
         self.assertEqual({f['kind'] for f in named['failures']}, {'exception:other'})      # a class name is not passed on as text
 
+    def test_a_program_that_ends_the_script_leaves_the_start_line_alone(self):
+        done = self.script('import os\ndef add(a, b):\n    os._exit(3)\n')
+        self.assertEqual((done.returncode, done.stdout), (3, '{"started": true}\n'))      # the harness counts this against the program
+
     @unittest.skipUnless(sys.platform.startswith('linux'), 'the address-space limit is enforced on Linux, where the container runs')
     def test_a_program_that_fills_memory_fails_its_calls(self):
-        filled = self.run_tests('def add(a, b):\n    data = []\n    while True:\n        data.append("x" * 1048576)\n', timeout=20)
-        self.assertEqual({f['kind'] for f in filled['failures']}, {'exception:MemoryError'})
+        programs = {'large objects': 'def add(a, b):\n    data = []\n    while True:\n        data.append("x" * 1048576)\n',
+                    'small objects': 'def add(a, b):\n    parts = []\n    while True:\n        parts.append(str(len(parts)) + "x")\n',
+                    'kept in a global': '_memo = {}\ndef add(a, b):\n    n = 0\n    while True:\n        _memo[(str(a), n)] = [n]\n        n += 1\n',
+                    # an object that fills memory again while the failed call lets go of it: the program is not called again
+                    'taken back': ('_keep = []\nclass Greedy:\n    def __del__(self):\n        try:\n            while True:\n'
+                                   '                _keep.append(str(len(_keep)) + "y")\n        except MemoryError:\n            pass\n'
+                                   'def add(a, b):\n    hold = Greedy()\n    while True:\n        _keep.append(str(len(_keep)) + "x")\n')}
+        for name, code in programs.items():
+            with self.subTest(program=name):      # the script keeps a reserve, so that it can still record the failure
+                filled = self.run_tests(code, timeout=60)
+                self.assertEqual((filled['passed'], {f['kind'] for f in filled['failures']}), (0, {'exception:MemoryError'}))
+        at_load = self.run_tests('_data = []\nwhile True:\n    _data.append(str(len(_data)) + "z")\n', timeout=60)
+        self.assertEqual(at_load['load_error'], 'MemoryError')
 
     def test_one_program_gets_one_result(self):
         write_json(self.tests, {'calls': [{'args': [['b', 'a', 'c', 'd', 'e', 'f'], 3], 'expected': ['a', 'b', 'c']}]})
@@ -712,31 +851,46 @@ class ContainerEntryPointTests(unittest.TestCase):
             with self.subTest(task=task['id']):
                 done = subprocess.run([sys.executable, '-s', '-P', str(RUN_TESTS), task['_solution_path'], task['_tests_path'], task['entry_point'], '5'],
                                       capture_output=True, text=True, timeout=60, env=dict(os.environ, PYTHONHASHSEED='0'))
-                result = json.loads(done.stdout)
+                result = json.loads(done.stdout.splitlines()[-1])
                 self.assertEqual((result['passed'], result['failures'], result['load_error']), (result['total'], [], None))
 
 
 class Model(BaseHTTPRequestHandler):
-    """A loopback server that answers each task with its reference solution, as an OpenAI-compatible stream."""
+    """A loopback server that answers each task with its reference solution: as an OpenAI-compatible stream, or in
+    Ollama's own protocol on /api/chat, where a request without messages asks only for the model to be loaded."""
     protocol_version = 'HTTP/1.1'
-    replies = {}
+    replies, seen, fail, refuse_load = {}, [], False, False
 
     def log_message(self, *args):
         pass
 
-    def do_POST(self):
-        payload = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
-        prompt = payload['messages'][-1]['content']
-        answer = next((reply for signature, reply in self.replies.items() if signature in prompt), 'no code')
-        events = [{'choices': [{'delta': {'content': answer}}]},
-                  {'choices': [{'delta': {}, 'finish_reason': 'stop'}], 'usage': {'prompt_tokens': 120, 'completion_tokens': 40}}]
-        body = (''.join('data: ' + json.dumps(event) + '\n\n' for event in events) + 'data: [DONE]\n\n').encode()
-        self.send_response(200)
-        self.send_header('Content-Type', 'text/event-stream')
+    def reply(self, status, body, kind):
+        self.send_response(status)
+        self.send_header('Content-Type', kind)
+        self.send_header('Content-Length', str(len(body)))
         self.send_header('Connection', 'close')
         self.end_headers()
         self.wfile.write(body)
         self.close_connection = True
+
+    def do_POST(self):
+        payload = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+        ollama = self.path == '/api/chat'
+        load = ollama and not payload['messages']
+        self.seen.append('load' if load else 'chat')
+        if self.fail or (load and self.refuse_load):
+            return self.reply(500, b'{"error": "model requires more system memory than is available"}', 'application/json')
+        if load:
+            return self.reply(200, json.dumps({'model': payload['model'], 'done': True, 'done_reason': 'load'}).encode(), 'application/json')
+        prompt = payload['messages'][-1]['content']
+        answer = next((reply for signature, reply in self.replies.items() if signature in prompt), 'no code')
+        if ollama:
+            events = [{'message': {'role': 'assistant', 'content': answer}, 'done': False},
+                      {'message': {'role': 'assistant', 'content': ''}, 'done': True, 'done_reason': 'stop', 'prompt_eval_count': 120, 'eval_count': 40}]
+            return self.reply(200, ''.join(json.dumps(event) + '\n' for event in events).encode(), 'application/x-ndjson')
+        events = [{'choices': [{'delta': {'content': answer}}]},
+                  {'choices': [{'delta': {}, 'finish_reason': 'stop'}], 'usage': {'prompt_tokens': 120, 'completion_tokens': 40}}]
+        self.reply(200, (''.join('data: ' + json.dumps(event) + '\n\n' for event in events) + 'data: [DONE]\n\n').encode(), 'text/event-stream')
 
 
 class GenerateTests(unittest.TestCase):
@@ -745,7 +899,7 @@ class GenerateTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.dir = Path(self.tmp.name)
-        self.handler = type('PerTestModel', (Model,), {'replies': {
+        self.handler = type('PerTestModel', (Model,), {'seen': [], 'replies': {
             f'def {task["entry_point"]}(': fixture_response(task) for task in load_suite(SUITE)['tasks']}})
         self.server = ThreadingHTTPServer(('127.0.0.1', 0), self.handler)
         thread = threading.Thread(target=self.server.serve_forever, daemon=True)
@@ -831,6 +985,30 @@ class GenerateTests(unittest.TestCase):
         self.assertEqual(metadata['experiment_settings']['placement']['tier'], 'small')
         self.assertEqual(metadata['config']['backend_pid'], 4242)
         self.assertNotIn('launch', metadata['config'])
+        self.assertGreaterEqual(len(read_json(self.out / 'placement/telemetry.json')), 3)      # the samples the record is computed from
+        self.assertTrue({'disk_read_load_gib', 'disk_read_run_gib', 'sampled_swap_activity'} <= set(placement))
+        self.assertEqual(self.handler.seen, ['chat'] * 6)
+
+    def test_a_server_that_answers_no_request_gets_no_placement_verdict(self):
+        self.handler.fail = True
+        result = self.run_case(self.case('xlarge', 40), used=(1000.0, 21000.0), log=LOG_SPLIT)
+        self.assertEqual((result['status'], result['reason'], result['placement']['verdict'], result['placement']['conforms']),
+                         ('failed', 'no_served_requests', 'load_failed', False))      # ready, and then nothing: there is no run to place
+        self.assertEqual(({row['status'] for row in self.rows()}, len(self.rows())), ({'error'}, 6))      # the failed requests are kept
+
+    def test_ollama_loads_the_model_before_the_first_request(self):
+        case = self.case('2xlarge', 100, identity={'harness': 'ollama', 'model': 'fixture-coder'})
+        case['config'].update(platform='ollama', protocol='ollama', endpoint=f'http://127.0.0.1:{self.server.server_port}/api/chat')
+        result = self.run_case(case, used=(1000.0, 21000.0), log='')
+        self.assertEqual((result['status'], result['placement']['lane']), ('succeeded', 'disk'))
+        self.assertEqual((self.handler.seen[:2], self.handler.seen.count('load'), len(self.rows())), (['load', 'chat'], 1, 6))
+        self.assertTrue(all(row['status'] == 'ok' and row['completion_tokens'] == 40 for row in self.rows()))
+        shutil.rmtree(self.out)
+        self.handler.refuse_load = True      # Ollama loads on request: a refusal is a load failure, found before the suite runs
+        refused = self.run_case(case, used=(1000.0, 21000.0), log='')
+        self.assertEqual((refused['status'], refused['reason'], refused['placement']['verdict'], refused['placement']['error_type']),
+                         ('failed', 'model_load_failed', 'load_failed', 'ModelLoadRefused'))
+        self.assertEqual((self.rows(), self.events), ([], ['backend start', 'backend stop']))
 
     def test_a_graded_run_tests_the_programs_after_the_backend_stopped(self):
         from llm_eval.experiments.code_generation.metrics import report_supplement
@@ -966,7 +1144,9 @@ class GenerateTests(unittest.TestCase):
                     plugin.validate(dict(grade, **change), ROOT, 'grade')
         self.assertEqual(plugin.setup_platforms(self.case(), 'generate'), ['llama.cpp'])
         self.assertEqual((plugin.setup_platforms(fixture, 'fixture'), plugin.setup_platforms(grade, 'grade')), ([], []))
-        self.assertEqual((plugin.host_requirements({}, 'generate'), plugin.host_requirements({}, 'grade')), ({'gpu': True}, {'gpu': False}))
+        self.assertEqual((plugin.host_requirements({}, 'generate'), plugin.host_requirements({}, 'grade')),
+                         ({'gpu': True, 'docker': False}, {'gpu': False, 'docker': True}))
+        self.assertEqual(plugin.host_requirements({'grade': {}}, 'fixture'), {'gpu': False, 'docker': True})      # grading needs Docker
         self.assertEqual(len(plugin.input_files(fixture, ROOT, 'fixture')), 13)      # the suite, six test files, six solutions
 
 
@@ -985,6 +1165,22 @@ class CampaignTests(unittest.TestCase):
                          '5/6 tasks pass hidden tests, static checks 6/6, tier xlarge (offloaded_resident)')
         self.assertEqual(describe('code-generation', {'graded_tasks': 0, 'distinct_tasks': 6, 'static_pass_tasks': 4}),
                          'hidden tests not run, static checks 4/6, tier n/a (placement not recorded)')
+
+    def test_readiness_asks_for_docker_when_a_job_grades(self):
+        from llm_eval import readiness
+        job = {'hardware_config_id': 'a', 'hardware': {'os_id': 'ubuntu-26.04-native', 'hardware_profile': 'msi-raider-18-hx-ai'},
+               'target': {'transport': 'local'}, 'experiment_id': 'code-generation', 'mode': 'fixture',
+               'parameters': {'synthetic': True, 'grade': {}}}
+        arguments = readiness.parser().parse_args(['--campaign', 'c.json'])
+        with patch('llm_eval.orchestration.planner.compile_campaign', return_value={'jobs': [job]}):
+            graded = readiness.select(arguments, ROOT)
+            job['parameters'] = {'synthetic': True}
+            plain = readiness.select(arguments, ROOT)
+        self.assertEqual((graded['needs_docker'], graded['needs_gpu'], plain['needs_docker']), (True, False, False))
+        self.assertTrue({'docker-cli', 'docker-daemon'} <= {check.id for check in readiness.build_checks(ROOT, graded)})
+        self.assertFalse({'docker-cli', 'docker-daemon'} & {check.id for check in readiness.build_checks(ROOT, plain)})
+        smoke = readiness.select(readiness.parser().parse_args(['--campaign', str(ROOT / 'campaigns/code-generation-smoke.json')]), ROOT)
+        self.assertFalse(smoke['needs_docker'])      # the fixture campaign grades nothing
 
     def test_fixture_scheduler_report_and_redaction(self):
         from llm_eval.orchestration.planner import compile_campaign
@@ -1132,8 +1328,7 @@ class DocumentTests(unittest.TestCase):
         self.assertEqual(tiers.boundaries(dict(BOUNDS, ram_budget_gib=46))['xlarge'][1], 68)
         for text in ('up to 6 GiB', 'up to 12 GiB', 'up to 18.7 GiB', 'above 24 GiB', 'up to 74 GiB (68 under WSL2)', 'above 74 GiB'):
             self.assertIn(text, source)      # the sizes the Raider profile gives the tier rule
-        for verdict in ('in_vram', 'not_in_vram', 'offloaded_resident', 'offloaded_paging', 'offloaded_unknown', 'disk_streamed',
-                        'disk_unobserved', 'load_failed'):
+        for verdict in tiers.VERDICTS:      # every verdict a record can carry is named in the diagram
             self.assertIn(verdict, source)
         self.assertTrue(self.DIAGRAM.with_suffix('.png').read_bytes().startswith(b'\x89PNG\r\n\x1a\n'))
         if importlib.util.find_spec('matplotlib') is None:
@@ -1165,8 +1360,12 @@ class DocumentTests(unittest.TestCase):
                     'docs/MODEL_CANDIDATES.md': ('## Code generation\n',),
                     'docs/PLATFORMS.md': ('## Code generation tiers\n',),
                     'docs/SECURITY.md': ('## Code generation grading\n',),
+                    'docs/READINESS.md': ('| Code generation grading | Docker CLI and daemon access',),
+                    'docs/WORKFLOWS.md': ('`containers/livebench` and `containers/code-generation`',),
+                    '.github/dependabot.yml': ('    directory: /containers/code-generation\n',),
                     '.github/workflows/experiment-smoke.yml': ('          - code-generation\n',),
-                    'experiments/code-generation/README.md': ('(../../diagrams/code-generation-tiers.png)', '## The grading lane\n'),
+                    'experiments/code-generation/README.md': ('(../../diagrams/code-generation-tiers.png)', '## The grading lane\n',
+                                                              '**Five of the eleven harnesses of the catalog are measured.**'),
                     'configs/examples/code-generation/README.md': ('scripts/code_generation_cases.py --out',)}
         for name, texts in expected.items():
             content = (ROOT / name).read_text(encoding='utf-8')

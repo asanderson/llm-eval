@@ -7,6 +7,7 @@ counts whose every field has the expected form."""
 import csv
 import io
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -17,7 +18,9 @@ import uuid
 
 from llm_eval.common import digest, read_json, sha256_file, write_json
 from llm_eval.core.contracts import fields, integer
+from . import placement as tiers
 from .checks import extract_code
+from .metrics import planned_tasks
 from .workload import LANGUAGES
 
 IMAGE = 'llm-eval-code-grader'
@@ -27,6 +30,7 @@ LIMITS = ('--network', 'none', '--read-only', '--cap-drop', 'ALL', '--security-o
 GRADER_USER = '10001:10001'      # the image's unprivileged user, used when the harness itself runs as root
 OUTPUT_LIMIT = 2 ** 20           # bytes of container output the harness reads; the result line is a few hundred
 KILLED = 137                     # the exit status of a container whose process was killed, as it is at the memory limit
+STARTED = '{"started": true}'    # the line the container's script writes before it loads the program
 RESULT_KEYS = {'total', 'passed', 'failures', 'load_error'}
 NAME = r'[A-Za-z_][A-Za-z0-9_]{0,63}'
 FAILURE = re.compile('wrong_result|no_exception|timeout|exception:' + NAME)
@@ -89,6 +93,17 @@ def run_capped(argv, timeout, limit=OUTPUT_LIMIT):
     return status, b''.join(chunks).decode('utf-8', errors='replace')
 
 
+def lifetime_s(per_call_timeout_s, calls):
+    """The seconds one container may live: every call and the load at their limit, and a minute to start."""
+    return per_call_timeout_s * (calls + 1) + 60
+
+
+def started(text):
+    """Whether the container's script wrote its start line. From then on only the program can end the script without
+    a result, so a container that started and returned none failed through its program, not through the lane."""
+    return next((line.strip() for line in text.split('\n') if line.strip()), '') == STARTED
+
+
 def parse_result(text, calls):
     """The counts of the container's last line, or None unless the line is exactly the object the script writes for
     this number of calls. Failure kinds and error names are checked too: they come from inside the container, a
@@ -120,18 +135,21 @@ def parse_result(text, calls):
 def docker_runner(image_ref, invoke=run_capped, cleanup=subprocess.run):
     """A runner that grades one program in a fresh container. Each call of the program has its own time limit inside
     the container; the whole container has a wall-clock limit, after which it is removed and the program counts as hung.
-    A container that was killed, as at the memory limit, counts against the program; any other missing result does not.
+    The kernel enforces the same number of seconds as processor time, so a busy program ends even when the harness is
+    gone. A container that was killed, or whose script started the program and then returned no result, counts against
+    the program; a container that never started the program does not: that is a fault of the lane.
     The container is removed by name whenever the run does not end by itself, also when the job is interrupted."""
     uid = os.getuid() if hasattr(os, 'getuid') else None
     user = f'{uid}:{os.getgid()}' if uid else GRADER_USER      # never root inside the container
 
     def run(solution_path, tests_path, entry_point, per_call_timeout_s, calls):
         name = 'llm-eval-grade-' + uuid.uuid4().hex
-        argv = ['docker', 'run', '--rm', '--name', name, *LIMITS, '--user', user,
+        budget = lifetime_s(per_call_timeout_s, calls)
+        argv = ['docker', 'run', '--rm', '--name', name, *LIMITS, '--ulimit', f'cpu={budget}:{budget}', '--user', user,
                 '--mount', mount(solution_path, '/work/solution.py'), '--mount', mount(tests_path, '/work/tests.json'),
                 image_ref, '/work/solution.py', '/work/tests.json', entry_point, str(per_call_timeout_s)]
         try:
-            status, text = invoke(argv, per_call_timeout_s * (calls + 1) + 60)
+            status, text = invoke(argv, budget)
         except BaseException as exc:
             try:
                 cleanup(['docker', 'rm', '-f', name], capture_output=True, text=True, check=False, timeout=60)
@@ -142,7 +160,7 @@ def docker_runner(image_ref, invoke=run_capped, cleanup=subprocess.run):
             raise
         data = parse_result(text, calls)
         if data is None:
-            return {'kind': 'crashed' if status == KILLED else 'no_result', 'exit_code': status}
+            return {'kind': 'crashed' if status == KILLED or started(text) else 'no_result', 'exit_code': status}
         return {'kind': 'result', **data}
     return run
 
@@ -201,7 +219,7 @@ def read_rows(path):
 def _summary(block, image_ref, graded):
     measured = [row for row in graded if not row.get('warmup')]
     return {'image': block['image'], 'image_id': image_ref, 'per_call_timeout_s': block['timeout_s'],
-            'container_limits': list(LIMITS), 'graded_rows': sum(row['grade_status'] != 'not_run' for row in measured),
+            'container_limits': [*LIMITS, '--ulimit', 'cpu=per_call_timeout_s*(calls+1)+60'], 'graded_rows': sum(row['grade_status'] != 'not_run' for row in measured),
             'not_run_rows': sum(row['grade_status'] == 'not_run' for row in measured),
             'grader_errors': sum(row['grade_status'] == 'grader_error' for row in measured)}
 
@@ -219,6 +237,20 @@ def grade_in_place(output, suite, block, image_ref, runner):
     return summary
 
 
+def _graded_facts(job, source, result):
+    """What the new attempt states about the graded one. The attempt directory is an input, and these values reach a
+    published table, so each is taken only in the form this plugin writes it; anything else is left out."""
+    placement = result.get('placement') if isinstance(result.get('placement'), dict) else {}
+    parameters = job.get('parameters') if isinstance(job.get('parameters'), dict) else {}
+    declared = parameters.get('placement') if isinstance(parameters.get('placement'), dict) else {}
+    tier = next((value for value in (placement.get('tier'), declared.get('tier')) if isinstance(value, str) and value in tiers.TIERS), None)
+    verdict, weight, measurement = placement.get('verdict'), placement.get('weight_gib'), source.get('measurement_sha256')
+    return {'tier': tier, 'lane': tiers.LANES.get(tier),
+            'placement_verdict': verdict if isinstance(verdict, str) and verdict in tiers.VERDICTS else None,
+            'weight_gib': weight if type(weight) in (int, float) and math.isfinite(weight) and weight >= 0 else None,
+            'graded_measurement_sha256': measurement if isinstance(measurement, str) and re.fullmatch('[0-9a-f]{64}', measurement) else None}
+
+
 def grade_attempt(case, suite, output, block, image_ref, runner):
     """Late grading: write a new attempt that holds the rows of a completed generate attempt with their test results.
     The new attempt is reported under the identity of its case, so that identity must be the graded attempt's own."""
@@ -228,32 +260,36 @@ def grade_attempt(case, suite, output, block, image_ref, runner):
     if not manifest.is_file():
         raise ValueError('output_manifest does not exist: name the requests.jsonl of a completed attempt')
     job = read_json(manifest.parent / 'job.json')
-    if job.get('experiment_id') != 'code-generation' or job.get('mode') != 'generate':
+    if not isinstance(job, dict) or job.get('experiment_id') != 'code-generation' or job.get('mode') != 'generate':
         raise ValueError('output_manifest must belong to a code-generation generate attempt; a fixture is graded by its own grade block')
+    if not isinstance(job.get('job_id'), str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,199}', job['job_id']):
+        raise ValueError('The job.json beside output_manifest holds no usable job_id')
     source = read_json(manifest.parent / 'metadata.json')
+    if not isinstance(source, dict):
+        raise ValueError('The metadata.json beside output_manifest must be an object')
     if source.get('suite_sha256') != sha256_file(case['suite']):
         raise ValueError('The attempt was generated from another suite than the one this grade case names')
     if source.get('identity') != case['identity'] or source.get('synthetic'):
         raise ValueError('identity must be that of the graded attempt: ' + json.dumps(source.get('identity'), sort_keys=True))
     result = read_json(manifest.parent / 'result.json') if (manifest.parent / 'result.json').is_file() else {}
     rows = read_rows(manifest)
+    known = [task['id'] for task in suite['tasks']]
+    if any(not isinstance(row, dict) or row.get('task_id') not in known for row in rows):
+        raise ValueError('The attempt holds rows that are not requests of this suite')
     if not any(isinstance(row.get('output'), str) for row in rows):
         raise ValueError('The attempt holds no saved outputs: generate with save_outputs=true')
     graded = [{key: value for key, value in row.items() if key != 'output'}
               for row in grade_rows(rows, suite, runner, block['timeout_s'], output)]
     write_rows(output / 'requests.jsonl', graded)
-    placement = result.get('placement') if isinstance(result.get('placement'), dict) else {}
     summary = _summary(block, image_ref, graded)
     write_json(output / 'metadata.json', {
-        'experiment_id': 'code-generation', 'benchmark': source.get('benchmark'), 'synthetic': False,
+        'experiment_id': 'code-generation', 'benchmark': suite['id'], 'synthetic': False,
         'identity': case['identity'],
         'experiment_settings': {
-            'graded_job_id': job.get('job_id'), 'graded_attempt_id': manifest.parent.name,
-            'graded_requests_sha256': sha256_file(manifest), 'graded_measurement_sha256': source.get('measurement_sha256'),
-            'tier': placement.get('tier') or job.get('parameters', {}).get('placement', {}).get('tier'),
-            'lane': placement.get('lane'), 'placement_verdict': placement.get('verdict'), 'weight_gib': placement.get('weight_gib')},
+            'graded_job_id': job['job_id'], 'graded_attempt_id': manifest.parent.name,
+            'graded_requests_sha256': sha256_file(manifest), **_graded_facts(job, source, result if isinstance(result, dict) else {})},
         'suite_sha256': source.get('suite_sha256'), 'distinct_tasks': len(suite['tasks']),
-        'planned_tasks': source.get('planned_tasks', []), 'grading': summary,
+        'planned_tasks': planned_tasks(suite), 'grading': summary,
         'provenance_kind': 'hidden tests run in an isolated container against the saved outputs of the graded attempt'})
     write_json(output / 'telemetry.json', [])
     return {'status': 'failed' if summary['grader_errors'] else 'succeeded', 'grading': summary, 'synthetic': False}

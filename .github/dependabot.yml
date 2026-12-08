@@ -36,3 +36,11 @@ updates:
       cronjob: "17 6 * * *"
     commit-message:
       prefix: "containers"
+
+  - package-ecosystem: docker   # python base image of the code generation grading container
+    directory: /containers/code-generation
+    schedule:
+      interval: cron
+      cronjob: "17 6 * * *"
+    commit-message:
+      prefix: "containers"

@@ -185,11 +185,12 @@ def select(args, root):
     identifier(hardware)
     from .experiments import get_experiment
 
-    def gpu(job):      # a plugin's explicit host requirement decides; every other non-synthetic job counts as before
-        need = getattr(get_experiment(job['experiment_id']), 'host_requirements', None)
-        return need(job['parameters'], job['mode']).get('gpu', True) if need else True
+    def need(job, key, default):      # a plugin's explicit host requirement decides; without one the default holds, as before
+        hook = getattr(get_experiment(job['experiment_id']), 'host_requirements', None)
+        return hook(job['parameters'], job['mode']).get(key, default) if hook else default
     return {'os_id': chosen_os, 'hardware_profile': hardware, 'runtimes': runtimes, 'target': target,
-            'needs_gpu': bool(runtimes) or any(not j['parameters'].get('synthetic') and gpu(j) for j in jobs)}
+            'needs_gpu': bool(runtimes) or any(not j['parameters'].get('synthetic') and need(j, 'gpu', True) for j in jobs),
+            'needs_docker': any(need(j, 'docker', False) for j in jobs)}      # a job that runs containers, as code generation does to grade
 
 
 def gpu_probe(hardware):
@@ -379,9 +380,9 @@ def build_checks(root, selection):
         add('numa-build', 'NUMA libraries and native extension compiler', lambda p=tuple(packages): package_probe(p),
             apt_commands(packages), ('os', 'architecture', 'package-manager'))
     livebench = any(selection['runtimes'].values())
-    if livebench:
+    if livebench or selection.get('needs_docker'):
         commands = winget_commands('Docker.DockerDesktop') if windows else apt_commands(['docker.io']) if 'wsl2' not in os_id else []
-        add('docker-cli', 'Docker CLI for LiveBench grading', lambda: probe_command(['docker', '--version']), commands,
+        add('docker-cli', 'Docker CLI for grading containers', lambda: probe_command(['docker', '--version']), commands,
             ('os', 'architecture', 'package-manager'), 'For WSL enable Docker Desktop integration for this distribution.')
         add('docker-daemon', 'Accessible Docker daemon', lambda: probe_command(['docker', 'info', '--format', '{{.ServerVersion}}']),
             remedy='Start Docker Desktop/Engine and configure access, then rerun; readiness does not change group privileges.')

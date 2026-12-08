@@ -32,7 +32,9 @@ def case(matrix, harness, model, case_id, suite, models_dir, locks_dir, pins):
     field = 'gpu_offload' if harness['platform'] == 'lmstudio' else 'gpu_layers'
     value = ('max' if field == 'gpu_offload' else 999) if tier in IN_VRAM else pinned.get(field, settings[field])
     threads = matrix['threads']
-    where = 'every layer requested on the GPU' if tier in IN_VRAM else 'weights split between the GPU and host memory'
+    where = ('every layer requested on the GPU' if tier in IN_VRAM else
+             'weights split between the GPU and host memory' if tier == 'xlarge' else
+             'part of the weights on the GPU, the rest larger than host memory and read from the drive')
     artifact = model.get('artifact', label(model))
     config = {
         'platform': harness['platform'], 'protocol': harness['protocol'], 'endpoint': harness['endpoint'],

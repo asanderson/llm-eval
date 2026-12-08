@@ -4,6 +4,8 @@ Measure whether a local model writes a working function, at five model sizes of 
 
 The plugin has three modes. `fixture` replays the suite's reference solutions through the scheduler and the report on any host. `generate` measures a model through llama.cpp, ik_llama.cpp, KoboldCpp, LM Studio or Ollama. `grade` tests the saved programs of an earlier attempt, for a host that had no container runtime when it generated them.
 
+**Five of the eleven harnesses of the catalog are measured.** A tier is a statement about one locked GGUF file, so this version measures the harnesses that load such a file. A case for vLLM, SGLang, KTransformers, Accelerate, AirLLM or Strata is refused when it is planned: they load safetensors or converted artifacts, or they speak the worker protocol, and the request loop of this experiment speaks the Ollama and OpenAI protocols. Whether to add them is an open decision of the [plan](../../docs/superpowers/plans/2026-12-07-code-generation.md#open-decisions); AirLLM, which streams layers from the drive, is the first candidate for the disk lane.
+
 **The fixture case measures no model.** Its replies are the reference solutions of the suite. Its scores show that the software checks, schedules and reports; they say nothing about a model, a GPU or a server. The original suite is a small contract check, not a representative or held-out benchmark.
 
 ![Code generation tiers: a locked artifact and the hardware profile decide one of five tiers; small, medium and large run in the control lane with every layer on the GPU, xlarge in the offload lane on the GPU and host memory, 2xlarge in the disk lane; every job then runs the frozen suite on a managed server, tests the saved programs in an isolated container and reports one row.](../../diagrams/code-generation-tiers.png)
@@ -20,13 +22,13 @@ The tier of a case follows from the weight bytes in its artifact lock and from t
 | `medium` | above that, up to half of the VRAM (12 GiB) | control | every layer on the GPU | `in_vram` or `not_in_vram` |
 | `large` | above that, up to 85 % of the GPU budget (18.7 GiB) | control | every layer on the GPU | `in_vram` or `not_in_vram` |
 | `xlarge` | above the VRAM (24 GiB), up to the GPU budget plus the host budget (74 GiB; 68 GiB under WSL2) | offload | a stated number of layers, or share, on the GPU and the rest in host memory | `offloaded_resident`, `offloaded_paging` or `offloaded_unknown` |
-| `2xlarge` | above the GPU budget plus the host budget | disk | the same, with weights left on the drive | `disk_streamed` or `disk_unobserved` |
+| `2xlarge` | above the GPU budget plus the host budget | disk | the same, with weights left on the drive | `disk_streamed`, `disk_read_once` or `disk_unobserved` |
 
 - A case states its tier in `placement.tier`. Planning checks the statement against the lock as soon as the lock exists, and refuses a case whose weights belong to another tier. The lanes are those of the [methodology](../../docs/METHODOLOGY.md#questions-and-lanes).
 - Weights between the `large` bound and the VRAM (18.7 to 24 GiB on the Raider) belong to no tier. They fill the GPU without room for the cache and the compute buffers, so a run with them would decide nothing about fit. Choose another quantization.
 - The bounds come from the profile and the OS of the job, so one file can be `xlarge` on native Windows and `2xlarge` under WSL2. Prefer files that keep one tier on every OS you measure.
 - The tier is arithmetic on bytes. The verdict is evidence from the run: [Placement evidence](#placement-evidence).
-- A `2xlarge` file is only certain to be read from the drive during generation when it exceeds the installed memory too (about 88 GiB of VRAM and RAM on the Raider). The report gives the bytes read from disk beside the verdict.
+- A `2xlarge` file is only certain to be read from the drive during generation when it exceeds the installed memory too (about 88 GiB of VRAM and RAM on the Raider). The verdict says which happened. It is `disk_streamed` when, after the server was ready, the system read more bytes from the drive than the weights hold, which one reading of the file cannot do. It is `disk_read_once` when it read fewer: nothing then shows that the run needed the drive.
 
 ## Test data
 
@@ -71,7 +73,7 @@ python scripts/code_generation_cases.py --out configs/local/code-generation --ha
 
 The first command reports whether the checked-in examples are what the matrix generates. The second writes an operator-owned copy for one OS, with every model of the matrix on every harness and the provenance values of a pins file. See the [copy-and-run instructions](../../configs/examples/code-generation/README.md). `plan` accepts explicit `REPLACE_WITH_...` provenance placeholders so the examples can be inspected. Real execution refuses unresolved model revision, artifact hash, template hash, backend version, quantization, placement or served-model placeholders before it starts a server.
 
-A `generate` job starts its own server. It verifies the artifact against its lock, starts the harness that the [platform setup](../../docs/PLATFORMS.md#code-generation-tiers) installed on the locked file with the placement the case states, runs the suite, stops the server and then grades. It talks only to the literal loopback endpoint of its case and downloads nothing.
+A `generate` job starts its own server. It verifies the artifact against its lock, starts the harness that the [platform setup](../../docs/PLATFORMS.md#code-generation-tiers) installed on the locked file with the placement the case states, runs the suite, stops the server and then grades. Ollama loads a model on its first request, so the job first asks it to load the model, within `placement.load_timeout_s`; the other harnesses load the model before they report ready. On every harness the load is therefore no part of a measured request. The job talks only to the literal loopback endpoint of its case and downloads nothing.
 
 ## Case settings
 
@@ -93,7 +95,7 @@ A `generate` job starts its own server. It verifies the artifact against its loc
 
 ## Reply contract and static checks
 
-The prompt asks for exactly one fenced code block tagged `python` that holds a complete module with the required function, and nothing else. The first block tagged `python`, `py` or `python3` is the program. A reply without such a block is invalid: it fails the attempt, as an unparsable reply does in the other content experiments, and counts against the model.
+The prompt asks for exactly one fenced code block tagged `python` that holds a complete module with the required function, and nothing else. The first block tagged `python`, `py` or `python3` is the program; when its fence is indented, as inside a list, that indentation is taken off the program, as Markdown does. A reply without such a block is invalid: it fails the attempt, as an unparsable reply does in the other content experiments, and counts against the model.
 
 Each program is parsed, never run, in the job that generated it:
 
@@ -103,7 +105,7 @@ Each program is parsed, never run, in the job that generated it:
 | `parses`, `syntax_error` | The program is valid Python syntax for the interpreter of the harness; the kind of error if not. |
 | `entry_point_defined`, `parameters_match` | A module-level function has the task's name; its positional parameters have the task's names, with no `*args`, `**kwargs` or keyword-only parameter. |
 | `placeholder_body` | The function body is only a docstring, `pass`, `...` or `raise NotImplementedError`. |
-| `forbidden_names` | Imports, calls and attributes the prompt ruled out, such as `import os`, `open()` or `.__class__`. |
+| `forbidden_names` | Imports, calls and names the prompt rules out, such as `import os`, `open()` or `.__class__`. The prompt names every one of them, so a program fails this check only for a rule it was given. |
 | `code_lines`, `within_line_budget` | Non-blank lines of the program, and whether they stay within the task's budget. |
 | `static_pass` | Every check above holds. |
 
@@ -117,19 +119,19 @@ Generated code never runs in the harness process, and never on the host outside 
 docker build -t llm-eval-code-grader containers/code-generation
 ```
 
-A graded job resolves the image to its local ID before it loads the model, so a missing image or a stopped Docker ends the job in seconds. After the server has stopped, each program of a measured repetition that passed the static checks runs in a container of its own: no network, a read-only root, no capabilities, an unprivileged user, one CPU, 1 GiB of memory, 64 processes, no log kept by Docker, and read-only mounts of the program and of its task's tests. The container prints one JSON line of counts. What a program prints is dropped inside the container, the harness reads at most 1 MiB of the container's output, and it accepts the line only when every field has the expected form. A row then carries:
+A graded job resolves the image to its local ID before it loads the model, so a missing image or a stopped Docker ends the job in seconds. The [readiness check](../../docs/READINESS.md) of a campaign that grades asks for the Docker CLI and a reachable daemon; it does not look for the image. After the server has stopped, each program of a measured repetition that passed the static checks runs in a container of its own: no network, a read-only root, no capabilities, an unprivileged user, one CPU, 1 GiB of memory, 64 processes, a limit of processor seconds equal to its wall-clock limit, no log kept by Docker, and read-only mounts of the program and of its task's tests. The script in the container writes a start line before it loads the program and one JSON line of counts at the end. What a program prints is dropped inside the container, the harness reads at most 1 MiB of the container's output, and it accepts the line only when every field has the expected form. A row then carries:
 
 | `grade_status` | Meaning |
 |---|---|
 | `passed` | Every hidden call returned the expected value or raised the expected exception. |
 | `failed` | At least one call did not; `tests_passed` and `test_failures` say which. |
 | `load_error` | The module could not be loaded, or does not define the function. |
-| `timeout` | The container exceeded its wall-clock limit and was removed. A single call that exceeds `grade.timeout_s` counts as a failed call, not as this: the limit interrupts a call again every second, so only a program that catches every exception, the limit's own included, runs to the wall-clock limit. |
-| `crashed` | The container was killed before it printed a result, as it is when a program exhausts the memory limit. |
+| `timeout` | The container exceeded its wall-clock limit and was removed. A single call that exceeds `grade.timeout_s` normally counts as a failed call, not as this: the limit interrupts a call again every second. Two kinds of program still run to the wall-clock limit and lose the calls they would have passed: one that catches every exception, the limit's own included, and one that spends the time inside a single built-in operation such as `sum(range(10 ** 12))`, which the interpreter does not interrupt. |
+| `crashed` | The container was killed, or its script started the program and then ended without a result, as it does when a program ends the process or breaks the interpreter. A program that fills memory normally fails its calls with `MemoryError` instead: the script keeps a reserve of memory to record that. |
 | `not_run` | The program failed the static checks, or the row holds no valid reply. Its tests count as not passed. |
-| `grader_error` | The container gave no result, or the saved reply is not the program that was checked. This fails the job, not the model. |
+| `grader_error` | The container never started the program (its output has no start line: Docker or the image failed), or the saved reply is not the program that was checked. This fails the job, not the model. |
 
-To grade later, copy [`cases/grade.example.json`](cases/grade.example.json) next to a local campaign, set `output_manifest` to the `requests.jsonl` of the finished `generate` attempt and the identity to that of the graded case, and run a campaign with mode `grade` on any host with Docker. The grade job refuses an identity other than the graded attempt's, so that no result appears under another model's name. It writes a new attempt; it never changes the attempt it grades. Its rows repeat the generation timings, so one row reads as a full result. [Security notes](../../docs/SECURITY.md#code-generation-grading).
+To grade later, copy [`cases/grade.example.json`](cases/grade.example.json) next to a local campaign, set `output_manifest` to the `requests.jsonl` of the finished `generate` attempt and the identity to that of the graded case, and run a campaign with mode `grade`. The job needs Docker, but no GPU and no model. It is a campaign job like any other: it runs on one of the three measured environments under a hardware configuration of that OS, with the telemetry extra installed, a clean checkout, and AC power where the profile asks for it. The grade job refuses an identity other than the graded attempt's, so that no result appears under another model's name, and rows of tasks that are not in the suite. From the graded attempt it takes the tier and the verdict only in the forms this plugin writes, and it takes the list of tasks from the suite. It writes a new attempt; it never changes the attempt it grades. Its rows repeat the generation timings, so one row reads as a full result. [Security notes](../../docs/SECURITY.md#code-generation-grading).
 
 ## Placement evidence
 
@@ -138,18 +140,18 @@ Every `generate` job returns a placement record with its result:
 - the weight bytes and file count of the lock, the tier and its bounds on this profile;
 - the GPU memory in use before the server started, the highest sampled value while it ran, their difference, and whether the peak stayed within the VRAM minus the profile's reserve;
 - what the backend logged about the load (layers on the GPU, model and cache buffers), and for Ollama what `/api/ps` reports;
-- whether the host paged, with the same rules as model offloading: swap counters on Linux, an operator attestation on Windows, the guest's view under WSL2;
-- the bytes the system read from disk during the run.
+- whether memory was paged, by the rules of model offloading: the swap counters on native Linux, and an operator attestation on native Windows. Under WSL2 the swap counters of the guest can show paging, and only an attestation of the Windows host can rule it out; the record keeps the guest's reading (`sampled_swap_activity`) and the attested peak of the Windows host;
+- the bytes the system read from the drive, for the load (until the server was ready) and for the run (from then to the end of the last request).
 
-In VRAM, the verdict is the [hardware fit](../hardware-fit/README.md) rule: the peak stayed within capacity, the backend reported no layer or cache on the CPU, and GPU memory rose by at least 80 % of the weight bytes. A run that fails it has `not_in_vram` with the reason, and the job fails; its measurements stay in the report under that verdict. As in hardware fit, a job starts no server when the reading before the launch already decides it: without a GPU reading (`gpu_memory_unobserved`), or with weights larger than the free VRAM (`artifact_exceeds_free_vram`). Beyond VRAM, a run cannot be in VRAM, so the verdict says what the host did instead: `offloaded_resident` (no paging seen), `offloaded_paging`, `offloaded_unknown`, `disk_streamed` (bytes were read from disk) or `disk_unobserved`. Any tier fails when the peak crossed the VRAM reserve, because the driver may then have spilled into shared memory. A server that never served the suite gives `load_failed` with the reason the log shows; the tasks stay in the denominators, so a harness that cannot load a tier is a recorded result and not a gap.
+In VRAM, the verdict is the [hardware fit](../hardware-fit/README.md) rule: the peak stayed within capacity, the backend reported no layer or cache on the CPU, and GPU memory rose by at least 80 % of the weight bytes. A run that fails it has `not_in_vram` with the reason, and the job fails; its measurements stay in the report under that verdict. As in hardware fit, a job starts no server when the reading before the launch already decides it: without a GPU reading (`gpu_memory_unobserved`), or with weights larger than the free VRAM (`artifact_exceeds_free_vram`). Beyond VRAM, a run cannot be in VRAM, so the verdict says what the host did instead: `offloaded_resident` (paging ruled out), `offloaded_paging` (paging seen), `offloaded_unknown` (no evidence either way), `disk_streamed` (weights were read from the drive again during the run), `disk_read_once` (they were not) or `disk_unobserved` (no disk counter). Any tier fails when the peak crossed the VRAM reserve, because the driver may then have spilled into shared memory. A server that answered no request gives `load_failed`: it never became ready (`backend_start_failed`), it refused to load the model (`model_load_failed`), or it was ready and then failed every request (`no_served_requests`); a cause that the backend log names replaces these. No tier verdict is given for such a run, whatever its counters show. The tasks stay in the denominators, so a harness that cannot load a tier is a recorded result and not a gap.
 
-The VRAM counter is device-wide and sampled once a second, the disk counter is system-wide, and placement is what the backend logged, not a per-layer measurement.
+The VRAM counter is device-wide and sampled once a second, the disk counter is system-wide and counts a read of the swap file like a read of the model file, and placement is what the backend logged, not a per-layer measurement. The samples behind the record, the load included, are kept in `placement/telemetry.json` of the attempt; `telemetry.json` holds the window of the requests, as in the other experiments.
 
 ## Scores and denominators
 
 `code-generation-summary.json` has one row for each job, from its latest attempt:
 
-- `tier`, `lane`, `placement_verdict`, `weight_gib`, `host_paging`, `disk_read_gib`: the placement record.
+- `tier`, `lane`, `placement_verdict`, `weight_gib`, `host_paging`, `sampled_swap_activity`, `disk_read_gib`, `disk_read_run_gib`: the placement record.
 - `distinct_tasks`, `failed_or_missing_tasks`: the planned tasks, and those whose first measured repetition is missing, failed or invalid.
 - `format_valid_tasks`, `parsed_tasks`, `static_pass_tasks`, `static_pass_rate`, `forbidden_use_tasks`, `code_lines_median`: the static checks.
 - `graded_tasks`, `tests_pass_tasks`, `pass_at_1`: tasks whose program passed every hidden test, over all planned tasks. `null` for a job that was not graded.
