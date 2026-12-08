@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "id": "code-generation-raider-wsl-xlarge",
+  "inventory": "inventory.json",
+  "phases": [
+    {
+      "id": "code",
+      "experiments": [
+        {
+          "id": "code-generation",
+          "version": 1,
+          "mode": "generate",
+          "cases": [
+            "llamacpp-xlarge",
+            "ik-llamacpp-xlarge",
+            "koboldcpp-xlarge",
+            "lmstudio-xlarge",
+            "ollama-xlarge"
+          ],
+          "hardware_configs": [
+            "raider-wsl"
+          ]
+        }
+      ]
+    }
+  ],
+  "execution": {
+    "max_parallel_jobs": 1,
+    "measurement_isolation": "physical-host"
+  },
+  "reporting": {
+    "on_experiment_end": true,
+    "include_outputs": false,
+    "publish": {
+      "mode": "none"
+    }
+  }
+}

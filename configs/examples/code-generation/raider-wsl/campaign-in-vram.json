@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "id": "code-generation-raider-wsl-in-vram",
+  "inventory": "inventory.json",
+  "phases": [
+    {
+      "id": "code",
+      "experiments": [
+        {
+          "id": "code-generation",
+          "version": 1,
+          "mode": "generate",
+          "cases": [
+            "llamacpp-small",
+            "ik-llamacpp-small",
+            "koboldcpp-small",
+            "lmstudio-small",
+            "ollama-small",
+            "llamacpp-medium",
+            "ik-llamacpp-medium",
+            "koboldcpp-medium",
+            "lmstudio-medium",
+            "ollama-medium",
+            "llamacpp-large",
+            "ik-llamacpp-large",
+            "koboldcpp-large",
+            "lmstudio-large",
+            "ollama-large"
+          ],
+          "hardware_configs": [
+            "raider-wsl"
+          ]
+        }
+      ]
+    }
+  ],
+  "execution": {
+    "max_parallel_jobs": 1,
+    "measurement_isolation": "physical-host"
+  },
+  "reporting": {
+    "on_experiment_end": true,
+    "include_outputs": false,
+    "publish": {
+      "mode": "none"
+    }
+  }
+}

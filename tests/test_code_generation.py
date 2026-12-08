@@ -1023,5 +1023,103 @@ class CampaignTests(unittest.TestCase):
             self.assertEqual(len(state['jobs'][job['job_id']]['attempts']), 1)
 
 
+def cases_script():
+    """scripts/code_generation_cases.py as a module: it is a script, not part of the package."""
+    spec = importlib.util.spec_from_file_location('code_generation_cases', ROOT / 'scripts/code_generation_cases.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class ExampleTests(unittest.TestCase):
+    def test_matrix_names_one_primary_model_for_every_tier_and_known_origins(self):
+        from llm_eval.core.contracts import identifier
+        from llm_eval.experiments.code_generation import placement as tiers
+        from llm_eval.reporting.index import origins
+        script = cases_script()
+        matrix = read_json(EXPERIMENT / 'matrix.json')
+        self.assertEqual(tuple(matrix['tiers']), tiers.TIERS)
+        self.assertEqual(sorted(model['tier'] for model in matrix['models'] if model.get('primary')), sorted(tiers.TIERS))
+        labels = [script.label(model) for model in matrix['models']]
+        self.assertEqual(len(labels), len(set(labels)))
+        known = origins(ROOT)
+        for model in matrix['models']:
+            with self.subTest(model=script.label(model)):
+                identifier(script.label(model))
+                self.assertIn(script.label(model), known)      # a model without an origin shows as "not recorded"
+                self.assertIn(model['id'], known)
+        self.assertEqual({harness['platform'] for harness in matrix['harnesses']}, set(tiers.FULL_GPU))
+        ports = [harness['endpoint'].split(':')[2].split('/')[0] for harness in matrix['harnesses']]
+        self.assertEqual(len(ports), len(set(ports)))
+        self.assertNotIn('11434', ports)      # the port of an Ollama the owner may run: a managed server never takes it
+
+    def test_checked_in_examples_are_what_the_matrix_generates(self):
+        script = cases_script()
+        with contextlib.redirect_stdout(None):
+            self.assertEqual(script.main(['--check']), 0)
+        files = script.examples(read_json(EXPERIMENT / 'matrix.json'))
+        self.assertEqual(len(files), 38)      # 25 cases, the manifest, three inventories and nine campaigns
+        aliases = read_json(EXPERIMENT / 'experiment.json')['cases']
+        self.assertEqual(len(aliases), 27)
+        self.assertEqual((aliases['fixture'], aliases['grade']), ('cases/fixture.json', 'cases/grade.example.json'))
+
+    def test_every_os_example_plans_every_tier_on_every_harness(self):
+        from llm_eval.orchestration.planner import compile_campaign
+        expected = {'in-vram': ({'small', 'medium', 'large'}, 15), 'xlarge': ({'xlarge'}, 5), '2xlarge': ({'2xlarge'}, 5)}
+        for hardware in ('raider-windows', 'raider-wsl', 'raider-ubuntu'):
+            for group, (tier_names, count) in expected.items():
+                with self.subTest(hardware=hardware, group=group):
+                    jobs = compile_campaign(ROOT / f'configs/examples/code-generation/{hardware}/campaign-{group}.json', ROOT)['jobs']
+                    self.assertEqual(len(jobs), count)
+                    self.assertTrue(all(job['status'] == 'planned' and job['mode'] == 'generate' and job['hardware_config_id'] == hardware for job in jobs))
+                    self.assertEqual({job['parameters']['placement']['tier'] for job in jobs}, tier_names)
+                    self.assertEqual({job['parameters']['identity']['harness'] for job in jobs},
+                                     {'llama.cpp', 'ik_llama.cpp', 'koboldcpp', 'lmstudio', 'ollama'})
+                    self.assertTrue(all(job['parameters']['save_outputs'] and job['parameters']['grade']['image'] == 'llm-eval-code-grader' for job in jobs))
+                    suite_files = [item for job in jobs[:1] for item in job['input_files'] if Path(item['path']).parent.name in ('tests', 'solutions')]
+                    self.assertEqual(len(suite_files), 12)
+                    self.assertTrue(all(item['sha256'] == sha256_file(item['path']) for item in suite_files))
+
+    def test_example_cases_refuse_to_run_until_their_pins_are_resolved(self):
+        from llm_eval.experiments import code_generation as plugin
+        from llm_eval.orchestration.planner import compile_campaign
+        jobs = compile_campaign(ROOT / 'configs/examples/code-generation/raider-windows/campaign-in-vram.json', ROOT)['jobs']
+        for job in jobs[:5]:
+            with self.subTest(case=job['case_id']), tempfile.TemporaryDirectory() as directory:
+                with patch('llm_eval.launch.managed_backend', side_effect=AssertionError('an unresolved example starts no backend')):
+                    with self.assertRaisesRegex(ValueError, 'placeholders'):
+                        plugin.execute(job, Path(directory) / 'attempt', ROOT)
+                self.assertEqual(list(Path(directory).iterdir()), [])
+
+    def test_operator_copy_holds_every_model_with_the_pinned_values(self):
+        from llm_eval.orchestration.planner import compile_campaign
+        script = cases_script()
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory) / 'copy'
+            pins = Path(directory) / 'pins.json'
+            write_json(pins, {'models_dir': directory + '/models', 'locks_dir': directory + '/locks',
+                              'models': {'laguna-xs21-q8_0': {'model_revision': 'a' * 40, 'model_sha256': 'b' * 64, 'template_sha256': 'c' * 64,
+                                                               'model_file': 'Laguna-XS-2.1-Q8_0.gguf', 'gpu_layers': 31}},
+                              'harnesses': {'llamacpp': {'backend_version': 'b7000'}}})
+            with contextlib.redirect_stdout(None):
+                self.assertEqual(script.main(['--out', str(out), '--hardware-config', 'raider-wsl', '--pins', str(pins)]), 0)
+            self.assertEqual(len(list(out.glob('*.json'))), 89)      # 17 models on five harnesses, three campaigns, one inventory
+            case = read_json(out / 'llamacpp-xlarge-laguna-xs21-q8_0.json')['parameters']
+            self.assertEqual((case['config']['model_revision'], case['config']['backend_version'], case['placement']['launch']),
+                             ('a' * 40, 'b7000', {'model_file': 'Laguna-XS-2.1-Q8_0.gguf', 'threads': 16, 'gpu_layers': 31}))
+            self.assertEqual(case['placement']['artifact_root'], directory + '/models/laguna-xs21')      # the catalog's artifact directory
+            self.assertEqual(Path(case['suite']), SUITE)
+            self.assertNotIn('request_options', case['config'])
+            self.assertEqual(read_json(out / 'ollama-medium-gpt-oss-20b-mxfp4.json')['parameters']['config']['request_options'], {'think': 'low'})
+            self.assertEqual(read_json(out / 'ollama-small-rnj1-8b-q4_k_m.json')['parameters']['config']['request_options'], {'think': False})
+            disk = read_json(out / 'lmstudio-2xlarge-laguna-s21-q8_0.json')['parameters']
+            self.assertEqual((disk['placement']['launch']['gpu_offload'], disk['placement']['load_timeout_s'], disk['repeats'], disk['warmups']),
+                             (0.15, 7200, 1, 0))
+            jobs = {group: compile_campaign(out / f'campaign-{group}.json', ROOT)['jobs'] for group in ('in-vram', 'xlarge', '2xlarge')}
+            self.assertEqual({group: len(found) for group, found in jobs.items()}, {'in-vram': 50, 'xlarge': 20, '2xlarge': 15})
+            self.assertTrue(all(job['status'] == 'planned' and job['hardware']['os_id'] == 'windows-11-wsl2-ubuntu-26.04'
+                                for found in jobs.values() for job in found))
+
+
 if __name__ == '__main__':
     unittest.main()

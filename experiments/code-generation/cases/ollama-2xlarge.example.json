@@ -1,0 +1,50 @@
+{
+  "id": "ollama-2xlarge",
+  "parameters": {
+    "suite": "../workloads/original-v1.json",
+    "repeats": 1,
+    "warmups": 0,
+    "seed": 7,
+    "temperature": 0,
+    "max_output_tokens": 1024,
+    "save_outputs": true,
+    "synthetic": false,
+    "identity": {
+      "harness": "ollama",
+      "model": "laguna-s21-q8_0"
+    },
+    "config": {
+      "platform": "ollama",
+      "protocol": "ollama",
+      "endpoint": "http://127.0.0.1:11435/api/chat",
+      "model_id": "laguna-s21",
+      "served_model": "laguna-s21-q8_0",
+      "model_revision": "REPLACE_WITH_EXACT_MODEL_REVISION",
+      "model_sha256": "REPLACE_WITH_LOCKED_WEIGHT_SHA256",
+      "template_sha256": "REPLACE_WITH_ACTUAL_CHAT_TEMPLATE_SHA256",
+      "backend_version": "REPLACE_WITH_EXACT_BACKEND_VERSION",
+      "quantization": "Q8_0",
+      "context_tokens": 4096,
+      "timeout_s": 43200,
+      "placement_notes": "Managed launch, weights split between the GPU and host memory: gpu_layers 10, 16 threads, context 4096 tokens",
+      "request_options": {
+        "think": false
+      }
+    },
+    "placement": {
+      "tier": "2xlarge",
+      "artifact_root": "../../../models/laguna-s21-q8_0",
+      "artifact_lock": "../../../artifacts/laguna-s21-q8_0.lock.json",
+      "launch": {
+        "model_file": "REPLACE_WITH_WEIGHT_FILE_NAME.gguf",
+        "threads": 16,
+        "gpu_layers": 10
+      },
+      "load_timeout_s": 7200
+    },
+    "grade": {
+      "image": "llm-eval-code-grader",
+      "timeout_s": 10
+    }
+  }
+}
