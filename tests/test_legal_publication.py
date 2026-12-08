@@ -794,6 +794,24 @@ class ProjectionTests(Base):
         self.assertEqual(found[0], found[1])
         self.assertIn('publication.json', found[0])
 
+    def test_an_arm_that_reads_gigabytes_from_disk_still_projects(self):
+        """`disk_read_bytes` is the system-wide read counter over a whole arm: a long arm on a busy host reads more than
+        10**9 bytes (a 3-hour arm read 4.09 GB), which must not reject the report the way an implausible row count would."""
+        directory = self.smoke(self.copy(), 'disk')
+        attempt = self.attempt(directory)
+        metadata = read_json(attempt / 'metadata.json')
+        arm = {'memory_scope': 'host', 'system_used_gib_peak': 30.5, 'swap_used_gib_peak': 0.1, 'gpu_used_mib_peak': 17000.0,
+               'gpu_power_w_peak': 300.0, 'gpu_temperature_c_peak': 70.0, 'disk_read_bytes': 4_091_332_608, 'samples': 5302}
+        arms = {json.loads(line)['arm'] for line in (attempt / 'requests.jsonl').read_text(encoding='utf-8').splitlines()}
+        metadata['telemetry'] = {name: dict(arm) for name in sorted(arms)}
+        write_json(attempt / 'metadata.json', metadata)
+        self.rereceipt(directory)
+        self.assertEqual(self.refinalize(directory)['status'], 'generated')
+        # Still a byte count: a negative, fractional, boolean or absurd value is refused as before, by its schema position.
+        for bad in (-1, 1.5, True, 10 ** 16):
+            with self.subTest(bad=bad), self.assertRaisesRegex(lr.ProjectionRejected, r'^telemetry\.disk_read_bytes$'):
+                lr.validate_projection({**arm, 'disk_read_bytes': bad}, lr.TELEMETRY, 'telemetry')
+
 
 # 3. Publication -------------------------------------------------------------------------------------------------------
 

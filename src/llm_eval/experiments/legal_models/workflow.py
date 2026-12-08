@@ -501,7 +501,8 @@ def _telemetry(samples, scope):
     gpus = [g for s in samples for g in (s.get('gpus') or [])]
     first = samples[0].get('system_disk_read_bytes') if samples else None
     last = samples[-1].get('system_disk_read_bytes') if samples else None
-    counted = all(isinstance(v, int) and not isinstance(v, bool) for v in (first, last))
+    # A counter that went backwards (a disk removed from the system-wide sum) gives no figure, never a negative one.
+    counted = all(isinstance(v, int) and not isinstance(v, bool) for v in (first, last)) and last >= first
     gpu_peak = telemetry.gpu_used_peak(gpus)      # unknown, not a lower reading, when one figure was impossible
     return {'memory_scope': scope, 'system_used_gib_peak': _peak(s.get('system_used_gib') for s in samples),
             'swap_used_gib_peak': _peak(s.get('swap_used_gib') for s in samples), 'gpu_used_mib_peak': _peak([gpu_peak]),

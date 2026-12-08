@@ -232,6 +232,8 @@ def _object(fields, required=None):
 
 NUMBER, COUNT, BOOL, ID, SHA = ('number',), ('count',), ('bool',), _p('identifier'), _p('sha256')
 MAX_NUMBER, MAX_COUNT = 1e15, 10 ** 9
+# A byte counter over a whole arm (the system-wide disk reads) passes 10**9 on any long arm: a count with its own bound.
+BYTES = ('count', int(MAX_NUMBER))
 ARM = _enum('smoke', *retrieval.ARMS, 'routed')
 CHOICE = _null(_enum(*contracts.RECOMMENDATIONS))
 STATUS_ID = _null(ID)
@@ -268,7 +270,7 @@ _ROLE_FIELDS = {'profile_sha256': SHA, 'role': _enum(*workflow.ROLE_SET), 'servi
 ROLE = _object({**_ROLE_FIELDS, 'reasoning': _null(_enum(*profiles.REASONING_LEVELS))}, tuple(_ROLE_FIELDS))
 TELEMETRY = _object({'memory_scope': _enum('host', 'wsl_guest'), **{k: _null(NUMBER) for k in (
     'system_used_gib_peak', 'swap_used_gib_peak', 'gpu_used_mib_peak', 'gpu_power_w_peak', 'gpu_temperature_c_peak')},
-    'disk_read_bytes': _null(COUNT), 'samples': COUNT})
+    'disk_read_bytes': _null(BYTES), 'samples': COUNT})
 METADATA = _object({
     'schema_version': COUNT, 'experiment': _enum(*contracts.EXPERIMENT_IDS), 'mode': _enum(*MODE_MODULES), 'execution_kind': _enum(*contracts.EXECUTION_KINDS),
     'synthetic': BOOL, 'data_class': _enum(*contracts.DATA_CLASSES), 'benchmark_id': _null(ID), 'suite_revision': VERSION, 'split_id': _null(ID),
@@ -364,8 +366,8 @@ def validate_projection(value, schema, path='$') -> None:
     elif kind == 'number':      # finite and bounded: a published number is never a channel for an arbitrary integer
         if type(value) not in (int, float) or not math.isfinite(value) or abs(value) > MAX_NUMBER:
             _reject(path)
-    elif kind == 'count':
-        if type(value) is not int or not 0 <= value <= MAX_COUNT:
+    elif kind == 'count':      # MAX_COUNT unless the node names its own bound (BYTES)
+        if type(value) is not int or not 0 <= value <= (schema[1] if len(schema) > 1 else MAX_COUNT):
             _reject(path)
     elif kind == 'bool':
         if type(value) is not bool:

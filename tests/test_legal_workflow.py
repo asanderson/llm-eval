@@ -811,6 +811,13 @@ class GenerationTests(unittest.TestCase):
                     self.assertEqual((arm['gpu_used_mib_peak'], arm['gpu_power_w_peak'], arm['gpu_temperature_c_peak']), (None, None, None))
                     self.assertEqual(metadata['unavailable'], sorted(always + ['host_ram', 'power', 'temperatures', 'vram']))
 
+    def test_a_disk_counter_that_went_backwards_gives_no_figure(self):
+        """A negative byte count would make the whole report unpublishable; a counter that dropped is unknown instead."""
+        w = workflow()
+        samples = [{'system_disk_read_bytes': 5000}, {'system_disk_read_bytes': 4096}]
+        self.assertIsNone(w._telemetry(samples, 'host')['disk_read_bytes'])
+        self.assertEqual(w._telemetry(samples[::-1], 'host')['disk_read_bytes'], 904)
+
 
 class PreflightTests(unittest.TestCase):
     def setUp(self):
