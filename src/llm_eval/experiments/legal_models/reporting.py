@@ -38,7 +38,8 @@ LEVELS = ('approved', 'declared', 'refused')
 REASON_CODES = tuple(dict.fromkeys(authority.REASONS + retrieval.REASONS + workflow.REASONS + grading.REASONS + routing.REASONS))
 STATUSES = ('ok', 'invalid', 'error', 'missing')      # a row status: an answer, an invalid answer, an execution failure, no answer
 TIMINGS = ('elapsed_s', 'first_output_s', 'first_visible_s', 'usable_memo_s')
-RATES = ('truncated', 'revised', 'route_fallback', 'selector_deferral')
+# `reasoning`: rows whose last reply carried reasoning text, whatever level the role asked for (`_row_metrics`).
+RATES = ('truncated', 'revised', 'route_fallback', 'selector_deferral', 'reasoning')
 ROW_METRICS = (*('status.' + s for s in STATUSES), *('retrieval.' + m for m in retrieval.PUBLIC_METRICS),
                *(f'{t}.{q}' for t in TIMINGS for q in ('median', 'p95')), *('rate.' + r for r in RATES))
 CLASSIFICATION = ('approved', 'not_approved', 'unknown_mode', 'lock_missing', 'planned_digest_mismatch', 'lock_invalid', 'private_matter',
@@ -528,6 +529,10 @@ def _row_metrics(rows):
     deferred = sum(r['category'] == 'routed-defer' for r in routed)
     out['rate.selector_deferral'] = (_metric(round(deferred / len(routed), 6) if routed else None, len(routed), len(rows) - len(routed)),
                                      ids(routed))
+    # What the replies did, not what the role asked: a server or model can ignore a reasoning level (`_readme` flags `off`).
+    counted = [r for r in rows if type(r.get('reasoning_chars')) is int]
+    out['rate.reasoning'] = (_metric(round(sum(r['reasoning_chars'] > 0 for r in counted) / len(counted), 6) if counted else None,
+                                     len(counted), len(rows) - len(counted)), ids(counted))
     return out
 
 
@@ -663,6 +668,7 @@ def _project(campaign_dir, plan, state, exp, create_salt):
     salt = _salt(experiment_dir, create_salt) if reduced else None
     records, cohorts, paired, summary_records, public_jobs, coverage = [], [], [], [], [], []
     small_jobs = set()      # jobs of a reduced projection with a cohort of fewer than MIN_COHORT matters: no generic summary row
+    unasked = set()      # (job, arm) whose chat roles all asked for reasoning `off` and whose replies still carried some
     for job in jobs:
         c, jid, mode = classes[job['job_id']], job['job_id'], job['mode']
         exact = not reduced
@@ -787,6 +793,9 @@ def _project(campaign_dir, plan, state, exp, create_salt):
                                 any(0 < len(ids) < MIN_COHORT for name, (_, ids) in computed.items() if name in grading.CITATION_METRICS))
                 if reduced and sparse_audit:
                     metrics.update({name: dict(SMALL_METRIC) for name in grading.CITATION_METRICS})
+                chat = [r for name, r in (latest_metadata.get('roles') or {}).items() if name in workflow.CHAT_ROLES]
+                if chat and all(r.get('reasoning') == 'off' for r in chat) and (metrics['rate.reasoning']['value'] or 0) > 0:
+                    unasked.add((jid, arm))
                 cohorts.append({'job_id': jid, 'arm': arm, 'cohort_sha256': sha, 'cohort': public, 'suppressed': False,
                                 'run_status': 'complete' if complete else 'incomplete', 'metrics': metrics})
             if small:
@@ -829,7 +838,7 @@ def _project(campaign_dir, plan, state, exp, create_salt):
                                  (generic, GENERIC, 'manifest'), (public_jobs, _list(PUBLIC_JOB), 'jobs'), (summary, _list(SUMMARY), 'summary')):
         validate_projection(value, schema, where)
     input_hashes = sorted({f['sha256'] for j in public_jobs for f in j['input_files']})
-    readme = _readme(generic, manifest, coverage, public_jobs, cohorts, paired, reduced, experiment['experiment_id'])
+    readme = _readme(generic, manifest, coverage, public_jobs, cohorts, paired, reduced, experiment['experiment_id'], unasked)
     return {'records': records, 'coverage': coverage, 'experiment': experiment, 'jobs': public_jobs, 'input_hashes': input_hashes,
             'files': {'legal-summary.json': legal}, 'manifest': manifest, 'readme': readme, 'summary': summary}
 
@@ -838,9 +847,10 @@ def _fmt(value):
     return 'unavailable' if value is None else str(value)
 
 
-def _readme(generic, manifest, coverage, jobs, cohorts, paired, reduced, experiment_id):
+def _readme(generic, manifest, coverage, jobs, cohorts, paired, reduced, experiment_id, unasked=frozenset()):
     """Fixed sentences and projected values only. `experiment_id` is the id the campaign was planned with (validated against
-    `contracts.EXPERIMENT_IDS`), so the report of a campaign planned under the former id is the bytes it always was."""
+    `contracts.EXPERIMENT_IDS`), so the report of a campaign planned under the former id is the bytes it always was.
+    `unasked`: the (job, arm) cohorts whose chat roles all asked for reasoning `off` and whose replies still carried some."""
     status = 'complete' if all(c['status'] in ('succeeded', 'skipped') for c in coverage) else 'incomplete'
     modes = {j['job_id']: j for j in jobs}
     text = (f"# {experiment_id} results\n\nStatus: **{status}**. Execution classes: **{', '.join(manifest['execution_kinds'])}**. "
@@ -866,6 +876,10 @@ def _readme(generic, manifest, coverage, jobs, cohorts, paired, reduced, experim
                  '| Metric | Value | Count | Low | High | Missing |\n|---|---:|---:|---:|---:|---:|\n')
         for name, m in c['metrics'].items():
             text += f"| {name} | {_fmt(m['value'])} | {m['n']} | {_fmt(m['low'])} | {_fmt(m['high'])} | {m['missing']} |\n"
+        if (c['job_id'], c['arm']) in unasked:
+            m = c['metrics']['rate.reasoning']
+            text += (f"\nEvery chat role of this job asked for reasoning `off`, yet replies carried reasoning text (`rate.reasoning` "
+                     f"{_fmt(m['value'])} over {m['n']} rows): the server or the model ignored the request.\n")
     text += '\n## Paired differences\n\n'
     if paired:
         text += '| Job | Arm A | Arm B | Metric | Mean (A minus B) | Pairs | Low | High | Missing |\n|---|---|---|---|---:|---:|---:|---:|---:|\n'
@@ -878,7 +892,8 @@ def _readme(generic, manifest, coverage, jobs, cohorts, paired, reduced, experim
              'The legal summary grades every arm, the reference arm included; the generic summary excludes the reference arm, whose '
              'rows publish no number. For a retrieval job the generic quality pass rate is the exact-version pass rate and its cohort '
              'has no pass rate of its own. Per-matter rows are published for the fixture smoke mode only; the retrieval, generation, '
-             'workflow and score modes publish cohort aggregates.')
+             'workflow and score modes publish cohort aggregates. `rate.reasoning` is the share of rows whose last reply carried '
+             'reasoning text, whatever reasoning level the role asked for.')
     if reduced:
         text += (' This is a reduced projection of a suite that is not approved: identifiers are pseudonyms, decision and quality '
                  'values are aggregated, the generic summary has no quality pass rate, and the strings of the suite lock are omitted.')

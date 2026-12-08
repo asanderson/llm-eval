@@ -1269,6 +1269,22 @@ class CohortTests(CohortCase):
             self.assertEqual(entry['metrics'][name]['value'], 0)
         self.assertEqual(entry['run_status'], 'complete')
 
+    def test_replies_with_reasoning_text_are_a_rate_and_flagged_when_the_roles_asked_for_none(self):
+        self.suite = contracts.load_suite(LOCK)
+        draft = self.respond
+        thought = 'Weigh the ledger entries first.'
+        for level, reasoning, value in (('off', thought, 1.0), ('off', '', 0.0), ('default', thought, 1.0), ('low', thought, 1.0)):
+            with self.subTest(level=level, reasoning=bool(reasoning)):
+                self.respond = lambda body: {'text': draft(body), 'reasoning': reasoning}
+                directory = self.run_mode(f'reasoning-{level}-{int(bool(reasoning))}', 'generation',
+                                          {'arms': ['no-context'], 'roles': {'generator': generator('FAKE_ENDPOINT', reasoning=level)}}, lock=LOCK)
+                dest, _ = bundle_dir(self.report(directory))
+                metric = read_json(dest / 'legal-summary.json')['cohorts'][0]['metrics']['rate.reasoning']
+                self.assertEqual((metric['value'], metric['n'], metric['missing']), (value, 16, 0))
+                readme = (dest / 'README.md').read_text(encoding='utf-8')
+                self.assertEqual('asked for reasoning `off`, yet' in readme, level == 'off' and value > 0)
+                self.assertIn('`rate.reasoning` is the share of rows', readme)
+
     def test_projection_reports_only_checkable_pinpoints_and_keeps_v1_metrics(self):
         self.suite = contracts.load_suite(LOCK)
         for i, matter in enumerate(self.suite['matters']['matters']):
