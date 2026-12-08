@@ -1,0 +1,9 @@
+{"calls": [
+  {"args": ["4539 1488 0343 6467"], "expected": true},
+  {"args": ["79927398713"], "expected": true},
+  {"args": ["79927398710"], "expected": false},
+  {"args": ["0000 0000 0000 0000"], "expected": true},
+  {"args": ["12a4"], "expected": false},
+  {"args": [""], "expected": false},
+  {"args": ["7"], "expected": false}
+]}

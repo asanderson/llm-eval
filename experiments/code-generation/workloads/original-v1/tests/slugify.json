@@ -1,0 +1,8 @@
+{"calls": [
+  {"args": ["Hello, World!"], "expected": "hello-world"},
+  {"args": ["  Multiple   spaces  "], "expected": "multiple-spaces"},
+  {"args": ["Already-slugged-title"], "expected": "already-slugged-title"},
+  {"args": ["Ünïcode stays ASCII"], "expected": "n-code-stays-ascii"},
+  {"args": ["123 Go"], "expected": "123-go"},
+  {"args": ["!!!"], "expected": ""}
+]}

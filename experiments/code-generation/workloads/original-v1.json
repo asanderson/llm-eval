@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "id": "original-code-v1",
+  "license": "CC0-1.0",
+  "provenance": "Original tasks, tests and reference solutions written for llm-eval in December 2026; no benchmark or public repository material was copied.",
+  "language": "python",
+  "tasks": [
+    {
+      "id": "collapse-spaces",
+      "category": "strings",
+      "entry_point": "collapse_spaces",
+      "parameters": [
+        "text"
+      ],
+      "instructions": "Write collapse_spaces(text). Replace every run of whitespace (spaces, tabs, newlines) with a single space and remove leading and trailing whitespace.",
+      "returns": "the collapsed string",
+      "examples": [
+        {
+          "call": "collapse_spaces('a  b')",
+          "result": "'a b'"
+        },
+        {
+          "call": "collapse_spaces('  x ')",
+          "result": "'x'"
+        }
+      ],
+      "max_lines": 15,
+      "tests": {
+        "path": "original-v1/tests/collapse_spaces.json",
+        "sha256": "78cf5828e1f7f5089ee7ef67701b7c954e1b28124171056db8e050618f285558"
+      },
+      "reference_solution": {
+        "path": "original-v1/solutions/collapse_spaces.py",
+        "sha256": "5d4fe040d97b60c11a3fa181f65b062b8ac83194cf1727c4ab12b4b4052867f0"
+      }
+    },
+    {
+      "id": "parse-duration",
+      "category": "parsing",
+      "entry_point": "parse_duration",
+      "parameters": [
+        "text"
+      ],
+      "instructions": "Write parse_duration(text). The text is a sequence of integer-unit pairs using the units h (hours), m (minutes) and s (seconds), such as \"1h30m\" or \"45s\", with optional surrounding whitespace. Each unit appears at most once. Return the total number of seconds as an int. Raise ValueError for empty text, unknown characters, a number without a unit, a unit without a number, or a repeated unit.",
+      "returns": "total seconds as an int, or raises ValueError",
+      "examples": [
+        {
+          "call": "parse_duration('1h30m')",
+          "result": "5400"
+        },
+        {
+          "call": "parse_duration('45s')",
+          "result": "45"
+        },
+        {
+          "call": "parse_duration('1x')",
+          "result": "raises ValueError"
+        }
+      ],
+      "max_lines": 30,
+      "tests": {
+        "path": "original-v1/tests/parse_duration.json",
+        "sha256": "08c72f47f2b83965665a503de73cdb20c118367cb6b47350935770e58ed6d0f9"
+      },
+      "reference_solution": {
+        "path": "original-v1/solutions/parse_duration.py",
+        "sha256": "3965f28ca939671cefa7ac70f342f8e7b5f5904422df327f7baa4f93bbb8f4e8"
+      }
+    },
+    {
+      "id": "top-k-frequent",
+      "category": "algorithms",
+      "entry_point": "top_k_frequent",
+      "parameters": [
+        "words",
+        "k"
+      ],
+      "instructions": "Write top_k_frequent(words, k). Return the k most frequent strings in the list words, most frequent first; break ties by ascending alphabetical order. When fewer than k distinct strings exist, return all of them.",
+      "returns": "a list of at most k strings",
+      "examples": [
+        {
+          "call": "top_k_frequent(['b','a','b','c','a','b'], 2)",
+          "result": "['b', 'a']"
+        },
+        {
+          "call": "top_k_frequent(['x','y'], 1)",
+          "result": "['x']"
+        }
+      ],
+      "max_lines": 20,
+      "tests": {
+        "path": "original-v1/tests/top_k_frequent.json",
+        "sha256": "92107fe220dc55ad5a2a90726e3a8502bc3a8128071393fb431c6643594d8adc"
+      },
+      "reference_solution": {
+        "path": "original-v1/solutions/top_k_frequent.py",
+        "sha256": "f815ee26e5c33cba9e3cb152b6825c75c95c340e61e2d02d4dd9f716caf40ab5"
+      }
+    },
+    {
+      "id": "merge-intervals",
+      "category": "algorithms",
+      "entry_point": "merge_intervals",
+      "parameters": [
+        "intervals"
+      ],
+      "instructions": "Write merge_intervals(intervals). Each interval is a two-element list [start, end] of integers with start <= end. Merge every pair of overlapping or touching intervals (an interval that starts where another ends touches it) and return the merged intervals sorted by start, each as a two-element list.",
+      "returns": "a sorted list of two-element lists",
+      "examples": [
+        {
+          "call": "merge_intervals([[1,3],[2,6],[8,10]])",
+          "result": "[[1, 6], [8, 10]]"
+        },
+        {
+          "call": "merge_intervals([[1,4],[4,5]])",
+          "result": "[[1, 5]]"
+        }
+      ],
+      "max_lines": 20,
+      "tests": {
+        "path": "original-v1/tests/merge_intervals.json",
+        "sha256": "7075ea94b82db26cc5145f105b9612df509f85d9981ab6a0ef4d6e1e6121c0eb"
+      },
+      "reference_solution": {
+        "path": "original-v1/solutions/merge_intervals.py",
+        "sha256": "6e685d6d49848a776bcd71a63558d43b30ea4b41a2087c9cfc3727f16e056b3d"
+      }
+    },
+    {
+      "id": "luhn-valid",
+      "category": "validation",
+      "entry_point": "luhn_valid",
+      "parameters": [
+        "number"
+      ],
+      "instructions": "Write luhn_valid(number). The argument is a string that may contain spaces between digits. Return True when, after removing spaces, the string is at least two digits long, consists only of digits and passes the Luhn checksum: starting from the rightmost digit, double every second digit, subtract 9 from any doubled value above 9, and require the sum of all digits to be a multiple of 10. Return False otherwise, never raise.",
+      "returns": "a bool",
+      "examples": [
+        {
+          "call": "luhn_valid('4539 1488 0343 6467')",
+          "result": "True"
+        },
+        {
+          "call": "luhn_valid('79927398710')",
+          "result": "False"
+        },
+        {
+          "call": "luhn_valid('12a4')",
+          "result": "False"
+        }
+      ],
+      "max_lines": 25,
+      "tests": {
+        "path": "original-v1/tests/luhn_valid.json",
+        "sha256": "83afedc8dcc665e2ede62e4343e13339ce43c66e80a4e26d2283fc67934c266c"
+      },
+      "reference_solution": {
+        "path": "original-v1/solutions/luhn_valid.py",
+        "sha256": "4eb1e33a8ffea6074262293c328328e7776037d013a801fed237b76ae9ef2e73"
+      }
+    },
+    {
+      "id": "slugify-bugfix",
+      "category": "bugfix",
+      "entry_point": "slugify",
+      "parameters": [
+        "title"
+      ],
+      "instructions": "The function below should turn a title into a URL slug: lower-case ASCII letters and digits only, words joined by single hyphens, no leading or trailing hyphen, and an empty string when no such characters exist. It has a bug: consecutive separators produce repeated hyphens and punctuation leaks through. Return a corrected module.\n\n```python\nimport re\n\n\ndef slugify(title):\n    return re.sub(r'\\s', '-', title.lower())\n```",
+      "returns": "the slug string",
+      "examples": [
+        {
+          "call": "slugify('Hello, World!')",
+          "result": "'hello-world'"
+        },
+        {
+          "call": "slugify('  Multiple   spaces  ')",
+          "result": "'multiple-spaces'"
+        }
+      ],
+      "max_lines": 15,
+      "tests": {
+        "path": "original-v1/tests/slugify.json",
+        "sha256": "74288827dfcb03a30fec9d62c47f372a5d0824d8ed827954410a22bf9f0728de"
+      },
+      "reference_solution": {
+        "path": "original-v1/solutions/slugify.py",
+        "sha256": "ca8f42201b9c8b81ef5d1817142343cb64ae89f0c8eeba49ac8378b2316b977b"
+      }
+    }
+  ]
+}

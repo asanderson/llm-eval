@@ -86,5 +86,104 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(sneaky['forbidden_names'], ['__builtins__'])      # the bare name is refused too, not only the attribute
 
 
+class SuiteTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        (self.root / 'tests').mkdir()
+        (self.root / 'solutions').mkdir()
+        self.tests = self.root / 'tests/add.json'
+        write_json(self.tests, {'calls': [{'args': [1, 2], 'expected': 3}, {'args': ['a', 1], 'raises': 'TypeError'}]})
+        self.solution = self.root / 'solutions/add.py'
+        self.solution.write_text('def add(a, b):\n    return a + b\n', encoding='utf-8')
+        self.task = {'id': 'add', 'category': 'arithmetic', 'instructions': 'Write add(a, b) that returns the sum.',
+                     'entry_point': 'add', 'parameters': ['a', 'b'], 'returns': 'the sum',
+                     'examples': [{'call': 'add(1, 2)', 'result': '3'}], 'max_lines': 10,
+                     'tests': {'path': 'tests/add.json', 'sha256': sha256_file(self.tests)},
+                     'reference_solution': {'path': 'solutions/add.py', 'sha256': sha256_file(self.solution)}}
+        self.suite = self.root / 'suite.json'
+        self.write_suite()
+
+    def write_suite(self, **changes):
+        write_json(self.suite, {'schema_version': 1, 'id': 'original-test', 'license': 'CC0-1.0',
+                                'provenance': 'Original test material', 'language': 'python', 'tasks': [self.task], **changes})
+
+    def loaded(self):
+        from llm_eval.experiments.code_generation.workload import load_suite
+        return load_suite(self.suite)['tasks'][0]
+
+    def test_hidden_tests_and_reference_solution_are_not_sent_to_the_model(self):
+        from llm_eval.experiments.code_generation.workload import messages
+        task = self.loaded()
+        self.assertEqual(len(task['_tests']['calls']), 2)
+        task['_tests'] = {'calls': [{'args': ['SECRET_TEST_ARGUMENT'], 'expected': 'SECRET_EXPECTED'}]}
+        task['_solution'] = 'SECRET_SOLUTION'
+        prompt = json.dumps(messages(task, {}))
+        self.assertIn('Write add(a, b)', prompt)
+        self.assertIn('def add(a, b):', prompt)
+        self.assertIn('add(1, 2)', prompt)
+        self.assertIn('10 non-blank lines', prompt)
+        self.assertNotIn('SECRET_', prompt)
+        self.assertNotIn('TypeError', prompt)
+
+    def test_fixture_is_the_reference_solution_in_one_fenced_block(self):
+        from llm_eval.experiments.code_generation.workload import fixture_response
+        self.assertEqual(fixture_response(self.loaded()), GOOD)
+
+    def test_hash_pinning_and_paths(self):
+        from llm_eval.experiments.code_generation.workload import load_suite
+        self.assertEqual((self.loaded()['_tests_path'], self.loaded()['_solution_path']),
+                         (str(self.tests.resolve()), str(self.solution.resolve())))
+        self.solution.write_text('def add(a, b):\n    return 0\n', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'SHA256'):
+            load_suite(self.suite)
+        self.task['reference_solution'] = {'path': '../outside.py', 'sha256': 'a' * 64}
+        self.write_suite()
+        with self.assertRaisesRegex(ValueError, 'relative'):
+            load_suite(self.suite)
+
+    def test_malformed_suites_and_tests_are_refused(self):
+        from llm_eval.experiments.code_generation.workload import load_suite
+        for calls in ([], [{'args': [1], 'expected': 1, 'raises': 'ValueError'}], [{'args': [1]}], [{'args': 1, 'expected': 1}],
+                      [{'args': [1], 'raises': 'os.system'}], [{'args': [1], 'kwargs': [], 'expected': 1}]):
+            with self.subTest(calls=calls):
+                write_json(self.tests, {'calls': calls})
+                self.task['tests']['sha256'] = sha256_file(self.tests)
+                self.write_suite()
+                with self.assertRaises(ValueError):
+                    load_suite(self.suite)
+        write_json(self.tests, {'calls': [{'args': [1, 2], 'expected': 3}]})
+        self.task['tests']['sha256'] = sha256_file(self.tests)
+        for change in ({'language': 'cobol'}, {'schema_version': 2}, {'tasks': [self.task, self.task]}, {'tasks': []}):
+            with self.subTest(change=change):
+                self.write_suite(**change)
+                with self.assertRaises(ValueError):
+                    load_suite(self.suite)
+        for key, value in (('entry_point', 'Add'), ('parameters', ['a', 'a']), ('parameters', []), ('max_lines', 1), ('examples', [])):
+            with self.subTest(key=key):
+                good = self.task[key]
+                self.task[key] = value
+                self.write_suite()
+                with self.assertRaises(ValueError):
+                    load_suite(self.suite)
+                self.task[key] = good
+
+    def test_repository_suite_is_frozen_and_original(self):
+        from llm_eval.experiments.code_generation.checks import analyze_python
+        from llm_eval.experiments.code_generation.workload import load_suite
+        suite = load_suite(SUITE)
+        self.assertEqual((suite['id'], suite['license'], suite['language']), ('original-code-v1', 'CC0-1.0', 'python'))
+        self.assertEqual(len(suite['tasks']), 6)
+        self.assertEqual({task['category'] for task in suite['tasks']}, {'strings', 'parsing', 'algorithms', 'validation', 'bugfix'})
+        for task in suite['tasks']:
+            with self.subTest(task=task['id']):
+                facts = analyze_python(task['_solution'], task)
+                self.assertTrue(facts['parses'] and facts['entry_point_defined'] and facts['parameters_match'])
+                self.assertEqual(facts['forbidden_names'], [])
+                self.assertLessEqual(facts['code_lines'], task['max_lines'])
+                self.assertGreaterEqual(len(task['_tests']['calls']), 6)
+
+
 if __name__ == '__main__':
     unittest.main()
