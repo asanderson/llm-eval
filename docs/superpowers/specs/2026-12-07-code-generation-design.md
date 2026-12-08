@@ -128,4 +128,4 @@ Checked on 2026-12-07 on Linux with Python 3.13, CPU only, without a model, a GP
 - Two independent reviews of the built tree, for correctness against the code it calls and for the security of the grading lane, gave 18 findings; each was checked against the code and fixed.
 - The 38 generated example files plan on all three OS profiles, and an operator copy with a pins file plans 85 jobs.
 
-Not checked: a model, a GPU, the managed launch of any harness with these cases, a Docker daemon, Windows, Python 3.11 and 3.12, and every model size that is not recorded in the repository.
+Not checked: a model, a GPU, the managed launch of any harness with these cases, a Docker daemon, Windows, and every model size that is not recorded in the repository.

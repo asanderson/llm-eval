@@ -1791,7 +1791,8 @@ class GradeTests(unittest.TestCase):
         self.assertEqual(argv[-5:], [IMAGE_ID, '/work/solution.py', '/work/tests.json', 'f', '5'])
         self.assertEqual(sum(part.endswith(',readonly') for part in argv), 2)
         self.assertEqual(timeout, 5 * 3 + 60)
-        self.assertEqual(grading.mount('/data/runs/a/s.py', '/work/solution.py'), 'type=bind,source=/data/runs/a/s.py,target=/work/solution.py,readonly')
+        source = Path('/data/runs/a/s.py').resolve()      # Windows puts a drive before the path and writes its own separators
+        self.assertEqual(grading.mount('/data/runs/a/s.py', '/work/solution.py'), f'type=bind,source={source},target=/work/solution.py,readonly')
         self.assertIn('"source=', grading.mount('/data/runs, 2026/s.py', '/work/solution.py'))      # docker reads the value as CSV
         self.assertEqual(run(*paths), {'kind': 'timeout'})
         self.assertEqual(removed[0][:3], ['docker', 'rm', '-f'])      # a hung container is removed
@@ -4392,7 +4393,7 @@ git push -u origin experiment/code-generation
 gh pr create --draft --title "Add the code generation experiment" --body "Adds the code-generation experiment: a frozen suite of six Python tasks, static checks, five weight tiers with a placement record, an isolated grading lane, a fixture campaign, generated example campaigns for five harnesses, the documents and the tier diagram. Part A of docs/superpowers/plans/2026-12-07-code-generation.md. No model was measured."
 ```
 
-Expected: PASS. The second command prints the address of the pull request. Read its checks once they finish: they are the first run on Windows and on Python 3.11 and 3.13. The owner merges.
+Expected: PASS. The second command prints the address of the pull request. Read its checks once they finish: they are the first run on Windows. The owner merges.
 
 ## Part B: the first measurement on the Raider
 
@@ -4738,14 +4739,15 @@ Checked on 2026-12-07 on Linux, in a cloud container without a GPU, with Python 
 
 - **The prototype.** Part A was first written test first in a worktree of its own. Every file block of this plan is the text of that prototype.
 - **The plan, built by carrying it out.** A script built this document from the prototype. While building it, the script applied the 58 file instructions of Part A to a new worktree of `main` at `98922eb`, in order and as the Markdown states them, ran 26 `Run:` blocks there, and took every exit status and every string after "The output contains" from the real output. The push and the pull request of Task 9 were not run. Each of the 8 commits left a clean working tree. Afterwards the 84 files that the prototype adds or changes were byte for byte those of the built tree, and the built tree had no other change.
-- **The plan, replayed from this file.** A second script, which shares no code with the first, read this Markdown file alone, carried out the same 58 file instructions and 26 `Run:` blocks in another new worktree, and checked each Expected line. The committed file tree of both worktrees has the git tree id `de404632b0d437cdffca4b9b6d092c8c6fd61eac`.
+- **The plan, replayed from this file.** A second script, which shares no code with the first, read this Markdown file alone, carried out the same 58 file instructions and 26 `Run:` blocks in another new worktree, and checked each Expected line. The committed file tree of both worktrees has the git tree id `1ceff3a30d6de707ff7702b3d44641154dfc16c9`.
 - **The whole suite** (Task 9, Step 1) on the finished tree: `Ran 1,058 tests`, `OK (skipped=1)`. `main` at `98922eb` has 1,002 tests, and this plan adds 56.
 - **The fixture campaign** (Task 9, Step 2) succeeded and printed the report row that the step states.
 - **A graded fixture campaign** (Task 11, Step 2) ran through the scheduler with a stand-in for the `docker` command, which executed the container's script on the two mounted files outside a container: the six reference solutions passed their hidden tests, and the report row read `6/6` in every count.
 - **Reviewed.** Two independent reviewers read the built tree, one for the correctness of the new code against the code it calls and one for the security of the grading lane. Their 18 findings were checked against the code and are fixed in this document: the harness reads a bounded amount of container output and checks every field of the result line; the container has a fixed hash seed, so one program gets one result; a time limit cannot be swallowed and a program that fills memory fails its call; a container never runs as root and is removed when a job is interrupted; a job refuses early what it would refuse late; late grading refuses another identity; and rows are written with line separators escaped. A third review, of completeness against the request, did not run.
 - **A measured job without a model.** The tests of Task 6 run `generate` end to end against a loopback server that replies with the reference solutions, with a scripted launcher, scripted GPU readings and a scripted grader, for a run in VRAM, a run that left VRAM, an offloaded run, a server that never became ready, a fault of the setup and a missing grading image.
+- **Other Python versions and an unprivileged user.** On 2026-12-08 the whole suite of the finished tree also passed on Python 3.11 (`Ran 1,058 tests`, `OK (skipped=1)`), and the tests of this plan passed on Python 3.12 and as a user other than root, which is how the checks of a pull request run them.
 
-**Not checked:** Windows, and Python 3.11 and 3.12; a Docker daemon, so neither the image build nor a real container; the managed launch of any harness with these cases; a model or a GPU; every model size and file layout that the repository does not record; the origin facts of the ten new models beyond what web search results quoted; the comparison of the diagram's image across matplotlib builds, which the test allows a small tolerance for, as the legal diagram's test does; the GitHub workflows, which run only when the code is pushed; and Part B as a whole (each of its steps says in a Status line what is known about it). The checks of the pull request in Task 9 are the first run on Windows and on Python 3.11 and 3.12: read them before you mark it ready.
+**Not checked:** Windows; a Docker daemon, so neither the image build nor a real container; the managed launch of any harness with these cases; a model or a GPU; every model size and file layout that the repository does not record; the origin facts of the ten new models beyond what web search results quoted; the comparison of the diagram's image across matplotlib builds, which the test allows a small tolerance for, as the legal diagram's test does; the GitHub workflows, which run only when the code is pushed; and Part B as a whole (each of its steps says in a Status line what is known about it). The checks of the pull request in Task 9 are the first run on Windows: read them before you mark it ready.
 
 ## Open decisions
 
