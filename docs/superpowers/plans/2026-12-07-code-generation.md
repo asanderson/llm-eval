@@ -125,6 +125,7 @@ import gzip
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import importlib.util
 import json
+import os
 from pathlib import Path
 import shutil
 import signal
@@ -1306,9 +1307,9 @@ git commit -m "Score code generation replies and report job totals"
 
 **Interfaces:**
 - Consumes, all existing: `llm_eval.core.hardware.limits(config, root)`, which returns `gpu_total_gib`, `gpu_budget_gib` and `ram_budget_gib` for the profile and OS of a config; `llm_eval.experiments.hardware_fit.FULL_GPU`, the launch field and value that ask each harness for every layer on the GPU; `hardware_fit.evidence` with `parse_backend_log(text)`, `peak_used_mib(samples, index)`, `placement(log, ps)`, `verdict(weight_mib, total_mib, reserve_mib, baseline_used_mib, peak_used_mib, log, ps)` and `load_failure(log_text)`; `llm_eval.experiments.model_offloading.performance.memory_summary(metadata, samples)`, whose `host_paging` is `observed`, `none`, `none_detected` or `unknown`.
-- Produces, in `placement.py`: `TIERS`, `IN_VRAM`, `LANES`; `boundaries(bounds)`, the range of each tier in GiB as `[above, up_to]`; `tier_of(weight_bytes, bounds)`, a tier or `None`; `artifact_identity(lock)`; `check_placement(case, root)`, which returns the lock when the lock file exists and `None` when it does not, and raises `ValueError` for a wrong case; `record(case, lock, bounds, device, baseline_used_mib, samples, log_text, ps)` and `unstarted(case, lock, bounds, device, baseline_used_mib, samples, log_text, error_type)`, the placement record of a run. `bounds` is the dict of `limits` with `reserve_mib` added; `device` is one row of `telemetry.gpu_snapshot()` or `{}`; `ps` is `{'size': ..., 'size_vram': ...}`.
+- Produces, in `placement.py`: `TIERS`, `IN_VRAM`, `LANES`; `boundaries(bounds)`, the range of each tier in GiB as `[above, up_to]`; `tier_of(weight_bytes, bounds)`, a tier or `None`; `artifact_identity(lock)`; `check_placement(case, root)`, which returns the lock when the lock file exists and `None` when it does not, and raises `ValueError` for a wrong case; `record(case, lock, bounds, device, baseline_used_mib, samples, log_text, ps)`, `unstarted(case, lock, bounds, device, baseline_used_mib, samples, log_text, error_type)` and `refused(case, lock, bounds, device, baseline_used_mib, reason)`, the placement record of a run that completed, of one whose server never served, and of one that was not started. `bounds` is the dict of `limits` with `reserve_mib` added; `device` is one row of `telemetry.gpu_snapshot()` or `{}`; `ps` is `{'size': ..., 'size_vram': ...}`.
 
-**What the code must do.** The tier follows from the weight bytes of the lock: `small` up to a quarter of the VRAM, `medium` up to half of it, `large` up to 85 % of the GPU budget, `xlarge` above the VRAM and up to the GPU budget plus the host budget, `2xlarge` above that. Weights between the `large` bound and the VRAM belong to no tier. The lanes are `control` for the three tiers in VRAM, `offload` for `xlarge` and `disk` for `2xlarge`. A case states its tier; the check refuses a lock of another tier, a launch that does not ask for every layer in VRAM, a launch that does not state its split beyond VRAM, extra engine arguments, a harness outside `FULL_GPU`, and a `config.model_sha256` that is neither a placeholder nor the identity of the lock: the SHA-256 of the one weight file, or the digest of the lock for several weight files. In VRAM the record takes the hardware-fit verdict unchanged. Beyond VRAM it says what the host did: `offloaded_resident`, `offloaded_paging` or `offloaded_unknown` for `xlarge`, `disk_streamed` or `disk_unobserved` for `2xlarge`. `conforms` is false for `not_in_vram`, for any tier whose sampled peak crossed the VRAM reserve, and for a server that never served.
+**What the code must do.** The tier follows from the weight bytes of the lock: `small` up to a quarter of the VRAM, `medium` up to half of it, `large` up to 85 % of the GPU budget, `xlarge` above the VRAM and up to the GPU budget plus the host budget, `2xlarge` above that. Weights between the `large` bound and the VRAM belong to no tier. The lanes are `control` for the three tiers in VRAM, `offload` for `xlarge` and `disk` for `2xlarge`. A case states its tier; the check refuses a lock of another tier, a launch that does not ask for every layer in VRAM, a launch that does not state its split beyond VRAM, extra engine arguments, a harness outside `FULL_GPU`, and a `config.model_sha256` that is neither a placeholder nor the identity of the lock: the SHA-256 of the one weight file, or the digest of the lock for several weight files. The error names the expected value. The check also refuses, when the case is planned, what the launcher would refuse only after a job has hashed its artifact: more threads than the profile has, an import mode that LM Studio does not know, an endpoint that is not on `127.0.0.1`, and a model file that the lock does not list. In VRAM the record takes the hardware-fit verdict unchanged. Beyond VRAM it says what the host did: `offloaded_resident`, `offloaded_paging` or `offloaded_unknown` for `xlarge`, `disk_streamed` or `disk_unobserved` for `2xlarge`. `conforms` is false for `not_in_vram`, for any tier whose sampled peak crossed the VRAM reserve, and for a server that never served.
 
 - [ ] **Step 1: Write the failing tests**
 
@@ -1331,7 +1332,8 @@ class TierTests(unittest.TestCase):
         full = {'gpu_offload': 'max'} if platform == 'lmstudio' else {'gpu_layers': 999}
         split = {'gpu_offload': 0.4} if platform == 'lmstudio' else {'gpu_layers': 24}
         path, lock = self.lock(gib) if gib is not None else (self.root / 'absent.lock.json', None)
-        return {'config': {'platform': platform, 'model_sha256': tiers.artifact_identity(lock) if lock else 'REPLACE_WITH_LOCKED_WEIGHT_SHA256', **config},
+        return {'config': {'platform': platform, 'endpoint': 'http://127.0.0.1:8120/v1/chat/completions',
+                           'model_sha256': tiers.artifact_identity(lock) if lock else 'REPLACE_WITH_LOCKED_WEIGHT_SHA256', **config},
                 'placement': {'tier': tier, 'artifact_root': str(self.root / 'model'), 'artifact_lock': str(path),
                               'launch': {'model_file': 'model.gguf', **(full if tier in tiers.IN_VRAM else split), **(launch or {})}}}
 
@@ -1365,9 +1367,14 @@ class TierTests(unittest.TestCase):
         from llm_eval.experiments.code_generation import placement as tiers
         case = self.case('small', 4.4)
         case['config']['model_sha256'] = 'b' * 64
-        with self.assertRaisesRegex(ValueError, 'model_sha256'):
+        with self.assertRaisesRegex(ValueError, 'model_sha256 .* expected ' + f'{1:064x}'):      # the error names the value to state
             tiers.check_placement(case, ROOT)
         case['config']['model_sha256'] = 'REPLACE_WITH_LOCKED_WEIGHT_SHA256'
+        self.assertIsNotNone(tiers.check_placement(case, ROOT))
+        case['placement']['launch']['model_file'] = 'other.gguf'
+        with self.assertRaisesRegex(ValueError, 'weight file of the lock, such as model.gguf'):
+            tiers.check_placement(case, ROOT)
+        case['placement']['launch']['model_file'] = 'REPLACE_WITH_WEIGHT_FILE_NAME.gguf'      # an example plans with it
         self.assertIsNotNone(tiers.check_placement(case, ROOT))
         split = lock_of(100, parts=3)
         self.assertEqual(tiers.artifact_identity(split), digest(split))      # a split GGUF has no single file hash
@@ -1375,11 +1382,18 @@ class TierTests(unittest.TestCase):
 
     def test_launch_settings_match_the_tier(self):
         from llm_eval.experiments.code_generation import placement as tiers
-        for change, message in (({'gpu_layers': 40}, 'every layer on the GPU'), ({'gpu_offload': 'max'}, 'does not apply'),
-                                ({'extra_args': ['-ngl', '0']}, 'Unknown fields'), ({'threads': 0}, 'threads')):
-            with self.subTest(change=change):
+        for change, message in (({'gpu_layers': 40}, 'every layer on the GPU'), ({'gpu_layers': 999.0}, 'every layer on the GPU'),
+                                ({'gpu_offload': 'max'}, 'does not apply'), ({'extra_args': ['-ngl', '0']}, 'Unknown fields'),
+                                ({'threads': 0}, 'threads'), ({'threads': 32}, 'threads'), ({'import_mode': 'copy'}, 'LM Studio')):
+            with self.subTest(change=change):      # what the launcher would refuse is refused when the case is planned
                 with self.assertRaisesRegex(ValueError, message):
                     tiers.check_placement(self.case('small', launch=change), ROOT)
+        self.assertIsNone(tiers.check_placement(self.case('small', launch={'threads': 24}), ROOT))      # the profile has 24 threads
+        self.assertIsNone(tiers.check_placement(self.case('small', platform='lmstudio', launch={'import_mode': 'copy'}), ROOT))
+        with self.assertRaisesRegex(ValueError, 'LM Studio'):
+            tiers.check_placement(self.case('small', platform='lmstudio', launch={'import_mode': 'move'}), ROOT)
+        with self.assertRaisesRegex(ValueError, '127.0.0.1'):
+            tiers.check_placement(self.case('small', endpoint='http://127.0.0.2:8120/v1/chat/completions'), ROOT)
         for change in ({'gpu_layers': 999}, {'gpu_layers': True}, {'gpu_layers': -1}):
             with self.subTest(change=change):
                 with self.assertRaisesRegex(ValueError, 'from 0 to 998'):
@@ -1390,10 +1404,11 @@ class TierTests(unittest.TestCase):
             tiers.check_placement(self.case('2xlarge', platform='lmstudio', launch={'gpu_offload': 'max'}), ROOT)
         with self.assertRaisesRegex(ValueError, 'in this version'):
             tiers.check_placement(self.case('small', platform='vllm'), ROOT)
-        case = self.case('small')
-        case['placement']['lane'] = 'control'      # the lane follows from the tier; a case cannot state another
-        with self.assertRaisesRegex(ValueError, 'Unknown fields'):
-            tiers.check_placement(case, ROOT)
+        for key, value in (('lane', 'control'), ('installation_state', 'state.json')):
+            case = self.case('small')
+            case['placement'][key] = value      # the lane follows from the tier; the installation state is a field of the case
+            with self.assertRaisesRegex(ValueError, 'Unknown fields'):
+                tiers.check_placement(case, ROOT)
         case = self.case('2xlarge')
         case['placement']['load_timeout_s'] = 7200
         self.assertIsNone(tiers.check_placement(case, ROOT))
@@ -1457,6 +1472,9 @@ class TierTests(unittest.TestCase):
         self.assertEqual((record['verdict'], record['reason'], record['error_type'], record['conforms']),
                          ('load_failed', 'model_load_failed', 'RuntimeError', False))
         self.assertEqual(tiers.unstarted(case, lock, BOUNDS, {}, None, [], '', 'TimeoutError')['reason'], 'backend_start_failed')
+        refused = tiers.refused(self.case('large', 18.5), lock_of(18.5), BOUNDS, device, 9000.0, 'artifact_exceeds_free_vram')
+        self.assertEqual((refused['verdict'], refused['reason'], refused['conforms'], refused['peak_used_mib']),
+                         ('not_in_vram', 'artifact_exceeds_free_vram', False, None))
 ```
 
 - [ ] **Step 2: Run the tests and see them fail**
@@ -1480,17 +1498,19 @@ Every function takes plain values (a lock, the profile limits, telemetry samples
 the verdicts are checked without a GPU."""
 from pathlib import Path
 
+from llm_eval.adapters import endpoint_parts
 from llm_eval.common import GIB, digest, read_json
 from llm_eval.core.contracts import fields, integer
 from llm_eval.core.hardware import limits
 from llm_eval.experiments.hardware_fit import FULL_GPU, evidence
+from llm_eval.lmstudio import IMPORT_MODES
 from llm_eval.experiments.model_offloading.performance import memory_summary
 
 TIERS = ('small', 'medium', 'large', 'xlarge', '2xlarge')
 IN_VRAM = ('small', 'medium', 'large')
 LANES = {'small': 'control', 'medium': 'control', 'large': 'control', 'xlarge': 'offload', '2xlarge': 'disk'}
 IN_VRAM_SHARE = 0.85     # of the GPU budget: the rest is for the cache, the compute buffers and what the desktop already holds
-PLACEMENT_FIELDS = {'tier', 'artifact_lock', 'artifact_root', 'launch', 'installation_state', 'load_timeout_s'}
+PLACEMENT_FIELDS = {'tier', 'artifact_lock', 'artifact_root', 'launch', 'load_timeout_s'}
 LAUNCH_FIELDS = {'model_file', 'threads', 'gpu', 'gpu_layers', 'gpu_offload', 'import_mode'}
 CAVEAT = ('The VRAM counter is device-wide (every process counts) and sampled, so a short peak can be missed. Placement is '
           'what the backend logged or reported, not a per-layer measurement. Disk reads are system-wide.')
@@ -1521,8 +1541,9 @@ def artifact_identity(lock):
 
 
 def check_placement(case, root):
-    """Offline check of `placement` against the config and, when the lock exists, against the tier arithmetic.
-    Returns the lock when it was read, else None: an example case plans before its artifact is fetched and locked."""
+    """Offline check of `placement` against the config, the limits of the launcher and, when the lock exists, the tier
+    arithmetic. Returns the lock when it was read, else None: an example case plans before its artifact is fetched and
+    locked. Everything the launcher would refuse is refused here, before a job hashes its artifact."""
     config = case['config']
     placement = fields(case['placement'], PLACEMENT_FIELDS, ['tier', 'artifact_lock', 'artifact_root', 'launch'])
     tier = placement['tier']
@@ -1540,27 +1561,31 @@ def check_placement(case, root):
         raise ValueError(f'placement.launch.{other} does not apply to {platform}; it reads {field}')
     value = launch.get(field)
     if tier in IN_VRAM:
-        if value != full:
+        if type(value) is not type(full) or value != full:
             raise ValueError(f'tier {tier} asks for every layer on the GPU: set placement.launch.{field} to {full!r}')
     elif field == 'gpu_offload':
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value < 1:
             raise ValueError(f'tier {tier} states the share of the model it loads on the GPU: placement.launch.gpu_offload from 0 to below 1')
     elif type(value) is not int or not 0 <= value <= 998:
         raise ValueError(f'tier {tier} states the layers it places on the GPU: placement.launch.gpu_layers from 0 to 998')
+    bounds = limits(config, root)
     if 'threads' in launch:
-        integer(launch['threads'], 'placement.launch.threads', 1, 1024)
+        integer(launch['threads'], 'placement.launch.threads', 1, bounds['threads'])
     if 'gpu' in launch:
         integer(launch['gpu'], 'placement.launch.gpu', 0, 64)
+    if 'import_mode' in launch and (platform != 'lmstudio' or launch['import_mode'] not in IMPORT_MODES):
+        raise ValueError('placement.launch.import_mode is for LM Studio: ' + ', '.join(sorted(IMPORT_MODES)))
+    if endpoint_parts(config['endpoint']).hostname != '127.0.0.1':
+        raise ValueError('a managed server listens on 127.0.0.1: state that address in config.endpoint')
     if 'load_timeout_s' in placement:
         integer(placement['load_timeout_s'], 'placement.load_timeout_s', 60, 86400)
-    for key in ('artifact_lock', 'artifact_root', 'installation_state'):
-        if key in placement and (not isinstance(placement[key], str) or not placement[key]):
+    for key in ('artifact_lock', 'artifact_root'):
+        if not isinstance(placement[key], str) or not placement[key]:
             raise ValueError('placement.' + key + ' must be a path')
     lock_path = Path(placement['artifact_lock'])
     if not lock_path.is_file():
         return None
     lock = read_json(lock_path)
-    bounds = limits(config, root)
     computed = tier_of(lock['weight_bytes'], bounds)
     size = f"{lock['weight_bytes'] / GIB:.2f} GiB"
     if computed is None:
@@ -1569,7 +1594,11 @@ def check_placement(case, root):
         raise ValueError(f'the locked weights ({size}) are tier {computed} on this hardware profile and OS, not {tier}')
     declared = config['model_sha256']
     if not declared.upper().startswith('REPLACE') and declared.lower() != artifact_identity(lock):
-        raise ValueError('config.model_sha256 must be the SHA256 of the locked weight file, or the digest of the lock for several weight files')
+        raise ValueError('config.model_sha256 must be the SHA256 of the locked weight file, or the digest of the lock for several '
+                         'weight files: expected ' + artifact_identity(lock))
+    weights = sorted(entry['path'] for entry in lock['files'] if entry.get('weight'))
+    if not launch['model_file'].upper().startswith('REPLACE') and launch['model_file'] not in weights:
+        raise ValueError('placement.launch.model_file must be a weight file of the lock, such as ' + weights[0])
     return lock
 
 
@@ -1625,6 +1654,15 @@ def record(case, lock, bounds, device, baseline_used_mib, samples, log_text, ps)
     return result
 
 
+def refused(case, lock, bounds, device, baseline_used_mib, reason):
+    """The record of an in-VRAM run that was not started, because the reading before the launch already decides it:
+    no GPU reading to judge by, or weights larger than the free VRAM."""
+    log = evidence.parse_backend_log('')
+    result = _base(case, lock, bounds, device, baseline_used_mib, [], log, {'size': None, 'size_vram': None})
+    result.update(verdict='not_in_vram', reason=reason, conforms=False)
+    return result
+
+
 def unstarted(case, lock, bounds, device, baseline_used_mib, samples, log_text, error_type):
     """The record of a run whose backend never served a request: the harness could not load this tier, or it broke."""
     log = evidence.parse_backend_log(log_text)
@@ -1661,12 +1699,12 @@ git commit -m "Add the code generation tiers and the placement record"
 
 **Interfaces:**
 - Consumes: `checks.extract_code` (Task 1); `workload.LANGUAGES` and a loaded suite (Task 2); request rows as `metrics.score` and the shared request loop write them, with `output`, `code_sha256`, `static_pass`, `status` and `warmup` (Task 3).
-- Produces, in `grade.py`: `IMAGE` and `LIMITS`; `settings(value)`, the checked `grade` block of a case as `{'image', 'timeout_s'}`; `image_id(image, invoke=subprocess.run)`; `docker_runner(image_ref, invoke=subprocess.run)`, which returns `run(solution_path, tests_path, entry_point, per_call_timeout_s, calls)` with the result `{'kind': 'result', 'total', 'passed', 'failures', 'load_error'}`, `{'kind': 'timeout'}` or `{'kind': 'no_result', 'exit_code'}`; `grade_rows(rows, suite, runner, per_call_timeout_s, workdir)`, a graded copy of the rows; `grade_in_place(output, suite, block, image_ref, runner)`, which grades the attempt in `output` and returns the grading record; `grade_attempt(case, suite, output, block, image_ref, runner)`, which writes a new attempt for the attempt that `case['output_manifest']` names.
-- Produces, in `containers/code-generation/run_tests.py`: the entry point of the container, `python -I run_tests.py SOLUTION TESTS ENTRY_POINT PER_CALL_TIMEOUT_S`, which prints one JSON line with `total`, `passed`, `failures` and `load_error`.
+- Produces, in `grade.py`: `IMAGE` and `LIMITS`; `settings(value)`, the checked `grade` block of a case as `{'image', 'timeout_s'}`; `image_id(image, invoke=subprocess.run)`; `mount(source, target)`, the value of one read-only `--mount`; `run_capped(argv, timeout, limit=OUTPUT_LIMIT)`, which returns the exit status and at most `limit` bytes of output; `parse_result(text, calls)`, the checked result object or `None`; `docker_runner(image_ref, invoke=run_capped, cleanup=subprocess.run)`, which returns `run(solution_path, tests_path, entry_point, per_call_timeout_s, calls)` with the result `{'kind': 'result', 'total', 'passed', 'failures', 'load_error'}`, `{'kind': 'timeout'}`, `{'kind': 'crashed', 'exit_code'}` or `{'kind': 'no_result', 'exit_code'}`; `grade_rows(rows, suite, runner, per_call_timeout_s, workdir)`, a graded copy of the rows; `read_rows(path)` and `write_rows(path, rows)`; `grade_in_place(output, suite, block, image_ref, runner)`, which grades the attempt in `output` and returns the grading record; `grade_attempt(case, suite, output, block, image_ref, runner)`, which writes a new attempt for the attempt that `case['output_manifest']` names.
+- Produces, in `containers/code-generation/run_tests.py`: the entry point of the container, `python -s -P run_tests.py SOLUTION TESTS ENTRY_POINT PER_CALL_TIMEOUT_S`, which prints one JSON line with `total`, `passed`, `failures` and `load_error`.
 
-**What the code must do.** Nothing in `grade.py` runs a program. It writes the program to a temporary directory inside the attempt directory, hands the path to a runner, and removes the directory. The Docker runner starts one container for one program with the fixed limits, by image ID, with the program and its task's tests mounted read-only, and reads the last line of its output; an output that is not the expected object for that number of calls is `no_result`. A container that outlasts the per-call limit times the number of calls plus one, plus 60 seconds, is removed by name and counts as `timeout`. Only measured rows whose reply passed the static checks are run; every other measured row gets `grade_status` `not_run`. A runner without a result, and a saved reply whose program is not the one the static checks hashed, give `grader_error`, which fails the job and not the model. A graded row has `quality_pass` equal to `tests_pass` and `quality_basis` `hidden_tests`. Late grading reads `job.json`, `metadata.json`, `result.json` and `requests.jsonl` of the finished attempt, refuses an attempt of another experiment, of another suite or without saved replies, and never changes it.
+**What the code must do.** Nothing in `grade.py` runs a program. It writes the program's bytes to a temporary directory inside the attempt directory, hands the path to a runner, and removes the directory. The Docker runner starts one container for one program with the fixed limits, by image ID, as an unprivileged user (never root, also when the harness is root), without a log kept by Docker, with the program and its task's tests mounted read-only. Docker reads a `--mount` value as a CSV record, so a path with a comma is quoted. The harness reads at most 1 MiB of the container's output and takes its last line as the result only when it is exactly the object the script writes for that number of calls, with failure kinds and error names of the expected form; otherwise the run is `crashed` when the container was killed (exit status 137, as at the memory limit) and `no_result` in every other case. A container that outlasts the per-call limit times the number of calls plus one, plus 60 seconds, counts as `timeout`; it is removed by name then, and also when the job is interrupted. Only measured rows whose reply passed the static checks are run; every other measured row gets `grade_status` `not_run`. A hung or killed program has failed its tests. A runner without a result, and a saved reply whose program is not the one the static checks hashed, give `grader_error`, which fails the job and not the model. A graded row has `quality_pass` equal to `tests_pass` and `quality_basis` `hidden_tests`. Rows are written with non-ASCII characters escaped, because a reply can hold a line separator that the report builder would take for the end of a row. Late grading reads `job.json`, `metadata.json`, `result.json` and `requests.jsonl` of a finished `generate` attempt, refuses an attempt of another experiment, of another suite, of another identity than its case states or without saved replies, and never changes it.
 
-The container script loads the program with a time limit, calls the function once for each hidden call with a time limit of its own, compares results by value and type (a number within 1e-9 of an expected float is equal; a list also matches a tuple), and counts. It needs `signal.alarm`, which Windows does not have, so its tests are skipped there; it always runs in a Linux container. Its tests run it on programs written in this repository only.
+The container script loads the program with a time limit, calls the function once for each hidden call with a time limit of its own, compares results by value and type (a number within 1e-9 of an expected float is equal; a list also matches a tuple), and counts. It drops what the program prints, limits the program's memory below the container's limit, so that a program that fills memory gets a `MemoryError`, and raises its timeout as a `BaseException` again every second, so that `except Exception` in a program does not swallow it. It reports the class name of an exception only when the name is a plain identifier. The image starts it with `-s -P` and a fixed hash seed, not with `-I`, which would ignore the seed: the order of a set is then the same in every container, and one program gets one result. The script needs the interval timer of `signal`, which Windows does not have, so its tests are skipped there; it always runs in a Linux container. Its tests run it on programs written in this repository only.
 
 - [ ] **Step 1: Write the failing tests**
 
@@ -1707,50 +1745,90 @@ class GradeTests(unittest.TestCase):
         runner = self.runner(self.passed(),
                              {'kind': 'result', 'total': self.total, 'passed': 1, 'failures': [{'index': 0, 'kind': 'wrong_result'}], 'load_error': None},
                              {'kind': 'result', 'total': self.total, 'passed': 0, 'failures': [], 'load_error': 'NameError'},
-                             {'kind': 'timeout'}, {'kind': 'no_result', 'exit_code': 125})
+                             {'kind': 'timeout'}, {'kind': 'no_result', 'exit_code': 125}, {'kind': 'crashed', 'exit_code': 137})
         unsafe = fence('import os\ndef collapse_spaces(text):\n    return text')
         rows = [self.row(warmup=True), self.row(), self.row(repetition=1), self.row(repetition=2), self.row(repetition=3),
-                self.row(repetition=4), self.row(unsafe, repetition=5), self.row('no code', repetition=6),
+                self.row(repetition=4), self.row(repetition=9), self.row(unsafe, repetition=5), self.row('no code', repetition=6),
                 self.row(repetition=7, code_sha256='0' * 64), self.row(repetition=8, status='error')]
         graded = grading.grade_rows(rows, self.suite, runner, 7, self.dir)
         self.assertEqual(graded[0], rows[0])      # a warmup is not graded
         self.assertEqual([row['grade_status'] for row in graded[1:]],
-                         ['passed', 'failed', 'load_error', 'timeout', 'grader_error', 'not_run', 'not_run', 'grader_error', 'not_run'])
-        self.assertEqual([row['tests_pass'] for row in graded[1:]], [True] + [False] * 8)
-        self.assertEqual([row['quality_pass'] for row in graded[1:]], [True] + [False] * 8)
+                         ['passed', 'failed', 'load_error', 'timeout', 'grader_error', 'crashed', 'not_run', 'not_run', 'grader_error', 'not_run'])
+        self.assertEqual([row['tests_pass'] for row in graded[1:]], [True] + [False] * 9)
+        self.assertEqual([row['quality_pass'] for row in graded[1:]], [True] + [False] * 9)
         self.assertTrue(all(row['quality_basis'] == 'hidden_tests' and row['tests_total'] == self.total for row in graded[1:]))
         self.assertEqual(graded[2]['test_failures'], [{'index': 0, 'kind': 'wrong_result'}])
         self.assertEqual(rows[1]['grade_status'], None)      # the rows that were passed in are not changed
-        self.assertEqual(len(runner.calls), 5)      # the unsafe, the missing, the mismatched and the failed reply never reached it
+        self.assertEqual(len(runner.calls), 6)      # the unsafe, the missing, the mismatched and the failed reply never reached it
         self.assertEqual(runner.calls[0], (self.task['_solution'].rstrip('\n') + '\n', 'collapse_spaces.json', 'collapse_spaces', 7, self.total))
         self.assertEqual(list(self.dir.iterdir()), [])      # no program is left on disk
 
     def test_container_is_locked_down_and_named_by_image_id(self):
         from llm_eval.experiments.code_generation import grade as grading
-        seen = []
+        seen, removed = [], []
+        line = '{"total": 2, "passed": 2, "failures": [], "load_error": null}'
 
-        def invoke(argv, **options):
-            seen.append((argv, options))
-            if argv[1] == 'run' and len(seen) == 2:
-                raise subprocess.TimeoutExpired(argv, options['timeout'])
-            return subprocess.CompletedProcess(argv, 0, stdout='noise\n{"total": 2, "passed": 2, "failures": [], "load_error": null}\n', stderr='')
-        run = grading.docker_runner(IMAGE_ID, invoke)
-        self.assertEqual(run(self.dir / 's.py', self.dir / 't.json', 'f', 5, 2),
-                         {'kind': 'result', 'total': 2, 'passed': 2, 'failures': [], 'load_error': None})
-        argv, options = seen[0]
-        for flag in ('--rm', '--network', 'none', '--read-only', '--cap-drop', 'ALL', 'no-new-privileges', '--pids-limit', '--memory', '--cpus', '--user'):
+        def invoke(argv, timeout):
+            seen.append((argv, timeout))
+            if len(seen) == 2:
+                raise subprocess.TimeoutExpired(argv, timeout)
+            if len(seen) == 3:
+                raise KeyboardInterrupt()
+            return 0, 'noise\n' + line + '\n'
+
+        def cleanup(argv, **options):
+            removed.append(argv)
+        run = grading.docker_runner(IMAGE_ID, invoke, cleanup)
+        paths = (self.dir / 's.py', self.dir / 't.json', 'f', 5, 2)
+        self.assertEqual(run(*paths), {'kind': 'result', 'total': 2, 'passed': 2, 'failures': [], 'load_error': None})
+        argv, timeout = seen[0]
+        for flag in ('--rm', '--network', 'none', '--read-only', '--cap-drop', 'ALL', 'no-new-privileges', '--pids-limit', '--memory',
+                     '--cpus', '--user', '--log-driver'):
             self.assertIn(flag, argv)
+        self.assertEqual(argv[argv.index('--log-driver') + 1], 'none')      # the daemon keeps no copy of what a program writes
+        self.assertFalse(any(part.startswith('/') and part != '/work/solution.py' and part != '/work/tests.json' for part in argv))
+        self.assertNotIn('--privileged', argv)
         self.assertEqual(argv[-5:], [IMAGE_ID, '/work/solution.py', '/work/tests.json', 'f', '5'])
         self.assertEqual(sum(part.endswith(',readonly') for part in argv), 2)
-        self.assertEqual(options['timeout'], 5 * 3 + 60)
-        self.assertEqual(run(self.dir / 's.py', self.dir / 't.json', 'f', 5, 2), {'kind': 'timeout'})
-        self.assertEqual(seen[2][0][:3], ['docker', 'rm', '-f'])      # a hung container is removed
-        self.assertEqual(seen[2][0][3], seen[1][0][seen[1][0].index('--name') + 1])
-        for stdout in ('', 'not json\n', '{"total": 3, "passed": 3, "failures": [], "load_error": null}\n', '{"total": 2}\n',
-                       '{"total": 2, "passed": 5, "failures": [], "load_error": null}\n'):
-            with self.subTest(stdout=stdout):
-                bad = grading.docker_runner(IMAGE_ID, lambda argv, **o: subprocess.CompletedProcess(argv, 1, stdout=stdout, stderr=''))
-                self.assertEqual(bad(self.dir / 's.py', self.dir / 't.json', 'f', 5, 2), {'kind': 'no_result', 'exit_code': 1})
+        self.assertEqual(timeout, 5 * 3 + 60)
+        self.assertEqual(grading.mount('/data/runs/a/s.py', '/work/solution.py'), 'type=bind,source=/data/runs/a/s.py,target=/work/solution.py,readonly')
+        self.assertIn('"source=', grading.mount('/data/runs, 2026/s.py', '/work/solution.py'))      # docker reads the value as CSV
+        self.assertEqual(run(*paths), {'kind': 'timeout'})
+        self.assertEqual(removed[0][:3], ['docker', 'rm', '-f'])      # a hung container is removed
+        self.assertEqual(removed[0][3], seen[1][0][seen[1][0].index('--name') + 1])
+        with self.assertRaises(KeyboardInterrupt):      # an interrupted job does not leave its container behind either
+            run(*paths)
+        self.assertEqual(removed[1][3], seen[2][0][seen[2][0].index('--name') + 1])
+        with patch.object(os, 'getuid', return_value=0, create=True), patch.object(os, 'getgid', return_value=0, create=True):
+            as_root = grading.docker_runner(IMAGE_ID, invoke, cleanup)
+        as_root(*paths)
+        self.assertEqual(seen[3][0][seen[3][0].index('--user') + 1], '10001:10001')      # never root inside the container
+
+    def test_only_the_exact_result_line_is_accepted(self):
+        from llm_eval.experiments.code_generation import grade as grading
+        good = '{"total": 2, "passed": 1, "failures": [{"index": 1, "kind": "exception:KeyError"}], "load_error": null}'
+        self.assertEqual(grading.parse_result('printed by a program\n' + good + '\n', 2)['failures'], [{'index': 1, 'kind': 'exception:KeyError'}])
+        self.assertEqual(grading.parse_result('{"total": 2, "passed": 0, "failures": [], "load_error": "NameError"}', 2)['load_error'], 'NameError')
+        for text in ('', 'not json\n', '{"total": 3, "passed": 3, "failures": [], "load_error": null}', '{"total": 2}',
+                     '{"total": 2, "passed": 5, "failures": [], "load_error": null}',
+                     '{"total": 2, "passed": 2, "failures": [{"index": 0, "kind": "timeout"}], "load_error": null}',
+                     '{"total": 2, "passed": 1, "failures": [{"index": 1, "kind": "exception:<b>report</b>"}], "load_error": null}',
+                     '{"total": 2, "passed": 1, "failures": [{"index": NaN, "kind": "timeout"}], "load_error": null}',
+                     '{"total": 2, "passed": 0, "failures": [{"index": 1, "kind": "timeout"}, {"index": 1, "kind": "timeout"}], "load_error": null}',
+                     '{"total": 2, "passed": 0, "failures": [], "load_error": "two words"}', '[' * 100000):
+            with self.subTest(text=text[:60]):      # a program can choose the name of an exception class: it is not trusted
+                self.assertIsNone(grading.parse_result(text, 2))
+        run = grading.docker_runner(IMAGE_ID, lambda argv, timeout: (1, 'not json\n'), lambda argv, **options: None)
+        self.assertEqual(run(self.dir / 's.py', self.dir / 't.json', 'f', 5, 2), {'kind': 'no_result', 'exit_code': 1})
+        killed = grading.docker_runner(IMAGE_ID, lambda argv, timeout: (137, ''), lambda argv, **options: None)
+        self.assertEqual(killed(self.dir / 's.py', self.dir / 't.json', 'f', 5, 2), {'kind': 'crashed', 'exit_code': 137})
+
+    def test_container_output_is_read_up_to_a_limit(self):
+        from llm_eval.experiments.code_generation import grade as grading
+        self.assertEqual(grading.run_capped([sys.executable, '-c', 'print("one line")'], 30), (0, 'one line' + os.linesep))
+        flood = 'import sys\nwhile True:\n    sys.stdout.write("x" * 65536)'
+        with self.assertRaises(subprocess.TimeoutExpired):      # reading stops at the limit; the time limit ends the writer
+            grading.run_capped([sys.executable, '-c', flood], 3, limit=200000)
 
     def test_image_is_resolved_to_an_id_or_refused(self):
         from llm_eval.experiments.code_generation import grade as grading
@@ -1803,7 +1881,7 @@ class GradeTests(unittest.TestCase):
                          (IMAGE_ID, 5, 1, 1, 0))
         self.assertIn('--network', summary['container_limits'])
         self.assertEqual(read_json(attempt / 'metadata.json')['grading'], summary)
-        self.assertEqual([path.name for path in attempt.iterdir() if path.name.endswith('.grading')], [])
+        self.assertEqual([path.name for path in attempt.iterdir() if path.name.endswith('.writing')], [])
 
     def test_late_grading_writes_a_new_attempt_that_names_the_graded_one(self):
         from llm_eval.experiments.code_generation.metrics import report_supplement
@@ -1836,9 +1914,15 @@ class GradeTests(unittest.TestCase):
         write_json(attempt / 'job.json', {'job_id': 'job-1', 'experiment_id': 'summarization', 'mode': 'evaluate'})
         with self.assertRaisesRegex(ValueError, 'code-generation'):
             self.late(attempt, self.runner())
+        write_json(attempt / 'job.json', {'job_id': 'job-1', 'experiment_id': 'code-generation', 'mode': 'fixture'})
+        with self.assertRaisesRegex(ValueError, 'generate attempt'):      # a fixture is graded by its own grade block
+            self.late(attempt, self.runner())
         write_json(attempt / 'job.json', {'job_id': 'job-1', 'experiment_id': 'code-generation', 'mode': 'generate'})
         write_json(attempt / 'metadata.json', {'suite_sha256': 'd' * 64})
         with self.assertRaisesRegex(ValueError, 'another suite'):
+            self.late(attempt, self.runner())
+        write_json(attempt / 'metadata.json', {'suite_sha256': sha256_file(SUITE), 'identity': {'harness': 'ollama', 'model': 'other'}})
+        with self.assertRaisesRegex(ValueError, 'identity must be that of the graded attempt'):      # no result under another model's name
             self.late(attempt, self.runner())
 
     def test_grader_failure_fails_the_job_not_the_program(self):
@@ -1860,8 +1944,8 @@ class ContainerEntryPointTests(unittest.TestCase):
     def run_tests(self, code, entry='add', timeout=2):
         solution = self.dir / 'solution.py'
         solution.write_text(code, encoding='utf-8')
-        done = subprocess.run([sys.executable, '-I', str(RUN_TESTS), str(solution), str(self.tests), entry, str(timeout)],
-                              capture_output=True, text=True, timeout=60)
+        done = subprocess.run([sys.executable, '-s', '-P', str(RUN_TESTS), str(solution), str(self.tests), entry, str(timeout)],
+                              capture_output=True, text=True, timeout=60, env=dict(os.environ, PYTHONHASHSEED='0'))
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertEqual(len(done.stdout.splitlines()), 1)      # one JSON line, whatever the program printed
         return json.loads(done.stdout)
@@ -1883,13 +1967,31 @@ class ContainerEntryPointTests(unittest.TestCase):
         self.assertEqual((hung['passed'], {f['kind'] for f in hung['failures']}), (0, {'timeout'}))
         quits = self.run_tests('def add(a, b):\n    raise SystemExit(0)\n')
         self.assertEqual((quits['passed'], quits['failures'][0]['kind']), (0, 'exception:SystemExit'))
+        swallowed = self.run_tests('def add(a, b):\n    while True:\n        try:\n            while True:\n                pass\n'
+                                   '        except Exception:\n            continue\n', timeout=1)
+        self.assertEqual({f['kind'] for f in swallowed['failures']}, {'timeout'})      # `except Exception` does not swallow the limit
+        named = self.run_tests('def add(a, b):\n    raise type("report | <b>text</b>", (Exception,), {})()\n')
+        self.assertEqual({f['kind'] for f in named['failures']}, {'exception:other'})      # a class name is not passed on as text
+
+    @unittest.skipUnless(sys.platform.startswith('linux'), 'the address-space limit is enforced on Linux, where the container runs')
+    def test_a_program_that_fills_memory_fails_its_calls(self):
+        filled = self.run_tests('def add(a, b):\n    data = []\n    while True:\n        data.append("x" * 1048576)\n', timeout=20)
+        self.assertEqual({f['kind'] for f in filled['failures']}, {'exception:MemoryError'})
+
+    def test_one_program_gets_one_result(self):
+        write_json(self.tests, {'calls': [{'args': [['b', 'a', 'c', 'd', 'e', 'f'], 3], 'expected': ['a', 'b', 'c']}]})
+        by_set_order = 'def add(words, k):\n    return list(set(words))[:k]\n'
+        self.assertEqual(len({json.dumps(self.run_tests(by_set_order)) for _ in range(4)}), 1)      # the hash seed is fixed
+        dockerfile = (ROOT / 'containers/code-generation/Dockerfile').read_text(encoding='utf-8')
+        self.assertIn('PYTHONHASHSEED=0', dockerfile)
+        self.assertIn('ENTRYPOINT ["python", "-s", "-P", "/opt/grader/run_tests.py"]', dockerfile)      # -I would ignore the seed
 
     def test_reference_solutions_pass_their_hidden_tests(self):
         from llm_eval.experiments.code_generation.workload import load_suite
         for task in load_suite(SUITE)['tasks']:
             with self.subTest(task=task['id']):
-                done = subprocess.run([sys.executable, '-I', str(RUN_TESTS), task['_solution_path'], task['_tests_path'], task['entry_point'], '5'],
-                                      capture_output=True, text=True, timeout=60)
+                done = subprocess.run([sys.executable, '-s', '-P', str(RUN_TESTS), task['_solution_path'], task['_tests_path'], task['entry_point'], '5'],
+                                      capture_output=True, text=True, timeout=60, env=dict(os.environ, PYTHONHASHSEED='0'))
                 result = json.loads(done.stdout)
                 self.assertEqual((result['passed'], result['failures'], result['load_error']), (result['total'], [], None))
 ```
@@ -1902,7 +2004,7 @@ Run:
 python -m unittest tests.test_code_generation
 ```
 
-Expected: FAIL. The output contains: `cannot import name 'grade'`; `FAILED (failures=2, errors=13)`.
+Expected: FAIL. The output contains: `cannot import name 'grade'`; `FAILED (failures=4, errors=15)`.
 
 - [ ] **Step 3: Write the container script and its image**
 
@@ -1911,24 +2013,49 @@ Expected: FAIL. The output contains: `cannot import name 'grade'`; `FAILED (fail
 ```python
 """Run the hidden tests of one generated module inside the grading container. Prints one JSON line and nothing else.
 
-Usage: python -I run_tests.py SOLUTION.py TESTS.json ENTRY_POINT PER_CALL_TIMEOUT_S
+Usage: python -s -P run_tests.py SOLUTION.py TESTS.json ENTRY_POINT PER_CALL_TIMEOUT_S
 
 The harness never imports this file: it is the container's entry point. It writes no files, opens no sockets and
 reports no program output, only counts and failure kinds, so a generated program cannot smuggle text into a report."""
-import io
 import json
 import math
 import os
+import re
 import signal
 import sys
 
+MEMORY_LIMIT = 768 * 2 ** 20      # below the container's limit: a program that fills memory gets a MemoryError, not a kill
+NAME = re.compile(r'[A-Za-z_][A-Za-z0-9_]{0,63}')
 
-class CallTimeout(Exception):
-    pass
+
+class CallTimeout(BaseException):
+    """Raised by the timer. Not an Exception, so that `except Exception` in a program does not swallow it."""
+
+
+class Discard:
+    """A stream that drops what a program prints."""
+
+    def write(self, text):
+        return len(text)
+
+    def flush(self):
+        pass
 
 
 def _alarm(signum, frame):
     raise CallTimeout()
+
+
+def limit(seconds):
+    """Start the timer of one call, or stop it with 0. It fires again every second until it is stopped, so a program
+    that swallows one timeout is interrupted again."""
+    signal.setitimer(signal.ITIMER_REAL, seconds, 1 if seconds else 0)
+
+
+def name_of(exc):
+    """The class name of an exception when it is a plain identifier. A program can give a class any name."""
+    name = type(exc).__name__
+    return name if NAME.fullmatch(name) else 'other'
 
 
 def same(actual, expected):
@@ -1944,54 +2071,54 @@ def same(actual, expected):
 
 def main():
     solution, tests, entry_point, timeout = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
+    try:
+        import resource
+        resource.setrlimit(resource.RLIMIT_AS, (MEMORY_LIMIT, MEMORY_LIMIT))
+    except (ImportError, ValueError, OSError):
+        pass
     with open(tests, encoding='utf-8') as handle:
         calls = json.load(handle)['calls']
-    with open(solution, encoding='utf-8') as handle:
+    with open(solution, encoding='utf-8', newline='') as handle:
         source = handle.read()
     result = {'total': len(calls), 'passed': 0, 'failures': [], 'load_error': None}
-    sink = io.StringIO()
-    real_stdout, real_stderr = sys.stdout, sys.stderr
-    sys.stdout = sys.stderr = sink
+    real_stdout = sys.stdout
+    sys.stdout = sys.stderr = Discard()
     signal.signal(signal.SIGALRM, _alarm)
     namespace = {'__name__': 'solution'}
     try:
-        signal.alarm(timeout)
+        limit(timeout)
         exec(compile(source, 'solution.py', 'exec'), namespace)
-        signal.alarm(0)
         function = namespace.get(entry_point)
         if not callable(function):
             raise NameError(entry_point + ' is not defined')
+        limit(0)
     except BaseException as exc:
-        signal.alarm(0)
-        result['load_error'] = type(exc).__name__
+        limit(0)
+        result['load_error'] = name_of(exc)
         calls = []
     for index, call in enumerate(calls):
         kind = None
         try:
-            signal.alarm(timeout)
+            limit(timeout)
             actual = function(*call['args'], **call.get('kwargs', {}))
-            signal.alarm(0)
             if 'raises' in call:
                 kind = 'no_exception'
-            elif not same(actual, call['expected']):
+            elif not same(actual, call['expected']):      # still inside the time limit: a result can be an object of the program
                 kind = 'wrong_result'
+            limit(0)
         except CallTimeout:
+            limit(0)
             kind = 'timeout'
         except BaseException as exc:
-            signal.alarm(0)
-            if 'raises' in call and type(exc).__name__ == call['raises']:
-                kind = None
-            else:
-                kind = 'exception:' + type(exc).__name__
+            limit(0)
+            if not ('raises' in call and type(exc).__name__ == call['raises']):
+                kind = 'exception:' + name_of(exc)
         if kind is None:
             result['passed'] += 1
         else:
             result['failures'].append({'index': index, 'kind': kind})
-        sink.seek(0)
-        sink.truncate()
-    sys.stdout, sys.stderr = real_stdout, real_stderr
-    sys.stdout.write(json.dumps(result) + '\n')
-    sys.stdout.flush()
+    real_stdout.write(json.dumps(result) + '\n')
+    real_stdout.flush()
     os._exit(0)
 
 
@@ -2006,12 +2133,15 @@ if __name__ == '__main__':
 # The image ID is recorded by every grade attempt. Build: docker build -t llm-eval-code-grader containers/code-generation
 ARG PYTHON_BASE=python:3.12-slim-bookworm
 FROM ${PYTHON_BASE}
+# A fixed hash seed makes the order of a set the same in every container, so one program gets one result.
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0
 RUN useradd --create-home --uid 10001 grader
 COPY run_tests.py /opt/grader/run_tests.py
 USER grader
 WORKDIR /work
-ENTRYPOINT ["python", "-I", "/opt/grader/run_tests.py"]
+# Not -I: isolated mode ignores the environment, and with it the hash seed. -s and -P keep the user site, the script
+# directory and the working directory off the import path.
+ENTRYPOINT ["python", "-s", "-P", "/opt/grader/run_tests.py"]
 ```
 
 - [ ] **Step 4: Write the grading lane**
@@ -2023,13 +2153,17 @@ ENTRYPOINT ["python", "-I", "/opt/grader/run_tests.py"]
 
 Nothing here executes generated code in the harness process. Each program runs in its own container without network,
 with a read-only root, no capabilities, one CPU and small memory and process limits; it sees only its own file and its
-tests, both mounted read-only. The harness reads back one JSON line of counts."""
+tests, both mounted read-only. The harness reads back at most a fixed number of bytes and accepts one JSON line of
+counts whose every field has the expected form."""
+import csv
+import io
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
 import tempfile
+import threading
 import uuid
 
 from llm_eval.common import digest, read_json, sha256_file, write_json
@@ -2039,10 +2173,15 @@ from .workload import LANGUAGES
 
 IMAGE = 'llm-eval-code-grader'
 LIMITS = ('--network', 'none', '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
-          '--pids-limit', '64', '--memory', '1g', '--memory-swap', '1g', '--cpus', '1',
-          '--tmpfs', '/tmp:rw,nosuid,nodev,noexec,size=16m')
+          '--pids-limit', '64', '--memory', '1g', '--memory-swap', '1g', '--cpus', '1', '--log-driver', 'none',
+          '--tmpfs=/tmp:rw,nosuid,nodev,noexec,size=16m')
+GRADER_USER = '10001:10001'      # the image's unprivileged user, used when the harness itself runs as root
+OUTPUT_LIMIT = 2 ** 20           # bytes of container output the harness reads; the result line is a few hundred
+KILLED = 137                     # the exit status of a container whose process was killed, as it is at the memory limit
 RESULT_KEYS = {'total', 'passed', 'failures', 'load_error'}
-STATUSES = ('passed', 'failed', 'load_error', 'timeout', 'not_run', 'grader_error')
+NAME = r'[A-Za-z_][A-Za-z0-9_]{0,63}'
+FAILURE = re.compile('wrong_result|no_exception|timeout|exception:' + NAME)
+STATUSES = ('passed', 'failed', 'load_error', 'timeout', 'crashed', 'not_run', 'grader_error')
 
 
 def settings(value):
@@ -2057,8 +2196,8 @@ def settings(value):
 def image_id(image, invoke=subprocess.run):
     """The immutable ID of the local grading image. A tag can move; the ID that ran is what an attempt records."""
     try:
-        done = invoke(['docker', 'image', 'inspect', '--format', '{{.Id}}', image], capture_output=True, text=True, check=False)
-    except OSError as exc:
+        done = invoke(['docker', 'image', 'inspect', '--format', '{{.Id}}', image], capture_output=True, text=True, check=False, timeout=60)
+    except (OSError, subprocess.SubprocessError) as exc:
         raise ValueError('docker is not available for the grading lane: ' + type(exc).__name__) from exc
     found = done.stdout.strip() if done.returncode == 0 else ''
     if not re.fullmatch(r'sha256:[0-9a-f]{64}', found):
@@ -2066,31 +2205,95 @@ def image_id(image, invoke=subprocess.run):
     return found
 
 
-def docker_runner(image_ref, invoke=subprocess.run):
+def mount(source, target):
+    """A read-only bind mount as the value of docker's --mount, which is one CSV record: a path with a comma is quoted."""
+    record = io.StringIO()
+    csv.writer(record, lineterminator='').writerow(['type=bind', f'source={Path(source).resolve()}', f'target={target}', 'readonly'])
+    return record.getvalue()
+
+
+def run_capped(argv, timeout, limit=OUTPUT_LIMIT):
+    """Run a command and return (exit status, at most `limit` bytes of its output as text). Reading stops at the limit,
+    so a process that keeps writing blocks on its pipe until the time limit ends it. Its error stream is discarded."""
+    process = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    chunks = []
+
+    def read():
+        size = 0
+        while size < limit:
+            chunk = process.stdout.read1(min(65536, limit - size))
+            if not chunk:
+                break
+            chunks.append(chunk)
+            size += len(chunk)
+    reader = threading.Thread(target=read, daemon=True)
+    reader.start()
+    try:
+        status = process.wait(timeout=timeout)
+    except BaseException:
+        process.kill()
+        process.wait()
+        raise
+    finally:
+        reader.join(timeout=5)
+        process.stdout.close()
+    return status, b''.join(chunks).decode('utf-8', errors='replace')
+
+
+def parse_result(text, calls):
+    """The counts of the container's last line, or None unless the line is exactly the object the script writes for
+    this number of calls. Failure kinds and error names are checked too: they come from inside the container, a
+    program can choose the name of an exception class, and they are written into rows that reports publish."""
+    lines = [line for line in text.split('\n') if line.strip()]
+    try:
+        data = json.loads(lines[-1]) if lines else None
+    except (ValueError, RecursionError):
+        return None
+    if not isinstance(data, dict) or set(data) != RESULT_KEYS:
+        return None
+    total, passed, failures, error = data['total'], data['passed'], data['failures'], data['load_error']
+    if type(total) is not int or total != calls or type(passed) is not int or not 0 <= passed <= calls or not isinstance(failures, list):
+        return None
+    if error is not None and (not isinstance(error, str) or not re.fullmatch(NAME, error) or passed or failures):
+        return None
+    if error is None and len(failures) != calls - passed:
+        return None
+    seen = set()
+    for failure in failures:
+        if (not isinstance(failure, dict) or set(failure) != {'index', 'kind'} or type(failure['index']) is not int
+                or not 0 <= failure['index'] < calls or failure['index'] in seen or not isinstance(failure['kind'], str)
+                or not FAILURE.fullmatch(failure['kind'])):
+            return None
+        seen.add(failure['index'])
+    return data
+
+
+def docker_runner(image_ref, invoke=run_capped, cleanup=subprocess.run):
     """A runner that grades one program in a fresh container. Each call of the program has its own time limit inside
-    the container; the whole container has a wall-clock limit, after which it is removed and the program counts as hung."""
-    user = f'{os.getuid()}:{os.getgid()}' if hasattr(os, 'getuid') else '1000:1000'
+    the container; the whole container has a wall-clock limit, after which it is removed and the program counts as hung.
+    A container that was killed, as at the memory limit, counts against the program; any other missing result does not.
+    The container is removed by name whenever the run does not end by itself, also when the job is interrupted."""
+    uid = os.getuid() if hasattr(os, 'getuid') else None
+    user = f'{uid}:{os.getgid()}' if uid else GRADER_USER      # never root inside the container
 
     def run(solution_path, tests_path, entry_point, per_call_timeout_s, calls):
         name = 'llm-eval-grade-' + uuid.uuid4().hex
         argv = ['docker', 'run', '--rm', '--name', name, *LIMITS, '--user', user,
-                '--mount', f'type=bind,source={Path(solution_path).resolve()},target=/work/solution.py,readonly',
-                '--mount', f'type=bind,source={Path(tests_path).resolve()},target=/work/tests.json,readonly',
+                '--mount', mount(solution_path, '/work/solution.py'), '--mount', mount(tests_path, '/work/tests.json'),
                 image_ref, '/work/solution.py', '/work/tests.json', entry_point, str(per_call_timeout_s)]
         try:
-            done = invoke(argv, capture_output=True, text=True, timeout=per_call_timeout_s * (calls + 1) + 60, check=False)
-        except subprocess.TimeoutExpired:
-            invoke(['docker', 'rm', '-f', name], capture_output=True, text=True, check=False)
-            return {'kind': 'timeout'}
-        lines = [line for line in done.stdout.splitlines() if line.strip()]
-        try:
-            data = json.loads(lines[-1]) if lines else None
-        except ValueError:
-            data = None
-        if (not isinstance(data, dict) or set(data) != RESULT_KEYS or type(data['total']) is not int
-                or type(data['passed']) is not int or not isinstance(data['failures'], list) or data['total'] != calls
-                or not 0 <= data['passed'] <= calls):
-            return {'kind': 'no_result', 'exit_code': done.returncode}
+            status, text = invoke(argv, per_call_timeout_s * (calls + 1) + 60)
+        except BaseException as exc:
+            try:
+                cleanup(['docker', 'rm', '-f', name], capture_output=True, text=True, check=False, timeout=60)
+            except (OSError, subprocess.SubprocessError):
+                pass
+            if isinstance(exc, subprocess.TimeoutExpired):
+                return {'kind': 'timeout'}
+            raise
+        data = parse_result(text, calls)
+        if data is None:
+            return {'kind': 'crashed' if status == KILLED else 'no_result', 'exit_code': status}
         return {'kind': 'result', **data}
     return run
 
@@ -2118,26 +2321,32 @@ def grade_rows(rows, suite, runner, per_call_timeout_s, workdir):
         with tempfile.TemporaryDirectory(dir=workdir) as temp:
             os.chmod(temp, 0o755)
             solution = Path(temp) / 'solution.py'
-            solution.write_text(code, encoding='utf-8')
+            solution.write_bytes(code.encode('utf-8'))      # the bytes that were hashed: no line-end translation
             os.chmod(solution, 0o644)
             result = runner(solution, Path(task['_tests_path']), task['entry_point'], per_call_timeout_s, len(task['_tests']['calls']))
         if result['kind'] == 'result':
             status = 'load_error' if result['load_error'] else 'passed' if result['passed'] == result['total'] else 'failed'
             out.update(grade_status=status, tests_passed=result['passed'], tests_pass=status == 'passed',
-                       quality_pass=status == 'passed', load_error=str(result['load_error'])[:64] if result['load_error'] else None,
-                       test_failures=[{'index': f.get('index'), 'kind': str(f.get('kind'))[:64]}
-                                      for f in result['failures'][:200] if isinstance(f, dict)])
-        else:
-            out['grade_status'] = 'timeout' if result['kind'] == 'timeout' else 'grader_error'
+                       quality_pass=status == 'passed', load_error=result['load_error'], test_failures=result['failures'])
+        else:      # a hung or killed program failed its tests; a container without a result is a fault of the lane
+            out['grade_status'] = result['kind'] if result['kind'] in ('timeout', 'crashed') else 'grader_error'
     return graded
 
 
-def _write_rows(path, rows):
-    temporary = path.with_name(path.name + '.grading')
-    with temporary.open('w', encoding='utf-8') as handle:
+def write_rows(path, rows):
+    """Write rows as JSON lines, replacing the file in one step. Non-ASCII characters are escaped: a saved reply can hold
+    a line separator such as U+2028, which the report builder would take for the end of a row."""
+    path = Path(path)
+    temporary = path.with_name(path.name + '.writing')
+    with temporary.open('w', encoding='utf-8', newline='\n') as handle:
         for row in rows:
-            handle.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + '\n')
+            handle.write(json.dumps(row, ensure_ascii=True, allow_nan=False) + '\n')
     os.replace(temporary, path)
+
+
+def read_rows(path):
+    with Path(path).open(encoding='utf-8', newline='') as handle:
+        return [json.loads(line) for line in handle.read().split('\n') if line.strip()]
 
 
 def _summary(block, image_ref, graded):
@@ -2152,10 +2361,8 @@ def grade_in_place(output, suite, block, image_ref, runner):
     """Grade the attempt in `output` after its requests are complete: every measured row of requests.jsonl gains its
     test result and metadata.json gains the grading record. Returns that record."""
     output = Path(output)
-    with (output / 'requests.jsonl').open(encoding='utf-8') as handle:
-        rows = [json.loads(line) for line in handle if line.strip()]
-    graded = grade_rows(rows, suite, runner, block['timeout_s'], output)
-    _write_rows(output / 'requests.jsonl', graded)
+    graded = grade_rows(read_rows(output / 'requests.jsonl'), suite, runner, block['timeout_s'], output)
+    write_rows(output / 'requests.jsonl', graded)
     summary = _summary(block, image_ref, graded)
     metadata = read_json(output / 'metadata.json')
     metadata['grading'] = summary
@@ -2164,31 +2371,33 @@ def grade_in_place(output, suite, block, image_ref, runner):
 
 
 def grade_attempt(case, suite, output, block, image_ref, runner):
-    """Late grading: write a new attempt that holds the rows of a completed attempt with their test results."""
+    """Late grading: write a new attempt that holds the rows of a completed generate attempt with their test results.
+    The new attempt is reported under the identity of its case, so that identity must be the graded attempt's own."""
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     manifest = Path(case['output_manifest'])
     if not manifest.is_file():
         raise ValueError('output_manifest does not exist: name the requests.jsonl of a completed attempt')
     job = read_json(manifest.parent / 'job.json')
-    if job.get('experiment_id') != 'code-generation' or job.get('mode') not in ('generate', 'fixture'):
-        raise ValueError('output_manifest must belong to a code-generation generate or fixture attempt')
+    if job.get('experiment_id') != 'code-generation' or job.get('mode') != 'generate':
+        raise ValueError('output_manifest must belong to a code-generation generate attempt; a fixture is graded by its own grade block')
     source = read_json(manifest.parent / 'metadata.json')
     if source.get('suite_sha256') != sha256_file(case['suite']):
         raise ValueError('The attempt was generated from another suite than the one this grade case names')
+    if source.get('identity') != case['identity'] or source.get('synthetic'):
+        raise ValueError('identity must be that of the graded attempt: ' + json.dumps(source.get('identity'), sort_keys=True))
     result = read_json(manifest.parent / 'result.json') if (manifest.parent / 'result.json').is_file() else {}
-    with manifest.open(encoding='utf-8') as handle:
-        rows = [json.loads(line) for line in handle if line.strip()]
+    rows = read_rows(manifest)
     if not any(isinstance(row.get('output'), str) for row in rows):
         raise ValueError('The attempt holds no saved outputs: generate with save_outputs=true')
     graded = [{key: value for key, value in row.items() if key != 'output'}
               for row in grade_rows(rows, suite, runner, block['timeout_s'], output)]
-    _write_rows(output / 'requests.jsonl', graded)
+    write_rows(output / 'requests.jsonl', graded)
     placement = result.get('placement') if isinstance(result.get('placement'), dict) else {}
     summary = _summary(block, image_ref, graded)
     write_json(output / 'metadata.json', {
-        'experiment_id': 'code-generation', 'benchmark': source.get('benchmark'), 'synthetic': bool(source.get('synthetic')),
-        'identity': case['identity'], 'graded_identity': source.get('identity'),
+        'experiment_id': 'code-generation', 'benchmark': source.get('benchmark'), 'synthetic': False,
+        'identity': case['identity'],
         'experiment_settings': {
             'graded_job_id': job.get('job_id'), 'graded_attempt_id': manifest.parent.name,
             'graded_requests_sha256': sha256_file(manifest), 'graded_measurement_sha256': source.get('measurement_sha256'),
@@ -2198,7 +2407,7 @@ def grade_attempt(case, suite, output, block, image_ref, runner):
         'planned_tasks': source.get('planned_tasks', []), 'grading': summary,
         'provenance_kind': 'hidden tests run in an isolated container against the saved outputs of the graded attempt'})
     write_json(output / 'telemetry.json', [])
-    return {'status': 'failed' if summary['grader_errors'] else 'succeeded', 'grading': summary, 'synthetic': bool(source.get('synthetic'))}
+    return {'status': 'failed' if summary['grader_errors'] else 'succeeded', 'grading': summary, 'synthetic': False}
 ```
 
 - [ ] **Step 5: Run the tests and see them pass**
@@ -2209,7 +2418,7 @@ Run:
 python -m unittest tests.test_code_generation
 ```
 
-Expected: PASS. The output contains: `Ran 31 tests`; `OK`. On Windows the three tests of the container script are skipped, and the last line is `OK (skipped=3)`.
+Expected: PASS. The output contains: `Ran 35 tests`; `OK`. On Windows the five tests of the container script are skipped, and the last line is `OK (skipped=5)`.
 
 - [ ] **Step 6: Commit**
 
@@ -2232,7 +2441,7 @@ git commit -m "Add the isolated grading lane for generated programs"
 - Consumes: `workload` (Task 2), `metrics` (Task 3), `placement` (Task 4), `grade` (Task 5).
 - Produces, in the package: `MANIFEST` with the modes `fixture`, `generate` and `grade`; `GENERIC_RANKING = False`; `validate(case, root, mode)`; `input_files(case, root, mode)`; `setup_platforms(parameters, mode)`; `host_requirements(parameters, mode)`; `execute(job, output, root)`; `report_supplement`.
 
-**What the code must do.** `fixture` runs the suite through the shared request loop with the reference solutions as replies. `generate` does, in this order: refuse unresolved provenance placeholders; check the placement against the lock, which must exist now; resolve the grading image if the case has a `grade` block; verify the artifact against its lock, with the model-offloading rule that the weights exceed the VRAM for `xlarge` and `2xlarge`; read the installation state; read the GPU memory in use; start a sampler and then the server; run the suite; ask Ollama what it holds; stop the server; build the placement record; and, last, grade. A server that exits or does not become ready in time is a result of the tier: the job fails with `load_failed`, and writes the planned tasks so that they stay in the denominators. Any other error before the suite runs, such as a port in use, is a fault of the setup and is raised. A run that does not conform to its tier fails with the reason and keeps its rows. `grade` grades a finished attempt into a new one. A case with a `grade` block needs `save_outputs`, and `generate` needs it in any case, so that a job can be graded later.
+**What the code must do.** `fixture` runs the suite through the shared request loop with the reference solutions as replies. `generate` does the cheap checks first, in this order: refuse every provenance value that the shared request loop would refuse, and a placeholder model file; check the placement against the lock, which must exist now; resolve the grading image if the case has a `grade` block; read the installation state, which the case names at its top level in `installation_state`, where setup and the readiness check look for it too; read the GPU memory in use. In VRAM, as in hardware fit, it starts no server when that reading already decides the run: without a reading, or with weights larger than the free VRAM, the job fails with `not_in_vram` and the reason. Then it verifies the artifact against its lock, with the model-offloading rule that the weights exceed the VRAM for `xlarge` and `2xlarge`; starts a sampler and then the server; runs the suite; asks Ollama what it holds; stops the server; builds the placement record; and, last, grades. A server that exits or does not become ready in time is a result of the tier: the job fails with `load_failed`. A job that served no request writes the planned tasks, so that they stay in the denominators. Any other error before the suite runs, such as a port in use, is a fault of the setup and is raised. After the request loop, the rows are written again with non-ASCII characters escaped. A run that does not conform to its tier fails with the reason and keeps its rows. `grade` grades a finished attempt into a new one. A case with a `grade` block needs `save_outputs`, and `generate` needs it in any case, so that a job can be graded later.
 
 The registrations follow those of the embedding models experiment: each keeps the line of that experiment and adds its own after it.
 
@@ -2270,9 +2479,9 @@ class GenerateTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.dir = Path(self.tmp.name)
-        handler = type('PerTestModel', (Model,), {'replies': {
+        self.handler = type('PerTestModel', (Model,), {'replies': {
             f'def {task["entry_point"]}(': fixture_response(task) for task in load_suite(SUITE)['tasks']}})
-        self.server = ThreadingHTTPServer(('127.0.0.1', 0), handler)
+        self.server = ThreadingHTTPServer(('127.0.0.1', 0), self.handler)
         thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         thread.start()
         self.addCleanup(thread.join)
@@ -2291,8 +2500,8 @@ class GenerateTests(unittest.TestCase):
                            'model_sha256': f'{1:064x}', 'template_sha256': 'c' * 64, 'backend_version': 'protocol-test',
                            'quantization': 'Q4_K_M', 'context_tokens': 4096, 'timeout_s': 5, 'os_id': 'ubuntu-26.04-native',
                            'hardware_profile': 'msi-raider-18-hx-ai', 'placement_notes': 'Protocol fixture server; scripted GPU readings'},
+                'installation_state': str(self.state),
                 'placement': {'tier': tier, 'artifact_root': str(self.dir / 'model'), 'artifact_lock': str(self.dir / 'model.lock.json'),
-                              'installation_state': str(self.state),
                               'launch': {'model_file': 'model.gguf', 'gpu_layers': 999 if tier in ('small', 'medium', 'large') else 24}}}
         case.update(changes)
         return case
@@ -2382,6 +2591,31 @@ class GenerateTests(unittest.TestCase):
             self.run_case(self.case(grade={}), image=missing)
         self.assertEqual(self.events, [])
 
+    def test_a_run_that_cannot_end_inside_vram_starts_no_server(self):
+        from llm_eval.experiments.code_generation.metrics import report_supplement
+        result = self.run_case(self.case(), used=(None, None))      # no reading to judge the run by
+        self.assertEqual((result['status'], result['reason'], result['placement']['verdict']), ('failed', 'gpu_memory_unobserved', 'not_in_vram'))
+        self.assertEqual(self.events, [])
+        self.verified.assert_not_called()      # and the artifact was not hashed for nothing
+        self.assertEqual(len(read_json(self.out / 'metadata.json')['planned_tasks']), 6)
+        shutil.rmtree(self.out)
+        result = self.run_case(self.case('large', 18.5), used=(9000.0, 9000.0))      # 18.5 GiB do not fit beside 9 GiB in use
+        self.assertEqual((result['reason'], self.events), ('artifact_exceeds_free_vram', []))
+        data, _ = report_supplement([{'job_id': 'job-1', 'attempt_id': 'a', 'record_type': 'metadata', 'data': read_json(self.out / 'metadata.json')},
+                                     {'job_id': 'job-1', 'attempt_id': 'a', 'record_type': 'metadata', 'data': result}])
+        self.assertEqual((data['jobs'][0]['tier'], data['jobs'][0]['placement_verdict'], data['jobs'][0]['failed_or_missing_tasks']),
+                         ('large', 'not_in_vram', 6))
+
+    def test_a_line_separator_in_a_reply_does_not_split_its_row(self):
+        signature = 'def collapse_spaces('
+        self.handler.replies[signature] = self.handler.replies[signature].replace('```python\n', '```python\n# first\u2028second\n')
+        result = self.run_case(self.case())
+        self.assertEqual(result['status'], 'succeeded')
+        text = (self.out / 'requests.jsonl').read_text(encoding='utf-8')
+        self.assertNotIn('\u2028', text)      # written escaped, so the report builder reads one row for one line
+        self.assertEqual(len(text.splitlines()), 6)
+        self.assertTrue(any('\u2028' in row['output'] for row in self.rows()))      # and the reply itself is unchanged
+
     def test_a_run_that_left_vram_fails_its_tier(self):
         result = self.run_case(self.case(), used=(1000.0, 3000.0), log='load_tensors: offloaded 10/29 layers to GPU\n')
         self.assertEqual((result['status'], result['reason'], result['placement']['verdict']), ('failed', 'layers_on_cpu', 'not_in_vram'))
@@ -2424,8 +2658,13 @@ class GenerateTests(unittest.TestCase):
         self.state = state
 
     def test_unresolved_examples_and_missing_locks_never_start_a_backend(self):
+        for key, value in (('model_revision', 'REPLACE_WITH_EXACT_MODEL_REVISION'), ('backend_version', 'unknown'), ('served_model', 'latest')):
+            case = self.case()
+            case['config'][key] = value      # every value the shared request loop would refuse, before a model is loaded
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'placeholders'):
+                self.run_case(case)
         case = self.case()
-        case['config']['model_revision'] = 'REPLACE_WITH_EXACT_MODEL_REVISION'
+        case['placement']['launch']['model_file'] = 'REPLACE_WITH_WEIGHT_FILE_NAME.gguf'
         with self.assertRaisesRegex(ValueError, 'placeholders'):
             self.run_case(case)
         case = self.case()
@@ -2449,6 +2688,8 @@ class GenerateTests(unittest.TestCase):
         plugin.validate(fixture, ROOT, 'fixture')
         with self.assertRaisesRegex(ValueError, 'no placement'):
             plugin.validate(dict(fixture, placement=self.case()['placement']), ROOT, 'fixture')
+        with self.assertRaisesRegex(ValueError, 'no installation state'):
+            plugin.validate(dict(fixture, installation_state=str(self.state)), ROOT, 'fixture')
         with self.assertRaisesRegex(ValueError, 'save_outputs'):
             plugin.validate(dict(fixture, grade={}), ROOT, 'fixture')
         grade = {'identity': {'harness': 'llama.cpp', 'model': 'm'}, 'suite': str(SUITE), 'output_manifest': str(self.dir / 'a/requests.jsonl')}
@@ -2524,7 +2765,7 @@ Run:
 python -m unittest tests.test_code_generation
 ```
 
-Expected: FAIL. The output contains: `KeyError: 'code-generation'`; `FAILED (errors=11)`.
+Expected: FAIL. The output contains: `KeyError: 'code-generation'`; `FAILED (errors=16)`.
 
 - [ ] **Step 3: Write the plugin**
 
@@ -2544,7 +2785,7 @@ import subprocess
 from llm_eval.common import read_json, write_json
 from llm_eval.core import hardware
 from llm_eval.core.contracts import fields, identifier, integer
-from llm_eval.experiments.content_common import execute_tasks, validate_settings
+from llm_eval.experiments.content_common import _placeholder, execute_tasks, validate_settings
 from . import grade as grading, placement as tiers
 from .metrics import report_supplement, score
 from .workload import fixture_response, load_suite, messages
@@ -2575,21 +2816,24 @@ def validate(case, root, mode='fixture'):
         return
     if case.get('synthetic', False) != (mode == 'fixture'):
         raise ValueError('fixture mode requires synthetic=true; generate requires synthetic=false')
-    validate_settings(case, mode, allowed_fields=('placement', 'grade'), required_fields=('placement',) if mode == 'generate' else ())
+    validate_settings(case, mode, allowed_fields=('placement', 'grade', 'installation_state'),
+                      required_fields=('placement',) if mode == 'generate' else ())
     suite = load_suite(case['suite'])
     if 'grade' in case:
         grading.settings(case['grade'])
         if not case.get('save_outputs', False):
             raise ValueError('a graded run needs save_outputs=true: the container tests the saved programs')
     if mode == 'fixture':
-        if 'placement' in case:
-            raise ValueError('a fixture run measures no server: it has no placement')
+        if 'placement' in case or 'installation_state' in case:
+            raise ValueError('a fixture run measures no server: it has no placement and no installation state')
         for task in suite['tasks']:
             if not score(fixture_response(task, suite['language']), task, suite['language'])['static_pass']:
                 raise ValueError('Reference solutions must pass the static checks')
         return
     if not case.get('save_outputs', False):
         raise ValueError('generate mode needs save_outputs=true: grading, now or later, tests the saved programs')
+    if 'installation_state' in case and (not isinstance(case['installation_state'], str) or not case['installation_state']):
+        raise ValueError('installation_state must be a file path')
     tiers.check_placement(case, root)
 
 
@@ -2608,11 +2852,32 @@ def host_requirements(parameters, mode):
 
 
 def _run(job, output, root, suite):
+    """The shared request loop on the suite. Its rows are then written again with non-ASCII characters escaped: a saved
+    reply can hold a line separator such as U+2028, which the report builder would take for the end of a row."""
     language = suite['language']
-    return execute_tasks(job, output, root, suite['tasks'], benchmark=suite['id'],
-                         messages=lambda task, case: messages(task, case, language),
-                         score=lambda text, task: score(text, task, language),
-                         fixture_response=lambda task: fixture_response(task, language))
+    result = execute_tasks(job, output, root, suite['tasks'], benchmark=suite['id'],
+                           messages=lambda task, case: messages(task, case, language),
+                           score=lambda text, task: score(text, task, language),
+                           fixture_response=lambda task: fixture_response(task, language))
+    rows = Path(output) / 'requests.jsonl'
+    grading.write_rows(rows, grading.read_rows(rows))
+    return result
+
+
+def _unserved(job, output, suite, placement, samples):
+    """The attempt of a job whose server did not serve the suite: the planned tasks stay in the denominators."""
+    case = job['parameters']
+    output.mkdir(parents=True, exist_ok=True)
+    planned = [{'task_id': task['id'], 'category': task['category'], **score(None, task, suite['language'])} for task in suite['tasks']]
+    write_json(output / 'metadata.json', {
+        'experiment_id': job['experiment_id'], 'benchmark': suite['id'], 'synthetic': False, 'identity': case['identity'],
+        'config': case['config'],
+        'experiment_settings': {key: case[key] for key in ('placement', 'grade', 'installation_state') if key in case},
+        'distinct_tasks': len(planned), 'planned_tasks': planned, 'completed_measured_requests': 0, 'failed_requests': 0})
+    (output / 'requests.jsonl').write_text('', encoding='utf-8')
+    write_json(output / 'telemetry.json', samples)
+    return {'status': 'failed', 'reason': placement['reason'], 'requests': 0, 'failed_requests': 0, 'synthetic': False,
+            'placement': placement}
 
 
 def _grader(case):
@@ -2636,31 +2901,38 @@ def _graded(result, output, suite, grader):
 
 
 def _generate(job, output, root):
-    """A measured run: verify the locked artifact, start the server on it, run the suite, record where the model was."""
+    """A measured run: check everything that is cheap, verify the locked artifact, start the server on it, run the
+    suite, record where the model was, and grade after the server has stopped."""
     from llm_eval import artifacts, launch, telemetry      # looked up at call time, so a test can replace them
     from llm_eval.adapters import endpoint_parts
     from llm_eval.experiments.hardware_fit import evidence, measured
     case = job['parameters']
     config, spec = case['config'], case['placement']
-    if any(isinstance(config[key], str) and config[key].upper().startswith(('REPLACE', 'TODO', 'YOUR_')) for key in PINS):
+    if any(_placeholder(config[key]) for key in PINS) or _placeholder(spec['launch']['model_file']):
         raise ValueError('Replace example provenance placeholders before model evaluation')
     lock = tiers.check_placement(case, root)
     if lock is None:
         raise ValueError('placement.artifact_lock must exist at run time: lock the artifact with `python -m llm_eval lock` first')
     suite = load_suite(case['suite'])
     grader = _grader(case)      # a missing image or docker stops the job here, before the model is loaded
-    profile = job.get('hardware_profile') or hardware.profile(config, root)
-    bounds = dict(hardware.limits(config, root), reserve_mib=profile['gpu'].get('initial_reserve_gib', 0) * 1024)
-    artifacts.verify_artifact(spec['artifact_root'], lock, spec['tier'] not in tiers.IN_VRAM, profile['gpu']['vram_gib'])
-    state_path = Path(spec.get('installation_state') or Path(root) / '.platforms' / config['os_id'] / config['platform'] / 'state.json')
+    state_path = Path(case.get('installation_state') or Path(root) / '.platforms' / config['os_id'] / config['platform'] / 'state.json')
     if not state_path.is_file():
         raise ValueError(f"No installation state for {config['platform']} on {config['os_id']}: run `llm-eval setup --campaign` first")
     state = read_json(state_path)
+    profile = job.get('hardware_profile') or hardware.profile(config, root)
+    bounds = dict(hardware.limits(config, root), reserve_mib=profile['gpu'].get('initial_reserve_gib', 0) * 1024)
+    output = Path(output)
     device = evidence.device(telemetry.gpu_snapshot(), profile['gpu']['name'], spec['launch'].get('gpu', 0)) or {}
     baseline = device.get('used_mib')
+    if spec['tier'] in tiers.IN_VRAM:      # as in hardware fit: no server is started for a run that cannot end inside VRAM
+        refusal = ('gpu_memory_unobserved' if device.get('total_mib') is None or baseline is None else
+                   'artifact_exceeds_free_vram' if evidence.exceeds_free_vram(lock['weight_bytes'], device['total_mib'],
+                                                                              bounds['reserve_mib'], baseline) else None)
+        if refusal:
+            return _unserved(job, output, suite, tiers.refused(case, lock, bounds, device, baseline, refusal), [])
+    artifacts.verify_artifact(spec['artifact_root'], lock, spec['tier'] not in tiers.IN_VRAM, profile['gpu']['vram_gib'])
     server = dict(config, artifact_root=spec['artifact_root'], artifact_lock=spec['artifact_lock'], launch=spec['launch'],
                   load_timeout_s=spec.get('load_timeout_s', 900))
-    output = Path(output)
     sampler = telemetry.Sampler()      # entered before the backend, so the model load is sampled too
     ps, result, error, started = {'size': None, 'size_vram': None}, None, None, False
     try:
@@ -2682,18 +2954,9 @@ def _generate(job, output, root):
         error = type(exc).__name__      # the server exited, or did not become ready in time: a result of the tier, not a fault of the case
     log_path = output / 'backend/backend.log'
     log_text = log_path.read_text(encoding='utf-8', errors='replace') if log_path.is_file() else ''
-    if error:      # the backend never served the suite: keep the denominators and say why
-        placement = tiers.unstarted(case, lock, bounds, device, baseline, sampler.samples, log_text, error)
-        planned = [{'task_id': task['id'], 'category': task['category'], **score(None, task, suite['language'])} for task in suite['tasks']]
-        output.mkdir(parents=True, exist_ok=True)
-        write_json(output / 'metadata.json', {
-            'experiment_id': job['experiment_id'], 'benchmark': suite['id'], 'synthetic': False, 'identity': case['identity'],
-            'config': config, 'experiment_settings': {'placement': spec}, 'distinct_tasks': len(planned),
-            'planned_tasks': planned, 'completed_measured_requests': 0, 'failed_requests': 0})
-        (output / 'requests.jsonl').write_text('', encoding='utf-8')
-        write_json(output / 'telemetry.json', sampler.samples)
-        return {'status': 'failed', 'reason': placement['reason'], 'requests': 0, 'failed_requests': 0, 'synthetic': False,
-                'placement': placement}
+    if error:
+        return _unserved(job, output, suite, tiers.unstarted(case, lock, bounds, device, baseline, sampler.samples, log_text, error),
+                         sampler.samples)
     placement = tiers.record(case, lock, bounds, device, baseline, sampler.samples, log_text, ps)
     result['placement'] = placement
     if not placement['conforms']:
@@ -2913,7 +3176,7 @@ Run:
 python -m unittest tests.test_code_generation
 ```
 
-Expected: PASS. The output contains: `Ran 42 tests`; `OK`.
+Expected: PASS. The output contains: `Ran 48 tests`; `OK`.
 
 - [ ] **Step 7: Run the tests of the files you changed**
 
@@ -3424,7 +3687,7 @@ Run:
 python -m unittest tests.test_code_generation
 ```
 
-Expected: PASS. The output contains: `Ran 47 tests`; `OK`.
+Expected: PASS. The output contains: `Ran 53 tests`; `OK`.
 
 Run:
 
@@ -3712,7 +3975,7 @@ A `generate` job starts its own server. It verifies the artifact against its loc
 | `placement.launch.gpu_offload` | LM Studio, which takes a share and not a layer count. `max` in VRAM; a number from 0 to below 1 for `xlarge` and `2xlarge`. |
 | `placement.launch.threads`, `placement.launch.gpu`, `placement.launch.import_mode` | CPU threads, the GPU index, and how LM Studio imports the file, as in the [platform workflows](../../docs/WORKFLOWS.md). Extra engine arguments are refused: they could change the placement the tier states. |
 | `placement.load_timeout_s` | Optional. Seconds the harness may take to import and load the file before the job gives up, 60 to 86,400, default 900. The generated cases allow 1,800 for `xlarge` and 7,200 for `2xlarge`. |
-| `placement.installation_state` | Optional path of the harness's installation state. Default: `.platforms/OS_ID/PLATFORM/state.json`, which `llm-eval setup --campaign` writes. |
+| `installation_state` | Optional, at the top level of the case as in hardware fit: the path of the harness's installation state. Default: `.platforms/OS_ID/PLATFORM/state.json`, which `llm-eval setup --campaign` writes. Setup and the readiness check read the same field. |
 | `config.model_sha256` | The SHA-256 of the locked weight file. For an artifact of several weight files, the digest of the lock. Planning refuses another value once the lock exists. |
 | `config.request_options` | Extra request fields. The generated Ollama cases send `think: false`, and `think: "low"` for gpt-oss, which cannot switch reasoning off. The other harnesses take no such field with a request, so their cases measure the model's own behaviour. |
 | `grade.image`, `grade.timeout_s` | Present: the job tests its saved programs in this container image, with this time limit in seconds for one call of a program (1 to 600, default 10). Absent: the job is not graded. |
@@ -3745,18 +4008,19 @@ Generated code never runs in the harness process, and never on the host outside 
 docker build -t llm-eval-code-grader containers/code-generation
 ```
 
-A graded job resolves the image to its local ID before it loads the model, so a missing image or a stopped Docker ends the job in seconds. After the server has stopped, each program of a measured repetition that passed the static checks runs in a container of its own: no network, a read-only root, no capabilities, one CPU, 1 GiB of memory, 64 processes, and read-only mounts of the program and of its task's tests. The container prints one JSON line of counts; the program's own output is discarded. A row then carries:
+A graded job resolves the image to its local ID before it loads the model, so a missing image or a stopped Docker ends the job in seconds. After the server has stopped, each program of a measured repetition that passed the static checks runs in a container of its own: no network, a read-only root, no capabilities, an unprivileged user, one CPU, 1 GiB of memory, 64 processes, no log kept by Docker, and read-only mounts of the program and of its task's tests. The container prints one JSON line of counts. What a program prints is dropped inside the container, the harness reads at most 1 MiB of the container's output, and it accepts the line only when every field has the expected form. A row then carries:
 
 | `grade_status` | Meaning |
 |---|---|
 | `passed` | Every hidden call returned the expected value or raised the expected exception. |
 | `failed` | At least one call did not; `tests_passed` and `test_failures` say which. |
 | `load_error` | The module could not be loaded, or does not define the function. |
-| `timeout` | The container exceeded its wall-clock limit and was removed. A single call that exceeds `grade.timeout_s` counts as a failed call, not as this. |
+| `timeout` | The container exceeded its wall-clock limit and was removed. A single call that exceeds `grade.timeout_s` counts as a failed call, not as this: the limit interrupts a call again every second, so only a program that catches every exception, the limit's own included, runs to the wall-clock limit. |
+| `crashed` | The container was killed before it printed a result, as it is when a program exhausts the memory limit. |
 | `not_run` | The program failed the static checks, or the row holds no valid reply. Its tests count as not passed. |
 | `grader_error` | The container gave no result, or the saved reply is not the program that was checked. This fails the job, not the model. |
 
-To grade later, copy [`cases/grade.example.json`](cases/grade.example.json) next to a local campaign, set `output_manifest` to the `requests.jsonl` of the finished attempt and the identity to that of the graded case, and run a campaign with mode `grade` on any host with Docker. The grade job writes a new attempt; it never changes the attempt it grades. Its rows repeat the generation timings, so one row reads as a full result. [Security notes](../../docs/SECURITY.md#code-generation-grading).
+To grade later, copy [`cases/grade.example.json`](cases/grade.example.json) next to a local campaign, set `output_manifest` to the `requests.jsonl` of the finished `generate` attempt and the identity to that of the graded case, and run a campaign with mode `grade` on any host with Docker. The grade job refuses an identity other than the graded attempt's, so that no result appears under another model's name. It writes a new attempt; it never changes the attempt it grades. Its rows repeat the generation timings, so one row reads as a full result. [Security notes](../../docs/SECURITY.md#code-generation-grading).
 
 ## Placement evidence
 
@@ -3768,7 +4032,7 @@ Every `generate` job returns a placement record with its result:
 - whether the host paged, with the same rules as model offloading: swap counters on Linux, an operator attestation on Windows, the guest's view under WSL2;
 - the bytes the system read from disk during the run.
 
-In VRAM, the verdict is the [hardware fit](../hardware-fit/README.md) rule: the peak stayed within capacity, the backend reported no layer or cache on the CPU, and GPU memory rose by at least 80 % of the weight bytes. A run that fails it has `not_in_vram` with the reason, and the job fails; its measurements stay in the report under that verdict. Beyond VRAM, a run cannot be in VRAM, so the verdict says what the host did instead: `offloaded_resident` (no paging seen), `offloaded_paging`, `offloaded_unknown`, `disk_streamed` (bytes were read from disk) or `disk_unobserved`. Any tier fails when the peak crossed the VRAM reserve, because the driver may then have spilled into shared memory. A server that never served the suite gives `load_failed` with the reason the log shows; the tasks stay in the denominators, so a harness that cannot load a tier is a recorded result and not a gap.
+In VRAM, the verdict is the [hardware fit](../hardware-fit/README.md) rule: the peak stayed within capacity, the backend reported no layer or cache on the CPU, and GPU memory rose by at least 80 % of the weight bytes. A run that fails it has `not_in_vram` with the reason, and the job fails; its measurements stay in the report under that verdict. As in hardware fit, a job starts no server when the reading before the launch already decides it: without a GPU reading (`gpu_memory_unobserved`), or with weights larger than the free VRAM (`artifact_exceeds_free_vram`). Beyond VRAM, a run cannot be in VRAM, so the verdict says what the host did instead: `offloaded_resident` (no paging seen), `offloaded_paging`, `offloaded_unknown`, `disk_streamed` (bytes were read from disk) or `disk_unobserved`. Any tier fails when the peak crossed the VRAM reserve, because the driver may then have spilled into shared memory. A server that never served the suite gives `load_failed` with the reason the log shows; the tasks stay in the denominators, so a harness that cannot load a tier is a recorded result and not a gap.
 
 The VRAM counter is device-wide and sampled once a second, the disk counter is system-wide, and placement is what the backend logged, not a per-layer measurement.
 
@@ -4029,9 +4293,11 @@ The [code generation experiment](../experiments/code-generation/README.md) start
 ```markdown
 ## Code generation grading
 
-The [code generation experiment](../experiments/code-generation/README.md) is the one place where this repository runs a program that a model wrote, and it does so only inside a container. The job that generates programs parses them and never runs them. The grading lane then runs each program that passed the static checks in a container of its own: no network, a read-only root, every capability dropped, no new privileges, one CPU, 1 GiB of memory without swap, 64 processes, a 16 MiB temporary directory without execute permission, the calling user's ID rather than root, and no Docker socket. It mounts two files read-only, the program and the hidden tests of its task, and reads back one JSON line of counts; the program's output is discarded inside the container. The image tag is resolved to a local image ID once, and the ID is recorded with the attempt. A container that outlasts its wall-clock limit is removed by name.
+The [code generation experiment](../experiments/code-generation/README.md) is the one place where this repository runs a program that a model wrote, and it does so only inside a container. The job that generates programs parses them and never runs them. The grading lane then runs each program that passed the static checks in a container of its own: no network, a read-only root, every capability dropped, no new privileges, one CPU, 1 GiB of memory without swap, 64 processes, a 16 MiB temporary directory without execute permission, an unprivileged user (the calling user's ID, or the image's own user when the harness runs as root), no Docker socket, and no log kept by the Docker daemon. It mounts two files read-only, the program and the hidden tests of its task. The image tag is resolved to a local image ID once, and the ID is recorded with the attempt. A container that outlasts its wall-clock limit, or whose job is interrupted, is removed by name.
 
-A program runs in the same process as the script that counts its results. A program written to deceive that script could forge the counts, and the static checks refuse only the plain routes to it (`os`, `sys`, `__import__`, `__builtins__`). The lane protects the host from a program; it does not protect the score from an adversarial one.
+What comes back is bounded and checked. The script in the container drops what a program prints, limits the program's memory below the container's limit, so that a program that fills memory fails its call instead of being killed, and interrupts a call that outlasts its time limit again every second. The harness reads at most 1 MiB of the container's output, discards its error stream, and accepts one line only when it is exactly the object the script writes for that number of calls. The names of exceptions in it must be plain identifiers: a program can give an exception class any name, and these names are written into rows that reports publish.
+
+A program runs in the same process as the script that counts its results. A program written to deceive that script could forge the counts, write to the container's output directly until the harness stops reading, or catch every interrupt and run to the wall-clock limit; the static checks refuse only the plain routes to it (`os`, `sys`, `__import__`, `__builtins__`). The lane protects the host from a program; it does not protect the score from an adversarial one.
 
 The static checks are not a security boundary. A list of forbidden names is easy to evade; it records whether a model followed the prompt. The boundary is the container, and a container is an isolation measure, not a guarantee: a kernel or runtime flaw can cross it. Build the image from [`containers/code-generation`](../containers/code-generation) yourself, review its base image as you would any dependency, keep Docker current, and grade on a machine without credentials or personal files in reach of the Docker daemon. The hidden tests and reference solutions are in the repository, so a model that was trained on this repository may have seen them; the suite is a contract check, not a held-out benchmark.
 
@@ -4058,7 +4324,7 @@ Run:
 python -m unittest tests.test_code_generation
 ```
 
-Expected: PASS. The output contains: `Ran 50 tests`; `OK`.
+Expected: PASS. The output contains: `Ran 56 tests`; `OK`.
 
 Run:
 
@@ -4093,7 +4359,7 @@ Run:
 python -m unittest discover -s tests
 ```
 
-Expected: PASS. The output contains: `Ran 1052 tests`; `OK (skipped=1)`. The count is that of `main` at `98922eb`, 1,002, plus the 50 tests of this plan; it grows with `main`. On Windows three more tests are skipped.
+Expected: PASS. The output contains: `Ran 1058 tests`; `OK (skipped=1)`. The count is that of `main` at `98922eb`, 1,002, plus the 56 tests of this plan; it grows with `main`. On Windows five more tests are skipped.
 
 - [ ] **Step 2: Run the fixture campaign as CI runs it**
 
@@ -4377,7 +4643,7 @@ Status: not run.
 python -m llm_eval run --campaign configs/local/code-generation/campaign-in-vram.json
 ```
 
-Every job hashes its artifact, starts its server, runs one warmup and three measured passes of six tasks, stops the server and grades. A job that ends `not_in_vram` failed its tier, and the reason says how: `vram_reserve_exceeded` (the peak crossed the reserve), `layers_on_cpu` (the backend placed layers or cache on the CPU), `gpu_use_below_weights`, or `gpu_memory_unobserved`. Do not shrink the context or close programs to make it pass and then report it as the same case: report the failed run, and run a changed configuration as a case of its own. A job whose model wrote a reply without a code block ends as failed with every row recorded; that is a result.
+Every job hashes its artifact, starts its server, runs one warmup and three measured passes of six tasks, stops the server and grades. A job that ends `not_in_vram` failed its tier, and the reason says how: `vram_reserve_exceeded` (the peak crossed the reserve), `layers_on_cpu` (the backend placed layers or cache on the CPU), `gpu_use_below_weights`, `gpu_memory_unobserved`, or `artifact_exceeds_free_vram` (the weights were larger than the VRAM that was free before the launch, so no server was started). Do not shrink the context or close programs to make it pass and then report it as the same case: report the failed run, and run a changed configuration as a case of its own. A job whose model wrote a reply without a code block ends as failed with every row recorded; that is a result.
 
 Status: not run. The in-VRAM verdict is the one hardware fit has published for the same harnesses.
 
@@ -4403,7 +4669,7 @@ Status: not run. What each harness does with a file larger than memory is not kn
 
 - [ ] **Step 5: Grade later what was generated without a container**
 
-Only for a host that ran cases without the `grade` block. For each finished attempt, copy `experiments/code-generation/cases/grade.example.json` to `configs/local/code-generation/grade-LABEL-HARNESS.json`, set `suite` to the absolute path of the suite, `output_manifest` to the `requests.jsonl` of the attempt, and `identity` to that of the graded case, and run a campaign with mode `grade` that names these files as its cases, on a host with the image of Task 11.
+Only for a host that ran cases without the `grade` block. For each finished attempt, copy `experiments/code-generation/cases/grade.example.json` to `configs/local/code-generation/grade-LABEL-HARNESS.json`, set `suite` to the absolute path of the suite, `output_manifest` to the `requests.jsonl` of the attempt, and `identity` to that of the graded case, which the grade job checks, and run a campaign with mode `grade` that names these files as its cases, on a host with the image of Task 11.
 
 Status: late grading of a prepared attempt directory is a test of Part A. It has not run through the scheduler.
 
@@ -4472,10 +4738,11 @@ Checked on 2026-12-07 on Linux, in a cloud container without a GPU, with Python 
 
 - **The prototype.** Part A was first written test first in a worktree of its own. Every file block of this plan is the text of that prototype.
 - **The plan, built by carrying it out.** A script built this document from the prototype. While building it, the script applied the 58 file instructions of Part A to a new worktree of `main` at `98922eb`, in order and as the Markdown states them, ran 26 `Run:` blocks there, and took every exit status and every string after "The output contains" from the real output. The push and the pull request of Task 9 were not run. Each of the 8 commits left a clean working tree. Afterwards the 84 files that the prototype adds or changes were byte for byte those of the built tree, and the built tree had no other change.
-- **The plan, replayed from this file.** A second script, which shares no code with the first, read this Markdown file alone, carried out the same 58 file instructions and 26 `Run:` blocks in another new worktree, and checked each Expected line. The committed file tree of both worktrees has the git tree id `6b7a80e75601a6c94463935620713411e11cfe15`.
-- **The whole suite** (Task 9, Step 1) on the finished tree: `Ran 1,052 tests`, `OK (skipped=1)`. `main` at `98922eb` has 1,002 tests, and this plan adds 50.
+- **The plan, replayed from this file.** A second script, which shares no code with the first, read this Markdown file alone, carried out the same 58 file instructions and 26 `Run:` blocks in another new worktree, and checked each Expected line. The committed file tree of both worktrees has the git tree id `de404632b0d437cdffca4b9b6d092c8c6fd61eac`.
+- **The whole suite** (Task 9, Step 1) on the finished tree: `Ran 1,058 tests`, `OK (skipped=1)`. `main` at `98922eb` has 1,002 tests, and this plan adds 56.
 - **The fixture campaign** (Task 9, Step 2) succeeded and printed the report row that the step states.
 - **A graded fixture campaign** (Task 11, Step 2) ran through the scheduler with a stand-in for the `docker` command, which executed the container's script on the two mounted files outside a container: the six reference solutions passed their hidden tests, and the report row read `6/6` in every count.
+- **Reviewed.** Two independent reviewers read the built tree, one for the correctness of the new code against the code it calls and one for the security of the grading lane. Their 18 findings were checked against the code and are fixed in this document: the harness reads a bounded amount of container output and checks every field of the result line; the container has a fixed hash seed, so one program gets one result; a time limit cannot be swallowed and a program that fills memory fails its call; a container never runs as root and is removed when a job is interrupted; a job refuses early what it would refuse late; late grading refuses another identity; and rows are written with line separators escaped. A third review, of completeness against the request, did not run.
 - **A measured job without a model.** The tests of Task 6 run `generate` end to end against a loopback server that replies with the reference solutions, with a scripted launcher, scripted GPU readings and a scripted grader, for a run in VRAM, a run that left VRAM, an offloaded run, a server that never became ready, a fault of the setup and a missing grading image.
 
 **Not checked:** Windows, and Python 3.11 and 3.12; a Docker daemon, so neither the image build nor a real container; the managed launch of any harness with these cases; a model or a GPU; every model size and file layout that the repository does not record; the origin facts of the ten new models beyond what web search results quoted; the comparison of the diagram's image across matplotlib builds, which the test allows a small tolerance for, as the legal diagram's test does; the GitHub workflows, which run only when the code is pushed; and Part B as a whole (each of its steps says in a Status line what is known about it). The checks of the pull request in Task 9 are the first run on Windows and on Python 3.11 and 3.12: read them before you mark it ready.
@@ -4491,6 +4758,7 @@ Part A needs none of these: it ships the recommended choices, and a different an
 5. **Reasoning.** Recommended: as shipped: Ollama cases send `think: false`, or `"low"` for gpt-oss, and the other harnesses run the model's default inside a 4,096-token cap. An explicit setting on every harness needs a check of what each accepts.
 6. **An invalid reply fails the attempt.** Recommended: keep the rule of the other content experiments. Counting a reply without a code block as wrong inside a successful attempt would change the shared request loop.
 7. **Extra engine arguments.** Recommended: refuse them. If Task 14, Step 4 shows that a harness needs a flag to read a file larger than memory, allow that flag by name in `placement.py`, with a test.
-8. **A separate result channel for the grader.** Recommended: not in this version. The container protects the host; a program that sets out to forge its counts could. A child process for the program, with the tests kept in the parent, would close that.
+8. **A separate result channel for the grader.** Recommended: not in this version. The container protects the host, and the harness bounds and checks what comes back, but a program that sets out to forge its counts still could. A child process for the program, with the tests kept in the parent, would close that.
 9. **More harnesses.** Recommended: measure the five GGUF harnesses first. AirLLM's layer streaming is the next candidate for the disk lane; it needs the worker protocol, which the shared request loop does not speak.
-10. **The dated coverage table of the visual guide.** It is a snapshot through 2026-12-03 that `scripts/render_reader_visuals.py` redraws. Recommended: refresh it, with this experiment added, in the pull request that publishes the first results.
+10. **The report builder's line splitting.** `reporting/experiment.py` reads `requests.jsonl` with `str.splitlines()`, which also splits at U+2028, U+2029 and U+0085, so a saved reply that holds one of them breaks the report of its experiment. This plugin writes its rows with such characters escaped and changes no shared code. Recommended: split at the newline only in the report builder, in a change of its own, because any experiment with `save_outputs` can meet it.
+11. **The dated coverage table of the visual guide.** It is a snapshot through 2026-12-03 that `scripts/render_reader_visuals.py` redraws. Recommended: refresh it, with this experiment added, in the pull request that publishes the first results.
