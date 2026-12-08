@@ -496,13 +496,19 @@ def _peak(values):
     return round(float(max(found)), 6) if found else None
 
 
+def _whole(value):
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
 def _telemetry(samples, scope):
     """The arm's telemetry, built from the samples (never from `Sampler.summary()`, which carries free text)."""
     gpus = [g for s in samples for g in (s.get('gpus') or [])]
-    first = samples[0].get('system_disk_read_bytes') if samples else None
-    last = samples[-1].get('system_disk_read_bytes') if samples else None
-    # A counter that went backwards (a disk removed from the system-wide sum) gives no figure, never a negative one.
-    counted = all(isinstance(v, int) and not isinstance(v, bool) for v in (first, last)) and last >= first
+    reads = [s.get('system_disk_read_bytes') for s in samples]
+    first, last = (reads[0], reads[-1]) if reads else (None, None)
+    known = [v for v in reads if _whole(v)]
+    # A counter that went backwards anywhere (a disk removed from the system-wide sum) gives no figure: the difference of the
+    # ends would undercount the reads, or be negative. One unreadable sample between readable ends keeps the figure.
+    counted = _whole(first) and _whole(last) and all(b >= a for a, b in zip(known, known[1:]))
     gpu_peak = telemetry.gpu_used_peak(gpus)      # unknown, not a lower reading, when one figure was impossible
     return {'memory_scope': scope, 'system_used_gib_peak': _peak(s.get('system_used_gib') for s in samples),
             'swap_used_gib_peak': _peak(s.get('swap_used_gib') for s in samples), 'gpu_used_mib_peak': _peak([gpu_peak]),

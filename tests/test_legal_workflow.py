@@ -814,9 +814,13 @@ class GenerationTests(unittest.TestCase):
     def test_a_disk_counter_that_went_backwards_gives_no_figure(self):
         """A negative byte count would make the whole report unpublishable; a counter that dropped is unknown instead."""
         w = workflow()
-        samples = [{'system_disk_read_bytes': 5000}, {'system_disk_read_bytes': 4096}]
-        self.assertIsNone(w._telemetry(samples, 'host')['disk_read_bytes'])
-        self.assertEqual(w._telemetry(samples[::-1], 'host')['disk_read_bytes'], 904)
+        reads = lambda *values: [{'system_disk_read_bytes': v} if v is not None else {} for v in values]
+        self.assertIsNone(w._telemetry(reads(5000, 4096), 'host')['disk_read_bytes'])
+        self.assertIsNone(w._telemetry(reads(1000, 500, 4096), 'host')['disk_read_bytes'])      # dropped and recovered mid-arm
+        self.assertEqual(w._telemetry(reads(4096, 5000), 'host')['disk_read_bytes'], 904)
+        self.assertEqual(w._telemetry(reads(1000, None, 4096), 'host')['disk_read_bytes'], 3096)      # one unreadable sample
+        self.assertIsNone(w._telemetry(reads(None, 4096), 'host')['disk_read_bytes'])
+        self.assertIsNone(w._telemetry([], 'host')['disk_read_bytes'])
 
 
 class PreflightTests(unittest.TestCase):
