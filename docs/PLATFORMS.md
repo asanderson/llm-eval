@@ -146,3 +146,20 @@ The [embedding models experiment](../experiments/embedding-models/README.md) use
 - **Ollama.** Use `/api/embed`. Its `/v1/embeddings` route forwards only `model`, `input` and `dimensions`, so `truncate` and the context length cannot be set there. The experiment sends `num_ctx` and `num_batch` with every request, and Ollama answers HTTP 400 to an input that does not fit.
 - **LM Studio.** Load the model with `lms load KEY --identifier NAME --context-length N --gpu max`. LM Studio ignores `truncate`: it embeds the first tokens of an over-long input without an error. It reports zero tokens, which the experiment records as unavailable. It answers a request for any model name with the loaded model.
 - **KoboldCpp.** Start it with `--embeddingsmodel FILE --embeddingsgpu --embeddingsmaxctx N`; no text model is needed. Without `--embeddingsgpu` the embedding model runs on the CPU. It ignores the `model` field and names the loaded file in its reply. With `truncate: false` it answers an over-long input with an empty vector and HTTP 200.
+
+## Code generation tiers
+
+The [code generation experiment](../experiments/code-generation/README.md) starts its own server for every job, through the managed launcher that hardware fit and model offloading use, on llama.cpp, ik_llama.cpp, KoboldCpp, LM Studio and Ollama. It needs the installation state that `llm-eval setup --campaign FILE` writes under `.platforms/OS_ID/PLATFORM/`.
+
+| Harness | Every layer on the GPU (small, medium, large) | Split (xlarge, 2xlarge) | Port of the generated cases |
+|---|---|---|---|
+| llama.cpp, ik_llama.cpp | `launch.gpu_layers` 999 (`-ngl 999`) | `launch.gpu_layers` 0 to 998 | 8120, 8121 |
+| KoboldCpp | `launch.gpu_layers` 999 (`--gpulayers 999`) | `launch.gpu_layers` 0 to 998 | 8122 |
+| Ollama | `launch.gpu_layers` 999 (`PARAMETER num_gpu 999` in the generated Modelfile) | `launch.gpu_layers` 0 to 998 | 11435, with a model store of its own under the installation prefix |
+| LM Studio | `launch.gpu_offload` `max` (`lms load --gpu max`) | `launch.gpu_offload` from 0 to below 1 | 1234 |
+
+- **One file on every harness.** A case names the locked GGUF file, and every harness loads that file: Ollama through a generated Modelfile, LM Studio through an import of the locked file. A library tag of the same name can be another build of another size, and so another tier.
+- **Split GGUF files.** llama.cpp, ik_llama.cpp and KoboldCpp load a GGUF split into parts by its first part, and the Ollama launcher imports the directory of the parts. The LM Studio launcher imports only the named part, so a split file ends an LM Studio job with `load_failed`. Files above 50 GB are usually split; for the `2xlarge` tier prefer a publisher's single file where one exists.
+- **Ollama imports by copying.** `ollama create` copies the weights into its store, so an Ollama job needs free disk space of the size of the model again, and the import of a large file takes minutes before the first request.
+- **Reasoning.** Ollama takes `think` with a request, and the generated Ollama cases send `think: false` (`"low"` for gpt-oss). The OpenAI-compatible endpoints of the other harnesses take no such field from these cases, so a model that thinks by default thinks there, inside the output cap. KoboldCpp builds its own chat prompt, which has changed scores in published runs. Compare a model across harnesses with that in mind.
+- **Files larger than memory.** What each harness does with a `2xlarge` file has not been measured here. llama.cpp maps the file and reads pages as it needs them; a harness that checks free memory before loading may refuse the file. A refusal, an out-of-memory error or a load that outlasts `load_timeout_s` is recorded as `load_failed` with the line the backend logged.

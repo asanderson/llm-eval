@@ -1121,5 +1121,72 @@ class ExampleTests(unittest.TestCase):
                                 for found in jobs.values() for job in found))
 
 
+class DocumentTests(unittest.TestCase):
+    DIAGRAM = ROOT / 'diagrams/code-generation-tiers.md'
+
+    def test_tier_diagram_matches_its_renderer_and_the_tier_rule(self):
+        from llm_eval.experiments.code_generation import placement as tiers
+        source = self.DIAGRAM.read_text(encoding='utf-8')
+        bounds = tiers.boundaries(BOUNDS)
+        self.assertEqual([bounds['small'][1], bounds['medium'][1], bounds['large'][1], bounds['xlarge']], [6.0, 12.0, 18.7, [24, 74]])
+        self.assertEqual(tiers.boundaries(dict(BOUNDS, ram_budget_gib=46))['xlarge'][1], 68)
+        for text in ('up to 6 GiB', 'up to 12 GiB', 'up to 18.7 GiB', 'above 24 GiB', 'up to 74 GiB (68 under WSL2)', 'above 74 GiB'):
+            self.assertIn(text, source)      # the sizes the Raider profile gives the tier rule
+        for verdict in ('in_vram', 'not_in_vram', 'offloaded_resident', 'offloaded_paging', 'offloaded_unknown', 'disk_streamed',
+                        'disk_unobserved', 'load_failed'):
+            self.assertIn(verdict, source)
+        self.assertTrue(self.DIAGRAM.with_suffix('.png').read_bytes().startswith(b'\x89PNG\r\n\x1a\n'))
+        if importlib.util.find_spec('matplotlib') is None:
+            self.skipTest('matplotlib is not installed (the reporting extra); the rendering was not compared')
+        # Re-render into a temporary copy: the Mermaid source byte for byte, the PNG pixel for pixel within a small
+        # tolerance (font rasterisation differs slightly between matplotlib builds).
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp)
+            (copy / 'scripts').mkdir()
+            (copy / 'diagrams').mkdir()
+            shutil.copy(ROOT / 'scripts/render_code_generation_diagram.py', copy / 'scripts')
+            done = subprocess.run([sys.executable, str(copy / 'scripts/render_code_generation_diagram.py')], capture_output=True, text=True, timeout=300)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertEqual((copy / 'diagrams/code-generation-tiers.md').read_bytes(), self.DIAGRAM.read_bytes())
+            import matplotlib.image
+            committed = matplotlib.image.imread(str(self.DIAGRAM.with_suffix('.png')))
+            rendered = matplotlib.image.imread(str(copy / 'diagrams/code-generation-tiers.png'))
+            self.assertEqual(committed.shape, rendered.shape)
+            self.assertLess(float(abs(committed - rendered).mean()), 0.02)
+
+    def test_documents_name_the_experiment_where_a_reader_looks_for_it(self):
+        expected = {'README.md': ('[Code generation](experiments/code-generation/README.md) · [Decision models]',
+                                  '| [Code generation](experiments/code-generation/README.md) | Does the program pass its hidden tests'),
+                    'docs/METHODOLOGY.md': ('| Code generation | Tasks that pass their hidden tests per minute',
+                                            'runs the hidden tests of its own suite in an isolated container',
+                                            '`xlarge` in the offload lane and `2xlarge` in the disk lane'),
+                    'docs/TEST_DATA.md': ('| [Code generation](../experiments/code-generation/README.md) |',),
+                    'docs/VISUAL_GUIDE.md': ('| Code generation |', '(../diagrams/code-generation-tiers.md)'),
+                    'docs/MODEL_CANDIDATES.md': ('## Code generation\n',),
+                    'docs/PLATFORMS.md': ('## Code generation tiers\n',),
+                    'docs/SECURITY.md': ('## Code generation grading\n',),
+                    '.github/workflows/experiment-smoke.yml': ('          - code-generation\n',),
+                    'experiments/code-generation/README.md': ('(../../diagrams/code-generation-tiers.png)', '## The grading lane\n'),
+                    'configs/examples/code-generation/README.md': ('scripts/code_generation_cases.py --out',)}
+        for name, texts in expected.items():
+            content = (ROOT / name).read_text(encoding='utf-8')
+            for text in texts:
+                with self.subTest(document=name, text=text):
+                    self.assertIn(text, content)
+            if name.endswith('.md'):
+                self.assertNotIn('```mermaid', content, name)      # Mermaid sources live under diagrams/
+
+    def test_candidate_table_lists_the_models_of_the_matrix_in_their_tiers(self):
+        matrix = read_json(EXPERIMENT / 'matrix.json')
+        section = (ROOT / 'docs/MODEL_CANDIDATES.md').read_text(encoding='utf-8').split('## Code generation\n')[1].split('\n## ')[0]
+        rows = [line for line in section.splitlines() if line.startswith('| ') and not line.startswith(('| Tier', '|---'))]
+        self.assertEqual([row.split('|')[1].strip() for row in rows], [model['tier'] for model in matrix['models']])
+        for row, model in zip(rows, matrix['models']):
+            with self.subTest(model=model['id'], quantization=model['quantization']):
+                self.assertIn(model['quantization'], row)
+                if 'as above' not in row:
+                    self.assertIn('https://huggingface.co/' + model['source'], row)
+
+
 if __name__ == '__main__':
     unittest.main()

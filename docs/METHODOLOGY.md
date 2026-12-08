@@ -19,6 +19,7 @@ Time qualifying configurations across independent sessions with alternating run 
 | Visual analysis | End-to-end time per image or clip, including preprocessing |
 | Transcription | Real-time factor and time to first transcript where streaming is required |
 | Embedding models | Passages indexed per second and p95 time to embed one query |
+| Code generation | Tasks that pass their hidden tests per minute of generation and p95 time to first text, within one tier and placement verdict |
 
 ### Next measurements on the Raider
 
@@ -34,7 +35,7 @@ Give DGX Spark and each Mac Studio, Mac mini and MacBook Pro chip/memory combina
 2. What quality is preserved at that precision, and what are prompt-processing and sustained generation latency?
 3. Which placement, engine, and OS give the best result on this actual laptop?
 
-Use separate lanes: **offload** (weights exceed VRAM; no paging-dependent operation), **control** (weights may fit VRAM), **disk** (explicit weight streaming/offload). Strata's intrinsic PLE lookup is recorded separately; it is not equivalent to OS swap or streaming all model layers from disk. A smaller quantization that fits VRAM is useful but does not satisfy the offload criterion. A BF16 version of a small model is a precision/capacity experiment, not evidence that BF16 is the fastest way to run it.
+Use separate lanes: **offload** (weights exceed VRAM; no paging-dependent operation), **control** (weights may fit VRAM), **disk** (explicit weight streaming/offload). The [code generation experiment](../experiments/code-generation/README.md) assigns the lane from the weight bytes of the locked artifact: its `small`, `medium` and `large` tiers run in the control lane with every layer on the GPU, `xlarge` in the offload lane and `2xlarge` in the disk lane. Strata's intrinsic PLE lookup is recorded separately; it is not equivalent to OS swap or streaming all model layers from disk. A smaller quantization that fits VRAM is useful but does not satisfy the offload criterion. A BF16 version of a small model is a precision/capacity experiment, not evidence that BF16 is the fastest way to run it.
 
 `lock` calculates selected weight-file bytes, and a real offload run refuses artifacts <=24 GiB. This is a screening rule: serialized tensor layout, runtime conversion, and resident allocations differ. A directory containing duplicate precisions can make that check meaningless, so one selected variant per directory is mandatory. Exact source commit and SHA256 record provenance, not model safety.
 
@@ -69,7 +70,7 @@ Record effective CPU threads, expert placement, GPU layers, KV type/location, pr
 3. **Context sweep:** 4K, 8K, 16K, 32K configured context. Keep prompt+output within the model's native limit; Llama 3 70B is capped at 8K. Use actual tokenizer counts, not character approximations. `context-retrieval.json` labels character sizes honestly; select an appropriate subset for each run. Servers that silently truncate must be configured to reject overflow before a result is accepted.
 4. **Thread/placement sweep:** change one control at a time. Record cache/expert hit rates from the backend where available. The harness does not currently automate these sweeps.
 5. **Thermal stability:** run the chosen workload for 15–30 minutes on AC and inspect steady-state clocks, power, temperature, throughput, and memory. Run order should be randomized or alternated; allow thermal recovery between settings.
-6. **Quality evaluation:** add licensed, versioned real task suites and human review. For coding, an isolated EvalPlus or SWE-bench environment is an extension, not currently implemented. Never execute generated code in the benchmark harness or a trusted host environment.
+6. **Quality evaluation:** add licensed, versioned real task suites and human review. For coding, the [code generation experiment](../experiments/code-generation/README.md) runs the hidden tests of its own suite in an isolated container; an isolated EvalPlus or SWE-bench environment is an extension, not currently implemented. Never execute generated code in the benchmark harness or a trusted host environment.
 
 Repeated identical prompts may hit prefix caches. Set and record a cache policy; either disable prompt reuse on the server for uncached-prefill experiments or label the test cached. Warmup != cold-start measurement. Cold-load comparisons require an explicitly controlled fresh process and disk-cache state; do not call OS cache-dropping commands or reboot automatically.
 
