@@ -430,5 +430,291 @@ class TierTests(unittest.TestCase):
                          ('not_in_vram', 'artifact_exceeds_free_vram', False, None))
 
 
+class GradeTests(unittest.TestCase):
+    def setUp(self):
+        from llm_eval.experiments.code_generation.workload import fixture_response, load_suite
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = Path(self.tmp.name)
+        self.suite = load_suite(SUITE)
+        self.task = self.suite['tasks'][0]
+        self.reply = fixture_response(self.task)
+        self.total = len(self.task['_tests']['calls'])
+
+    def row(self, text=None, **changes):
+        from llm_eval.experiments.code_generation.metrics import score
+        text = self.reply if text is None else text
+        return {'task_id': self.task['id'], 'category': self.task['category'], 'warmup': False, 'repetition': 0, 'status': 'ok',
+                'synthetic': False, 'output': text, **score(text, self.task), **changes}
+
+    def passed(self):
+        return {'kind': 'result', 'total': self.total, 'passed': self.total, 'failures': [], 'load_error': None}
+
+    def runner(self, *results):
+        calls, queue = [], list(results)
+
+        def run(solution, tests, entry_point, timeout, count):
+            calls.append((Path(solution).read_text(encoding='utf-8'), Path(tests).name, entry_point, timeout, count))
+            return queue.pop(0)
+        run.calls = calls
+        return run
+
+    def test_only_programs_that_passed_the_static_checks_are_run(self):
+        from llm_eval.experiments.code_generation import grade as grading
+        runner = self.runner(self.passed(),
+                             {'kind': 'result', 'total': self.total, 'passed': 1, 'failures': [{'index': 0, 'kind': 'wrong_result'}], 'load_error': None},
+                             {'kind': 'result', 'total': self.total, 'passed': 0, 'failures': [], 'load_error': 'NameError'},
+                             {'kind': 'timeout'}, {'kind': 'no_result', 'exit_code': 125}, {'kind': 'crashed', 'exit_code': 137})
+        unsafe = fence('import os\ndef collapse_spaces(text):\n    return text')
+        rows = [self.row(warmup=True), self.row(), self.row(repetition=1), self.row(repetition=2), self.row(repetition=3),
+                self.row(repetition=4), self.row(repetition=9), self.row(unsafe, repetition=5), self.row('no code', repetition=6),
+                self.row(repetition=7, code_sha256='0' * 64), self.row(repetition=8, status='error')]
+        graded = grading.grade_rows(rows, self.suite, runner, 7, self.dir)
+        self.assertEqual(graded[0], rows[0])      # a warmup is not graded
+        self.assertEqual([row['grade_status'] for row in graded[1:]],
+                         ['passed', 'failed', 'load_error', 'timeout', 'grader_error', 'crashed', 'not_run', 'not_run', 'grader_error', 'not_run'])
+        self.assertEqual([row['tests_pass'] for row in graded[1:]], [True] + [False] * 9)
+        self.assertEqual([row['quality_pass'] for row in graded[1:]], [True] + [False] * 9)
+        self.assertTrue(all(row['quality_basis'] == 'hidden_tests' and row['tests_total'] == self.total for row in graded[1:]))
+        self.assertEqual(graded[2]['test_failures'], [{'index': 0, 'kind': 'wrong_result'}])
+        self.assertEqual(rows[1]['grade_status'], None)      # the rows that were passed in are not changed
+        self.assertEqual(len(runner.calls), 6)      # the unsafe, the missing, the mismatched and the failed reply never reached it
+        self.assertEqual(runner.calls[0], (self.task['_solution'].rstrip('\n') + '\n', 'collapse_spaces.json', 'collapse_spaces', 7, self.total))
+        self.assertEqual(list(self.dir.iterdir()), [])      # no program is left on disk
+
+    def test_container_is_locked_down_and_named_by_image_id(self):
+        from llm_eval.experiments.code_generation import grade as grading
+        seen, removed = [], []
+        line = '{"total": 2, "passed": 2, "failures": [], "load_error": null}'
+
+        def invoke(argv, timeout):
+            seen.append((argv, timeout))
+            if len(seen) == 2:
+                raise subprocess.TimeoutExpired(argv, timeout)
+            if len(seen) == 3:
+                raise KeyboardInterrupt()
+            return 0, 'noise\n' + line + '\n'
+
+        def cleanup(argv, **options):
+            removed.append(argv)
+        run = grading.docker_runner(IMAGE_ID, invoke, cleanup)
+        paths = (self.dir / 's.py', self.dir / 't.json', 'f', 5, 2)
+        self.assertEqual(run(*paths), {'kind': 'result', 'total': 2, 'passed': 2, 'failures': [], 'load_error': None})
+        argv, timeout = seen[0]
+        for flag in ('--rm', '--network', 'none', '--read-only', '--cap-drop', 'ALL', 'no-new-privileges', '--pids-limit', '--memory',
+                     '--cpus', '--user', '--log-driver'):
+            self.assertIn(flag, argv)
+        self.assertEqual(argv[argv.index('--log-driver') + 1], 'none')      # the daemon keeps no copy of what a program writes
+        self.assertFalse(any(part.startswith('/') and part != '/work/solution.py' and part != '/work/tests.json' for part in argv))
+        self.assertNotIn('--privileged', argv)
+        self.assertEqual(argv[-5:], [IMAGE_ID, '/work/solution.py', '/work/tests.json', 'f', '5'])
+        self.assertEqual(sum(part.endswith(',readonly') for part in argv), 2)
+        self.assertEqual(timeout, 5 * 3 + 60)
+        source = Path('/data/runs/a/s.py').resolve()      # Windows puts a drive before the path and writes its own separators
+        self.assertEqual(grading.mount('/data/runs/a/s.py', '/work/solution.py'), f'type=bind,source={source},target=/work/solution.py,readonly')
+        self.assertIn('"source=', grading.mount('/data/runs, 2026/s.py', '/work/solution.py'))      # docker reads the value as CSV
+        self.assertEqual(run(*paths), {'kind': 'timeout'})
+        self.assertEqual(removed[0][:3], ['docker', 'rm', '-f'])      # a hung container is removed
+        self.assertEqual(removed[0][3], seen[1][0][seen[1][0].index('--name') + 1])
+        with self.assertRaises(KeyboardInterrupt):      # an interrupted job does not leave its container behind either
+            run(*paths)
+        self.assertEqual(removed[1][3], seen[2][0][seen[2][0].index('--name') + 1])
+        with patch.object(os, 'getuid', return_value=0, create=True), patch.object(os, 'getgid', return_value=0, create=True):
+            as_root = grading.docker_runner(IMAGE_ID, invoke, cleanup)
+        as_root(*paths)
+        self.assertEqual(seen[3][0][seen[3][0].index('--user') + 1], '10001:10001')      # never root inside the container
+
+    def test_only_the_exact_result_line_is_accepted(self):
+        from llm_eval.experiments.code_generation import grade as grading
+        good = '{"total": 2, "passed": 1, "failures": [{"index": 1, "kind": "exception:KeyError"}], "load_error": null}'
+        self.assertEqual(grading.parse_result('printed by a program\n' + good + '\n', 2)['failures'], [{'index': 1, 'kind': 'exception:KeyError'}])
+        self.assertEqual(grading.parse_result('{"total": 2, "passed": 0, "failures": [], "load_error": "NameError"}', 2)['load_error'], 'NameError')
+        for text in ('', 'not json\n', '{"total": 3, "passed": 3, "failures": [], "load_error": null}', '{"total": 2}',
+                     '{"total": 2, "passed": 5, "failures": [], "load_error": null}',
+                     '{"total": 2, "passed": 2, "failures": [{"index": 0, "kind": "timeout"}], "load_error": null}',
+                     '{"total": 2, "passed": 1, "failures": [{"index": 1, "kind": "exception:<b>report</b>"}], "load_error": null}',
+                     '{"total": 2, "passed": 1, "failures": [{"index": NaN, "kind": "timeout"}], "load_error": null}',
+                     '{"total": 2, "passed": 0, "failures": [{"index": 1, "kind": "timeout"}, {"index": 1, "kind": "timeout"}], "load_error": null}',
+                     '{"total": 2, "passed": 0, "failures": [], "load_error": "two words"}', '[' * 100000):
+            with self.subTest(text=text[:60]):      # a program can choose the name of an exception class: it is not trusted
+                self.assertIsNone(grading.parse_result(text, 2))
+        run = grading.docker_runner(IMAGE_ID, lambda argv, timeout: (1, 'not json\n'), lambda argv, **options: None)
+        self.assertEqual(run(self.dir / 's.py', self.dir / 't.json', 'f', 5, 2), {'kind': 'no_result', 'exit_code': 1})
+        killed = grading.docker_runner(IMAGE_ID, lambda argv, timeout: (137, ''), lambda argv, **options: None)
+        self.assertEqual(killed(self.dir / 's.py', self.dir / 't.json', 'f', 5, 2), {'kind': 'crashed', 'exit_code': 137})
+
+    def test_container_output_is_read_up_to_a_limit(self):
+        from llm_eval.experiments.code_generation import grade as grading
+        self.assertEqual(grading.run_capped([sys.executable, '-c', 'print("one line")'], 30), (0, 'one line' + os.linesep))
+        flood = 'import sys\nwhile True:\n    sys.stdout.write("x" * 65536)'
+        with self.assertRaises(subprocess.TimeoutExpired):      # reading stops at the limit; the time limit ends the writer
+            grading.run_capped([sys.executable, '-c', flood], 3, limit=200000)
+
+    def test_image_is_resolved_to_an_id_or_refused(self):
+        from llm_eval.experiments.code_generation import grade as grading
+        self.assertEqual(grading.image_id('llm-eval-code-grader', lambda argv, **o: subprocess.CompletedProcess(argv, 0, stdout=IMAGE_ID + '\n', stderr='')),
+                         IMAGE_ID)
+        for invoke in (lambda argv, **o: subprocess.CompletedProcess(argv, 1, stdout='', stderr='No such image'),
+                       lambda argv, **o: subprocess.CompletedProcess(argv, 0, stdout='latest\n', stderr='')):
+            with self.assertRaisesRegex(ValueError, 'grading image'):
+                grading.image_id('llm-eval-code-grader', invoke)
+
+        def missing(argv, **options):
+            raise FileNotFoundError('docker')
+        with self.assertRaisesRegex(ValueError, 'docker is not available'):
+            grading.image_id('llm-eval-code-grader', missing)
+        self.assertEqual(grading.settings({}), {'image': 'llm-eval-code-grader', 'timeout_s': 10})
+        for bad in ({'image': '--privileged'}, {'image': 'a b'}, {'timeout_s': 0}, {'network': 'host'}):
+            with self.subTest(bad=bad):
+                with self.assertRaises(ValueError):
+                    grading.settings(bad)
+
+    def attempt(self, outputs=True):
+        """A finished attempt directory as the scheduler leaves it."""
+        attempt = self.dir / 'campaign/experiments/code-code-generation-1/jobs/job-1/attempt-1'
+        attempt.mkdir(parents=True)
+        rows = [self.row(warmup=True), self.row(elapsed_s=2.0), self.row('no code', repetition=1)]
+        if not outputs:
+            rows = [{key: value for key, value in row.items() if key != 'output'} for row in rows]
+        (attempt / 'requests.jsonl').write_text(''.join(json.dumps(row) + '\n' for row in rows), encoding='utf-8')
+        write_json(attempt / 'job.json', {'job_id': 'job-1', 'experiment_id': 'code-generation', 'mode': 'generate',
+                                          'parameters': {'placement': {'tier': 'small'}}})
+        write_json(attempt / 'metadata.json', {'experiment_id': 'code-generation', 'benchmark': 'original-code-v1', 'synthetic': False,
+                                               'identity': {'harness': 'llama.cpp', 'model': 'm'}, 'suite_sha256': sha256_file(SUITE),
+                                               'measurement_sha256': 'c' * 64, 'planned_tasks': [{'task_id': t['id']} for t in self.suite['tasks']]})
+        write_json(attempt / 'result.json', {'status': 'succeeded', 'placement': {'tier': 'small', 'lane': 'control', 'verdict': 'in_vram', 'weight_gib': 4.4}})
+        return attempt
+
+    def late(self, attempt, runner):
+        from llm_eval.experiments.code_generation import grade as grading
+        case = {'identity': {'harness': 'llama.cpp', 'model': 'm'}, 'suite': str(SUITE), 'output_manifest': str(attempt / 'requests.jsonl')}
+        return grading.grade_attempt(case, self.suite, self.dir / 'graded', grading.settings({}), IMAGE_ID, runner)
+
+    def test_grading_in_place_adds_results_to_the_rows_and_the_metadata(self):
+        from llm_eval.experiments.code_generation import grade as grading
+        attempt = self.attempt()
+        summary = grading.grade_in_place(attempt, self.suite, grading.settings({'timeout_s': 5}), IMAGE_ID, self.runner(self.passed()))
+        rows = [json.loads(line) for line in (attempt / 'requests.jsonl').read_text(encoding='utf-8').splitlines()]
+        self.assertEqual([row.get('grade_status') for row in rows], [None, 'passed', 'not_run'])
+        self.assertTrue(all('output' in row for row in rows))      # the local attempt keeps the programs it tested
+        self.assertEqual((summary['image_id'], summary['per_call_timeout_s'], summary['graded_rows'], summary['not_run_rows'], summary['grader_errors']),
+                         (IMAGE_ID, 5, 1, 1, 0))
+        self.assertIn('--network', summary['container_limits'])
+        self.assertEqual(read_json(attempt / 'metadata.json')['grading'], summary)
+        self.assertEqual([path.name for path in attempt.iterdir() if path.name.endswith('.writing')], [])
+
+    def test_late_grading_writes_a_new_attempt_that_names_the_graded_one(self):
+        from llm_eval.experiments.code_generation.metrics import report_supplement
+        attempt = self.attempt()
+        before = sha256_file(attempt / 'requests.jsonl')
+        result = self.late(attempt, self.runner(self.passed()))
+        self.assertEqual(result['status'], 'succeeded')
+        self.assertEqual(sha256_file(attempt / 'requests.jsonl'), before)      # the graded attempt is evidence: it is not changed
+        rows = [json.loads(line) for line in (self.dir / 'graded/requests.jsonl').read_text(encoding='utf-8').splitlines()]
+        self.assertEqual([row.get('grade_status') for row in rows], [None, 'passed', 'not_run'])
+        self.assertTrue(all('output' not in row for row in rows))
+        self.assertEqual(rows[1]['elapsed_s'], 2.0)      # the generation timing travels with the graded row
+        metadata = read_json(self.dir / 'graded/metadata.json')
+        settings = metadata['experiment_settings']
+        self.assertEqual((settings['graded_job_id'], settings['graded_attempt_id'], settings['graded_requests_sha256']), ('job-1', 'attempt-1', before))
+        self.assertEqual((settings['tier'], settings['placement_verdict']), ('small', 'in_vram'))
+        self.assertEqual((metadata['grading']['image_id'], metadata['grading']['graded_rows']), (IMAGE_ID, 1))
+        records = [{'job_id': 'g', 'attempt_id': 'a', 'record_type': 'request', 'data': row} for row in rows]
+        records.append({'job_id': 'g', 'attempt_id': 'a', 'record_type': 'metadata', 'data': metadata})
+        job = report_supplement(records)[0]['jobs'][0]
+        self.assertEqual((job['kind'], job['graded_job_id'], job['tier'], job['placement_verdict'], job['tests_pass_tasks'], job['distinct_tasks']),
+                         ('grade', 'job-1', 'small', 'in_vram', 1, 6))
+
+    def test_late_grading_refuses_what_it_cannot_trust(self):
+        with self.assertRaisesRegex(ValueError, 'does not exist'):
+            self.late(self.dir / 'nowhere', self.runner())
+        attempt = self.attempt(outputs=False)
+        with self.assertRaisesRegex(ValueError, 'save_outputs'):
+            self.late(attempt, self.runner())
+        write_json(attempt / 'job.json', {'job_id': 'job-1', 'experiment_id': 'summarization', 'mode': 'evaluate'})
+        with self.assertRaisesRegex(ValueError, 'code-generation'):
+            self.late(attempt, self.runner())
+        write_json(attempt / 'job.json', {'job_id': 'job-1', 'experiment_id': 'code-generation', 'mode': 'fixture'})
+        with self.assertRaisesRegex(ValueError, 'generate attempt'):      # a fixture is graded by its own grade block
+            self.late(attempt, self.runner())
+        write_json(attempt / 'job.json', {'job_id': 'job-1', 'experiment_id': 'code-generation', 'mode': 'generate'})
+        write_json(attempt / 'metadata.json', {'suite_sha256': 'd' * 64})
+        with self.assertRaisesRegex(ValueError, 'another suite'):
+            self.late(attempt, self.runner())
+        write_json(attempt / 'metadata.json', {'suite_sha256': sha256_file(SUITE), 'identity': {'harness': 'ollama', 'model': 'other'}})
+        with self.assertRaisesRegex(ValueError, 'identity must be that of the graded attempt'):      # no result under another model's name
+            self.late(attempt, self.runner())
+
+    def test_grader_failure_fails_the_job_not_the_program(self):
+        result = self.late(self.attempt(), self.runner({'kind': 'no_result', 'exit_code': 125}))
+        self.assertEqual((result['status'], result['grading']['grader_errors']), ('failed', 1))
+
+
+@unittest.skipUnless(hasattr(signal, 'SIGALRM'), 'the container entry point is POSIX-only: it runs in a Linux container')
+class ContainerEntryPointTests(unittest.TestCase):
+    """run_tests.py is what the container runs. Here it runs programs written in this repository only, never a model's."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = Path(self.tmp.name)
+        self.tests = self.dir / 'tests.json'
+        write_json(self.tests, {'calls': [{'args': [1, 2], 'expected': 3}, {'args': [1.5, 1.5], 'expected': 3.0},
+                                          {'args': [[1], [2]], 'expected': [1, 2]}, {'args': ['a', 1], 'raises': 'TypeError'}]})
+
+    def run_tests(self, code, entry='add', timeout=2):
+        solution = self.dir / 'solution.py'
+        solution.write_text(code, encoding='utf-8')
+        done = subprocess.run([sys.executable, '-s', '-P', str(RUN_TESTS), str(solution), str(self.tests), entry, str(timeout)],
+                              capture_output=True, text=True, timeout=60, env=dict(os.environ, PYTHONHASHSEED='0'))
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(len(done.stdout.splitlines()), 1)      # one JSON line, whatever the program printed
+        return json.loads(done.stdout)
+
+    def test_counts_results_exceptions_and_wrong_types(self):
+        self.assertEqual(self.run_tests('def add(a, b):\n    return a + b\n'), {'total': 4, 'passed': 4, 'failures': [], 'load_error': None})
+        wrong = self.run_tests('def add(a, b):\n    print("noise")\n    return 3\n')
+        self.assertEqual((wrong['passed'], [f['kind'] for f in wrong['failures']]), (2, ['wrong_result', 'no_exception']))      # 3 equals 3.0
+        self.assertEqual(self.run_tests('def add(a, b):\n    return str(a + b)\n')['passed'], 1)      # '3' is not 3
+        raised = self.run_tests('def add(a, b):\n    raise KeyError(a)\n')
+        self.assertEqual((raised['passed'], raised['failures'][0]['kind']), (0, 'exception:KeyError'))
+
+    def test_load_errors_exits_and_hangs_are_contained(self):
+        self.assertEqual(self.run_tests('def other():\n    pass\n')['load_error'], 'NameError')
+        self.assertEqual(self.run_tests('def add(a, b)\n')['load_error'], 'SyntaxError')
+        self.assertEqual(self.run_tests('import sys\nsys.exit(0)\n')['load_error'], 'SystemExit')
+        self.assertEqual(self.run_tests('while True:\n    pass\n', timeout=1)['load_error'], 'CallTimeout')
+        hung = self.run_tests('def add(a, b):\n    while True:\n        pass\n', timeout=1)
+        self.assertEqual((hung['passed'], {f['kind'] for f in hung['failures']}), (0, {'timeout'}))
+        quits = self.run_tests('def add(a, b):\n    raise SystemExit(0)\n')
+        self.assertEqual((quits['passed'], quits['failures'][0]['kind']), (0, 'exception:SystemExit'))
+        swallowed = self.run_tests('def add(a, b):\n    while True:\n        try:\n            while True:\n                pass\n'
+                                   '        except Exception:\n            continue\n', timeout=1)
+        self.assertEqual({f['kind'] for f in swallowed['failures']}, {'timeout'})      # `except Exception` does not swallow the limit
+        named = self.run_tests('def add(a, b):\n    raise type("report | <b>text</b>", (Exception,), {})()\n')
+        self.assertEqual({f['kind'] for f in named['failures']}, {'exception:other'})      # a class name is not passed on as text
+
+    @unittest.skipUnless(sys.platform.startswith('linux'), 'the address-space limit is enforced on Linux, where the container runs')
+    def test_a_program_that_fills_memory_fails_its_calls(self):
+        filled = self.run_tests('def add(a, b):\n    data = []\n    while True:\n        data.append("x" * 1048576)\n', timeout=20)
+        self.assertEqual({f['kind'] for f in filled['failures']}, {'exception:MemoryError'})
+
+    def test_one_program_gets_one_result(self):
+        write_json(self.tests, {'calls': [{'args': [['b', 'a', 'c', 'd', 'e', 'f'], 3], 'expected': ['a', 'b', 'c']}]})
+        by_set_order = 'def add(words, k):\n    return list(set(words))[:k]\n'
+        self.assertEqual(len({json.dumps(self.run_tests(by_set_order)) for _ in range(4)}), 1)      # the hash seed is fixed
+        dockerfile = (ROOT / 'containers/code-generation/Dockerfile').read_text(encoding='utf-8')
+        self.assertIn('PYTHONHASHSEED=0', dockerfile)
+        self.assertIn('ENTRYPOINT ["python", "-s", "-P", "/opt/grader/run_tests.py"]', dockerfile)      # -I would ignore the seed
+
+    def test_reference_solutions_pass_their_hidden_tests(self):
+        from llm_eval.experiments.code_generation.workload import load_suite
+        for task in load_suite(SUITE)['tasks']:
+            with self.subTest(task=task['id']):
+                done = subprocess.run([sys.executable, '-s', '-P', str(RUN_TESTS), task['_solution_path'], task['_tests_path'], task['entry_point'], '5'],
+                                      capture_output=True, text=True, timeout=60, env=dict(os.environ, PYTHONHASHSEED='0'))
+                result = json.loads(done.stdout)
+                self.assertEqual((result['passed'], result['failures'], result['load_error']), (result['total'], [], None))
+
+
 if __name__ == '__main__':
     unittest.main()
