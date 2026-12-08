@@ -1,0 +1,13 @@
+{"calls": [
+  {"args": ["1h30m"], "expected": 5400},
+  {"args": ["45s"], "expected": 45},
+  {"args": ["2h"], "expected": 7200},
+  {"args": ["1h1m1s"], "expected": 3661},
+  {"args": [" 10m "], "expected": 600},
+  {"args": ["90m"], "expected": 5400},
+  {"args": [""], "raises": "ValueError"},
+  {"args": ["1x"], "raises": "ValueError"},
+  {"args": ["h"], "raises": "ValueError"},
+  {"args": ["1h1h"], "raises": "ValueError"},
+  {"args": ["12"], "raises": "ValueError"}
+]}

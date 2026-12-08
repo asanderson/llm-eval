@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-12-05",
+  "checked_on": "2026-12-07",
   "rule": "A US model is one whose weights come only from organizations headquartered in the United States: the developer that released it and the developer of every base model. A base model is one whose weights it started from (as in fine-tuning, pruning or merging), an encoder or other network it contains, or a base model of any of these. Any other model used in training it, such as one that produced training data or labels or taught it in distillation, does not count, wherever its developer is. A quantization or format conversion by a third party does not change a model's origin. A model without an entry, or an organization without a country, is not a US model.",
   "organizations": {
     "Alibaba (Qwen)": {"country": "CN", "headquarters": "Hangzhou, Zhejiang", "source": "https://en.wikipedia.org/wiki/Alibaba_Group"},
@@ -9,6 +9,7 @@
     "Bespoke Labs": {"country": "US", "headquarters": "Mountain View, California", "source": "https://bespokelabs.ai/", "note": "BespokeLabs.AI, Inc., as the organization data of its site states"},
     "Cloudflare": {"country": "US", "headquarters": "San Francisco, California", "source": "https://en.wikipedia.org/wiki/Cloudflare"},
     "DeepSeek": {"country": "CN", "headquarters": "Hangzhou, Zhejiang", "source": "https://en.wikipedia.org/wiki/DeepSeek"},
+    "Essential AI": {"country": null, "note": "Not checked: record the headquarters with a source before Rnj-1 counts as a US model."},
     "Google": {"country": "US", "headquarters": "Mountain View, California", "source": "https://en.wikipedia.org/wiki/Google"},
     "IBM": {"country": "US", "headquarters": "Armonk, New York", "source": "https://en.wikipedia.org/wiki/IBM"},
     "Jared Palmer": {"country": null, "note": "Not checked: the kev decision models merge the publisher's adapters with Qwen bases, so they are not US models whatever the publisher's country."},
@@ -107,7 +108,17 @@
     "snowflake-arctic-embed2": {"developer": "Snowflake", "bases": ["BAAI", "Meta"], "source": "https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0", "note": "Ollama's snowflake-arctic-embed2 is Snowflake's arctic-embed-l-v2.0, which builds on BAAI's bge-m3-retromae, itself XLM-RoBERTa large (Facebook AI, now Meta) with further pretraining, by the model cards"},
     "bge-m3": {"developer": "BAAI", "bases": ["BAAI", "Meta"], "source": "https://huggingface.co/BAAI/bge-m3", "note": "Embedding model fine-tuned in stages from bge-m3-retromae, which is XLM-RoBERTa large (Facebook AI, now Meta) with further pretraining, by its model card"},
     "d3": {"developer": "vLLM Semantic Router", "bases": ["Alibaba (Qwen)"], "source": "https://ollama.com/library/d3", "note": "Decision models fine-tuned from Qwen3.5-4B and Qwen3.5-9B, by the GGUF metadata of the 4b-q8_0 and 9b-q8_0 tags; text, structured state and still images"},
-    "kev": {"developer": "Jared Palmer", "bases": ["Alibaba (Qwen)"], "source": "https://ollama.com/library/kev", "note": "Decision models that merge the publisher's adapters with Qwen3.5-4B-Base and Qwen3.5-9B-Base, by the GGUF metadata of the 4b-q8_0 and 9b-q8_0 tags; text only"}
+    "kev": {"developer": "Jared Palmer", "bases": ["Alibaba (Qwen)"], "source": "https://ollama.com/library/kev", "note": "Decision models that merge the publisher's adapters with Qwen3.5-4B-Base and Qwen3.5-9B-Base, by the GGUF metadata of the 4b-q8_0 and 9b-q8_0 tags; text only"},
+    "qwen25-coder-7b": {"developer": "Alibaba (Qwen)", "bases": ["Alibaba (Qwen)"], "source": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct", "note": "Instruction-tuned from Qwen2.5-Coder-7B"},
+    "qwen25-coder-14b": {"developer": "Alibaba (Qwen)", "bases": ["Alibaba (Qwen)"], "source": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct", "note": "Instruction-tuned from Qwen2.5-Coder-14B"},
+    "qwen3-coder-30b-moe": {"developer": "Alibaba (Qwen)", "source": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct"},
+    "qwen3-coder-next-80b-moe": {"developer": "Alibaba (Qwen)", "source": "https://huggingface.co/Qwen/Qwen3-Coder-Next"},
+    "granite42-8b": {"developer": "IBM", "source": "https://huggingface.co/ibm-granite/granite-4.2-8b", "note": "Base lineage not read on 2026-12-07: confirm it from the model card"},
+    "granite42-30b": {"developer": "IBM", "source": "https://huggingface.co/ibm-granite/granite-4.2-30b", "note": "Base lineage not read on 2026-12-07: confirm it from the model card"},
+    "rnj1-8b": {"developer": "Essential AI", "source": "https://huggingface.co/EssentialAI/rnj-1-instruct", "note": "Trained from scratch, as web search quoted its model card on 2026-12-07"},
+    "gemma4-12b": {"developer": "Google", "bases": ["Google"], "source": "https://huggingface.co/google/gemma-4-12B-it"},
+    "devstral-small2-24b": {"developer": "Mistral AI", "source": "https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512", "note": "Base lineage not read on 2026-12-07: confirm it from the model card"},
+    "devstral2-123b": {"developer": "Mistral AI", "source": "https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512"}
   },
   "aliases": {
     "qwen38-27b-ud-q4_k_xl": "qwen38-27b",
@@ -129,6 +140,23 @@
     "llm-eval-d3-4b-q8-0:locked": "d3",
     "llm-eval-d3-9b-q8-0:locked": "d3",
     "llm-eval-kev-4b-q8-0:locked": "kev",
-    "llm-eval-kev-9b-q8-0:locked": "kev"
+    "llm-eval-kev-9b-q8-0:locked": "kev",
+    "qwen25-coder-7b-q4_k_m": "qwen25-coder-7b",
+    "granite42-8b-q4_k_m": "granite42-8b",
+    "rnj1-8b-q4_k_m": "rnj1-8b",
+    "gpt-oss-20b-mxfp4": "gpt-oss-20b",
+    "qwen25-coder-14b-q4_k_m": "qwen25-coder-14b",
+    "gemma4-12b-q4_k_m": "gemma4-12b",
+    "qwen3-coder-30b-moe-q4_k_m": "qwen3-coder-30b-moe",
+    "devstral-small2-24b-q4_k_m": "devstral-small2-24b",
+    "laguna-xs21-q4_k_s": "laguna-xs21",
+    "granite42-30b-q4_k_m": "granite42-30b",
+    "laguna-xs21-q8_0": "laguna-xs21",
+    "kimi-dev-72b-q4_k_m": "kimi-dev-72b",
+    "qwen3-coder-next-80b-moe-q4_k_m": "qwen3-coder-next-80b-moe",
+    "gpt-oss-120b-mxfp4": "gpt-oss-120b",
+    "laguna-s21-q8_0": "laguna-s21",
+    "qwen3-coder-next-80b-moe-q8_0": "qwen3-coder-next-80b-moe",
+    "devstral2-123b-q5_k_m": "devstral2-123b"
   }
 }

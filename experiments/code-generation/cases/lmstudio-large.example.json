@@ -1,0 +1,46 @@
+{
+  "id": "lmstudio-large",
+  "parameters": {
+    "suite": "../workloads/original-v1.json",
+    "repeats": 3,
+    "warmups": 1,
+    "seed": 7,
+    "temperature": 0,
+    "max_output_tokens": 4096,
+    "save_outputs": true,
+    "synthetic": false,
+    "identity": {
+      "harness": "lmstudio",
+      "model": "qwen3-coder-30b-moe-q4_k_m"
+    },
+    "config": {
+      "platform": "lmstudio",
+      "protocol": "openai",
+      "endpoint": "http://127.0.0.1:1234/v1/chat/completions",
+      "model_id": "qwen3-coder-30b-moe",
+      "served_model": "qwen3-coder-30b-moe-q4_k_m",
+      "model_revision": "REPLACE_WITH_EXACT_MODEL_REVISION",
+      "model_sha256": "REPLACE_WITH_LOCKED_WEIGHT_SHA256",
+      "template_sha256": "REPLACE_WITH_ACTUAL_CHAT_TEMPLATE_SHA256",
+      "backend_version": "REPLACE_WITH_EXACT_BACKEND_VERSION",
+      "quantization": "Q4_K_M",
+      "context_tokens": 8192,
+      "timeout_s": 900,
+      "placement_notes": "Managed launch, every layer requested on the GPU: gpu_offload max, 16 threads, context 8192 tokens"
+    },
+    "placement": {
+      "tier": "large",
+      "artifact_root": "../../../models/qwen3-coder-30b-moe-q4_k_m",
+      "artifact_lock": "../../../artifacts/qwen3-coder-30b-moe-q4_k_m.lock.json",
+      "launch": {
+        "model_file": "REPLACE_WITH_WEIGHT_FILE_NAME.gguf",
+        "threads": 16,
+        "gpu_offload": "max"
+      }
+    },
+    "grade": {
+      "image": "llm-eval-code-grader",
+      "timeout_s": 10
+    }
+  }
+}

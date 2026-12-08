@@ -1,0 +1,46 @@
+{
+  "id": "llamacpp-small",
+  "parameters": {
+    "suite": "../workloads/original-v1.json",
+    "repeats": 3,
+    "warmups": 1,
+    "seed": 7,
+    "temperature": 0,
+    "max_output_tokens": 4096,
+    "save_outputs": true,
+    "synthetic": false,
+    "identity": {
+      "harness": "llama.cpp",
+      "model": "qwen25-coder-7b-q4_k_m"
+    },
+    "config": {
+      "platform": "llama.cpp",
+      "protocol": "openai",
+      "endpoint": "http://127.0.0.1:8120/v1/chat/completions",
+      "model_id": "qwen25-coder-7b",
+      "served_model": "qwen25-coder-7b-q4_k_m",
+      "model_revision": "REPLACE_WITH_EXACT_MODEL_REVISION",
+      "model_sha256": "REPLACE_WITH_LOCKED_WEIGHT_SHA256",
+      "template_sha256": "REPLACE_WITH_ACTUAL_CHAT_TEMPLATE_SHA256",
+      "backend_version": "REPLACE_WITH_EXACT_BACKEND_VERSION",
+      "quantization": "Q4_K_M",
+      "context_tokens": 8192,
+      "timeout_s": 900,
+      "placement_notes": "Managed launch, every layer requested on the GPU: gpu_layers 999, 16 threads, context 8192 tokens"
+    },
+    "placement": {
+      "tier": "small",
+      "artifact_root": "../../../models/qwen25-coder-7b-q4_k_m",
+      "artifact_lock": "../../../artifacts/qwen25-coder-7b-q4_k_m.lock.json",
+      "launch": {
+        "model_file": "REPLACE_WITH_WEIGHT_FILE_NAME.gguf",
+        "threads": 16,
+        "gpu_layers": 999
+      }
+    },
+    "grade": {
+      "image": "llm-eval-code-grader",
+      "timeout_s": 10
+    }
+  }
+}

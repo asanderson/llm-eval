@@ -1,0 +1,38 @@
+{
+  "id": "code-generation",
+  "version": 1,
+  "modes": [
+    "fixture",
+    "generate",
+    "grade"
+  ],
+  "cases": {
+    "fixture": "cases/fixture.json",
+    "llamacpp-small": "cases/llamacpp-small.example.json",
+    "ik-llamacpp-small": "cases/ik-llamacpp-small.example.json",
+    "koboldcpp-small": "cases/koboldcpp-small.example.json",
+    "lmstudio-small": "cases/lmstudio-small.example.json",
+    "ollama-small": "cases/ollama-small.example.json",
+    "llamacpp-medium": "cases/llamacpp-medium.example.json",
+    "ik-llamacpp-medium": "cases/ik-llamacpp-medium.example.json",
+    "koboldcpp-medium": "cases/koboldcpp-medium.example.json",
+    "lmstudio-medium": "cases/lmstudio-medium.example.json",
+    "ollama-medium": "cases/ollama-medium.example.json",
+    "llamacpp-large": "cases/llamacpp-large.example.json",
+    "ik-llamacpp-large": "cases/ik-llamacpp-large.example.json",
+    "koboldcpp-large": "cases/koboldcpp-large.example.json",
+    "lmstudio-large": "cases/lmstudio-large.example.json",
+    "ollama-large": "cases/ollama-large.example.json",
+    "llamacpp-xlarge": "cases/llamacpp-xlarge.example.json",
+    "ik-llamacpp-xlarge": "cases/ik-llamacpp-xlarge.example.json",
+    "koboldcpp-xlarge": "cases/koboldcpp-xlarge.example.json",
+    "lmstudio-xlarge": "cases/lmstudio-xlarge.example.json",
+    "ollama-xlarge": "cases/ollama-xlarge.example.json",
+    "llamacpp-2xlarge": "cases/llamacpp-2xlarge.example.json",
+    "ik-llamacpp-2xlarge": "cases/ik-llamacpp-2xlarge.example.json",
+    "koboldcpp-2xlarge": "cases/koboldcpp-2xlarge.example.json",
+    "lmstudio-2xlarge": "cases/lmstudio-2xlarge.example.json",
+    "ollama-2xlarge": "cases/ollama-2xlarge.example.json",
+    "grade": "cases/grade.example.json"
+  }
+}

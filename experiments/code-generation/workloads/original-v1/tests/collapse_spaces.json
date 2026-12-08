@@ -1,0 +1,8 @@
+{"calls": [
+  {"args": ["a  b"], "expected": "a b"},
+  {"args": ["  lead and  trail  "], "expected": "lead and trail"},
+  {"args": ["tabs\tand\nnewlines"], "expected": "tabs and newlines"},
+  {"args": [""], "expected": ""},
+  {"args": ["   "], "expected": ""},
+  {"args": ["one"], "expected": "one"}
+]}

@@ -1,0 +1,8 @@
+{"calls": [
+  {"args": [["b", "a", "b", "c", "a", "b"], 2], "expected": ["b", "a"]},
+  {"args": [["x", "y"], 1], "expected": ["x"]},
+  {"args": [["pear", "apple", "apple", "pear"], 2], "expected": ["apple", "pear"]},
+  {"args": [[], 3], "expected": []},
+  {"args": [["a"], 5], "expected": ["a"]},
+  {"args": [["z", "y", "x"], 2], "expected": ["x", "y"]}
+]}

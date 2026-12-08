@@ -1,0 +1,17 @@
+{
+  "id": "original-code",
+  "parameters": {
+    "suite": "../workloads/original-v1.json",
+    "repeats": 2,
+    "warmups": 0,
+    "seed": 7,
+    "temperature": 0,
+    "max_output_tokens": 1024,
+    "save_outputs": true,
+    "synthetic": true,
+    "identity": {
+      "harness": "fixture",
+      "model": "original-code-v1"
+    }
+  }
+}

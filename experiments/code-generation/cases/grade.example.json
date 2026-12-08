@@ -1,0 +1,16 @@
+{
+  "id": "grade",
+  "parameters": {
+    "suite": "../workloads/original-v1.json",
+    "output_manifest": "REPLACE_WITH_ATTEMPT_DIRECTORY/requests.jsonl",
+    "grade": {
+      "image": "llm-eval-code-grader",
+      "timeout_s": 10
+    },
+    "synthetic": false,
+    "identity": {
+      "harness": "llama.cpp",
+      "model": "replace-with-the-graded-model-label"
+    }
+  }
+}

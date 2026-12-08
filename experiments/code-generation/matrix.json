@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "suite": "workloads/original-v1.json",
+  "threads": 16,
+  "grade": {
+    "image": "llm-eval-code-grader",
+    "timeout_s": 10
+  },
+  "harnesses": [
+    {"id": "llamacpp", "platform": "llama.cpp", "protocol": "openai", "endpoint": "http://127.0.0.1:8120/v1/chat/completions"},
+    {"id": "ik-llamacpp", "platform": "ik_llama.cpp", "protocol": "openai", "endpoint": "http://127.0.0.1:8121/v1/chat/completions"},
+    {"id": "koboldcpp", "platform": "koboldcpp", "protocol": "openai", "endpoint": "http://127.0.0.1:8122/v1/chat/completions"},
+    {"id": "lmstudio", "platform": "lmstudio", "protocol": "openai", "endpoint": "http://127.0.0.1:1234/v1/chat/completions"},
+    {"id": "ollama", "platform": "ollama", "protocol": "ollama", "endpoint": "http://127.0.0.1:11435/api/chat"}
+  ],
+  "tiers": {
+    "small": {"repeats": 3, "warmups": 1, "max_output_tokens": 4096, "context_tokens": 8192, "timeout_s": 900},
+    "medium": {"repeats": 3, "warmups": 1, "max_output_tokens": 4096, "context_tokens": 8192, "timeout_s": 900},
+    "large": {"repeats": 3, "warmups": 1, "max_output_tokens": 4096, "context_tokens": 8192, "timeout_s": 900},
+    "xlarge": {"repeats": 3, "warmups": 1, "max_output_tokens": 4096, "context_tokens": 8192, "timeout_s": 3600, "load_timeout_s": 1800, "gpu_layers": 20, "gpu_offload": 0.4},
+    "2xlarge": {"repeats": 1, "warmups": 0, "max_output_tokens": 1024, "context_tokens": 4096, "timeout_s": 43200, "load_timeout_s": 7200, "gpu_layers": 10, "gpu_offload": 0.15}
+  },
+  "models": [
+    {"id": "qwen25-coder-7b", "tier": "small", "quantization": "Q4_K_M", "source": "bartowski/Qwen2.5-Coder-7B-Instruct-GGUF", "primary": true},
+    {"id": "granite42-8b", "tier": "small", "quantization": "Q4_K_M", "source": "bartowski/granite-4.2-8b-GGUF"},
+    {"id": "rnj1-8b", "tier": "small", "quantization": "Q4_K_M", "source": "EssentialAI/rnj-1-instruct-GGUF"},
+    {"id": "gpt-oss-20b", "tier": "medium", "quantization": "MXFP4", "source": "ggml-org/gpt-oss-20b-GGUF", "think": "low", "primary": true},
+    {"id": "qwen25-coder-14b", "tier": "medium", "quantization": "Q4_K_M", "source": "bartowski/Qwen2.5-Coder-14B-Instruct-GGUF"},
+    {"id": "gemma4-12b", "tier": "medium", "quantization": "Q4_K_M", "source": "bartowski/gemma-4-12B-it-GGUF"},
+    {"id": "qwen3-coder-30b-moe", "tier": "large", "quantization": "Q4_K_M", "source": "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF", "primary": true},
+    {"id": "devstral-small2-24b", "tier": "large", "quantization": "Q4_K_M", "source": "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF"},
+    {"id": "laguna-xs21", "tier": "large", "quantization": "Q4_K_S", "source": "bartowski/Laguna-XS-2.1-GGUF"},
+    {"id": "granite42-30b", "tier": "large", "quantization": "Q4_K_M", "source": "ibm-granite/granite-4.2-30b-GGUF"},
+    {"id": "laguna-xs21", "tier": "xlarge", "quantization": "Q8_0", "source": "bartowski/Laguna-XS-2.1-GGUF", "artifact": "laguna-xs21", "primary": true},
+    {"id": "kimi-dev-72b", "tier": "xlarge", "quantization": "Q4_K_M", "source": "mradermacher/Kimi-Dev-72B-GGUF", "artifact": "kimi-dev-72b"},
+    {"id": "qwen3-coder-next-80b-moe", "tier": "xlarge", "quantization": "Q4_K_M", "source": "bartowski/Qwen_Qwen3-Coder-Next-GGUF"},
+    {"id": "gpt-oss-120b", "tier": "xlarge", "quantization": "MXFP4", "source": "ggml-org/gpt-oss-120b-GGUF", "think": "low"},
+    {"id": "laguna-s21", "tier": "2xlarge", "quantization": "Q8_0", "source": "poolside/Laguna-S-2.1-GGUF", "primary": true},
+    {"id": "qwen3-coder-next-80b-moe", "tier": "2xlarge", "quantization": "Q8_0", "source": "Qwen/Qwen3-Coder-Next-GGUF"},
+    {"id": "devstral2-123b", "tier": "2xlarge", "quantization": "Q5_K_M", "source": "bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF"}
+  ]
+}

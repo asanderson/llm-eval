@@ -10,6 +10,7 @@ SUPPLEMENTS = {
     'categorization': None,
     'visual-analysis': None,
     'embedding-models': 'jobs',
+    'code-generation': 'jobs',
 }
 
 
@@ -56,6 +57,11 @@ def describe(experiment, row):
         rate = f'{speed:.3g} passages/s indexed' if number(speed) else 'indexing speed unavailable'
         return (f"nDCG@10 {percent(row.get('ndcg_at_10'))} on {count(row.get('planned_queries'))} queries, "
                 f"recall@10 {percent(row.get('recall_at_10'))}, {rate}")
+    if experiment == 'code-generation':
+        tests = (f"{count(row.get('tests_pass_tasks'))}/{count(row.get('distinct_tasks'))} tasks pass hidden tests"
+                 if row.get('graded_tasks') else 'hidden tests not run')
+        return (f"{tests}, static checks {count(row.get('static_pass_tasks'))}/{count(row.get('distinct_tasks'))}, "
+                f"tier {row.get('tier') or 'n/a'} ({row.get('placement_verdict') or 'placement not recorded'})")
     return (f"exact task {percent(row.get('task_accuracy'))} on {count(row.get('unique_tasks'))} tasks, "
             f"valid format {percent(row.get('format_valid_rate'))}")
 

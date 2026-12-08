@@ -16,6 +16,7 @@ on:
           - visual-analysis
           - transcription
           - embedding-models
+          - code-generation
 permissions:
   contents: read
 jobs:
