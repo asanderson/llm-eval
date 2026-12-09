@@ -26,10 +26,7 @@
       "quantization": "Q4_K_M",
       "context_tokens": 8192,
       "timeout_s": 900,
-      "placement_notes": "Managed launch, every layer requested on the GPU: gpu_layers 999, 16 threads, context 8192 tokens",
-      "request_options": {
-        "think": false
-      }
+      "placement_notes": "Managed launch, every layer requested on the GPU: gpu_layers 999, 16 threads, context 8192 tokens"
     },
     "placement": {
       "tier": "small",

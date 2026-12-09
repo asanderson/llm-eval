@@ -1288,33 +1288,82 @@ class ExampleTests(unittest.TestCase):
                 self.assertEqual(list(Path(directory).iterdir()), [])
 
     def test_operator_copy_holds_every_model_with_the_pinned_values(self):
+        """Every count and name follows the matrix, so that a review of the models changes the matrix and not this test."""
         from llm_eval.orchestration.planner import compile_campaign
         script = cases_script()
+        matrix = read_json(EXPERIMENT / 'matrix.json')
+        models, harnesses = matrix['models'], len(matrix['harnesses'])
+        beyond = next(model for model in models if model['tier'] == 'xlarge')      # a file beyond VRAM takes its split from the pins
+        disk = next(model for model in models if model['tier'] == '2xlarge')
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory) / 'copy'
             pins = Path(directory) / 'pins.json'
             write_json(pins, {'models_dir': directory + '/models', 'locks_dir': directory + '/locks',
-                              'models': {'laguna-xs21-q8_0': {'model_revision': 'a' * 40, 'model_sha256': 'b' * 64, 'template_sha256': 'c' * 64,
-                                                               'model_file': 'Laguna-XS-2.1-Q8_0.gguf', 'gpu_layers': 31}},
+                              'models': {script.label(beyond): {'model_revision': 'a' * 40, 'model_sha256': 'b' * 64, 'template_sha256': 'c' * 64,
+                                                                'model_file': 'weights.gguf', 'gpu_layers': 31}},
                               'harnesses': {'llamacpp': {'backend_version': 'b7000'}}})
             with contextlib.redirect_stdout(None):
                 self.assertEqual(script.main(['--out', str(out), '--hardware-config', 'raider-wsl', '--pins', str(pins)]), 0)
-            self.assertEqual(len(list(out.glob('*.json'))), 89)      # 17 models on five harnesses, three campaigns, one inventory
-            case = read_json(out / 'llamacpp-xlarge-laguna-xs21-q8_0.json')['parameters']
+            self.assertEqual(len(list(out.glob('*.json'))), len(models) * harnesses + 4)      # every model on every harness, three campaigns, one inventory
+            case = read_json(out / f'llamacpp-xlarge-{script.label(beyond)}.json')['parameters']
             self.assertEqual((case['config']['model_revision'], case['config']['backend_version'], case['placement']['launch']),
-                             ('a' * 40, 'b7000', {'model_file': 'Laguna-XS-2.1-Q8_0.gguf', 'threads': 16, 'gpu_layers': 31}))
-            self.assertEqual(case['placement']['artifact_root'], directory + '/models/laguna-xs21')      # the catalog's artifact directory
+                             ('a' * 40, 'b7000', {'model_file': 'weights.gguf', 'threads': 16, 'gpu_layers': 31}))
             self.assertEqual(Path(case['suite']), SUITE)
             self.assertNotIn('request_options', case['config'])
-            self.assertEqual(read_json(out / 'ollama-medium-gpt-oss-20b-mxfp4.json')['parameters']['config']['request_options'], {'think': 'low'})
-            self.assertEqual(read_json(out / 'ollama-small-rnj1-8b-q4_k_m.json')['parameters']['config']['request_options'], {'think': False})
-            disk = read_json(out / 'lmstudio-2xlarge-laguna-s21-q8_0.json')['parameters']
-            self.assertEqual((disk['placement']['launch']['gpu_offload'], disk['placement']['load_timeout_s'], disk['repeats'], disk['warmups']),
+            for model in models:      # a file the catalog pins lies in the catalog's directory, every other in one named by its label
+                root = read_json(out / f'llamacpp-{model["tier"]}-{script.label(model)}.json')['parameters']['placement']['artifact_root']
+                self.assertEqual(root, directory + '/models/' + model.get('artifact', script.label(model)))
+            for model in models:      # Ollama's reasoning switch is in a case exactly when the matrix sets it for the model
+                config = read_json(out / f'ollama-{model["tier"]}-{script.label(model)}.json')['parameters']['config']
+                self.assertEqual(config.get('request_options'), {'think': model['think']} if 'think' in model else None)
+            slow = read_json(out / f'lmstudio-2xlarge-{script.label(disk)}.json')['parameters']
+            self.assertEqual((slow['placement']['launch']['gpu_offload'], slow['placement']['load_timeout_s'], slow['repeats'], slow['warmups']),
                              (0.15, 7200, 1, 0))
-            jobs = {group: compile_campaign(out / f'campaign-{group}.json', ROOT)['jobs'] for group in ('in-vram', 'xlarge', '2xlarge')}
-            self.assertEqual({group: len(found) for group, found in jobs.items()}, {'in-vram': 50, 'xlarge': 20, '2xlarge': 15})
+            jobs = {group: compile_campaign(out / f'campaign-{group}.json', ROOT)['jobs'] for group in script.GROUPS}
+            self.assertEqual({group: len(found) for group, found in jobs.items()},
+                             {group: harnesses * sum(model['tier'] in tiers for model in models) for group, tiers in script.GROUPS.items()})
             self.assertTrue(all(job['status'] == 'planned' and job['hardware']['os_id'] == 'windows-11-wsl2-ubuntu-26.04'
                                 for found in jobs.values() for job in found))
+
+    def test_reasoning_switch_goes_to_ollama_only_when_the_matrix_sets_one(self):
+        script = cases_script()
+        matrix = read_json(EXPERIMENT / 'matrix.json')
+        harnesses = {harness['id']: harness for harness in matrix['harnesses']}
+        model = dict(matrix['models'][0], think='low')
+
+        def config(harness, entry):
+            return script.case(matrix, harnesses[harness], entry, 'case', 'suite.json', 'models', 'locks', {})['parameters']['config']
+        self.assertEqual(config('ollama', model)['request_options'], {'think': 'low'})
+        self.assertEqual(config('ollama', dict(model, think=False))['request_options'], {'think': False})
+        self.assertNotIn('request_options', config('ollama', matrix['models'][0]))      # unset: the model's own default
+        self.assertNotIn('request_options', config('llamacpp', model))      # the other harnesses take no such field from a case
+
+    def test_every_model_of_the_matrix_has_recorded_benchmark_evidence(self):
+        matrix = read_json(EXPERIMENT / 'matrix.json')
+        evidence = read_json(EXPERIMENT / 'model-evidence.json')
+        self.assertEqual(sorted(evidence['models']), sorted({model['id'] for model in matrix['models']}))
+        for name, source in evidence['sources'].items():
+            with self.subTest(source=name):
+                self.assertTrue(source['url'].startswith('https://'))
+                self.assertRegex(source['sha256'], r'^[0-9a-f]{64}$')      # the bytes that were read, so that a score can be checked again
+                self.assertTrue(source['measure'] and source['read'])
+        for name, entry in evidence['models'].items():
+            with self.subTest(model=name):
+                for score in entry.get('scores', []):
+                    self.assertIn(score['source'], evidence['sources'])
+                    self.assertTrue(score['row'] and score['values'])
+                for page in entry.get('pages', []):      # a figure a person read on a page that has no data file
+                    self.assertTrue(page['name'] and page['values'] and page['url'].startswith('https://'))
+                    self.assertRegex(page['read_on'], r'^\d{4}-\d{2}-\d{2}$')
+                    self.assertRegex(page['sha256'], r'^[0-9a-f]{64}$')
+                for claim in entry.get('unverified', []):
+                    self.assertTrue(claim['claim'] and claim['seen'] and claim['url'].startswith('https://'))
+                self.assertTrue(entry.get('scores') or entry.get('pages') or entry.get('unverified'))
+        for model in matrix['models']:      # a primary model rests on a score of its own that was read at its source
+            if model.get('primary'):
+                with self.subTest(primary=model['id']):
+                    entry = evidence['models'][model['id']]
+                    self.assertTrue([score for score in entry.get('scores', []) if 'sibling' not in score] or entry.get('pages'))
 
 
 class DocumentTests(unittest.TestCase):

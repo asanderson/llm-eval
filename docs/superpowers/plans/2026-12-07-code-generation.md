@@ -10,7 +10,9 @@
 
 **Spec:** [2026-12-07-code-generation-design.md](../specs/2026-12-07-code-generation-design.md)
 
-**Status:** Part A was built and tested as a prototype, and then a script carried out the instructions of this document, in order, in a new worktree of `main` at `98922eb`: see [Validation evidence](#validation-evidence). Part A is in `main` since pull request 176, as an earlier revision of this document built it. The pull request that holds this revision brings the code to the tree that these instructions build. Part B has not been run. Nothing here is a published measurement, and every model size in this plan that the repository does not already record is unconfirmed.
+**Since Part A was merged.** Part A is carried out: do not carry it out again, and start at [Part B](#part-b-the-first-measurement-on-the-raider). On 2026-12-09 the owner had the models chosen again, by published benchmarks with independent ones first, and asked for every chosen model on all five harnesses. The [candidate review](../../candidates/code-generation.md) of that day replaced the 17 files of this plan's Part A by 14. That list is provisional, because its session could not reach the leaderboard sites or Hugging Face: [Task 10](#task-10-look-up-the-benchmarks-and-settle-the-model-list), the first task of Part B, repeats the lookup on the measuring machine with `scripts/code_generation_evidence.py`, which fetches the leaderboards, recomputes every recorded score and reads the file listings. That changed `experiments/code-generation/matrix.json` and the examples generated from it, `catalog/model-origins.json`, the candidate documents and four tests; it added `experiments/code-generation/model-evidence.json`, `scripts/code_generation_evidence.py` and their tests; and it changed one rule of `scripts/code_generation_cases.py`: a case carries Ollama's reasoning switch only when the matrix sets `think` for its model, and no model does, so every harness runs a model's own default. The blocks of Part A below show those files as pull requests 176 and 180 merged them, and the repository is the source of truth for them. Part B and the open decisions below are current.
+
+**Status:** Part A was built and tested as a prototype, and then a script carried out the instructions of this document, in order, in a new worktree of `main` at `98922eb`: see [Validation evidence](#validation-evidence). Part A is in `main` since pull requests 176 and 180. Part B has not been run. Nothing here is a published measurement, and every model size in this plan that the repository does not already record is unconfirmed.
 
 ## Global Constraints
 
@@ -4865,60 +4867,241 @@ Expected: PASS. The second command prints the address of the pull request. Read 
 
 ## Part B: the first measurement on the Raider
 
-Part B is a runbook, not code. It starts only after Part A is merged into `main` and the owner has approved the downloads of Task 10. **Nothing in Part B has been run as written.** Each step says in a Status line what is known about it.
+Part B is a runbook, not code, for a session on the measuring machine. It starts with Task 10 once the pull request that holds this revision of the plan is merged into `main`: Task 10 needs `scripts/code_generation_evidence.py` from it. Nothing is downloaded before the owner has merged the list of Task 10 and approved the downloads of Task 11. **Nothing in Part B has been run as written.** Each step says in a Status line what is known about it.
 
-Every local file of Part B lives under `configs/local/code-generation/`, except the models under `models/`, their locks under `artifacts/`, the harness installations under `.platforms/`, the campaign results under `results/` and the worktree of Task 15 under `configs/local/wt/`; git ignores all of them. Run the campaigns from the main checkout at the merged commit: a campaign records the commit it runs from, and a measured job refuses a checkout whose tracked files have changes. Every command runs in Git Bash from the root of the main checkout, with `PYTHONPATH` and the long-path setting of "How to read a step" exported. The commands name the hardware configuration `raider-windows`; for WSL2 or native Ubuntu use `raider-wsl` or `raider-ubuntu` and repeat Tasks 12 to 14 there, because the tier of a file, the installed harnesses and the paging evidence all depend on the OS.
+To carry it out, open a session in the main checkout on the Raider, update `main` (`git switch main && git pull --ff-only`), check that `scripts/code_generation_evidence.py` is there, read [How to read a step](#how-to-read-a-step) for the shell and the import path, and work through Tasks 10 to 17 in order. Task 10 needs the network and no GPU; Tasks 12 to 15 need Docker, the GPU and the model files.
+
+Every local file of Part B lives under `configs/local/code-generation/`, except the models under `models/`, their locks under `artifacts/`, the harness installations under `.platforms/`, the campaign results under `results/` and the worktrees of Tasks 10 and 16 under `configs/local/wt/`; git ignores all of them. Run the campaigns from the main checkout at the merged commit: a campaign records the commit it runs from, and a measured job refuses a checkout whose tracked files have changes. Every command runs in Git Bash from the root of the main checkout, with `PYTHONPATH` and the long-path setting of "How to read a step" exported; Task 10 alone works in a worktree, and says where it enters and leaves it. The commands name the hardware configuration `raider-windows`; for WSL2 or native Ubuntu use `raider-wsl` or `raider-ubuntu` and repeat Tasks 12 to 14 there, because the tier of a file, the installed harnesses and the paging evidence all depend on the OS.
 
 Measure one group at a time, in this order: the tiers in VRAM, then `xlarge`, then `2xlarge`. Within a group, measure the primary model of each tier on all five harnesses before the other models, so that a problem of the setup shows on the small downloads.
 
-### Task 10: Approvals and the state of the host
+### Task 10: Look up the benchmarks and settle the model list
+
+The owner's rule for the models: the most appropriate ones by published benchmarks, independent ones first, and every chosen model measured on all five harnesses. The list of 2026-12-09 in `experiments/code-generation/matrix.json` follows that rule as far as a session could that reached neither livebench.ai nor Hugging Face, the Ollama registry, Artificial Analysis or SWE-rebench. It is provisional: it read LiveBench 2.0 through the report of the nightly model discovery and the other leaderboards from public repositories; seven of its fourteen sizes are planning figures from search results; two of its rows have no score that was read at a source; and it read no release notes of the pinned harnesses. This task repeats the lookup on the measuring machine, which reaches those hosts. It confirms the list or changes it, replaces every planning figure by what the file listing says, and ends with a merged pull request, because a measured job runs only from a clean checkout of a merged commit.
+
+**Files:**
+- Read first: `docs/candidates/code-generation.md`, the review behind the provisional list: its rules, its evidence for each file, the models it left out and its open questions.
+- Modify where the lookup changes something: `experiments/code-generation/matrix.json`, `experiments/code-generation/model-evidence.json`, `docs/candidates/code-generation.md`, the table under "Code generation" in `docs/MODEL_CANDIDATES.md`, `catalog/model-origins.json`, and the table of Task 11 in this plan. Generated: the files under `experiments/code-generation/cases/`.
+- Local, ignored by git: `configs/local/code-generation/evidence/` in the main checkout.
+
+**Interfaces:**
+- Consumes: `scripts/model_discovery.py --json FILE` (the newest LiveBench release, read from livebench.ai), `scripts/code_generation_evidence.py` with its commands `fetch`, `check`, `rank` and `files`, and `scripts/code_generation_cases.py`.
+- Produces: the merged matrix that Tasks 11 to 16 read, and `configs/local/code-generation/evidence/files.json`, which gives for every file of the matrix its repository, the full commit, the file names, their bytes and SHA-256 and the tier of the weights. Task 11 asks for the downloads from it, and Task 13 fetches at its commits.
+
+- [ ] **Step 1: Make a worktree for the changes and fetch the leaderboards**
+
+The main checkout stays without changes for the measurement, so the edits of this task happen in a worktree. Run from the root of the main checkout:
+
+```bash
+export EVIDENCE="$PWD/configs/local/code-generation/evidence"
+mkdir -p "$EVIDENCE"
+git fetch origin
+git worktree add --no-track -b code-generation-models configs/local/wt/code-generation-models origin/main
+cd configs/local/wt/code-generation-models
+export PYTHONPATH="$PWD/src"
+python scripts/model_discovery.py --json "$EVIDENCE/livebench-2.0.json"; echo "status $?"
+python scripts/code_generation_evidence.py fetch --out "$EVIDENCE"
+```
+
+The discovery script prints its report, and the line `status 0` follows it. Status 1 is a network failure: run it again. Status 2 means that livebench.ai or Hugging Face changed the shape of an answer: stop, and tell the owner what the script printed, as [docs/MODEL_DISCOVERY.md](../../MODEL_DISCOVERY.md) describes. The last command prints one line for each file, with its SHA-256, its name and its size, and ends with `Fetched 27 files into` and the directory: eleven LiveBench release tables with their category files, BigCodeBench, three files of Aider and LiveCodeBench, each from its public GitHub repository.
+
+Status: the last command ran on 2026-12-09 in the session that wrote this task and fetched the 27 files. The discovery script could not run there, because livebench.ai was not reachable; the nightly workflow runs the same script every day, and the provisional list read its report of 2026-12-09 (LiveBench 2.0, release 2026-11-06, 46 rows).
+
+- [ ] **Step 2: See what changed since the provisional list**
+
+```bash
+python scripts/code_generation_evidence.py check --dir "$EVIDENCE"; echo "status $?"
+```
+
+The command recomputes every score of `model-evidence.json` from the files of Step 1 and compares the SHA-256 of each source with the one that the review recorded. When nothing changed it ends with `25 scores of 13 models checked against 11 sources: all agree` and `status 0`. Otherwise it prints a line that starts with `differs:` for each difference and ends with `status 1`:
+
+- `differs: livebench-2.0: release was '20261106' and is ...`: LiveBench has published a newer release. Its Coding scores count from now on, and a model that is new in it joins the candidates of Step 3.
+- `differs:` with a model and `no row`: the source no longer has that model. For `livebench-2.0` this means that the newer release dropped it. The model keeps the score of the last release that had it: read that release into a report of its own, and change the `source` of that score in `model-evidence.json` from `livebench-2.0` to `livebench-2.0-20261106`:
+
+  ```bash
+  python scripts/model_discovery.py --release 20261106 --json "$EVIDENCE/livebench-2.0-20261106.json"; echo "status $?"
+  ```
+
+- `differs:` with `sha256` for another source: its repository changed the file. Step 3 shows the rows.
+- `differs:` with a model and `was ... and is ...`: a recorded score is not what the source says now.
+- `differs:` with `is also in the newer`: a score names an older LiveBench release than the newest one that has the model. `check --write` in Step 6 moves it.
+
+Status: on 2026-12-09 this command printed `25 scores of 13 models checked against 11 sources: all agree` for the 27 fetched files and the nightly report of that day. The discovery script has not been run with `--release` from a session of this plan.
+
+- [ ] **Step 3: Read the leaderboards**
+
+```bash
+python scripts/code_generation_evidence.py rank --dir "$EVIDENCE" --source livebench-2.0
+python scripts/code_generation_evidence.py rank --dir "$EVIDENCE" > "$EVIDENCE/rank.txt"
+```
+
+The first command prints the open-weight rows of the newest LiveBench release by their Coding score, with the place among all rows, the decision of the model discovery for the row, and the size of a Q4_K_M file by the parameter count. On 2026-12-09 its first rows were:
+
+```text
+== livebench-2.0: release 20261106, 46 rows; open-weight rows only
+place | model | Coding | overall | decision | catalog id | repository | Q4_K_M GiB by parameter count
+  9 | ergo-1.0 | 84.4 | 63.13 | too_large | - | Amazon-FMR/Ergo | -
+ 14 | deepseek-v4.1-flash-1017 | 80.4 | 70.26 | too_large | - | deepseek-ai/DeepSeek-V4.1-Flash-1017 | -
+ 15 | mistral-large-4-0 | 79.4 | 60.27 | rejected | - | mistralai/Mistral-Large-4-1T-A52B | -
+ 16 | minimax-m4 | 79.3 | 72.96 | deferred | - | - | -
+ 18 | inkling-2-small | 78.9 | 62.82 | too_large | - | thinkingmachines/Inkling-2-Small | -
+ 21 | qwen4-35b-a3b | 77.8 | 61.13 | catalog | qwen4-35b-moe | Qwen/Qwen4-35B-A3B | 31.8
+```
+
+In the decision column, `catalog` and `evidence` mark a model that the catalog has, and `too_large`, `rejected`, `deferred` and `excluded_example` one that a recorded decision settles. Any other value marks a row that the discovery has not settled: a candidate to look at. [docs/MODEL_DISCOVERY.md](../../MODEL_DISCOVERY.md) explains the values.
+
+The second command writes every leaderboard into one file, seventeen on 2026-12-09: LiveBench 2.0, the eleven LiveBench release tables from the newest to the oldest (Coding as the mean of the scores of its tasks, and Agentic Coding where the release has it), BigCodeBench by its complete split, the three files of Aider, and LiveCodeBench. Read `rank.txt`. `--match PATTERN` keeps the rows whose model name matches, `--source KEY` prints one leaderboard, `--top N` its first rows, and `--max-size 16` keeps the BigCodeBench models up to 16 billion parameters.
+
+From these tables, list the candidates: every model with open weights that has a coding score and of which a GGUF file can lie in a tier. The provisional list and the table "Left out" of the review name the candidates of 2026-12-09 with their scores; add what is new or different now.
+
+- [ ] **Step 4: Read the sources that have no data file**
+
+Two kinds of rows need a page that only a person or a browser can read: the rows of the provisional list without a score read at a source (Qwen3.5-9B and Qwen3-Coder-30B-A3B), with the two coder models that the review left out for the same reason (Qwen3-Coder-Next and Devstral Small 2); and every model of up to about 10 billion parameters released since 2025, which none of the files of Step 1 covers.
+
+- SWE-rebench, the leaderboard at `https://swe-rebench.com/`: the resolved rate of a model, with the date range of its tasks.
+- Artificial Analysis, the page of a model under `https://artificialanalysis.ai/models/`, for example `https://artificialanalysis.ai/models/qwen3-5-9b`: its Coding Index, with the version of the index that the page states.
+- Any other independent leaderboard that covers small models and that you find from these pages. A figure from the model's own publisher is not evidence here.
+
+For every figure you take, save the page into `"$EVIDENCE/pages/"`, and note the address, the date, the figure and the SHA-256 of the saved file (`sha256sum FILE`). Step 6 records it in `model-evidence.json` under `pages` of its model. A claim that you could not read at its source stays under `unverified`.
+
+Status: not read. Both hosts were blocked in the session that wrote this task, and what search results quoted from them disagreed with each other. The addresses are those of the sites' front pages and of one model page that search results named.
+
+- [ ] **Step 5: Decide the list**
+
+The rules are those of the review (`docs/candidates/code-generation.md`, "Rules", numbered 1 to 7). The provisional list stands wherever none of these four reasons changes it:
+
+1. **A newer LiveBench release.** A model with open weights that the newer release scores, and of which a file fits a tier, has evidence of the best class (rule 2). Inside that release, the Coding score orders the models (rule 3). It enters its tier before every file whose evidence is of a lower class, and becomes the primary file when it is first.
+2. **A figure read at a source in Step 4** for a row that had none. The row then has evidence of class (d). That never moves it before a file with a score from a data file, and it orders it among the rows of its tier only where the same page scores them too.
+3. **A file that is not there, or lies in another tier**, as Step 6 shows: take another quantization of the same model by rule 5 of the review; if none fits the tier, the model leaves it.
+4. **A file that at least three of the five harnesses are known to refuse** at the versions of `catalog/installers.json` (rule 7): the model leaves the list. Check each model that has not run in this repository on that harness; the review's table says which ran where. What counts as known: a failed load in this repository's published runs; a release note or an issue that says the architecture is unsupported at or after the pinned version (`https://github.com/ollama/ollama/releases`, `https://github.com/LostRuins/koboldcpp/releases`, `https://lmstudio.ai/changelog/lmstudio`); and for llama.cpp and ik_llama.cpp, which are pinned at commits, an architecture name that the source at the pinned commit does not contain. The page of a GGUF file on Hugging Face shows that name as `general.architecture`; in llama.cpp the names are listed in `src/llama-arch.cpp`. Where the notes are silent, the file stays and its row says that the harness is unverified.
+
+When a tier would hold more than four files, or `2xlarge` more than two, the file that leaves is one without a score of its own, and then the last by rules 2 and 3 (rule 4). Keep the exception of the review unless a run has changed its reason: Qwen2.5-Coder-14B is the `medium` primary although Phi-4-reasoning-plus has a LiveBench score.
+
+Do not reorder files for any other reason. Where two models cannot be compared, because no table has both and their classes are equal, the provisional order stays. Write down every change with its reason, and every case that the rules left open: Step 6 puts the first into the review and Step 8 the second before the owner.
+
+Edit `experiments/code-generation/matrix.json` to the list you decided: one entry for each file with `id`, `tier`, `quantization`, `source` (the GGUF repository on Hugging Face) and `"primary": true` on the first file of each tier. A new `id` is a short name in lower case that ends in the size, as the others do. `"artifact"` belongs only to a file that `catalog/model-artifacts.json` pins, with the pin's `model_id` as its value. Do not set `"think"`: rule 6 of the review.
+
+- [ ] **Step 6: Read the file listings, and record what was found**
+
+```bash
+python scripts/code_generation_evidence.py files --out "$EVIDENCE/files.json"; echo "status $?"
+```
+
+The command asks Hugging Face, for every file of the matrix, for the newest commit of its repository and for the listing at that commit; for a file with `artifact` it reads the listing at the commit that the catalog pins and compares the file with the pin. It prints one line for each file: the tier of the matrix, the label, the repository with the first twelve digits of the commit (and `pinned`), the first weight file (and how many parts follow it), the bytes with the size in GiB, and `ok` or `CHECK:` with the reason. It ends with `14 of 14 files are as the matrix plans them` and `status 0` when every file is one file or one complete split set, has a SHA-256, and lies in its tier on all three OS profiles. For a gated repository, export `HF_TOKEN` first, once the owner has accepted its terms.
+
+What a `CHECK:` line asks for:
+
+- `no .gguf file of Q4_K_M in the listing`: the repository does not publish that quantization under that name. Open its file list, correct the `quantization` of the matrix to the name the files carry, or take the same model from another repository (the publisher's own, `ggml-org`, `bartowski`, `unsloth` or `lmstudio-community`).
+- `the matrix says large, the weights are ...`: the file lies in another tier, or in none. Decide by reason 3 of Step 5. A file between 68 and 74 GiB is `xlarge` on a native OS and `2xlarge` under WSL2: leave it out.
+- `the parts of the split file are not one complete set` or `several files match`: read the listing and name the quantization so that it selects one variant.
+- `a file has no Git LFS SHA-256`: the content cannot be verified. Take another repository.
+- `the catalog pins no artifact ...` or `the catalog pins other files for ...`: the `artifact` of the matrix names no pin, or another file than the pin. Correct the matrix entry; the catalog is not changed here.
+- `the lookup failed`: the repository is renamed, private or gated, or the network failed. Run the command again before you change anything.
+
+A line that ends with `the repository is at ... now` is no problem: the pinned file is measured as pinned. In the same way, a file that is already on the machine with a lock that verifies is measured as its lock records it, whatever commit `files.json` shows for its repository: note the difference for the owner in Task 11.
+
+Repeat Step 5 and this command until every line is `ok`. Then record, in the worktree:
+
+- **`experiments/code-generation/model-evidence.json`**: one entry under `models` for each `id` of the matrix, and none for an `id` that left it. A score that Step 1 fetched is an entry of the list `scores` with `source` (the key of the leaderboard, as `rank` prints it after `==`), `row` (the model's name in that leaderboard, exactly), `edit_format` where an Aider leaderboard has the name twice, and `"values": {}`. A score of another model that stands in for it carries `sibling` with the reason. A figure of Step 4 is an entry of the list `pages` with `name`, `url`, `read_on` (the date as YYYY-MM-DD), `values` and `sha256`. A claim that was not read at a source is an entry of `unverified` with `claim`, `seen` and `url`. Set `checked_on`. Then let the tool fill in the rest:
+
+  ```bash
+  python scripts/code_generation_evidence.py check --dir "$EVIDENCE" --write; echo "status $?"
+  python scripts/code_generation_evidence.py check --dir "$EVIDENCE"; echo "status $?"
+  ```
+
+  The first command prints what it changed: the values of every score, a score moved to the newest LiveBench release that has its row, an entry under `sources` for a leaderboard that a score names for the first time (with its `name`, its `measure` and a `read` note with the date), and the SHA-256, the address and the number of rows of every source. The second ends with `all agree` and `status 0`. A `differs:` line that remains names a row or a source that the tool could not read: correct the `source` or the `row` of that score. Afterwards, write into the `read` note of each source that changed how it was read this time.
+- **`docs/candidates/code-generation.md`**: the table "To measure" with the files of the matrix in its order, each size in bytes from `files.json`, the evidence as recorded, whether the file is split, and for each harness that has not loaded the model here whether it is unverified; the table "Left out"; the open questions that the lookup answered; and a new section "Confirmed on" with the date, which says what was read this time and lists every change from the list of 2026-12-09 with its reason. Say there, too, when nothing changed.
+- **`docs/MODEL_CANDIDATES.md`**, the table under "Code generation": one row for each file of the matrix, in its order, with the quantization and a link to `https://huggingface.co/` followed by the `source`; a test compares the table with the matrix. Put the licence and the `gated` flag of `files.json` into the row.
+- **`catalog/model-origins.json`**: under `aliases`, the label of every file (its `id`, a hyphen and its `quantization`, in lower case) mapped to its `id`. For a model that is new, an entry under `models`, keyed by the `id`, with `developer` (the name of an entry of `organizations`), `bases` (a list of such names, for the developers of the models it was built from; leave it out when it has none), `source` (the https address of its model card) and, where something is unconfirmed, `note`. An organization that is new needs an entry under `organizations` with `country` (two capital letters), `headquarters` and `source` (an https address). Remove the entries and aliases of a model that left the matrix, unless `catalog/models.json` or a published result names it. Tests refuse a label without an origin and an entry without these fields.
+- **This plan**, where the list changed: the table of Task 11, Step 1 with the sizes of `files.json`, and the paragraph under it (the totals, the files that may be on the machine, the licences); the starting splits of Task 14, Step 3; the name of the case file and the count of the files that reason in Task 15, Step 1, and the Status lines of Task 15 that name models; the count of labels in Task 16, Step 3; the directory that Task 17, Step 2 leaves alone; and the totals of open decision 1.
+- **The guides**, where the list changed: the count of files and the date of the review in `experiments/code-generation/README.md`, the table under "Models" in the spec, and the example label in `configs/examples/code-generation/README.md` if the `small` primary changed.
+
+Status: the tests of `tests/test_code_generation_evidence.py` run `files` against a scripted listing: a file in its tier, a file in another tier, a complete split set, an incomplete one, a missing quantization, a pinned file at its pinned commit, a pin that names other files, and a failed lookup. The command has not run against Hugging Face, which the session that wrote this task could not reach. With the sizes that the provisional list records, the tier rule of the code gives every file its tier on all three OS profiles.
+
+- [ ] **Step 7: Generate, test and commit**
+
+```bash
+python scripts/code_generation_cases.py
+python scripts/code_generation_cases.py --check; echo "status $?"
+python -m unittest tests.test_code_generation tests.test_code_generation_evidence tests.test_results_index 2>&1 | tail -3
+git status --short
+git add -A
+git commit -m "Confirm the code generation models against the benchmark sources"
+```
+
+The first command prints `Wrote 38 files`, the second `status 0`. The tests end with `OK`. `git status --short` lists only files that Step 6 names and the generated cases. A test that fails names what is missing: a model of the matrix without an entry in `model-evidence.json`, or an entry for a model that is not in the matrix; a primary file without a score of its own that was read at a source or a page; a source without `measure` or `read`; a label without an origin, or an origin with a missing field; or a row of the candidate table that does not match the matrix.
+
+- [ ] **Step 8: Have the list merged, and return to the main checkout**
+
+Write `"$EVIDENCE/pull-request.md"` first: the list by tier, what changed since 2026-12-09 and why, every case that the rules of Step 5 left open, and what is still not verified. Then:
+
+```bash
+git push -u origin code-generation-models
+gh pr create --draft --title "Confirm the code generation models against the benchmark sources" --body-file "$EVIDENCE/pull-request.md"
+```
+
+Read the checks of the pull request, mark it ready when they pass, and ask the owner to merge it: the owner's merge is the decision about the list. Then return to the root of the main checkout, which is four directories above the worktree, and set the import path for it:
+
+```bash
+cd ../../../..
+export PYTHONPATH="$PWD/src"
+git switch main
+git pull --ff-only
+git status --short --untracked-files=no
+git worktree remove configs/local/wt/code-generation-models
+```
+
+The second-last command prints nothing. From here on every command of Part B runs in the main checkout.
+
+Status: not run. The tests of this revision pass with the provisional list.
+
+### Task 11: Approvals and the state of the host
 
 - [ ] **Step 1: Ask the owner to approve each download by name, source and size**
 
-The model files, one row for each file of the [matrix](../../../experiments/code-generation/matrix.json). A size in bytes is recorded in this repository. Every other size is a planning figure that web search results quoted on 2026-12-07; Hugging Face could not be reached from the session that wrote this plan. Before you ask, read the file names, sizes and the newest commit of each repository again, for example with `curl -s "https://huggingface.co/api/models/REPOSITORY/tree/main?recursive=1"`, replace the figures in your request, and name any file whose size has moved it to another tier.
+The model files, one row for each file of the [matrix](../../../experiments/code-generation/matrix.json), as Task 10 settled it. Ask from `configs/local/code-generation/evidence/files.json`, which Task 10, Step 6 wrote: it has the repository, the full commit, every file name with its bytes and SHA-256, the licence field and the `gated` flag of each file. The table below is the provisional list of 2026-12-09, and Task 10 replaces it: there, a size in bytes was recorded in this repository, and every other size was a planning figure that web search results quoted.
 
 | Tier | Label | GGUF repository | File | Size |
 |---|---|---|---|---:|
 | small | `qwen25-coder-7b-q4_k_m` (primary) | `bartowski/Qwen2.5-Coder-7B-Instruct-GGUF` | Q4_K_M, one file | 4.36 GiB |
-| small | `granite42-8b-q4_k_m` | `bartowski/granite-4.2-8b-GGUF` | Q4_K_M, one file | 5.16 GiB |
-| small | `rnj1-8b-q4_k_m` | `EssentialAI/rnj-1-instruct-GGUF` | Q4_K_M, one file | 4.75 GiB |
-| medium | `gpt-oss-20b-mxfp4` (primary) | `ggml-org/gpt-oss-20b-GGUF` | `gpt-oss-20b-MXFP4.gguf` | 12,109,566,624 bytes (11.28 GiB) |
-| medium | `qwen25-coder-14b-q4_k_m` | `bartowski/Qwen2.5-Coder-14B-Instruct-GGUF` | Q4_K_M, one file | 8.37 GiB |
-| medium | `gemma4-12b-q4_k_m` | `bartowski/gemma-4-12B-it-GGUF` | Q4_K_M, one file | 7.13 GiB |
-| large | `qwen3-coder-30b-moe-q4_k_m` (primary) | `unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF` | Q4_K_M, one file | about 17.3 GiB |
-| large | `devstral-small2-24b-q4_k_m` | `unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF` | Q4_K_M, one file | 13.32 GiB |
-| large | `laguna-xs21-q4_k_s` | `bartowski/Laguna-XS-2.1-GGUF` | `Laguna-XS-2.1-Q4_K_S.gguf` | 19,781,477,760 bytes (18.42 GiB) |
-| large | `granite42-30b-q4_k_m` | `ibm-granite/granite-4.2-30b-GGUF` | Q4_K_M, one file | 16.48 GiB |
-| xlarge | `laguna-xs21-q8_0` (primary) | `bartowski/Laguna-XS-2.1-GGUF` at the catalog's pin | `Laguna-XS-2.1-Q8_0.gguf` | 35,597,116,800 bytes (33.15 GiB) |
-| xlarge | `kimi-dev-72b-q4_k_m` | `mradermacher/Kimi-Dev-72B-GGUF` at the catalog's pin | `Kimi-Dev-72B.Q4_K_M.gguf` | 47,415,715,424 bytes (44.16 GiB) |
-| xlarge | `qwen3-coder-next-80b-moe-q4_k_m` | `bartowski/Qwen_Qwen3-Coder-Next-GGUF` | Q4_K_M, one file | 45.38 GiB |
-| xlarge | `gpt-oss-120b-mxfp4` | `ggml-org/gpt-oss-120b-GGUF` | MXFP4, one file or three parts by revision | 59.05 GiB |
-| 2xlarge | `laguna-s21-q8_0` (primary) | `poolside/Laguna-S-2.1-GGUF` | Q8_0, one file | 120.14 GiB |
-| 2xlarge | `qwen3-coder-next-80b-moe-q8_0` | `Qwen/Qwen3-Coder-Next-GGUF` | Q8_0, four parts | 78.98 GiB |
+| small | `qwen35-9b-q4_k_m` | `bartowski/Qwen_Qwen3.5-9B-GGUF` | Q4_K_M, one file | 5.75 GiB |
+| medium | `qwen25-coder-14b-q4_k_m` (primary) | `bartowski/Qwen2.5-Coder-14B-Instruct-GGUF` | Q4_K_M, one file | 8.37 GiB |
+| medium | `phi4-14b-q4_k_m` | `bartowski/phi-4-GGUF` | Q4_K_M, one file | 8.43 GiB |
+| medium | `phi4-reasoning-plus-q4_k_m` | `bartowski/microsoft_Phi-4-reasoning-plus-GGUF` | `microsoft_Phi-4-reasoning-plus-Q4_K_M.gguf` | 9,053,116,416 bytes (8.43 GiB) |
+| large | `qwen38-27b-ud-q4_k_xl` (primary) | `unsloth/Qwen3.8-27B-GGUF` | `Qwen3.8-27B-UD-Q4_K_XL.gguf` | 17,559,178,144 bytes (16.35 GiB) |
+| large | `inkling2-mini-26b-iq4_nl` | `ggml-org/Inkling-2-Mini-GGUF` | IQ4_NL, one file | 17,627,940,768 bytes (16.42 GiB) |
+| large | `qwen25-coder-32b-iq4_xs` | `bartowski/Qwen2.5-Coder-32B-Instruct-GGUF` | IQ4_XS, one file | about 16.48 GiB |
+| large | `qwen3-coder-30b-moe-q4_k_m` | `unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF` | Q4_K_M, one file | about 17.3 GiB |
+| xlarge | `qwen4-35b-moe-q4_k_m` (primary) | `bartowski/Qwen4-35B-A3B-GGUF` | Q4_K_M; read the layout at the revision | 37,308,182,816 bytes (34.75 GiB) |
+| xlarge | `qwen38-27b-q8_0` | `unsloth/Qwen3.8-27B-GGUF` at the catalog's pin | `Qwen3.8-27B-Q8_0.gguf` | 29,047,086,048 bytes (27.05 GiB) |
+| xlarge | `gpt-oss-120b-mxfp4` | `ggml-org/gpt-oss-120b-GGUF` | MXFP4, one file at the revision that was measured | 63,387,346,208 bytes (59.03 GiB) |
+| 2xlarge | `minimax-m25-ud-q3_k_xl` (primary) | `unsloth/MiniMax-M2.5-GGUF` | `MiniMax-M2.5-UD-Q3_K_XL-00001-of-00004.gguf` and its three other parts | about 101 GB (94 GiB) |
 | 2xlarge | `devstral2-123b-q5_k_m` | `bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF` | Q5_K_M, in parts | 82.25 GiB |
 
-Together about 570 GiB, of which the five primary files are about 186 GiB. Part B holds the files of one group at a time and deletes them after their runs, so the largest file, Laguna S 2.1 at Q8_0, sets the space needed: about 130 GB for the file and the same again while Ollama holds its imported copy. Two of the files may already be on the machine from the model offloading and hardware fit runs, under `models/laguna-xs21` and `models/kimi-dev-72b` with their locks; a file that is there, with a lock that verifies, needs no download. Each licence is on the page of its repository; read it to the owner, and name the ones that are not a plain permissive licence: OpenMDW-1.1 (Laguna), the modified MIT licence with a revenue limit (Devstral 2), the usage policy of gpt-oss, and the Qwen licence that Kimi-Dev-72B inherits.
+Together about 399 GiB, of which the five primary files are about 158 GiB. The [candidate review](../../candidates/code-generation.md) gives the benchmark evidence for each file. Several files may already be on the machine with a lock that verifies, and such a file needs no download: Qwen3.8-27B at Q8_0 under `models/qwen38-27b`, Qwen4 35B-A3B at Q4_K_M and gpt-oss-120b at MXFP4 from the model offloading runs; Qwen3.8-27B at UD-Q4_K_XL from hardware fit; Inkling 2 Mini at IQ4_NL from hardware fit and the legal-models runs. A file that another campaign still uses stays where it is: lock a copy or wait for that campaign. Each licence is on the page of its repository; read it to the owner, and name the ones that are not a plain permissive licence or that the review did not read: the usage policy of gpt-oss, the modified MIT licence with a revenue limit (Devstral 2), the use policy that Inkling 2 Mini's card links, and the licences of MiniMax-M2.5 and Qwen3.5-9B, which were not read.
+
+Both `2xlarge` files are split into parts, and the LM Studio launcher imports one file. Look, in the listing you read, whether the repository or another one of the same publisher offers the quantization as a single file; if not, the two LM Studio jobs of that tier end as `load_failed`, which is a result.
 
 Two more downloads belong to the request:
 
 - the base image of the grading container, `python:3.12-slim-bookworm` from Docker Hub, some tens of megabytes; read its size and digest from Docker Hub before you ask;
 - the harnesses that `llm-eval setup` installs at the versions of `catalog/installers.json` (Ollama 0.40.21, KoboldCpp 1.126.2, llama.cpp and ik_llama.cpp at their pinned commits), unless `.platforms/windows-11-native/PLATFORM/state.json` shows them installed. LM Studio 0.4.30+2 is installed by the operator, not by setup.
 
-Status: no file of this table was fetched for this plan. The byte sizes are those of `catalog/model-artifacts.json` and of the published hardware-fit results.
+Status: no file of this table was fetched for this plan. The byte sizes are those of `catalog/model-artifacts.json`, of the hardware-fit candidate file and of the published model offloading and hardware-fit runs. With these sizes every file has its tier on all three OS profiles; the tier rule of the code printed them.
 
 - [ ] **Step 2: Record the state of the host before changing anything**
 
 - No measurement campaign is running. Neither `~/.cache/llm-eval/locks/raider` nor `~/.cache/llm-eval/locks/coordinator/raider` exists: either one is a reservation of the host.
 - The laptop runs on AC power. A measured job on battery is blocked, and the campaign stops there.
 - `git status --short --untracked-files=no` in the main checkout prints nothing.
-- The drive that holds `models/` has room for the group you measure next, with the Ollama copy of its largest file: about 40 GB for the tiers in VRAM, 130 GB for `xlarge`, 270 GB for `2xlarge`.
+- The drive that holds `models/` has room for what you measure next. The second Ollama keeps a copy of every file it imports until its store is deleted, so one model at a time needs its file twice: about 40 GB for the largest file in VRAM, 130 GB for `xlarge` and 200 GB for `2xlarge`. A whole group at once, with its copies, needs about 220, 260 and 380 GB.
 - Docker runs: `docker info` ends without an error. On Windows this is Docker Desktop with Linux containers.
-- LM Studio: check whether it runs without starting it, with `tasklist | grep -i "LM Studio"`. An `lms` command that talks to LM Studio starts it when it is not running. A managed LM Studio job needs the LM Studio server stopped; write down whether it runs and which models are loaded, so that Task 16 can restore exactly this state.
+- LM Studio: check whether it runs without starting it, with `tasklist | grep -i "LM Studio"`. An `lms` command that talks to LM Studio starts it when it is not running. A managed LM Studio job needs the LM Studio server stopped; write down whether it runs and which models are loaded, so that Task 17 can restore exactly this state.
 - The owner's own programs stay as they are: an Ollama tray application on port 11434 with its model store, and the models the owner downloaded in LM Studio. Do not stop, change or delete them. The Ollama jobs of this plan start a second Ollama on port 11435, with a store of its own under `.platforms/windows-11-native/ollama/ollama-models`.
 - Nothing listens on the ports of the generated cases: `netstat -ano | grep -E ':(8120|8121|8122|1234|11435) .*LISTENING'` prints nothing. A managed job refuses a port that is in use.
 - Write down the other programs that are running. The inventory states them in `attestation`. Name what runs; never state that a program was closed while it runs.
 
-### Task 11: The grading image, and the reference solutions inside it
+### Task 12: The grading image, and the reference solutions inside it
 
 - [ ] **Step 1: Build the image and record its ID**
 
@@ -5005,15 +5188,15 @@ The row reads `| ... | fixture | n/a | synthetic fixture | 6 | 6/6 | 6/6 | 6/6 |
 
 Status: this campaign ran through the scheduler on Linux with a stand-in for the `docker` command that executed the container's script on the mounted files outside a container, and gave the row above. It has not run against a Docker daemon, and not on Windows, where Docker Desktop translates the mounted paths.
 
-### Task 12: Fetch, lock and pin the approved models
+### Task 13: Fetch, lock and pin the approved models
 
-- [ ] **Step 1: Fetch the two files that the catalog pins, if they are not on the machine**
+- [ ] **Step 1: Fetch the file that the catalog pins, if it is not on the machine**
 
 ```bash
-python scripts/model_pins.py --download-spec configs/local/code-generation/download.json --models laguna-xs21 kimi-dev-72b
+python scripts/model_pins.py --download-spec configs/local/code-generation/download.json --models qwen38-27b
 ```
 
-The command makes no network request. It writes a download manifest with the pinned repository, revision and files, `models/MODEL_ID` as the directory and `artifacts/MODEL_ID.lock.json` as the lock, and `accept_license` false. Review the licences with the owner, set `accept_license` to true, and run the download through setup as [docs/WORKFLOWS.md](../../WORKFLOWS.md#models-conversion-and-run-configuration) describes. Compare each lock with the pin: both carry `bytes` and `sha256` for each file.
+The command makes no network request. It writes a download manifest with the pinned repository, revision and files, `models/MODEL_ID` as the directory and `artifacts/MODEL_ID.lock.json` as the lock, and `accept_license` false. Review the licence with the owner, set `accept_license` to true, and run the download through setup as [docs/WORKFLOWS.md](../../WORKFLOWS.md#models-conversion-and-run-configuration) describes. Compare the lock with the pin: both carry `bytes` and `sha256` for the file. This is Qwen3.8-27B at Q8_0, the `xlarge` file of the model whose 4-bit file is the `large` primary.
 
 Status: this path downloaded the model offloading artifacts; it has not been run for this experiment.
 
@@ -5027,7 +5210,7 @@ configs/local/code-generation/download-venv/Scripts/python -m pip install huggin
 configs/local/code-generation/download-venv/Scripts/hf download REPOSITORY FILE --revision FULL_COMMIT --local-dir models/LABEL
 ```
 
-`LABEL` is the label of the table in Task 10. `FULL_COMMIT` is the 40-character commit you read in Task 10, Step 1, never a branch name. For a GGUF split into parts, name every part; the parts go into the same directory, which must hold no other `.gguf` file. On Linux the interpreter is `download-venv/bin/python`.
+`LABEL` is the label of the table in Task 11. `REPOSITORY`, `FILE` and `FULL_COMMIT` are the `repository`, the `path` of each entry of `files` and the `revision` of that label in `files.json` (Task 10, Step 6): a 40-character commit, never a branch name. For a GGUF split into parts, name every part; the parts go into the same directory, which must hold no other `.gguf` file. On Linux the interpreter is `download-venv/bin/python`.
 
 Status: not run. The command line of `hf download` is that of the Hugging Face documentation; older versions of the package name the command `huggingface-cli download`.
 
@@ -5048,17 +5231,17 @@ EOF
 
 `BASE_REPOSITORY` is the publisher's repository of the model, the `source` of its entry in `catalog/model-origins.json` without the address of the site. The second command prints the weight size, the tier on this OS, and the value that `config.model_sha256` must have. If the tier is not the one of the matrix, or is `None`, do not run the file: tell the owner, and either choose another quantization of the same model or move the model to the tier it has, in the matrix, with a pull request of its own. Run the second command with `windows-11-wsl2-ubuntu-26.04` as well if you will measure under WSL2: a file between 68 and 74 GiB changes its tier there.
 
-Status: the second command printed `33.15 GiB xlarge` and the file's SHA-256 for a lock with the pinned size of Laguna XS 2.1 at Q8_0, for both OS ids. `llm-eval lock` is the command of the existing workflows.
+Status: on 2026-12-08 the second command printed `33.15 GiB xlarge` and the file's SHA-256 for a lock with the pinned size of Laguna XS 2.1 at Q8_0, for both OS ids. On 2026-12-09 the same tier rule gave every file of Task 11 its planned tier on all three OS profiles, from the sizes of the table. `llm-eval lock` is the command of the existing workflows.
 
 - [ ] **Step 4: Record the chat template of each file**
 
-`config.template_sha256` is the SHA-256 of the chat template the server applies. Read the template that the GGUF file carries (its `tokenizer.chat_template` metadata) with the metadata reader of the pinned llama.cpp checkout, save it as `configs/local/code-generation/templates/LABEL.jinja` and take the SHA-256 of that file. A harness can apply another template than the file's: KoboldCpp builds its own chat prompt, and Ollama derives a template when it imports the file. The hash records what the file carries; say in the field notes of Task 15 which harness used it.
+`config.template_sha256` is the SHA-256 of the chat template the server applies. Read the template that the GGUF file carries (its `tokenizer.chat_template` metadata) with the metadata reader of the pinned llama.cpp checkout, save it as `configs/local/code-generation/templates/LABEL.jinja` and take the SHA-256 of that file. A harness can apply another template than the file's: KoboldCpp builds its own chat prompt, and Ollama derives a template when it imports the file. The hash records what the file carries; say in the field notes of Task 16 which harness used it.
 
 Status: not run. The repository has no reader for GGUF metadata of its own.
 
 - [ ] **Step 5: Write the pins file and generate the operator-owned copy**
 
-Write `configs/local/code-generation/pins.json` as [the example guide](../../../configs/examples/code-generation/README.md#prepare-an-operator-owned-copy) shows: for each fetched model its `model_revision` (the full commit), `model_sha256` (the value Step 3 printed), `template_sha256` and `model_file`; for each harness its `backend_version`, which Task 13 fills in; and `models_dir` and `locks_dir` as the absolute paths of `models` and `artifacts`. Then:
+Write `configs/local/code-generation/pins.json` as [the example guide](../../../configs/examples/code-generation/README.md#prepare-an-operator-owned-copy) shows: for each fetched model its `model_revision` (the full commit), `model_sha256` (the value Step 3 printed), `template_sha256` and `model_file`; for each harness its `backend_version`, which Task 14 fills in; and `models_dir` and `locks_dir` as the absolute paths of `models` and `artifacts`. Then:
 
 ```bash
 python scripts/code_generation_cases.py --out configs/local/code-generation --hardware-config raider-windows --pins configs/local/code-generation/pins.json
@@ -5069,7 +5252,7 @@ The second command ends with status 0 once every lock that exists agrees with it
 
 Status: generating a copy with a pins file and planning its three campaigns is a test of Part A. It has not been done with real locks.
 
-### Task 13: Install the harnesses and choose the splits
+### Task 14: Install the harnesses and choose the splits
 
 - [ ] **Step 1: Check readiness and install**
 
@@ -5078,21 +5261,23 @@ python -m llm_eval quickstart --campaign configs/local/code-generation/campaign-
 python -m llm_eval setup --campaign configs/local/code-generation/campaign-in-vram.json
 ```
 
-The readiness check asks for the Docker CLI and a reachable daemon, because the cases grade; it does not look for the grading image, which Task 11 built and which every graded job resolves before it loads a model. Setup installs llama.cpp, ik_llama.cpp, KoboldCpp and Ollama under `.platforms/windows-11-native/` and verifies the LM Studio that the operator installed. Write the version or commit that each `state.json` records into `harnesses` of the pins file, as `backend_version`, and generate the copy again (Task 12, Step 5).
+The readiness check asks for the Docker CLI and a reachable daemon, because the cases grade; it does not look for the grading image, which Task 12 built and which every graded job resolves before it loads a model. Setup installs llama.cpp, ik_llama.cpp, KoboldCpp and Ollama under `.platforms/windows-11-native/` and verifies the LM Studio that the operator installed. Write the version or commit that each `state.json` records into `harnesses` of the pins file, as `backend_version`, and generate the copy again (Task 13, Step 5).
 
 Status: these commands installed the harnesses for the hardware fit campaigns. They have not been run with a campaign of this experiment, whose `setup_platforms` hook names the harness of each `generate` case.
 
 - [ ] **Step 2: Record the attestation**
 
-In `configs/local/code-generation/inventory.json`, add an `attestation` to the hardware configuration: the power mode, the GPU driver, the other programs of Task 10, Step 2, and, on Windows, `"paging": "none"` or `"paging": "observed"` once you have watched the host during an `xlarge` run. Windows gives the sampler no swap counters, so without the attestation an `xlarge` run on Windows ends as `offloaded_unknown`. Under WSL2 the sampler reads the swap counters of the guest: they can show paging, but only the attestation of the Windows host can rule it out, so a WSL2 run needs `"paging": "none"` for `offloaded_resident` as well. There, add `"windows_host_used_gib_peak"` with the highest memory use you saw on the Windows host: the placement record keeps it. The script writes the inventory again each time it generates the copy: add the attestation after the last generation, or keep it in a file of your own and copy it in.
+In `configs/local/code-generation/inventory.json`, add an `attestation` to the hardware configuration: the power mode, the GPU driver, the other programs of Task 11, Step 2, and, on Windows, `"paging": "none"` or `"paging": "observed"` once you have watched the host during an `xlarge` run. Windows gives the sampler no swap counters, so without the attestation an `xlarge` run on Windows ends as `offloaded_unknown`. Under WSL2 the sampler reads the swap counters of the guest: they can show paging, but only the attestation of the Windows host can rule it out, so a WSL2 run needs `"paging": "none"` for `offloaded_resident` as well. There, add `"windows_host_used_gib_peak"` with the highest memory use you saw on the Windows host: the placement record keeps it. The script writes the inventory again each time it generates the copy: add the attestation after the last generation, or keep it in a file of your own and copy it in.
 
 - [ ] **Step 3: Choose the split of each model beyond VRAM**
 
 For each `xlarge` and `2xlarge` file, run one llama.cpp job with the default split, read `layers_offloaded`, `layers_total`, `peak_used_mib`, `total_mib` and `reserve_mib` in the `placement` of its `result.json`, and raise `gpu_layers` until the next step would bring the peak above `total_mib` minus `reserve_mib`. Use the same count for ik_llama.cpp, KoboldCpp and Ollama, and for LM Studio the share that gives the nearest count. Put the values into the pins file and generate the copy again. A probe with another split is another configuration: keep its attempt out of the published results, or publish it as what it is.
 
+Start from what the published offloading runs used on this machine, and put it into the pins file before the first job: Qwen4 35B-A3B at Q4_K_M ran with 20 of 42 layers on the GPU (a share of 0.476 on LM Studio) and a GPU peak of 11.1 GiB, which leaves room to raise it; gpt-oss-120b at MXFP4 ran with 11 of 37 layers (a share of 0.297), which put 16.6 GiB of weights on the GPU. The matrix's default of 20 layers would put about 32 GiB of gpt-oss-120b on a 24 GiB GPU: never start that model without its own value.
+
 Status: not run. The default of the matrix, 20 layers for `xlarge` and 10 for `2xlarge`, is a starting point, not a measured choice.
 
-### Task 14: Measure
+### Task 15: Measure
 
 - [ ] **Step 1: Run one small case first**
 
@@ -5103,6 +5288,8 @@ python -m llm_eval run --campaign configs/local/code-generation/campaign-first.j
 ```
 
 Read the report row: tier `small`, placement `in_vram`, six tasks, and the counts of valid formats, static passes and hidden tests passed. A model of this size that follows the contract passes most of the six tasks; many invalid replies point at the reply format or at an output cap spent on reasoning, not at the model's programming. Read one saved reply in `requests.jsonl` of the attempt before you go on.
+
+Seven of the fourteen files reason before they answer, and no case switches that off. For the first job of each such model, read the completion tokens and one saved reply on every harness before you compare harnesses: a harness that skips the reasoning, as KoboldCpp's own chat prompt has done in published runs, answers another question than one that does not. Phi-4-reasoning-plus reasons in the text of its reply, and it has not yet stayed within a cap on Ollama or LM Studio here.
 
 Status: not run.
 
@@ -5122,9 +5309,9 @@ Status: not run. The in-VRAM verdict is the one hardware fit has published for t
 python -m llm_eval run --campaign configs/local/code-generation/campaign-xlarge.json
 ```
 
-Watch the host's memory during the first job of each model. The verdict is `offloaded_resident` when paging was ruled out, `offloaded_paging` when it was seen, by the host's evidence or by the swap counters of the system the server runs in, and `offloaded_unknown` when there is no evidence either way. A paging run is not a clean `xlarge` result, because the offload lane excludes paging-dependent operation: keep it apart in the notes. Under WSL2 the sampler sees the guest only; record the Windows host's memory in the attestation as model offloading does (Task 13, Step 2).
+Watch the host's memory during the first job of each model. The verdict is `offloaded_resident` when paging was ruled out, `offloaded_paging` when it was seen, by the host's evidence or by the swap counters of the system the server runs in, and `offloaded_unknown` when there is no evidence either way. A paging run is not a clean `xlarge` result, because the offload lane excludes paging-dependent operation: keep it apart in the notes. Under WSL2 the sampler sees the guest only; record the Windows host's memory in the attestation as model offloading does (Task 14, Step 2).
 
-Status: not run. Kimi-Dev-72B at Q4_K_M and Laguna XS 2.1 at Q8_0 ran in the model offloading experiment on Ollama, KoboldCpp and LM Studio at 2.36 and 27 to 32 output tokens per second.
+Status: not run. In the model offloading experiment on this machine, Qwen4 35B-A3B at Q4_K_M ran at 26 to 32 output tokens per second on Ollama 0.40.21 and LM Studio 0.4.29+2, and KoboldCpp 1.125.1 could not load it; gpt-oss-120b at MXFP4 ran at 21 to 27 on Ollama and LM Studio and answered without reasoning on KoboldCpp; Qwen3.8-27B at Q8_0 is a file of that experiment's matrix. None of the three has run on llama.cpp or ik_llama.cpp here.
 
 - [ ] **Step 4: The 2xlarge tier**
 
@@ -5138,11 +5325,11 @@ Status: not run. What each harness does with a file larger than memory is not kn
 
 - [ ] **Step 5: Grade later what was generated without a container**
 
-Only for a host that ran cases without the `grade` block. For each finished attempt, copy `experiments/code-generation/cases/grade.example.json` to `configs/local/code-generation/grade-LABEL-HARNESS.json`, set `suite` to the absolute path of the suite, `output_manifest` to the `requests.jsonl` of the attempt, and `identity` to that of the graded case, which the grade job checks, and run a campaign with mode `grade` that names these files as its cases, on a host with the image of Task 11.
+Only for a host that ran cases without the `grade` block. For each finished attempt, copy `experiments/code-generation/cases/grade.example.json` to `configs/local/code-generation/grade-LABEL-HARNESS.json`, set `suite` to the absolute path of the suite, `output_manifest` to the `requests.jsonl` of the attempt, and `identity` to that of the graded case, which the grade job checks, and run a campaign with mode `grade` that names these files as its cases, on a host with the image of Task 12.
 
 Status: late grading of a prepared attempt directory is a test of Part A. It has not run through the scheduler.
 
-### Task 15: Publish
+### Task 16: Publish
 
 - [ ] **Step 1: Check every report without publishing**
 
@@ -5175,7 +5362,7 @@ python -m llm_eval verify-results --project-root .
 git push origin HEAD:refs/heads/results/code-generation/PUBLICATION_ID
 ```
 
-`verify-results` checks the bundles of the committed tree, so it runs after the commit and before the push. The results index names a model by `identity.model`, which is the label of the matrix; Part A recorded an alias for each of the 17 labels, so every row shows its origin. A model you measured outside the matrix needs its origin and alias first.
+`verify-results` checks the bundles of the committed tree, so it runs after the commit and before the push. The results index names a model by `identity.model`, which is the label of the matrix; The repository records an alias for each of the 14 labels, so every row shows its origin. A model you measured outside the matrix needs its origin and alias first.
 
 Status: this sequence published the categorization results of 2026-12-02; it has not been run for this experiment.
 
@@ -5187,7 +5374,7 @@ In the worktree of Step 3, add a dated section to `docs/results/README.md`, unde
 
 A second reader recomputes every figure of the notes from the raw records of the bundles, without the notes' own arithmetic. Correct the notes, push, read the checks of the pull request once, and mark it ready when they pass. The owner merges.
 
-### Task 16: Clean up
+### Task 17: Clean up
 
 - [ ] **Step 1: Check that nothing of Part B still runs**
 
@@ -5195,11 +5382,11 @@ A managed job stops its own server. Check that none is left: `netstat -ano | gre
 
 - [ ] **Step 2: Delete the downloads and the imports**
 
-Run this from the root of the main checkout. Delete the models of Part B under `models/` and their locks under `artifacts/`, unless the owner keeps them; leave `models/laguna-xs21` and `models/kimi-dev-72b` alone if they were on the machine before Task 12. Delete the store of the second Ollama, `.platforms/windows-11-native/ollama/ollama-models`, which holds a copy of every file an Ollama job imported. List the folders under `~/.lmstudio/models/llm-eval/` and delete those that Part B created; a folder that was there before belongs to another run. Delete `configs/local/code-generation/download-venv`. Remove the grading image with `docker image rm llm-eval-code-grader` if the owner does not want it kept. Once the owner has merged the results, remove the worktree of Task 15 and its branch. Report what was deleted and how much space it freed.
+Run this from the root of the main checkout. Delete the models of Part B under `models/` and their locks under `artifacts/`, unless the owner keeps them; leave alone every model directory that was on the machine before Task 13, such as `models/qwen38-27b` from the model offloading runs. Delete the store of the second Ollama, `.platforms/windows-11-native/ollama/ollama-models`, which holds a copy of every file an Ollama job imported. List the folders under `~/.lmstudio/models/llm-eval/` and delete those that Part B created; a folder that was there before belongs to another run. Delete `configs/local/code-generation/download-venv`. Remove the grading image with `docker image rm llm-eval-code-grader` if the owner does not want it kept. Once the owner has merged the results, remove the worktree of Task 16 and its branch. Report what was deleted and how much space it freed.
 
 - [ ] **Step 3: Restore LM Studio**
 
-If LM Studio did not run when Task 10 recorded the host, quit it and check with `tasklist | grep -i "LM Studio"` that it is gone. If it ran, bring its server and its loaded models back to the recorded state, and check with `lms server status` and `lms ps`.
+If LM Studio did not run when Task 11 recorded the host, quit it and check with `tasklist | grep -i "LM Studio"` that it is gone. If it ran, bring its server and its loaded models back to the recorded state, and check with `lms server status` and `lms ps`.
 
 ## Validation evidence
 
@@ -5210,26 +5397,27 @@ Checked on 2026-12-07 and 2026-12-08 on Linux, in a cloud container without a GP
 - **The plan, replayed from this file.** A second script, which shares no code with the first, read this Markdown file alone, carried out the same 63 file instructions and 26 `Run:` blocks in another new worktree, and checked each Expected line. The committed file tree of both worktrees has the git tree id `69746013c7666b5ac8026d2321974321cdb16366`.
 - **The whole suite** (Task 9, Step 1) on the finished tree: `Ran 1,071 tests`, `OK (skipped=1)`. `main` at `98922eb` has 1,002 tests, and this plan adds 69. The one skipped test needs Windows PowerShell; a machine without FFmpeg skips a second one.
 - **The fixture campaign** (Task 9, Step 2) succeeded and printed the report row that the step states.
-- **A graded fixture campaign** (Task 11, Step 2) ran through the scheduler with a stand-in for the `docker` command, which executed the container's script on the two mounted files outside a container: the six reference solutions passed their hidden tests, and the report row read `6/6` in every count.
+- **A graded fixture campaign** (Task 12, Step 2) ran through the scheduler with a stand-in for the `docker` command, which executed the container's script on the two mounted files outside a container: the six reference solutions passed their hidden tests, and the report row read `6/6` in every count.
 - **Reviewed.** Two independent reviewers read the built tree, one for the correctness of the new code against the code it calls and one for the security of the grading lane. Their 18 findings were checked against the code and are fixed in this document: the harness reads a bounded amount of container output and checks every field of the result line; the container has a fixed hash seed, so one program gets one result; a time limit cannot be swallowed and a program that fills memory fails its call; a container never runs as root and is removed when a job is interrupted; a job refuses early what it would refuse late; late grading refuses another identity; and rows are written with line separators escaped.
 - **Reviewed again, after Part A was carried out.** Three more reviewers read the tree of Part A: one for completeness against the request, one for correctness and one for the security of the grading lane. A verifier then tried to refute the most serious finding of each and confirmed all three. Their 19 findings were checked against the code and are answered in this document. A server that answers no request gets `load_failed` and no tier verdict. Under WSL2 the swap counters of the guest can show paging. A program that fills memory with small objects fails its calls instead of ending the script, and a script that ends after it started the program counts against the program, not against the lane. `disk_streamed` needs more bytes read during the run than the weights hold, and a disk counter that went backwards gives no figure, as in the legal models experiment. Ollama loads the model before the first request. The prompt names every rule that the static checks enforce. Fences are read in linear time and lose their indentation. An expected exception matches its subclasses. Late grading takes only known forms from an attempt, and the report escapes its table. The container has a kernel limit of processor time. The samples behind a placement record are kept. The readiness check asks for Docker when a campaign grades, and the nightly dependency check covers the grading image. The documents name the harnesses that are not measured, the limit of the per-call timer and what late grading needs. Two findings remain as open decisions 8 and 9.
 - **The checks of pull request 176** ran the whole suite on Windows and on Linux with Python 3.11, 3.12 and 3.13 at the revision that was merged: 1,058 tests in each of the six jobs, with 9 skipped on Windows (the five tests of the container's script at that revision, and four that need Bash, FFmpeg or POSIX process groups) and 2 on Linux. The checks of this revision run when it is pushed.
+- **The benchmark lookup** (Task 10). On 2026-12-09, `scripts/code_generation_evidence.py fetch` downloaded the 27 public leaderboard files, and `check` recomputed the 25 recorded scores of the 13 models from them and from the nightly discovery report of that day: all agree, after it had moved two scores to the newest release table that has their row. Its tests run every command without the network, the file listings against a scripted Hugging Face client.
 - **A measured job without a model.** The tests of Task 6 run `generate` end to end against a loopback server that replies with the reference solutions, with a scripted launcher, scripted GPU readings and a scripted grader, for a run in VRAM, a run that left VRAM, an offloaded run, a server that never became ready, a fault of the setup and a missing grading image.
 - **Other Python versions and an unprivileged user.** On 2026-12-08 the whole suite of the finished tree also passed on Python 3.11 (`Ran 1,071 tests`, `OK (skipped=1)`), and the tests of this plan passed on Python 3.12 and as a user other than root, which is how the checks of a pull request run them.
 
-**Not checked:** Windows for this revision, before the checks of the pull request have run; a Docker daemon, so neither the image build nor a real container; the managed launch of any harness with these cases; a model or a GPU; every model size and file layout that the repository does not record; the origin facts of the ten new models beyond what web search results quoted; the comparison of the diagram's image across matplotlib builds, which the test allows a small tolerance for, as the legal diagram's test does; the GitHub workflows, which run only when the code is pushed; and Part B as a whole (each of its steps says in a Status line what is known about it). The checks of the pull request are the only run on Windows: read them before you mark it ready.
+**Not checked:** the lookup of Task 10 beyond what the bullet above says: `scripts/model_discovery.py` and the `files` command have not run from a session of this plan, and no page of SWE-rebench or Artificial Analysis was read; Windows for this revision, before the checks of the pull request have run; a Docker daemon, so neither the image build nor a real container; the managed launch of any harness with these cases; a model or a GPU; every model size and file layout that the repository does not record; the origin facts of the ten new models beyond what web search results quoted; the comparison of the diagram's image across matplotlib builds, which the test allows a small tolerance for, as the legal diagram's test does; the GitHub workflows, which run only when the code is pushed; and Part B as a whole (each of its steps says in a Status line what is known about it). The checks of the pull request are the only run on Windows: read them before you mark it ready.
 
 ## Open decisions
 
 Part A needs none of these: it ships the recommended choices, and a different answer changes a later run or a small, named part of Part A. Part B needs the first before its first download. The spec gives the reasons.
 
-1. **Downloads.** The 17 files of Task 10 (about 570 GiB, held one group at a time), the base image of the grading container and the harness installations. Recommended: the five primary files first (about 186 GiB). Nothing is downloaded before the owner approves it, and every size that is not in bytes is read again first.
+1. **Downloads.** Decided on 2026-12-09: the owner left the choice of the model files to a review by published benchmarks and asked for every chosen file on all five harnesses. Task 10 repeats that review on the measuring machine and ends in a pull request; the owner's merge of it settles the list. Provisionally that is the 14 files of Task 11 (about 399 GiB, the five primary ones about 158 GiB). Still to approve by name: the base image of the grading container and the harness installations. Every size that is not in bytes is read again before its download, and a file whose size puts it in another tier goes back to the owner.
 2. **The `large` bound.** Recommended: 85 % of the GPU budget, 18.7 GiB on the Raider, from the baseline and rise that hardware fit published. A higher bound admits files that the capacity rule is likely to fail; the constant is `IN_VRAM_SHARE` in `placement.py`, and the diagram and two tests state the number.
-3. **Primary models and origin.** Recommended: the coder model of each tier as its primary file, with a US model in every tier of the matrix. A US primary for `small` (Granite 4.2 8B) or `large` (Laguna XS 2.1 at Q4_K_S) is a change of the `primary` flag in the matrix and a run of the script.
-4. **Grading inside the job.** Recommended: yes, with Docker on each measuring host. Without it, remove the `grade` block and grade later (Task 14, Step 5).
-5. **Reasoning.** Recommended: as shipped: Ollama cases send `think: false`, or `"low"` for gpt-oss, and the other harnesses run the model's default inside a 4,096-token cap. An explicit setting on every harness needs a check of what each accepts.
+3. **Primary models and origin.** Decided on 2026-12-09 by the rule of the candidate review, which Task 10 applies again: the model with the best independent coding score read at its source, not its origin. Four US models are in the matrix, none as a primary file. Open: whether Phi-4-reasoning-plus becomes the `medium` primary once a run shows that it answers within the cap. A change of the `primary` flag in the matrix needs a run of the script.
+4. **Grading inside the job.** Recommended: yes, with Docker on each measuring host. Without it, remove the `grade` block and grade later (Task 15, Step 5).
+5. **Reasoning.** Changed on 2026-12-09 with the choice of models: no case sends Ollama's `think`, so all five harnesses run the model's default inside the output cap, as the published scores did. Until then the Ollama cases sent `think: false`, or `"low"` for gpt-oss, which made Ollama alone answer without reasoning. To go back for one model, set `think` in its matrix entry and run the script. An explicit setting on every harness still needs a check of what each accepts.
 6. **An invalid reply fails the attempt.** Recommended: keep the rule of the other content experiments. Counting a reply without a code block as wrong inside a successful attempt would change the shared request loop.
-7. **Extra engine arguments.** Recommended: refuse them. If Task 14, Step 4 shows that a harness needs a flag to read a file larger than memory, allow that flag by name in `placement.py`, with a test.
+7. **Extra engine arguments.** Recommended: refuse them. If Task 15, Step 4 shows that a harness needs a flag to read a file larger than memory, allow that flag by name in `placement.py`, with a test.
 8. **A separate result channel for the grader.** Recommended: not in this version. The container protects the host, and the harness bounds and checks what comes back, but a program that sets out to forge its counts still could. A child process for the program, with the tests kept in the parent, would close that. It would also give a call that stays inside one built-in operation a limit of its own, where the timer of this version cannot interrupt it, and it would end the program when the harness is gone, where this version relies on the kernel's limit of processor time.
 9. **More harnesses.** The repository supports eleven harnesses, and this experiment measures the five that load one GGUF file; a case for vLLM, SGLang, KTransformers, Accelerate, AirLLM or Strata is refused, and the experiment guide says so. Recommended: measure the five first. AirLLM's layer streaming is the next candidate for the disk lane; it needs the worker protocol, which the shared request loop does not speak.
 10. **The report builder's line splitting.** `reporting/experiment.py` reads `requests.jsonl` with `str.splitlines()`, which also splits at U+2028, U+2029 and U+0085, so a saved reply that holds one of them breaks the report of its experiment. This plugin writes its rows with such characters escaped and changes no shared code. Recommended: split at the newline only in the report builder, in a change of its own, because any experiment with `save_outputs` can meet it.
