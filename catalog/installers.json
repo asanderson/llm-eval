@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-12-08",
+  "checked_on": "2026-12-09",
   "qualification": "Recipe pins, not verified laptop installations. Transitive Python dependencies are captured with pip freeze after installation; not a fully hashed dependency lock.",
   "harness_packages": [
     "psutil==7.2.2"
@@ -22,7 +22,7 @@
     "ik_llama.cpp": {
       "kind": "cmake",
       "repository": "https://github.com/ikawrakow/ik_llama.cpp.git",
-      "revision": "acb18b1da8df7cbaf76203da4d7a28c0574883e7"
+      "revision": "391409655e4f766321f8d10d8ea616ed7156ff97"
     },
     "ktransformers": {
       "kind": "pip",
@@ -93,7 +93,7 @@
     "vllm": {
       "kind": "pip",
       "packages": [
-        "vllm==0.34.0"
+        "vllm==0.35.0"
       ]
     },
     "sglang": {
