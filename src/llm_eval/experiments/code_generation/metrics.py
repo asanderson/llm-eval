@@ -1,4 +1,5 @@
 """Static proxies of one reply, job totals and the report supplement. Test results come only from the isolated grading lane."""
+import html
 import math
 import statistics
 
@@ -35,8 +36,20 @@ def score(text, task, language='python'):
     return row
 
 
+def planned_tasks(suite):
+    """The empty row of every task of a suite: the denominators of a job, whatever its requests come to."""
+    return [{'task_id': task['id'], 'category': task['category'], **score(None, task, suite['language'])} for task in suite['tasks']]
+
+
 def _number(value):
     return isinstance(value, (float, int)) and not isinstance(value, bool) and math.isfinite(value) and value >= 0
+
+
+def _cell(value):
+    """A value as the text of one table cell: line breaks become spaces and `&`, `<`, `>`, `[`, `]` and `|` are escaped,
+    so that a value read from an attempt directory is inert text in a published report."""
+    text = ' '.join(str(value).splitlines())
+    return html.escape(text, quote=False).replace('[', '\\[').replace(']', '\\]').replace('|', '\\|')
 
 
 def aggregate(rows, planned_tasks=()):
@@ -102,7 +115,8 @@ def report_supplement(records):
         if is_request:
             group['rows'].append(data)
         elif is_manifest:
-            group['planned'] = data['planned_tasks']
+            group['planned'] = [task for task in data['planned_tasks'] if isinstance(task, dict) and 'task_id' in task] \
+                if isinstance(data['planned_tasks'], list) else []
             group['synthetic'] = bool(data.get('synthetic'))
             group['settings'] = data.get('experiment_settings') or {}
         else:
@@ -119,7 +133,8 @@ def report_supplement(records):
                      'lane': settings.get('lane') or placement.get('lane'),
                      'placement_verdict': settings.get('placement_verdict') or placement.get('verdict'),
                      'weight_gib': settings.get('weight_gib') or placement.get('weight_gib'),
-                     'host_paging': placement.get('host_paging'), 'disk_read_gib': placement.get('disk_read_gib'),
+                     'host_paging': placement.get('host_paging'), 'sampled_swap_activity': placement.get('sampled_swap_activity'),
+                     'disk_read_gib': placement.get('disk_read_gib'), 'disk_read_run_gib': placement.get('disk_read_run_gib'),
                      **aggregate(group['rows'], group['planned'])})
     if not jobs:
         return None, ''
@@ -143,7 +158,7 @@ def report_supplement(records):
         timing = job['timing_all_measured_repetitions']
         placement = job['placement_verdict'] or ('synthetic fixture' if job['synthetic'] else 'not recorded')
         tests = f"{job['tests_pass_tasks']}/{job['distinct_tasks']}" if job['graded_tasks'] else 'n/a'
-        lines.append(f"| {job['job_id']} | {job['kind']} | {job['tier'] or 'n/a'} | {placement} | {job['distinct_tasks']} | "
+        lines.append(f"| {_cell(job['job_id'])} | {job['kind']} | {_cell(job['tier'] or 'n/a')} | {_cell(placement)} | {job['distinct_tasks']} | "
                      f"{job['format_valid_tasks']}/{job['distinct_tasks']} | {job['static_pass_tasks']}/{job['distinct_tasks']} | "
                      f"{tests} | {number(timing['median_s'])} | {number(timing['output_tokens_per_wall_second_median'])} |")
     return {'metric_version': 1, 'quality_repetition_policy': 'first measured attempt per distinct task',

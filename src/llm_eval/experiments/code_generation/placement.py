@@ -15,11 +15,14 @@ from llm_eval.experiments.model_offloading.performance import memory_summary
 TIERS = ('small', 'medium', 'large', 'xlarge', '2xlarge')
 IN_VRAM = ('small', 'medium', 'large')
 LANES = {'small': 'control', 'medium': 'control', 'large': 'control', 'xlarge': 'offload', '2xlarge': 'disk'}
+VERDICTS = ('in_vram', 'not_in_vram', 'offloaded_resident', 'offloaded_paging', 'offloaded_unknown',
+            'disk_streamed', 'disk_read_once', 'disk_unobserved', 'load_failed')
 IN_VRAM_SHARE = 0.85     # of the GPU budget: the rest is for the cache, the compute buffers and what the desktop already holds
 PLACEMENT_FIELDS = {'tier', 'artifact_lock', 'artifact_root', 'launch', 'load_timeout_s'}
 LAUNCH_FIELDS = {'model_file', 'threads', 'gpu', 'gpu_layers', 'gpu_offload', 'import_mode'}
 CAVEAT = ('The VRAM counter is device-wide (every process counts) and sampled, so a short peak can be missed. Placement is '
-          'what the backend logged or reported, not a per-layer measurement. Disk reads are system-wide.')
+          'what the backend logged or reported, not a per-layer measurement. Disk reads are system-wide: they count every '
+          'process, and a read of the swap file like a read of the model file.')
 
 
 def boundaries(bounds):
@@ -109,12 +112,21 @@ def check_placement(case, root):
 
 
 def _disk_read_gib(samples):
-    reads = [sample['system_disk_read_bytes'] for sample in samples if sample.get('system_disk_read_bytes') is not None]
-    return (reads[-1] - reads[0]) / GIB if len(reads) >= 2 and reads[-1] >= reads[0] else None
+    """The GiB the system read from the drive between the first and the last of these samples, or None. Both ends
+    must hold a reading, and the counter must never go backwards between them: a disk that leaves the system-wide sum
+    and comes back would make the difference of the ends an undercount."""
+    reads = [sample.get('system_disk_read_bytes') for sample in samples]
+    known = [value for value in reads if value is not None]
+    if len(reads) < 2 or reads[0] is None or reads[-1] is None or any(later < earlier for earlier, later in zip(known, known[1:])):
+        return None
+    return (reads[-1] - reads[0]) / GIB
 
 
-def _base(case, lock, bounds, device, baseline_used_mib, samples, log, ps):
+def _base(case, lock, bounds, device, baseline_used_mib, samples, log, ps, window):
+    """The facts of a record. `window` is (the number of samples taken until the server was ready, the number taken
+    until its last request ended): reads from the drive before the first are the load, reads between them are the run."""
     config, spec = case['config'], case['placement']
+    ready, ran = window
     peak = evidence.peak_used_mib(samples, device.get('index'))
     total_mib, reserve_mib = device.get('total_mib'), bounds['reserve_mib']
     observed = None not in (total_mib, baseline_used_mib, peak)
@@ -131,18 +143,25 @@ def _base(case, lock, bounds, device, baseline_used_mib, samples, log, ps):
             'placement': evidence.placement(log, ps), **log,
             'ollama_size_bytes': ps['size'], 'ollama_size_vram_bytes': ps['size_vram'],
             'host_paging': memory['host_paging'], 'host_paging_basis': memory['host_paging_source'],
-            'sample_scope': memory['sample_scope'], 'disk_read_gib': _disk_read_gib(samples), 'caveat': CAVEAT}
+            'sampled_swap_activity': memory['sampled_swap_activity'],
+            'windows_host_used_gib_peak_attested': memory['windows_host_used_gib_peak_attested'],
+            'sample_scope': memory['sample_scope'], 'disk_read_gib': _disk_read_gib(samples),
+            'disk_read_load_gib': _disk_read_gib(samples[:ready]),
+            'disk_read_run_gib': _disk_read_gib(samples[max(ready - 1, 0):ran]), 'caveat': CAVEAT}
 
 
-def record(case, lock, bounds, device, baseline_used_mib, samples, log_text, ps):
-    """The placement record of a completed run, and whether the run kept the contract of its tier (`conforms`).
+def record(case, lock, bounds, device, baseline_used_mib, samples, log_text, ps, window=None):
+    """The placement record of a run that answered requests, and whether it kept the contract of its tier (`conforms`).
 
     Inside VRAM (small, medium, large) the hardware-fit verdict decides: capacity, placement and the rise of memory use.
-    Beyond VRAM a run cannot be inside it by construction; its verdict says whether the host paged while it ran (xlarge)
-    or that weights were read from disk while it ran (2xlarge). Any tier fails when the sampled peak crossed the VRAM
-    reserve: the driver may then have spilled into shared memory, which the tier does not measure."""
+    Beyond VRAM a run cannot be inside it by construction. For xlarge the verdict says whether memory was paged while
+    it ran: the swap counters of the system the server runs in show paging, and only the host itself, or an operator
+    who watched it, rules paging out. For 2xlarge the verdict says whether the weights were read from the drive again
+    while it ran: more bytes read after the server was ready than the weights hold cannot be one reading of the file.
+    Any tier fails when the sampled peak crossed the VRAM reserve: the driver may then have spilled into shared memory,
+    which the tier does not measure. Without `window` every sample counts as the run."""
     log = evidence.parse_backend_log(log_text)
-    result = _base(case, lock, bounds, device, baseline_used_mib, samples, log, ps)
+    result = _base(case, lock, bounds, device, baseline_used_mib, samples, log, ps, window or (1, len(samples)))
     tier = result['tier']
     if tier in IN_VRAM:
         verdict = evidence.verdict(result['weight_bytes'] / 2 ** 20, result['total_mib'], result['reserve_mib'],
@@ -150,11 +169,12 @@ def record(case, lock, bounds, device, baseline_used_mib, samples, log_text, ps)
         result.update(verdict='in_vram' if verdict['in_vram'] else 'not_in_vram', reason=verdict['reason'], conforms=verdict['in_vram'])
         return result
     if tier == 'xlarge':
-        paging = result['host_paging']
-        verdict = ('offloaded_paging' if paging == 'observed' else
-                   'offloaded_resident' if paging in ('none', 'none_detected') else 'offloaded_unknown')
+        paged = 'observed' in (result['host_paging'], result['sampled_swap_activity'])
+        verdict = ('offloaded_paging' if paged else
+                   'offloaded_resident' if result['host_paging'] in ('none', 'none_detected') else 'offloaded_unknown')
     else:
-        verdict = 'disk_streamed' if result['disk_read_gib'] else 'disk_unobserved'
+        read = result['disk_read_run_gib']
+        verdict = 'disk_unobserved' if read is None else 'disk_streamed' if read > result['weight_gib'] else 'disk_read_once'
     exceeded = result['capacity_ok'] is False
     result.update(verdict=verdict, reason='vram_reserve_exceeded' if exceeded else None, conforms=not exceeded)
     return result
@@ -164,15 +184,17 @@ def refused(case, lock, bounds, device, baseline_used_mib, reason):
     """The record of an in-VRAM run that was not started, because the reading before the launch already decides it:
     no GPU reading to judge by, or weights larger than the free VRAM."""
     log = evidence.parse_backend_log('')
-    result = _base(case, lock, bounds, device, baseline_used_mib, [], log, {'size': None, 'size_vram': None})
+    result = _base(case, lock, bounds, device, baseline_used_mib, [], log, {'size': None, 'size_vram': None}, (0, 0))
     result.update(verdict='not_in_vram', reason=reason, conforms=False)
     return result
 
 
-def unstarted(case, lock, bounds, device, baseline_used_mib, samples, log_text, error_type):
-    """The record of a run whose backend never served a request: the harness could not load this tier, or it broke."""
+def unstarted(case, lock, bounds, device, baseline_used_mib, samples, log_text, error_type, fallback='backend_start_failed'):
+    """The record of a run whose backend answered no request: it never became ready, it could not load the model, or
+    it answered every request with an error. The reason is what the backend log shows, else `fallback`. There is no
+    run to place, so every reading counts as the load."""
     log = evidence.parse_backend_log(log_text)
-    result = _base(case, lock, bounds, device, baseline_used_mib, samples, log, {'size': None, 'size_vram': None})
-    result.update(verdict='load_failed', reason=evidence.load_failure(log_text) or 'backend_start_failed',
-                  error_type=error_type, conforms=False)
+    result = _base(case, lock, bounds, device, baseline_used_mib, samples, log, {'size': None, 'size_vram': None},
+                   (len(samples), len(samples)))
+    result.update(verdict='load_failed', reason=evidence.load_failure(log_text) or fallback, error_type=error_type, conforms=False)
     return result

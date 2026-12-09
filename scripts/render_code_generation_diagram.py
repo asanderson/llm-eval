@@ -18,7 +18,7 @@ NODES={
  'xxlarge':('2xlarge: above 74 GiB\n(68 under WSL2)',.82,.745,True),
  'control':('control lane: every layer on the GPU\nverdict in_vram or not_in_vram',.18,.575,False),
  'offload':('offload lane: GPU layers and host RAM\nverdict offloaded_resident,\noffloaded_paging or offloaded_unknown',.50,.575,False),
- 'disk':('disk lane: weights read from the\ndrive while it runs; verdict disk_streamed,\ndisk_unobserved or load_failed',.82,.575,False),
+ 'disk':('disk lane: weights left on the drive;\nverdict disk_streamed, disk_read_once,\ndisk_unobserved or load_failed',.82,.575,False),
  'run':('Managed server on the locked file:\nfrozen suite, warmups and measured requests,\nstatic checks of every reply',.50,.405,True),
  'grade':('Isolated container, after the server stopped:\nhidden tests of the saved programs',.50,.245,True),
  'report':('Report row for each job: tier, placement verdict,\nstatic checks, hidden tests passed, speed',.50,.09,True),

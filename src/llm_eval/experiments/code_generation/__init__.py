@@ -5,15 +5,18 @@ local server on a locked artifact whose weight bytes place it in one tier (small
 xlarge offloaded to host RAM; 2xlarge read from disk while it runs), measures the suite and records where the model
 was placed. `grade` runs the hidden tests of a completed attempt inside a container. Generated code never runs in the
 harness process, and never on a host outside that container."""
+import http.client
+import json
 from pathlib import Path
 import subprocess
 
+from llm_eval.adapters import endpoint_parts
 from llm_eval.common import read_json, write_json
 from llm_eval.core import hardware
 from llm_eval.core.contracts import fields, identifier, integer
 from llm_eval.experiments.content_common import _placeholder, execute_tasks, validate_settings
 from . import grade as grading, placement as tiers
-from .metrics import report_supplement, score
+from .metrics import planned_tasks, report_supplement, score
 from .workload import fixture_response, load_suite, messages
 
 MANIFEST = {'id': 'code-generation', 'version': 1, 'modes': ['fixture', 'generate', 'grade'],
@@ -74,7 +77,8 @@ def setup_platforms(parameters, mode):
 
 
 def host_requirements(parameters, mode):
-    return {'gpu': mode == 'generate'}
+    """A measured run needs the GPU; grading, inside a job or later, needs Docker."""
+    return {'gpu': mode == 'generate', 'docker': mode == 'grade' or 'grade' in parameters}
 
 
 def _run(job, output, root, suite):
@@ -90,20 +94,47 @@ def _run(job, output, root, suite):
     return result
 
 
-def _unserved(job, output, suite, placement, samples):
-    """The attempt of a job whose server did not serve the suite: the planned tasks stay in the denominators."""
+def _unserved(job, output, suite, placement):
+    """The attempt of a job whose server did not run the suite: the planned tasks stay in the denominators."""
     case = job['parameters']
     output.mkdir(parents=True, exist_ok=True)
-    planned = [{'task_id': task['id'], 'category': task['category'], **score(None, task, suite['language'])} for task in suite['tasks']]
+    planned = planned_tasks(suite)
     write_json(output / 'metadata.json', {
         'experiment_id': job['experiment_id'], 'benchmark': suite['id'], 'synthetic': False, 'identity': case['identity'],
         'config': case['config'],
         'experiment_settings': {key: case[key] for key in ('placement', 'grade', 'installation_state') if key in case},
         'distinct_tasks': len(planned), 'planned_tasks': planned, 'completed_measured_requests': 0, 'failed_requests': 0})
     (output / 'requests.jsonl').write_text('', encoding='utf-8')
-    write_json(output / 'telemetry.json', samples)
+    write_json(output / 'telemetry.json', [])
     return {'status': 'failed', 'reason': placement['reason'], 'requests': 0, 'failed_requests': 0, 'synthetic': False,
             'placement': placement}
+
+
+def _reading(sampler):
+    """Take one more sample when the sensors answer. Returns the number of samples taken so far."""
+    try:
+        sampler.sample()
+    except (OSError, RuntimeError):
+        pass
+    return len(sampler.samples)
+
+
+def _ollama_load(config, timeout_s):
+    """Ask a managed Ollama server to load the model, and say whether it did. Ollama loads a model on its first request;
+    the other harnesses load it before they report ready. Without this the load would be part of the first request."""
+    parts = endpoint_parts(config['endpoint'])
+    body = json.dumps({'model': config['served_model'], 'messages': [], 'stream': False,
+                       'options': {'num_ctx': config['context_tokens']}}).encode('utf-8')
+    connection = http.client.HTTPConnection(parts.hostname, parts.port or 80, timeout=timeout_s)
+    try:
+        connection.request('POST', '/api/chat', body, {'Content-Type': 'application/json'})
+        response = connection.getresponse()
+        reply = json.loads(response.read(1024 * 1024))
+        return response.status == 200 and isinstance(reply, dict) and reply.get('done') is True and not reply.get('error')
+    except (OSError, http.client.HTTPException, ValueError):
+        return False
+    finally:
+        connection.close()
 
 
 def _grader(case):
@@ -130,7 +161,6 @@ def _generate(job, output, root):
     """A measured run: check everything that is cheap, verify the locked artifact, start the server on it, run the
     suite, record where the model was, and grade after the server has stopped."""
     from llm_eval import artifacts, launch, telemetry      # looked up at call time, so a test can replace them
-    from llm_eval.adapters import endpoint_parts
     from llm_eval.experiments.hardware_fit import evidence, measured
     case = job['parameters']
     config, spec = case['config'], case['placement']
@@ -155,35 +185,42 @@ def _generate(job, output, root):
                    'artifact_exceeds_free_vram' if evidence.exceeds_free_vram(lock['weight_bytes'], device['total_mib'],
                                                                               bounds['reserve_mib'], baseline) else None)
         if refusal:
-            return _unserved(job, output, suite, tiers.refused(case, lock, bounds, device, baseline, refusal), [])
+            return _unserved(job, output, suite, tiers.refused(case, lock, bounds, device, baseline, refusal))
     artifacts.verify_artifact(spec['artifact_root'], lock, spec['tier'] not in tiers.IN_VRAM, profile['gpu']['vram_gib'])
     server = dict(config, artifact_root=spec['artifact_root'], artifact_lock=spec['artifact_lock'], launch=spec['launch'],
                   load_timeout_s=spec.get('load_timeout_s', 900))
     sampler = telemetry.Sampler()      # entered before the backend, so the model load is sampled too
-    ps, result, error, started = {'size': None, 'size_vram': None}, None, None, False
+    ps, result, error, started, window = {'size': None, 'size_vram': None}, None, None, False, None
     try:
         with sampler:
             with launch.managed_backend(server, state, output / 'backend'):
                 started = True
-                measured_job = dict(job, parameters=dict(case, config=dict(config, backend_pid=server['backend_pid']))) \
-                    if server.get('backend_pid') else job
-                result = _run(measured_job, output, root, suite)
-                if config['platform'] == 'ollama':
-                    ps = evidence.served_model_memory(measured.ollama_ps(endpoint_parts(config['endpoint']).port or 80), config['served_model'])
-                try:
-                    sampler.sample()      # one reading while the backend still holds the model
-                except (OSError, RuntimeError):
-                    pass
+                if config['platform'] == 'ollama' and not _ollama_load(config, server['load_timeout_s']):
+                    error = 'ModelLoadRefused'
+                else:
+                    ready = _reading(sampler)      # the model is loaded: what is read from the drive from here on is the run's
+                    measured_job = dict(job, parameters=dict(case, config=dict(config, backend_pid=server['backend_pid']))) \
+                        if server.get('backend_pid') else job
+                    result = _run(measured_job, output, root, suite)
+                    if config['platform'] == 'ollama':
+                        ps = evidence.served_model_memory(measured.ollama_ps(endpoint_parts(config['endpoint']).port or 80), config['served_model'])
+                    window = (ready, _reading(sampler))      # the last reading while the backend still holds the model
     except (RuntimeError, TimeoutError, subprocess.SubprocessError) as exc:
         if started:
             raise
         error = type(exc).__name__      # the server exited, or did not become ready in time: a result of the tier, not a fault of the case
     log_path = output / 'backend/backend.log'
     log_text = log_path.read_text(encoding='utf-8', errors='replace') if log_path.is_file() else ''
-    if error:
-        return _unserved(job, output, suite, tiers.unstarted(case, lock, bounds, device, baseline, sampler.samples, log_text, error),
-                         sampler.samples)
-    placement = tiers.record(case, lock, bounds, device, baseline, sampler.samples, log_text, ps)
+    samples = sampler.samples
+    write_json(output / 'placement/telemetry.json', samples)      # what the record is computed from, load included
+    if error:      # no request was made: the server never became ready, or it refused to load the model
+        fallback = 'model_load_failed' if started else 'backend_start_failed'
+        return _unserved(job, output, suite, tiers.unstarted(case, lock, bounds, device, baseline, samples, log_text, error, fallback))
+    if all(row.get('status') == 'error' for row in grading.read_rows(output / 'requests.jsonl')):
+        # The server was ready and then answered no request: there is no run to place, whatever the counters show.
+        placement = tiers.unstarted(case, lock, bounds, device, baseline, samples, log_text, None, 'no_served_requests')
+    else:
+        placement = tiers.record(case, lock, bounds, device, baseline, samples, log_text, ps, window)
     result['placement'] = placement
     if not placement['conforms']:
         result.update(status='failed', reason=placement['reason'])

@@ -99,6 +99,7 @@ Use the same options after the Windows `.ps1` entry point. `--campaign` derives 
 | LM Studio | Pinned app/llmster present through its `lms` CLI (`~/.lmstudio/bin` or `PATH`) | Native Windows: exact WinGet build `ElementLabs.LMStudio --version 0.4.30+2`; Ubuntu/WSL: manual install instructions (no vendor checksum, rolling install script) |
 | PyTorch runtimes | CUDA availability and a one-element CUDA arithmetic probe, plus backend imports | Pinned recipe packages; kernel failures remain failures |
 | LiveBench | Pinned installation state, LiveBench environment dependency consistency, Docker CLI and daemon access | Runtime setup with LiveBench; Docker Desktop on Windows or Docker package on native Ubuntu |
+| Code generation grading | Docker CLI and daemon access, when a case of the campaign holds a `grade` block or runs in `grade` mode. The grading image is not probed: a graded job resolves it before it loads a model | Docker Desktop on Windows or Docker package on native Ubuntu; build the image from `containers/code-generation` |
 | WSL | Shared reservation directory and advisory Linux-filesystem placement | Instructions to configure shared locks, WSL memory and Docker Desktop integration |
 
 The Ollama combined campaign does **not** require CMake, MSVC/G++, a CUDA toolkit or Docker. It uses prebuilt Ollama plus the Windows/native Linux NVIDIA driver.
