@@ -4871,7 +4871,7 @@ Part B is a runbook, not code, for a session on the measuring machine. It starts
 
 To carry it out, open a session in the main checkout on the Raider, update `main`, read [How to read a step](#how-to-read-a-step) for the shell and the import path, and work through Tasks 10 to 17 in order. Task 10 needs the network and no GPU; Tasks 12 to 15 need Docker, the GPU and the model files.
 
-Every local file of Part B lives under `configs/local/code-generation/`, except the models under `models/`, their locks under `artifacts/`, the harness installations under `.platforms/`, the campaign results under `results/` and the worktree of Task 16 under `configs/local/wt/`; git ignores all of them. Run the campaigns from the main checkout at the merged commit: a campaign records the commit it runs from, and a measured job refuses a checkout whose tracked files have changes. Every command runs in Git Bash from the root of the main checkout, with `PYTHONPATH` and the long-path setting of "How to read a step" exported. The commands name the hardware configuration `raider-windows`; for WSL2 or native Ubuntu use `raider-wsl` or `raider-ubuntu` and repeat Tasks 12 to 14 there, because the tier of a file, the installed harnesses and the paging evidence all depend on the OS.
+Every local file of Part B lives under `configs/local/code-generation/`, except the models under `models/`, their locks under `artifacts/`, the harness installations under `.platforms/`, the campaign results under `results/` and the worktrees of Tasks 10 and 16 under `configs/local/wt/`; git ignores all of them. Run the campaigns from the main checkout at the merged commit: a campaign records the commit it runs from, and a measured job refuses a checkout whose tracked files have changes. Every command runs in Git Bash from the root of the main checkout, with `PYTHONPATH` and the long-path setting of "How to read a step" exported; Task 10 alone works in a worktree, and says where it enters and leaves it. The commands name the hardware configuration `raider-windows`; for WSL2 or native Ubuntu use `raider-wsl` or `raider-ubuntu` and repeat Tasks 12 to 14 there, because the tier of a file, the installed harnesses and the paging evidence all depend on the OS.
 
 Measure one group at a time, in this order: the tiers in VRAM, then `xlarge`, then `2xlarge`. Within a group, measure the primary model of each tier on all five harnesses before the other models, so that a problem of the setup shows on the small downloads.
 
@@ -4913,13 +4913,20 @@ Status: the last command ran on 2026-12-09 in the session that wrote this task a
 python scripts/code_generation_evidence.py check --dir "$EVIDENCE"; echo "status $?"
 ```
 
-The command recomputes every score of `model-evidence.json` from the files of Step 1 and compares the SHA-256 of each source with the one that the review recorded. When nothing changed it ends with `25 scores of 13 models checked against 9 sources: all agree` and `status 0`. Otherwise it prints a line that starts with `differs:` for each difference and ends with `status 1`:
+The command recomputes every score of `model-evidence.json` from the files of Step 1 and compares the SHA-256 of each source with the one that the review recorded. When nothing changed it ends with `25 scores of 13 models checked against 11 sources: all agree` and `status 0`. Otherwise it prints a line that starts with `differs:` for each difference and ends with `status 1`:
 
-- `differs: livebench-2.0: release was '20261106' and is ...`: LiveBench has published a newer release. Its Coding scores take the place of those of 2026-11-06 in Step 4, and a model that is new in it joins the candidates.
+- `differs: livebench-2.0: release was '20261106' and is ...`: LiveBench has published a newer release. Its Coding scores count from now on, and a model that is new in it joins the candidates of Step 3.
+- `differs:` with a model and `no row`: the source no longer has that model. For `livebench-2.0` this means that the newer release dropped it. The model keeps the score of the last release that had it: read that release into a report of its own, and change the `source` of that score in `model-evidence.json` from `livebench-2.0` to `livebench-2.0-20261106`:
+
+  ```bash
+  python scripts/model_discovery.py --release 20261106 --json "$EVIDENCE/livebench-2.0-20261106.json"; echo "status $?"
+  ```
+
 - `differs:` with `sha256` for another source: its repository changed the file. Step 3 shows the rows.
-- `differs:` with a model, a source and a row: a recorded score is not what the source says now, or the row is gone.
+- `differs:` with a model and `was ... and is ...`: a recorded score is not what the source says now.
+- `differs:` with `is also in the newer`: a score names an older LiveBench release than the newest one that has the model. `check --write` in Step 6 moves it.
 
-Status: on 2026-12-09 this command printed `25 scores of 13 models checked against 9 sources: all agree` for the 27 fetched files and the nightly report of that day.
+Status: on 2026-12-09 this command printed `25 scores of 13 models checked against 11 sources: all agree` for the 27 fetched files and the nightly report of that day. The discovery script has not been run with `--release` from a session of this plan.
 
 - [ ] **Step 3: Read the leaderboards**
 
@@ -4928,7 +4935,7 @@ python scripts/code_generation_evidence.py rank --dir "$EVIDENCE" --source liveb
 python scripts/code_generation_evidence.py rank --dir "$EVIDENCE" > "$EVIDENCE/rank.txt"
 ```
 
-The first command prints the open-weight rows of the newest LiveBench release by their Coding score, with the place among all rows, the decision of the model discovery for the row (`catalog`, `evidence`, `too_large`, `deferred`, `rejected`) and the size of a Q4_K_M file by the parameter count. On 2026-12-09 its first rows were:
+The first command prints the open-weight rows of the newest LiveBench release by their Coding score, with the place among all rows, the decision of the model discovery for the row, and the size of a Q4_K_M file by the parameter count. On 2026-12-09 its first rows were:
 
 ```text
 == livebench-2.0: release 20261106, 46 rows; open-weight rows only
@@ -4941,7 +4948,9 @@ place | model | Coding | overall | decision | catalog id | repository | Q4_K_M G
  21 | qwen4-35b-a3b | 77.8 | 61.13 | catalog | qwen4-35b-moe | Qwen/Qwen4-35B-A3B | 31.8
 ```
 
-The second command writes all seventeen leaderboards into one file: the LiveBench release tables from the newest to the oldest (Coding as the mean of the code generation and code completion scores, and Agentic Coding where the release has it), BigCodeBench, the three files of Aider and LiveCodeBench. Read `rank.txt`. `--match PATTERN` keeps the rows whose model name matches, `--source KEY` prints one leaderboard, `--top N` its first rows, and `--max-size 16` keeps the BigCodeBench models up to 16 billion parameters.
+In the decision column, `catalog` and `evidence` mark a model that the catalog has, and `too_large`, `rejected`, `deferred` and `excluded_example` one that a recorded decision settles. Any other value marks a row that the discovery has not settled: a candidate to look at. [docs/MODEL_DISCOVERY.md](../../MODEL_DISCOVERY.md) explains the values.
+
+The second command writes every leaderboard into one file, seventeen on 2026-12-09: LiveBench 2.0, the eleven LiveBench release tables from the newest to the oldest (Coding as the mean of the scores of its tasks, and Agentic Coding where the release has it), BigCodeBench by its complete split, the three files of Aider, and LiveCodeBench. Read `rank.txt`. `--match PATTERN` keeps the rows whose model name matches, `--source KEY` prints one leaderboard, `--top N` its first rows, and `--max-size 16` keeps the BigCodeBench models up to 16 billion parameters.
 
 From these tables, list the candidates: every model with open weights that has a coding score and of which a GGUF file can lie in a tier. The provisional list and the table "Left out" of the review name the candidates of 2026-12-09 with their scores; add what is new or different now.
 
@@ -4959,16 +4968,18 @@ Status: not read. Both hosts were blocked in the session that wrote this task, a
 
 - [ ] **Step 5: Decide the list**
 
-Apply the rules of the review (`docs/candidates/code-generation.md`, under "Rules") to the candidates, tier by tier. The provisional list stands wherever none of these four reasons changes it:
+The rules are those of the review (`docs/candidates/code-generation.md`, "Rules", numbered 1 to 7). The provisional list stands wherever none of these four reasons changes it:
 
-1. **A newer LiveBench release** puts another model with open weights above a file of a tier, or scores a model that the list holds on the strength of an older table. The newest release that has a model counts for it.
-2. **A score read at a source in Step 4** for a row that had none. Such a row is then ordered by that score among the rows of its tier that the same source scores. The primary file of a tier remains the one with the best score of its own read at a source; where two sources disagree about the order, the review's order of sources decides: LiveBench, then BigCodeBench and Aider, then a page.
-3. **A file that is not there, or lies in another tier**, as Step 6 shows: take another quantization of the same model by rule 5 of the review; if none fits the tier, take the next model by evidence.
-4. **A harness that cannot load the file**: read the release notes of the versions in `catalog/installers.json` for llama.cpp, ik_llama.cpp, KoboldCpp and Ollama, and the changelog of the LM Studio version, for the architecture of each model that is new to this repository's runs (the review's table says which ran here). A file that fewer than three of the five harnesses can load at the pinned versions is replaced by the next model; a file that some cannot load stays, and the refusal is a recorded result.
+1. **A newer LiveBench release.** A model with open weights that the newer release scores, and of which a file fits a tier, has evidence of the best class (rule 2). Inside that release, the Coding score orders the models (rule 3). It enters its tier before every file whose evidence is of a lower class, and becomes the primary file when it is first.
+2. **A figure read at a source in Step 4** for a row that had none. The row then has evidence of class (d). That never moves it before a file with a score from a data file, and it orders it among the rows of its tier only where the same page scores them too.
+3. **A file that is not there, or lies in another tier**, as Step 6 shows: take another quantization of the same model by rule 5 of the review; if none fits the tier, the model leaves it.
+4. **A file that at least three of the five harnesses are known to refuse** at the versions of `catalog/installers.json` (rule 7): the model leaves the list. Check each model that has not run in this repository on that harness; the review's table says which ran where. What counts as known: a failed load in this repository's published runs; a release note or an issue that says the architecture is unsupported at or after the pinned version (`https://github.com/ollama/ollama/releases`, `https://github.com/LostRuins/koboldcpp/releases`, `https://lmstudio.ai/changelog/lmstudio`); and for llama.cpp and ik_llama.cpp, which are pinned at commits, an architecture name that the source at the pinned commit does not contain. The page of a GGUF file on Hugging Face shows that name as `general.architecture`; in llama.cpp the names are listed in `src/llama-arch.cpp`. Where the notes are silent, the file stays and its row says that the harness is unverified.
 
-Keep two to four files in each of the first four tiers and two in `2xlarge`, so that the whole list stays near seventy jobs. Keep the one exception of the review unless a run has changed its reason: Qwen2.5-Coder-14B is the `medium` primary although Phi-4-reasoning-plus has a LiveBench score. Write down every change with its reason; Step 6 puts it into the review.
+When a tier would hold more than four files, or `2xlarge` more than two, the file that leaves is one without a score of its own, and then the last by rules 2 and 3 (rule 4). Keep the exception of the review unless a run has changed its reason: Qwen2.5-Coder-14B is the `medium` primary although Phi-4-reasoning-plus has a LiveBench score.
 
-Edit `experiments/code-generation/matrix.json` to the list you decided: one entry for each file with `id`, `tier`, `quantization`, `source` (the GGUF repository on Hugging Face) and `"primary": true` on the first file of each tier. A new `id` is a short name in lower case that ends in the size, as the others do. Give a model `"artifact"` only when `catalog/model-artifacts.json` pins that very file, and `"think"` only to switch Ollama's reasoning for it.
+Do not reorder files for any other reason. Where two models cannot be compared, because no table has both and their classes are equal, the provisional order stays. Write down every change with its reason, and every case that the rules left open: Step 6 puts the first into the review and Step 8 the second before the owner.
+
+Edit `experiments/code-generation/matrix.json` to the list you decided: one entry for each file with `id`, `tier`, `quantization`, `source` (the GGUF repository on Hugging Face) and `"primary": true` on the first file of each tier. A new `id` is a short name in lower case that ends in the size, as the others do. `"artifact"` belongs only to a file that `catalog/model-artifacts.json` pins, with the pin's `model_id` as its value. Do not set `"think"`: rule 6 of the review.
 
 - [ ] **Step 6: Read the file listings, and record what was found**
 
@@ -4976,7 +4987,7 @@ Edit `experiments/code-generation/matrix.json` to the list you decided: one entr
 python scripts/code_generation_evidence.py files --out "$EVIDENCE/files.json"; echo "status $?"
 ```
 
-The command asks Hugging Face, for every file of the matrix, for the newest commit of its repository and for the listing at that commit. It prints one line for each file: the tier of the matrix, the label, the repository with the first twelve digits of the commit, the first weight file (and how many parts follow it), the bytes with the size in GiB, and `ok` or `CHECK:` with the reason. It ends with `14 of 14 files are as the matrix plans them` and `status 0` when every file is one file or one complete split set, has a SHA-256, and lies in its tier on all three OS profiles. For a gated repository, export `HF_TOKEN` first, once the owner has accepted its terms.
+The command asks Hugging Face, for every file of the matrix, for the newest commit of its repository and for the listing at that commit; for a file with `artifact` it reads the listing at the commit that the catalog pins and compares the file with the pin. It prints one line for each file: the tier of the matrix, the label, the repository with the first twelve digits of the commit (and `pinned`), the first weight file (and how many parts follow it), the bytes with the size in GiB, and `ok` or `CHECK:` with the reason. It ends with `14 of 14 files are as the matrix plans them` and `status 0` when every file is one file or one complete split set, has a SHA-256, and lies in its tier on all three OS profiles. For a gated repository, export `HF_TOKEN` first, once the owner has accepted its terms.
 
 What a `CHECK:` line asks for:
 
@@ -4984,24 +4995,28 @@ What a `CHECK:` line asks for:
 - `the matrix says large, the weights are ...`: the file lies in another tier, or in none. Decide by reason 3 of Step 5. A file between 68 and 74 GiB is `xlarge` on a native OS and `2xlarge` under WSL2: leave it out.
 - `the parts of the split file are not one complete set` or `several files match`: read the listing and name the quantization so that it selects one variant.
 - `a file has no Git LFS SHA-256`: the content cannot be verified. Take another repository.
+- `the catalog pins no artifact ...` or `the catalog pins other files for ...`: the `artifact` of the matrix names no pin, or another file than the pin. Correct the matrix entry; the catalog is not changed here.
 - `the lookup failed`: the repository is renamed, private or gated, or the network failed. Run the command again before you change anything.
 
-Repeat Step 5 and this command until every line ends in `ok`. Then record, in the worktree:
+A line that ends with `the repository is at ... now` is no problem: the pinned file is measured as pinned. In the same way, a file that is already on the machine with a lock that verifies is measured as its lock records it, whatever commit `files.json` shows for its repository: note the difference for the owner in Task 11.
 
-- **`experiments/code-generation/model-evidence.json`**: one entry under `models` for each `id` of the matrix. A score that Step 1 fetched is an entry of `scores` with `source` (the key of the leaderboard, as `rank` prints it after `==`), `row` (the model's name in that leaderboard, exactly), `edit_format` where an Aider leaderboard has the name twice, and `"values": {}`. A score of another model that stands in for it carries `sibling` with the reason. A figure of Step 4 is an entry of `pages` with `name`, `url`, `read_on`, `values` and `sha256`. A claim that was not read at a source is an entry of `unverified` with `claim`, `seen` and `url`. Set `checked_on`, and write into the `read` note of each source when and how it was read. Then let the tool fill in the values and the identities of the sources:
+Repeat Step 5 and this command until every line is `ok`. Then record, in the worktree:
+
+- **`experiments/code-generation/model-evidence.json`**: one entry under `models` for each `id` of the matrix, and none for an `id` that left it. A score that Step 1 fetched is an entry of the list `scores` with `source` (the key of the leaderboard, as `rank` prints it after `==`), `row` (the model's name in that leaderboard, exactly), `edit_format` where an Aider leaderboard has the name twice, and `"values": {}`. A score of another model that stands in for it carries `sibling` with the reason. A figure of Step 4 is an entry of the list `pages` with `name`, `url`, `read_on` (the date as YYYY-MM-DD), `values` and `sha256`. A claim that was not read at a source is an entry of `unverified` with `claim`, `seen` and `url`. Set `checked_on`. Then let the tool fill in the rest:
 
   ```bash
   python scripts/code_generation_evidence.py check --dir "$EVIDENCE" --write; echo "status $?"
   python scripts/code_generation_evidence.py check --dir "$EVIDENCE"; echo "status $?"
   ```
 
-  The first command prints what it changed. The second ends with `all agree` and `status 0`. A `differs:` line that remains names a row or a source that the tool could not read: correct its `source` or `row`.
-- **`docs/candidates/code-generation.md`**: the table "To measure" with the files of the matrix in its order, each size in bytes from `files.json`, the evidence as recorded, and whether the file is split; the table "Left out"; the open questions that the lookup answered; and a new section "Confirmed on" with the date, which says what was read this time and lists every change from the list of 2026-12-09 with its reason. Say there, too, when nothing changed.
+  The first command prints what it changed: the values of every score, a score moved to the newest LiveBench release that has its row, an entry under `sources` for a leaderboard that a score names for the first time (with its `name`, its `measure` and a `read` note with the date), and the SHA-256, the address and the number of rows of every source. The second ends with `all agree` and `status 0`. A `differs:` line that remains names a row or a source that the tool could not read: correct the `source` or the `row` of that score. Afterwards, write into the `read` note of each source that changed how it was read this time.
+- **`docs/candidates/code-generation.md`**: the table "To measure" with the files of the matrix in its order, each size in bytes from `files.json`, the evidence as recorded, whether the file is split, and for each harness that has not loaded the model here whether it is unverified; the table "Left out"; the open questions that the lookup answered; and a new section "Confirmed on" with the date, which says what was read this time and lists every change from the list of 2026-12-09 with its reason. Say there, too, when nothing changed.
 - **`docs/MODEL_CANDIDATES.md`**, the table under "Code generation": one row for each file of the matrix, in its order, with the quantization and a link to `https://huggingface.co/` followed by the `source`; a test compares the table with the matrix. Put the licence and the `gated` flag of `files.json` into the row.
-- **`catalog/model-origins.json`**: an alias for the label of every file (its `id`, a hyphen and its `quantization`, in lower case), and for a model that is new an entry under `models` with its developer, the developers of its base models and the address of its model card; an organization that is new needs its country with a source. A test refuses a label without an origin.
-- **The table of Task 11, Step 1** in this plan: the files with the sizes of `files.json`.
+- **`catalog/model-origins.json`**: under `aliases`, the label of every file (its `id`, a hyphen and its `quantization`, in lower case) mapped to its `id`. For a model that is new, an entry under `models`, keyed by the `id`, with `developer` (the name of an entry of `organizations`), `bases` (a list of such names, for the developers of the models it was built from; leave it out when it has none), `source` (the https address of its model card) and, where something is unconfirmed, `note`. An organization that is new needs an entry under `organizations` with `country` (two capital letters), `headquarters` and `source` (an https address). Remove the entries and aliases of a model that left the matrix, unless `catalog/models.json` or a published result names it. Tests refuse a label without an origin and an entry without these fields.
+- **This plan**, where the list changed: the table of Task 11, Step 1 with the sizes of `files.json`, and the paragraph under it (the totals, the files that may be on the machine, the licences); the starting splits of Task 14, Step 3; the name of the case file and the count of the files that reason in Task 15, Step 1, and the Status lines of Task 15 that name models; the count of labels in Task 16, Step 3; the directory that Task 17, Step 2 leaves alone; and the totals of open decision 1.
+- **The guides**, where the list changed: the count of files and the date of the review in `experiments/code-generation/README.md`, the table under "Models" in the spec, and the example label in `configs/examples/code-generation/README.md` if the `small` primary changed.
 
-Status: the tests of `tests/test_code_generation_evidence.py` run `files` against a scripted listing with a file in its tier, a file in another tier, a complete split set, an incomplete one and a missing quantization. The command has not run against Hugging Face, which the session that wrote this task could not reach. With the sizes that the provisional list records, the tier rule of the code gives every file its tier on all three OS profiles.
+Status: the tests of `tests/test_code_generation_evidence.py` run `files` against a scripted listing: a file in its tier, a file in another tier, a complete split set, an incomplete one, a missing quantization, a pinned file at its pinned commit, a pin that names other files, and a failed lookup. The command has not run against Hugging Face, which the session that wrote this task could not reach. With the sizes that the provisional list records, the tier rule of the code gives every file its tier on all three OS profiles.
 
 - [ ] **Step 7: Generate, test and commit**
 
@@ -5014,25 +5029,29 @@ git add -A
 git commit -m "Confirm the code generation models against the benchmark sources"
 ```
 
-The first command prints `Wrote 38 files`, the second `status 0`. The tests end with `OK`. `git status --short` lists only files that this task names. A test that fails names what is missing: a model of the matrix without an entry in `model-evidence.json`, a primary file without a score of its own that was read at a source or a page, a label without an origin, or a row of the candidate table that does not match the matrix.
+The first command prints `Wrote 38 files`, the second `status 0`. The tests end with `OK`. `git status --short` lists only files that Step 6 names and the generated cases. A test that fails names what is missing: a model of the matrix without an entry in `model-evidence.json`, or an entry for a model that is not in the matrix; a primary file without a score of its own that was read at a source or a page; a source without `measure` or `read`; a label without an origin, or an origin with a missing field; or a row of the candidate table that does not match the matrix.
 
 - [ ] **Step 8: Have the list merged, and return to the main checkout**
+
+Write `"$EVIDENCE/pull-request.md"` first: the list by tier, what changed since 2026-12-09 and why, every case that the rules of Step 5 left open, and what is still not verified. Then:
 
 ```bash
 git push -u origin code-generation-models
 gh pr create --draft --title "Confirm the code generation models against the benchmark sources" --body-file "$EVIDENCE/pull-request.md"
 ```
 
-Write `"$EVIDENCE/pull-request.md"` first: the list by tier, what changed since 2026-12-09 and why, and what is still not verified. Read the checks of the pull request, mark it ready when they pass, and ask the owner to merge it: the owner's merge is the decision about the list. Then, in the root of the main checkout:
+Read the checks of the pull request, mark it ready when they pass, and ask the owner to merge it: the owner's merge is the decision about the list. Then return to the root of the main checkout, which is four directories above the worktree, and set the import path for it:
 
 ```bash
+cd ../../../..
+export PYTHONPATH="$PWD/src"
 git switch main
 git pull --ff-only
 git status --short --untracked-files=no
 git worktree remove configs/local/wt/code-generation-models
 ```
 
-The third command prints nothing. From here on every command of Part B runs in the main checkout.
+The second-last command prints nothing. From here on every command of Part B runs in the main checkout.
 
 Status: not run. The tests of this revision pass with the provisional list.
 
@@ -5382,7 +5401,7 @@ Checked on 2026-12-07 and 2026-12-08 on Linux, in a cloud container without a GP
 - **Reviewed.** Two independent reviewers read the built tree, one for the correctness of the new code against the code it calls and one for the security of the grading lane. Their 18 findings were checked against the code and are fixed in this document: the harness reads a bounded amount of container output and checks every field of the result line; the container has a fixed hash seed, so one program gets one result; a time limit cannot be swallowed and a program that fills memory fails its call; a container never runs as root and is removed when a job is interrupted; a job refuses early what it would refuse late; late grading refuses another identity; and rows are written with line separators escaped.
 - **Reviewed again, after Part A was carried out.** Three more reviewers read the tree of Part A: one for completeness against the request, one for correctness and one for the security of the grading lane. A verifier then tried to refute the most serious finding of each and confirmed all three. Their 19 findings were checked against the code and are answered in this document. A server that answers no request gets `load_failed` and no tier verdict. Under WSL2 the swap counters of the guest can show paging. A program that fills memory with small objects fails its calls instead of ending the script, and a script that ends after it started the program counts against the program, not against the lane. `disk_streamed` needs more bytes read during the run than the weights hold, and a disk counter that went backwards gives no figure, as in the legal models experiment. Ollama loads the model before the first request. The prompt names every rule that the static checks enforce. Fences are read in linear time and lose their indentation. An expected exception matches its subclasses. Late grading takes only known forms from an attempt, and the report escapes its table. The container has a kernel limit of processor time. The samples behind a placement record are kept. The readiness check asks for Docker when a campaign grades, and the nightly dependency check covers the grading image. The documents name the harnesses that are not measured, the limit of the per-call timer and what late grading needs. Two findings remain as open decisions 8 and 9.
 - **The checks of pull request 176** ran the whole suite on Windows and on Linux with Python 3.11, 3.12 and 3.13 at the revision that was merged: 1,058 tests in each of the six jobs, with 9 skipped on Windows (the five tests of the container's script at that revision, and four that need Bash, FFmpeg or POSIX process groups) and 2 on Linux. The checks of this revision run when it is pushed.
-- **The benchmark lookup** (Task 10). On 2026-12-09, `scripts/code_generation_evidence.py fetch` downloaded the 27 public leaderboard files, and `check` recomputed the 25 recorded scores of the 13 models from them and from the nightly discovery report of that day: all agree. Its tests run every command without the network, the file listings against a scripted Hugging Face client.
+- **The benchmark lookup** (Task 10). On 2026-12-09, `scripts/code_generation_evidence.py fetch` downloaded the 27 public leaderboard files, and `check` recomputed the 25 recorded scores of the 13 models from them and from the nightly discovery report of that day: all agree, after it had moved two scores to the newest release table that has their row. Its tests run every command without the network, the file listings against a scripted Hugging Face client.
 - **A measured job without a model.** The tests of Task 6 run `generate` end to end against a loopback server that replies with the reference solutions, with a scripted launcher, scripted GPU readings and a scripted grader, for a run in VRAM, a run that left VRAM, an offloaded run, a server that never became ready, a fault of the setup and a missing grading image.
 - **Other Python versions and an unprivileged user.** On 2026-12-08 the whole suite of the finished tree also passed on Python 3.11 (`Ran 1,071 tests`, `OK (skipped=1)`), and the tests of this plan passed on Python 3.12 and as a user other than root, which is how the checks of a pull request run them.
 

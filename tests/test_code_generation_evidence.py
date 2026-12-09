@@ -35,8 +35,12 @@ def write_sources(directory):
                                     'beta,70.0,70.0,,20.0,10\n'           # Coding 70 too; one agentic cell is empty
                                     'gamma,50.5,60.0,10.0,10.0,10\n'      # Coding 55.25
                                     'delta,,90.0,1.0,1.0,10\n')           # no Coding: a cell is empty
+    put('livebench-2025-12-23.categories.json', {'Coding': ['code_generation', 'code_completion']})
+    put('livebench-2025-12-23.csv', 'model,code_completion,code_generation\nalpha,50.0,60.0\nretired,40.0,40.0\n')      # an older table
     put('bigcodebench.json', {'Coder-7B': {'pass@1': {'complete': 48.8, 'instruct': 40.4}, 'size': 7, 'date': '2024-11-12'},
-                              'Hosted': {'pass@1': {'complete': 60.0, 'instruct': None}, 'size': None}})
+                              'Chat-only': {'pass@1': {'complete': None, 'instruct': 55.0}, 'size': 9},
+                              'Hosted': {'pass@1': {'complete': 60.0, 'instruct': None}, 'size': None},
+                              'Unscored': {'pass@1': {'complete': None, 'instruct': None}, 'size': 3}})
     put('aider-polyglot.yml', '- dirname: 2024-12-26--one\n  test_cases: 225\n  model: Coder-32B\n  edit_format: whole\n'
                               '  pass_rate_2: 16.4\n  percent_cases_well_formed: 99.6\n  date: 2024-12-26\n\n'
                               '- dirname: 2024-12-22--two\n  test_cases: 225\n  model: Coder-32B\n  edit_format: diff\n'
@@ -52,21 +56,27 @@ def write_sources(directory):
                                'rows': [{'id': 'open-35b', 'overall': 61.13, 'reason': 'catalog', 'catalog_id': 'open', 'repo': 'Org/Open',
                                          'categories': {'Coding': 77.8}, 'fit': {'gib': {'Q4_K_M': 31.75}}},
                                         {'id': 'closed', 'overall': 87.4, 'reason': 'not_open_weight', 'categories': {'Coding': 89.7}}]})
+    put('livebench-2.0-20261025.json', {'complete': True,      # the release before: it still had a model that the newest one dropped
+                                        'release': {'id': '20261025', 'date': '2026-10-25', 'table': 'https://livebench.ai/data/20261025/table.csv',
+                                                    'table_sha256': 'e' * 64},
+                                        'rows': [{'id': 'open-35b', 'overall': 60.0, 'reason': 'catalog', 'categories': {'Coding': 71.3}},
+                                                 {'id': 'dropped-27b', 'overall': 50.0, 'reason': 'catalog', 'categories': {'Coding': 66.0}}]})
 
 
 class FakeNet:
-    """The two views of Hugging Face that `files` reads, scripted for each repository."""
-    def __init__(self, repositories):
-        self.repositories = repositories
+    """The two views of Hugging Face that `files` reads, scripted for each repository: the listing at the newest
+    commit, and for a commit that the catalog pins a listing of its own."""
+    def __init__(self, repositories, pinned=None):
+        self.repositories, self.pinned, self.asked = repositories, pinned or {}, []
 
     def revision(self, repo, revision='main'):
         return {'sha': REVISION, 'gated': False, 'cardData': {'license': 'apache-2.0'}}
 
     def tree(self, repo, revision):
-        assert revision == REVISION
+        self.asked.append((repo, revision))
+        listing = self.repositories[repo] if revision == REVISION else self.pinned[repo, revision]
         return [{'type': 'directory', 'path': 'Q8_0'},
-                *({'type': 'file', 'path': path, 'size': size, 'lfs': {'oid': 'b' * 64, 'size': size}}
-                  for path, size in self.repositories[repo].items()),
+                *({'type': 'file', 'path': path, 'size': size, 'lfs': {'oid': 'b' * 64, 'size': size}} for path, size in listing.items()),
                 {'type': 'file', 'path': 'README.md', 'size': 100}]
 
 
@@ -110,7 +120,7 @@ class SourceTests(unittest.TestCase):
         evidence = self.directory / 'evidence.json'
         stale = {'sources': {'livebench-2.0': {'name': 'LiveBench 2.0, release 2026-10-25', 'release': '20261025', 'url': 'https://old', 'sha256': 'f' * 64,
                                               'rows': 40, 'read': 'by hand'},
-                             'bigcodebench': {'url': self.tool.SOURCES['bigcodebench']['url'], 'sha256': 'f' * 64, 'rows': 2}},
+                             'bigcodebench': {'url': self.tool.SOURCES['bigcodebench']['url'], 'sha256': 'f' * 64, 'rows': 3}},
                  'models': {'open': {'scores': [{'source': 'livebench-2.0', 'row': 'open-35b', 'values': {'coding': 71.3}}]},
                             'coder': {'scores': [{'source': 'bigcodebench', 'row': 'Coder-7B', 'values': {'complete': 48.8, 'instruct': 40.4}}]}}}
         evidence.write_text(json.dumps(stale), encoding='utf-8')
@@ -134,6 +144,54 @@ class SourceTests(unittest.TestCase):
             self.assertEqual(self.tool.check(self.directory, evidence_path=evidence), 0)
         self.assertIn('2 scores of 2 models checked against 2 sources: all agree', out.getvalue())
 
+    def test_check_moves_a_score_to_the_newest_release_that_has_its_row_and_records_a_source_it_names(self):
+        evidence = self.directory / 'evidence.json'
+        evidence.write_text(json.dumps({'sources': {}, 'models': {
+            'table': {'scores': [{'source': 'livebench-2025-12-23', 'row': 'alpha', 'values': {'coding': 55.0, 'coding_rank': 1}}]},
+            'kept': {'scores': [{'source': 'livebench-2025-12-23', 'row': 'retired', 'values': {'coding': 40.0, 'coding_rank': 2}}]},
+            'suite': {'scores': [{'source': 'livebench-2.0-20261025', 'row': 'open-35b', 'values': {'coding': 71.3, 'coding_rank': 1, 'overall': 60.0}}]},
+            'dropped': {'scores': [{'source': 'livebench-2.0-20261025', 'row': 'dropped-27b', 'values': {}}]},
+            'page-only': {'pages': [{'name': 'A page', 'url': 'https://example.org', 'read_on': '2026-12-09', 'values': {'index': 1}, 'sha256': 'a' * 64}]}}}),
+            encoding='utf-8')
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(self.tool.check(self.directory, evidence_path=evidence), 1)
+        self.assertIn("differs: table: livebench-2025-12-23 'alpha' is also in the newer livebench-2026-01-08: the newest release that has a model counts", out.getvalue())
+        self.assertIn("differs: suite: livebench-2.0-20261025 'open-35b' is also in the newer livebench-2.0", out.getvalue())
+        self.assertIn('differs: livebench-2026-01-08: named by a score of table and not recorded under sources', out.getvalue())
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(self.tool.check(self.directory, write=True, evidence_path=evidence, today='2026-12-10'), 0)
+        updated = json.loads(evidence.read_text())
+        self.assertEqual([entry['scores'][0]['source'] for entry in list(updated['models'].values())[:4]],
+                         ['livebench-2026-01-08', 'livebench-2025-12-23', 'livebench-2.0', 'livebench-2.0-20261025'])      # a row only the older one has stays
+        self.assertEqual(updated['models']['table']['scores'][0]['values'], {'coding': 70.0, 'coding_rank': 1, 'agentic_coding': 45.0})
+        self.assertEqual(updated['models']['dropped']['scores'][0]['values'], {'coding': 66.0, 'coding_rank': 2, 'overall': 50.0})
+        self.assertEqual(sorted(updated['sources']), ['livebench-2.0', 'livebench-2.0-20261025', 'livebench-2025-12-23', 'livebench-2026-01-08'])
+        table = updated['sources']['livebench-2026-01-08']
+        self.assertEqual((table['name'], table['read'], table['rows'], table['sha256']),
+                         ('LiveBench, release table 2026-01-08', 'File fetched on 2026-12-10.', 3, self.tool.sha256(self.directory / 'livebench-2026-01-08.csv')))
+        self.assertTrue(table['measure'] and table['categories_sha256'])
+        older = updated['sources']['livebench-2.0-20261025']
+        self.assertEqual((older['name'], older['release'], older['sha256'], bool(older['measure'])), ('LiveBench 2.0, release 2026-10-25', '20261025', 'e' * 64, True))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(self.tool.check(self.directory, evidence_path=evidence), 0)      # a model with pages and no scores is no error
+        self.assertIn('4 scores of 5 models checked against 4 sources: all agree', out.getvalue())
+
+    def test_an_older_livebench_report_must_hold_the_release_its_key_names(self):
+        (self.directory / 'livebench-2.0-20261014.json').write_text((self.directory / 'livebench-2.0-20261025.json').read_text(), encoding='utf-8')
+        with self.assertRaisesRegex(self.tool.Lookup, 'holds release 20261025, not 20261014'):
+            self.tool.values_of(self.directory, {'source': 'livebench-2.0-20261014', 'row': 'open-35b'})
+
+    def test_bigcodebench_keeps_the_rows_with_a_score_and_ranks_by_the_complete_split(self):
+        self.assertEqual(sorted(self.tool.bigcodebench(self.directory)), ['Chat-only', 'Coder-7B', 'Hosted'])      # a row without any score is no row
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.tool.main(['rank', '--dir', str(self.directory), '--source', 'bigcodebench'])
+        self.assertEqual(out.getvalue().strip().splitlines(), [
+            '== bigcodebench: 3 rows with a score, by the complete split', 'model | parameters in billions | complete | instruct | date',
+            'Hosted | - | 60.0 | - | -', 'Coder-7B | 7 | 48.8 | 40.4 | 2024-11-12', 'Chat-only | 9 | - | 55.0 | -'])      # no complete score: last
+
     def test_check_fails_for_a_row_or_a_source_that_cannot_be_read_even_with_write(self):
         evidence = self.directory / 'evidence.json'
         evidence.write_text(json.dumps({'sources': {'aider-edit': {'url': 'https://x', 'sha256': 'f' * 64, 'rows': 1}},
@@ -150,6 +208,9 @@ class SourceTests(unittest.TestCase):
             self.assertEqual(self.tool.main(['rank', '--dir', str(self.directory)]), 0)
         text = out.getvalue()
         self.assertIn('== livebench-2.0: release 20261106, 2 rows; open-weight rows only', text)
+        sections = [line.split(':')[0][3:] for line in text.splitlines() if line.startswith('== ')]
+        self.assertEqual(sections, ['livebench-2.0', 'livebench-2.0-20261025', *(f'livebench-{release}' for release in reversed(self.tool.LIVEBENCH_RELEASES)),
+                                    'bigcodebench', 'aider-edit', 'aider-polyglot', 'aider-quantization', 'livecodebench'])
         self.assertIn('  2 | open-35b | 77.8 | 61.13 | catalog | open | Org/Open | 31.8', text)
         self.assertNotIn('closed |', text)      # a model without open weights is not a candidate
         self.assertIn('  1 | alpha | 70.0 | 45.0', text)
@@ -205,12 +266,13 @@ class FileListingTests(unittest.TestCase):
             target = Path(directory) / 'out/files.json'
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
-                self.assertEqual(self.tool.files(target, net=net, matrix=matrix), 1)
+                self.assertEqual(self.tool.files(target, net=net, matrix=matrix, pinned={}), 1)
             found = {entry['label']: entry for entry in json.loads(target.read_text())['files']}
         self.assertEqual(found['small-one-q4_k_m'], {
             'label': 'small-one-q4_k_m', 'repository': 'Org/Small-GGUF', 'revision': REVISION, 'quantization': 'Q4_K_M',
             'files': [{'path': 'Small-Q4_K_M.gguf', 'bytes': 4 * GIB, 'sha256': 'b' * 64}], 'weight_bytes': 4 * GIB, 'weight_gib': 4.0, 'split': False,
-            'tiers': dict.fromkeys(self.tool.SYSTEMS, 'small'), 'planned_tier': 'small', 'problems': [], 'license': 'apache-2.0', 'gated': False})
+            'tiers': dict.fromkeys(self.tool.SYSTEMS, 'small'), 'planned_tier': 'small', 'problems': [], 'head': REVISION, 'pinned': False,
+            'license': 'apache-2.0', 'gated': False})
         self.assertEqual(found['grown-q8_0']['problems'], ['the matrix says small, the weights are ' + ', '.join(f'medium on {system}' for system in self.tool.SYSTEMS)])
         self.assertEqual((found['huge-q5_k_m']['weight_gib'], found['huge-q5_k_m']['split'], found['huge-q5_k_m']['problems']), (90.0, True, []))
         self.assertEqual(found['torn-q6_k']['problems'][0], 'the parts of the split file are not one complete set')
@@ -220,13 +282,37 @@ class FileListingTests(unittest.TestCase):
         self.assertIn('Q5_K_M/Huge-Q5_K_M-00001-of-00002.gguf and 1 more parts', lines[2])
         self.assertEqual(lines[-1], '2 of 5 files are as the matrix plans them; 3 to check')
 
+    def test_a_file_the_catalog_pins_is_read_at_the_pinned_commit_and_compared_with_the_pin(self):
+        old, size = 'd' * 40, 30 * GIB
+        matrix = {'models': [{'id': 'big', 'tier': 'xlarge', 'quantization': 'Q8_0', 'source': 'Org/Big-GGUF', 'artifact': 'big'},
+                             {'id': 'big', 'tier': 'large', 'quantization': 'Q4_K_M', 'source': 'Org/Big-GGUF'},
+                             {'id': 'lost', 'tier': 'xlarge', 'quantization': 'Q8_0', 'source': 'Org/Big-GGUF', 'artifact': 'lost'}]}
+        net = FakeNet({'Org/Big-GGUF': {'Big-Q8_0.gguf': 31 * GIB, 'Big-Q4_K_M.gguf': 16 * GIB}},      # the newest commit has a re-quantized Q8_0
+                      pinned={('Org/Big-GGUF', old): {'Big-Q8_0.gguf': size}})
+        pin = {'big': {'model_id': 'big', 'source_repo': 'Org/Big-GGUF', 'source_revision': old, 'precision': 'Q8_0',
+                       'files': [{'path': 'Big-Q8_0.gguf', 'bytes': size, 'sha256': 'b' * 64}]}}
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(self.tool.files(net=net, matrix=matrix, pinned=pin), 1)      # the third row names a pin the catalog lacks
+        lines = out.getvalue().splitlines()
+        self.assertEqual(lines[0], f'xlarge | big-q8_0 | Org/Big-GGUF@{old[:12]} pinned | Big-Q8_0.gguf | {size:,} bytes (30.00 GiB) | ok; '
+                                   f'the repository is at {REVISION[:12]} now')
+        self.assertEqual(lines[1], f'large | big-q4_k_m | Org/Big-GGUF@{REVISION[:12]} | Big-Q4_K_M.gguf | {16 * GIB:,} bytes (16.00 GiB) | ok')
+        self.assertIn('CHECK: the catalog pins no artifact lost', lines[2])
+        self.assertEqual(net.asked, [('Org/Big-GGUF', old), ('Org/Big-GGUF', REVISION)])      # one listing for each commit, asked once
+        changed = dict(pin, big=dict(pin['big'], files=[{'path': 'Big-Q8_0.gguf', 'bytes': size, 'sha256': 'f' * 64}]))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(self.tool.files(net=FakeNet(net.repositories, net.pinned), matrix={'models': matrix['models'][:1]}, pinned=changed), 1)
+        self.assertIn('CHECK: the catalog pins other files for big: Org/Big-GGUF Big-Q8_0.gguf', out.getvalue())
+
     def test_a_failed_lookup_is_reported_for_its_file_and_fails_the_command(self):
         class Refusing(FakeNet):
             def revision(self, repo, revision='main'):
                 raise ValueError('refusing to fetch')
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            code = self.tool.files(net=Refusing({}), matrix={'models': [{'id': 'm', 'tier': 'small', 'quantization': 'Q4_K_M', 'source': 'Org/M'}]})
+            code = self.tool.files(net=Refusing({}), matrix={'models': [{'id': 'm', 'tier': 'small', 'quantization': 'Q4_K_M', 'source': 'Org/M'}]}, pinned={})
         self.assertEqual(code, 1)
         self.assertIn('small | m-q4_k_m | Org/M@? | - | - | CHECK: the lookup failed: refusing to fetch', out.getvalue())
 
@@ -235,17 +321,15 @@ class CheckedInEvidenceTests(unittest.TestCase):
     def test_the_evidence_file_names_only_sources_and_fields_the_tool_reads(self):
         module = tool()
         evidence = json.loads((EXPERIMENT / 'model-evidence.json').read_text(encoding='utf-8'))
-        known = {module.LIVEBENCH2, *module.SOURCES}
-        self.assertLessEqual(set(evidence['sources']), known)
         for key, source in evidence['sources'].items():
             with self.subTest(source=key):
-                if key == module.LIVEBENCH2:
+                if module.LIVEBENCH2_KEY.fullmatch(key):
                     self.assertRegex(source['release'], r'^\d{8}$')
                 else:
                     self.assertEqual(source['url'], module.SOURCES[key]['url'])
                     self.assertEqual('categories_sha256' in source, module.SOURCES[key]['kind'] == 'livebench')
         for name, entry in evidence['models'].items():
-            for score in entry['scores']:
+            for score in entry.get('scores', []):
                 with self.subTest(model=name, row=score['row']):
                     self.assertIn(score['source'], evidence['sources'])      # a score names a source whose bytes are recorded
 

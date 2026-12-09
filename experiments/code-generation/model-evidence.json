@@ -42,7 +42,7 @@
     "bigcodebench": {
       "name": "BigCodeBench leaderboard",
       "measure": "pass@1 in percent on the complete and the instruct split",
-      "rows": 202,
+      "rows": 156,
       "url": "https://raw.githubusercontent.com/bigcode-bench/bigcode-bench.github.io/main/results.json",
       "sha256": "2e24b0322c5b8f3059616cf8428300e1aa8e619bb1520bd09aa397067c66cf7c",
       "read": "File fetched on 2026-12-09; its newest model row is dated 2025."
@@ -78,6 +78,24 @@
       "url": "https://raw.githubusercontent.com/Aider-AI/aider/main/aider/website/_data/quant.yml",
       "sha256": "5c58a9862dac016e1a96be820915cae047c7d4f7b57950df804937d7aaad5b3b",
       "read": "File fetched on 2026-12-09."
+    },
+    "livebench-2025-04-02": {
+      "name": "LiveBench, release table 2025-04-02",
+      "measure": "coding: mean of the scores of the tasks of the Coding category; agentic_coding: mean of the tasks of Agentic Coding, where the release has that category; coding_rank: the place by coding",
+      "read": "File fetched on 2026-12-09.",
+      "url": "https://raw.githubusercontent.com/LiveBench/livebench.github.io/main/public/table_2025_04_02.csv",
+      "sha256": "d7fd6a3e461cff4f96569093553789115e87adeb9cd95dca043bafa51ff2acaa",
+      "rows": 63,
+      "categories_sha256": "182ba3b11478a1f1768020fc79b6817b5698054333d768a8c6c800f65cd90cfa"
+    },
+    "livebench-2026-06-25": {
+      "name": "LiveBench, release table 2026-06-25",
+      "measure": "coding: mean of the scores of the tasks of the Coding category; agentic_coding: mean of the tasks of Agentic Coding, where the release has that category; coding_rank: the place by coding",
+      "read": "File fetched on 2026-12-09.",
+      "url": "https://raw.githubusercontent.com/LiveBench/livebench.github.io/main/public/table_2026_06_25.csv",
+      "sha256": "f0330164423abf9803631fc5b2f2b5427f17c0161c12e15021bb0f9781d2afa8",
+      "rows": 28,
+      "categories_sha256": "dad300ad18655b69db720e1b88fc5a5eac06c5b2f0e52c2bf50f10ff057674f3"
     }
   },
   "models": {
@@ -159,11 +177,11 @@
           }
         },
         {
-          "source": "livebench-2024-11-25",
+          "source": "livebench-2025-04-02",
           "row": "phi-4",
           "values": {
-            "coding": 30.67,
-            "coding_rank": 55
+            "coding": 29.09,
+            "coding_rank": 34
           }
         }
       ]
@@ -192,13 +210,13 @@
           }
         },
         {
-          "source": "livebench-2026-01-08",
+          "source": "livebench-2026-06-25",
           "row": "qwen3.6-27b",
           "sibling": "Qwen3.6-27B, the release before it",
           "values": {
             "coding": 71.78,
-            "coding_rank": 74,
-            "agentic_coding": 50.0
+            "coding_rank": 21,
+            "agentic_coding": 39.29
           }
         }
       ]

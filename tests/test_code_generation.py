@@ -1313,10 +1313,9 @@ class ExampleTests(unittest.TestCase):
             for model in models:      # a file the catalog pins lies in the catalog's directory, every other in one named by its label
                 root = read_json(out / f'llamacpp-{model["tier"]}-{script.label(model)}.json')['parameters']['placement']['artifact_root']
                 self.assertEqual(root, directory + '/models/' + model.get('artifact', script.label(model)))
-            self.assertTrue(any('artifact' in model for model in models) or not (ROOT / 'catalog/model-artifacts.json').is_file())
-            # No model of the matrix sets the reasoning switch, so an Ollama case runs the model's own default like the others.
-            self.assertFalse([model['id'] for model in models if 'think' in model])
-            self.assertTrue(all('request_options' not in read_json(path)['parameters']['config'] for path in out.glob('ollama-*.json')))
+            for model in models:      # Ollama's reasoning switch is in a case exactly when the matrix sets it for the model
+                config = read_json(out / f'ollama-{model["tier"]}-{script.label(model)}.json')['parameters']['config']
+                self.assertEqual(config.get('request_options'), {'think': model['think']} if 'think' in model else None)
             slow = read_json(out / f'lmstudio-2xlarge-{script.label(disk)}.json')['parameters']
             self.assertEqual((slow['placement']['launch']['gpu_offload'], slow['placement']['load_timeout_s'], slow['repeats'], slow['warmups']),
                              (0.15, 7200, 1, 0))
@@ -1350,7 +1349,7 @@ class ExampleTests(unittest.TestCase):
                 self.assertTrue(source['measure'] and source['read'])
         for name, entry in evidence['models'].items():
             with self.subTest(model=name):
-                for score in entry['scores']:
+                for score in entry.get('scores', []):
                     self.assertIn(score['source'], evidence['sources'])
                     self.assertTrue(score['row'] and score['values'])
                 for page in entry.get('pages', []):      # a figure a person read on a page that has no data file
@@ -1359,12 +1358,12 @@ class ExampleTests(unittest.TestCase):
                     self.assertRegex(page['sha256'], r'^[0-9a-f]{64}$')
                 for claim in entry.get('unverified', []):
                     self.assertTrue(claim['claim'] and claim['seen'] and claim['url'].startswith('https://'))
-                self.assertTrue(entry['scores'] or entry.get('pages') or entry.get('unverified'))
+                self.assertTrue(entry.get('scores') or entry.get('pages') or entry.get('unverified'))
         for model in matrix['models']:      # a primary model rests on a score of its own that was read at its source
             if model.get('primary'):
                 with self.subTest(primary=model['id']):
                     entry = evidence['models'][model['id']]
-                    self.assertTrue([score for score in entry['scores'] if 'sibling' not in score] or entry.get('pages'))
+                    self.assertTrue([score for score in entry.get('scores', []) if 'sibling' not in score] or entry.get('pages'))
 
 
 class DocumentTests(unittest.TestCase):
