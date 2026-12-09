@@ -113,7 +113,8 @@ def good_output(suite, matter, evidence=None):
 
 class FakeGenerator:
     """A scripted loopback chat endpoint: OpenAI-style server-sent events, or Ollama-style lines when the request has
-    `options`. It replies from a queue, then from `respond(body)`, and records every request body and path."""
+    `options`. It replies from a queue, then from `respond(body)`, and records every request body and path. A reply spec
+    with `reasoning` sends that text first as reasoning (`reasoning_content`, or Ollama's `thinking`)."""
 
     def __init__(self, *replies, respond=None):
         self.queue = list(replies)
@@ -164,6 +165,8 @@ class FakeGenerator:
         call = [{'index': 0, 'id': 'call-1', 'type': 'function', 'function': {'name': 'send_report', 'arguments': '{}'}}]
         if 'options' in body:      # Ollama
             events = [{'message': {'tool_calls': call}}] if spec.get('tool_calls') else []
+            if spec.get('reasoning'):
+                events.append({'message': {'thinking': spec['reasoning']}})
             events.append({'message': {'content': text}})
             final = {'done': True, 'done_reason': spec.get('finish', 'stop')}
             if usage:
@@ -179,6 +182,8 @@ class FakeGenerator:
                 events.append({'error': {'message': 'backend failed'}})
             if spec.get('tool_calls'):
                 events.append({'choices': [{'delta': {'tool_calls': call}}]})
+            if spec.get('reasoning'):
+                events.append({'choices': [{'delta': {'reasoning_content': spec['reasoning']}}]})
             events.append({'choices': [{'delta': {'content': text}}]})
             finish = spec.get('finish', 'stop')
             if finish:
