@@ -556,15 +556,18 @@ def verify_replay(manifest, provenance, task_suite, candidates, suite, attempts=
 def _scored(attempts, suite, candidates):
     """{candidate: rows_by_candidate entry} from the pinned outputs of source attempts on `suite`, with one fixed generator
     that every candidate names exactly."""
-    entries = []
+    entries, settings = [], set()
     for attempt in attempts:
         metadata, _ = contracts.read_json_strict(Path(attempt) / 'metadata.json')
         if metadata.get('suite_lock_sha256') != suite['lock_sha256'] or metadata.get('scorer_fingerprint') != grading.scorer_fingerprint(suite):
             raise ValueError('Stale replay scores')
         entries.append(rows_by_candidate(attempt, suite=suite))
+        settings.add(digest(metadata.get('generation')))      # seed, temperature, sampling...: a score attempt copies its source's
     generators = {entry['lineage']['generator_sha256'] for found in entries for entry in found.values()}
     if len(generators) != 1 or None in generators:
         raise ValueError('Replay attempts do not share one fixed generator')
+    if len(settings) != 1:
+        raise ValueError('Replay attempts do not share one set of generation settings')
     scored = {}
     for found in entries:
         for cid, entry in found.items():
@@ -691,7 +694,8 @@ def _calibration_pair(routed_attempt, fallback_attempt, fallback_arm, suite=None
         raise ValueError('Calibration needs a routed attempt and an unrouted attempt of the fallback arm')
     a, b = routed['lineage'], fallback['lineage']
     if a['suite_lock_sha256'] != b['suite_lock_sha256'] or a['scorer_fingerprint'] != b['scorer_fingerprint'] \
-            or a['generator_sha256'] is None or a['generator_sha256'] != b['generator_sha256']:
+            or a['generator_sha256'] is None or a['generator_sha256'] != b['generator_sha256'] \
+            or routed['metadata'].get('generation') != fallback['metadata'].get('generation'):
         raise ValueError('Calibration attempts are not comparable')
     return routed, fallback
 

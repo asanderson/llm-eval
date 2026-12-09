@@ -89,7 +89,13 @@ preflight can verify a clean tracked checkout:
    server behavior before accepting a run.
 5. Start the selected server in the selected environment and run one backend
    campaign at a time. The examples use 16,384 configured context tokens, at most
-   768 output tokens, seed 7 and temperature 0. Optional `backend_pid` enables
+   768 output tokens, seed 7 and temperature 0. A case with `sampling: greedy`
+   (temperature 0 only) also sends the platform's penalty fields at their neutral
+   values (`adapters.GREEDY_PENALTIES`, defined for Ollama, LM Studio and
+   KoboldCpp): otherwise LM Studio 0.4.30+2 applies a repeat penalty of 1.1, where
+   Ollama 0.40.21 and KoboldCpp 1.126.1 apply none. The default, `engine`, sends
+   nothing beyond the seed and the temperature. With `greedy`, `request_options`
+   may not set a penalty. Optional `backend_pid` enables
    backend process-tree memory sampling. Record placement yourself; this plugin
    does not certify GPU residency or the number of offloaded layers.
 

@@ -52,6 +52,14 @@ class ResultInputTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Artifact verification failed'):
             result_inputs(self.bundle, 'selected', self.weights)
 
+    def test_settings_carry_the_sampling_mode_of_the_case(self):
+        self.job['parameters'] = {'temperature': 0, 'seed': 7, 'sampling': 'greedy'}
+        self.write_config()
+        self.assertEqual(result_inputs(self.bundle, 'selected')['settings'], {'temperature': 0, 'seed': 7, 'sampling': 'greedy'})
+        self.job['parameters'] = {'temperature': 0, 'seed': 7}
+        self.write_config()
+        self.assertNotIn('sampling', result_inputs(self.bundle, 'selected')['settings'])
+
     def test_unknown_job_and_untrustworthy_lock_fail(self):
         with self.assertRaisesRegex(ValueError, 'Unknown job'):
             result_inputs(self.bundle, 'different')

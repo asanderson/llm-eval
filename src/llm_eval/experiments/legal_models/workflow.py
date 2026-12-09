@@ -32,7 +32,7 @@ STEPS = ('analyze', 'draft', 'revise')
 INFERENCE_ORDER = ('error', 'timeout', 'incomplete', 'truncated', 'ok')      # worst first
 PASSAGE_KEYS = ('authorities', 'adverse', 'evidence', 'prior_briefs')
 _GENERATION_KEYS = {'arms', 'top_k', 'token_budget', 'backend', 'roles', 'max_output_tokens', 'seed', 'temperature', 'parse_retries', 'repeats',
-                    'selector'}
+                    'selector', 'sampling'}
 PARAMETERS = {'generation': (_GENERATION_KEYS, ('arms', 'roles')), 'workflow': (_GENERATION_KEYS, ('arms', 'roles'))}
 
 SYSTEM_DRAFT = (
@@ -251,7 +251,8 @@ def request(role_profile, messages, settings, allowed) -> dict:
     record['sent'] = True
     started = time.perf_counter()
     try:
-        reply = adapters.HTTPAdapter(profiles.adapter_config(role_profile)).generate(messages, limit, settings['seed'], settings['temperature'])
+        config = profiles.adapter_config(role_profile, settings.get('sampling', 'engine'), settings['temperature'])
+        reply = adapters.HTTPAdapter(config).generate(messages, limit, settings['seed'], settings['temperature'])
     except adapters.ToolCallRefused:
         return {**record, 'error_type': 'ToolCallRefused', 'reason': 'tool_call_refused', 'elapsed_s': time.perf_counter() - started}
     except adapters.IncompleteStream:
@@ -436,9 +437,13 @@ def host(parameters, mode):
 
 
 def _generation(parameters, the_generator):
+    """The generation settings. `sampling` is there only when it is not `engine` (`adapters.SAMPLING_MODES`), so the
+    settings, and the cohorts they enter, of runs that never set it stay as they were."""
+    sampling = parameters.get('sampling', 'engine')
     return {'seed': parameters.get('seed', 1), 'temperature': parameters.get('temperature', 0), 'parse_retries': parameters.get('parse_retries', 1),
             'repeats': parameters.get('repeats', 1),
-            'max_output_tokens': parameters.get('max_output_tokens', min(1024, the_generator['max_output_tokens']))}
+            'max_output_tokens': parameters.get('max_output_tokens', min(1024, the_generator['max_output_tokens'])),
+            **({'sampling': sampling} if sampling != 'engine' else {})}
 
 
 def check(parameters, suite, root, mode):
@@ -462,6 +467,9 @@ def check(parameters, suite, root, mode):
     finite_number(g['temperature'], 'temperature', 0, 2)
     integer(g['parse_retries'], 'parse_retries', 0, 2)
     integer(g['repeats'], 'repeats', 1, 5)
+    for name in CHAT_ROLES:      # every chat role's platform must know the mode's fields
+        if name in validated:
+            adapters.sampling_fields(g.get('sampling', 'engine'), validated[name]['platform'], g['temperature'])
     budget = parameters.get('token_budget', 1200)
     for name in CHAT_ROLES:
         limit = min(g['max_output_tokens'], validated[name]['max_output_tokens']) if name in validated else 0      # each role's own cap
@@ -582,7 +590,7 @@ def run(job, suite, output, root):
     g = _generation(parameters, roles['generator'])
     settings = {'top_k': parameters.get('top_k', 5), 'token_budget': parameters.get('token_budget', 1200), 'backend': backend,
                 'allowed': allowed, 'max_output_tokens': g['max_output_tokens'], 'temperature': g['temperature'],
-                'parse_retries': g['parse_retries'], 'output': output}
+                'parse_retries': g['parse_retries'], 'sampling': g.get('sampling', 'engine'), 'output': output}
     policy = authority.policy_or_none(suite['corpus'])
     policy_id, policy_version = (policy['policy_id'], policy['version']) if policy else (None, None)
     lock = suite['lock']
@@ -694,7 +702,7 @@ def run(job, suite, output, root):
                       'chunking': retrieval.CHUNKING, 'index_fingerprint': digest(sorted(fingerprints)),
                       'embedder_sha256': profiles.profile_digest(embedder, job['input_files']) if embedder else None,
                       'reranker_sha256': profiles.profile_digest(reranker, job['input_files']) if reranker else None},
-        'generation': {k: g[k] for k in ('seed', 'temperature', 'parse_retries', 'repeats', 'max_output_tokens')},
+        'generation': {k: g[k] for k in ('seed', 'temperature', 'parse_retries', 'repeats', 'max_output_tokens', 'sampling') if k in g},
         'selector': None if selector is None else {
             'selector_sha256': routing.selector_digest(selector, roles, job['input_files']), 'router_kind': selector['router']['kind'],
             'calibration_sha256': {f['path']: f['sha256'] for f in job['input_files']}.get(selector['calibration']['calibration_file'])

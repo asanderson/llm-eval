@@ -11,14 +11,14 @@ from pathlib import Path
 import re
 import time
 
-from llm_eval.adapters import HTTPAdapter, endpoint_parts
+from llm_eval.adapters import SAMPLING_MODES, HTTPAdapter, endpoint_parts, sampling_fields
 from llm_eval.common import digest, finite_number, sha256_file, write_json
 from llm_eval.core.contracts import fields, identifier, integer, no_credentials
 from llm_eval.telemetry import Sampler, host_snapshot
 
 
 CASE_FIELDS = {'identity', 'suite', 'config', 'repeats', 'warmups', 'max_output_tokens',
-               'seed', 'temperature', 'synthetic', 'save_outputs'}
+               'seed', 'temperature', 'synthetic', 'save_outputs', 'sampling'}
 CONFIG_REQUIRED = {'platform', 'protocol', 'endpoint', 'model_id', 'served_model',
                    'model_revision', 'model_sha256', 'template_sha256', 'backend_version',
                    'quantization', 'context_tokens', 'timeout_s', 'placement_notes'}
@@ -55,6 +55,11 @@ def validate_settings(case, mode, *, allowed_fields=(), required_fields=()):
     integer(case.get('max_output_tokens', 512), 'max_output_tokens', 1, 131072)
     integer(case.get('seed', 0), 'seed', 0, 2 ** 31 - 1)
     finite_number(case.get('temperature', 0), 'temperature', 0, 2)
+    sampling = case.get('sampling', 'engine')
+    if sampling not in SAMPLING_MODES:
+        raise ValueError('sampling must be one of: ' + ', '.join(SAMPLING_MODES))
+    if case.get('synthetic', False):      # a fixture sends nothing, but the mode's temperature rule still holds
+        sampling_fields(sampling, None, case.get('temperature', 0))
     config = case.get('config')
     if config is None:
         if not case.get('synthetic', False):
@@ -96,6 +101,8 @@ def validate_settings(case, mode, *, allowed_fields=(), required_fields=()):
         json.dumps(extra, allow_nan=False)
     except (TypeError, ValueError) as exc:
         raise ValueError('request_options must contain finite JSON values') from exc
+    if not case.get('synthetic', False):      # another platform, a temperature above 0 or a penalty in request_options is refused
+        sampling_fields(sampling, config['platform'], case.get('temperature', 0), extra)
 
 
 def execute_tasks(job, output, root, tasks, *, benchmark, messages, score, fixture_response):
@@ -124,6 +131,8 @@ def execute_tasks(job, output, root, tasks, *, benchmark, messages, score, fixtu
     measurement = {key: case.get(key, default) for key, default in
                    (('repeats', 3), ('warmups', 1), ('max_output_tokens', 512),
                     ('seed', 0), ('temperature', 0), ('synthetic', False))}
+    if case.get('sampling', 'engine') != 'engine':      # absent for `engine`: earlier fingerprints stay as they were
+        measurement['sampling'] = case['sampling']
     experiment_settings = {key: value for key, value in case.items() if key not in CASE_FIELDS}
     fingerprint = digest({'config': config, 'measurement': measurement, 'suite_sha256': suite_hash,
                           'experiment_settings': experiment_settings})
@@ -136,7 +145,8 @@ def execute_tasks(job, output, root, tasks, *, benchmark, messages, score, fixtu
                 'host': None if synthetic else host_snapshot(), 'telemetry': None,
                 'provenance_kind': 'user-declared; model/server identity is not independently attested'}
     write_json(output / 'metadata.json', metadata)
-    adapter = None if synthetic else HTTPAdapter(dict(config, refuse_tool_calls=True))
+    sampling = {} if synthetic else sampling_fields(measurement.get('sampling', 'engine'), config['platform'], measurement['temperature'])
+    adapter = None if synthetic else HTTPAdapter(dict(config, refuse_tool_calls=True, **({'sampling': sampling} if sampling else {})))
     sampler = None if synthetic else Sampler(config.get('backend_pid'))
     failed = completed = 0
     with (sampler if sampler else nullcontext()), (output / 'requests.jsonl').open('w', encoding='utf-8') as handle:
