@@ -1319,6 +1319,21 @@ class CohortTests(CohortCase):
                 self.assertNotIn('ignored the request', readme)
                 self.assertIn('`rate.reasoning` is the share of rows', readme)
 
+    def test_greedy_sampling_is_published_in_the_generation_settings_and_separates_cohorts(self):
+        lmstudio = generator('FAKE_ENDPOINT', platform='lmstudio')
+        engine = self.run_mode('engine', 'generation', {'arms': ['no-context'], 'roles': {'generator': lmstudio}})
+        greedy = self.run_mode('greedy', 'generation', {'arms': ['no-context'], 'roles': {'generator': lmstudio}, 'sampling': 'greedy'})
+        digests = [read_json(bundle_dir(self.report(d))[0] / 'legal-summary.json')['cohorts'][0]['cohort']['generation_sha256']
+                   for d in (engine, greedy)]
+        self.assertNotEqual(*digests)
+        settings_ = [[r['data']['generation'] for r in raw_records(self.report(d)) if r['record_type'] == 'metadata'][0] for d in (engine, greedy)]
+        self.assertNotIn('sampling', settings_[0])
+        self.assertEqual(settings_[1]['sampling'], 'greedy')
+        for bad in ('nucleus', 1):
+            with self.subTest(bad=bad), self.assertRaisesRegex(lr.ProjectionRejected, r'^metadata\.generation\.sampling$'):
+                lr.validate_projection({'seed': 1, 'temperature': 0, 'parse_retries': 1, 'repeats': 1, 'max_output_tokens': 1024, 'sampling': bad},
+                                       lr.METADATA[1]['generation'], 'metadata.generation')
+
     def test_projection_reports_only_checkable_pinpoints_and_keeps_v1_metrics(self):
         self.suite = contracts.load_suite(LOCK)
         for i, matter in enumerate(self.suite['matters']['matters']):

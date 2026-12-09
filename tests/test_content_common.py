@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from llm_eval.adapters import GREEDY_PENALTIES
 from llm_eval.common import read_json, write_json
 from llm_eval.experiments.content_common import execute_tasks, validate_settings
 
@@ -158,6 +159,29 @@ class ContentExecutionTests(unittest.TestCase):
                 self.assertEqual(row['field_total'], 1)
                 if error:
                     self.assertFalse(row['quality_pass'])
+
+    def test_greedy_sampling_sends_the_platform_penalties_and_changes_the_measurement_identity(self):
+        self.real_config()
+        self.case.update(warmups=0, repeats=1, sampling='greedy')
+        validate_settings(self.case, 'evaluate')
+        elsewhere = dict(self.case, identity={'harness': 'vllm', 'model': 'test-model-q8'}, config=dict(self.case['config'], platform='vllm'))
+        for name, case, message in (('hot', dict(self.case, temperature=0.5), 'temperature 0'),
+                                    ('nucleus', dict(self.case, sampling='nucleus'), 'sampling must be'),
+                                    ('elsewhere', elsewhere, 'platforms')):
+            with self.subTest(name), self.assertRaisesRegex(ValueError, message):
+                validate_settings(case, 'evaluate')
+        sent, identities = [], []
+        for sampling in ('greedy', 'engine'):
+            self.case['sampling'] = sampling
+            with patch('llm_eval.experiments.content_common.HTTPAdapter') as adapter:
+                adapter.return_value.generate.return_value = {'text': 'correct', 'prompt_tokens': 10, 'completion_tokens': 1}
+                self.assertEqual(self.execute()['status'], 'succeeded')
+            sent.append(adapter.call_args[0][0].get('sampling'))
+            metadata = read_json(self.root / 'attempt/metadata.json')
+            identities.append((metadata['measurement'].get('sampling'), metadata['measurement_sha256']))
+        self.assertEqual(sent, [GREEDY_PENALTIES['ollama'], None])
+        self.assertEqual([i[0] for i in identities], ['greedy', None])
+        self.assertNotEqual(identities[0][1], identities[1][1])
 
 
 if __name__ == '__main__':

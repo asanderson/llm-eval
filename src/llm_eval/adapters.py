@@ -13,6 +13,34 @@ from urllib.parse import urlsplit
 MAX_RESPONSE_BYTES = 16 * 1024 * 1024
 MAX_LINE_BYTES = 1024 * 1024
 
+# How a request asks for sampling: `engine` sends nothing beyond the seed and temperature, so each server applies its own
+# defaults; `greedy` (temperature 0 only) also sends the platform's penalty fields at their neutral values. At temperature
+# 0 these servers keep the most likely token after their penalties, so top-k, top-p and min-p never change a reply and a
+# penalty is the only default that can. The defaults differ: LM Studio 0.4.30+2 applies a repeat penalty of 1.1 (its
+# global default), Ollama 0.40.21 and KoboldCpp 1.126.1 none. Ollama takes the fields inside `options`. KoboldCpp applies
+# the largest of `rep_pen`, `repeat_penalty` and `repetition_penalty` (each 1.0 when absent) and reads `frequency_penalty`
+# only in place of an absent `presence_penalty`.
+SAMPLING_MODES = ("engine", "greedy")
+GREEDY_PENALTIES = {
+    "ollama": {"repeat_penalty": 1.0, "presence_penalty": 0.0, "frequency_penalty": 0.0},
+    "lmstudio": {"repeat_penalty": 1.0, "presence_penalty": 0.0, "frequency_penalty": 0.0},
+    "koboldcpp": {"rep_pen": 1.0, "presence_penalty": 0.0},
+}
+
+
+def sampling_fields(mode, platform, temperature) -> dict:
+    """The request fields of sampling `mode` on `platform` (`SAMPLING_MODES`): none for `engine`; for `greedy`, the
+    platform's neutral penalties (`GREEDY_PENALTIES`), which a temperature other than 0 or another platform refuses."""
+    if mode not in SAMPLING_MODES:
+        raise ValueError("sampling must be one of: " + ", ".join(SAMPLING_MODES))
+    if mode == "engine":
+        return {}
+    if type(temperature) not in (int, float) or temperature != 0:
+        raise ValueError("sampling greedy needs temperature 0")
+    if platform not in GREEDY_PENALTIES:
+        raise ValueError("sampling greedy is defined for the platforms: " + ", ".join(sorted(GREEDY_PENALTIES)))
+    return dict(GREEDY_PENALTIES[platform])
+
 
 def endpoint_parts(url):
     # urlsplit lowercases the scheme and drops whitespace and control characters: an endpoint has one spelling.
@@ -165,13 +193,19 @@ class HTTPAdapter:
         extra = c.get("request_options", {})
         if any(k in extra for k in ("model", "messages", "stream", "max_tokens", "options")):
             raise ValueError("request_options cannot override benchmark-controlled fields")
+        sampling = c.get("sampling", {})      # `sampling_fields`: inside Ollama's options, else beside the other fields
         if self.protocol == "ollama":
+            options = {"num_predict": max_tokens, "num_ctx": c["context_tokens"], "seed": seed, "temperature": temperature}
+            if set(sampling) & set(options):
+                raise ValueError("sampling cannot override benchmark-controlled fields")
             payload = {"model": c["served_model"], "messages": messages, "stream": True,
-                       "options": {"num_predict": max_tokens, "num_ctx": c["context_tokens"],
-                                   "seed": seed, "temperature": temperature}, **extra}
+                       "options": {**options, **sampling}, **extra}
         else:
             payload = {"model": c["served_model"], "messages": messages, "stream": True,
                        "max_tokens": max_tokens, "seed": seed, "temperature": temperature, **extra}
+            if set(sampling) & (set(payload) | {"stream_options"}):
+                raise ValueError("sampling cannot override benchmark-controlled fields or request_options")
+            payload.update(sampling)
             if c.get("request_usage", True):
                 payload["stream_options"] = {"include_usage": True}
         start = time.perf_counter()

@@ -2238,6 +2238,29 @@ class ScoreTests(CampaignBase):
 
 
 class WorkflowCampaignTests(CampaignBase):
+    def test_greedy_sampling_is_planned_only_where_defined_then_recorded_and_sent(self):
+        with FakeGenerator(respond=self.respond) as fake:
+            parameters = {'suite': 'suite/suite.lock.json', 'arms': ['no-context'], 'sampling': 'greedy',
+                          'roles': {'generator': generator(fake.endpoint, platform='lmstudio')}}
+            attempt, state, code = self.run_local(self.plan('greedy', 'generation', parameters), 'greedy')
+            bodies = [r['body'] for r in fake.requests]
+        self.assertEqual((code, state['status']), (0, 'succeeded'))
+        self.assertEqual(len(bodies), 3)
+        for body in bodies:
+            self.assertEqual({k: body[k] for k in ('repeat_penalty', 'presence_penalty', 'frequency_penalty', 'temperature')},
+                             {'repeat_penalty': 1.0, 'presence_penalty': 0.0, 'frequency_penalty': 0.0, 'temperature': 0})
+        self.assertEqual(read_json(attempt / 'metadata.json')['generation']['sampling'], 'greedy')
+        # `engine`, the default, adds no field and no setting: earlier runs keep their generation settings and cohorts.
+        engine = self.source(arms=('no-context',), name='engine')
+        self.assertNotIn('sampling', read_json(engine / 'metadata.json')['generation'])
+        self.assertFalse({'repeat_penalty', 'presence_penalty', 'frequency_penalty'} & set(self.fake.requests[0]['body']))
+        base = {'suite': 'suite/suite.lock.json', 'arms': ['no-context'], 'roles': {'generator': generator(platform='lmstudio')}}
+        for name, change, message in (('hot', {'sampling': 'greedy', 'temperature': 0.5}, 'temperature 0'),
+                                      ('elsewhere', {'sampling': 'greedy', 'roles': {'generator': generator()}}, 'platforms'),
+                                      ('nucleus', {'sampling': 'nucleus'}, 'sampling must be')):
+            with self.subTest(name), self.assertRaisesRegex(ValueError, message):
+                self.plan(name, 'generation', {**base, **change})
+
     def test_generation_campaign_runs_against_a_fake_endpoint_and_stays_local(self):
         attempt = self.source()
         prompts = [r['body']['messages'] for r in self.fake.requests]

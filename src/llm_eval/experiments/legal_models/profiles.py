@@ -238,14 +238,17 @@ def json_request(profile, payload, allowed) -> object:
 TOKEN_SAFETY = 1.5        # model tokens per whitespace token, used by the context guards
 
 
-def adapter_config(profile) -> dict:
+def adapter_config(profile, sampling='engine', temperature=0) -> dict:
     """The shared `adapters.HTTPAdapter` config of a chat role: both deadlines, usage requested, tool calls refused. No
     `network` key (legal roles are local). The only request option is the field of the role's reasoning level
-    (`reasoning_options`); every other field of the payload is the adapter's."""
-    return {'protocol': profile['protocol'], 'endpoint': profile['endpoint'], 'api_key_env': profile.get('api_key_env'),
-            'served_model': profile['model'], 'timeout_s': profile['timeout_s'], 'connect_timeout_s': profile.get('connect_timeout_s', 10),
-            'context_tokens': profile['context_tokens'], 'request_usage': True, 'refuse_tool_calls': True,
-            'request_options': reasoning_options(profile['protocol'], profile.get('reasoning', 'default'))}
+    (`reasoning_options`); the run's `sampling` mode adds the platform's penalty fields (`adapters.sampling_fields`), and
+    every other field of the payload is the adapter's."""
+    config = {'protocol': profile['protocol'], 'endpoint': profile['endpoint'], 'api_key_env': profile.get('api_key_env'),
+              'served_model': profile['model'], 'timeout_s': profile['timeout_s'], 'connect_timeout_s': profile.get('connect_timeout_s', 10),
+              'context_tokens': profile['context_tokens'], 'request_usage': True, 'refuse_tool_calls': True,
+              'request_options': reasoning_options(profile['protocol'], profile.get('reasoning', 'default'))}
+    fields_ = adapters.sampling_fields(sampling, profile.get('platform'), temperature)
+    return {**config, 'sampling': fields_} if fields_ else config
 
 
 def check_revisions(roles) -> None:

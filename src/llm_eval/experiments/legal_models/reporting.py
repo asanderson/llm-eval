@@ -28,6 +28,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from llm_eval import adapters
 from llm_eval.common import digest, sha256_file
 from llm_eval.core.contracts import identifier
 
@@ -281,7 +282,9 @@ METADATA = _object({
     'policy_version': VERSION, 'template_sha256': _null(SHA), 'arms': _list(ARM),
     'retrieval': _object({'backend': ID, 'top_k': COUNT, 'token_budget': COUNT, 'tokenizer': ID, 'chunking': ID, 'index_fingerprint': _null(SHA),
                           'embedder_sha256': _null(SHA), 'reranker_sha256': _null(SHA)}),
-    'generation': _object({'seed': COUNT, 'temperature': NUMBER, 'parse_retries': COUNT, 'repeats': COUNT, 'max_output_tokens': COUNT}),
+    # `sampling` only when a run set a mode other than `engine` (`workflow._generation`): earlier attempts have none.
+    'generation': _object({'seed': COUNT, 'temperature': NUMBER, 'parse_retries': COUNT, 'repeats': COUNT, 'max_output_tokens': COUNT,
+                           'sampling': _enum(*adapters.SAMPLING_MODES)}, ('seed', 'temperature', 'parse_retries', 'repeats', 'max_output_tokens')),
     'selector': _null(_object({'selector_sha256': SHA, 'router_kind': ID, 'calibration_sha256': _null(SHA)})),
     'roles': ('map', _enum(*workflow.ROLE_SET), ROLE), 'matters': COUNT, 'families': COUNT, 'rows': COUNT, 'all_pass': _null(COUNT),
     'review_required': BOOL, 'inference': _object({'job_id': ID, 'attempt_id': ID, 'output_manifest_sha256': SHA}),
