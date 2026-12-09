@@ -10,7 +10,9 @@
 
 **Spec:** [2026-12-07-code-generation-design.md](../specs/2026-12-07-code-generation-design.md)
 
-**Status:** Part A was built and tested as a prototype, and then a script carried out the instructions of this document, in order, in a new worktree of `main` at `98922eb`: see [Validation evidence](#validation-evidence). Part A is in `main` since pull request 176, as an earlier revision of this document built it. The pull request that holds this revision brings the code to the tree that these instructions build. Part B has not been run. Nothing here is a published measurement, and every model size in this plan that the repository does not already record is unconfirmed.
+**Since Part A was merged.** Part A is carried out: do not carry it out again, and start at [Part B](#part-b-the-first-measurement-on-the-raider). On 2026-12-09 the owner had the models chosen again, by published benchmarks with independent ones first, and asked for every chosen model on all five harnesses. The [candidate review](../../candidates/code-generation.md) of that day replaced the 17 files of this plan's Part A by 14. That changed `experiments/code-generation/matrix.json` and the examples generated from it, `catalog/model-origins.json`, the candidate documents and four tests; it added `experiments/code-generation/model-evidence.json` and two tests; and it changed one rule of `scripts/code_generation_cases.py`: a case carries Ollama's reasoning switch only when the matrix sets `think` for its model, and no model does, so every harness runs a model's own default. The blocks of Part A below show those files as pull requests 176 and 180 merged them, and the repository is the source of truth for them. Part B and the open decisions below are current.
+
+**Status:** Part A was built and tested as a prototype, and then a script carried out the instructions of this document, in order, in a new worktree of `main` at `98922eb`: see [Validation evidence](#validation-evidence). Part A is in `main` since pull requests 176 and 180. Part B has not been run. Nothing here is a published measurement, and every model size in this plan that the repository does not already record is unconfirmed.
 
 ## Global Constraints
 
@@ -4875,43 +4877,42 @@ Measure one group at a time, in this order: the tiers in VRAM, then `xlarge`, th
 
 - [ ] **Step 1: Ask the owner to approve each download by name, source and size**
 
-The model files, one row for each file of the [matrix](../../../experiments/code-generation/matrix.json). A size in bytes is recorded in this repository. Every other size is a planning figure that web search results quoted on 2026-12-07; Hugging Face could not be reached from the session that wrote this plan. Before you ask, read the file names, sizes and the newest commit of each repository again, for example with `curl -s "https://huggingface.co/api/models/REPOSITORY/tree/main?recursive=1"`, replace the figures in your request, and name any file whose size has moved it to another tier.
+The model files, one row for each file of the [matrix](../../../experiments/code-generation/matrix.json). A size in bytes is recorded in this repository. Every other size is a planning figure that web search results quoted on 2026-12-07 or 2026-12-09; Hugging Face could not be reached from the sessions that wrote this plan. Before you ask, read the file names, sizes and the newest commit of each repository again, for example with `curl -s "https://huggingface.co/api/models/REPOSITORY/tree/main?recursive=1"`, replace the figures in your request, and name any file whose size has moved it to another tier.
 
 | Tier | Label | GGUF repository | File | Size |
 |---|---|---|---|---:|
 | small | `qwen25-coder-7b-q4_k_m` (primary) | `bartowski/Qwen2.5-Coder-7B-Instruct-GGUF` | Q4_K_M, one file | 4.36 GiB |
-| small | `granite42-8b-q4_k_m` | `bartowski/granite-4.2-8b-GGUF` | Q4_K_M, one file | 5.16 GiB |
-| small | `rnj1-8b-q4_k_m` | `EssentialAI/rnj-1-instruct-GGUF` | Q4_K_M, one file | 4.75 GiB |
-| medium | `gpt-oss-20b-mxfp4` (primary) | `ggml-org/gpt-oss-20b-GGUF` | `gpt-oss-20b-MXFP4.gguf` | 12,109,566,624 bytes (11.28 GiB) |
-| medium | `qwen25-coder-14b-q4_k_m` | `bartowski/Qwen2.5-Coder-14B-Instruct-GGUF` | Q4_K_M, one file | 8.37 GiB |
-| medium | `gemma4-12b-q4_k_m` | `bartowski/gemma-4-12B-it-GGUF` | Q4_K_M, one file | 7.13 GiB |
-| large | `qwen3-coder-30b-moe-q4_k_m` (primary) | `unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF` | Q4_K_M, one file | about 17.3 GiB |
-| large | `devstral-small2-24b-q4_k_m` | `unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF` | Q4_K_M, one file | 13.32 GiB |
-| large | `laguna-xs21-q4_k_s` | `bartowski/Laguna-XS-2.1-GGUF` | `Laguna-XS-2.1-Q4_K_S.gguf` | 19,781,477,760 bytes (18.42 GiB) |
-| large | `granite42-30b-q4_k_m` | `ibm-granite/granite-4.2-30b-GGUF` | Q4_K_M, one file | 16.48 GiB |
-| xlarge | `laguna-xs21-q8_0` (primary) | `bartowski/Laguna-XS-2.1-GGUF` at the catalog's pin | `Laguna-XS-2.1-Q8_0.gguf` | 35,597,116,800 bytes (33.15 GiB) |
-| xlarge | `kimi-dev-72b-q4_k_m` | `mradermacher/Kimi-Dev-72B-GGUF` at the catalog's pin | `Kimi-Dev-72B.Q4_K_M.gguf` | 47,415,715,424 bytes (44.16 GiB) |
-| xlarge | `qwen3-coder-next-80b-moe-q4_k_m` | `bartowski/Qwen_Qwen3-Coder-Next-GGUF` | Q4_K_M, one file | 45.38 GiB |
-| xlarge | `gpt-oss-120b-mxfp4` | `ggml-org/gpt-oss-120b-GGUF` | MXFP4, one file or three parts by revision | 59.05 GiB |
-| 2xlarge | `laguna-s21-q8_0` (primary) | `poolside/Laguna-S-2.1-GGUF` | Q8_0, one file | 120.14 GiB |
-| 2xlarge | `qwen3-coder-next-80b-moe-q8_0` | `Qwen/Qwen3-Coder-Next-GGUF` | Q8_0, four parts | 78.98 GiB |
+| small | `qwen35-9b-q4_k_m` | `bartowski/Qwen_Qwen3.5-9B-GGUF` | Q4_K_M, one file | 5.75 GiB |
+| medium | `qwen25-coder-14b-q4_k_m` (primary) | `bartowski/Qwen2.5-Coder-14B-Instruct-GGUF` | Q4_K_M, one file | 8.37 GiB |
+| medium | `phi4-14b-q4_k_m` | `bartowski/phi-4-GGUF` | Q4_K_M, one file | 8.43 GiB |
+| medium | `phi4-reasoning-plus-q4_k_m` | `bartowski/microsoft_Phi-4-reasoning-plus-GGUF` | `microsoft_Phi-4-reasoning-plus-Q4_K_M.gguf` | 9,053,116,416 bytes (8.43 GiB) |
+| large | `qwen38-27b-ud-q4_k_xl` (primary) | `unsloth/Qwen3.8-27B-GGUF` | `Qwen3.8-27B-UD-Q4_K_XL.gguf` | 17,559,178,144 bytes (16.35 GiB) |
+| large | `inkling2-mini-26b-iq4_nl` | `ggml-org/Inkling-2-Mini-GGUF` | IQ4_NL, one file | 17,627,940,768 bytes (16.42 GiB) |
+| large | `qwen25-coder-32b-iq4_xs` | `bartowski/Qwen2.5-Coder-32B-Instruct-GGUF` | IQ4_XS, one file | about 16.48 GiB |
+| large | `qwen3-coder-30b-moe-q4_k_m` | `unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF` | Q4_K_M, one file | about 17.3 GiB |
+| xlarge | `qwen4-35b-moe-q4_k_m` (primary) | `bartowski/Qwen4-35B-A3B-GGUF` | Q4_K_M; read the layout at the revision | 37,308,182,816 bytes (34.75 GiB) |
+| xlarge | `qwen38-27b-q8_0` | `unsloth/Qwen3.8-27B-GGUF` at the catalog's pin | `Qwen3.8-27B-Q8_0.gguf` | 29,047,086,048 bytes (27.05 GiB) |
+| xlarge | `gpt-oss-120b-mxfp4` | `ggml-org/gpt-oss-120b-GGUF` | MXFP4, one file at the revision that was measured | 63,387,346,208 bytes (59.03 GiB) |
+| 2xlarge | `minimax-m25-ud-q3_k_xl` (primary) | `unsloth/MiniMax-M2.5-GGUF` | `MiniMax-M2.5-UD-Q3_K_XL-00001-of-00004.gguf` and its three other parts | about 101 GB (94 GiB) |
 | 2xlarge | `devstral2-123b-q5_k_m` | `bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF` | Q5_K_M, in parts | 82.25 GiB |
 
-Together about 570 GiB, of which the five primary files are about 186 GiB. Part B holds the files of one group at a time and deletes them after their runs, so the largest file, Laguna S 2.1 at Q8_0, sets the space needed: about 130 GB for the file and the same again while Ollama holds its imported copy. Two of the files may already be on the machine from the model offloading and hardware fit runs, under `models/laguna-xs21` and `models/kimi-dev-72b` with their locks; a file that is there, with a lock that verifies, needs no download. Each licence is on the page of its repository; read it to the owner, and name the ones that are not a plain permissive licence: OpenMDW-1.1 (Laguna), the modified MIT licence with a revenue limit (Devstral 2), the usage policy of gpt-oss, and the Qwen licence that Kimi-Dev-72B inherits.
+Together about 399 GiB, of which the five primary files are about 158 GiB. The [candidate review](../../candidates/code-generation.md) gives the benchmark evidence for each file. Several files may already be on the machine with a lock that verifies, and such a file needs no download: Qwen3.8-27B at Q8_0 under `models/qwen38-27b`, Qwen4 35B-A3B at Q4_K_M and gpt-oss-120b at MXFP4 from the model offloading runs; Qwen3.8-27B at UD-Q4_K_XL from hardware fit; Inkling 2 Mini at IQ4_NL from hardware fit and the legal-models runs. A file that another campaign still uses stays where it is: lock a copy or wait for that campaign. Each licence is on the page of its repository; read it to the owner, and name the ones that are not a plain permissive licence or that the review did not read: the usage policy of gpt-oss, the modified MIT licence with a revenue limit (Devstral 2), the use policy that Inkling 2 Mini's card links, and the licences of MiniMax-M2.5 and Qwen3.5-9B, which were not read.
+
+Both `2xlarge` files are split into parts, and the LM Studio launcher imports one file. Look, in the listing you read, whether the repository or another one of the same publisher offers the quantization as a single file; if not, the two LM Studio jobs of that tier end as `load_failed`, which is a result.
 
 Two more downloads belong to the request:
 
 - the base image of the grading container, `python:3.12-slim-bookworm` from Docker Hub, some tens of megabytes; read its size and digest from Docker Hub before you ask;
 - the harnesses that `llm-eval setup` installs at the versions of `catalog/installers.json` (Ollama 0.40.21, KoboldCpp 1.126.2, llama.cpp and ik_llama.cpp at their pinned commits), unless `.platforms/windows-11-native/PLATFORM/state.json` shows them installed. LM Studio 0.4.30+2 is installed by the operator, not by setup.
 
-Status: no file of this table was fetched for this plan. The byte sizes are those of `catalog/model-artifacts.json` and of the published hardware-fit results.
+Status: no file of this table was fetched for this plan. The byte sizes are those of `catalog/model-artifacts.json`, of the hardware-fit candidate file and of the published model offloading and hardware-fit runs. With these sizes every file has its tier on all three OS profiles; the tier rule of the code printed them.
 
 - [ ] **Step 2: Record the state of the host before changing anything**
 
 - No measurement campaign is running. Neither `~/.cache/llm-eval/locks/raider` nor `~/.cache/llm-eval/locks/coordinator/raider` exists: either one is a reservation of the host.
 - The laptop runs on AC power. A measured job on battery is blocked, and the campaign stops there.
 - `git status --short --untracked-files=no` in the main checkout prints nothing.
-- The drive that holds `models/` has room for the group you measure next, with the Ollama copy of its largest file: about 40 GB for the tiers in VRAM, 130 GB for `xlarge`, 270 GB for `2xlarge`.
+- The drive that holds `models/` has room for what you measure next. The second Ollama keeps a copy of every file it imports until its store is deleted, so one model at a time needs its file twice: about 40 GB for the largest file in VRAM, 130 GB for `xlarge` and 200 GB for `2xlarge`. A whole group at once, with its copies, needs about 220, 260 and 380 GB.
 - Docker runs: `docker info` ends without an error. On Windows this is Docker Desktop with Linux containers.
 - LM Studio: check whether it runs without starting it, with `tasklist | grep -i "LM Studio"`. An `lms` command that talks to LM Studio starts it when it is not running. A managed LM Studio job needs the LM Studio server stopped; write down whether it runs and which models are loaded, so that Task 16 can restore exactly this state.
 - The owner's own programs stay as they are: an Ollama tray application on port 11434 with its model store, and the models the owner downloaded in LM Studio. Do not stop, change or delete them. The Ollama jobs of this plan start a second Ollama on port 11435, with a store of its own under `.platforms/windows-11-native/ollama/ollama-models`.
@@ -5007,13 +5008,13 @@ Status: this campaign ran through the scheduler on Linux with a stand-in for the
 
 ### Task 12: Fetch, lock and pin the approved models
 
-- [ ] **Step 1: Fetch the two files that the catalog pins, if they are not on the machine**
+- [ ] **Step 1: Fetch the file that the catalog pins, if it is not on the machine**
 
 ```bash
-python scripts/model_pins.py --download-spec configs/local/code-generation/download.json --models laguna-xs21 kimi-dev-72b
+python scripts/model_pins.py --download-spec configs/local/code-generation/download.json --models qwen38-27b
 ```
 
-The command makes no network request. It writes a download manifest with the pinned repository, revision and files, `models/MODEL_ID` as the directory and `artifacts/MODEL_ID.lock.json` as the lock, and `accept_license` false. Review the licences with the owner, set `accept_license` to true, and run the download through setup as [docs/WORKFLOWS.md](../../WORKFLOWS.md#models-conversion-and-run-configuration) describes. Compare each lock with the pin: both carry `bytes` and `sha256` for each file.
+The command makes no network request. It writes a download manifest with the pinned repository, revision and files, `models/MODEL_ID` as the directory and `artifacts/MODEL_ID.lock.json` as the lock, and `accept_license` false. Review the licence with the owner, set `accept_license` to true, and run the download through setup as [docs/WORKFLOWS.md](../../WORKFLOWS.md#models-conversion-and-run-configuration) describes. Compare the lock with the pin: both carry `bytes` and `sha256` for the file. This is Qwen3.8-27B at Q8_0, the `xlarge` file of the model whose 4-bit file is the `large` primary.
 
 Status: this path downloaded the model offloading artifacts; it has not been run for this experiment.
 
@@ -5048,7 +5049,7 @@ EOF
 
 `BASE_REPOSITORY` is the publisher's repository of the model, the `source` of its entry in `catalog/model-origins.json` without the address of the site. The second command prints the weight size, the tier on this OS, and the value that `config.model_sha256` must have. If the tier is not the one of the matrix, or is `None`, do not run the file: tell the owner, and either choose another quantization of the same model or move the model to the tier it has, in the matrix, with a pull request of its own. Run the second command with `windows-11-wsl2-ubuntu-26.04` as well if you will measure under WSL2: a file between 68 and 74 GiB changes its tier there.
 
-Status: the second command printed `33.15 GiB xlarge` and the file's SHA-256 for a lock with the pinned size of Laguna XS 2.1 at Q8_0, for both OS ids. `llm-eval lock` is the command of the existing workflows.
+Status: on 2026-12-08 the second command printed `33.15 GiB xlarge` and the file's SHA-256 for a lock with the pinned size of Laguna XS 2.1 at Q8_0, for both OS ids. On 2026-12-09 the same tier rule gave every file of Task 10 its planned tier on all three OS profiles, from the sizes of the table. `llm-eval lock` is the command of the existing workflows.
 
 - [ ] **Step 4: Record the chat template of each file**
 
@@ -5090,6 +5091,8 @@ In `configs/local/code-generation/inventory.json`, add an `attestation` to the h
 
 For each `xlarge` and `2xlarge` file, run one llama.cpp job with the default split, read `layers_offloaded`, `layers_total`, `peak_used_mib`, `total_mib` and `reserve_mib` in the `placement` of its `result.json`, and raise `gpu_layers` until the next step would bring the peak above `total_mib` minus `reserve_mib`. Use the same count for ik_llama.cpp, KoboldCpp and Ollama, and for LM Studio the share that gives the nearest count. Put the values into the pins file and generate the copy again. A probe with another split is another configuration: keep its attempt out of the published results, or publish it as what it is.
 
+Start from what the published offloading runs used on this machine, and put it into the pins file before the first job: Qwen4 35B-A3B at Q4_K_M ran with 20 of 42 layers on the GPU (a share of 0.476 on LM Studio) and a GPU peak of 11.1 GiB, which leaves room to raise it; gpt-oss-120b at MXFP4 ran with 11 of 37 layers (a share of 0.297), which put 16.6 GiB of weights on the GPU. The matrix's default of 20 layers would put about 32 GiB of gpt-oss-120b on a 24 GiB GPU: never start that model without its own value.
+
 Status: not run. The default of the matrix, 20 layers for `xlarge` and 10 for `2xlarge`, is a starting point, not a measured choice.
 
 ### Task 14: Measure
@@ -5103,6 +5106,8 @@ python -m llm_eval run --campaign configs/local/code-generation/campaign-first.j
 ```
 
 Read the report row: tier `small`, placement `in_vram`, six tasks, and the counts of valid formats, static passes and hidden tests passed. A model of this size that follows the contract passes most of the six tasks; many invalid replies point at the reply format or at an output cap spent on reasoning, not at the model's programming. Read one saved reply in `requests.jsonl` of the attempt before you go on.
+
+Seven of the fourteen files reason before they answer, and no case switches that off. For the first job of each such model, read the completion tokens and one saved reply on every harness before you compare harnesses: a harness that skips the reasoning, as KoboldCpp's own chat prompt has done in published runs, answers another question than one that does not. Phi-4-reasoning-plus reasons in the text of its reply, and it has not yet stayed within a cap on Ollama or LM Studio here.
 
 Status: not run.
 
@@ -5124,7 +5129,7 @@ python -m llm_eval run --campaign configs/local/code-generation/campaign-xlarge.
 
 Watch the host's memory during the first job of each model. The verdict is `offloaded_resident` when paging was ruled out, `offloaded_paging` when it was seen, by the host's evidence or by the swap counters of the system the server runs in, and `offloaded_unknown` when there is no evidence either way. A paging run is not a clean `xlarge` result, because the offload lane excludes paging-dependent operation: keep it apart in the notes. Under WSL2 the sampler sees the guest only; record the Windows host's memory in the attestation as model offloading does (Task 13, Step 2).
 
-Status: not run. Kimi-Dev-72B at Q4_K_M and Laguna XS 2.1 at Q8_0 ran in the model offloading experiment on Ollama, KoboldCpp and LM Studio at 2.36 and 27 to 32 output tokens per second.
+Status: not run. In the model offloading experiment on this machine, Qwen4 35B-A3B at Q4_K_M ran at 26 to 32 output tokens per second on Ollama 0.40.21 and LM Studio 0.4.29+2, and KoboldCpp 1.125.1 could not load it; gpt-oss-120b at MXFP4 ran at 21 to 27 on Ollama and LM Studio and answered without reasoning on KoboldCpp; Qwen3.8-27B at Q8_0 is a file of that experiment's matrix. None of the three has run on llama.cpp or ik_llama.cpp here.
 
 - [ ] **Step 4: The 2xlarge tier**
 
@@ -5175,7 +5180,7 @@ python -m llm_eval verify-results --project-root .
 git push origin HEAD:refs/heads/results/code-generation/PUBLICATION_ID
 ```
 
-`verify-results` checks the bundles of the committed tree, so it runs after the commit and before the push. The results index names a model by `identity.model`, which is the label of the matrix; Part A recorded an alias for each of the 17 labels, so every row shows its origin. A model you measured outside the matrix needs its origin and alias first.
+`verify-results` checks the bundles of the committed tree, so it runs after the commit and before the push. The results index names a model by `identity.model`, which is the label of the matrix; The repository records an alias for each of the 14 labels, so every row shows its origin. A model you measured outside the matrix needs its origin and alias first.
 
 Status: this sequence published the categorization results of 2026-12-02; it has not been run for this experiment.
 
@@ -5195,7 +5200,7 @@ A managed job stops its own server. Check that none is left: `netstat -ano | gre
 
 - [ ] **Step 2: Delete the downloads and the imports**
 
-Run this from the root of the main checkout. Delete the models of Part B under `models/` and their locks under `artifacts/`, unless the owner keeps them; leave `models/laguna-xs21` and `models/kimi-dev-72b` alone if they were on the machine before Task 12. Delete the store of the second Ollama, `.platforms/windows-11-native/ollama/ollama-models`, which holds a copy of every file an Ollama job imported. List the folders under `~/.lmstudio/models/llm-eval/` and delete those that Part B created; a folder that was there before belongs to another run. Delete `configs/local/code-generation/download-venv`. Remove the grading image with `docker image rm llm-eval-code-grader` if the owner does not want it kept. Once the owner has merged the results, remove the worktree of Task 15 and its branch. Report what was deleted and how much space it freed.
+Run this from the root of the main checkout. Delete the models of Part B under `models/` and their locks under `artifacts/`, unless the owner keeps them; leave alone every model directory that was on the machine before Task 12, such as `models/qwen38-27b` from the model offloading runs. Delete the store of the second Ollama, `.platforms/windows-11-native/ollama/ollama-models`, which holds a copy of every file an Ollama job imported. List the folders under `~/.lmstudio/models/llm-eval/` and delete those that Part B created; a folder that was there before belongs to another run. Delete `configs/local/code-generation/download-venv`. Remove the grading image with `docker image rm llm-eval-code-grader` if the owner does not want it kept. Once the owner has merged the results, remove the worktree of Task 15 and its branch. Report what was deleted and how much space it freed.
 
 - [ ] **Step 3: Restore LM Studio**
 
@@ -5223,11 +5228,11 @@ Checked on 2026-12-07 and 2026-12-08 on Linux, in a cloud container without a GP
 
 Part A needs none of these: it ships the recommended choices, and a different answer changes a later run or a small, named part of Part A. Part B needs the first before its first download. The spec gives the reasons.
 
-1. **Downloads.** The 17 files of Task 10 (about 570 GiB, held one group at a time), the base image of the grading container and the harness installations. Recommended: the five primary files first (about 186 GiB). Nothing is downloaded before the owner approves it, and every size that is not in bytes is read again first.
+1. **Downloads.** Decided on 2026-12-09: the owner left the choice of the model files to a review by published benchmarks and asked for every chosen file on all five harnesses. That is the 14 files of Task 10 (about 399 GiB, the five primary ones about 158 GiB). Still to approve by name: the base image of the grading container and the harness installations. Every size that is not in bytes is read again before its download, and a file whose size puts it in another tier goes back to the owner.
 2. **The `large` bound.** Recommended: 85 % of the GPU budget, 18.7 GiB on the Raider, from the baseline and rise that hardware fit published. A higher bound admits files that the capacity rule is likely to fail; the constant is `IN_VRAM_SHARE` in `placement.py`, and the diagram and two tests state the number.
-3. **Primary models and origin.** Recommended: the coder model of each tier as its primary file, with a US model in every tier of the matrix. A US primary for `small` (Granite 4.2 8B) or `large` (Laguna XS 2.1 at Q4_K_S) is a change of the `primary` flag in the matrix and a run of the script.
+3. **Primary models and origin.** Decided on 2026-12-09 by the rule of the candidate review: the model with the best independent coding score read at its source, not its origin. Four US models are in the matrix, none as a primary file. Open: whether Phi-4-reasoning-plus becomes the `medium` primary once a run shows that it answers within the cap. A change of the `primary` flag in the matrix needs a run of the script.
 4. **Grading inside the job.** Recommended: yes, with Docker on each measuring host. Without it, remove the `grade` block and grade later (Task 14, Step 5).
-5. **Reasoning.** Recommended: as shipped: Ollama cases send `think: false`, or `"low"` for gpt-oss, and the other harnesses run the model's default inside a 4,096-token cap. An explicit setting on every harness needs a check of what each accepts.
+5. **Reasoning.** Changed on 2026-12-09 with the choice of models: no case sends Ollama's `think`, so all five harnesses run the model's default inside the output cap, as the published scores did. Until then the Ollama cases sent `think: false`, or `"low"` for gpt-oss, which made Ollama alone answer without reasoning. To go back for one model, set `think` in its matrix entry and run the script. An explicit setting on every harness still needs a check of what each accepts.
 6. **An invalid reply fails the attempt.** Recommended: keep the rule of the other content experiments. Counting a reply without a code block as wrong inside a successful attempt would change the shared request loop.
 7. **Extra engine arguments.** Recommended: refuse them. If Task 14, Step 4 shows that a harness needs a flag to read a file larger than memory, allow that flag by name in `placement.py`, with a test.
 8. **A separate result channel for the grader.** Recommended: not in this version. The container protects the host, and the harness bounds and checks what comes back, but a program that sets out to forge its counts still could. A child process for the program, with the tests kept in the parent, would close that. It would also give a call that stays inside one built-in operation a limit of its own, where the timer of this version cannot interrupt it, and it would end the program when the harness is gone, where this version relies on the kernel's limit of processor time.

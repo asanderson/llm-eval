@@ -1,6 +1,6 @@
 # Code generation experiment: design
 
-Date: 2026-12-07. Status: proposed, for review. Implementation plan: [2026-12-07-code-generation.md](../plans/2026-12-07-code-generation.md).
+Date: 2026-12-07; the models were chosen again on 2026-12-09. Status: Part A is merged; the measurement of Part B has not run. Implementation plan: [2026-12-07-code-generation.md](../plans/2026-12-07-code-generation.md).
 
 Nothing in this document is a published measurement. No model has written a program for this experiment yet. The fixture figures below come from the suite's own reference solutions, as described under [Evidence](#evidence). Every model size that the repository does not already record is a planning figure from web search results and is unconfirmed.
 
@@ -23,7 +23,7 @@ In scope:
 - Five harnesses that load one GGUF file: llama.cpp, ik_llama.cpp, KoboldCpp, LM Studio and Ollama, on native Windows, WSL2 and native Ubuntu.
 - An original suite of six Python function tasks with hidden tests and reference solutions.
 - Static checks of every reply in the generating job, and hidden tests in an isolated container after the server has stopped.
-- A matrix of harnesses, tiers and 17 candidate model files, and a script that writes every case and campaign from it.
+- A matrix of harnesses, tiers and 14 candidate model files, and a script that writes every case and campaign from it.
 - The documents and one diagram.
 
 Out of scope, with the reason:
@@ -69,23 +69,27 @@ The prompt holds the instructions, the signature, the examples and the budget. I
 
 ## Models
 
-The matrix names 17 files, three or four for each tier, from a review on 2026-12-07 that read the repository's catalog and web search results; Hugging Face and the Ollama registry were not reachable. The first of each tier is the primary one, which the checked-in examples use.
+The matrix names 14 files, two to four for each tier. The owner set the rule on 2026-12-09: the most appropriate models by published benchmarks, independent ones first, every one measured on all five harnesses. The [candidate review](../../candidates/code-generation.md) of that day gives the sources, the rules, the evidence for each file and the models left out; [`model-evidence.json`](../../../experiments/code-generation/model-evidence.json) records each score with the address and the SHA-256 of the file it was read from. It replaces the 17 files of 2026-12-07, which were models built for code, chosen without a benchmark. The first file of each tier is the primary one, which the checked-in examples use.
 
-| Tier | Files (primary first) |
+| Tier | Files (primary first), with the weights in GiB |
 |---|---|
-| small | Qwen2.5-Coder-7B Q4_K_M (4.36 GiB), Granite 4.2 8B Q4_K_M (5.16), Rnj-1 8B Q4_K_M (4.75) |
-| medium | gpt-oss-20b MXFP4 (11.28, bytes recorded), Qwen2.5-Coder-14B Q4_K_M (8.37), Gemma 4 12B Q4_K_M (7.13) |
-| large | Qwen3-Coder-30B-A3B Q4_K_M (about 17.3), Devstral Small 2 24B Q4_K_M (13.32), Laguna XS 2.1 Q4_K_S (18.42, bytes recorded), Granite 4.2 30B Q4_K_M (16.48) |
-| xlarge | Laguna XS 2.1 Q8_0 (33.15, pinned), Kimi-Dev-72B Q4_K_M (44.16, pinned), Qwen3-Coder-Next 80B-A3B Q4_K_M (45.38), gpt-oss-120b MXFP4 (59.05) |
-| 2xlarge | Laguna S 2.1 Q8_0 (120.14), Qwen3-Coder-Next 80B-A3B Q8_0 (78.98), Devstral 2 123B Q5_K_M (82.25) |
+| small | Qwen2.5-Coder-7B Q4_K_M (4.36), Qwen3.5-9B Q4_K_M (5.75) |
+| medium | Qwen2.5-Coder-14B Q4_K_M (8.37), Phi-4 Q4_K_M (8.43), Phi-4-reasoning-plus Q4_K_M (8.43, bytes recorded) |
+| large | Qwen3.8-27B UD-Q4_K_XL (16.35, bytes recorded), Inkling 2 Mini IQ4_NL (16.42, bytes recorded), Qwen2.5-Coder-32B IQ4_XS (about 16.48), Qwen3-Coder-30B-A3B Q4_K_M (about 17.3) |
+| xlarge | Qwen4 35B-A3B Q4_K_M (34.75, bytes recorded), Qwen3.8-27B Q8_0 (27.05, pinned), gpt-oss-120b MXFP4 (59.03, bytes recorded) |
+| 2xlarge | MiniMax-M2.5 UD-Q3_K_XL (about 94), Devstral 2 123B Q5_K_M (82.25) |
 
-The choice follows four rules. Prefer models built for code, then general models with coding evidence. Keep files that hold one tier on every OS; files between 68 and 74 GiB are left out. Have a US model in every tier, as the recent example campaigns do, without restricting what a case may name. For `2xlarge`, prefer a file above the installed memory (about 88 GiB), a mixture of experts (few weights read for each token) and a single file (LM Studio cannot import a split one): Laguna S 2.1 at Q8_0 is all three. Kimi-Dev-72B is kept although it answered the offloading smoke tasks in prose: it is the catalog's coding entry, already pinned, and a model that does not follow the format is a result this experiment is built to show.
+The evidence, in the order it counts: the Coding score of the newest LiveBench release that has the model, read from the release tables; then BigCodeBench and the Aider leaderboards, read from their public repositories; then independent results seen only in web search results, which are marked unverified and decide no primary file. Vendor figures are not used. A file must hold one tier on every OS, so files between 68 and 74 GiB are left out. It is the 4-bit file, or the publisher's native precision, where that leaves room for the cache; in `2xlarge` it is the smallest file above the 87.4 GiB of VRAM and RAM that the machine has. The primary file of a tier is the one with the best score of its own that was read at its source, with one exception: in `medium`, Phi-4-reasoning-plus has the best LiveBench score, but in this repository's runs it has passed no check on Ollama or LM Studio, so Qwen2.5-Coder-14B is measured first.
 
-Ten models and one organization are new to `catalog/model-origins.json`. Their entries carry what the review could read, and say where a base lineage or a headquarters was not confirmed.
+A published score describes the model as its evaluator ran it, not the quantized file of a case, and scores of different sources or releases cannot be ranked together. LiveBench 2.0 puts Qwen4 35B-A3B (Coding 77.8), Qwen3.8-27B (69.3) and Inkling 2 Mini (59.0) in an order that the six tasks of this suite cannot be expected to reproduce: the suite is a contract check, as [Published benchmarks](#published-benchmarks) says.
+
+The rule of a US model in every tier of the earlier list no longer holds. Four US models have evidence that was read at its source and are in the matrix: Phi-4 and Phi-4-reasoning-plus (`medium`), Inkling 2 Mini (`large`) and gpt-oss-120b (`xlarge`). Both `2xlarge` files are split into parts, which the LM Studio launcher cannot import: unless a repository offers one file, the LM Studio jobs of that tier end as `load_failed`.
+
+Three models and one organization are new to `catalog/model-origins.json` with this list, and the entries that only the earlier list needed are removed.
 
 ## Measurement stage
 
-Part B of the plan measures on the Raider, one group at a time: the tiers in VRAM (15 jobs with the primary files, 50 with all), `xlarge` (5 and 20) and `2xlarge` (5 and 15). Before any model, it builds the grading image and grades the reference solutions in it. For each file it fetches at a full commit, locks, reads the tier from the lock, and stops if the tier is not the planned one. For files beyond VRAM it chooses the split with one probe. It publishes with the existing publisher and writes field notes that give, for every tier and harness, the verdict with its reason, the tasks passed out of six and the speed.
+Part B of the plan measures on the Raider, one group at a time: the tiers in VRAM (15 jobs with the primary files, 45 with all), `xlarge` (5 and 15) and `2xlarge` (5 and 10). Before any model, it builds the grading image and grades the reference solutions in it. For each file it fetches at a full commit, locks, reads the tier from the lock, and stops if the tier is not the planned one. For files beyond VRAM it chooses the split with one probe. It publishes with the existing publisher and writes field notes that give, for every tier and harness, the verdict with its reason, the tasks passed out of six and the speed.
 
 A `2xlarge` job uses one measured pass, no warmup, a 1,024-token cap, a 12-hour request limit and a two-hour load limit. It may take hours, and it may end as `load_failed`; both outcomes are what the tier is there to show.
 
@@ -97,7 +101,7 @@ A `2xlarge` job uses one measured pass, no warmup, a 1,024-token cap, a 12-hour 
 - **A shared defect met on the way.** The report builder splits `requests.jsonl` with `str.splitlines()`, which also splits at U+2028, U+2029 and U+0085. This experiment always saves replies, so it writes its rows with those characters escaped. The report builder itself is not changed here.
 - **A container is an isolation measure, not a guarantee.**
 - **Planning sizes.** Sizes not recorded in the repository came from search results. The lock decides the tier at run time, and a file that lands in another tier, or in none, is not run as planned.
-- **Reasoning.** A model that thinks by default spends output tokens before its program. Ollama cases switch thinking off (or to low for gpt-oss); the other harnesses take no such field from these cases, so harness differences include it.
+- **Reasoning.** A model that thinks by default spends output tokens before its program, and seven of the fourteen files do. Only Ollama takes a reasoning switch with a request. Since 2026-12-09 no model of the matrix sets it, so every harness runs the model's own default, as the published scores did; before, the Ollama cases switched thinking off, which made Ollama answer another question than the other four. Harness differences remain: KoboldCpp builds its own chat prompt and has skipped a model's reasoning in published runs. Phi-4-reasoning-plus reasons in the text of its reply, where the first fenced block counts as its program.
 - **Harness behaviour beyond memory is unknown** for the pinned versions. The experiment records it instead of assuming it.
 - **Sampled, device-wide counters.** A short peak can be missed, another process counts, and placement is what the backend logged.
 - **Paging evidence on Windows** needs an operator attestation; without it an `xlarge` run there is `offloaded_unknown`. Under WSL2 the guest's counters can show paging, and ruling it out needs the attestation too.
@@ -110,11 +114,11 @@ A `2xlarge` job uses one measured pass, no warmup, a 1,024-token cap, a 12-hour 
 
 Part A ships the recommended choice for each; a different answer changes a later run or a small part of the code.
 
-1. **Downloads.** Which of the 17 files to fetch, by name, source and size, after the sizes have been read again. Recommended: the five primary files first (about 186 GiB), then the rest group by group.
+1. **Downloads.** Decided on 2026-12-09: the owner left the choice of the files to a review by published benchmarks and asked for every chosen file on all five harnesses. The 14 files come to about 399 GiB, the five primary ones to about 158 GiB. Every size that is not in bytes is read again before its download, and a file whose size puts it in another tier goes back to the owner.
 2. **The `large` bound.** Recommended: 85 % of the GPU budget (18.7 GiB). A higher bound admits files that the capacity rule is likely to fail.
-3. **Primary models and origin.** Recommended: the coder model of each tier as primary, with a US model in every tier of the matrix. The owner may prefer US primaries; that is a change of one flag in the matrix.
+3. **Primary models and origin.** Decided on 2026-12-09 by the rule under [Models](#models): the best independent score read at its source, not the origin. Open: whether Phi-4-reasoning-plus becomes the `medium` primary once a run shows that it answers within the cap.
 4. **Grading in the job.** Recommended: yes, with Docker on each measuring host, and late grading where there is none.
-5. **Reasoning.** Recommended: as shipped. The alternative is an explicit setting on every harness, once each is known to take one.
+5. **Reasoning.** Changed on 2026-12-09 with the choice of models: no case switches reasoning off, so every harness runs the model's default. A matrix entry can still set Ollama's `think` for one model. The alternative remains an explicit setting on every harness, once each is known to take one.
 6. **An invalid reply fails the attempt.** Recommended: keep the shared rule.
 7. **Extra engine arguments.** Recommended: refuse them in this version. If a harness needs a flag to map a file larger than memory, allow that flag by name after review.
 8. **A separate result channel for the grader.** Recommended: not in this version. A child process for the program would keep a program from forging its counts, give a call inside one built-in operation a limit of its own, and end the program when the harness is gone.
@@ -124,65 +128,6 @@ Part A ships the recommended choice for each; a different answer changes a later
 12. **A program that breaks a rule of the prompt is not run.** Recommended: keep it, now that the prompt names every rule. The alternative is to run every program that parses.
 13. **The grading image in the readiness check.** The check asks for Docker, not for the image. Recommended: leave it so; a graded job finds a missing image in seconds.
 14. **More tasks and languages.** Recommended: measure first with the six, then extend the suite with tasks from real work outside the repository.
-
-## Evidence written by a job
-
-- **Rows** (`requests.jsonl`): for each request the ids, hashes, static facts (`format_valid`, `parses`, `entry_point_defined`, `parameters_match`, `placeholder_body`, `forbidden_names`, `code_lines`, `within_line_budget`, `static_pass`, `code_sha256`), the timings and token counts of the shared loop, and, once graded, `grade_status`, `tests_total`, `tests_passed`, `tests_pass` and `test_failures`. The reply itself is saved, because grading needs it, and reports leave it out.
-- **The placement record** (in the result): tier, lane, weight bytes and file count, the bounds, the memory in use before the launch, the sampled peak, the rise, whether the peak stayed within capacity, what the backend logged, what Ollama reports, the host paging evidence with its basis, the swap reading of the system the server runs in, the bytes read from the drive while the server loaded and during the run, and the verdict with its reason. The samples behind the record are kept in the attempt, the load included.
-- **The grading record** (in the metadata): the image and its ID, the time limit, the container limits, and the counts of rows graded, not run and failed in the grader.
-- **The supplement** (`code-generation-summary.json`): one row for each job with the tier, the verdict, the static counts, the tasks that passed their hidden tests, and the timings.
-
-## Models
-
-The matrix names 17 files, three or four for each tier, from a review on 2026-12-07 that read the repository's catalog and web search results; Hugging Face and the Ollama registry were not reachable. The first of each tier is the primary one, which the checked-in examples use.
-
-| Tier | Files (primary first) |
-|---|---|
-| small | Qwen2.5-Coder-7B Q4_K_M (4.36 GiB), Granite 4.2 8B Q4_K_M (5.16), Rnj-1 8B Q4_K_M (4.75) |
-| medium | gpt-oss-20b MXFP4 (11.28, bytes recorded), Qwen2.5-Coder-14B Q4_K_M (8.37), Gemma 4 12B Q4_K_M (7.13) |
-| large | Qwen3-Coder-30B-A3B Q4_K_M (about 17.3), Devstral Small 2 24B Q4_K_M (13.32), Laguna XS 2.1 Q4_K_S (18.42, bytes recorded), Granite 4.2 30B Q4_K_M (16.48) |
-| xlarge | Laguna XS 2.1 Q8_0 (33.15, pinned), Kimi-Dev-72B Q4_K_M (44.16, pinned), Qwen3-Coder-Next 80B-A3B Q4_K_M (45.38), gpt-oss-120b MXFP4 (59.05) |
-| 2xlarge | Laguna S 2.1 Q8_0 (120.14), Qwen3-Coder-Next 80B-A3B Q8_0 (78.98), Devstral 2 123B Q5_K_M (82.25) |
-
-The choice follows four rules. Prefer models built for code, then general models with coding evidence. Keep files that hold one tier on every OS; files between 68 and 74 GiB are left out. Have a US model in every tier, as the recent example campaigns do, without restricting what a case may name. For `2xlarge`, prefer a file above the installed memory (about 88 GiB), a mixture of experts (few weights read for each token) and a single file (LM Studio cannot import a split one): Laguna S 2.1 at Q8_0 is all three. Kimi-Dev-72B is kept although it answered the offloading smoke tasks in prose: it is the catalog's coding entry, already pinned, and a model that does not follow the format is a result this experiment is built to show.
-
-Ten models and one organization are new to `catalog/model-origins.json`. Their entries carry what the review could read, and say where a base lineage or a headquarters was not confirmed.
-
-## Measurement stage
-
-Part B of the plan measures on the Raider, one group at a time: the tiers in VRAM (15 jobs with the primary files, 50 with all), `xlarge` (5 and 20) and `2xlarge` (5 and 15). Before any model, it builds the grading image and grades the reference solutions in it. For each file it fetches at a full commit, locks, reads the tier from the lock, and stops if the tier is not the planned one. For files beyond VRAM it chooses the split with one probe. It publishes with the existing publisher and writes field notes that give, for every tier and harness, the verdict with its reason, the tasks passed out of six and the speed.
-
-A `2xlarge` job uses one measured pass, no warmup, a 1,024-token cap, a 12-hour request limit and a two-hour load limit. It may take hours, and it may end as `load_failed`; both outcomes are what the tier is there to show.
-
-## Risks and limits
-
-- **Six tasks.** Enough to separate a model that follows the contract from one that does not; not enough to rank models that do. Stated wherever a score appears.
-- **A public suite.** The tests and solutions are in the repository. A model trained on it could have seen them.
-- **The grader shares a process with the program.** A program written to deceive the counting script could forge its counts. The static checks refuse the plain routes, the harness reads a bounded amount of output and checks every field of the result line, and the lane protects the host, not the score, from an adversarial program. A separate result channel is a later hardening.
-- **A shared defect met on the way.** The report builder splits `requests.jsonl` with `str.splitlines()`, which also splits at U+2028, U+2029 and U+0085. This experiment always saves replies, so it writes its rows with those characters escaped. The report builder itself is not changed here.
-- **A container is an isolation measure, not a guarantee.**
-- **Planning sizes.** Sizes not recorded in the repository came from search results. The lock decides the tier at run time, and a file that lands in another tier, or in none, is not run as planned.
-- **Reasoning.** A model that thinks by default spends output tokens before its program. Ollama cases switch thinking off (or to low for gpt-oss); the other harnesses take no such field from these cases, so harness differences include it.
-- **Harness behaviour beyond memory is unknown** for the pinned versions. The experiment records it instead of assuming it.
-- **Sampled, device-wide counters.** A short peak can be missed, another process counts, and placement is what the backend logged.
-- **Paging evidence on Windows** needs an operator attestation; without it an `xlarge` run there is `offloaded_unknown`. Under WSL2 the guest's counters can show paging, and ruling it out needs the attestation too.
-- **The per-call timer cannot interrupt one built-in operation.** A program that spends its time inside one runs to the wall-clock limit of its container and loses the calls it would have passed.
-- **The disk counter is system-wide.** It counts every process, and a read of the swap file like a read of the model file.
-- **Disk space and time.** Ollama copies a file on import, so the largest file needs its size twice. Hashing a 120 GiB artifact before every job takes minutes.
-- **The diagram's numbers** are those of the Raider profile; another profile gives other bounds.
-
-## Decisions needed from the owner
-
-Part A ships the recommended choice for each; a different answer changes a later run or a small part of the code.
-
-1. **Downloads.** Which of the 17 files to fetch, by name, source and size, after the sizes have been read again. Recommended: the five primary files first (about 186 GiB), then the rest group by group.
-2. **The `large` bound.** Recommended: 85 % of the GPU budget (18.7 GiB). A higher bound admits files that the capacity rule is likely to fail.
-3. **Primary models and origin.** Recommended: the coder model of each tier as primary, with a US model in every tier of the matrix. The owner may prefer US primaries; that is a change of one flag in the matrix.
-4. **Grading in the job.** Recommended: yes, with Docker on each measuring host, and late grading where there is none.
-5. **Reasoning.** Recommended: as shipped. The alternative is an explicit setting on every harness, once each is known to take one.
-6. **An invalid reply fails the attempt.** Recommended: keep the shared rule.
-7. **Extra engine arguments.** Recommended: refuse them in this version. If a harness needs a flag to map a file larger than memory, allow that flag by name after review.
-8. **More tasks and languages.** Recommended: measure first with the six, then extend the suite with tasks from real work outside the repository.
 
 ## Evidence
 
@@ -194,7 +139,7 @@ Checked on 2026-12-07 and 2026-12-08 on Linux with Python 3.13, CPU only, withou
 - A graded fixture campaign ran through the scheduler with a stand-in for the `docker` command that executed the container's script on the mounted files: six of six reference solutions passed their hidden tests.
 - The container's script passes its tests on programs of this repository: results, wrong results, exceptions and their subclasses, load errors, exits, endless loops, a swallowed time limit, and programs that fill memory with large objects, with small ones, in a global, and while they are released.
 - Two independent reviews of the built tree, for correctness against the code it calls and for the security of the grading lane, gave 18 findings; each was checked against the code and fixed. A second round of three reviews, of completeness against the request, of correctness and of the security of the lane, gave 19 more after Part A was carried out; a verifier confirmed the three most serious, and all are answered: 17 in the code and the documents, two as decisions 8 and 9 above.
-- The 38 generated example files plan on all three OS profiles, and an operator copy with a pins file plans 85 jobs.
+- The 38 generated example files plan on all three OS profiles, and an operator copy with a pins file plans 70 jobs (85 with the list of 2026-12-07).
 
 The checks of pull request 176 ran the whole suite on Windows and Linux with Python 3.11, 3.12 and 3.13 at the revision that was merged.
 

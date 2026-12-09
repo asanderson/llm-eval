@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-09",
+  "rule": "The models of matrix.json were chosen on 2026-12-09 by published scores of coding ability, independent ones first. A score read at its source decides the primary model of a tier: the Coding score of LiveBench where a release has a model that fits the tier, then BigCodeBench and the Aider leaderboards. A claim seen only in web search results is recorded under `unverified` and decides no primary model. Vendor figures are not used. Every score is that of the published model at the precision its evaluator ran, never of the quantized file a case names, and scores of different sources or releases cannot be ranked together.",
+  "sources": {
+    "livebench-2.0-2026-11-06": {
+      "name": "LiveBench 2.0, release 2026-11-06",
+      "measure": "Coding suite score, 0 to 100; coding_rank is the place by that score",
+      "rows": 46,
+      "url": "https://livebench.ai/data/20261106/table.csv",
+      "sha256": "647fc33296d7b48f7cb69b077f81a14e0f8c61e81c0a3e639bba4c0bbdc2c12d",
+      "read": "From the report of the nightly model discovery run 48247943397 of this repository on 2026-12-09, which fetched the table and records its SHA-256. livebench.ai could not be reached from the review session."
+    },
+    "livebench-2026-01-08": {
+      "name": "LiveBench, release table 2026-01-08",
+      "measure": "coding: mean of the code_generation and code_completion scores; agentic_coding: mean of javascript, typescript and python; coding_rank is the place by coding",
+      "rows": 127,
+      "url": "https://raw.githubusercontent.com/LiveBench/livebench.github.io/main/public/table_2026_01_08.csv",
+      "sha256": "d5a01d74d58d99063eb4ba2901882965e10a3ec344156f6620b4c86b16a926e5",
+      "read": "File fetched on 2026-12-09, with categories_2026_01_08.json beside it."
+    },
+    "livebench-2025-04-25": {
+      "name": "LiveBench, release table 2025-04-25",
+      "measure": "coding: mean of the code_generation and code_completion scores; coding_rank is the place by coding",
+      "rows": 57,
+      "url": "https://raw.githubusercontent.com/LiveBench/livebench.github.io/main/public/table_2025_04_25.csv",
+      "sha256": "251eb7461da69232733b80d1e63f00a9db5b921d90c966d139ce0e2851c762d9",
+      "read": "File fetched on 2026-12-09; the same bytes as the table that catalog/livebench-evidence.json records."
+    },
+    "livebench-2024-11-25": {
+      "name": "LiveBench, release table 2024-11-25",
+      "measure": "coding: mean of the LCB_generation and coding_completion scores; coding_rank is the place by coding",
+      "rows": 65,
+      "url": "https://raw.githubusercontent.com/LiveBench/livebench.github.io/main/public/table_2024_11_25.csv",
+      "sha256": "17ca6b3d122921d24b591d0da52566c5552ed4f4001ae9d83a11b2712325aae4",
+      "read": "File fetched on 2026-12-09."
+    },
+    "bigcodebench": {
+      "name": "BigCodeBench leaderboard",
+      "measure": "pass@1 in percent on the complete and the instruct split",
+      "rows": 202,
+      "url": "https://raw.githubusercontent.com/bigcode-bench/bigcode-bench.github.io/main/results.json",
+      "sha256": "2e24b0322c5b8f3059616cf8428300e1aa8e619bb1520bd09aa397067c66cf7c",
+      "read": "File fetched on 2026-12-09; its newest model row is dated 2025."
+    },
+    "aider-edit": {
+      "name": "Aider code editing leaderboard",
+      "measure": "pass_rate_2: percent of 133 Python exercises solved within two attempts; percent_cases_well_formed: replies in the asked edit format",
+      "rows": 98,
+      "url": "https://raw.githubusercontent.com/Aider-AI/aider/main/aider/website/_data/edit_leaderboard.yml",
+      "sha256": "4c437c9e22c7fff8b0d61cb8fd4bf9bdf44370783ac9b00a840a80c81319d36e",
+      "read": "File fetched on 2026-12-09; its rows date from 2023 to 2024."
+    },
+    "aider-polyglot": {
+      "name": "Aider polyglot leaderboard",
+      "measure": "pass_rate_2: percent of 225 exercises in six languages solved within two attempts; percent_cases_well_formed: replies in the asked edit format",
+      "rows": 69,
+      "url": "https://raw.githubusercontent.com/Aider-AI/aider/main/aider/website/_data/polyglot_leaderboard.yml",
+      "sha256": "85a50b25953512d18ba4bb0c23c0b8e626fcf9a5b52d287644b8a0b44b9535de",
+      "read": "File fetched on 2026-12-09."
+    },
+    "livecodebench": {
+      "name": "LiveCodeBench code generation leaderboard",
+      "measure": "pass@1 in percent over the problems of the file",
+      "rows": 28,
+      "url": "https://raw.githubusercontent.com/LiveCodeBench/livecodebench.github.io/main/build/performances_generation.json",
+      "sha256": "17f9a1d69e3f6290fc8b967a4dd13fbb46e34dd05716fdee793780a1cfadd0c1",
+      "read": "File fetched on 2026-12-09: 28 models, 1,055 problems dated 2023-05 to 2025-04. No row is a model of the matrix; the review names three of its rows among the models left out."
+    },
+    "aider-quantization": {
+      "name": "Aider quantization study of Qwen2.5-Coder-32B-Instruct",
+      "measure": "pass_rate_2 of the code editing benchmark for one model served at several precisions and by several providers, November 2024",
+      "rows": 14,
+      "url": "https://raw.githubusercontent.com/Aider-AI/aider/main/aider/website/_data/quant.yml",
+      "sha256": "5c58a9862dac016e1a96be820915cae047c7d4f7b57950df804937d7aaad5b3b",
+      "read": "File fetched on 2026-12-09."
+    }
+  },
+  "models": {
+    "qwen25-coder-7b": {
+      "scores": [
+        {
+          "source": "bigcodebench",
+          "row": "Qwen2.5-Coder-7B-Instruct",
+          "values": {
+            "complete": 48.8,
+            "instruct": 40.4
+          }
+        },
+        {
+          "source": "aider-edit",
+          "row": "Qwen2.5-Coder-7B-Instruct",
+          "values": {
+            "pass_rate_2": 57.9,
+            "percent_cases_well_formed": 100.0
+          }
+        },
+        {
+          "source": "aider-edit",
+          "row": "ollama/Qwen2.5.1-Coder-7B-Instruct-GGUF:Q8_0-32k",
+          "values": {
+            "pass_rate_2": 63.9,
+            "percent_cases_well_formed": 100.0
+          }
+        },
+        {
+          "source": "livebench-2025-04-25",
+          "row": "qwen2.5-7b-instruct-turbo",
+          "sibling": "Qwen2.5-7B-Instruct, the general model of the same size",
+          "values": {
+            "coding": 34.29,
+            "coding_rank": 54
+          }
+        }
+      ]
+    },
+    "qwen35-9b": {
+      "scores": [],
+      "unverified": [
+        {
+          "claim": "Artificial Analysis Coding Index 25.3 for the reasoning variant, data of 2026-04-10",
+          "seen": "A third-party page quoted it in web search results of 2026-12-09. Artificial Analysis could not be reached, and the same results quoted its own pages with other index values, so the figure is unconfirmed.",
+          "url": "https://artificialanalysis.ai/models/qwen3-5-9b"
+        }
+      ]
+    },
+    "qwen25-coder-14b": {
+      "scores": [
+        {
+          "source": "bigcodebench",
+          "row": "Qwen2.5-Coder-14B-Instruct",
+          "values": {
+            "complete": 56.7,
+            "instruct": 48.2
+          }
+        },
+        {
+          "source": "aider-edit",
+          "row": "Qwen2.5-Coder-14B-Instruct",
+          "values": {
+            "pass_rate_2": 69.2,
+            "percent_cases_well_formed": 100.0
+          }
+        }
+      ]
+    },
+    "phi4-14b": {
+      "scores": [
+        {
+          "source": "bigcodebench",
+          "row": "Phi-4",
+          "values": {
+            "complete": 55.4,
+            "instruct": 45.5
+          }
+        },
+        {
+          "source": "livebench-2024-11-25",
+          "row": "phi-4",
+          "values": {
+            "coding": 30.67,
+            "coding_rank": 55
+          }
+        }
+      ]
+    },
+    "phi4-reasoning-plus": {
+      "scores": [
+        {
+          "source": "livebench-2025-04-25",
+          "row": "phi-4-reasoning-plus",
+          "values": {
+            "coding": 60.59,
+            "coding_rank": 32
+          }
+        }
+      ]
+    },
+    "qwen38-27b": {
+      "scores": [
+        {
+          "source": "livebench-2.0-2026-11-06",
+          "row": "qwen3.8-27b",
+          "values": {
+            "coding": 69.3,
+            "coding_rank": 32,
+            "overall": 54.05
+          }
+        },
+        {
+          "source": "livebench-2026-01-08",
+          "row": "qwen3.6-27b",
+          "sibling": "Qwen3.6-27B, the release before it",
+          "values": {
+            "coding": 71.78,
+            "coding_rank": 74,
+            "agentic_coding": 50.0
+          }
+        }
+      ]
+    },
+    "inkling2-mini-26b": {
+      "scores": [
+        {
+          "source": "livebench-2.0-2026-11-06",
+          "row": "inkling-2-mini",
+          "values": {
+            "coding": 59.0,
+            "coding_rank": 38,
+            "overall": 54.93
+          }
+        }
+      ]
+    },
+    "qwen25-coder-32b": {
+      "scores": [
+        {
+          "source": "bigcodebench",
+          "row": "Qwen2.5-Coder-32B-Instruct",
+          "values": {
+            "complete": 58.0,
+            "instruct": 49.0
+          }
+        },
+        {
+          "source": "aider-edit",
+          "row": "Qwen2.5-Coder-32B-Instruct",
+          "values": {
+            "pass_rate_2": 71.4,
+            "percent_cases_well_formed": 94.7
+          }
+        },
+        {
+          "source": "aider-edit",
+          "row": "ollama/qwen2.5-coder:32b",
+          "values": {
+            "pass_rate_2": 72.9,
+            "percent_cases_well_formed": 100.0
+          }
+        },
+        {
+          "source": "aider-quantization",
+          "row": "Ollama: fp16",
+          "values": {
+            "pass_rate_2": 71.4,
+            "percent_cases_well_formed": 90.2
+          }
+        },
+        {
+          "source": "aider-quantization",
+          "row": "Ollama: q4_K_M",
+          "values": {
+            "pass_rate_2": 66.9,
+            "percent_cases_well_formed": 94.0
+          }
+        },
+        {
+          "source": "aider-polyglot",
+          "row": "Qwen2.5-Coder-32B-Instruct, whole edit format",
+          "values": {
+            "pass_rate_2": 16.4,
+            "percent_cases_well_formed": 99.6
+          }
+        },
+        {
+          "source": "livebench-2024-11-25",
+          "row": "qwen2.5-coder-32b-instruct",
+          "values": {
+            "coding": 56.85,
+            "coding_rank": 22
+          }
+        }
+      ]
+    },
+    "qwen3-coder-30b-moe": {
+      "scores": [
+        {
+          "source": "livebench-2026-01-08",
+          "row": "qwen3-30b-a3b-thinking",
+          "sibling": "Qwen3-30B-A3B, the general model of the same architecture and size, not the coder model",
+          "values": {
+            "coding": 48.88,
+            "coding_rank": 127,
+            "agentic_coding": 1.67
+          }
+        }
+      ],
+      "unverified": [
+        {
+          "claim": "50.3 % of SWE-bench Verified with the OpenHands agent and 50.0 % of a September subset of SWE-rebench, measured by Nebius",
+          "seen": "Web search results of 2026-12-09; the page was not read.",
+          "url": "https://nebius.com/blog/posts/openhands-trajectories-with-qwen3-coder-480b"
+        }
+      ]
+    },
+    "qwen4-35b-moe": {
+      "scores": [
+        {
+          "source": "livebench-2.0-2026-11-06",
+          "row": "qwen4-35b-a3b",
+          "values": {
+            "coding": 77.8,
+            "coding_rank": 21,
+            "overall": 61.13
+          }
+        }
+      ]
+    },
+    "gpt-oss-120b": {
+      "scores": [
+        {
+          "source": "livebench-2026-01-08",
+          "row": "gpt-oss-120b",
+          "values": {
+            "coding": 60.21,
+            "coding_rank": 120,
+            "agentic_coding": 16.67
+          }
+        },
+        {
+          "source": "aider-polyglot",
+          "row": "gpt-oss-120b (high)",
+          "values": {
+            "pass_rate_2": 41.8,
+            "percent_cases_well_formed": 79.1
+          }
+        }
+      ]
+    },
+    "minimax-m25": {
+      "scores": [
+        {
+          "source": "livebench-2026-01-08",
+          "row": "minimax-m2.5",
+          "values": {
+            "coding": 70.7,
+            "coding_rank": 81,
+            "agentic_coding": 51.67
+          }
+        }
+      ]
+    },
+    "devstral2-123b": {
+      "scores": [
+        {
+          "source": "livebench-2026-01-08",
+          "row": "devstral-2512",
+          "values": {
+            "coding": 66.79,
+            "coding_rank": 104,
+            "agentic_coding": 43.33
+          }
+        }
+      ]
+    }
+  }
+}

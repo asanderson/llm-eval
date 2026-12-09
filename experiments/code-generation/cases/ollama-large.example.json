@@ -11,30 +11,27 @@
     "synthetic": false,
     "identity": {
       "harness": "ollama",
-      "model": "qwen3-coder-30b-moe-q4_k_m"
+      "model": "qwen38-27b-ud-q4_k_xl"
     },
     "config": {
       "platform": "ollama",
       "protocol": "ollama",
       "endpoint": "http://127.0.0.1:11435/api/chat",
-      "model_id": "qwen3-coder-30b-moe",
-      "served_model": "qwen3-coder-30b-moe-q4_k_m",
+      "model_id": "qwen38-27b",
+      "served_model": "qwen38-27b-ud-q4_k_xl",
       "model_revision": "REPLACE_WITH_EXACT_MODEL_REVISION",
       "model_sha256": "REPLACE_WITH_LOCKED_WEIGHT_SHA256",
       "template_sha256": "REPLACE_WITH_ACTUAL_CHAT_TEMPLATE_SHA256",
       "backend_version": "REPLACE_WITH_EXACT_BACKEND_VERSION",
-      "quantization": "Q4_K_M",
+      "quantization": "UD-Q4_K_XL",
       "context_tokens": 8192,
       "timeout_s": 900,
-      "placement_notes": "Managed launch, every layer requested on the GPU: gpu_layers 999, 16 threads, context 8192 tokens",
-      "request_options": {
-        "think": false
-      }
+      "placement_notes": "Managed launch, every layer requested on the GPU: gpu_layers 999, 16 threads, context 8192 tokens"
     },
     "placement": {
       "tier": "large",
-      "artifact_root": "../../../models/qwen3-coder-30b-moe-q4_k_m",
-      "artifact_lock": "../../../artifacts/qwen3-coder-30b-moe-q4_k_m.lock.json",
+      "artifact_root": "../../../models/qwen38-27b-ud-q4_k_xl",
+      "artifact_lock": "../../../artifacts/qwen38-27b-ud-q4_k_xl.lock.json",
       "launch": {
         "model_file": "REPLACE_WITH_WEIGHT_FILE_NAME.gguf",
         "threads": 16,

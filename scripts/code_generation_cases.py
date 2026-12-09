@@ -45,8 +45,8 @@ def case(matrix, harness, model, case_id, suite, models_dir, locks_dir, pins):
         'backend_version': pinned.get('backend_version', 'REPLACE_WITH_EXACT_BACKEND_VERSION'),
         'quantization': model['quantization'], 'context_tokens': settings['context_tokens'], 'timeout_s': settings['timeout_s'],
         'placement_notes': f'Managed launch, {where}: {field} {value}, {threads} threads, context {settings["context_tokens"]} tokens'}
-    if harness['protocol'] == 'ollama':      # Ollama alone takes the reasoning switch with the request
-        config['request_options'] = {'think': model.get('think', False)}
+    if harness['protocol'] == 'ollama' and 'think' in model:      # Ollama alone takes a reasoning switch with the request;
+        config['request_options'] = {'think': model['think']}      # without one every harness runs the model's own default
     placement = {'tier': tier, 'artifact_root': f'{models_dir}/{artifact}', 'artifact_lock': f'{locks_dir}/{artifact}.lock.json',
                  'launch': {'model_file': pinned.get('model_file', 'REPLACE_WITH_WEIGHT_FILE_NAME.gguf'), 'threads': threads, field: value}}
     if 'load_timeout_s' in settings:      # a file of tens of GiB can take longer to import and load than the launcher's 900 s

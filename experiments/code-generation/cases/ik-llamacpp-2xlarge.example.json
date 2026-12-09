@@ -11,27 +11,27 @@
     "synthetic": false,
     "identity": {
       "harness": "ik_llama.cpp",
-      "model": "laguna-s21-q8_0"
+      "model": "minimax-m25-ud-q3_k_xl"
     },
     "config": {
       "platform": "ik_llama.cpp",
       "protocol": "openai",
       "endpoint": "http://127.0.0.1:8121/v1/chat/completions",
-      "model_id": "laguna-s21",
-      "served_model": "laguna-s21-q8_0",
+      "model_id": "minimax-m25",
+      "served_model": "minimax-m25-ud-q3_k_xl",
       "model_revision": "REPLACE_WITH_EXACT_MODEL_REVISION",
       "model_sha256": "REPLACE_WITH_LOCKED_WEIGHT_SHA256",
       "template_sha256": "REPLACE_WITH_ACTUAL_CHAT_TEMPLATE_SHA256",
       "backend_version": "REPLACE_WITH_EXACT_BACKEND_VERSION",
-      "quantization": "Q8_0",
+      "quantization": "UD-Q3_K_XL",
       "context_tokens": 4096,
       "timeout_s": 43200,
       "placement_notes": "Managed launch, part of the weights on the GPU, the rest larger than host memory and read from the drive: gpu_layers 10, 16 threads, context 4096 tokens"
     },
     "placement": {
       "tier": "2xlarge",
-      "artifact_root": "../../../models/laguna-s21-q8_0",
-      "artifact_lock": "../../../artifacts/laguna-s21-q8_0.lock.json",
+      "artifact_root": "../../../models/minimax-m25-ud-q3_k_xl",
+      "artifact_lock": "../../../artifacts/minimax-m25-ud-q3_k_xl.lock.json",
       "launch": {
         "model_file": "REPLACE_WITH_WEIGHT_FILE_NAME.gguf",
         "threads": 16,
