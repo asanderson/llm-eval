@@ -1288,31 +1288,41 @@ class ExampleTests(unittest.TestCase):
                 self.assertEqual(list(Path(directory).iterdir()), [])
 
     def test_operator_copy_holds_every_model_with_the_pinned_values(self):
+        """Every count and name follows the matrix, so that a review of the models changes the matrix and not this test."""
         from llm_eval.orchestration.planner import compile_campaign
         script = cases_script()
+        matrix = read_json(EXPERIMENT / 'matrix.json')
+        models, harnesses = matrix['models'], len(matrix['harnesses'])
+        beyond = next(model for model in models if model['tier'] == 'xlarge')      # a file beyond VRAM takes its split from the pins
+        disk = next(model for model in models if model['tier'] == '2xlarge')
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory) / 'copy'
             pins = Path(directory) / 'pins.json'
             write_json(pins, {'models_dir': directory + '/models', 'locks_dir': directory + '/locks',
-                              'models': {'qwen38-27b-q8_0': {'model_revision': 'a' * 40, 'model_sha256': 'b' * 64, 'template_sha256': 'c' * 64,
-                                                              'model_file': 'Qwen3.8-27B-Q8_0.gguf', 'gpu_layers': 31}},
+                              'models': {script.label(beyond): {'model_revision': 'a' * 40, 'model_sha256': 'b' * 64, 'template_sha256': 'c' * 64,
+                                                                'model_file': 'weights.gguf', 'gpu_layers': 31}},
                               'harnesses': {'llamacpp': {'backend_version': 'b7000'}}})
             with contextlib.redirect_stdout(None):
                 self.assertEqual(script.main(['--out', str(out), '--hardware-config', 'raider-wsl', '--pins', str(pins)]), 0)
-            self.assertEqual(len(list(out.glob('*.json'))), 74)      # 14 models on five harnesses, three campaigns, one inventory
-            case = read_json(out / 'llamacpp-xlarge-qwen38-27b-q8_0.json')['parameters']
+            self.assertEqual(len(list(out.glob('*.json'))), len(models) * harnesses + 4)      # every model on every harness, three campaigns, one inventory
+            case = read_json(out / f'llamacpp-xlarge-{script.label(beyond)}.json')['parameters']
             self.assertEqual((case['config']['model_revision'], case['config']['backend_version'], case['placement']['launch']),
-                             ('a' * 40, 'b7000', {'model_file': 'Qwen3.8-27B-Q8_0.gguf', 'threads': 16, 'gpu_layers': 31}))
-            self.assertEqual(case['placement']['artifact_root'], directory + '/models/qwen38-27b')      # the catalog's artifact directory
+                             ('a' * 40, 'b7000', {'model_file': 'weights.gguf', 'threads': 16, 'gpu_layers': 31}))
             self.assertEqual(Path(case['suite']), SUITE)
             self.assertNotIn('request_options', case['config'])
+            for model in models:      # a file the catalog pins lies in the catalog's directory, every other in one named by its label
+                root = read_json(out / f'llamacpp-{model["tier"]}-{script.label(model)}.json')['parameters']['placement']['artifact_root']
+                self.assertEqual(root, directory + '/models/' + model.get('artifact', script.label(model)))
+            self.assertTrue(any('artifact' in model for model in models) or not (ROOT / 'catalog/model-artifacts.json').is_file())
             # No model of the matrix sets the reasoning switch, so an Ollama case runs the model's own default like the others.
+            self.assertFalse([model['id'] for model in models if 'think' in model])
             self.assertTrue(all('request_options' not in read_json(path)['parameters']['config'] for path in out.glob('ollama-*.json')))
-            disk = read_json(out / 'lmstudio-2xlarge-minimax-m25-ud-q3_k_xl.json')['parameters']
-            self.assertEqual((disk['placement']['launch']['gpu_offload'], disk['placement']['load_timeout_s'], disk['repeats'], disk['warmups']),
+            slow = read_json(out / f'lmstudio-2xlarge-{script.label(disk)}.json')['parameters']
+            self.assertEqual((slow['placement']['launch']['gpu_offload'], slow['placement']['load_timeout_s'], slow['repeats'], slow['warmups']),
                              (0.15, 7200, 1, 0))
-            jobs = {group: compile_campaign(out / f'campaign-{group}.json', ROOT)['jobs'] for group in ('in-vram', 'xlarge', '2xlarge')}
-            self.assertEqual({group: len(found) for group, found in jobs.items()}, {'in-vram': 45, 'xlarge': 15, '2xlarge': 10})
+            jobs = {group: compile_campaign(out / f'campaign-{group}.json', ROOT)['jobs'] for group in script.GROUPS}
+            self.assertEqual({group: len(found) for group, found in jobs.items()},
+                             {group: harnesses * sum(model['tier'] in tiers for model in models) for group, tiers in script.GROUPS.items()})
             self.assertTrue(all(job['status'] == 'planned' and job['hardware']['os_id'] == 'windows-11-wsl2-ubuntu-26.04'
                                 for found in jobs.values() for job in found))
 
@@ -1343,13 +1353,18 @@ class ExampleTests(unittest.TestCase):
                 for score in entry['scores']:
                     self.assertIn(score['source'], evidence['sources'])
                     self.assertTrue(score['row'] and score['values'])
+                for page in entry.get('pages', []):      # a figure a person read on a page that has no data file
+                    self.assertTrue(page['name'] and page['values'] and page['url'].startswith('https://'))
+                    self.assertRegex(page['read_on'], r'^\d{4}-\d{2}-\d{2}$')
+                    self.assertRegex(page['sha256'], r'^[0-9a-f]{64}$')
                 for claim in entry.get('unverified', []):
                     self.assertTrue(claim['claim'] and claim['seen'] and claim['url'].startswith('https://'))
-                self.assertTrue(entry['scores'] or entry.get('unverified'))
+                self.assertTrue(entry['scores'] or entry.get('pages') or entry.get('unverified'))
         for model in matrix['models']:      # a primary model rests on a score of its own that was read at its source
             if model.get('primary'):
                 with self.subTest(primary=model['id']):
-                    self.assertTrue([score for score in evidence['models'][model['id']]['scores'] if 'sibling' not in score])
+                    entry = evidence['models'][model['id']]
+                    self.assertTrue([score for score in entry['scores'] if 'sibling' not in score] or entry.get('pages'))
 
 
 class DocumentTests(unittest.TestCase):

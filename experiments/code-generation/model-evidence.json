@@ -1,10 +1,11 @@
 {
   "schema_version": 1,
   "checked_on": "2026-12-09",
-  "rule": "The models of matrix.json were chosen on 2026-12-09 by published scores of coding ability, independent ones first. A score read at its source decides the primary model of a tier: the Coding score of LiveBench where a release has a model that fits the tier, then BigCodeBench and the Aider leaderboards. A claim seen only in web search results is recorded under `unverified` and decides no primary model. Vendor figures are not used. Every score is that of the published model at the precision its evaluator ran, never of the quantized file a case names, and scores of different sources or releases cannot be ranked together.",
+  "rule": "The models of matrix.json were chosen on 2026-12-09 by published scores of coding ability, independent ones first. A score read at its source decides the primary model of a tier: the Coding score of LiveBench where a release has a model that fits the tier, then BigCodeBench and the Aider leaderboards. A claim seen only in web search results is recorded under `unverified` and decides no primary model. Vendor figures are not used. Every score is that of the published model at the precision its evaluator ran, never of the quantized file a case names, and scores of different sources or releases cannot be ranked together. The list is provisional until the lookup was repeated with access to the leaderboard sites and Hugging Face. scripts/code_generation_evidence.py fetches the sources and recomputes every score below; a figure that a person read on a page without a data file is recorded under `pages` of its model.",
   "sources": {
-    "livebench-2.0-2026-11-06": {
+    "livebench-2.0": {
       "name": "LiveBench 2.0, release 2026-11-06",
+      "release": "20261106",
       "measure": "Coding suite score, 0 to 100; coding_rank is the place by that score",
       "rows": 46,
       "url": "https://livebench.ai/data/20261106/table.csv",
@@ -17,7 +18,8 @@
       "rows": 127,
       "url": "https://raw.githubusercontent.com/LiveBench/livebench.github.io/main/public/table_2026_01_08.csv",
       "sha256": "d5a01d74d58d99063eb4ba2901882965e10a3ec344156f6620b4c86b16a926e5",
-      "read": "File fetched on 2026-12-09, with categories_2026_01_08.json beside it."
+      "read": "File fetched on 2026-12-09, with categories_2026_01_08.json beside it.",
+      "categories_sha256": "dad300ad18655b69db720e1b88fc5a5eac06c5b2f0e52c2bf50f10ff057674f3"
     },
     "livebench-2025-04-25": {
       "name": "LiveBench, release table 2025-04-25",
@@ -25,7 +27,8 @@
       "rows": 57,
       "url": "https://raw.githubusercontent.com/LiveBench/livebench.github.io/main/public/table_2025_04_25.csv",
       "sha256": "251eb7461da69232733b80d1e63f00a9db5b921d90c966d139ce0e2851c762d9",
-      "read": "File fetched on 2026-12-09; the same bytes as the table that catalog/livebench-evidence.json records."
+      "read": "File fetched on 2026-12-09; the same bytes as the table that catalog/livebench-evidence.json records.",
+      "categories_sha256": "742ed9e6946db311c91361781d71d3f6c3587b5ade5daf7373eb32a39d21f5fb"
     },
     "livebench-2024-11-25": {
       "name": "LiveBench, release table 2024-11-25",
@@ -33,7 +36,8 @@
       "rows": 65,
       "url": "https://raw.githubusercontent.com/LiveBench/livebench.github.io/main/public/table_2024_11_25.csv",
       "sha256": "17ca6b3d122921d24b591d0da52566c5552ed4f4001ae9d83a11b2712325aae4",
-      "read": "File fetched on 2026-12-09."
+      "read": "File fetched on 2026-12-09.",
+      "categories_sha256": "31382962c060909421a3f2d8fe9f2194daadc252f654647daa8f684efbbe674b"
     },
     "bigcodebench": {
       "name": "BigCodeBench leaderboard",
@@ -179,7 +183,7 @@
     "qwen38-27b": {
       "scores": [
         {
-          "source": "livebench-2.0-2026-11-06",
+          "source": "livebench-2.0",
           "row": "qwen3.8-27b",
           "values": {
             "coding": 69.3,
@@ -202,7 +206,7 @@
     "inkling2-mini-26b": {
       "scores": [
         {
-          "source": "livebench-2.0-2026-11-06",
+          "source": "livebench-2.0",
           "row": "inkling-2-mini",
           "values": {
             "coding": 59.0,
@@ -256,7 +260,8 @@
         },
         {
           "source": "aider-polyglot",
-          "row": "Qwen2.5-Coder-32B-Instruct, whole edit format",
+          "row": "Qwen2.5-Coder-32B-Instruct",
+          "edit_format": "whole",
           "values": {
             "pass_rate_2": 16.4,
             "percent_cases_well_formed": 99.6
@@ -296,7 +301,7 @@
     "qwen4-35b-moe": {
       "scores": [
         {
-          "source": "livebench-2.0-2026-11-06",
+          "source": "livebench-2.0",
           "row": "qwen4-35b-a3b",
           "values": {
             "coding": 77.8,

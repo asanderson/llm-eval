@@ -2,6 +2,8 @@
 
 Review of 2026-12-09 for the [code generation experiment](../../experiments/code-generation/README.md). It replaces the list of 2026-12-07, which named models built for code without reading a benchmark. The owner set the rule of this review: choose the most appropriate models by published benchmarks, independent ones first, and measure every chosen model on all five harnesses. The result is the [matrix](../../experiments/code-generation/matrix.json) of the experiment, 14 files, and [`model-evidence.json`](../../experiments/code-generation/model-evidence.json), which records every score below with the address and the SHA-256 of the file it was read from.
 
+**The list is provisional.** The session of this review could not reach the leaderboard sites or Hugging Face; the paragraph on what could not be read says which. [Task 10 of the plan](../superpowers/plans/2026-12-07-code-generation.md#task-10-look-up-the-benchmarks-and-settle-the-model-list) repeats the lookup on the measuring machine before anything is downloaded: it reads the newest LiveBench release and the pages this review could not, confirms the list or changes it, and replaces every planning size by the file listing. Its result is recorded here, in a section of its own.
+
 Nothing on this page has been measured in this experiment, and no file has been downloaded for it. A published score describes the model as its evaluator ran it, usually at full precision through an API. It does not describe the quantized file of a case, and scores of different sources or releases cannot be ranked together.
 
 **What the experiment needs.** One prompt asks for one Python function in a fenced block; hidden tests then run the program in a container. A case names one GGUF file, and five harnesses load that same file: llama.cpp, ik_llama.cpp, KoboldCpp, LM Studio and Ollama. The size of the weights decides the tier on the MSI Raider (24 GiB of VRAM, 63.4 GiB of RAM): `small` up to 6 GiB, `medium` up to 12, `large` up to 18.7, `xlarge` above 24 and up to 74 (68 under WSL2), `2xlarge` above that. A file between 18.7 and 24 GiB has no tier. A reply may use 4,096 output tokens in a context of 8,192 (1,024 and 4,096 in `2xlarge`), and a model that reasons spends that cap first.
@@ -14,7 +16,7 @@ Nothing on this page has been measured in this experiment, and no file has been 
 - **LiveCodeBench** (28 models, 1,055 problems up to 2025-04), from its public repository: no row for a model of this list. Its three open-weight rows of a size that a tier could hold are dense 32B reasoning models (see [Left out](#left-out)).
 - **This repository:** the catalog, the artifact pins, the hardware-fit candidate file with its capacity projection, the published runs, and the [candidate reviews of 2026-12-08](../MODEL_CANDIDATES.md#content-experiments), for sizes in bytes and for what each harness loaded.
 
-**What could not be read.** livebench.ai, Hugging Face, the Ollama registry, Artificial Analysis and SWE-rebench could not be reached from the review session. So no file listing was read: a size in bytes is one that this repository records, and every other size is a planning figure from a web search result. SWE-rebench, Artificial Analysis and Vals AI appear only as claims that search results quoted. Those are marked unverified and decide no primary model.
+**What could not be read.** livebench.ai, Hugging Face, the Ollama registry, Artificial Analysis and SWE-rebench could not be reached from the review session. So no file listing was read: a size in bytes is one that this repository records, and every other size is a planning figure from a web search result. SWE-rebench, Artificial Analysis and Vals AI appear only as claims that search results quoted. Those are marked unverified and decide no primary model. No release notes of the pinned harnesses were read either, so rule 7 below is not applied yet.
 
 **Rules.**
 
@@ -24,6 +26,7 @@ Nothing on this page has been measured in this experiment, and no file has been 
 4. The other files of a tier are the next by that evidence, with another developer or another kind of model where the evidence allows it. Two pairs isolate one difference each: Qwen3.8-27B at 4 bits in VRAM and at 8 bits offloaded, and Phi-4 with and without its reasoning post-training.
 5. The file is the 4-bit one, or the publisher's native precision, where that fits the tier with room for the cache; otherwise the largest 4-bit variant that the [capacity projection of hardware fit](../results/hardware-fit/campaign-20261123T060120Z-252fece8-fit-hardware-fit-1/README.md) lets fit. In `2xlarge` it is the smallest file above the 87.4 GiB of VRAM and RAM that the machine has.
 6. No model sets Ollama's reasoning switch. Every harness then runs the model's own default, as the published scores did. Until this review the generated Ollama cases switched reasoning off, which no other harness did.
+7. A file that fewer than three of the five harnesses can load at the pinned versions is replaced by the next model. A file that some of them cannot load stays, and the refusal is a recorded result.
 
 ## To measure
 
@@ -74,3 +77,19 @@ Sizes without bytes are planning figures: read the file names, sizes and the new
 3. **The small tier.** No source that could be read has a coding score for a small model released after early 2025. If Artificial Analysis or another independent source can be read, the second row of the tier is the one to review first.
 4. **Models outside the catalog.** Qwen2.5-Coder (three sizes), Qwen3.5-9B, Phi-4, Qwen3-Coder-30B-A3B, MiniMax-M2.5 and Devstral 2 123B have an origin entry and no entry in [`catalog/models.json`](../../catalog/models.json). The nightly pin check therefore does not follow their repositories.
 5. **MiniMax-M2.5 facts.** Its parameter count, its file layout and its size come from search results that quote Unsloth's guide. Its licence, its base lineage and whether Ollama, LM Studio and KoboldCpp load it at the pinned versions were not read.
+
+## Repeating the lookup
+
+[`scripts/code_generation_evidence.py`](../../scripts/code_generation_evidence.py) does the mechanical part, and [Task 10 of the plan](../superpowers/plans/2026-12-07-code-generation.md#task-10-look-up-the-benchmarks-and-settle-the-model-list) says what to decide between its commands:
+
+```bash
+python scripts/model_discovery.py --json DIR/livebench-2.0.json
+python scripts/code_generation_evidence.py fetch --out DIR
+python scripts/code_generation_evidence.py check --dir DIR
+python scripts/code_generation_evidence.py rank --dir DIR
+python scripts/code_generation_evidence.py files --out DIR/files.json
+```
+
+The first command reads the newest LiveBench release from livebench.ai. `fetch` downloads the eleven LiveBench release tables, BigCodeBench, the three files of Aider and LiveCodeBench from their public repositories. `check` recomputes every score of `model-evidence.json` from those files and compares the SHA-256 of each source with the recorded one; with `--write` it updates the file. `rank` prints each leaderboard by its coding score. `files` reads from Hugging Face, for every file of the matrix, the newest commit, the file names with their bytes and SHA-256, and the tier of the weights on each OS profile.
+
+On 2026-12-09, `fetch` downloaded 27 files, and `check` found all 25 recorded scores of the 13 models in agreement with them and with the nightly discovery report of that day. The first and the last command need hosts that this review's session could not reach.
