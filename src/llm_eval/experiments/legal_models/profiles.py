@@ -247,7 +247,7 @@ def adapter_config(profile, sampling='engine', temperature=0) -> dict:
               'served_model': profile['model'], 'timeout_s': profile['timeout_s'], 'connect_timeout_s': profile.get('connect_timeout_s', 10),
               'context_tokens': profile['context_tokens'], 'request_usage': True, 'refuse_tool_calls': True,
               'request_options': reasoning_options(profile['protocol'], profile.get('reasoning', 'default'))}
-    fields_ = adapters.sampling_fields(sampling, profile.get('platform'), temperature)
+    fields_ = adapters.sampling_fields(sampling, profile['platform'], temperature, config['request_options'])
     return {**config, 'sampling': fields_} if fields_ else config
 
 

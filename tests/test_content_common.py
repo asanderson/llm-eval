@@ -165,9 +165,16 @@ class ContentExecutionTests(unittest.TestCase):
         self.case.update(warmups=0, repeats=1, sampling='greedy')
         validate_settings(self.case, 'evaluate')
         elsewhere = dict(self.case, identity={'harness': 'vllm', 'model': 'test-model-q8'}, config=dict(self.case['config'], platform='vllm'))
+        # A penalty in request_options is refused when the job is planned, not at its first request.
+        lmstudio = dict(self.case, identity={'harness': 'lmstudio', 'model': 'test-model-q8'},
+                        config=dict(self.case['config'], platform='lmstudio', protocol='openai', request_options={'repeat_penalty': 1.0}))
+        fixture = {'identity': {'harness': 'fixture', 'model': 'original-fixture'}, 'suite': str(self.suite), 'synthetic': True,
+                   'sampling': 'greedy', 'temperature': 0.5}
         for name, case, message in (('hot', dict(self.case, temperature=0.5), 'temperature 0'),
                                     ('nucleus', dict(self.case, sampling='nucleus'), 'sampling must be'),
-                                    ('elsewhere', elsewhere, 'platforms')):
+                                    ('elsewhere', elsewhere, 'platforms'),
+                                    ('penalty-twice', lmstudio, 'request_options may not set repeat_penalty'),
+                                    ('fixture-hot', fixture, 'temperature 0')):
             with self.subTest(name), self.assertRaisesRegex(ValueError, message):
                 validate_settings(case, 'evaluate')
         sent, identities = [], []

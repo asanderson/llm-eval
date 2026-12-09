@@ -51,7 +51,7 @@ def result_inputs(bundle, job_id=None, artifact_dir=None):
     config = params.get('config', {})
     result['settings'] = {k: config[k] for k in RUN_SETTINGS if k in config}
     result['settings'].update({k: params[k] for k in ('warmups', 'repeats', 'max_output_tokens', 'seed',
-                              'temperature', 'telemetry_interval_s', 'timeout_s') if k in params})
+                              'temperature', 'sampling', 'telemetry_interval_s', 'timeout_s') if k in params})
     if result['experiment'] == 'transcription':
         adapter = params.get('adapter') or {}
         result['settings']['adapter'] = {k: adapter[k] for k in ('kind', 'model_id', 'model_revision',

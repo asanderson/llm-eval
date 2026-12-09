@@ -19,24 +19,34 @@ MAX_LINE_BYTES = 1024 * 1024
 # penalty is the only default that can. The defaults differ: LM Studio 0.4.30+2 applies a repeat penalty of 1.1 (its
 # global default), Ollama 0.40.21 and KoboldCpp 1.126.1 none. Ollama takes the fields inside `options`. KoboldCpp applies
 # the largest of `rep_pen`, `repeat_penalty` and `repetition_penalty` (each 1.0 when absent) and reads `frequency_penalty`
-# only in place of an absent `presence_penalty`.
+# only in place of an absent `presence_penalty`, so it gets every alias: a penalty set elsewhere then collides.
 SAMPLING_MODES = ("engine", "greedy")
 GREEDY_PENALTIES = {
     "ollama": {"repeat_penalty": 1.0, "presence_penalty": 0.0, "frequency_penalty": 0.0},
     "lmstudio": {"repeat_penalty": 1.0, "presence_penalty": 0.0, "frequency_penalty": 0.0},
-    "koboldcpp": {"rep_pen": 1.0, "presence_penalty": 0.0},
+    "koboldcpp": {"rep_pen": 1.0, "repeat_penalty": 1.0, "repetition_penalty": 1.0, "presence_penalty": 0.0,
+                  "frequency_penalty": 0.0},
 }
+# Every penalty name these servers read: with `greedy`, `request_options` may set none of them.
+PENALTY_FIELDS = frozenset(name for penalties in GREEDY_PENALTIES.values() for name in penalties)
 
 
-def sampling_fields(mode, platform, temperature) -> dict:
+def sampling_fields(mode, platform, temperature, request_options=None) -> dict:
     """The request fields of sampling `mode` on `platform` (`SAMPLING_MODES`): none for `engine`; for `greedy`, the
-    platform's neutral penalties (`GREEDY_PENALTIES`), which a temperature other than 0 or another platform refuses."""
+    platform's neutral penalties (`GREEDY_PENALTIES`), which a temperature other than 0, another platform, or
+    `request_options` that set any penalty (`PENALTY_FIELDS`) refuse. `platform` None checks the mode and temperature only
+    (a fixture case, which sends nothing)."""
     if mode not in SAMPLING_MODES:
         raise ValueError("sampling must be one of: " + ", ".join(SAMPLING_MODES))
     if mode == "engine":
         return {}
     if type(temperature) not in (int, float) or temperature != 0:
         raise ValueError("sampling greedy needs temperature 0")
+    if PENALTY_FIELDS & set(request_options or {}):
+        raise ValueError("sampling greedy sets the penalties: request_options may not set "
+                         + ", ".join(sorted(PENALTY_FIELDS & set(request_options))))
+    if platform is None:
+        return {}
     if platform not in GREEDY_PENALTIES:
         raise ValueError("sampling greedy is defined for the platforms: " + ", ".join(sorted(GREEDY_PENALTIES)))
     return dict(GREEDY_PENALTIES[platform])
@@ -194,6 +204,8 @@ class HTTPAdapter:
         if any(k in extra for k in ("model", "messages", "stream", "max_tokens", "options")):
             raise ValueError("request_options cannot override benchmark-controlled fields")
         sampling = c.get("sampling", {})      # `sampling_fields`: inside Ollama's options, else beside the other fields
+        if sampling and PENALTY_FIELDS & set(extra):
+            raise ValueError("sampling cannot override benchmark-controlled fields or request_options: a penalty is set twice")
         if self.protocol == "ollama":
             options = {"num_predict": max_tokens, "num_ctx": c["context_tokens"], "seed": seed, "temperature": temperature}
             if set(sampling) & set(options):

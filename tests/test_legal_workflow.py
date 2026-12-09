@@ -2250,16 +2250,45 @@ class WorkflowCampaignTests(CampaignBase):
             self.assertEqual({k: body[k] for k in ('repeat_penalty', 'presence_penalty', 'frequency_penalty', 'temperature')},
                              {'repeat_penalty': 1.0, 'presence_penalty': 0.0, 'frequency_penalty': 0.0, 'temperature': 0})
         self.assertEqual(read_json(attempt / 'metadata.json')['generation']['sampling'], 'greedy')
-        # `engine`, the default, adds no field and no setting: earlier runs keep their generation settings and cohorts.
+        # `engine`, the default or written out, adds no field and no setting: earlier runs keep their settings and cohorts.
         engine = self.source(arms=('no-context',), name='engine')
-        self.assertNotIn('sampling', read_json(engine / 'metadata.json')['generation'])
+        default = read_json(engine / 'metadata.json')['generation']
+        self.assertNotIn('sampling', default)
         self.assertFalse({'repeat_penalty', 'presence_penalty', 'frequency_penalty'} & set(self.fake.requests[0]['body']))
-        base = {'suite': 'suite/suite.lock.json', 'arms': ['no-context'], 'roles': {'generator': generator(platform='lmstudio')}}
-        for name, change, message in (('hot', {'sampling': 'greedy', 'temperature': 0.5}, 'temperature 0'),
-                                      ('elsewhere', {'sampling': 'greedy', 'roles': {'generator': generator()}}, 'platforms'),
-                                      ('nucleus', {'sampling': 'nucleus'}, 'sampling must be')):
+        explicit = self.source(arms=('no-context',), name='explicit-engine', sampling='engine')
+        self.assertEqual(read_json(explicit / 'metadata.json')['generation'], default)
+        lmstudio = generator(platform='lmstudio')
+        base = {'suite': 'suite/suite.lock.json', 'arms': ['no-context'], 'roles': {'generator': lmstudio}}
+        for name, mode, change, message in (
+                ('hot', 'generation', {'sampling': 'greedy', 'temperature': 0.5}, 'temperature 0'),
+                ('elsewhere', 'generation', {'sampling': 'greedy', 'roles': {'generator': generator()}}, 'platforms'),
+                ('analyst-elsewhere', 'workflow', {'sampling': 'greedy', 'roles': {'generator': lmstudio, 'analyst': generator(role='analyst')}},
+                 'platforms'),
+                ('nucleus', 'generation', {'sampling': 'nucleus'}, 'sampling must be')):
             with self.subTest(name), self.assertRaisesRegex(ValueError, message):
-                self.plan(name, 'generation', {**base, **change})
+                self.plan(name, mode, {**base, **change})
+
+    def test_greedy_sampling_goes_inside_ollama_options_and_to_the_analyst(self):
+        neutral = {'repeat_penalty': 1.0, 'presence_penalty': 0.0, 'frequency_penalty': 0.0}
+        with FakeGenerator(respond=self.respond) as fake:
+            parameters = {'suite': 'suite/suite.lock.json', 'arms': ['no-context'], 'sampling': 'greedy',
+                          'roles': {'generator': generator(fake.endpoint, platform='ollama', protocol='ollama')}}
+            _, state, code = self.run_local(self.plan('greedy-ollama', 'generation', parameters), 'greedy-ollama')
+            bodies = [r['body'] for r in fake.requests]
+        self.assertEqual((code, state['status'], len(bodies)), (0, 'succeeded', 3))
+        for body in bodies:      # Ollama reads sampling options inside `options` only: at the top level they would be ignored
+            self.assertEqual({k: body['options'][k] for k in neutral}, neutral)
+            self.assertFalse(set(neutral) & set(body))
+        with FakeGenerator(respond=self.respond) as fake:
+            roles = {'generator': generator(fake.endpoint, platform='lmstudio'), 'analyst': generator(fake.endpoint, role='analyst', platform='lmstudio')}
+            parameters = {'suite': 'suite/suite.lock.json', 'arms': ['no-context'], 'sampling': 'greedy', 'roles': roles}
+            _, state, code = self.run_local(self.plan('greedy-workflow', 'workflow', parameters), 'greedy-workflow')
+            bodies = [r['body'] for r in fake.requests]
+        self.assertEqual((code, state['status']), (0, 'succeeded'))
+        analysed = [b for b in bodies if 'analysis v1' in b['messages'][0]['content']]
+        self.assertEqual((len(analysed), len(bodies) > len(analysed)), (3, True))
+        for body in bodies:
+            self.assertEqual({k: body[k] for k in neutral}, neutral)
 
     def test_generation_campaign_runs_against_a_fake_endpoint_and_stays_local(self):
         attempt = self.source()

@@ -96,16 +96,23 @@ class ProtocolTests(unittest.TestCase):
                 sent = body["options"] if protocol == "ollama" else body
                 self.assertEqual({k: sent[k] for k in adapters.GREEDY_PENALTIES[platform]}, adapters.GREEDY_PENALTIES[platform])
                 self.assertEqual((sent["seed"], sent["temperature"]), (1, 0))
-        self.assertEqual(adapters.GREEDY_PENALTIES["lmstudio"]["repeat_penalty"], 1.0)
-        self.assertEqual(adapters.GREEDY_PENALTIES["koboldcpp"], {"rep_pen": 1.0, "presence_penalty": 0.0})
-        for mode, platform, temperature, message in (("greedy", "lmstudio", 0.5, "temperature 0"), ("greedy", "vllm", 0, "platforms"),
-                                                     ("nucleus", "lmstudio", 0, "sampling must be")):
+        neutral = {"repeat_penalty": 1.0, "presence_penalty": 0.0, "frequency_penalty": 0.0}
+        self.assertEqual(adapters.GREEDY_PENALTIES["ollama"], neutral)
+        self.assertEqual(adapters.GREEDY_PENALTIES["lmstudio"], neutral)
+        # KoboldCpp applies the largest of its three repeat-penalty names: every one is sent, so none can be set elsewhere.
+        self.assertEqual(adapters.GREEDY_PENALTIES["koboldcpp"], {**neutral, "rep_pen": 1.0, "repetition_penalty": 1.0})
+        self.assertEqual(adapters.sampling_fields("greedy", None, 0), {})      # a fixture: mode and temperature only
+        for mode, platform, temperature, extra, message in (
+                ("greedy", "lmstudio", 0.5, None, "temperature 0"), ("greedy", None, 0.5, None, "temperature 0"),
+                ("greedy", "vllm", 0, None, "platforms"), ("nucleus", "lmstudio", 0, None, "sampling must be"),
+                ("greedy", "koboldcpp", 0, {"repetition_penalty": 1.1}, "request_options may not set repetition_penalty")):
             with self.subTest(mode=mode, platform=platform, temperature=temperature), self.assertRaisesRegex(ValueError, message):
-                adapters.sampling_fields(mode, platform, temperature)
+                adapters.sampling_fields(mode, platform, temperature, extra)
 
     def test_sampling_fields_never_override_controlled_fields_or_request_options(self):
         for protocol, sampling, extra in (("ollama", {"seed": 2}, {}), ("openai", {"max_tokens": 9}, {}),
-                                          ("openai", {"repeat_penalty": 1.0}, {"repeat_penalty": 1.3})):
+                                          ("openai", {"repeat_penalty": 1.0}, {"repeat_penalty": 1.3}),
+                                          ("openai", {"rep_pen": 1.0}, {"repetition_penalty": 1.3})):
             with self.subTest(protocol=protocol, sampling=sampling), self.assertRaisesRegex(ValueError, "sampling cannot override"):
                 HTTPAdapter(dict(self.config, protocol=protocol, sampling=sampling, request_options=extra)).generate(
                     [{"role": "user", "content": "test"}], 16, 1, 0)

@@ -58,6 +58,8 @@ def validate_settings(case, mode, *, allowed_fields=(), required_fields=()):
     sampling = case.get('sampling', 'engine')
     if sampling not in SAMPLING_MODES:
         raise ValueError('sampling must be one of: ' + ', '.join(SAMPLING_MODES))
+    if case.get('synthetic', False):      # a fixture sends nothing, but the mode's temperature rule still holds
+        sampling_fields(sampling, None, case.get('temperature', 0))
     config = case.get('config')
     if config is None:
         if not case.get('synthetic', False):
@@ -70,8 +72,6 @@ def validate_settings(case, mode, *, allowed_fields=(), required_fields=()):
             raise ValueError('config.' + key + ' must be a nonempty string')
     if config['protocol'] not in {'ollama', 'openai'}:
         raise ValueError('protocol must be ollama or openai')
-    if not case.get('synthetic', False):      # a platform without the mode's fields, or a temperature above 0, is refused
-        sampling_fields(sampling, config['platform'], case.get('temperature', 0))
     endpoint_parts(config['endpoint'])
     if not case.get('synthetic', False) and case['identity']['harness'] != config['platform']:
         raise ValueError('identity.harness must match config.platform')
@@ -101,6 +101,8 @@ def validate_settings(case, mode, *, allowed_fields=(), required_fields=()):
         json.dumps(extra, allow_nan=False)
     except (TypeError, ValueError) as exc:
         raise ValueError('request_options must contain finite JSON values') from exc
+    if not case.get('synthetic', False):      # another platform, a temperature above 0 or a penalty in request_options is refused
+        sampling_fields(sampling, config['platform'], case.get('temperature', 0), extra)
 
 
 def execute_tasks(job, output, root, tasks, *, benchmark, messages, score, fixture_response):

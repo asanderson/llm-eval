@@ -1036,7 +1036,10 @@ class RoutingTests(RoutedCase):
             (fallback,) = self.plan('cal-fallback', 'generation', {'suite': str(PACKETS), 'arms': ['lexical-eligible'], 'roles': {'generator': gen}})['jobs']
             (other,) = self.plan('cal-other', 'generation', {'suite': str(PACKETS), 'arms': ['lexical-eligible'],
                                                             'roles': {'generator': {**gen, 'model_revision': 'r2'}}})['jobs']
-            routed, fallback, other = (self.run_job(j, n) for j, n in ((routed, 'cal-routed'), (fallback, 'cal-fallback'), (other, 'cal-other')))
+            (seeded,) = self.plan('cal-seeded', 'generation', {'suite': str(PACKETS), 'arms': ['lexical-eligible'], 'seed': 2,
+                                                              'roles': {'generator': gen}})['jobs']
+            routed, fallback, other, seeded = (self.run_job(j, n) for j, n in ((routed, 'cal-routed'), (fallback, 'cal-fallback'),
+                                                                                (other, 'cal-other'), (seeded, 'cal-seeded')))
         calibration_rows = r.calibration_rows(routed, fallback, 'lexical-eligible')
         self.assertEqual([x['task_id'] for x in calibration_rows], ['p1-quay-a', 'p1-quay-b', 'p2-kiln-a', 'p2-kiln-b'])
         self.assertEqual({x['confidence'] for x in calibration_rows}, {0.8})
@@ -1047,6 +1050,8 @@ class RoutingTests(RoutedCase):
             r.calibration_rows(routed, fallback, 'no-context')
         with self.assertRaisesRegex(ValueError, 'Calibration attempts are not comparable'):
             r.calibration_rows(routed, other, 'lexical-eligible')
+        with self.assertRaisesRegex(ValueError, 'Calibration attempts are not comparable'):      # same generator, other settings
+            r.calibration_rows(routed, seeded, 'lexical-eligible')
         with patch('sys.stdout', io.StringIO()):
             self.assertEqual(r.main(['calibrate', '--suite', str(PACKETS), '--routed-attempt', str(routed), '--fallback-attempt', str(fallback),
                                      '--fallback-arm', 'lexical-eligible', '--thresholds', '0.5,0.9', '--output', str(self.path / 'cli.json')]), 0)
@@ -2055,6 +2060,11 @@ class ReplayFixTests(ReplayCase):
         with patch('sys.stdout', io.StringIO()), patch('sys.stderr', io.StringIO()) as stderr:
             self.assertEqual(routing().main(base + ['--attempt', str(smoke_attempt()), '--attempt', str(revised)]), 2)
         self.assertIn('Replay attempts do not share one fixed generator', stderr.getvalue())
+        # The same generator with other generation settings (here a seed) would credit their effect to the arms.
+        seeded = generation_attempt_with(second, 'seed-2', SMOKE, ('lexical-eligible',), parameters={'seed': 2})
+        with patch('sys.stdout', io.StringIO()), patch('sys.stderr', io.StringIO()) as stderr:
+            self.assertEqual(routing().main(base + ['--attempt', str(smoke_attempt()), '--attempt', str(seeded)]), 2)
+        self.assertIn('Replay attempts do not share one set of generation settings', stderr.getvalue())
         write_json(self.path / 'candidates.json', {'no-context': {**CANDIDATE, 'model_revision': 'r9'}, 'lexical-eligible': CANDIDATE})
         with patch('sys.stdout', io.StringIO()), patch('sys.stderr', io.StringIO()) as stderr:
             self.assertEqual(routing().main(base + ['--attempt', str(smoke_attempt())]), 2)
@@ -2260,8 +2270,9 @@ class ReReviewTests(TempCase):
         self.assertNotEqual(profiles.bound_digest(role), profiles.profile_digest(role))
 
 
-def generation_attempt_with(directory, name, lock, arms, **changes):
-    """`generation_attempt` with a changed generator role (another model revision, for example)."""
+def generation_attempt_with(directory, name, lock, arms, parameters=None, **changes):
+    """`generation_attempt` with a changed generator role (another model revision, for example) and extra job
+    `parameters` (another seed, for example)."""
     suite = contracts.load_suite(lock)
 
     def respond(body):
@@ -2269,7 +2280,8 @@ def generation_attempt_with(directory, name, lock, arms, **changes):
         matter = next(m for m in suite['matters']['matters'] if 'MATTER ' + m['matter_id'] + '\n' in content)
         return json.dumps(fixture.draft(matter, suite['corpus']))
     with FakeGenerator(respond=respond) as fake, NO_GPU:
-        job = job_for(lock, {'arms': list(arms), 'roles': {'generator': generator(fake.endpoint, **changes)}}, job_id='legal-' + name)
+        job = job_for(lock, {'arms': list(arms), 'roles': {'generator': generator(fake.endpoint, **changes)}, **(parameters or {})},
+                      job_id='legal-' + name)
         out = Path(directory) / name
         out.mkdir(parents=True)
         atomic_json(out / 'job.json', job)
