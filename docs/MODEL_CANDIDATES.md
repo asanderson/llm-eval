@@ -142,6 +142,17 @@ Review of 2026-12-07 for the [code generation experiment](../experiments/code-ge
 
 Left out, with the reason: models whose Q4_K_M file falls between 18.7 and 24 GiB, which is no tier (Nemotron 3 Nano 30B, Qwen3.5-35B-A3B, Seed-OSS-36B); Codestral 22B and Qwen2.5-Coder-3B for their non-production and research licences; Kimi-Dev-72B at Q8_0 (72.08 GiB), Devstral 2 123B at Q4_K_M (69.76 GiB) and Qwen3.5-122B-A10B at Q4_K_M (72.29 GiB), whose tier changes between a native OS and WSL2; gpt-oss-120b for 2xlarge, because no build of it exceeds 66 GiB; and everything in [Too large for the Raider](#too-large-for-the-raider).
 
+## Content experiments
+
+Reviews of 2026-12-08, the first for the four content experiments. Until then "every relevant model" was undefined for them: their runs used the models that were installed. Each review has its own page, which lists every model found with the decision and the reason. An independent check of each review confirmed most of its claims; its corrections are applied, and claims it could not confirm are marked unverified. Nothing in the "to measure" tables has been measured for these experiments, and every download needs approval. Many models appear in several experiments, so the download totals below overlap.
+
+- [Categorization](candidates/categorization.md): 5 models measured (all US models) and 40 to measure (20 US models, 18 not and 2 of unclear origin). The 128-token output cap is the main risk for models that reason. 29 entries are not relevant (too large, no engine at the pinned versions, an output other than the chat JSON object, or another task) and 2 are deferred until weights are published. The files to measure come to about 990 GB.
+- [Summarization](candidates/summarization.md): 5 models measured (all US models) and 35 to measure (18 US models, 4 of unclear origin and 13 others). 24 entries are not relevant and 2 are deferred (GLM-5.4 has no published weights; Qwen3.8-Flash-Next needs a load probe). The files to measure come to about 1,015 GB.
+- [Visual analysis](candidates/visual-analysis.md): 5 models measured and 67 to measure (25 US models, 38 not and 4 of unclear or mixed origin). 18 are not relevant (no image input or projector, no pinned engine for the vision path, an output this experiment does not score, a gated repository, or too large) and GLM-5.4 is deferred. The files to measure come to about 1.4 TB.
+- [Transcription](candidates/transcription.md): 5 models measured (all US models) and 38 to measure (24 US models, 10 not and 4 of unrecorded origin). 11 of these run through an adapter or wrapper that exists; 26 need a new `command` wrapper and one needs NeMo-Speech.cpp. 24 are not relevant. The files to measure come to about 272 GB, 58.7 GB of it for the 11 that need no new code.
+
+Each check also found models the review had missed (13, 14, 5 and 5 entries): they are listed on the pages and still need the same review.
+
 ## Too large for the Raider
 
 | Model | Developer | Parameters | Smallest weights considered |
