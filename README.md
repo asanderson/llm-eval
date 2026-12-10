@@ -8,9 +8,9 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 
 <!-- overview-status:start -->
 
-**Latest published results (2026-12-06 UTC).** The archive contains 413 jobs across 9 experiments in 156 reports. [Latest report](docs/results/visual-analysis/campaign-20261206T214843Z-0827cc34-visualanalysis-visual-analysis-1/README.md)
+**Latest published results (2026-12-10 UTC).** The archive contains 414 jobs across 9 experiments in 157 reports. [Latest report](docs/results/legal-models/campaign-20261210T011432Z-2dc3e66d-score-legal-models-1/README.md)
 
-**Raider coverage** · [Native Windows (319 jobs)](#runs-raider-windows) · [WSL2 (93 jobs)](#runs-raider-wsl) · [Native Ubuntu (1 synthetic fixture)](#runs-raider-ubuntu)
+**Raider coverage** · [Native Windows (320 jobs)](#runs-raider-windows) · [WSL2 (93 jobs)](#runs-raider-wsl) · [Native Ubuntu (1 synthetic fixture)](#runs-raider-ubuntu)
 
 <!-- overview-status:end -->
 
@@ -48,7 +48,7 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 | [Decision models](experiments/decision-models/README.md) | Does routing improve the final answer? | Decision accuracy, then downstream quality in live runs | [1 fixture, 40 runs](docs/results/index/experiment/decision-models.md) |
 | [Embedding models](experiments/embedding-models/README.md) | Does the model retrieve the right passage, and how fast? | nDCG@10, recall and MRR on judged queries | [93 runs](docs/results/index/experiment/embedding-models.md) |
 | [Hardware fit](experiments/hardware-fit/README.md) | How much context fits with usable GPU headroom? | Placement, observed tokens and correct answers | [2 projections, 17 runs](docs/results/index/experiment/hardware-fit.md) |
-| [Legal models](experiments/legal-models/README.md) | Does the memo reach a supported disposition? | Retrieval and human-reviewed matter outcomes | [2 fixtures, 4 measured runs, 2 rescores](docs/results/index/experiment/legal-models.md) |
+| [Legal models](experiments/legal-models/README.md) | Does the memo reach a supported disposition? | Retrieval and human-reviewed matter outcomes | [2 fixtures, 4 measured runs, 3 rescores](docs/results/index/experiment/legal-models.md) |
 | [Model offloading](experiments/model-offloading/README.md) | Which memory split preserves answer quality? | Task checks or pinned benchmark score | [181 runs](docs/results/index/experiment/model-offloading.md) |
 | [Summarization](experiments/summarization/README.md) | Does the summary retain the important facts? | Fact and citation proxies, human factuality review | [18 runs](docs/results/index/experiment/summarization.md) |
 | [Transcription](experiments/transcription/README.md) | How accurately does it transcribe local audio? | Word-error rate (lower is better) | [5 runs](docs/results/index/experiment/transcription.md) |
@@ -72,6 +72,7 @@ Jump to [raider-windows](#runs-raider-windows) · [raider-wsl](#runs-raider-wsl)
 
 | Experiment and hardware | Evidence available | Read the runs |
 |---|---|---|
+| [legal-models · raider-windows](#runs-raider-windows-legal-models) | 1 fixture, 2 measured model runs, 2 rescores | [Evidence and reproduction](docs/results/index/recommended/raider-windows/legal-models.md) |
 | [visual-analysis · raider-windows](#runs-raider-windows-visual-analysis) | 12 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/visual-analysis.md) |
 | [summarization · raider-windows](#runs-raider-windows-summarization) | 18 jobs (6 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/summarization.md) |
 | [categorization · raider-windows](#runs-raider-windows-categorization) | 36 jobs (8 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/categorization.md) |
@@ -84,10 +85,9 @@ Jump to [raider-windows](#runs-raider-windows) · [raider-wsl](#runs-raider-wsl)
 | [decision-models · raider-wsl](#runs-raider-wsl-decision-models) | 22 model runs | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/decision-models.md) |
 | [model-offloading · raider-wsl](#runs-raider-wsl-model-offloading) | 54 model runs (2 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/model-offloading.md) |
 | [legal-models · raider-wsl](#runs-raider-wsl-legal-models) | 1 fixture, 2 measured model runs, 1 rescore | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/legal-models.md) |
-| [legal-models · raider-windows](#runs-raider-windows-legal-models) | 1 fixture, 2 measured model runs, 1 rescore | [Evidence and reproduction](docs/results/index/recommended/raider-windows/legal-models.md) |
 | [decision-models · raider-ubuntu](#runs-raider-ubuntu-decision-models) | 1 fixture | [Evidence and reproduction](docs/results/index/recommended/raider-ubuntu/decision-models.md) |
 
-**Human review is pending** in 6 published legal jobs on fictional matters. See the [review denominators](docs/results/index/recommended/raider-wsl/legal-models.md#legal-evaluation).
+**Human review is pending** in 7 published legal jobs on fictional matters. See the [review denominators](docs/results/index/recommended/raider-windows/legal-models.md#legal-evaluation).
 
 Native Ubuntu on the Raider has fixture coverage only. A measured result there is still open.
 
@@ -95,7 +95,7 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 #### raider-windows
 
-319 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
+320 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
 
 <a id="runs-raider-windows-categorization"></a>
 
@@ -306,11 +306,12 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 ##### legal-models
 
-<details><summary>Show all 4 published jobs</summary>
+<details><summary>Show all 5 published jobs</summary>
 
 | Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Publication / job |
 |---|---|---|---|---|---|---|---|---|
 | fixture | fixture | retrieval · fixture | succeeded | 16 fictional matters | not recorded | 39/56 | not recorded | [2026-11-15T13:37:29.207211+00:00 · retrieval-legal-benchmark-1-a051474dea68](docs/results/legal-benchmark/campaign-20261115T133729Z-ff84f63f-retrieval-legal-benchmark-1/README.md) |
+| llm-eval-gpt-oss-20b | LM Studio | score · score-only | succeeded | 16 fictional matters | not recorded | 2/32 | not recorded | [2026-12-10T01:14:32.317157+00:00 · score-legal-models-1-29d5acead93f](docs/results/legal-models/campaign-20261210T011432Z-2dc3e66d-score-legal-models-1/README.md) |
 | llm-eval-kimi-linear-48b:locked | Ollama | score · score-only | succeeded | 16 fictional matters | not recorded | 0/32 | not recorded | [2026-11-15T14:00:33.662753+00:00 · score-legal-benchmark-1-29d5acead93f](docs/results/legal-benchmark/campaign-20261115T140033Z-ed2177f1-score-legal-benchmark-1/README.md) |
 | llm-eval-kimi-linear-48b:locked | Ollama | generation · measured | succeeded | 16 fictional matters | not recorded | 0/32 | not recorded | [2026-11-15T13:37:29.207211+00:00 · generation-legal-benchmark-1-282ef17525cf](docs/results/legal-benchmark/campaign-20261115T133729Z-ff84f63f-generation-legal-benchmark-1/README.md) |
 | llm-eval-kimi-linear-48b:locked | Ollama | workflow · measured | succeeded | 16 fictional matters | not recorded | 0/32 | not recorded | [2026-11-15T13:37:29.207211+00:00 · workflow-legal-benchmark-1-047c18a9ef19](docs/results/legal-benchmark/campaign-20261115T133729Z-ff84f63f-workflow-legal-benchmark-1/README.md) |
