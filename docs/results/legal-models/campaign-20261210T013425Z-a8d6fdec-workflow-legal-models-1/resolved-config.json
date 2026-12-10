@@ -1,0 +1,65 @@
+{
+  "experiment": {
+    "campaign_id": "lmstudio-r8k",
+    "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+    "experiment_id": "legal-models",
+    "experiment_run_id": "workflow-legal-models-1",
+    "job_ids": [
+      "workflow-legal-models-1-047c18a9ef19"
+    ],
+    "mode": "workflow",
+    "version": 2
+  },
+  "input_hashes": [
+    "0894c7d2f055caa62122ab3a48395074027c93ad22148ac915b894ace0f66cbe",
+    "1a87f5eb15c9c358a61c9d720386139b4daecb76eefcb27493d4f11bbed78db3",
+    "54dc75f6c8c825e38c3b85bf518556defec72471bf7acd05a430ecf62c7a2106",
+    "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae",
+    "d1441a6ed4567f6a3a464a7894c33a40c728786faa555d27eef03136c2386bb7"
+  ],
+  "jobs": [
+    {
+      "case_id": "legal-workflow",
+      "experiment_id": "legal-models",
+      "experiment_version": 2,
+      "hardware": {
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_config_id": "raider-windows",
+      "input_files": [
+        {
+          "sha256": "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae"
+        },
+        {
+          "sha256": "d1441a6ed4567f6a3a464a7894c33a40c728786faa555d27eef03136c2386bb7"
+        },
+        {
+          "sha256": "1a87f5eb15c9c358a61c9d720386139b4daecb76eefcb27493d4f11bbed78db3"
+        },
+        {
+          "sha256": "54dc75f6c8c825e38c3b85bf518556defec72471bf7acd05a430ecf62c7a2106"
+        },
+        {
+          "sha256": "0894c7d2f055caa62122ab3a48395074027c93ad22148ac915b894ace0f66cbe"
+        }
+      ],
+      "job_id": "workflow-legal-models-1-047c18a9ef19",
+      "mode": "workflow",
+      "parameters": {
+        "cohorts": [
+          "55e391e7868466affb541dcb0e761c5e309e8e6ab58f9a62bed86b829fb60200",
+          "c1161c6600d1c35d441727a3859ffa8f561e99563d3b7d28498f0265057d68fc",
+          "d1cb5e2fd56c3d2e9f7602868e567f1d1720f1207be46c8e0830af5b03d0ea25"
+        ],
+        "data_class": "public-synthetic",
+        "execution_kind": "model-run",
+        "identity": {
+          "harness": "lmstudio",
+          "model": "llm-eval-inkling2-mini-26b"
+        },
+        "synthetic": false
+      }
+    }
+  ]
+}
