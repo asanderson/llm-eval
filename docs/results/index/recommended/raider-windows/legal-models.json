@@ -4,6 +4,27 @@
     {
       "artifact_sha256": [],
       "candidate_comparison_sha256": null,
+      "case": "legal-generation",
+      "code_revision": "98922eb21afae2ecfe3938ffa3258590030d3e48",
+      "cohort_digests": [
+        "6a44f4b1c12734281d9ccebd03ba2c736af18695e0092a426d652e947cab24e5",
+        "92cdfc4086a24a37bde2b60edf5a6aa86ebe7f665d2bac3a20c155b78bebe419",
+        "9309bd62995c277aa708b7b96a129e0e1926e326af9a7bcd7dbae45e7ce5e62c"
+      ],
+      "config_sha256": null,
+      "job_id": "generation-legal-models-1-282ef17525cf",
+      "model": "llm-eval-inkling2-mini-26b",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "legal-models/campaign-20261207T142101Z-aacfc33c-generation-legal-models-1/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {}
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
       "case": "legal-score",
       "code_revision": "e69e23c502609a24da6b89744c32be3ea65f5fbd",
       "cohort_digests": [
