@@ -1,0 +1,43 @@
+{
+  "campaign_id": "ollama",
+  "canonical_bytes": 1,
+  "code_revision": "98922eb21afae2ecfe3938ffa3258590030d3e48",
+  "cohorts": 3,
+  "coverage": [
+    {
+      "attempts": 1,
+      "job_id": "score-legal-models-1-29d5acead93f",
+      "reason": null,
+      "status": "succeeded"
+    }
+  ],
+  "created_utc": "2026-12-08T01:58:59.317782+00:00",
+  "data_class": "public-synthetic",
+  "execution_kinds": [
+    "score-only"
+  ],
+  "experiment_id": "legal-models",
+  "experiment_run_id": "score-legal-models-1",
+  "files": {
+    "docs/results/legal-models/campaign-20261208T015859Z-e23b604b-score-legal-models-1/README.md": "033f0e49b1b9a9bc92f75ff892e966c214ed34f95600f890f80ca6a462c68001",
+    "docs/results/legal-models/campaign-20261208T015859Z-e23b604b-score-legal-models-1/legal-summary.json": "07c71cc2638364fc80aa742edade8c01ef0a366723fcc6f64d085db03126e75e",
+    "docs/results/legal-models/campaign-20261208T015859Z-e23b604b-score-legal-models-1/raw/measurements.jsonl.gz": "65373d9637ead7e7ae281efb3390cf20ff5b2d83bfe68a1f5cecb66481394a2b",
+    "docs/results/legal-models/campaign-20261208T015859Z-e23b604b-score-legal-models-1/resolved-config.json": "0388022e41fc131b12c7f1830164e980675603a647fe5b49408491487daa2a6d",
+    "docs/results/legal-models/campaign-20261208T015859Z-e23b604b-score-legal-models-1/summary.csv": "121e7db01ad68ebd779e024282688b06a3928fb615d852a22d8bea7e2a4ecb29",
+    "docs/results/legal-models/campaign-20261208T015859Z-e23b604b-score-legal-models-1/summary.json": "4a7eaacb9ce987462ee83f94bb2aca668493f7ea8609e4d14c28b1c16907d756"
+  },
+  "projection": {
+    "id": "legal-projection",
+    "version": 1
+  },
+  "publication_id": "campaign-20261208T015859Z-e23b604b-score-legal-models-1",
+  "raw_records": 1,
+  "removed_fields": [],
+  "report_fingerprint": "3fed1eb2fef5fe6ce1cfd1cbeb93cffe93cb27b13a2aa67bec45814f0cbd1a55",
+  "schema_version": 2,
+  "status": "complete",
+  "suite_lock_sha256": [
+    "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae"
+  ],
+  "synthetic": false
+}

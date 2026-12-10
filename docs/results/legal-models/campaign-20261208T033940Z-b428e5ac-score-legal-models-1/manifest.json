@@ -1,0 +1,43 @@
+{
+  "campaign_id": "koboldcpp",
+  "canonical_bytes": 1,
+  "code_revision": "98922eb21afae2ecfe3938ffa3258590030d3e48",
+  "cohorts": 3,
+  "coverage": [
+    {
+      "attempts": 1,
+      "job_id": "score-legal-models-1-29d5acead93f",
+      "reason": null,
+      "status": "succeeded"
+    }
+  ],
+  "created_utc": "2026-12-08T03:39:40.287432+00:00",
+  "data_class": "public-synthetic",
+  "execution_kinds": [
+    "score-only"
+  ],
+  "experiment_id": "legal-models",
+  "experiment_run_id": "score-legal-models-1",
+  "files": {
+    "docs/results/legal-models/campaign-20261208T033940Z-b428e5ac-score-legal-models-1/README.md": "ad270dc539430df1b9fa5ff6097a2f91cc241f1c4b2c8cde97ccc899e0f2b53e",
+    "docs/results/legal-models/campaign-20261208T033940Z-b428e5ac-score-legal-models-1/legal-summary.json": "5a5f3ddb55038e387c928e56521aeb83bf2aeaf0409da7d5304d4dc2957f84e7",
+    "docs/results/legal-models/campaign-20261208T033940Z-b428e5ac-score-legal-models-1/raw/measurements.jsonl.gz": "3443fe660c8436d531fd9505b5900d53843dadfcd51f2edf43de00fce084a08f",
+    "docs/results/legal-models/campaign-20261208T033940Z-b428e5ac-score-legal-models-1/resolved-config.json": "148167d31ee990ba31b864514f7528326084734b1aab59de24b4b2b33af48281",
+    "docs/results/legal-models/campaign-20261208T033940Z-b428e5ac-score-legal-models-1/summary.csv": "f0ed4ccd53cce02e265d1af5d1280128a8b0dc2b83923598ca6d1401e1cfe940",
+    "docs/results/legal-models/campaign-20261208T033940Z-b428e5ac-score-legal-models-1/summary.json": "79b5688a4c0d1c64ce51417e5c50056bf2994f3036704635e2142346f55326cc"
+  },
+  "projection": {
+    "id": "legal-projection",
+    "version": 1
+  },
+  "publication_id": "campaign-20261208T033940Z-b428e5ac-score-legal-models-1",
+  "raw_records": 1,
+  "removed_fields": [],
+  "report_fingerprint": "32bd4d7427c996b19de02b23ad70899ae9b061c59afc2383b5e18d3d3f81a84f",
+  "schema_version": 2,
+  "status": "complete",
+  "suite_lock_sha256": [
+    "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae"
+  ],
+  "synthetic": false
+}

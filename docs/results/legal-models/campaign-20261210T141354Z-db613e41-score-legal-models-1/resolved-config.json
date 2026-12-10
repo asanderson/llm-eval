@@ -1,0 +1,97 @@
+{
+  "experiment": {
+    "campaign_id": "lmstudio",
+    "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+    "experiment_id": "legal-models",
+    "experiment_run_id": "score-legal-models-1",
+    "job_ids": [
+      "score-legal-models-1-29d5acead93f"
+    ],
+    "mode": "score",
+    "version": 2
+  },
+  "input_hashes": [
+    "0894c7d2f055caa62122ab3a48395074027c93ad22148ac915b894ace0f66cbe",
+    "0ece6d2b4c5c3e4a215ea48926d880e7997efdfd828b30824deca292acb2901a",
+    "1a87f5eb15c9c358a61c9d720386139b4daecb76eefcb27493d4f11bbed78db3",
+    "3d6e1a12c57a0c96f853ac9b5ef1c18538240534177ad181d1684e65a57df88a",
+    "54dc75f6c8c825e38c3b85bf518556defec72471bf7acd05a430ecf62c7a2106",
+    "552ccdc108583c896cf3cae70b26cb9c3fbf2a5083df02986a114838489508eb",
+    "6389037c6eb15d2b48ec55c6b3e482a50c667fcd830032eb4f6b0ea23825302c",
+    "67f3d1160d347cbdc5ff7e9a25a44bb28c5bc291fbd9d5516a7851ce04d4a79c",
+    "7b9201d2d08fe2011b13f030314bb1de2f91a9e1ad9a83a916f6492e9e03cf18",
+    "905e93ce55f7bc86973797d68e7ea855c220113294d3fa775bf812699b16076b",
+    "981b31740bc8384e423a1759c5a4b39f78668819cbe2850934243bb322d6e4a6",
+    "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae",
+    "f6ea86accd40dd21cf19e469c50aa12b1655d76abed5caeff1cb86b5dd848e63"
+  ],
+  "jobs": [
+    {
+      "case_id": "legal-score",
+      "experiment_id": "legal-models",
+      "experiment_version": 2,
+      "hardware": {
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_config_id": "raider-windows",
+      "input_files": [
+        {
+          "sha256": "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae"
+        },
+        {
+          "sha256": "6389037c6eb15d2b48ec55c6b3e482a50c667fcd830032eb4f6b0ea23825302c"
+        },
+        {
+          "sha256": "1a87f5eb15c9c358a61c9d720386139b4daecb76eefcb27493d4f11bbed78db3"
+        },
+        {
+          "sha256": "54dc75f6c8c825e38c3b85bf518556defec72471bf7acd05a430ecf62c7a2106"
+        },
+        {
+          "sha256": "0894c7d2f055caa62122ab3a48395074027c93ad22148ac915b894ace0f66cbe"
+        },
+        {
+          "sha256": "981b31740bc8384e423a1759c5a4b39f78668819cbe2850934243bb322d6e4a6"
+        },
+        {
+          "sha256": "f6ea86accd40dd21cf19e469c50aa12b1655d76abed5caeff1cb86b5dd848e63"
+        },
+        {
+          "sha256": "67f3d1160d347cbdc5ff7e9a25a44bb28c5bc291fbd9d5516a7851ce04d4a79c"
+        },
+        {
+          "sha256": "552ccdc108583c896cf3cae70b26cb9c3fbf2a5083df02986a114838489508eb"
+        },
+        {
+          "sha256": "905e93ce55f7bc86973797d68e7ea855c220113294d3fa775bf812699b16076b"
+        },
+        {
+          "sha256": "3d6e1a12c57a0c96f853ac9b5ef1c18538240534177ad181d1684e65a57df88a"
+        },
+        {
+          "sha256": "0ece6d2b4c5c3e4a215ea48926d880e7997efdfd828b30824deca292acb2901a"
+        },
+        {
+          "sha256": "7b9201d2d08fe2011b13f030314bb1de2f91a9e1ad9a83a916f6492e9e03cf18"
+        }
+      ],
+      "job_id": "score-legal-models-1-29d5acead93f",
+      "mode": "score",
+      "parameters": {
+        "cohorts": [
+          "098bab0f1df558e092979b7b37453329be469ed7dec537ab657b9fb9e4235df7",
+          "38bd733b8252dd313a628e322b33ba82eeb7ec5541b719e1ccac380a72f3c123",
+          "87a1b6c26f516481220a8e9a8871c1b8d20f101046cff3d089ed0a891f48491f"
+        ],
+        "data_class": "public-synthetic",
+        "execution_kind": "score-only",
+        "identity": {
+          "harness": "lmstudio",
+          "model": "llm-eval-nemotron-nano-30b"
+        },
+        "synthetic": false
+      }
+    }
+  ]
+}
