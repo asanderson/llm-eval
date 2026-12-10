@@ -1,0 +1,65 @@
+{
+  "experiment": {
+    "campaign_id": "koboldcpp",
+    "code_revision": "28e347de9f60459d65f868d4096d8fb391035fa0",
+    "experiment_id": "legal-models",
+    "experiment_run_id": "workflow-legal-models-1",
+    "job_ids": [
+      "workflow-legal-models-1-047c18a9ef19"
+    ],
+    "mode": "workflow",
+    "version": 2
+  },
+  "input_hashes": [
+    "0894c7d2f055caa62122ab3a48395074027c93ad22148ac915b894ace0f66cbe",
+    "1a87f5eb15c9c358a61c9d720386139b4daecb76eefcb27493d4f11bbed78db3",
+    "54dc75f6c8c825e38c3b85bf518556defec72471bf7acd05a430ecf62c7a2106",
+    "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae",
+    "d01ae6b7c54cc8daed778c1262e02e47ab667c049ab4a404643405a1d7efb8da"
+  ],
+  "jobs": [
+    {
+      "case_id": "legal-workflow",
+      "experiment_id": "legal-models",
+      "experiment_version": 2,
+      "hardware": {
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_config_id": "raider-windows",
+      "input_files": [
+        {
+          "sha256": "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae"
+        },
+        {
+          "sha256": "d01ae6b7c54cc8daed778c1262e02e47ab667c049ab4a404643405a1d7efb8da"
+        },
+        {
+          "sha256": "1a87f5eb15c9c358a61c9d720386139b4daecb76eefcb27493d4f11bbed78db3"
+        },
+        {
+          "sha256": "54dc75f6c8c825e38c3b85bf518556defec72471bf7acd05a430ecf62c7a2106"
+        },
+        {
+          "sha256": "0894c7d2f055caa62122ab3a48395074027c93ad22148ac915b894ace0f66cbe"
+        }
+      ],
+      "job_id": "workflow-legal-models-1-047c18a9ef19",
+      "mode": "workflow",
+      "parameters": {
+        "cohorts": [
+          "4c6d8ad6e3fb455ee88b1746187733faa8364cc4f63377ce117287c82e987ce0",
+          "ec8d154b257f4cd132b7fe2be92f994ff0bf32966797687458bc41f3033955c4",
+          "f41dd53d0ef4fefc45a012261af0bdf1eb6d8179069ded3bb7e3b4dc1653d478"
+        ],
+        "data_class": "public-synthetic",
+        "execution_kind": "model-run",
+        "identity": {
+          "harness": "koboldcpp",
+          "model": "llm-eval-gemma4-31b"
+        },
+        "synthetic": false
+      }
+    }
+  ]
+}
