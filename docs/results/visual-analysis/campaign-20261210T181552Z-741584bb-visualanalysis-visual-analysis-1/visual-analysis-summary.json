@@ -1,0 +1,101 @@
+[
+  {
+    "benchmark": "original-visual-smoke-v1",
+    "expected_fields": 14,
+    "field_accuracy": 0.8571428571428571,
+    "first_request_status": {
+      "ok": 5
+    },
+    "format_valid_rate": 0.8,
+    "job_id": "visualanalysis-visual-analysis-1-36db5cee16b5",
+    "macro_category_task_accuracy": 0.8,
+    "measured_requests": 10,
+    "missing_tasks": 0,
+    "per_category": [
+      {
+        "category": "chart",
+        "expected_fields": 4,
+        "field_accuracy": 1.0,
+        "first_request_status": {
+          "ok": 1
+        },
+        "format_valid_rate": 1.0,
+        "task_accuracy": 1.0,
+        "unique_tasks": 1
+      },
+      {
+        "category": "counting",
+        "expected_fields": 2,
+        "field_accuracy": 1.0,
+        "first_request_status": {
+          "ok": 1
+        },
+        "format_valid_rate": 1.0,
+        "task_accuracy": 1.0,
+        "unique_tasks": 1
+      },
+      {
+        "category": "ocr",
+        "expected_fields": 2,
+        "field_accuracy": 1.0,
+        "first_request_status": {
+          "ok": 1
+        },
+        "format_valid_rate": 1.0,
+        "task_accuracy": 1.0,
+        "unique_tasks": 1
+      },
+      {
+        "category": "sequence",
+        "expected_fields": 4,
+        "field_accuracy": 1.0,
+        "first_request_status": {
+          "ok": 1
+        },
+        "format_valid_rate": 1.0,
+        "task_accuracy": 1.0,
+        "unique_tasks": 1
+      },
+      {
+        "category": "spatial",
+        "expected_fields": 2,
+        "field_accuracy": 0.0,
+        "first_request_status": {
+          "ok": 1
+        },
+        "format_valid_rate": 0.0,
+        "task_accuracy": 0.0,
+        "unique_tasks": 1
+      }
+    ],
+    "planned_measured_requests": 10,
+    "request_status": {
+      "ok": 10
+    },
+    "synthetic": false,
+    "task_accuracy": 0.8,
+    "timing_all_measured_repetitions": {
+      "elapsed_s": {
+        "p50": 1.8892428499984817,
+        "p95": 2.5793793550001283,
+        "requests": 10
+      },
+      "first_output_s": {
+        "p50": 0.10681759999715723,
+        "p95": 0.12324247500146157,
+        "requests": 10
+      },
+      "first_visible_s": {
+        "p50": 0.10681759999715723,
+        "p95": 0.12324247500146157,
+        "requests": 10
+      },
+      "output_tokens_per_wall_second": {
+        "p50": 15.2289041269822,
+        "p95": 15.858535454452506,
+        "requests": 10
+      }
+    },
+    "unique_tasks": 5
+  }
+]

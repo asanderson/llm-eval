@@ -1,0 +1,30 @@
+{
+  "human_review_required": true,
+  "jobs": [
+    {
+      "attempt_id": "79927d66609545d2bddee5931e6ebb8b",
+      "citation_coverage_macro": 0.5,
+      "distinct_sources": 4,
+      "distinct_tasks": 4,
+      "failed_or_missing_tasks": 2,
+      "human_review_pending_tasks": 4,
+      "job_id": "summarization-summarization-1-986559521b76",
+      "key_fact_recall": 0.5,
+      "key_facts_covered": 11,
+      "key_facts_total": 22,
+      "proxy_checks_passed": 1,
+      "proxy_pass_rate": 0.25,
+      "rouge_l_f1_macro": 0.3458333333333333,
+      "synthetic": false,
+      "timing_all_measured_repetitions": {
+        "median_s": 18.910682949999682,
+        "p95_s": 20.26360510000086,
+        "requests": 6
+      },
+      "unknown_citations": 0,
+      "word_budget_compliant_tasks": 2
+    }
+  ],
+  "metric_version": 1,
+  "quality_repetition_policy": "first measured attempt per distinct task"
+}
