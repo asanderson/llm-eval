@@ -1,0 +1,43 @@
+{
+  "campaign_id": "ollama",
+  "canonical_bytes": 1,
+  "code_revision": "98922eb21afae2ecfe3938ffa3258590030d3e48",
+  "cohorts": 3,
+  "coverage": [
+    {
+      "attempts": 1,
+      "job_id": "workflow-legal-models-1-047c18a9ef19",
+      "reason": null,
+      "status": "succeeded"
+    }
+  ],
+  "created_utc": "2026-12-07T13:57:38.613610+00:00",
+  "data_class": "public-synthetic",
+  "execution_kinds": [
+    "model-run"
+  ],
+  "experiment_id": "legal-models",
+  "experiment_run_id": "workflow-legal-models-1",
+  "files": {
+    "docs/results/legal-models/campaign-20261207T135738Z-c3ed9e80-workflow-legal-models-1/README.md": "27795e96c688e08564fc2c1676bb04e2fae1299e1271501ce19c22618a39e259",
+    "docs/results/legal-models/campaign-20261207T135738Z-c3ed9e80-workflow-legal-models-1/legal-summary.json": "ba300922334a7f1c2d9407c2a21eb853048a0213240e8e408c6228c592aa6bae",
+    "docs/results/legal-models/campaign-20261207T135738Z-c3ed9e80-workflow-legal-models-1/raw/measurements.jsonl.gz": "2d17cf7ad3ca251b86f309189f96eff811e0ae9cdfdb98ff8071b1becb555985",
+    "docs/results/legal-models/campaign-20261207T135738Z-c3ed9e80-workflow-legal-models-1/resolved-config.json": "b090d19868e2760124788b51acaefe5b4a52fa32d0abc8f71caca503d56f9964",
+    "docs/results/legal-models/campaign-20261207T135738Z-c3ed9e80-workflow-legal-models-1/summary.csv": "851684954c2c67a917a32d3c76cc9b6d0d5725f155542b4c33196f49f1928dbc",
+    "docs/results/legal-models/campaign-20261207T135738Z-c3ed9e80-workflow-legal-models-1/summary.json": "692f0361d5125fc4207ed3cb8f5fb4d969acb917623f33f572fcbdeb8926ea7b"
+  },
+  "projection": {
+    "id": "legal-projection",
+    "version": 1
+  },
+  "publication_id": "campaign-20261207T135738Z-c3ed9e80-workflow-legal-models-1",
+  "raw_records": 1,
+  "removed_fields": [],
+  "report_fingerprint": "a4fdb4dec2f503960212ff76b2a7ac3486a2f690f958502eb7773424e2bf25ce",
+  "schema_version": 2,
+  "status": "complete",
+  "suite_lock_sha256": [
+    "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae"
+  ],
+  "synthetic": false
+}
