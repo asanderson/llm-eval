@@ -8,6 +8,9 @@ The unit is a fictional matter within one arm. Rates and denominators come from 
 
 | Run / class | Arm | Exact-version recall (mean, n) | Citations resolve (rate, n) | All deterministic checks (rate, n) | Human-reviewed all-pass (rate, n) |
 |---|---|---|---|---|---|
+| 2026-12-08 generation (measured) | lexical-eligible | 1, n=14 | 0.875, n=16 | 0.25, n=16 | pending, n=0 |
+| 2026-12-08 generation (measured) | no-context | 0, n=14 | 0, n=15 | 0, n=16 | pending, n=0 |
+| 2026-12-08 generation (measured) | reference | unavailable | 0.875, n=16 | 0.0625, n=16 | pending, n=0 |
 | 2026-11-15 score (score-only) | lexical-eligible | 1, n=14 | 0, n=16 | 0, n=16 | pending, n=0 |
 | 2026-11-15 score (score-only) | no-context | 0, n=14 | 0, n=16 | 0, n=16 | pending, n=0 |
 | 2026-11-15 retrieval (fixture) | filters-only | 1, n=14 | unavailable | unavailable | unavailable |
@@ -25,13 +28,19 @@ Choose a dated report in the table. The manifest pins the code revision. Config 
 
 [Read the reproduction recipe](../../../../REPRODUCE.md) · [Download the comparison manifest](legal-models.json).
 
-For the newest listed job (legal-score) run this from the repository root.
+For the newest listed job (legal-generation) run this from the repository root.
+
+```sh
+llm-eval result-inputs --input docs/results/legal-models/campaign-20261208T062955Z-08b0a5ef-generation-legal-models-1 --job generation-legal-models-1-282ef17525cf
+```
+
+<details><summary>Copy the input command for another job</summary>
+
+2026-11-15 · llm-eval-kimi-linear-48b:locked · ollama
 
 ```sh
 llm-eval result-inputs --input docs/results/legal-benchmark/campaign-20261115T140033Z-ed2177f1-score-legal-benchmark-1 --job score-legal-benchmark-1-29d5acead93f
 ```
-
-<details><summary>Copy the input command for another job</summary>
 
 2026-11-15 · fixture · fixture
 
@@ -59,6 +68,7 @@ One row per published job, newest first. A completed request can still fail its 
 
 | Date | Model / runtime | Mode and status | Actual workload | Completed | Checks passed | Median wall s | First visible text s | Backend decode tok/s | Evidence |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
+| 2026-12-08 | llm-eval-gemma4-31b:locked · ollama | measured · succeeded | 16 fictional matters | not recorded | 4/32 | not recorded | not recorded | not recorded | [Report](../../../legal-models/campaign-20261208T062955Z-08b0a5ef-generation-legal-models-1/README.md) · [Config](../../../legal-models/campaign-20261208T062955Z-08b0a5ef-generation-legal-models-1/resolved-config.json) · [Manifest](../../../legal-models/campaign-20261208T062955Z-08b0a5ef-generation-legal-models-1/manifest.json) · [CSV](../../../legal-models/campaign-20261208T062955Z-08b0a5ef-generation-legal-models-1/summary.csv) · [Raw](../../../legal-models/campaign-20261208T062955Z-08b0a5ef-generation-legal-models-1/raw/measurements.jsonl.gz) · [Cohorts](../../../legal-models/campaign-20261208T062955Z-08b0a5ef-generation-legal-models-1/legal-summary.json) |
 | 2026-11-15 | llm-eval-kimi-linear-48b:locked · ollama | score-only · succeeded | 16 fictional matters | not recorded | 0/32 | not recorded | not recorded | not recorded | [Report](../../../legal-benchmark/campaign-20261115T140033Z-ed2177f1-score-legal-benchmark-1/README.md) · [Config](../../../legal-benchmark/campaign-20261115T140033Z-ed2177f1-score-legal-benchmark-1/resolved-config.json) · [Manifest](../../../legal-benchmark/campaign-20261115T140033Z-ed2177f1-score-legal-benchmark-1/manifest.json) · [CSV](../../../legal-benchmark/campaign-20261115T140033Z-ed2177f1-score-legal-benchmark-1/summary.csv) · [Raw](../../../legal-benchmark/campaign-20261115T140033Z-ed2177f1-score-legal-benchmark-1/raw/measurements.jsonl.gz) · [Cohorts](../../../legal-benchmark/campaign-20261115T140033Z-ed2177f1-score-legal-benchmark-1/legal-summary.json) |
 | 2026-11-15 | fixture · fixture | fixture · succeeded | 16 fictional matters | not recorded | 39/56 | not recorded | not recorded | not recorded | [Report](../../../legal-benchmark/campaign-20261115T133729Z-ff84f63f-retrieval-legal-benchmark-1/README.md) · [Config](../../../legal-benchmark/campaign-20261115T133729Z-ff84f63f-retrieval-legal-benchmark-1/resolved-config.json) · [Manifest](../../../legal-benchmark/campaign-20261115T133729Z-ff84f63f-retrieval-legal-benchmark-1/manifest.json) · [CSV](../../../legal-benchmark/campaign-20261115T133729Z-ff84f63f-retrieval-legal-benchmark-1/summary.csv) · [Raw](../../../legal-benchmark/campaign-20261115T133729Z-ff84f63f-retrieval-legal-benchmark-1/raw/measurements.jsonl.gz) · [Cohorts](../../../legal-benchmark/campaign-20261115T133729Z-ff84f63f-retrieval-legal-benchmark-1/legal-summary.json) |
 | 2026-11-15 | llm-eval-kimi-linear-48b:locked · ollama | measured · succeeded | 16 fictional matters | not recorded | 0/32 | not recorded | not recorded | not recorded | [Report](../../../legal-benchmark/campaign-20261115T133729Z-ff84f63f-generation-legal-benchmark-1/README.md) · [Config](../../../legal-benchmark/campaign-20261115T133729Z-ff84f63f-generation-legal-benchmark-1/resolved-config.json) · [Manifest](../../../legal-benchmark/campaign-20261115T133729Z-ff84f63f-generation-legal-benchmark-1/manifest.json) · [CSV](../../../legal-benchmark/campaign-20261115T133729Z-ff84f63f-generation-legal-benchmark-1/summary.csv) · [Raw](../../../legal-benchmark/campaign-20261115T133729Z-ff84f63f-generation-legal-benchmark-1/raw/measurements.jsonl.gz) · [Cohorts](../../../legal-benchmark/campaign-20261115T133729Z-ff84f63f-generation-legal-benchmark-1/legal-summary.json) |
