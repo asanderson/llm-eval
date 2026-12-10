@@ -4,6 +4,27 @@
     {
       "artifact_sha256": [],
       "candidate_comparison_sha256": null,
+      "case": "legal-workflow",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [
+        "55e391e7868466affb541dcb0e761c5e309e8e6ab58f9a62bed86b829fb60200",
+        "c1161c6600d1c35d441727a3859ffa8f561e99563d3b7d28498f0265057d68fc",
+        "d1cb5e2fd56c3d2e9f7602868e567f1d1720f1207be46c8e0830af5b03d0ea25"
+      ],
+      "config_sha256": null,
+      "job_id": "workflow-legal-models-1-047c18a9ef19",
+      "model": "llm-eval-inkling2-mini-26b",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "legal-models/campaign-20261210T013425Z-a8d6fdec-workflow-legal-models-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {}
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
       "case": "legal-score",
       "code_revision": "e69e23c502609a24da6b89744c32be3ea65f5fbd",
       "cohort_digests": [
