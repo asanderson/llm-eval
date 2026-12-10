@@ -1,0 +1,65 @@
+{
+  "experiment": {
+    "campaign_id": "ollama",
+    "code_revision": "98922eb21afae2ecfe3938ffa3258590030d3e48",
+    "experiment_id": "legal-models",
+    "experiment_run_id": "generation-legal-models-1",
+    "job_ids": [
+      "generation-legal-models-1-282ef17525cf"
+    ],
+    "mode": "generation",
+    "version": 2
+  },
+  "input_hashes": [
+    "0894c7d2f055caa62122ab3a48395074027c93ad22148ac915b894ace0f66cbe",
+    "1a87f5eb15c9c358a61c9d720386139b4daecb76eefcb27493d4f11bbed78db3",
+    "54dc75f6c8c825e38c3b85bf518556defec72471bf7acd05a430ecf62c7a2106",
+    "686339feb8de75ee3aa112ab3969dc1bcdc5c6aed7d8644754aadec3c89e675d",
+    "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae"
+  ],
+  "jobs": [
+    {
+      "case_id": "legal-generation",
+      "experiment_id": "legal-models",
+      "experiment_version": 2,
+      "hardware": {
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_config_id": "raider-windows",
+      "input_files": [
+        {
+          "sha256": "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae"
+        },
+        {
+          "sha256": "686339feb8de75ee3aa112ab3969dc1bcdc5c6aed7d8644754aadec3c89e675d"
+        },
+        {
+          "sha256": "1a87f5eb15c9c358a61c9d720386139b4daecb76eefcb27493d4f11bbed78db3"
+        },
+        {
+          "sha256": "54dc75f6c8c825e38c3b85bf518556defec72471bf7acd05a430ecf62c7a2106"
+        },
+        {
+          "sha256": "0894c7d2f055caa62122ab3a48395074027c93ad22148ac915b894ace0f66cbe"
+        }
+      ],
+      "job_id": "generation-legal-models-1-282ef17525cf",
+      "mode": "generation",
+      "parameters": {
+        "cohorts": [
+          "177ff002475e1b9bbe9d489f36c8907b453fb1233bd31d4faf7c359c262de056",
+          "bd8a74f58609e6684164a1b7d9797aeac6ddfbad0513798827e89f2be5f0bbd7",
+          "f03e5f52de3d105310cd5fa2b5af56b50de2eccd4bbb5cf8805e1a63401cb0cd"
+        ],
+        "data_class": "public-synthetic",
+        "execution_kind": "model-run",
+        "identity": {
+          "harness": "ollama",
+          "model": "llm-eval-nemotron-nano-30b:locked"
+        },
+        "synthetic": false
+      }
+    }
+  ]
+}
