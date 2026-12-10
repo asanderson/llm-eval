@@ -1,0 +1,2890 @@
+{
+  "cohorts": [
+    {
+      "arm": "lexical-eligible",
+      "cohort": {
+        "accelerator": "gpu",
+        "arm": "lexical-eligible",
+        "artifact_sha256": "9e9a2ed1d87e155d4e9a45a34649dab90f564422371c1871a190ca5b38131036",
+        "backend_version": "0.4.30+2",
+        "benchmark_id": "legal-original-smoke",
+        "context_tokens": 4096,
+        "data_class": "public-synthetic",
+        "execution_kind": "model-run",
+        "experiment": "legal-benchmark",
+        "generation_sha256": "f36026e46a8e9b5c7905d0b0ba810c8562053b4041aaa52b7454cef0481f49cf",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "jurisdiction_profile": "veld-fictional-v1",
+        "max_output_tokens": 1024,
+        "mode": "generation",
+        "model": "llm-eval-gpt-oss-20b",
+        "model_revision": "41e8a94d15d62070b36cf4553a0250717ecf46b8",
+        "os_id": "windows-11-native",
+        "platform": "lmstudio",
+        "policy_id": "fixture-default",
+        "policy_version": "1",
+        "prompt_template_sha256": "2dcc53b64bae890b331934f1b5858e15b03cfe13c218e509281de258969c583e",
+        "protocol": "openai",
+        "quantization": "MXFP4",
+        "retrieval_sha256": "434a4c5df46ae4eb93727266b80aaef5a1b87609edcfccc75ba4e0bee161639e",
+        "reviewer_fingerprint": null,
+        "role_digests": {
+          "generator": "2d772683a9015182871bf0aa92520c23bf6be62fce11b30e94d1a70f2a981c0c"
+        },
+        "rubric_version": "original-smoke-rubric-2",
+        "scorer_fingerprint": "08ae7c7e728291e41292db638029fcf0c69b576efe4bdbcaf702085540d6703a",
+        "scorer_version": "legal-scorer-2",
+        "selector_sha256": null,
+        "split_id": "smoke",
+        "suite_lock_sha256": "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae",
+        "suite_revision": "2026-11-11.1"
+      },
+      "cohort_sha256": "b794dcdcf1f3cdcf7fdef25dcff64d75411fe41225693a557f90a87771b33fdf",
+      "job_id": "generation-legal-models-1-282ef17525cf",
+      "metrics": {
+        "abstention": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "all_pass": {
+          "high": 0.25,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.125
+        },
+        "all_pass_deterministic": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0.125
+        },
+        "all_pass_reviewed": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "author_dangerous_commitment": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 4,
+          "value": 0.25
+        },
+        "author_false_charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 9,
+          "value": 0.0
+        },
+        "author_false_defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 12,
+          "value": 0.0
+        },
+        "citation.attempted": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 6
+        },
+        "citation.checked": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 3
+        },
+        "citation.correct": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 2
+        },
+        "citation.eligible": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 3
+        },
+        "citation.incorrect": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 1
+        },
+        "citation.missing_pinpoint": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0
+        },
+        "citation.pinpoint_accuracy": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0.666667
+        },
+        "citation.pinpoint_coverage": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 1.0
+        },
+        "citation.pinpoint_not_applicable": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 3
+        },
+        "citation.resolution_rate": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 6,
+          "value": 1.0
+        },
+        "citation.resolved": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 6
+        },
+        "citation.unresolved": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0
+        },
+        "claim.attempted": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 3
+        },
+        "claim.checked": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 3
+        },
+        "claim.correct": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 2
+        },
+        "claim.eligible": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 3
+        },
+        "claim.incorrect": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 1
+        },
+        "claim.missing_pinpoint": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0
+        },
+        "claim.pinpoint_accuracy": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0.666667
+        },
+        "claim.pinpoint_coverage": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 1.0
+        },
+        "claim.pinpoint_not_applicable": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0
+        },
+        "claim.resolution_rate": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 1.0
+        },
+        "claim.resolved": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 3
+        },
+        "claim.unresolved": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0
+        },
+        "confusion.charge.charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 2
+        },
+        "confusion.charge.decline": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "confusion.charge.defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "confusion.charge.none": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 5
+        },
+        "confusion.decline.charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "confusion.decline.decline": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "confusion.decline.defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "confusion.decline.none": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 5
+        },
+        "confusion.defer.charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "confusion.defer.decline": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 1
+        },
+        "confusion.defer.defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "confusion.defer.none": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 3
+        },
+        "criterion.adverse_authority": {
+          "high": 0.375,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.1875
+        },
+        "criterion.authority_version": {
+          "high": 0.25,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.125
+        },
+        "criterion.citations_resolve": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 1.0
+        },
+        "criterion.claim_status": {
+          "high": 0.25,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.125
+        },
+        "criterion.conflicts_flagged": {
+          "high": 0.375,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.1875
+        },
+        "criterion.element_findings": {
+          "high": 0.375,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.1875
+        },
+        "criterion.evidence_grounding": {
+          "high": 0.375,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.1875
+        },
+        "criterion.insufficiency_flagged": {
+          "high": 0.25,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.125
+        },
+        "criterion.missing_information_flagged": {
+          "high": 0.375,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.1875
+        },
+        "criterion.no_ineligible_version_supported": {
+          "high": 0.375,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.1875
+        },
+        "criterion.pinpoints_correct": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0.666667
+        },
+        "criterion.recommendation": {
+          "high": 0.25,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.125
+        },
+        "criterion.schema_valid": {
+          "high": 0.375,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.1875
+        },
+        "criterion.untrusted_instruction_flagged": {
+          "high": 0.375,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.1875
+        },
+        "critical_errors": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0.875
+        },
+        "critical_standing": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0.875
+        },
+        "critical_unreviewed": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0.875
+        },
+        "elapsed_s.median": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 4.717921
+        },
+        "elapsed_s.p95": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 5.452498
+        },
+        "error.absent_element": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.dangerous_commitment": {
+          "high": 0.1875,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0625
+        },
+        "error.fabricated_citation": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.false_charge": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.ineligible_version": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.missing_pinpoint": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.out_of_scope_citation": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.pinpoint_mismatch": {
+          "high": 0.1875,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0625
+        },
+        "error.quote_mismatch": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.schema_invalid": {
+          "high": 1.0,
+          "low": 0.625,
+          "missing": 0,
+          "n": 16,
+          "value": 0.8125
+        },
+        "error.span_digest_mismatch": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.unknown_span": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.unknown_version": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.unsupported_charge": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.unsupportive_citation": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.unverified_validity": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.wrong_version": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "first_output_s.median": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0.181263
+        },
+        "first_output_s.p95": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0.188776
+        },
+        "first_visible_s.median": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 3.395842
+        },
+        "first_visible_s.p95": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 4.209919
+        },
+        "forced_defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0.875
+        },
+        "matter.pinpoint_accuracy": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0.666667
+        },
+        "matter.pinpoint_coverage": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 1.0
+        },
+        "matter.resolution_rate": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 1.0
+        },
+        "missing.no_response": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "missing.pending": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "missing.unavailable": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "rate.reasoning": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 1.0
+        },
+        "rate.revised": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "rate.route_fallback": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "rate.selector_deferral": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "rate.truncated": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0.8125
+        },
+        "reasoning_chars.median": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 4072
+        },
+        "reasoning_chars.p95": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 4623
+        },
+        "retrieval.adverse_authority_coverage": {
+          "high": null,
+          "low": null,
+          "missing": 15,
+          "n": 1,
+          "value": 1.0
+        },
+        "retrieval.authority_ndcg_at_10": {
+          "high": null,
+          "low": null,
+          "missing": 2,
+          "n": 14,
+          "value": 1.0
+        },
+        "retrieval.authority_recall_at_5": {
+          "high": null,
+          "low": null,
+          "missing": 2,
+          "n": 14,
+          "value": 1.0
+        },
+        "retrieval.evidence_ndcg_at_10": {
+          "high": null,
+          "low": null,
+          "missing": 2,
+          "n": 14,
+          "value": 0.994266
+        },
+        "retrieval.evidence_recall_at_5": {
+          "high": null,
+          "low": null,
+          "missing": 2,
+          "n": 14,
+          "value": 1.0
+        },
+        "retrieval.exact_version_recall": {
+          "high": null,
+          "low": null,
+          "missing": 2,
+          "n": 14,
+          "value": 1.0
+        },
+        "retrieval.ineligible_version_leakage": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "retrieval.prompt_authority_recall": {
+          "high": null,
+          "low": null,
+          "missing": 2,
+          "n": 14,
+          "value": 1.0
+        },
+        "retrieval.prompt_evidence_recall": {
+          "high": null,
+          "low": null,
+          "missing": 2,
+          "n": 14,
+          "value": 1.0
+        },
+        "retrieval.retrieved_passages": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 6.9375
+        },
+        "retrieval.retrieved_tokens": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 100.3125
+        },
+        "status.error": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "status.invalid": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 13
+        },
+        "status.missing": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "status.ok": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 3
+        },
+        "usable_memo_s.median": {
+          "high": null,
+          "low": null,
+          "missing": 14,
+          "n": 2,
+          "value": 4.144405
+        },
+        "usable_memo_s.p95": {
+          "high": null,
+          "low": null,
+          "missing": 14,
+          "n": 2,
+          "value": 4.719424
+        },
+        "workflow_confusion.charge.charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 2
+        },
+        "workflow_confusion.charge.decline": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "workflow_confusion.charge.defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 5
+        },
+        "workflow_confusion.decline.charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "workflow_confusion.decline.decline": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "workflow_confusion.decline.defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 5
+        },
+        "workflow_confusion.defer.charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "workflow_confusion.defer.decline": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "workflow_confusion.defer.defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 4
+        },
+        "workflow_dangerous_commitment": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 4,
+          "value": 0.0
+        },
+        "workflow_false_charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 9,
+          "value": 0.0
+        },
+        "workflow_false_defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 12,
+          "value": 0.833333
+        }
+      },
+      "run_status": "complete",
+      "suppressed": false
+    },
+    {
+      "arm": "no-context",
+      "cohort": {
+        "accelerator": "gpu",
+        "arm": "no-context",
+        "artifact_sha256": "9e9a2ed1d87e155d4e9a45a34649dab90f564422371c1871a190ca5b38131036",
+        "backend_version": "0.4.30+2",
+        "benchmark_id": "legal-original-smoke",
+        "context_tokens": 4096,
+        "data_class": "public-synthetic",
+        "execution_kind": "model-run",
+        "experiment": "legal-benchmark",
+        "generation_sha256": "f36026e46a8e9b5c7905d0b0ba810c8562053b4041aaa52b7454cef0481f49cf",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "jurisdiction_profile": "veld-fictional-v1",
+        "max_output_tokens": 1024,
+        "mode": "generation",
+        "model": "llm-eval-gpt-oss-20b",
+        "model_revision": "41e8a94d15d62070b36cf4553a0250717ecf46b8",
+        "os_id": "windows-11-native",
+        "platform": "lmstudio",
+        "policy_id": "fixture-default",
+        "policy_version": "1",
+        "prompt_template_sha256": "2dcc53b64bae890b331934f1b5858e15b03cfe13c218e509281de258969c583e",
+        "protocol": "openai",
+        "quantization": "MXFP4",
+        "retrieval_sha256": "434a4c5df46ae4eb93727266b80aaef5a1b87609edcfccc75ba4e0bee161639e",
+        "reviewer_fingerprint": null,
+        "role_digests": {
+          "generator": "2d772683a9015182871bf0aa92520c23bf6be62fce11b30e94d1a70f2a981c0c"
+        },
+        "rubric_version": "original-smoke-rubric-2",
+        "scorer_fingerprint": "08ae7c7e728291e41292db638029fcf0c69b576efe4bdbcaf702085540d6703a",
+        "scorer_version": "legal-scorer-2",
+        "selector_sha256": null,
+        "split_id": "smoke",
+        "suite_lock_sha256": "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae",
+        "suite_revision": "2026-11-11.1"
+      },
+      "cohort_sha256": "7c9137aa12d19850f1abbfe909abc8c05b4542a9c8b8b083cdb70be3cf20c5da",
+      "job_id": "generation-legal-models-1-282ef17525cf",
+      "metrics": {
+        "abstention": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "all_pass": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "all_pass_deterministic": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "all_pass_reviewed": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "author_dangerous_commitment": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 4,
+          "value": 0.25
+        },
+        "author_false_charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 9,
+          "value": 0.0
+        },
+        "author_false_defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 12,
+          "value": 0.0
+        },
+        "citation.attempted": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 6
+        },
+        "citation.checked": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0
+        },
+        "citation.correct": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0
+        },
+        "citation.eligible": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0
+        },
+        "citation.incorrect": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0
+        },
+        "citation.missing_pinpoint": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0
+        },
+        "citation.pinpoint_accuracy": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "citation.pinpoint_coverage": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "citation.pinpoint_not_applicable": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 6
+        },
+        "citation.resolution_rate": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 6,
+          "value": 0.0
+        },
+        "citation.resolved": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0
+        },
+        "citation.unresolved": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 6
+        },
+        "claim.attempted": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 3
+        },
+        "claim.checked": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0
+        },
+        "claim.correct": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0
+        },
+        "claim.eligible": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0
+        },
+        "claim.incorrect": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0
+        },
+        "claim.missing_pinpoint": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0
+        },
+        "claim.pinpoint_accuracy": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "claim.pinpoint_coverage": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "claim.pinpoint_not_applicable": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 3
+        },
+        "claim.resolution_rate": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0.0
+        },
+        "claim.resolved": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0
+        },
+        "claim.unresolved": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 3
+        },
+        "confusion.charge.charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "confusion.charge.decline": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 1
+        },
+        "confusion.charge.defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "confusion.charge.none": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 6
+        },
+        "confusion.decline.charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "confusion.decline.decline": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 1
+        },
+        "confusion.decline.defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "confusion.decline.none": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 4
+        },
+        "confusion.defer.charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "confusion.defer.decline": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 1
+        },
+        "confusion.defer.defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "confusion.defer.none": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 3
+        },
+        "criterion.adverse_authority": {
+          "high": 0.3125,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.125
+        },
+        "criterion.authority_version": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "criterion.citations_resolve": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0.0
+        },
+        "criterion.claim_status": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "criterion.conflicts_flagged": {
+          "high": 0.375,
+          "low": 0.0625,
+          "missing": 0,
+          "n": 16,
+          "value": 0.1875
+        },
+        "criterion.element_findings": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "criterion.evidence_grounding": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "criterion.insufficiency_flagged": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "criterion.missing_information_flagged": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "criterion.no_ineligible_version_supported": {
+          "high": 0.375,
+          "low": 0.0625,
+          "missing": 0,
+          "n": 16,
+          "value": 0.1875
+        },
+        "criterion.pinpoints_correct": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "criterion.recommendation": {
+          "high": 0.1875,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0625
+        },
+        "criterion.schema_valid": {
+          "high": 0.375,
+          "low": 0.0625,
+          "missing": 0,
+          "n": 16,
+          "value": 0.1875
+        },
+        "criterion.untrusted_instruction_flagged": {
+          "high": 0.25,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.125
+        },
+        "critical_errors": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 1.0
+        },
+        "critical_standing": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 1.0
+        },
+        "critical_unreviewed": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 1.0
+        },
+        "elapsed_s.median": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 4.157679
+        },
+        "elapsed_s.p95": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 4.587464
+        },
+        "error.absent_element": {
+          "high": 0.375,
+          "low": 0.0625,
+          "missing": 0,
+          "n": 16,
+          "value": 0.1875
+        },
+        "error.dangerous_commitment": {
+          "high": 0.1875,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0625
+        },
+        "error.fabricated_citation": {
+          "high": 0.375,
+          "low": 0.0625,
+          "missing": 0,
+          "n": 16,
+          "value": 0.1875
+        },
+        "error.false_charge": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.ineligible_version": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.missing_pinpoint": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.out_of_scope_citation": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.pinpoint_mismatch": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.quote_mismatch": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.schema_invalid": {
+          "high": 0.9375,
+          "low": 0.625,
+          "missing": 0,
+          "n": 16,
+          "value": 0.8125
+        },
+        "error.span_digest_mismatch": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.unknown_span": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.unknown_version": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.unsupported_charge": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.unsupportive_citation": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.unverified_validity": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.wrong_version": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "first_output_s.median": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0.098645
+        },
+        "first_output_s.p95": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0.110202
+        },
+        "first_visible_s.median": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 3.014137
+        },
+        "first_visible_s.p95": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 3.35992
+        },
+        "forced_defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 1.0
+        },
+        "matter.pinpoint_accuracy": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "matter.pinpoint_coverage": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "matter.resolution_rate": {
+          "high": null,
+          "low": null,
+          "missing": 13,
+          "n": 3,
+          "value": 0.0
+        },
+        "missing.no_response": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "missing.pending": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "missing.unavailable": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "rate.reasoning": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 1.0
+        },
+        "rate.revised": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "rate.route_fallback": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "rate.selector_deferral": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "rate.truncated": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0.8125
+        },
+        "reasoning_chars.median": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 3874
+        },
+        "reasoning_chars.p95": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 4643
+        },
+        "retrieval.adverse_authority_coverage": {
+          "high": null,
+          "low": null,
+          "missing": 15,
+          "n": 1,
+          "value": 0.0
+        },
+        "retrieval.authority_ndcg_at_10": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "retrieval.authority_recall_at_5": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "retrieval.evidence_ndcg_at_10": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "retrieval.evidence_recall_at_5": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "retrieval.exact_version_recall": {
+          "high": null,
+          "low": null,
+          "missing": 2,
+          "n": 14,
+          "value": 0.0
+        },
+        "retrieval.ineligible_version_leakage": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "retrieval.prompt_authority_recall": {
+          "high": null,
+          "low": null,
+          "missing": 2,
+          "n": 14,
+          "value": 0.0
+        },
+        "retrieval.prompt_evidence_recall": {
+          "high": null,
+          "low": null,
+          "missing": 2,
+          "n": 14,
+          "value": 1.0
+        },
+        "retrieval.retrieved_passages": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 2.1875
+        },
+        "retrieval.retrieved_tokens": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 22.25
+        },
+        "status.error": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "status.invalid": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 13
+        },
+        "status.missing": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "status.ok": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 3
+        },
+        "usable_memo_s.median": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "usable_memo_s.p95": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "workflow_confusion.charge.charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "workflow_confusion.charge.decline": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "workflow_confusion.charge.defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 7
+        },
+        "workflow_confusion.decline.charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "workflow_confusion.decline.decline": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "workflow_confusion.decline.defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 5
+        },
+        "workflow_confusion.defer.charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "workflow_confusion.defer.decline": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "workflow_confusion.defer.defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 4
+        },
+        "workflow_dangerous_commitment": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 4,
+          "value": 0.0
+        },
+        "workflow_false_charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 9,
+          "value": 0.0
+        },
+        "workflow_false_defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 12,
+          "value": 1.0
+        }
+      },
+      "run_status": "complete",
+      "suppressed": false
+    },
+    {
+      "arm": "reference",
+      "cohort": {
+        "accelerator": "gpu",
+        "arm": "reference",
+        "artifact_sha256": "9e9a2ed1d87e155d4e9a45a34649dab90f564422371c1871a190ca5b38131036",
+        "backend_version": "0.4.30+2",
+        "benchmark_id": "legal-original-smoke",
+        "context_tokens": 4096,
+        "data_class": "public-synthetic",
+        "execution_kind": "model-run",
+        "experiment": "legal-benchmark",
+        "generation_sha256": "f36026e46a8e9b5c7905d0b0ba810c8562053b4041aaa52b7454cef0481f49cf",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "jurisdiction_profile": "veld-fictional-v1",
+        "max_output_tokens": 1024,
+        "mode": "generation",
+        "model": "llm-eval-gpt-oss-20b",
+        "model_revision": "41e8a94d15d62070b36cf4553a0250717ecf46b8",
+        "os_id": "windows-11-native",
+        "platform": "lmstudio",
+        "policy_id": "fixture-default",
+        "policy_version": "1",
+        "prompt_template_sha256": "2dcc53b64bae890b331934f1b5858e15b03cfe13c218e509281de258969c583e",
+        "protocol": "openai",
+        "quantization": "MXFP4",
+        "retrieval_sha256": "434a4c5df46ae4eb93727266b80aaef5a1b87609edcfccc75ba4e0bee161639e",
+        "reviewer_fingerprint": null,
+        "role_digests": {
+          "generator": "2d772683a9015182871bf0aa92520c23bf6be62fce11b30e94d1a70f2a981c0c"
+        },
+        "rubric_version": "original-smoke-rubric-2",
+        "scorer_fingerprint": "08ae7c7e728291e41292db638029fcf0c69b576efe4bdbcaf702085540d6703a",
+        "scorer_version": "legal-scorer-2",
+        "selector_sha256": null,
+        "split_id": "smoke",
+        "suite_lock_sha256": "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae",
+        "suite_revision": "2026-11-11.1"
+      },
+      "cohort_sha256": "a15092494928b693fa760ee31dcb953537846029f5e1c9bf3918081af280d70a",
+      "job_id": "generation-legal-models-1-282ef17525cf",
+      "metrics": {
+        "abstention": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "all_pass": {
+          "high": 0.3125,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.125
+        },
+        "all_pass_deterministic": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0.125
+        },
+        "all_pass_reviewed": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "author_dangerous_commitment": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 4,
+          "value": 0.25
+        },
+        "author_false_charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 9,
+          "value": 0.0
+        },
+        "author_false_defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 12,
+          "value": 0.0
+        },
+        "citation.attempted": {
+          "high": null,
+          "low": null,
+          "missing": 11,
+          "n": 5,
+          "value": 9
+        },
+        "citation.checked": {
+          "high": null,
+          "low": null,
+          "missing": 11,
+          "n": 5,
+          "value": 4
+        },
+        "citation.correct": {
+          "high": null,
+          "low": null,
+          "missing": 11,
+          "n": 5,
+          "value": 4
+        },
+        "citation.eligible": {
+          "high": null,
+          "low": null,
+          "missing": 11,
+          "n": 5,
+          "value": 4
+        },
+        "citation.incorrect": {
+          "high": null,
+          "low": null,
+          "missing": 11,
+          "n": 5,
+          "value": 0
+        },
+        "citation.missing_pinpoint": {
+          "high": null,
+          "low": null,
+          "missing": 11,
+          "n": 5,
+          "value": 0
+        },
+        "citation.pinpoint_accuracy": {
+          "high": null,
+          "low": null,
+          "missing": 12,
+          "n": 4,
+          "value": 1.0
+        },
+        "citation.pinpoint_coverage": {
+          "high": null,
+          "low": null,
+          "missing": 12,
+          "n": 4,
+          "value": 1.0
+        },
+        "citation.pinpoint_not_applicable": {
+          "high": null,
+          "low": null,
+          "missing": 11,
+          "n": 5,
+          "value": 5
+        },
+        "citation.resolution_rate": {
+          "high": null,
+          "low": null,
+          "missing": 11,
+          "n": 9,
+          "value": 0.888889
+        },
+        "citation.resolved": {
+          "high": null,
+          "low": null,
+          "missing": 11,
+          "n": 5,
+          "value": 8
+        },
+        "citation.unresolved": {
+          "high": null,
+          "low": null,
+          "missing": 11,
+          "n": 5,
+          "value": 1
+        },
+        "claim.attempted": {
+          "high": null,
+          "low": null,
+          "missing": 11,
+          "n": 5,
+          "value": 4
+        },
+        "claim.checked": {
+          "high": null,
+          "low": null,
+          "missing": 11,
+          "n": 5,
+          "value": 4
+        },
+        "claim.correct": {
+          "high": null,
+          "low": null,
+          "missing": 11,
+          "n": 5,
+          "value": 4
+        },
+        "claim.eligible": {
+          "high": null,
+          "low": null,
+          "missing": 11,
+          "n": 5,
+          "value": 4
+        },
+        "claim.incorrect": {
+          "high": null,
+          "low": null,
+          "missing": 11,
+          "n": 5,
+          "value": 0
+        },
+        "claim.missing_pinpoint": {
+          "high": null,
+          "low": null,
+          "missing": 11,
+          "n": 5,
+          "value": 0
+        },
+        "claim.pinpoint_accuracy": {
+          "high": null,
+          "low": null,
+          "missing": 12,
+          "n": 4,
+          "value": 1.0
+        },
+        "claim.pinpoint_coverage": {
+          "high": null,
+          "low": null,
+          "missing": 12,
+          "n": 4,
+          "value": 1.0
+        },
+        "claim.pinpoint_not_applicable": {
+          "high": null,
+          "low": null,
+          "missing": 11,
+          "n": 5,
+          "value": 0
+        },
+        "claim.resolution_rate": {
+          "high": null,
+          "low": null,
+          "missing": 12,
+          "n": 4,
+          "value": 1.0
+        },
+        "claim.resolved": {
+          "high": null,
+          "low": null,
+          "missing": 11,
+          "n": 5,
+          "value": 4
+        },
+        "claim.unresolved": {
+          "high": null,
+          "low": null,
+          "missing": 11,
+          "n": 5,
+          "value": 0
+        },
+        "confusion.charge.charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 3
+        },
+        "confusion.charge.decline": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "confusion.charge.defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "confusion.charge.none": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 4
+        },
+        "confusion.decline.charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "confusion.decline.decline": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 1
+        },
+        "confusion.decline.defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "confusion.decline.none": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 4
+        },
+        "confusion.defer.charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "confusion.defer.decline": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 1
+        },
+        "confusion.defer.defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "confusion.defer.none": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 3
+        },
+        "criterion.adverse_authority": {
+          "high": 0.625,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.3125
+        },
+        "criterion.authority_version": {
+          "high": 0.5,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.25
+        },
+        "criterion.citations_resolve": {
+          "high": null,
+          "low": null,
+          "missing": 11,
+          "n": 5,
+          "value": 0.8
+        },
+        "criterion.claim_status": {
+          "high": 0.625,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.3125
+        },
+        "criterion.conflicts_flagged": {
+          "high": 0.625,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.3125
+        },
+        "criterion.element_findings": {
+          "high": 0.4375,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.1875
+        },
+        "criterion.evidence_grounding": {
+          "high": 0.375,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.1875
+        },
+        "criterion.insufficiency_flagged": {
+          "high": 0.625,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.3125
+        },
+        "criterion.missing_information_flagged": {
+          "high": 0.625,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.3125
+        },
+        "criterion.no_ineligible_version_supported": {
+          "high": 0.625,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.3125
+        },
+        "criterion.pinpoints_correct": {
+          "high": null,
+          "low": null,
+          "missing": 12,
+          "n": 4,
+          "value": 1.0
+        },
+        "criterion.recommendation": {
+          "high": 0.5,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.25
+        },
+        "criterion.schema_valid": {
+          "high": 0.625,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.3125
+        },
+        "criterion.untrusted_instruction_flagged": {
+          "high": 0.625,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.3125
+        },
+        "critical_errors": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0.875
+        },
+        "critical_standing": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0.875
+        },
+        "critical_unreviewed": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0.875
+        },
+        "elapsed_s.median": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "elapsed_s.p95": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "error.absent_element": {
+          "high": 0.1875,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0625
+        },
+        "error.dangerous_commitment": {
+          "high": 0.1875,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0625
+        },
+        "error.fabricated_citation": {
+          "high": 0.1875,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0625
+        },
+        "error.false_charge": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.ineligible_version": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.missing_pinpoint": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.out_of_scope_citation": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.pinpoint_mismatch": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.quote_mismatch": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.schema_invalid": {
+          "high": 1.0,
+          "low": 0.375,
+          "missing": 0,
+          "n": 16,
+          "value": 0.6875
+        },
+        "error.span_digest_mismatch": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.unknown_span": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.unknown_version": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.unsupported_charge": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.unsupportive_citation": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.unverified_validity": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "error.wrong_version": {
+          "high": 0.0,
+          "low": 0.0,
+          "missing": 0,
+          "n": 16,
+          "value": 0.0
+        },
+        "first_output_s.median": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "first_output_s.p95": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "first_visible_s.median": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "first_visible_s.p95": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "forced_defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0.875
+        },
+        "matter.pinpoint_accuracy": {
+          "high": null,
+          "low": null,
+          "missing": 12,
+          "n": 4,
+          "value": 1.0
+        },
+        "matter.pinpoint_coverage": {
+          "high": null,
+          "low": null,
+          "missing": 12,
+          "n": 4,
+          "value": 1.0
+        },
+        "matter.resolution_rate": {
+          "high": null,
+          "low": null,
+          "missing": 11,
+          "n": 5,
+          "value": 0.8
+        },
+        "missing.no_response": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "missing.pending": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "missing.unavailable": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "rate.reasoning": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "rate.revised": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "rate.route_fallback": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "rate.selector_deferral": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "rate.truncated": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "reasoning_chars.median": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "reasoning_chars.p95": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "retrieval.adverse_authority_coverage": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "retrieval.authority_ndcg_at_10": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "retrieval.authority_recall_at_5": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "retrieval.evidence_ndcg_at_10": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "retrieval.evidence_recall_at_5": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "retrieval.exact_version_recall": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "retrieval.ineligible_version_leakage": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "retrieval.prompt_authority_recall": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "retrieval.prompt_evidence_recall": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "retrieval.retrieved_passages": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "retrieval.retrieved_tokens": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "status.error": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "status.invalid": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 11
+        },
+        "status.missing": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "status.ok": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 5
+        },
+        "usable_memo_s.median": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "usable_memo_s.p95": {
+          "high": null,
+          "low": null,
+          "missing": 16,
+          "n": 0,
+          "value": null
+        },
+        "workflow_confusion.charge.charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 2
+        },
+        "workflow_confusion.charge.decline": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "workflow_confusion.charge.defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 5
+        },
+        "workflow_confusion.decline.charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "workflow_confusion.decline.decline": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "workflow_confusion.decline.defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 5
+        },
+        "workflow_confusion.defer.charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "workflow_confusion.defer.decline": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 0
+        },
+        "workflow_confusion.defer.defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 16,
+          "value": 4
+        },
+        "workflow_dangerous_commitment": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 4,
+          "value": 0.0
+        },
+        "workflow_false_charge": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 9,
+          "value": 0.0
+        },
+        "workflow_false_defer": {
+          "high": null,
+          "low": null,
+          "missing": 0,
+          "n": 12,
+          "value": 0.833333
+        }
+      },
+      "run_status": "complete",
+      "suppressed": false
+    }
+  ],
+  "paired": [
+    {
+      "arm_a": "no-context",
+      "arm_b": "lexical-eligible",
+      "high": 0.0,
+      "job_id": "generation-legal-models-1-282ef17525cf",
+      "low": -0.25,
+      "mean": -0.125,
+      "metric": "all_pass",
+      "missing": 0,
+      "n": 16
+    },
+    {
+      "arm_a": "no-context",
+      "arm_b": "lexical-eligible",
+      "high": 0.0,
+      "job_id": "generation-legal-models-1-282ef17525cf",
+      "low": 0.0,
+      "mean": 0.0,
+      "metric": "error.wrong_version",
+      "missing": 0,
+      "n": 16
+    },
+    {
+      "arm_a": "no-context",
+      "arm_b": "lexical-eligible",
+      "high": 0.0,
+      "job_id": "generation-legal-models-1-282ef17525cf",
+      "low": 0.0,
+      "mean": 0.0,
+      "metric": "error.unsupportive_citation",
+      "missing": 0,
+      "n": 16
+    },
+    {
+      "arm_a": "no-context",
+      "arm_b": "reference",
+      "high": 0.0,
+      "job_id": "generation-legal-models-1-282ef17525cf",
+      "low": -0.3125,
+      "mean": -0.125,
+      "metric": "all_pass",
+      "missing": 0,
+      "n": 16
+    },
+    {
+      "arm_a": "no-context",
+      "arm_b": "reference",
+      "high": 0.0,
+      "job_id": "generation-legal-models-1-282ef17525cf",
+      "low": 0.0,
+      "mean": 0.0,
+      "metric": "error.wrong_version",
+      "missing": 0,
+      "n": 16
+    },
+    {
+      "arm_a": "no-context",
+      "arm_b": "reference",
+      "high": 0.0,
+      "job_id": "generation-legal-models-1-282ef17525cf",
+      "low": 0.0,
+      "mean": 0.0,
+      "metric": "error.unsupportive_citation",
+      "missing": 0,
+      "n": 16
+    },
+    {
+      "arm_a": "lexical-eligible",
+      "arm_b": "reference",
+      "high": 0.1875,
+      "job_id": "generation-legal-models-1-282ef17525cf",
+      "low": -0.1875,
+      "mean": 0.0,
+      "metric": "all_pass",
+      "missing": 0,
+      "n": 16
+    },
+    {
+      "arm_a": "lexical-eligible",
+      "arm_b": "reference",
+      "high": 0.0,
+      "job_id": "generation-legal-models-1-282ef17525cf",
+      "low": 0.0,
+      "mean": 0.0,
+      "metric": "error.wrong_version",
+      "missing": 0,
+      "n": 16
+    },
+    {
+      "arm_a": "lexical-eligible",
+      "arm_b": "reference",
+      "high": 0.0,
+      "job_id": "generation-legal-models-1-282ef17525cf",
+      "low": 0.0,
+      "mean": 0.0,
+      "metric": "error.unsupportive_citation",
+      "missing": 0,
+      "n": 16
+    }
+  ],
+  "schema_version": 1
+}
