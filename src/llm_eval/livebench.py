@@ -169,6 +169,8 @@ def upstream_commands(config, state, manifest, work, categories, *, max_tokens, 
 def run_livebench(config,state,categories,data,release,output,*,image,allow_agentic=False,dry_run=False,backend=None,host=None):
     if config['protocol']=='worker':
         raise ValueError('Upstream LiveBench requires an OpenAI-compatible server; Accelerate/AirLLM use category-smoke in this harness')
+    if config.get('sampling','engine')!='engine':
+        raise ValueError('Upstream LiveBench sends its own requests, without the penalty fields of sampling greedy; use engine for LiveBench')
     if not state.get('livebench_source') or not state.get('livebench_python'):
         raise ValueError('Run platform setup with --with-livebench first')
     if 'agentic_coding' in categories and not allow_agentic:

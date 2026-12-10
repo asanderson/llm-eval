@@ -101,7 +101,7 @@ def validate_settings(case, mode, *, allowed_fields=(), required_fields=()):
         json.dumps(extra, allow_nan=False)
     except (TypeError, ValueError) as exc:
         raise ValueError('request_options must contain finite JSON values') from exc
-    if not case.get('synthetic', False):      # another platform, a temperature above 0 or a penalty in request_options is refused
+    if not case.get('synthetic', False):      # another platform, temperature above 0 or a greedy field in request_options: refused
         sampling_fields(sampling, config['platform'], case.get('temperature', 0), extra)
 
 

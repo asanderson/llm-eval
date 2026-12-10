@@ -14,7 +14,7 @@ import subprocess
 import time
 
 from .adapters import endpoint_parts
-from .common import read_json, safe_relative
+from .common import read_json, safe_relative, write_json
 
 # Servers whose command line is parsed by argparse (SGLang and its KTransformers fork), which accepts unambiguous prefixes.
 ARGPARSE_PLATFORMS={'sglang','ktransformers'}
@@ -24,6 +24,13 @@ SGLANG_NEEDS_NO_OFFLOAD=('--offload-group-size','--offload-num-in-group','--offl
 # Readiness routes. SGLang answers /v1/models as soon as its HTTP app is up, before its own warmup generation; /ready is 200
 # only once that warmup finished (and a failed warmup ends the server), so a ready SGLang server really can serve.
 READINESS_PATHS={'ollama':'/api/tags','sglang':'/ready'}
+# llama-server (llama.cpp, ik_llama.cpp) starts with --jinja, so that it renders the chat template of the GGUF itself. Checked
+# at llama.cpp 1579b0254527 and ik_llama.cpp 0af42f7cc83f, that is llama.cpp's default but not ik_llama.cpp's, which otherwise
+# formats the prompt with its built-in versions of known templates. These options would switch it off or replace the
+# template. Both servers read '_' as '-' in a long option and match whole arguments. Both also take options from LLAMA_ARG_*
+# environment variables (ik_llama.cpp after its command line), which managed_backend removes, and llama.cpp from config.ini
+# files that it reads before both (llama_cpp_config_files): a llama.cpp start is refused while one exists.
+LLAMA_SERVER_TEMPLATE_OPTIONS={'--jinja','--no-jinja','--chat-template','--chat-template-file'}
 
 SPLIT_GGUF = re.compile(r'^(?P<stem>.+)-(?P<index>\d{5})-of-(?P<total>\d{5})\.gguf$')
 
@@ -47,6 +54,53 @@ def split_gguf_directory(model_file):
     if others:
         raise ValueError('Ollama imports a split GGUF from its directory, which must hold no other GGUF file: ' + ', '.join(others))
     return str(path.parent)
+
+
+def llama_cpp_config_files():
+    """The config.ini files llama.cpp applies to every llama-server start, system-wide first, before its environment and
+    command line: common_params_apply_system_config in common/arg.cpp and fs_get_config_directory in common/common.cpp,
+    checked at llama.cpp 1579b0254527. One can set any option, the chat template and the sampling defaults included, and
+    nothing turns them off. ik_llama.cpp reads no such file."""
+    if os.name=='nt':
+        bases=[os.environ.get('PROGRAMDATA'),os.environ.get('APPDATA')]
+    else:
+        home=os.environ.get('HOME')
+        if not home:      # as llama.cpp: the password database, and no user-level file without a home
+            import pwd
+            with contextlib.suppress(KeyError):home=pwd.getpwuid(os.getuid()).pw_dir
+        bases=['/etc',os.environ.get('XDG_CONFIG_HOME') or (home and os.path.join(home,'.config'))]
+    return [Path(base,'llama.cpp','config.ini') for base in bases if base]
+
+
+# Platforms whose server is llama.cpp's llama-server: llama.cpp and ik_llama.cpp, and Ollama 0.40.21, which starts a
+# llama-server per model with the environment it inherits and sets the LLAMA_ARG_* variables that server needs itself.
+LLAMA_SERVER_PLATFORMS=frozenset({'llama.cpp','ik_llama.cpp','ollama'})
+
+
+def backend_env(platform, launch_env, base=None):
+    """The environment of a managed server: the operator's (or `base`), then the launch's own variables. Inference is local,
+    so proxy settings are dropped. For llama-server platforms every inherited LLAMA_ARG_* variable is dropped as well:
+    llama-server reads them as options (a chat template, the model, the context; ik_llama.cpp even after its command line),
+    and only the launch may set those."""
+    env={k:v for k,v in (os.environ if base is None else base).items()
+         if k.lower() not in {'http_proxy','https_proxy','all_proxy'}
+         and not (platform in LLAMA_SERVER_PLATFORMS and k.upper().startswith('LLAMA_ARG_'))}
+    env.update(launch_env)
+    return env
+
+
+def recorded_argv(argv, artifact_root, workdir):
+    """A managed command line without local paths: an absolute path inside the artifact root or the work directory becomes
+    its relative name there, any other (the engine, the interpreter, a source checkout) its file name alone."""
+    roots=[Path(artifact_root).resolve(),Path(workdir).resolve()]
+    def plain(value):
+        if not Path(value).is_absolute():return value
+        path=Path(value).resolve()
+        return next((path.relative_to(root).as_posix() for root in roots if path.is_relative_to(root)),path.name)
+    def argument(value):
+        name,sep,rest=value.partition('=')
+        return name+sep+plain(rest) if sep and name.startswith('-') else plain(value)
+    return [argument(value) for value in argv]
 
 
 def launch_spec(config, state, workdir):
@@ -83,8 +137,12 @@ def launch_spec(config, state, workdir):
     if platform in {'accelerate','airllm'}:
         return {'argv':None,'env':env,'cwd':cwd,'prepare':[]}
     if platform in {'llama.cpp','ik_llama.cpp'}:
+        found=[str(p) for p in llama_cpp_config_files() if os.path.exists(p)] if platform=='llama.cpp' else []
+        if found:
+            raise ValueError('llama.cpp applies '+', '.join(found)+' to every llama-server start, before its command line, so it '
+                             'could replace the chat template or the sampling defaults: move it away for a managed run')
         argv=[exe,'-m',local('model_file'),'--host',host,'--port',str(port),'-c',ctx,'-ngl',layers,
-              '-t',threads,'--parallel','1','--alias',config['served_model']]
+              '-t',threads,'--parallel','1','--alias',config['served_model'],'--jinja']
     elif platform=='koboldcpp':
         argv=[exe,'--model',local('model_file'),'--host',host,'--port',str(port),'--contextsize',ctx,
               '--gpulayers',layers,'--threads',threads,'--usecublas','--skiplauncher']
@@ -173,6 +231,8 @@ def launch_spec(config, state, workdir):
     names=[v.split('=',1)[0] for v in extra]
     if any(n in protected for n in names):
         raise ValueError('Extra engine arguments cannot override controlled model, network, or execution options')
+    if platform in {'llama.cpp','ik_llama.cpp'} and any(n.replace('_','-') in LLAMA_SERVER_TEMPLATE_OPTIONS for n in names):
+        raise ValueError("Extra engine arguments cannot override the chat template: llama-server runs with --jinja and the GGUF's own template")
     if platform in ARGPARSE_PLATFORMS:
         # These servers parse with argparse, which accepts any unambiguous prefix of a long option and lets the last
         # occurrence win ('--trust-remote' is '--trust-remote-code', '--context-len 32768' replaces the context).
@@ -240,12 +300,11 @@ def managed_backend(config, state, workdir):
     with socket.socket() as check:
         if check.connect_ex(('127.0.0.1',spec['port']))==0:
             raise ValueError('Selected port is already in use; stop that server or choose another port')
-    env=os.environ.copy();env.update(spec['env'])
+    env=backend_env(config['platform'],spec['env'])
     if config['platform']=='strata' and config.get('api_key_env'):
         env['STRATA_API_KEY']=os.environ[config['api_key_env']]
-    # Inference is local; proxy environment settings must not redirect benchmark requests.
-    for k in list(env):
-        if k.lower() in {'http_proxy','https_proxy','all_proxy'}:env.pop(k)
+    # How the server was started, beside its log; local paths are reduced to names.
+    write_json(workdir/'launch.json',{'argv':recorded_argv(spec['argv'],config['artifact_root'],workdir)})
     process=None
     with (workdir/'backend.log').open('w',encoding='utf-8') as log:
         try:

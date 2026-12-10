@@ -78,6 +78,52 @@ class OffloadPerformance(unittest.TestCase):
         self.assertEqual(offload.report_supplement([dict(record, data={})]), (None, ''))
         self.assertRaisesRegex(ValueError, 'real measurements', performance.compare, summary, summary, 'os')
 
+    def test_greedy_sampling_reaches_every_request_and_parts_the_controls(self):
+        planned = compile_campaign(CAMPAIGN, ROOT)['jobs'][0]
+        summaries, sent = {}, []
+
+        def generate(adapter, messages, max_tokens, seed, temperature):
+            sent.append(adapter.config.get('sampling'))
+            return {'text': 'visible', 'prompt_tokens': 9000, 'completion_tokens': 300, 'elapsed_s': 1.0, 'first_visible_s': .2,
+                    'first_output_s': .1, 'backend_decode_tps': 40, 'backend_prefill_tps': None, 'finish_reason': 'length'}
+
+        with TemporaryDirectory() as temp, patch('llm_eval.runner.HTTPAdapter.generate', autospec=True, side_effect=generate), \
+                patch('llm_eval.telemetry.gpu_snapshot', return_value=[]):
+            for name, sampling in (('absent', None), ('engine', 'engine'), ('greedy', 'greedy')):
+                job = deepcopy(planned)
+                job['parameters'].update(server_mode='external', synthetic=True)
+                job['parameters']['config'].update(warmups=0, repeats=1)
+                if sampling:
+                    job['parameters']['config']['sampling'] = sampling
+                self.assertIsNone(offload.validate(job['parameters'], ROOT, 'matched-performance'))
+                result = offload.execute(job, Path(temp) / name, ROOT)
+                self.assertEqual(result['status'], 'succeeded')
+                summaries[name] = result['performance']
+        tasks = len(read_json(ROOT / performance.WORKLOAD)['tasks'])
+        neutral = {'repeat_penalty': 1.0, 'presence_penalty': 0.0, 'frequency_penalty': 0.0, 'dry_multiplier': 0.0, 'xtc_probability': 0.0}
+        self.assertEqual(sent, [None] * tasks * 2 + [neutral] * tasks)      # the matched workload runs on llama.cpp
+        # `engine` written out leaves the controls as they were; `greedy` is a run setting that a pair must share.
+        self.assertEqual(summaries['engine']['controls'], summaries['absent']['controls'])
+        self.assertEqual(summaries['greedy']['controls']['config'], {**summaries['absent']['controls']['config'], 'sampling': 'greedy'})
+        for arm in summaries.values():      # as real measurements, so that the pair tool reaches its check of the controls
+            arm.update(synthetic=False)
+            arm['controls'].update(artifact_sha256='a' * 64)
+        self.assertRaisesRegex(ValueError, 'Mismatched controls', performance.compare, summaries['engine'], summaries['greedy'], 'os')
+
+    def test_greedy_sampling_is_refused_where_its_penalties_cannot_be_sent(self):
+        case = deepcopy(compile_campaign(CAMPAIGN, ROOT)['jobs'][0]['parameters'])
+        case['config']['sampling'] = 'greedy'
+        for mode in ('category-smoke', 'matched-performance'):
+            with self.subTest(mode=mode):
+                self.assertIsNone(offload.validate(deepcopy(case), ROOT, mode))
+        with self.assertRaisesRegex(ValueError, 'upstream LiveBench sends its own'):      # LiveBench, not the runner, sends those requests
+            offload.validate(deepcopy(case), ROOT, 'livebench')
+        for name, change, message in (('hot', {'temperature': 0.3}, 'sampling greedy needs temperature 0'),
+                                      ('penalty in request_options', {'request_options': {'frequency_penalty': 0.2}},
+                                       'request_options may not set frequency_penalty')):
+            with self.subTest(name), self.assertRaisesRegex(ValueError, message):
+                offload.validate({**case, 'config': {**case['config'], **change}}, ROOT, 'matched-performance')
+
     def test_swap_counters_host_scope_and_thermal_windows(self):
         def metadata(os_id, **attestation):
             return {'config': {'os_id': os_id, 'hardware_attestation': attestation}}
@@ -144,6 +190,7 @@ class OffloadPerformance(unittest.TestCase):
                 judgment.write_text('\n'.join(json.dumps({'model': 'local', 'question_id': n, 'score': score})
                                               for n, score in ((1, i), (2, 1))))
                 config = read_json(CAMPAIGN.parent/'run.json');config['launch']['gpu_layers'] = 20+i
+                config.update({'sampling': 'engine'} if i else {})      # written on one side only: both are engine runs
                 meta = {'status': 'completed', 'benchmark': 'livebench-upstream', 'question_snapshot':
                         question_manifest(data, ['reasoning'], '2026-06-25'), 'upstream_revision': 'rev', 'grader_image': 'img',
                         'artifact_sha256': 'lock', 'local_model_config': {'display_name': 'local'}, 'config': config}

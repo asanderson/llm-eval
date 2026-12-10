@@ -473,6 +473,14 @@ class ComparisonTests(unittest.TestCase):
                 self.assertNotEqual(self.key(), expected)
                 mapping[field] = original
 
+    def test_greedy_sampling_compares_apart_and_engine_written_or_not_is_one_setting(self):
+        expected = self.key()
+        self.config['sampling'] = 'engine'
+        self.assertEqual(self.key(), expected)
+        self.assertEqual(self.job['parameters']['config']['sampling'], 'engine')      # the published parameters are read, not changed
+        self.config['sampling'] = 'greedy'
+        self.assertNotEqual(self.key(), expected)
+
     def test_incomplete_vintage_runs_are_never_cohorted(self):
         for mapping, field in ((self.config, 'protocol'), (self.config, 'request_options'), (self.config, 'temperature'),
                                (self.config, 'repeats'), (self.manifest, 'code_revision'), (self.raw.requests[0], 'task_id'),

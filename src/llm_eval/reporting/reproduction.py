@@ -12,7 +12,7 @@ from .index import identity
 # Only settings needed to reconstruct a public run. Paths and host-specific setup are supplied locally.
 RUN_SETTINGS = (
     'model_id', 'platform', 'protocol', 'backend_version', 'tokenizer_revision', 'chat_template_sha256',
-    'lane', 'context_tokens', 'max_output_tokens', 'temperature', 'seed', 'repeats', 'warmups',
+    'lane', 'context_tokens', 'max_output_tokens', 'temperature', 'sampling', 'seed', 'repeats', 'warmups',
     'concurrency', 'gpu_budget_gib', 'ram_budget_gib', 'telemetry_interval_s', 'cache_condition',
     'reasoning_mode', 'speculative_decoding', 'launch', 'request_options',
     'model_revision', 'model_sha256', 'template_sha256', 'quantization', 'served_model',

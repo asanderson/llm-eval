@@ -60,6 +60,11 @@ class ResultInputTests(unittest.TestCase):
         self.write_config()
         self.assertNotIn('sampling', result_inputs(self.bundle, 'selected')['settings'])
 
+    def test_settings_carry_the_sampling_mode_of_a_run_config(self):
+        self.job['parameters'] = {'config': {'platform': 'llama.cpp', 'temperature': 0.0, 'sampling': 'greedy'}}
+        self.write_config()
+        self.assertEqual(result_inputs(self.bundle, 'selected')['settings'], {'platform': 'llama.cpp', 'temperature': 0.0, 'sampling': 'greedy'})
+
     def test_unknown_job_and_untrustworthy_lock_fail(self):
         with self.assertRaisesRegex(ValueError, 'Unknown job'):
             result_inputs(self.bundle, 'different')

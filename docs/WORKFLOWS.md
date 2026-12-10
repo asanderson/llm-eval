@@ -116,7 +116,7 @@ Run `python3 scripts/upstream_pins.py` or `python3 scripts/model_pins.py` locall
 
 | Platform | Setup implementation | Managed run |
 |---|---|---|
-| llama.cpp / ik_llama.cpp | Clean immutable Git checkout, submodules, CMake CUDA build | `llama-server` with a locked GGUF, explicit context/layers/threads and loopback |
+| llama.cpp / ik_llama.cpp | Clean immutable Git checkout, submodules, CMake CUDA build | `llama-server` with a locked GGUF, explicit context/layers/threads, loopback and `--jinja` (the GGUF's own chat template) |
 | KTransformers | Dedicated `kt-kernel` + `sglang-kt` environment; AVX2 selection and runtime check | SGLang's KT server with explicit method, CPU weight path, expert count and thread count |
 | Ollama | SHA256-verified official archive extracted into the prefix | Private local service; import the selected GGUF through a generated Modelfile; cloud features disabled |
 | KoboldCpp | SHA256-verified official executable | CUDA executable, explicit model/layers/context, no launcher UI |
@@ -179,7 +179,7 @@ Managed servers use `127.0.0.1`; occupied ports cause an error. Startup waits fo
 
 ## Results and memory limits
 
-Sessions are placed under `results/session-TIMESTAMP-ID/`, with per-model/category run configs, metadata, request/telemetry files, backend logs, `session.json`, and `report/summary.*` plus `report/category-summary.*`. Warmups are excluded; category summaries aggregate raw measured requests and retain failed checks in their denominator. They keep incompatible settings/artifacts/benchmarks in separate cohorts. The README report card remains a manually reviewed summary, not an automatically published leaderboard.
+Sessions are placed under `results/session-TIMESTAMP-ID/`, with per-model/category run configs, metadata, request/telemetry files, backend logs with the managed server's command line beside them (`launch.json`, local paths reduced to names), `session.json`, and `report/summary.*` plus `report/category-summary.*`. Warmups are excluded; category summaries aggregate raw measured requests and retain failed checks in their denominator. They keep incompatible settings/artifacts/benchmarks in separate cohorts. The README report card remains a manually reviewed summary, not an automatically published leaderboard.
 
 Start at 4K/8K context, one request, a 22 GiB VRAM planning ceiling, and CPU-weight budgets of 52 GiB native / 46 GiB WSL (52 GiB guest cap). These are controls/attestations, **not universal hard process limits**; third-party servers may exceed them during loading or execution. Inspect real startup placement and telemetry. Stop on uncontrolled paging/OOM; record failed fits rather than claiming the SSD solved them. LiveBench agent containers add another working set; see [LIVEBENCH.md](LIVEBENCH.md). Real runs verify artifact hashes, selected OS, target NVIDIA GPU, telemetry availability and AC power before managed server startup. Native/WSL sensor limits and unknown AC state still require operator observations.
 

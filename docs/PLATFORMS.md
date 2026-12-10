@@ -44,8 +44,12 @@ Illustrative llama.cpp start, from its checkout, with an already selected GGUF:
 ```bash
 ./build/bin/llama-server -m /path/to/model.gguf \
   --host 127.0.0.1 --port 8100 --ctx-size 8192 --parallel 1 \
-  --gpu-layers auto --fit-target 2048 --threads 15
+  --gpu-layers auto --fit-target 2048 --threads 15 --jinja
 ```
+
+`--jinja` makes llama-server render the chat template stored in the GGUF with its Jinja engine. Checked at llama.cpp 1579b0254527 and ik_llama.cpp 0af42f7cc83f, it is llama.cpp's default but not ik_llama.cpp's, which otherwise formats the prompt with its built-in versions of known templates. The managed launcher starts both with `--jinja`, and `launch.extra_args` may not pass `--jinja`, `--no-jinja`, `--chat-template` or `--chat-template-file`, written with `-` or `_`.
+
+Two other sources can set llama-server options, the template included. Both servers read `LLAMA_ARG_*` environment variables, such as `LLAMA_ARG_CHAT_TEMPLATE`; ik_llama.cpp applies them after its command line, so they can also replace the model, context, GPU layers, threads, host or port. The managed launcher removes every inherited variable whose name starts with `LLAMA_ARG_` from the server's environment, for Ollama too, which starts a llama-server per model with the environment it inherits. llama.cpp also applies a system-wide and a user `config.ini` to every start, before its environment and command line, and nothing turns them off: `/etc/llama.cpp/config.ini` and `$XDG_CONFIG_HOME/llama.cpp/config.ini` (`~/.config/llama.cpp/config.ini` without `XDG_CONFIG_HOME`), or on Windows `%PROGRAMDATA%\llama.cpp\config.ini` and `%APPDATA%\llama.cpp\config.ini`. Such a file can set any option, including the chat template and the sampling defaults, so the managed launcher refuses to start llama.cpp while one exists and names it; move it away for the run. ik_llama.cpp reads no such file.
 
 Confirm the context and placement actually selected by automatic fitting. For supported MoE architectures, compare `--cpu-moe` / `--n-cpu-moe` to automatic placement; these are not dense-model tuning flags. For ik_llama.cpp, consult its own `--fit` and tensor-placement documentation. Do not blindly enable repacking (`-rtr`) on a CPU/GPU hybrid run: the project warns that some formats then cannot use CUDA for those tensors.
 

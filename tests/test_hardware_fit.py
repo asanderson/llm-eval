@@ -22,6 +22,7 @@ import unittest
 from unittest.mock import patch
 
 from llm_eval import readiness
+from llm_eval.adapters import GREEDY_PENALTIES
 from llm_eval.common import GIB, read_json, sha256_file, write_json
 from llm_eval.experiments import REGISTRY, list_experiments
 from llm_eval.experiments import hardware_fit as fit
@@ -816,6 +817,26 @@ class MeasuredValidationTests(MeasuredCase):
                 with self.assertRaisesRegex(ValueError, message):
                     fit.validate(case, ROOT, 'measured')
 
+    def test_sampling_greedy_plans_on_every_measured_platform_at_temperature_0_only(self):
+        launch = self.config()['launch']
+        lmstudio = {'model_file': 'm.gguf', 'gpu_offload': 'max'}
+        accepted = [('ollama', self.case(self.config(sampling='greedy'))), ('engine', self.case(self.config(sampling='engine'))),
+                    *((platform, self.other(platform, launch, sampling='greedy')) for platform in ('llama.cpp', 'ik_llama.cpp', 'koboldcpp')),
+                    ('lmstudio', self.other('lmstudio', lmstudio, sampling='greedy')),
+                    ('fixture run', self.case(self.config(sampling='greedy'), server_mode='external', synthetic=True))]
+        for name, case in accepted:
+            with self.subTest(name):
+                before = copy.deepcopy(case)
+                self.assertIsNone(fit.validate(case, ROOT, 'measured'))
+                self.assertEqual(case, before)
+        refused = [('temperature', self.case(self.config(sampling='greedy', temperature=0.7)), 'sampling greedy needs temperature 0'),
+                   ('penalty in request_options', self.other('llama.cpp', launch, sampling='greedy', request_options={'presence_penalty': 0.5}),
+                    'request_options may not set presence_penalty'),
+                   ('unknown mode', self.case(self.config(sampling='nucleus')), 'sampling must be one of: engine, greedy')]
+        for name, case, message in refused:
+            with self.subTest(name), self.assertRaisesRegex(ValueError, message):
+                fit.validate(case, ROOT, 'measured')
+
     def test_the_label_names_the_locked_precision(self):
         q8 = self.case(identity={'harness': 'ollama', 'model': 'qwen38-27b-q8_0'})
         self.assertIsNone(fit.validate(q8, ROOT, 'measured'))      # no lock file yet: only the shape of the label is checked
@@ -992,8 +1013,10 @@ class Fixture(BaseHTTPRequestHandler):
         pass
 
     def do_POST(self):
-        self.rfile.read(int(self.headers['Content-Length']))
+        body = self.rfile.read(int(self.headers['Content-Length']))
         type(self).posts += 1
+        if hasattr(type(self), 'bodies'):      # a test that reads the requests sets a list
+            type(self).bodies.append(json.loads(body))
         events = [{'message': {'content': '42'}}, {'done': True, 'done_reason': 'stop', 'prompt_eval_count': 12, 'eval_count': 4,
                                                    'eval_duration': 2_000_000_000, 'prompt_eval_duration': 1_000_000_000, 'load_duration': 0}]
         self.send_response(200)
@@ -1113,6 +1136,20 @@ class MeasuredRunTests(MeasuredCase):
             'evidence_basis': [], 'peak_used_mib': None})
         self.assertEqual([p.name for p in (out / 'fit').iterdir()], ['metadata.json'])      # no telemetry of its own
         self.assertEqual(case, planned)      # the planned parameters are not changed by the run
+
+    def test_a_greedy_fixture_run_sends_the_penalties_and_records_the_mode(self):
+        self.handler.bodies = []
+        config = self.config(endpoint=self.endpoint, served_model='fixture', repeats=1, warmups=0, sampling='greedy')
+        case = self.case(config, server_mode='external', synthetic=True, categories=['math'])
+        result = fit.execute(self.job(case), self.path / 'attempt', ROOT)
+        self.assertEqual(result, {'status': 'succeeded', 'result_path': 'measurements', 'benchmark': 'category-smoke'})
+        self.assertEqual(len(self.handler.bodies), 3)
+        for body in self.handler.bodies:      # Ollama reads its sampling options inside `options` only
+            self.assertEqual({k: body['options'][k] for k in GREEDY_PENALTIES['ollama']}, GREEDY_PENALTIES['ollama'])
+            self.assertEqual((body['options']['temperature'], body['keep_alive']), (0.0, '5m'))
+        (run,) = (self.path / 'attempt/measurements').iterdir()
+        self.assertEqual(read_json(run / 'metadata.json')['config']['sampling'], 'greedy')
+        self.assertEqual(read_json(self.path / 'attempt/resolved-run-0.json')['sampling'], 'greedy')
 
     def test_a_run_inside_vram_succeeds_with_its_evidence(self):
         case = self.real_case()
