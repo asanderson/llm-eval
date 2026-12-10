@@ -156,6 +156,8 @@ def comparison_controls(manifest, job, raw, record):
         # Model file, bundled tokenizer and template are part of the model package under test.
         for key in ('model_id', 'served_model', 'tokenizer_revision', 'chat_template_sha256'):
             config.pop(key, None)
+        if config.get('sampling') == 'engine':      # the default, written or not, is one setting: a `greedy` run compares apart
+            del config['sampling']
         config['launch'] = dict(config['launch'])
         config['launch'].pop('model_file', None)
         params.pop('identity', None)

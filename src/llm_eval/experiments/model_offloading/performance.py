@@ -99,10 +99,11 @@ def memory_summary(metadata, samples):
 
 
 def common_config(config):
-    # The lock binds the local bytes. Paths, PIDs and ephemeral server addresses vary between boots.
+    # The lock binds the local bytes. Paths, PIDs and ephemeral server addresses vary between boots. Sampling `engine`,
+    # written or not, is one setting: the runner records none, but a LiveBench run records the config it was given.
     excluded = {'suite', 'artifact_root', 'artifact_lock', 'offload_dir', 'backend_pid', 'endpoint',
                 'worker_python', 'hardware_attestation', 'placement_notes', 'os_id', 'launch', 'api_key_env'}
-    return {k: v for k, v in config.items() if k not in excluded}
+    return {k: v for k, v in config.items() if k not in excluded and (k, v) != ('sampling', 'engine')}
 
 
 def attempt_summary(job, directory, suite, log_file, revision):

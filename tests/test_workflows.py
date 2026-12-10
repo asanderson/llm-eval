@@ -15,7 +15,7 @@ from unittest.mock import Mock, patch
 import zipfile
 
 from llm_eval.common import read_json, write_json
-from llm_eval.launch import launch_spec, managed_backend, wait_port
+from llm_eval.launch import backend_env, launch_spec, llama_cpp_config_files, managed_backend, wait_port
 from llm_eval.livebench import api_base, question_manifest, result_coverage, result_label, run_livebench, upstream_commands
 from llm_eval.model_download import validate_download_spec
 from llm_eval.provision import OS_IDS, execute_install, extract_archive, https_download, install_plan
@@ -321,6 +321,13 @@ class InstallSafetyTests(unittest.TestCase):
 
 
 class LaunchTests(unittest.TestCase):
+    def setUp(self):
+        # A llama.cpp config.ini on the developer's machine must not refuse these launches; the config-file test below puts
+        # the real lookup back under its own redirected locations.
+        patcher = patch('llm_eval.launch.llama_cpp_config_files', return_value=[])
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def config(self, tmp, platform='llama.cpp'):
         c = read_json(ROOT / f'configs/runs/{platform}.example.json')
         c.update(artifact_root=tmp, served_model='local-model')
@@ -343,6 +350,93 @@ class LaunchTests(unittest.TestCase):
             c['launch']['model_file'] = '../other.gguf'
             with self.assertRaises(ValueError):
                 launch_spec(c, state, tmp)
+
+    def test_llama_server_renders_the_gguf_template_and_extra_args_cannot_change_it(self):
+        for platform in ('llama.cpp', 'ik_llama.cpp'):
+            with self.subTest(platform=platform), tempfile.TemporaryDirectory() as tmp:
+                c, state = self.config(tmp, platform)
+                argv = launch_spec(c, state, tmp)['argv']
+                self.assertEqual(argv.count('--jinja'), 1)
+                self.assertNotIn('--no-jinja', argv)
+                # Both servers read `_` as `-` in a long option; `--jinja` again is refused like every controlled option.
+                for extra in (['--no-jinja'], ['--no_jinja'], ['--jinja'], ['--chat-template', 'chatml'], ['--chat_template=chatml'],
+                              ['--chat-template-file', 'other.jinja'], ['--chat_template_file', 'other.jinja']):
+                    c['launch']['extra_args'] = extra
+                    with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, 'cannot override the chat template'):
+                        launch_spec(c, state, tmp)
+                c['launch']['extra_args'] = ['--chat-template-kwargs', '{"enable_thinking": false}', '--no-mmap']
+                argv = launch_spec(c, state, tmp)['argv']
+                self.assertEqual(argv[-3:], c['launch']['extra_args'])
+                self.assertIn('--jinja', argv)
+        with tempfile.TemporaryDirectory() as tmp:      # the other recipes are unchanged
+            c, state = self.config(tmp, 'koboldcpp')
+            self.assertNotIn('--jinja', launch_spec(c, state, tmp)['argv'])
+
+    def test_llama_server_starts_without_llama_arg_variables_and_its_command_line_is_recorded(self):
+        # llama-server takes LLAMA_ARG_* variables as options, ik_llama.cpp even after its command line: none reaches it.
+        variables = {'LLAMA_ARG_CHAT_TEMPLATE': 'chatml', 'Llama_Arg_Ctx_Size': '512', 'LLM_EVAL_TEST_KEPT': 'kept'}
+        for platform in ('llama.cpp', 'ik_llama.cpp', 'koboldcpp'):
+            with self.subTest(platform=platform), tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as prefix:
+                c, state = self.config(tmp, platform)
+                state['executable'] = str(Path(prefix, 'bin', 'engine'))      # outside the artifact root
+                c['launch']['extra_args'] = ['--lora=' + str(Path(tmp, 'adapter.gguf')),
+                                             '--slot-save-path', str(Path(prefix, 'slots'))]
+                with patch.dict(os.environ, variables), patch('llm_eval.launch.llama_cpp_config_files', return_value=[]), \
+                        patch('llm_eval.launch.subprocess.Popen') as popen, patch('llm_eval.launch.stop_owned'), \
+                        patch('llm_eval.launch.wait_port'), patch('llm_eval.launch.socket.socket') as sock:
+                    sock.return_value.__enter__.return_value.connect_ex.return_value = 1   # port free
+                    popen.return_value.pid = 4321
+                    with managed_backend(c, state, Path(tmp) / 'work'):
+                        pass
+                env = popen.call_args.kwargs['env']
+                self.assertEqual((env['LLM_EVAL_TEST_KEPT'], env['CUDA_VISIBLE_DEVICES']), ('kept', '0'))
+                passed = {k.upper() for k in env if k.upper().startswith('LLAMA_ARG_')}
+                if platform == 'koboldcpp':      # another recipe keeps its environment
+                    self.assertLessEqual({'LLAMA_ARG_CHAT_TEMPLATE', 'LLAMA_ARG_CTX_SIZE'}, passed)
+                else:
+                    self.assertEqual(passed, set())
+                # Beside the log: paths inside the artifact root relative to it, any other local path by its name alone.
+                model, adapter = str(Path(tmp, 'model.gguf').resolve()), '--lora=' + str(Path(tmp, 'adapter.gguf'))
+                names = {state['executable']: 'engine', model: 'model.gguf', adapter: '--lora=adapter.gguf',
+                         str(Path(prefix, 'slots')): 'slots'}
+                recorded = read_json(Path(tmp) / 'work/launch.json')
+                self.assertEqual(recorded, {'argv': [names.get(a, a) for a in popen.call_args.args[0]]})
+
+    def test_llama_server_platforms_never_inherit_llama_arg_variables(self):
+        # Ollama starts a llama-server per model with the environment it inherits, so it is covered like llama.cpp and
+        # ik_llama.cpp; the launch's own variables are kept, proxy settings are dropped for every platform.
+        base = {'LLAMA_ARG_CHAT_TEMPLATE': 'chatml', 'llama_arg_ctx_size': '512', 'HTTP_PROXY': 'http://proxy', 'KEPT': 'kept'}
+        for platform in ('llama.cpp', 'ik_llama.cpp', 'ollama'):
+            with self.subTest(platform=platform):
+                self.assertEqual(backend_env(platform, {'OLLAMA_HOST': '127.0.0.1:1'}, base),
+                                 {'KEPT': 'kept', 'OLLAMA_HOST': '127.0.0.1:1'})
+        self.assertEqual(backend_env('koboldcpp', {}, base),
+                         {'LLAMA_ARG_CHAT_TEMPLATE': 'chatml', 'llama_arg_ctx_size': '512', 'KEPT': 'kept'})
+        self.assertEqual(backend_env('llama.cpp', {'LLAMA_ARG_NO_MMAP': '1'}, base)['LLAMA_ARG_NO_MMAP'], '1')
+
+    def test_llama_cpp_does_not_start_while_a_config_file_it_reads_first_exists(self):
+        # llama.cpp applies a system-wide, then a user config.ini to every start, before its environment and command line.
+        with tempfile.TemporaryDirectory() as tmp:
+            c, state = self.config(tmp)
+            system, user, home = (Path(tmp, name) for name in ('system', 'user', 'home'))
+            variables = {'PROGRAMDATA': str(system), 'APPDATA': str(user), 'XDG_CONFIG_HOME': str(user), 'HOME': str(home)}
+            # The real lookup, except /etc on POSIX, which a test cannot redirect: a system file there is the machine's own.
+            redirected = lambda: [p for p in llama_cpp_config_files() if not str(p).startswith('/etc/')]  # noqa: E731
+            with patch.dict(os.environ, variables), patch('llm_eval.launch.llama_cpp_config_files', redirected):
+                bases = [system, user] if os.name == 'nt' else [Path('/etc'), user]
+                self.assertEqual(llama_cpp_config_files(), [base / 'llama.cpp' / 'config.ini' for base in bases])
+                self.assertIn('--jinja', launch_spec(c, state, tmp)['argv'])      # no such file: the start goes ahead
+                found = user / 'llama.cpp' / 'config.ini'
+                found.parent.mkdir(parents=True)
+                found.write_text('chat-template = chatml\n', encoding='utf-8')      # its content is not read: the file is refused
+                with self.assertRaises(ValueError) as refused:
+                    launch_spec(c, state, tmp)
+                self.assertIn(str(found), str(refused.exception))
+                ik, ik_state = self.config(tmp, 'ik_llama.cpp')      # ik_llama.cpp reads no such file
+                self.assertIn('--jinja', launch_spec(ik, ik_state, tmp)['argv'])
+                if os.name != 'nt':      # without XDG_CONFIG_HOME, the user file is under HOME/.config
+                    del os.environ['XDG_CONFIG_HOME']
+                    self.assertEqual(llama_cpp_config_files()[1], home / '.config' / 'llama.cpp' / 'config.ini')
 
     def test_ollama_imports_a_split_gguf_from_the_directory_of_its_parts(self):
         # `FROM <first part>` makes Ollama fail with "has 1 shards, expected N"; it needs the directory of all parts.
@@ -596,6 +690,8 @@ class LiveBenchTests(unittest.TestCase):
     def test_agentic_and_worker_gates(self):
         with self.assertRaisesRegex(ValueError, 'OpenAI-compatible'):
             run_livebench({'protocol': 'worker'}, {}, [], '/unused', '2026-06-25', '/unused', image='grader', dry_run=True)
+        with self.assertRaisesRegex(ValueError, 'without the penalty fields of sampling greedy'):      # upstream sends the requests
+            run_livebench({'protocol': 'openai', 'sampling': 'greedy'}, {}, [], '/unused', '2026-06-25', '/unused', image='grader', dry_run=True)
         with self.assertRaisesRegex(ValueError, 'allow-agentic-execution'):
             run_livebench({'protocol': 'openai'}, {'livebench_source': 's', 'livebench_python': 'p'}, ['agentic_coding'],
                           '/unused', '2026-06-25', '/unused', image='grader', dry_run=True)

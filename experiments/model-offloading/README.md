@@ -57,6 +57,21 @@ With **CPU/GPU splitting**, some weights stay in system RAM and CPU kernels comp
 
 Use the [memory budgets and disk-offload rules](../../docs/METHODOLOGY.md) to separate RAM-resident offload from disk-dependent runs. Under WSL2, the guest memory cap is inside the same physical 64 GiB, and Windows host memory must also be observed.
 
+### Sampling
+
+A run config may set `sampling` to `engine` or `greedy`. `engine` is the default, also when the field is absent, and every published job ran with it: a request carries the seed and the temperature, and the server applies its own defaults to everything else. `greedy` needs `temperature` 0 and also sends the platform's penalty fields at their neutral values with every request (`adapters.GREEDY_PENALTIES`):
+
+| Platform | Fields that `greedy` adds to each request |
+|---|---|
+| LM Studio | `repeat_penalty` 1.0, `presence_penalty` 0 and `frequency_penalty` 0, beside the other fields |
+| llama.cpp, ik_llama.cpp | The same three fields, plus `dry_multiplier` 0 and `xtc_probability` 0, which switch the DRY and XTC samplers off |
+| Ollama | The same three fields as LM Studio, inside `options` |
+| KoboldCpp | `rep_pen`, `repeat_penalty` and `repetition_penalty` 1.0 (it applies the largest of the three), `presence_penalty` 0 and `frequency_penalty` 0 |
+
+At temperature 0 these servers keep the most likely token after their penalties, so with their shipped settings a penalty is the only default that can change a reply. LM Studio 0.4.30+2 applies a repeat penalty of 1.1 by default. Ollama 0.40.21, KoboldCpp 1.126.1 and llama-server, checked at llama.cpp 1579b0254527 and ik_llama.cpp 0af42f7cc83f, apply none, but llama-server takes its default repeat penalty from the GGUF's `general.sampling.penalty_repeat` metadata when the command line sets none. llama.cpp also runs its DRY and XTC samplers before it picks the token at temperature 0, and XTC can drop the most likely token. Both are off as built, but a launch flag or llama.cpp's `config.ini` can switch them on, and the GGUF's `general.sampling.xtc_probability` can switch XTC on. `greedy` therefore switches both off on llama.cpp, and on ik_llama.cpp too, although it skips both at temperature 0. Ollama 0.40.21 also serves through llama-server, but its request options have no DRY or XTC field, so on Ollama `greedy` cannot switch them off and relies on their being off.
+
+Planning refuses `greedy` with a temperature other than 0, with one of these fields already in `request_options`, on a platform without penalty fields (vLLM, SGLang, KTransformers and Strata, and the Accelerate and AirLLM workers, whose requests carry none), and in the `livebench` mode, whose requests upstream LiveBench sends. A `greedy` run records `"sampling": "greedy"` in its run configuration and metadata, so its configuration digest, its report cohort and the controls of the matched pair tool differ from those of an `engine` run. Greedy jobs therefore form a new cohort and are never pooled or paired with the published engine jobs. A written `engine` stays in the planned job parameters and in what is copied from them (the job's digest in the plan, an attempt's resolved run files, a LiveBench run's record and the `result-inputs` settings). The runner's metadata and configuration digest, the report cohort, the controls of both pair tools and the comparison key in the results index treat it as an absent field, so engine runs keep the digests and cohorts they had.
+
 ## Start here
 
 Use [Python 3.11–3.13][python] in an isolated [virtual environment][venv]. The core harness has no runtime dependencies; [psutil][psutil] is required for real hardware runs. Install backend packages in separate environments, using versions validated for Blackwell and your OS. Installing the harness alone does not install an engine. Use the setup scripts below for an explicitly selected platform; optional model downloads require a manifest. GPU drivers remain operator-managed.
@@ -90,7 +105,7 @@ Commands assume the repository is the current directory. Otherwise set `--projec
      --precision Q4_K_M --output artifacts/selected.lock.json
    ```
 
-4. Copy the appropriate [run examples](../../configs/runs/) to a local run file in the same directory. Fill the `REPLACE_...` values, hardware observations, paths, engine version, active chat-template SHA256, and placement settings. Choose an OS profile. Do not commit credentials or private output.
+4. Copy the appropriate [run examples](../../configs/runs/) to a local run file in the same directory. Fill the `REPLACE_...` values, hardware observations, paths, engine version, active chat-template SHA256, and placement settings. Choose an OS profile. Add `sampling` only for a [greedy run](#sampling). Do not commit credentials or private output.
 5. For server platforms, start **one local backend** and record its PID. Set the full endpoint path and actual served model name. For [Accelerate][accelerate]/[AirLLM][airllm], the harness starts a local worker in `worker_python` if supplied; install the project and backend dependencies in that interpreter first.
 6. Run and summarize:
 

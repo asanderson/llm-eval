@@ -4,9 +4,10 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from llm_eval.adapters import GREEDY_PENALTIES
 from llm_eval.artifacts import lock_artifact, verify_artifact
 from llm_eval.catalog import matrix, validate_catalog
-from llm_eval.common import read_json, write_json
+from llm_eval.common import digest, read_json, write_json
 from llm_eval.report import quantile, summarize
 from llm_eval.runner import grade, run, validate_config
 
@@ -67,6 +68,65 @@ class ProjectTests(unittest.TestCase):
         c["repeats"] = float("nan")
         with self.assertRaises(ValueError):
             validate_config(c, ROOT, True)
+
+    def test_sampling_of_a_run_config(self):
+        def config(platform, **changes):
+            c = read_json(ROOT / f"configs/runs/{platform}.example.json")
+            c.update(changes)
+            return c
+        for platform in ("llama.cpp", "ik_llama.cpp", "ollama", "lmstudio", "koboldcpp"):
+            with self.subTest(platform=platform):
+                validate_config(config(platform, sampling="greedy"), ROOT, True)
+                validate_config(config(platform, sampling="engine", temperature=0.7), ROOT, True)
+        for name, c, message in (
+                ("hot", config("llama.cpp", sampling="greedy", temperature=0.2), "sampling greedy needs temperature 0"),
+                ("worker", config("accelerate", sampling="greedy"), "accelerate worker does not take"),
+                ("layer-streaming worker", config("airllm", sampling="greedy"), "airllm worker does not take"),
+                ("penalty twice", config("ik_llama.cpp", sampling="greedy", request_options={"repeat_penalty": 1.1}),
+                 "request_options may not set repeat_penalty"),
+                ("alias twice", config("llama.cpp", sampling="greedy", request_options={"repetition_penalty": 1.1}),
+                 "request_options may not set repetition_penalty"),
+                ("undefined platform", config("vllm", sampling="greedy"), "sampling greedy is defined for the platforms"),
+                ("unknown mode", config("ollama", sampling="nucleus"), "sampling must be one of: engine, greedy"),
+                ("unknown mode on a worker", config("accelerate", sampling="nucleus"), "sampling must be one of")):
+            with self.subTest(name), self.assertRaisesRegex(ValueError, message):
+                validate_config(c, ROOT, True)
+        validate_config(config("accelerate", sampling="engine"), ROOT, True)      # the default sends nothing, so a worker takes it
+
+    def test_greedy_penalties_reach_the_adapter_and_engine_keeps_the_fingerprint(self):
+        response = {"text": "3973", "prompt_tokens": 4, "completion_tokens": 2, "elapsed_s": .1,
+                    "first_output_s": .01, "first_visible_s": .01, "backend_decode_tps": None}
+        with tempfile.TemporaryDirectory() as tmp, patch("llm_eval.telemetry.gpu_snapshot", return_value=[]), \
+                patch("llm_eval.telemetry.psutil", None):      # no sensor read: the host and paging fields of the cohorts are fixed
+            runs = {}
+            for name, sampling in (("absent", None), ("engine", "engine"), ("greedy", "greedy")):
+                c = read_json(ROOT / "configs/runs/llama.cpp.example.json")
+                c.update(suite=str(ROOT / "workloads/smoke.json"), repeats=1, warmups=0)
+                if sampling:
+                    c["sampling"] = sampling
+                path = Path(tmp) / (name + ".json")
+                write_json(path, c)
+                with patch("llm_eval.runner.HTTPAdapter") as adapter:
+                    adapter.return_value.generate.side_effect = lambda *a, **k: dict(response)
+                    out = run(path, ROOT, Path(tmp) / "results", synthetic=True)
+                runs[name] = (adapter.call_args[0][0], read_json(out / "metadata.json"))
+            sent = {name: adapter_config.get("sampling") for name, (adapter_config, _) in runs.items()}
+            self.assertEqual(sent, {"absent": None, "engine": None, "greedy": GREEDY_PENALTIES["llama.cpp"]})
+            meta = {name: metadata for name, (_, metadata) in runs.items()}
+            self.assertEqual({m["status"] for m in meta.values()}, {"completed"})
+            # `engine` written out is recorded as no setting at all: config and fingerprint are those of a run that never set it.
+            self.assertNotIn("sampling", meta["engine"]["config"])
+            self.assertEqual(meta["engine"]["config"], meta["absent"]["config"])
+            self.assertEqual(meta["engine"]["config_sha256"], meta["absent"]["config_sha256"])
+            self.assertEqual(meta["absent"]["config_sha256"], digest(meta["absent"]["config"]))
+            # `greedy` is recorded in the run's configuration, so it changes the fingerprint and forms a cohort of its own.
+            self.assertEqual(meta["greedy"]["config"], {**meta["absent"]["config"], "sampling": "greedy"})
+            self.assertNotEqual(meta["greedy"]["config_sha256"], meta["absent"]["config_sha256"])
+            cohorts = {}      # per task, each cohort's measured requests and mode: both engine runs in one, the greedy run apart
+            for row in summarize(Path(tmp) / "results", True):
+                cohorts.setdefault(row["task"], []).append((row["requests"], row["sampling"]))
+            self.assertEqual(set(cohorts), {task["id"] for task in read_json(ROOT / "workloads/smoke.json")["tasks"]})
+            self.assertTrue(all(sorted(rows) == [(1, "greedy"), (2, "engine")] for rows in cohorts.values()))
 
     def test_quality_checks_are_not_code_execution(self):
         self.assertTrue(grade('{"a":1}', {"check": {"type": "json_equal", "expected": {"a": 1}}}))

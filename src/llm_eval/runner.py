@@ -9,7 +9,7 @@ import time
 import uuid
 
 from . import __version__
-from .adapters import HTTPAdapter
+from .adapters import SAMPLING_MODES, HTTPAdapter, sampling_fields
 from .artifacts import verify_artifact
 from .common import digest, environment_kind, finite_number, read_json, write_json
 from .local_adapter import LocalAdapter
@@ -60,6 +60,15 @@ def validate_config(c, root, synthetic=False):
         raise ValueError('launch.threads exceeds hardware profile capacity')
     if c.get("allow_disk_offload", False) and c.get("lane") != "disk":
         raise ValueError("Disk-offload experiments require the disk lane")
+    # `sampling` (adapters.SAMPLING_MODES) is `engine` when absent. `greedy` needs temperature 0, a platform whose penalty
+    # fields are defined and request_options without any field greedy sends (adapters.PENALTY_FIELDS); a worker's requests
+    # carry no such field at all.
+    sampling = c.get("sampling", "engine")
+    if sampling not in SAMPLING_MODES:
+        raise ValueError("sampling must be one of: " + ", ".join(SAMPLING_MODES))
+    if sampling != "engine" and engine["protocol"] == "worker":
+        raise ValueError("sampling " + sampling + " sends penalty fields, which the " + c["platform"] + " worker does not take: use engine")
+    sampling_fields(sampling, c["platform"], c["temperature"], c.get("request_options"))
     if not synthetic:
         for key in ("backend_version", "tokenizer_revision", "chat_template_sha256", "placement_notes"):
             if not c.get(key) or "REPLACE" in c[key] or "TODO" in c[key]:
@@ -121,6 +130,8 @@ def run(config_path, root, output, synthetic=False):
     config_path, root = Path(config_path).resolve(), Path(root).resolve()
     c = read_json(config_path)
     engine, model = validate_config(c, root, synthetic)
+    if c.get("sampling") == "engine":      # the default, written or not, is not recorded: the config and its digest stay as they were
+        del c["sampling"]
     # Resolve file paths once, before passing the same absolute values into the child process.
     for key in ("suite", "artifact_root", "artifact_lock", "offload_dir"):
         if c.get(key):
@@ -173,7 +184,9 @@ def run(config_path, root, output, synthetic=False):
             write_json(out / "load-telemetry.json", load_sampler.samples)
             backend_pid = adapter.process.pid
         else:
-            adapter = HTTPAdapter(c)
+            # `greedy` adds the platform's neutral penalty fields to every request; `engine` adds none.
+            penalties = sampling_fields(c.get("sampling", "engine"), c["platform"], c["temperature"], c.get("request_options"))
+            adapter = HTTPAdapter(dict(c, sampling=penalties) if penalties else c)
             backend_pid = c.get("backend_pid")
         with Sampler(backend_pid=backend_pid, interval=c.get("telemetry_interval_s", 1.0)) as sampler:
             with open(out / "requests.jsonl", "w", encoding="utf-8") as handle:

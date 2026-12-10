@@ -19,6 +19,8 @@ def validate(case, root, mode=None):
     if not isinstance(case['config'], dict):
         raise ValueError('Resolved offload config must be an object')
     engine, model = runner.validate_config(case['config'], root, synthetic=True)
+    if mode == 'livebench' and case['config'].get('sampling', 'engine') != 'engine':
+        raise ValueError('sampling greedy applies to the requests of the runner: upstream LiveBench sends its own, without the penalty fields')
     if mode == 'matched-performance':
         if 'categories' in case or 'livebench' in case:
             raise ValueError('matched-performance uses its versioned workload')

@@ -52,7 +52,8 @@ def summarize(root, include_synthetic=False, group_by="task"):
                                  "os": c["os_id"], "lane": c.get("lane", "offload"),
                                  "task": row["task_id"] if group_by == "task" else "all",
                                  "category": category, "benchmark": benchmark,
-                                 "context": c["context_tokens"], "synthetic": meta["synthetic"],
+                                 "context": c["context_tokens"], "sampling": c.get("sampling", "engine"),
+                                 "synthetic": meta["synthetic"],
                                  "paging_observed": meta.get("memory_assessment", {}).get("paging_observed")}
     summaries = []
     for key, rows in groups.items():

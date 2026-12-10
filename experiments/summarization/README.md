@@ -91,13 +91,18 @@ preflight can verify a clean tracked checkout:
    campaign at a time. The examples use 16,384 configured context tokens, at most
    768 output tokens, seed 7 and temperature 0. A case with `sampling: greedy`
    (temperature 0 only) also sends the platform's penalty fields at their neutral
-   values (`adapters.GREEDY_PENALTIES`, defined for Ollama, LM Studio and
-   KoboldCpp): otherwise LM Studio 0.4.30+2 applies a repeat penalty of 1.1, where
-   Ollama 0.40.21 and KoboldCpp 1.126.1 apply none. The default, `engine`, sends
-   nothing beyond the seed and the temperature. With `greedy`, `request_options`
-   may not set a penalty. Optional `backend_pid` enables
-   backend process-tree memory sampling. Record placement yourself; this plugin
-   does not certify GPU residency or the number of offloaded layers.
+   values (`adapters.GREEDY_PENALTIES`, defined for Ollama, LM Studio, KoboldCpp,
+   llama.cpp and ik_llama.cpp): otherwise LM Studio 0.4.30+2 applies a repeat
+   penalty of 1.1, where Ollama 0.40.21 and KoboldCpp 1.126.1 apply none, and
+   llama-server, at the commits checked for
+   [model offloading](../model-offloading/README.md#sampling), applies none
+   unless the GGUF's `general.sampling.penalty_repeat` sets one. On
+   llama-server, `greedy` also switches the DRY and XTC samplers off, as that
+   section explains. The default, `engine`, sends nothing beyond the seed and
+   the temperature. With `greedy`, `request_options` may not set any of these
+   fields. Optional `backend_pid` enables backend process-tree memory sampling.
+   Record placement yourself; this plugin does not certify GPU residency or the
+   number of offloaded layers.
 
 ```sh
 python -m llm_eval plan --campaign configs/local/summary-run/campaign-ollama.json

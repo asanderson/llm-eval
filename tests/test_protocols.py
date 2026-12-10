@@ -109,6 +109,29 @@ class ProtocolTests(unittest.TestCase):
             with self.subTest(mode=mode, platform=platform, temperature=temperature), self.assertRaisesRegex(ValueError, message):
                 adapters.sampling_fields(mode, platform, temperature, extra)
 
+    def test_greedy_sampling_sends_llama_server_the_penalties_and_switches_dry_and_xtc_off(self):
+        # The names llama-server reads, checked at llama.cpp 1579b0254527 and ik_llama.cpp 0af42f7cc83f, at the values they
+        # are built with: a GGUF, a launch flag or llama.cpp's config.ini can change these defaults, a request overrides them.
+        neutral = {"repeat_penalty": 1.0, "presence_penalty": 0.0, "frequency_penalty": 0.0, "dry_multiplier": 0.0,
+                   "xtc_probability": 0.0}
+        self.assertEqual(set(adapters.GREEDY_PENALTIES), {"ollama", "lmstudio", "koboldcpp", "llama.cpp", "ik_llama.cpp"})
+        self.handler.bodies = []
+        for platform in ("llama.cpp", "ik_llama.cpp"):
+            with self.subTest(platform=platform):
+                self.assertEqual(adapters.GREEDY_PENALTIES[platform], neutral)
+                self.config["sampling"] = adapters.sampling_fields("greedy", platform, 0)
+                self.assertEqual(self.generate()["text"], "3973")
+                body = self.handler.bodies[-1]
+                self.assertEqual({k: body[k] for k in neutral}, neutral)
+                self.assertEqual((body["seed"], body["temperature"], body["max_tokens"]), (1, 0, 16))
+                for extra in ({"repeat_penalty": 1.1}, {"repetition_penalty": 1.1},      # an alias of repeat_penalty there
+                              {"dry_multiplier": 0.8}, {"xtc_probability": 0.5, "xtc_threshold": 0.1}):
+                    with self.assertRaisesRegex(ValueError, "request_options may not set " + next(iter(extra))):
+                        adapters.sampling_fields("greedy", platform, 0, extra)
+                with self.assertRaisesRegex(ValueError, "temperature 0"):
+                    adapters.sampling_fields("greedy", platform, 0.2)
+        self.assertEqual(adapters.sampling_fields("engine", "llama.cpp", 0.7), {})
+
     def test_sampling_fields_never_override_controlled_fields_or_request_options(self):
         for protocol, sampling, extra in (("ollama", {"seed": 2}, {}), ("openai", {"max_tokens": 9}, {}),
                                           ("openai", {"repeat_penalty": 1.0}, {"repeat_penalty": 1.3}),
