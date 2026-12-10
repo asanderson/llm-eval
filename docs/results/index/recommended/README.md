@@ -4,9 +4,9 @@
 
 | Experiment | Hardware | Published jobs | Matched groups | Evidence |
 |---|---|---:|---:|---|
-| [visual-analysis](../experiment/visual-analysis.md) | [raider-windows](../hardware/raider-windows.md) | 12 | 0 | [Results and reproduction](raider-windows/visual-analysis.md) |
-| [summarization](../experiment/summarization.md) | [raider-windows](../hardware/raider-windows.md) | 18 | 0 | [Results and reproduction](raider-windows/summarization.md) |
-| [categorization](../experiment/categorization.md) | [raider-windows](../hardware/raider-windows.md) | 36 | 0 | [Results and reproduction](raider-windows/categorization.md) |
+| [visual-analysis](../experiment/visual-analysis.md) | [raider-windows](../hardware/raider-windows.md) | 18 | 0 | [Results and reproduction](raider-windows/visual-analysis.md) |
+| [summarization](../experiment/summarization.md) | [raider-windows](../hardware/raider-windows.md) | 27 | 0 | [Results and reproduction](raider-windows/summarization.md) |
+| [categorization](../experiment/categorization.md) | [raider-windows](../hardware/raider-windows.md) | 54 | 0 | [Results and reproduction](raider-windows/categorization.md) |
 | [embedding-models](../experiment/embedding-models.md) | [raider-windows](../hardware/raider-windows.md) | 93 | 0 | [Results and reproduction](raider-windows/embedding-models.md) |
 | [decision-models](../experiment/decision-models.md) | [raider-windows](../hardware/raider-windows.md) | 18 | 3 | [Results and reproduction](raider-windows/decision-models.md) |
 | [model-offloading](../experiment/model-offloading.md) | [raider-windows](../hardware/raider-windows.md) | 127 | 0 | [Results and reproduction](raider-windows/model-offloading.md) |
