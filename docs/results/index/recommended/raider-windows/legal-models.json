@@ -4,6 +4,27 @@
     {
       "artifact_sha256": [],
       "candidate_comparison_sha256": null,
+      "case": "legal-workflow",
+      "code_revision": "98922eb21afae2ecfe3938ffa3258590030d3e48",
+      "cohort_digests": [
+        "233cd6bec67ded7ef6987225b301921d36a151b4980eeb8169a2255ad96abe22",
+        "d7597b0534bc6e6330ad515a327cf98deac5193dd914bfc67f2361becaf170c6",
+        "db23f683a9695836ce89986f237620c0df50d9f50a5566c5f3061e68779066cb"
+      ],
+      "config_sha256": null,
+      "job_id": "workflow-legal-models-1-047c18a9ef19",
+      "model": "llm-eval-nemotron-nano-30b",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "legal-models/campaign-20261208T025936Z-32edacf9-workflow-legal-models-1/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {}
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
       "case": "legal-score",
       "code_revision": "e69e23c502609a24da6b89744c32be3ea65f5fbd",
       "cohort_digests": [
