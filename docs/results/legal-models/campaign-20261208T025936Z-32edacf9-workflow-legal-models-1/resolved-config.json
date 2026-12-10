@@ -1,0 +1,65 @@
+{
+  "experiment": {
+    "campaign_id": "koboldcpp",
+    "code_revision": "98922eb21afae2ecfe3938ffa3258590030d3e48",
+    "experiment_id": "legal-models",
+    "experiment_run_id": "workflow-legal-models-1",
+    "job_ids": [
+      "workflow-legal-models-1-047c18a9ef19"
+    ],
+    "mode": "workflow",
+    "version": 2
+  },
+  "input_hashes": [
+    "0894c7d2f055caa62122ab3a48395074027c93ad22148ac915b894ace0f66cbe",
+    "1a87f5eb15c9c358a61c9d720386139b4daecb76eefcb27493d4f11bbed78db3",
+    "54dc75f6c8c825e38c3b85bf518556defec72471bf7acd05a430ecf62c7a2106",
+    "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae",
+    "cc7e4796d708b030f5e0daefaeee28327b569c578bcb3e76b814562cca1c4426"
+  ],
+  "jobs": [
+    {
+      "case_id": "legal-workflow",
+      "experiment_id": "legal-models",
+      "experiment_version": 2,
+      "hardware": {
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_config_id": "raider-windows",
+      "input_files": [
+        {
+          "sha256": "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae"
+        },
+        {
+          "sha256": "cc7e4796d708b030f5e0daefaeee28327b569c578bcb3e76b814562cca1c4426"
+        },
+        {
+          "sha256": "1a87f5eb15c9c358a61c9d720386139b4daecb76eefcb27493d4f11bbed78db3"
+        },
+        {
+          "sha256": "54dc75f6c8c825e38c3b85bf518556defec72471bf7acd05a430ecf62c7a2106"
+        },
+        {
+          "sha256": "0894c7d2f055caa62122ab3a48395074027c93ad22148ac915b894ace0f66cbe"
+        }
+      ],
+      "job_id": "workflow-legal-models-1-047c18a9ef19",
+      "mode": "workflow",
+      "parameters": {
+        "cohorts": [
+          "233cd6bec67ded7ef6987225b301921d36a151b4980eeb8169a2255ad96abe22",
+          "d7597b0534bc6e6330ad515a327cf98deac5193dd914bfc67f2361becaf170c6",
+          "db23f683a9695836ce89986f237620c0df50d9f50a5566c5f3061e68779066cb"
+        ],
+        "data_class": "public-synthetic",
+        "execution_kind": "model-run",
+        "identity": {
+          "harness": "koboldcpp",
+          "model": "llm-eval-nemotron-nano-30b"
+        },
+        "synthetic": false
+      }
+    }
+  ]
+}
