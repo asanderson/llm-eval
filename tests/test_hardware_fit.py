@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import shutil
 import socket
+import struct
 import subprocess
 import sys
 import tempfile
@@ -21,7 +22,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from llm_eval import readiness
+from llm_eval import gguf, readiness
 from llm_eval.adapters import GREEDY_PENALTIES
 from llm_eval.common import GIB, read_json, sha256_file, write_json
 from llm_eval.experiments import REGISTRY, list_experiments
@@ -31,6 +32,7 @@ from llm_eval.orchestration import worker
 from llm_eval.orchestration.planner import compile_campaign, revision
 from llm_eval.orchestration.scheduler import initialize, run_campaign
 from llm_eval.orchestration.setup import setup_campaign
+from llm_eval.reporting import recommend
 from llm_eval.reporting.experiment import build_report, sanitize
 from llm_eval.reporting.index import collect, matched, write_results_index
 from llm_eval.reporting.publish import publish_report, validate_bundle
@@ -461,6 +463,93 @@ sched_reserve:      CUDA0 compute buffer size =   525.00 MiB
 sched_reserve:      CUDA0 compute buffer size =   530.00 MiB
 [GIN] 2026/11/22 - 10:06:30 | 200 |  12.5s |  127.0.0.1 | POST  "/api/chat"
 """
+# MedGemma 2 E4B at Q8_0 as Ollama loaded it on native Windows on 2026-12-04, in that backend log's own lines: every layer on the
+# GPU, and the model's token and per-layer embedding tables, 3536 MiB of its 7632.94 MiB of weights, in host memory.
+LOG_HOST_TABLES = """\
+llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 5090 Laptop GPU) (0000:01:00.0) - 23151 MiB free
+print_info: n_layer               = 42
+load_tensors: loading model tensors, this can take a while... (load_mode = none)
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 41 repeating layers to GPU
+load_tensors: offloaded 43/43 layers to GPU
+load_tensors:        CUDA0 model buffer size =  4761.87 MiB
+load_tensors:    CUDA_Host model buffer size =  3536.00 MiB
+llama_context:  CUDA_Host  output buffer size =     1.00 MiB
+llama_kv_cache:      CUDA0 KV buffer size =    64.00 MiB
+llama_kv_cache:      CUDA0 KV buffer size =    40.00 MiB
+sched_reserve:      CUDA0 compute buffer size =   113.04 MiB
+sched_reserve:  CUDA_Host compute buffer size =    46.04 MiB
+"""
+HOST_TABLES_WEIGHT_BYTES = 8_003_717_408      # that artifact's GGUF: 7632.94 MiB
+# The same load as llama-server at llama.cpp 1579b02 logs it with memory mapping, its default: one CPU_Mapped buffer for
+# each separate range of the file that the host holds, here the two tables apart. The scheduler reserves its buffers twice.
+LOG_HOST_TABLES_MMAP = """\
+llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 5090 Laptop GPU) (0000:01:00.0) - 23151 MiB free
+print_info: n_layer               = 42
+load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 41 repeating layers to GPU
+load_tensors: offloaded 43/43 layers to GPU
+load_tensors:        CUDA0 model buffer size =  4761.87 MiB
+load_tensors:   CPU_Mapped model buffer size =  2856.00 MiB
+load_tensors:   CPU_Mapped model buffer size =   680.00 MiB
+llama_context:  CUDA_Host  output buffer size =     1.00 MiB
+llama_kv_cache:      CUDA0 KV buffer size =    64.00 MiB
+llama_kv_cache:      CUDA0 KV buffer size =    40.00 MiB
+sched_reserve:      CUDA0 compute buffer size =   120.00 MiB
+sched_reserve:  CUDA_Host compute buffer size =    46.04 MiB
+sched_reserve:      CUDA0 compute buffer size =   113.04 MiB
+"""
+# The same load as ik_llama.cpp 40d4ad0 logs it (`llm_load_tensors` in its src/llama.cpp), with --defer-ple: the per-layer
+# table is a deferred part of the host buffer, the token table its resident part. Weight buffers carry no `model`.
+LOG_HOST_TABLES_IK = """\
+llm_load_print_meta: n_layer          = 42
+llm_load_tensors: offloading 42 repeating layers to GPU
+llm_load_tensors: offloading non-repeating layers to GPU
+llm_load_tensors: offloaded 43/43 layers to GPU
+llm_load_tensors:        CPU buffer size =  2856.00 MiB (deferred, stays on file)
+llm_load_tensors:        CPU buffer size =   680.00 MiB (total of 1 resident buffers)
+llm_load_tensors:      CUDA0 buffer size =  4761.87 MiB
+llama_kv_cache_init:      CUDA0 KV buffer size =   104.00 MiB
+llama_init_from_model:  CUDA_Host  output buffer size =     1.00 MiB
+llama_init_from_model:      CUDA0 compute buffer size =   113.04 MiB
+llama_init_from_model:  CUDA_Host compute buffer size =    46.04 MiB
+"""
+# The input tables of that GGUF, as its header lists them: 262,144 tokens of 2,560 values and, for each of its 42 layers, 256
+# values more, both at Q8_0 (34 bytes per 32 values): 713,031,680 and 2,994,733,056 bytes, 680 and 2,856 MiB.
+Q8_0, F32 = 8, 0
+HOST_TABLES = [('token_embd.weight', Q8_0, (2560, 262144)), ('per_layer_token_embd.weight', Q8_0, (10752, 262144))]
+HOST_TABLES_BYTES = 3_707_764_736      # 3536 MiB, the host buffer of the log
+LAYER_TENSORS = [('blk.0.attn_q.weight', Q8_0, (2560, 2048)), ('output_norm.weight', F32, (2560,))]
+
+
+def gguf_header(tensors, metadata=(), version=3, magic=b'GGUF'):
+    """The header of a GGUF file as llama.cpp's writer lays it out, with no tensor data after it: the reader reads none.
+    `metadata` holds (key, value type, value), an array value as (element type, elements); `tensors` (name, ggml type, shape)."""
+    def text(value):
+        return struct.pack('<Q', len(value.encode('utf-8'))) + value.encode('utf-8')
+
+    def encode(kind, value):
+        if kind == 8:
+            return text(value)
+        if kind == 9:
+            inner, items = value
+            return struct.pack('<IQ', inner, len(items)) + b''.join(encode(inner, item) for item in items)
+        return struct.pack('<' + {0: 'B', 1: 'b', 2: 'H', 3: 'h', 4: 'I', 5: 'i', 6: 'f', 7: '?', 10: 'Q', 11: 'q', 12: 'd'}[kind], value)
+    header = magic + struct.pack('<IQQ', version, len(tensors), len(metadata))
+    header += b''.join(text(key) + struct.pack('<I', kind) + encode(kind, value) for key, kind, value in metadata)
+    for index, (name, kind, shape) in enumerate(tensors):
+        header += text(name) + struct.pack('<I', len(shape)) + b''.join(struct.pack('<Q', d) for d in shape) + struct.pack('<IQ', kind, 32 * index)
+    return header
+
+
+# Metadata of every value type the reader skips: strings, numbers, a boolean and arrays of strings and of numbers.
+GGUF_METADATA = [('general.architecture', 8, 'gemma4'), ('general.alignment', 4, 32), ('gemma4.block_count', 4, 42),
+                 ('gemma4.rope.freq_base', 6, 1000000.0), ('general.file_type', 4, 7), ('tokenizer.ggml.add_bos_token', 7, True),
+                 ('general.size', 10, 8_003_717_408), ('general.offset', 11, -1), ('general.scale', 12, 0.5), ('general.flags', 0, 1),
+                 ('general.sign', 1, -1), ('general.short', 2, 7), ('general.signed_short', 3, -7), ('general.int', 5, -9),
+                 ('tokenizer.ggml.tokens', 9, (8, ['<pad>', '<eos>', '<bos>', 'héllo'])), ('tokenizer.ggml.token_type', 9, (5, [3, 3, 3, 1])),
+                 ('tokenizer.ggml.merges', 9, (8, []))]
 # The managed LM Studio launch logs only its supervisor's line: the output of the model load is not kept.
 LOG_LMSTUDIO = 'lmstudio supervisor: llm-eval/1a2b3c4d5e6f/model.gguf loaded as fit:locked; server on 127.0.0.1:1234\n'
 NO_LOG = dict.fromkeys(('layers_offloaded', 'layers_total', 'model_layers', 'model_loads', 'partial_loads', 'gpu_model_buffer_mib',
@@ -553,8 +642,8 @@ class EvidenceTests(unittest.TestCase):
 
     def test_verdict_of_a_run_inside_vram(self):
         full = {'layers_offloaded': 63, 'layers_total': 63}
-        self.assertEqual(self.verdict(full), {'capacity_ok': True, 'placement': 'all_layers_on_gpu', 'gpu_rise_mib': 17500.0, 'rise_ok': True,
-                                              'in_vram': True, 'reason': None})
+        self.assertEqual(self.verdict(full), {'capacity_ok': True, 'placement': 'all_layers_on_gpu', 'gpu_rise_mib': 17500.0, 'rise_basis': 'weights',
+                                              'rise_basis_mib': 16384.0, 'rise_ok': True, 'in_vram': True, 'reason': None})
         self.assertEqual(self.verdict(full, peak_used_mib=22415.0)['in_vram'], True)      # exactly total minus reserve
         self.assertEqual(self.verdict({**full, 'cpu_kv_buffer_mib': 0.0})['placement'], 'all_layers_on_gpu')
         reported = self.verdict(ps={'size': 17_000_000_000, 'size_vram': 17_000_000_000}, require_layer_evidence=True)
@@ -599,6 +688,173 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(self.verdict(full, ps=ps)['placement'], 'all_layers_on_gpu')
         self.assertEqual(self.verdict({'layers_offloaded': 64, 'layers_total': 63})['placement'], 'unobserved')
         self.assertEqual(self.verdict({'layers_offloaded': 64, 'layers_total': 63}, ps=ps)['placement'], 'unobserved')
+
+    def test_model_buffers_of_one_device_add_up_and_compute_buffers_take_the_last_line(self):
+        ollama = evidence.parse_backend_log(LOG_HOST_TABLES)
+        self.assertEqual((ollama['layers_offloaded'], ollama['layers_total'], ollama['partial_loads'], ollama['gpu_model_buffer_mib'],
+                          ollama['host_model_buffer_mib'], ollama['cpu_kv_buffer_mib'], ollama['gpu_kv_buffer_mib'], ollama['gpu_compute_buffer_mib']),
+                         (43, 43, 0, 4761.87, 3536.0, None, 104.0, 113.04))      # the CUDA_Host output buffer is neither model, cache nor compute
+        # llama-server maps the two tables as two CPU_Mapped buffers: they add up to the one CUDA_Host buffer of Ollama, in either order.
+        mapped = evidence.parse_backend_log(LOG_HOST_TABLES_MMAP)
+        self.assertEqual(mapped, {**ollama, 'gpu_compute_buffer_mib': 113.04})
+        lines = LOG_HOST_TABLES_MMAP.splitlines(keepends=True)
+        swapped = ''.join(lines[:7] + [lines[8], lines[7]] + lines[9:])
+        self.assertEqual(evidence.parse_backend_log(swapped)['host_model_buffer_mib'], 3536.0)
+        self.assertEqual(evidence.parse_backend_log(LOG_HOST_TABLES_MMAP.replace('2856.00', '2856.01'))['host_model_buffer_mib'], 3536.01)
+        # Only the last load counts: buffers of an earlier load are not added to it.
+        twice = evidence.parse_backend_log(LOG_HOST_TABLES_MMAP + LOG_HOST_TABLES_MMAP)
+        self.assertEqual((twice['model_loads'], twice['host_model_buffer_mib'], twice['gpu_model_buffer_mib']), (2, 3536.0, 4761.87))
+
+    def test_ik_llama_cpp_weight_buffers_are_read_as_model_buffers(self):
+        ik = evidence.parse_backend_log(LOG_HOST_TABLES_IK)
+        self.assertEqual(ik, {'layers_offloaded': 43, 'layers_total': 43, 'model_layers': 42, 'model_loads': 1, 'partial_loads': 0,
+                              'gpu_model_buffer_mib': 4761.87, 'host_model_buffer_mib': 3536.0, 'gpu_kv_buffer_mib': 104.0,
+                              'cpu_kv_buffer_mib': None, 'gpu_compute_buffer_mib': 113.04, 'device_free_mib_at_load': None})
+        # Without --defer-ple the host buffer is one resident line.
+        resident = LOG_HOST_TABLES_IK.replace('llm_load_tensors:        CPU buffer size =  2856.00 MiB (deferred, stays on file)\n', '').replace(
+            '680.00 MiB (total of 1 resident buffers)', '3536.00 MiB (total of 1 resident buffers)')
+        self.assertEqual(evidence.parse_backend_log(resident), ik)
+        # The output, LoRA and compute lines of other functions are not weight buffers, and a line with `model` counts once.
+        others = LOG_HOST_TABLES_IK + ('llama_lora_adapter_init:      CUDA0 LoRA buffer size =    20.00 MiB\n'
+                                       'llama_init_from_model:      CUDA0  output buffer size =     2.00 MiB\n')
+        self.assertEqual(evidence.parse_backend_log(others), ik)
+        older = evidence.parse_backend_log('llm_load_tensors: offloaded 43/43 layers to GPU\n'
+                                           'llm_load_tensors:   CPU_Mapped model buffer size =   680.00 MiB\n')
+        self.assertEqual(older['host_model_buffer_mib'], 680.0)
+
+    def test_every_layer_on_the_gpu_with_a_host_buffer_is_judged_without_that_buffer(self):
+        log = evidence.parse_backend_log(LOG_HOST_TABLES)
+        weights, tables = HOST_TABLES_WEIGHT_BYTES / 2 ** 20, HOST_TABLES_BYTES / 2 ** 20
+        # The recorded run: 1326 MiB in use before the launch, a peak of 6613 MiB, so a rise of 5287 MiB, 69 % of the weights.
+        values = {'weight_mib': weights, 'baseline_used_mib': 1326.0, 'peak_used_mib': 6613.0, 'ps': {'size': 5_153_656_668, 'size_vram': 5_153_656_668}}
+        before = self.verdict(log, **values)      # no size of the input tables: hardware fit before this rule, and code generation
+        self.assertEqual((before['rise_basis'], before['rise_basis_mib'], before['rise_ok'], before['in_vram'], before['reason']),
+                         ('weights', weights, False, False, 'gpu_use_below_weights'))
+        after = self.verdict(log, input_table_mib=tables, **values)
+        self.assertEqual((after['placement'], after['rise_basis'], after['rise_ok'], after['in_vram'], after['reason']),
+                         ('all_layers_on_gpu', 'weights_minus_host_buffer', True, True, None))
+        self.assertAlmostEqual(after['rise_basis_mib'], weights - 3536.0)
+        self.assertEqual({k: after[k] for k in ('capacity_ok', 'gpu_rise_mib')}, {k: before[k] for k in ('capacity_ok', 'gpu_rise_mib')})
+        for text in (LOG_HOST_TABLES_MMAP, LOG_HOST_TABLES_IK):      # the same load as llama-server and ik_llama.cpp log it
+            self.assertEqual(self.verdict(evidence.parse_backend_log(text), input_table_mib=tables, **values), after)
+        # The rise must still reach 80 % of the basis: 0.8 * 4096.94 MiB is 3277.55 MiB above the baseline.
+        self.assertTrue(self.verdict(log, input_table_mib=tables, **{**values, 'peak_used_mib': 1326.0 + 3278})['in_vram'])
+        low = self.verdict(log, input_table_mib=tables, **{**values, 'peak_used_mib': 1326.0 + 3277})
+        self.assertEqual((low['rise_basis'], low['rise_ok'], low['reason']), ('weights_minus_host_buffer', False, 'gpu_use_below_weights'))
+        # The other checks keep their order: a peak above the reserve fails first.
+        over = self.verdict(log, input_table_mib=tables, **{**values, 'peak_used_mib': 22415.5})
+        self.assertEqual((over['rise_basis'], over['reason']), ('weights_minus_host_buffer', 'vram_reserve_exceeded'))
+
+    def test_without_consistent_host_buffer_evidence_the_rise_basis_stays_the_weights(self):
+        weights, tables = HOST_TABLES_WEIGHT_BYTES / 2 ** 20, HOST_TABLES_BYTES / 2 ** 20
+        full = evidence.parse_backend_log(LOG_HOST_TABLES)
+        values = {'weight_mib': weights, 'baseline_used_mib': 1326.0, 'peak_used_mib': 6613.0}      # enough without the host buffer only
+        cases = [
+            ('input tables unknown', dict(log=full, input_table_mib=None), 'all_layers_on_gpu', 'gpu_use_below_weights'),
+            ('no input table in the file', dict(log=full, input_table_mib=0.0), 'all_layers_on_gpu', 'gpu_use_below_weights'),
+            ('a host buffer larger than the input tables', dict(log=full, input_table_mib=680.0), 'all_layers_on_gpu', 'gpu_use_below_weights'),
+            ('no host model buffer', dict(log={**full, 'host_model_buffer_mib': None}), 'all_layers_on_gpu', 'gpu_use_below_weights'),
+            ('a host model buffer of 0 MiB', dict(log={**full, 'host_model_buffer_mib': 0.0}), 'all_layers_on_gpu', 'gpu_use_below_weights'),
+            ('partial offload', dict(log={**full, 'layers_offloaded': 20}), 'layers_on_cpu', 'layers_on_cpu'),
+            ('an earlier load left layers on the CPU', dict(log={**full, 'model_loads': 2, 'partial_loads': 1}), 'layers_on_cpu', 'layers_on_cpu'),
+            ('a reload, every layer on the GPU each time', dict(log={**full, 'model_loads': 2}), 'all_layers_on_gpu', 'gpu_use_below_weights'),
+            ('cache on the CPU', dict(log={**full, 'cpu_kv_buffer_mib': 64.0}), 'layers_on_cpu', 'layers_on_cpu'),
+            ('a host buffer as large as the weights', dict(log={**full, 'host_model_buffer_mib': weights}, input_table_mib=weights),
+             'all_layers_on_gpu', 'gpu_use_below_weights'),
+            ('a host buffer larger than the weights', dict(log={**full, 'host_model_buffer_mib': 9000.0}, input_table_mib=9000.0),
+             'all_layers_on_gpu', 'gpu_use_below_weights'),
+            ('no GPU model buffer', dict(log={**full, 'gpu_model_buffer_mib': None}), 'all_layers_on_gpu', 'gpu_use_below_weights'),
+            ('a GPU model buffer of 0 MiB', dict(log={**full, 'gpu_model_buffer_mib': 0.0}), 'all_layers_on_gpu', 'gpu_use_below_weights'),
+            ('no layer line, Ollama reports the model in VRAM', dict(log={**full, 'layers_offloaded': None, 'layers_total': None},
+                                                                    ps={'size': 5_153_656_668, 'size_vram': 5_153_656_668}), 'reported_in_vram', 'gpu_use_below_weights'),
+            ('no placement report', dict(log={**full, 'layers_offloaded': None, 'layers_total': None}), 'unobserved', 'gpu_use_below_weights'),
+        ]
+        for name, changes, placement, reason in cases:
+            with self.subTest(name):
+                new = self.verdict(**{'input_table_mib': tables, **values, **changes})
+                self.assertEqual(new, self.verdict(**values, **{k: v for k, v in changes.items() if k != 'input_table_mib'}))      # as before this rule
+                self.assertEqual((new['rise_basis'], new['rise_basis_mib'], new['placement'], new['reason']), ('weights', weights, placement, reason))
+
+    def test_the_host_buffer_is_subtracted_up_to_the_input_tables_and_a_tolerance(self):
+        full = {**NO_LOG, 'layers_offloaded': 43, 'layers_total': 43, 'model_loads': 1, 'partial_loads': 0, 'gpu_model_buffer_mib': 4761.87}
+        weights = HOST_TABLES_WEIGHT_BYTES / 2 ** 20
+        self.assertEqual(evidence.INPUT_TABLES, ('token_embd.weight', 'per_layer_token_embd.weight'))
+        self.assertEqual(evidence.INPUT_TABLE_TOLERANCE_MIB, 16.0)
+        for host, tables, basis in ((3536.0, 3536.0, 'weights_minus_host_buffer'), (3552.0, 3536.0, 'weights_minus_host_buffer'),
+                                    (3552.01, 3536.0, 'weights'), (680.0, 3536.0, 'weights_minus_host_buffer'),      # part of the tables only
+                                    (3536.0, 680.0, 'weights'), (3536.0, 3520.0, 'weights_minus_host_buffer')):
+            with self.subTest(host=host, tables=tables):
+                name, mib = evidence.rise_basis(weights, {**full, 'host_model_buffer_mib': host}, 'all_layers_on_gpu', tables)
+                self.assertEqual((name, mib), (basis, weights - host if basis != 'weights' else weights))
+        # No floor: a model whose tables are more than half its weights has its basis lowered by all of them.
+        self.assertEqual(evidence.rise_basis(4000.0, {**full, 'host_model_buffer_mib': 2500.0}, 'all_layers_on_gpu', 2500.0),
+                         ('weights_minus_host_buffer', 1500.0))
+        self.assertEqual(evidence.rise_basis(4000.0, {**full, 'host_model_buffer_mib': 4000.0}, 'all_layers_on_gpu', 4000.0), ('weights', 4000.0))
+        self.assertFalse(hasattr(evidence, 'MIN_RISE_BASIS_FRACTION'))
+
+    def test_a_partial_offload_of_single_tensors_keeps_the_weights_as_the_basis(self):
+        # gpt-oss-20b's published figures (11548.58 MiB of weights, a 586.82 MiB token table on the host, 10949 MiB on the GPU)
+        # with the experts of some layers kept on the CPU, as --n-cpu-moe, --override-tensor or KoboldCpp's --moecpu do: the
+        # layer line still counts every layer as offloaded. Each case is judged against the weights, as before this rule.
+        weights, table, gpu_full = 11548.58, 586.82, 10949.0
+        experts = (gpu_full - 1300.0) / 24
+        for layers in (1, 6, 11, 14, 18):
+            with self.subTest(layers=layers):
+                host, gpu = table + layers * experts, gpu_full - layers * experts
+                log = evidence.parse_backend_log(f'load_tensors: offloaded 25/25 layers to GPU\nload_tensors:        CUDA0 model buffer size = {gpu:.2f} MiB\n'
+                                                 f'load_tensors:   CPU_Mapped model buffer size = {host:.2f} MiB\n')
+                values = {'weight_mib': weights, 'baseline_used_mib': 1315.0, 'peak_used_mib': 1315.0 + gpu + 509}
+                new = self.verdict(log, input_table_mib=table, **values)
+                self.assertEqual(new, self.verdict(log, **values))
+                self.assertEqual(new['rise_basis'], 'weights')
+                self.assertEqual(new['reason'], 'gpu_use_below_weights' if layers >= 6 else None)      # one layer of experts is within the 20 % slack
+        full = evidence.parse_backend_log('load_tensors: offloaded 25/25 layers to GPU\nload_tensors:        CUDA0 model buffer size = 10949.00 MiB\n'
+                                          'load_tensors:   CPU_Mapped model buffer size =   586.82 MiB\n')
+        placed = self.verdict(full, input_table_mib=table, weight_mib=weights, baseline_used_mib=1315.0, peak_used_mib=12776.0)
+        self.assertEqual((placed['rise_basis'], placed['in_vram']), ('weights_minus_host_buffer', True))
+        self.assertAlmostEqual(placed['rise_basis_mib'], weights - table)
+
+
+class GgufTests(TempCase):
+    def write(self, data, name='model.gguf'):
+        (self.path / name).write_bytes(data)
+        return self.path / name
+
+    def test_the_tensor_table_is_read_from_the_header(self):
+        header = gguf_header(HOST_TABLES + LAYER_TENSORS, GGUF_METADATA)
+        expected = {'token_embd.weight': (8, (2560, 262144)), 'per_layer_token_embd.weight': (8, (10752, 262144)),
+                    'blk.0.attn_q.weight': (8, (2560, 2048)), 'output_norm.weight': (0, (2560,))}
+        self.assertEqual(gguf.tensors(self.write(header)), expected)
+        self.assertEqual(gguf.tensors(self.write(header + b'\0' * 4096, 'with-data.gguf')), expected)      # the data after it is not read
+        self.assertEqual(gguf.tensors(self.write(gguf_header(HOST_TABLES, version=2), 'v2.gguf')), dict(list(expected.items())[:2]))
+        self.assertEqual(gguf.tensors(self.write(gguf_header([]), 'empty.gguf')), {})
+
+    def test_sizes_follow_the_ggml_types(self):
+        self.assertEqual([gguf.nbytes(kind, shape) for _, kind, shape in HOST_TABLES], [713_031_680, 2_994_733_056])
+        self.assertEqual(gguf.nbytes(0, (2560,)), 10240)                      # F32
+        self.assertEqual(gguf.nbytes(12, (5120, 248320)), 715_161_600)        # Q4_K: Qwen 3.8's token table, 682.03 MiB
+        self.assertEqual(gguf.nbytes(14, (5376, 262144)), 1_156_055_040)      # Q6_K
+        self.assertEqual(gguf.nbytes(39, (2880, 32, 4)), 2880 * 32 * 4 // 32 * 17)      # MXFP4
+        self.assertIsNone(gguf.nbytes(144, (2560, 262144)))                   # IQ4_KS, a type of ik_llama.cpp only
+        self.assertIsNone(gguf.nbytes(36, (2560, 16)))                        # I2_S, ik_llama.cpp's id that llama.cpp leaves free
+        with self.assertRaisesRegex(ValueError, 'whole number of blocks'):
+            gguf.nbytes(8, (2500, 16))
+
+    def test_a_file_that_is_not_a_readable_gguf_is_refused(self):
+        header = gguf_header(HOST_TABLES + LAYER_TENSORS, GGUF_METADATA)
+        cases = [('another format', b'{"__metadata__": {}}'), ('empty', b''), ('version 1', gguf_header(HOST_TABLES, version=1)),
+                 ('version 4', gguf_header(HOST_TABLES, version=4)), ('wrong magic', gguf_header(HOST_TABLES, magic=b'GGML')),
+                 ('a metadata value of an unknown type', b'GGUF' + struct.pack('<IQQ', 3, 0, 1) + struct.pack('<Q', 11) + b'general.odd'
+                  + struct.pack('<I', 13) + b'\0' * 8),
+                 ('arrays nested deeper than the readers accept', gguf_header([], [('general.deep', 9, (9, [(9, [(9, [(9, [(9, [(4, [1])])])])])]))])),
+                 ('a tensor of five dimensions', gguf_header([('t.weight', 0, (1, 1, 1, 1, 1))])),
+                 ('a tensor of no dimension', gguf_header([('t.weight', 0, ())])),
+                 ('a tensor listed twice', gguf_header(HOST_TABLES[:1] * 2))]
+        cases += [(f'cut after {size} of {len(header)} bytes', header[:size]) for size in range(0, len(header), 7)]
+        for name, data in cases:
+            with self.subTest(name):
+                with self.assertRaises(ValueError):
+                    gguf.tensors(self.write(data))
 
 
 class RegistrationTests(unittest.TestCase):
@@ -727,11 +983,18 @@ class MeasuredCase(TempCase):
         case = {'identity': {'harness': 'ollama', 'model': 'qwen38-27b-q4_k_m'}, 'config': config or self.config(), 'server_mode': 'managed', **changes}
         return {k: v for k, v in case.items() if v is not KeyError}
 
-    def lock(self, weight_bytes, precision='Q4_K_M'):
+    def lock(self, weight_bytes, precision='Q4_K_M', files=()):
         lock = {'schema_version': 1, 'source_repo': 'fictional-lab/fixture-GGUF', 'source_revision': '1' * 40, 'precision': precision,
-                'weight_bytes': weight_bytes, 'files': [], 'base_model_repo': 'fictional-lab/fixture'}
+                'weight_bytes': weight_bytes, 'files': list(files), 'base_model_repo': 'fictional-lab/fixture'}
         write_json(self.path / 'artifact.lock.json', lock)
         return lock
+
+    def gguf(self, name, tensors, metadata=GGUF_METADATA, weight=True, content=None):
+        """A file in the artifact root, a GGUF header of these tensors unless `content` is given, and its lock entry."""
+        path = self.path / 'artifact' / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(gguf_header(tensors, metadata) if content is None else content)
+        return {'path': name, 'bytes': path.stat().st_size, 'sha256': sha256_file(path), 'weight': weight}
 
 
 class MeasuredValidationTests(MeasuredCase):
@@ -1054,9 +1317,9 @@ class MeasuredRunTests(MeasuredCase):
     def job(self, case):
         return {'mode': 'measured', 'hardware': dict(RAIDER), 'parameters': case}
 
-    def real_case(self, weight_bytes=16 * GIB, config=None, **changes):
-        """A case that passes the real-run checks: a lock of the given weight and exact provenance values."""
-        self.locked = self.lock(weight_bytes)
+    def real_case(self, weight_bytes=16 * GIB, config=None, files=(), **changes):
+        """A case that passes the real-run checks: a lock of the given weight and files, and exact provenance values."""
+        self.locked = self.lock(weight_bytes, files=files)
         values = {'endpoint': self.endpoint, 'served_model': 'fit:locked', 'backend_version': '0.40.17', 'tokenizer_revision': 'fixture-revision',
                   'chat_template_sha256': 'c' * 64, 'placement_notes': 'every layer requested on the GPU, 16 threads',
                   'hardware_attestation': {'power': 'fixture'}, **(config or {})}
@@ -1130,10 +1393,11 @@ class MeasuredRunTests(MeasuredCase):
         self.assertEqual(sorted((m['category'], m['status'], m['synthetic'], m['measured_requests']) for m in runs),
                          [('coding', 'completed', True, 3), ('math', 'completed', True, 3)])
         self.out = out
-        self.assertEqual(self.evidence('experiment', 'record', 'schema_version', 'synthetic', 'verdict', 'reason', 'requested', 'evidence_basis', 'peak_used_mib'), {
+        self.assertEqual(self.evidence('experiment', 'record', 'schema_version', 'synthetic', 'verdict', 'reason', 'requested', 'evidence_basis', 'peak_used_mib',
+                                       'rise_basis', 'rise_basis_mib', 'input_table_bytes', 'input_table_mib'), {
             'experiment': 'hardware-fit', 'record': 'fit-evidence', 'schema_version': 1, 'synthetic': True, 'verdict': 'not_assessed', 'reason': None,
             'requested': {'platform': 'ollama', 'gpu_layers': 999, 'gpu_offload': None, 'context_tokens': 8192, 'threads': 16},
-            'evidence_basis': [], 'peak_used_mib': None})
+            'evidence_basis': [], 'peak_used_mib': None, 'rise_basis': None, 'rise_basis_mib': None, 'input_table_bytes': None, 'input_table_mib': None})
         self.assertEqual([p.name for p in (out / 'fit').iterdir()], ['metadata.json'])      # no telemetry of its own
         self.assertEqual(case, planned)      # the planned parameters are not changed by the run
 
@@ -1165,14 +1429,17 @@ class MeasuredRunTests(MeasuredCase):
         self.assertEqual(self.events[-1], 'reading')
         record = self.evidence()
         self.assertEqual({k: record[k] for k in (
-            'experiment', 'record', 'synthetic', 'verdict', 'reason', 'weight_bytes', 'weight_mib', 'gpu_name', 'total_mib', 'reserve_mib', 'baseline_used_mib',
-            'peak_used_mib', 'gpu_rise_mib', 'capacity_ok', 'rise_ok', 'placement', 'layers_offloaded', 'layers_total', 'model_layers', 'model_loads',
-            'partial_loads', 'gpu_model_buffer_mib', 'cpu_kv_buffer_mib', 'ollama_size_bytes', 'ollama_size_vram_bytes', 'error_type', 'evidence_basis',
-            'min_gpu_weight_fraction', 'require_layer_evidence')}, {
+            'experiment', 'record', 'synthetic', 'verdict', 'reason', 'weight_bytes', 'weight_mib', 'input_table_bytes', 'input_table_mib', 'gpu_name',
+            'total_mib', 'reserve_mib', 'baseline_used_mib', 'peak_used_mib', 'gpu_rise_mib', 'rise_basis', 'rise_basis_mib', 'capacity_ok', 'rise_ok',
+            'placement', 'layers_offloaded', 'layers_total', 'model_layers', 'model_loads', 'partial_loads', 'gpu_model_buffer_mib', 'host_model_buffer_mib',
+            'cpu_kv_buffer_mib', 'ollama_size_bytes', 'ollama_size_vram_bytes', 'error_type', 'evidence_basis', 'min_gpu_weight_fraction',
+            'require_layer_evidence')}, {
             'experiment': 'hardware-fit', 'record': 'fit-evidence', 'synthetic': False, 'verdict': 'in_vram', 'reason': None, 'weight_bytes': 16 * GIB,
-            'weight_mib': 16384.0, 'gpu_name': GPU_NAME, 'total_mib': 24463.0, 'reserve_mib': 2048, 'baseline_used_mib': 1000.0, 'peak_used_mib': 18500.0,
-            'gpu_rise_mib': 17500.0, 'capacity_ok': True, 'rise_ok': True, 'placement': 'all_layers_on_gpu', 'layers_offloaded': 63, 'layers_total': 63,
-            'model_layers': 62, 'model_loads': 1, 'partial_loads': 0, 'gpu_model_buffer_mib': 15480.25, 'cpu_kv_buffer_mib': None,
+            'weight_mib': 16384.0, 'input_table_bytes': None, 'input_table_mib': None, 'gpu_name': GPU_NAME, 'total_mib': 24463.0, 'reserve_mib': 2048,
+            'baseline_used_mib': 1000.0, 'peak_used_mib': 18500.0, 'gpu_rise_mib': 17500.0,
+            'rise_basis': 'weights', 'rise_basis_mib': 16384.0,      # the lock lists no GGUF whose input tables could explain the host buffer
+            'capacity_ok': True, 'rise_ok': True, 'placement': 'all_layers_on_gpu', 'layers_offloaded': 63, 'layers_total': 63, 'model_layers': 62,
+            'model_loads': 1, 'partial_loads': 0, 'gpu_model_buffer_mib': 15480.25, 'host_model_buffer_mib': 525.13, 'cpu_kv_buffer_mib': None,
             'ollama_size_bytes': 17_500_000_000,
             'ollama_size_vram_bytes': 17_500_000_000, 'error_type': None, 'evidence_basis': ['gpu_telemetry', 'backend_log', 'ollama_ps'],
             'min_gpu_weight_fraction': 0.8, 'require_layer_evidence': False})
@@ -1191,8 +1458,11 @@ class MeasuredRunTests(MeasuredCase):
         self.assertEqual([r['data'] for r in records if r['source_file'] == 'fit/telemetry.json'], samples)
         supplement, markdown = fit.report_supplement(records + [{**r, 'latest_attempt': False} for r in records])
         self.assertEqual(len(supplement['jobs']), 1)
+        self.assertEqual({k: supplement['jobs'][0][k] for k in ('rise_basis', 'rise_basis_mib', 'weight_mib', 'host_model_buffer_mib', 'input_table_mib')},
+                         {'rise_basis': 'weights', 'rise_basis_mib': 16384.0, 'weight_mib': 16384.0, 'host_model_buffer_mib': 525.13, 'input_table_mib': None})
         self.assertIn('backend confirmed', markdown)
         self.assertIn('30–30', markdown)
+        self.assertIn('| weights 16384.0 | 525.1 (3 %) |', markdown)
         self.assertEqual(supplement['by_runtime'][0]['attempts'], 1)
         bundle = report / 'bundle' / read_json(report / 'publication.json')['report_path']
         self.assertEqual(read_json(bundle / 'hardware-fit-summary.json'), supplement)
@@ -1238,6 +1508,82 @@ class MeasuredRunTests(MeasuredCase):
         self.assertEqual(self.evidence('verdict', 'rise_ok', 'gpu_rise_mib', 'min_gpu_weight_fraction'),
                          {'verdict': 'in_vram', 'rise_ok': True, 'gpu_rise_mib': 10000.0, 'min_gpu_weight_fraction': 0.5})
 
+    def test_embedding_tables_in_host_memory_leave_the_rise_basis(self):
+        # The readings of MedGemma 2 E4B on Ollama of 2026-12-04: a rise of 5287 MiB, 69 % of the weights. Recorded then as
+        # not_assessed with gpu_use_below_weights; judged against the weights minus the 3536 MiB of input tables in host
+        # memory, which the GGUF's header lists, it stayed inside VRAM.
+        weights = HOST_TABLES_WEIGHT_BYTES / 2 ** 20
+        medgemma = self.gguf('medgemma.gguf', HOST_TABLES + LAYER_TENSORS)
+        readings = dict(used=(1326.0, 6613.0))
+        for name, log in (('Ollama', LOG_HOST_TABLES), ('llama-server', LOG_HOST_TABLES_MMAP), ('ik_llama.cpp', LOG_HOST_TABLES_IK)):
+            with self.subTest(name):
+                result = self.run_real(self.real_case(HOST_TABLES_WEIGHT_BYTES, files=[medgemma]), log=log, out=name, **readings)
+                self.assertEqual(result, {'status': 'succeeded', 'result_path': 'measurements', 'benchmark': 'category-smoke'})
+                record = self.evidence()
+                self.assertEqual({k: record[k] for k in ('verdict', 'reason', 'fit_class', 'placement', 'gpu_rise_mib', 'rise_basis', 'rise_ok',
+                                                         'input_table_bytes', 'input_table_mib', 'host_model_buffer_mib', 'gpu_model_buffer_mib',
+                                                         'min_gpu_weight_fraction')}, {
+                    'verdict': 'in_vram', 'reason': None, 'fit_class': 'backend_confirmed', 'placement': 'all_layers_on_gpu', 'gpu_rise_mib': 5287.0,
+                    'rise_basis': 'weights_minus_host_buffer', 'rise_ok': True, 'input_table_bytes': HOST_TABLES_BYTES, 'input_table_mib': 3536.0,
+                    'host_model_buffer_mib': 3536.0, 'gpu_model_buffer_mib': 4761.87, 'min_gpu_weight_fraction': 0.8})
+                self.assertAlmostEqual(record['rise_basis_mib'], weights - 3536.0)
+        # The basis and the host buffer reach the report.
+        supplement, markdown = study.report_supplement([{'job_id': 'j', 'attempt_id': 'a', 'source_file': 'fit/metadata.json', 'latest_attempt': True,
+                                                         'data': record}])
+        self.assertEqual({k: supplement['jobs'][0][k] for k in ('rise_basis', 'host_model_buffer_mib', 'input_table_mib')},
+                         {'rise_basis': 'weights_minus_host_buffer', 'host_model_buffer_mib': 3536.0, 'input_table_mib': 3536.0})
+        self.assertIn('| weights minus host buffer 4096.9 | 3536.0 (46 %) |', markdown)
+        # A GGUF whose input tables are the token embeddings alone cannot explain a 3536 MiB host buffer: it holds other
+        # weights, so the basis is the weights and the same readings fail as they did.
+        token_only = self.gguf('token-only.gguf', HOST_TABLES[:1] + LAYER_TENSORS)
+        result = self.run_real(self.real_case(HOST_TABLES_WEIGHT_BYTES, files=[token_only]), log=LOG_HOST_TABLES, out='token-only', **readings)
+        self.assertEqual(result, {'status': 'failed', 'reason': 'gpu_use_below_weights', 'result_path': 'measurements', 'benchmark': 'category-smoke'})
+        self.assertEqual(self.evidence('verdict', 'fit_class', 'rise_basis', 'rise_basis_mib', 'rise_ok', 'input_table_mib', 'host_model_buffer_mib'), {
+            'verdict': 'not_assessed', 'fit_class': 'inconclusive', 'rise_basis': 'weights', 'rise_basis_mib': weights, 'rise_ok': False,
+            'input_table_mib': 680.0, 'host_model_buffer_mib': 3536.0})
+        # Without a readable GGUF in the lock the tables are unknown: the basis is the weights.
+        result = self.run_real(self.real_case(HOST_TABLES_WEIGHT_BYTES), log=LOG_HOST_TABLES, out='no-gguf', **readings)
+        self.assertEqual(result['reason'], 'gpu_use_below_weights')
+        self.assertEqual(self.evidence('rise_basis', 'input_table_bytes', 'input_table_mib'), {'rise_basis': 'weights', 'input_table_bytes': None,
+                                                                                              'input_table_mib': None})
+        # Without the host buffer line the basis is the weights too.
+        no_host = LOG_HOST_TABLES.replace('load_tensors:    CUDA_Host model buffer size =  3536.00 MiB\n', '')
+        result = self.run_real(self.real_case(HOST_TABLES_WEIGHT_BYTES, files=[medgemma]), log=no_host, out='no-host-buffer', **readings)
+        self.assertEqual(result['reason'], 'gpu_use_below_weights')
+        self.assertEqual(self.evidence('rise_basis', 'rise_basis_mib', 'host_model_buffer_mib'), {'rise_basis': 'weights', 'rise_basis_mib': weights,
+                                                                                                  'host_model_buffer_mib': None})
+        # A load that left layers on the CPU fails on placement whatever its host buffer.
+        partial = LOG_HOST_TABLES.replace('offloaded 43/43', 'offloaded 30/43')
+        result = self.run_real(self.real_case(HOST_TABLES_WEIGHT_BYTES, files=[medgemma]), log=partial, out='partial', **readings)
+        self.assertEqual(result['reason'], 'layers_on_cpu')
+        self.assertEqual(self.evidence('verdict', 'rise_basis', 'rise_basis_mib'), {'verdict': 'not_in_vram', 'rise_basis': 'weights', 'rise_basis_mib': weights})
+        # LM Studio keeps no placement lines, so its run of the same model is still judged against the weights.
+        config = dict(platform='lmstudio', protocol='openai', endpoint=self.endpoint.replace('/api/chat', '/v1/chat/completions'),
+                      launch={'model_file': 'm.gguf', 'gpu_offload': 'max'})
+        case = self.real_case(HOST_TABLES_WEIGHT_BYTES, config=config, files=[medgemma], identity={'harness': 'lmstudio', 'model': 'qwen38-27b-q4_k_m'})
+        result = self.run_real(case, used=(1326.0, 6611.0), log=LOG_LMSTUDIO, out='lmstudio')
+        self.assertEqual(result['reason'], 'gpu_use_below_weights')
+        self.assertEqual(self.evidence('placement', 'rise_basis', 'rise_basis_mib', 'input_table_mib'),
+                         {'placement': 'unobserved', 'rise_basis': 'weights', 'rise_basis_mib': weights, 'input_table_mib': 3536.0})
+
+    def test_the_input_tables_are_read_from_the_headers_of_the_locked_gguf_files(self):
+        root = self.path / 'artifact'
+        full = self.gguf('model.gguf', HOST_TABLES + LAYER_TENSORS)
+        self.assertEqual(measured.input_table_bytes(root, {'files': [full]}), HOST_TABLES_BYTES)
+        # A GGUF split into parts: each part lists its own tensors. A file that is not a weight is not read.
+        parts = [self.gguf('model-00001-of-00002.gguf', HOST_TABLES[:1] + LAYER_TENSORS[:1]),
+                 self.gguf('model-00002-of-00002.gguf', HOST_TABLES[1:] + LAYER_TENSORS[1:]),
+                 self.gguf('README.md', [], weight=False, content=b'# not a GGUF\n')]
+        self.assertEqual(measured.input_table_bytes(root, {'files': parts}), HOST_TABLES_BYTES)
+        self.assertEqual(measured.input_table_bytes(root, {'files': [self.gguf('layers.gguf', LAYER_TENSORS)]}), 0)
+        unknown = self.gguf('ik-type.gguf', [('token_embd.weight', 144, (2560, 262144))] + LAYER_TENSORS)      # IQ4_KS of ik_llama.cpp
+        for name, files in (('a weight file that is not a GGUF', [full, self.gguf('model.safetensors', [], content=b'{"header": 1}')]),
+                            ('a table of a type the reader has no size for', [unknown]),
+                            ('a weight file that is missing', [{**full, 'path': 'gone.gguf'}]),
+                            ('no weight file', parts[2:]), ('no file', [])):
+            with self.subTest(name):
+                self.assertIsNone(measured.input_table_bytes(root, {'files': files}))
+
     def test_no_gpu_reading_fails_before_any_launch(self):
         other = [{'index': '0', 'name': 'NVIDIA GeForce RTX 4090', 'total_mib': 24564.0, 'used_mib': 500.0}]
         unread = [{'index': '0', 'name': GPU_NAME, 'total_mib': 24463.0, 'used_mib': None}]
@@ -1276,6 +1622,9 @@ class MeasuredRunTests(MeasuredCase):
         self.assertEqual([Path(r[0]['suite']).name for r in self.runs], ['reasoning.json', 'math.json'])
         self.assertEqual(self.launched.call_count, 1)      # one backend, one workdir, for every suite of the job
         self.assertEqual(self.evidence('fit_class', 'failure_stage'), {'fit_class': 'inconclusive', 'failure_stage': 'request'})
+        # No verdict is drawn for an incomplete run, so it records no rise basis, though its readings and host buffer are kept.
+        self.assertEqual(self.evidence('verdict', 'rise_basis', 'rise_basis_mib', 'rise_ok', 'peak_used_mib', 'host_model_buffer_mib'), {
+            'verdict': 'not_assessed', 'rise_basis': None, 'rise_basis_mib': None, 'rise_ok': None, 'peak_used_mib': 18500.0, 'host_model_buffer_mib': 525.13})
         self.assertEqual(self.run_real(case, statuses=('skipped', 'skipped'), out='skipped')['status'], 'skipped')
         # An incomplete suite can retain its raw layer readings without establishing a fit verdict.
         result = self.run_real(case, statuses=('completed', 'completed_with_errors'), log=LOG_PARTIAL, out='both')
@@ -1289,9 +1638,10 @@ class MeasuredRunTests(MeasuredCase):
         identity = {'harness': 'lmstudio', 'model': 'qwen38-27b-q4_k_m'}
         result = self.run_real(self.real_case(config=config, identity=identity), log=LOG_LMSTUDIO)
         self.assertEqual(result['status'], 'succeeded')
-        self.assertEqual(self.evidence('verdict', 'placement', 'evidence_basis', 'ollama_size_bytes', 'requested'), {
+        self.assertEqual(self.evidence('verdict', 'placement', 'evidence_basis', 'ollama_size_bytes', 'requested', 'rise_basis', 'rise_basis_mib'), {
             'verdict': 'in_vram', 'placement': 'unobserved', 'evidence_basis': ['gpu_telemetry'], 'ollama_size_bytes': None,
-            'requested': {'platform': 'lmstudio', 'gpu_layers': None, 'gpu_offload': 'max', 'context_tokens': 8192, 'threads': None}})
+            'requested': {'platform': 'lmstudio', 'gpu_layers': None, 'gpu_offload': 'max', 'context_tokens': 8192, 'threads': None},
+            'rise_basis': 'weights', 'rise_basis_mib': 16384.0})
         self.assertEqual(self.evidence('fit_class'), {'fit_class': 'telemetry_consistent'})
         self.assertEqual(self.handler.gets, 0)      # /api/ps is asked of Ollama only
         strict = self.real_case(config=config, identity=identity, fit={'require_layer_evidence': True})
@@ -1426,7 +1776,37 @@ class ContextStudyTests(MeasuredCase):
                                       'attempt_id': str(i), 'data': record}) + '\n')
         stats, = study.summarize([raw, raw])
         self.assertEqual((stats['attempts'], stats['matched_predictions'], stats['assessed_predicted_fits'], stats['false_fits'],
-                          stats['mean_headroom_error_mib'], stats['mean_absolute_headroom_error_mib']), (5, 5, 3, 2, -100, 100))
+                          stats['mean_headroom_error_mib'], stats['mean_absolute_headroom_error_mib'], stats['headroom_pairs_excluded']),
+                         (5, 5, 3, 2, -100, 100, 0))
+
+    def test_a_material_host_buffer_leaves_the_headroom_pair_out(self):
+        # The projection counts every weight in VRAM. A load that kept a tenth of the weights or more in host memory, such as
+        # the input tables of a model with per-layer embeddings, did not measure that footprint: no headroom error is drawn.
+        self.assertEqual(study.MATERIAL_HOST_SHARE, 0.1)
+        base = {'record': 'fit-evidence', 'fit_class': 'backend_confirmed', 'placement': 'all_layers_on_gpu', 'headroom_mib': 13000.0, 'weight_mib': 8000.0,
+                'requested': {'platform': 'ollama'}, 'backend_version': '0.40.21', 'rise_basis': 'weights_minus_host_buffer'}
+        cases = [('no host model buffer', {'host_model_buffer_mib': None, 'rise_basis': 'weights'}, 3000.0, None),
+                 ('a token table of 3 % of the weights', {'host_model_buffer_mib': 240.0}, 3000.0, None),
+                 ('just under a tenth', {'host_model_buffer_mib': 799.99}, 3000.0, None),
+                 ('a tenth', {'host_model_buffer_mib': 800.0}, None, 'host_model_buffer'),
+                 ('close to half, as MedGemma 2 E4B', {'host_model_buffer_mib': 3536.0}, None, 'host_model_buffer'),
+                 ('a reserve breach with every layer on the GPU', {'host_model_buffer_mib': 3536.0, 'fit_class': 'capacity_failure',
+                                                                   'reason': 'vram_reserve_exceeded'}, None, 'host_model_buffer'),
+                 ('layers on the CPU, never comparable', {'host_model_buffer_mib': 3536.0, 'fit_class': 'placement_failure',
+                                                         'placement': 'layers_on_cpu', 'reason': 'layers_on_cpu'}, None, None)]
+        rows = []
+        for index, (name, changes, error, excluded) in enumerate(cases):
+            with self.subTest(name):
+                record = {**base, **changes, 'prediction': {'predicted_vram_fit': True, 'predicted_headroom_mib': 10000.0}}
+                study.compare_prediction(record)
+                self.assertEqual((record['prediction']['headroom_error_mib'], record['prediction']['headroom_excluded']), (error, excluded))
+                self.assertEqual(record['prediction']['false_fit'], record['fit_class'] != 'backend_confirmed')      # the fit verdict is not touched
+                rows.append({'job_id': str(index), 'attempt_id': 'a', 'source_file': 'fit/metadata.json', 'latest_attempt': True, 'data': record})
+        supplement, markdown = study.report_supplement(rows)
+        (runtime,) = supplement['by_runtime']
+        self.assertEqual((runtime['headroom_error_pairs'], runtime['headroom_pairs_excluded'], runtime['mean_headroom_error_mib']), (3, 3, 3000.0))
+        self.assertIn('| 3 (3 left out) |', markdown)
+        self.assertIn('10 % or more of the weights is left out of the headroom pairs', markdown)
 
     def test_cache_types_and_compute_attribution(self):
         self.assertEqual(evidence.cache_types(LOG_PARTIAL), [('f16', 'f16')])
@@ -1639,6 +2019,22 @@ class ResultsIndexTests(TempCase):
         self.assertIn('### hardware-fit: models by harness', summary)
         self.assertIn('[Evidence and reproduction](index/recommended/raider-windows/hardware-fit.md)', summary)
         self.assertNotIn('| Rank |', summary)
+
+    def test_the_placement_evidence_names_the_weights_left_in_host_memory(self):
+        fit = {'fit_class': 'backend_confirmed', 'verdict': 'in_vram', 'layers_offloaded': 43, 'layers_total': 43, 'host_model_buffer_mib': 3536.0,
+               'rise_basis': 'weights_minus_host_buffer'}
+
+        def text(**changes):
+            return recommend.placement({'mode': 'measured', 'status': 'succeeded', 'observation': {'completed': 27, 'fit': {**fit, **changes}}})
+        self.assertEqual(text(), '43 of 43 layers reported on GPU, 3536 MiB of weights in host memory')
+        self.assertEqual(text(host_model_buffer_mib=586.82), '43 of 43 layers reported on GPU, 587 MiB of weights in host memory')
+        # Judged against the weights, or by a record that predates the rise basis (no field at all), the text is as it was.
+        for changes in ({'rise_basis': 'weights'}, {'rise_basis': None}, {'host_model_buffer_mib': None}):
+            with self.subTest(changes):
+                self.assertEqual(text(**changes), '43 of 43 layers reported on GPU')
+        legacy = {k: v for k, v in fit.items() if k != 'rise_basis'}
+        self.assertEqual(recommend.placement({'mode': 'measured', 'status': 'failed', 'observation': {'completed': 27, 'fit': legacy}}),
+                         '43 of 43 layers reported on GPU')
 
 
 if __name__ == '__main__':

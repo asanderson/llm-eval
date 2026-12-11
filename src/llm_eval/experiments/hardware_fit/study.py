@@ -10,6 +10,10 @@ from llm_eval.core.contracts import fields, identifier, integer
 from llm_eval.orchestration.planner import resolve_paths
 from . import projection
 
+# A host model buffer of this share of the weights or more gives no headroom error: the projection counts every weight in
+# VRAM, and the input tables of a model with per-layer embeddings (close to half its weights) stay in host memory.
+MATERIAL_HOST_SHARE = 0.1
+
 
 def check_probe(probe, config):
     fields(probe, {'target_prompt_tokens', 'tolerance_tokens'}, ['target_prompt_tokens', 'tolerance_tokens'])
@@ -86,9 +90,15 @@ def compare_prediction(record):
     # A partial placement or unsuccessful serving path never measured the predicted fully resident footprint.
     comparable_peak = kind == 'backend_confirmed' or (
         record.get('reason') == 'vram_reserve_exceeded' and record['placement'] in ('all_layers_on_gpu', 'reported_in_vram'))
+    # Nor did a load that kept a material share of the weights in host memory, as the input tables of a model with
+    # per-layer embeddings are, although every layer was on the GPU.
+    host, weights = record.get('host_model_buffer_mib'), record.get('weight_mib')
+    on_host = host is not None and bool(weights) and host >= MATERIAL_HOST_SHARE * weights
     headroom = record.get('headroom_mib')
     prediction.update(false_fit=prediction['predicted_vram_fit'] and not observed if observed is not None else None,
-                      headroom_error_mib=headroom - prediction['predicted_headroom_mib'] if comparable_peak and headroom is not None else None)
+                      headroom_error_mib=headroom - prediction['predicted_headroom_mib']
+                      if comparable_peak and not on_host and headroom is not None else None,
+                      headroom_excluded='host_model_buffer' if comparable_peak and on_host else None)
 
 
 def _latest(records):
@@ -118,6 +128,7 @@ def _runtime_summary(records):
         result.append({'platform': platform, 'backend_version': version, 'attempts': len(rows),
                        'matched_predictions': sum(bool(p) for p in rows), 'assessed_predicted_fits': len(predicted_fit),
                        'false_fits': sum(p['false_fit'] for p in predicted_fit), 'headroom_error_pairs': len(errors),
+                       'headroom_pairs_excluded': sum(p.get('headroom_excluded') is not None for p in rows),
                        'mean_headroom_error_mib': sum(errors) / len(errors) if errors else None,
                        'mean_absolute_headroom_error_mib': sum(abs(e) for e in errors) / len(errors) if errors else None})
     return result
@@ -146,20 +157,31 @@ def report_supplement(records):
                      'configured_context_tokens': data.get('context_tokens') if projected else data['requested'].get('context_tokens'),
                      'prompt_tokens_min': usage.get('prompt_tokens_min'), 'prompt_tokens_max': usage.get('prompt_tokens_max'),
                      'prompt_counted_requests': usage.get('prompt_counted_requests'), 'measured_requests': usage.get('measured_requests'),
-                     'headroom_mib': data.get('headroom_mib')})
+                     'headroom_mib': data.get('headroom_mib'), 'rise_basis': data.get('rise_basis'), 'rise_basis_mib': data.get('rise_basis_mib'),
+                     'weight_mib': data.get('weight_mib'), 'host_model_buffer_mib': data.get('host_model_buffer_mib'),
+                     'input_table_mib': data.get('input_table_mib')})
     by_runtime = _runtime_summary(latest)
     lines = ['## Hardware fit evidence', '',
-             '| Job | Classification | Failure stage and reason | Configured window | Observed prompt tokens | Counted / measured | Peak headroom (MiB) |',
-             '|---|---|---|---:|---:|---:|---:|']
+             '| Job | Classification | Failure stage and reason | Configured window | Observed prompt tokens | Counted / measured | Peak headroom (MiB) '
+             '| Rise basis (MiB) | Host model buffer (MiB, share of weights) |',
+             '|---|---|---|---:|---:|---:|---:|---|---:|']
     for j in jobs:
         label = j['fit_class'].replace('_', ' ') + (' (synthetic)' if j['synthetic'] else '')
         failure = ' / '.join(x for x in (j['failure_stage'], j['reason']) if x) or '—'
         prompt = f"{j['prompt_tokens_min']}–{j['prompt_tokens_max']}" if j['prompt_tokens_min'] is not None else '—'
         count = f"{j['prompt_counted_requests']} / {j['measured_requests']}" if j['measured_requests'] is not None else '—'
         headroom = '—' if j['headroom_mib'] is None else f"{j['headroom_mib']:.1f}"
-        lines.append(f"| {j['job']} | {label} | {failure} | {j['configured_context_tokens']} | {prompt} | {count} | {headroom} |")
+        basis = '—' if j['rise_basis'] is None else j['rise_basis'].replace('_', ' ') + (
+            '' if j['rise_basis_mib'] is None else f" {j['rise_basis_mib']:.1f}")
+        host, weights = j['host_model_buffer_mib'], j['weight_mib']
+        held = '—' if host is None else f'{host:.1f}' + (f' ({100 * host / weights:.0f} %)' if weights else '')
+        lines.append(f"| {j['job']} | {label} | {failure} | {j['configured_context_tokens']} | {prompt} | {count} | {headroom} | {basis} | {held} |")
     if not jobs:
-        lines.append('| — | No fit evidence recorded | — | — | — | — | — |')
+        lines.append('| — | No fit evidence recorded | — | — | — | — | — | — | — |')
+    lines.extend(['', 'The rise check compares the rise of GPU memory with the weights, or with the weights minus the host model buffer when every '
+                  'layer was on the GPU and that buffer holds no more than the input tables of the artifact (the token and per-layer embeddings, '
+                  'which llama.cpp keeps in host memory). A rise basis of — means that the job drew no measured verdict (a projection, a fixture '
+                  'run, a refusal before the launch or a run whose requests did not all complete), or that its record predates the rule.'])
     if by_runtime:
         lines.extend(['', '### Frozen VRAM predictions by runtime', '',
                       '| Runtime | Matched / attempts | False fits / assessed predicted fits | Headroom error pairs | Mean error (MiB) | Mean absolute error (MiB) |',
@@ -169,10 +191,13 @@ def report_supplement(records):
             mean, absolute = r['mean_headroom_error_mib'], r['mean_absolute_headroom_error_mib']
             error = '—' if mean is None else f'{mean:.1f}'
             magnitude = '—' if absolute is None else f'{absolute:.1f}'
+            pairs = str(r['headroom_error_pairs']) + (f" ({r['headroom_pairs_excluded']} left out)" if r['headroom_pairs_excluded'] else '')
             lines.append(f"| {runtime} | {r['matched_predictions']} / {r['attempts']} | {r['false_fits']} / {r['assessed_predicted_fits']} | "
-                         f"{r['headroom_error_pairs']} | {error} | {magnitude} |")
+                         f"{pairs} | {error} | {magnitude} |")
         lines.extend(['', 'Headroom error equals observed minus predicted after-reserve headroom. False fits require a measured capacity or placement failure. '
-                      'Only backend-confirmed passes and attributable failures enter the assessed denominator.'])
+                      'Only backend-confirmed passes and attributable failures enter the assessed denominator. A run whose host model buffer holds '
+                      f'{100 * MATERIAL_HOST_SHARE:.0f} % or more of the weights is left out of the headroom pairs, because the projection counts every '
+                      'weight in VRAM.'])
     return {'jobs': jobs, 'by_runtime': by_runtime}, '\n'.join(lines) + '\n\n'
 
 

@@ -7,9 +7,9 @@ import http.client
 import json
 from pathlib import Path
 
-from llm_eval import runner
+from llm_eval import gguf, runner
 from llm_eval.adapters import endpoint_parts
-from llm_eval.common import read_json
+from llm_eval.common import read_json, safe_relative
 from llm_eval.core import hardware
 from llm_eval.core.contracts import atomic_json
 from . import evidence
@@ -17,8 +17,30 @@ from . import evidence
 BENCHMARK = 'category-smoke'
 CAVEAT = ('The VRAM counter is device-wide (every process counts) and sampled, so a short peak can be missed. Placement is what '
           'the backend logged or reported, not a per-layer measurement.')
-READINGS = ('weight_bytes', 'weight_mib', 'gpu_name', 'total_mib', 'reserve_mib', 'baseline_used_mib', 'peak_used_mib', 'gpu_rise_mib',
-            'capacity_ok', 'rise_ok', 'placement', *evidence.LOG_KEYS, 'ollama_size_bytes', 'ollama_size_vram_bytes', 'error_type')
+READINGS = ('weight_bytes', 'weight_mib', 'input_table_bytes', 'input_table_mib', 'gpu_name', 'total_mib', 'reserve_mib',
+            'baseline_used_mib', 'peak_used_mib', 'gpu_rise_mib', 'rise_basis', 'rise_basis_mib', 'capacity_ok', 'rise_ok', 'placement',
+            *evidence.LOG_KEYS, 'ollama_size_bytes', 'ollama_size_vram_bytes', 'error_type')
+
+
+def input_table_bytes(root, lock):
+    """Bytes of the tensors that llama.cpp keeps in host memory by design (`evidence.INPUT_TABLES`), summed over the locked
+    weight files and read from their GGUF headers; 0 when the files hold none of them.
+
+    None when a weight file is not a readable GGUF, when a table has a type the reader has no size for, or when the lock
+    lists no weight file: the rise is then judged against the weights."""
+    total, read = 0, False
+    for entry in lock['files']:
+        if not entry['weight']:
+            continue
+        try:
+            table = gguf.tensors(safe_relative(root, entry['path']))
+            sizes = [gguf.nbytes(*table[name]) for name in evidence.INPUT_TABLES if name in table]
+        except (OSError, ValueError):
+            return None
+        if None in sizes:
+            return None
+        total, read = total + sum(sizes), True
+    return total if read else None
 
 
 def ollama_ps(port, timeout=5):
@@ -69,8 +91,9 @@ def _classify(record, stage, status, log, memory, log_text):
                 record.update(reason=cause, fit_class='loader_failure', failure_stage='model_load')
         return
     result = evidence.verdict(record['weight_mib'], record['total_mib'], record['reserve_mib'], record['baseline_used_mib'],
-                              record['peak_used_mib'], log, memory, record['min_gpu_weight_fraction'], record['require_layer_evidence'])
-    record.update({key: result[key] for key in ('capacity_ok', 'placement', 'gpu_rise_mib', 'rise_ok', 'reason')})
+                              record['peak_used_mib'], log, memory, record['min_gpu_weight_fraction'], record['require_layer_evidence'],
+                              input_table_mib=record['input_table_mib'])
+    record.update({key: result[key] for key in ('capacity_ok', 'placement', 'gpu_rise_mib', 'rise_basis', 'rise_basis_mib', 'rise_ok', 'reason')})
     if usage['probe'] and not usage['probe']['passed']:
         record.update(reason='context_target_unverified', failure_stage='context_probe')
     elif not usage['successful_requests']:
@@ -134,10 +157,12 @@ def execute(job, output, root):
     if 'prediction' in case:
         record['prediction'] = study.frozen_prediction(case['prediction'], config, profile, lock)
     weight_bytes = verify_artifact(config['artifact_root'], lock, False, profile['gpu']['vram_gib'])
+    tables = input_table_bytes(config['artifact_root'], lock)      # the verified files: their headers, not their data
     device = evidence.device(telemetry.gpu_snapshot(), profile['gpu']['name'], launch.get('gpu', 0)) or {}
     total_mib, baseline_mib = device.get('total_mib'), device.get('used_mib')
     reserve_mib = profile['gpu'].get('initial_reserve_gib', 0) * 1024
-    record.update(weight_bytes=weight_bytes, weight_mib=weight_bytes / 2 ** 20, gpu_name=device.get('name'), total_mib=total_mib,
+    record.update(weight_bytes=weight_bytes, weight_mib=weight_bytes / 2 ** 20, input_table_bytes=tables,
+                  input_table_mib=None if tables is None else tables / 2 ** 20, gpu_name=device.get('name'), total_mib=total_mib,
                   reserve_mib=reserve_mib, baseline_used_mib=baseline_mib)
     refusal = ('gpu_memory_unobserved' if total_mib is None or baseline_mib is None else
                'artifact_exceeds_free_vram' if evidence.exceeds_free_vram(weight_bytes, total_mib, reserve_mib, baseline_mib) else None)
