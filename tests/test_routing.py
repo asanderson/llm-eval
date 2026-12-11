@@ -403,8 +403,10 @@ class RouterProvenanceTests(unittest.TestCase):
         self.assertEqual(router_settings({**router, **PROVENANCE}), {**router, 'backend_version': '0.40.21'})
 
     def test_matched_comparisons_ignore_the_notes_and_keep_the_version(self):
-        from llm_eval.reporting.evidence import Evidence, comparison_controls
+        from llm_eval.experiments.decision_models import ROUTER_NOTES
+        from llm_eval.reporting.evidence import DECISION_ROUTER_NOTES, Evidence, comparison_controls
         from llm_eval.reporting.index import matched
+        self.assertEqual(DECISION_ROUTER_NOTES, ROUTER_NOTES)      # the reporting copy of the decision router's notes
 
         def record(model, **router):
             job = {'experiment_version': 1, 'hardware': {'os_id': 'windows-11-native'},
