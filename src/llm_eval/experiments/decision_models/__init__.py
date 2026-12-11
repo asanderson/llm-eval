@@ -31,6 +31,9 @@ def validate(case, root, mode='decision'):
                     *ROUTER_PROVENANCE}, ['kind'])
     for k in ROUTER_PROVENANCE:
         if k in router and (not isinstance(router[k],str) or not router[k].strip()):raise ValueError('router.'+k+' must be a nonempty string')
+        # A fixed or category router serves no model: there is no platform to record (and freeze() compares a fixed arm's
+        # router exactly).
+        if k in router and router['kind']!='systemone':raise ValueError('router.'+k+' applies to a SystemOne router only')
     if router['kind']=='fixed':
         if not isinstance(router.get('choice'),str):raise ValueError('Fixed router needs a choice')
     elif router['kind']=='category':

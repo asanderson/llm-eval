@@ -298,7 +298,13 @@ class RouterProvenanceTests(unittest.TestCase):
             case = {'suite': self.suite(tmp), 'router': router}
             self.assertIsNone(validate(case, tmp))
             self.assertIsNone(validate({**case, 'router': {**router, **PROVENANCE}}, tmp))
-            self.assertIsNone(validate({**case, 'router': {'kind': 'category', 'default_category': 'general', **PROVENANCE}}, tmp))
+            # A fixed or category router serves no model, so it has no platform to record (and freeze() compares a fixed
+            # arm's router exactly).
+            for other in ({'kind': 'category', 'default_category': 'general'}, {'kind': 'fixed', 'choice': 'small'}):
+                self.assertIsNone(validate({**case, 'router': other}, tmp))
+                for key in PROVENANCE:
+                    with self.subTest(kind=other['kind'], key=key), self.assertRaisesRegex(ValueError, f'router.{key} applies to a SystemOne router only'):
+                        validate({**case, 'router': {**other, key: PROVENANCE[key]}}, tmp)
             for key in PROVENANCE:
                 for bad in ('', ' \n', None, 4, ['0.40.21'], {'version': '0.40.21'}):
                     with self.subTest(key=key, value=bad), self.assertRaisesRegex(ValueError, f'router.{key} must be a nonempty string'):
