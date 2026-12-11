@@ -50,7 +50,12 @@ def placement(r):
         return 'failed before any request completed'
     count, total = f.get('layers_offloaded'), f.get('layers_total')
     if count is not None and total is not None:
-        return f'{value(count)} of {value(total)} layers reported on GPU'
+        text = f'{value(count)} of {value(total)} layers reported on GPU'
+        host = f.get('host_model_buffer_mib')
+        # Judged without the input tables that stay in host memory: every layer is on the GPU, but not every weight.
+        if f.get('rise_basis') not in (None, 'weights') and isinstance(host, (int, float)):
+            text += f', {host:.0f} MiB of weights in host memory'
+        return text
     if f.get('placement') not in (None, 'unobserved'):
         return 'backend reported ' + _cell(f['placement']).replace('_', ' ')
     if f.get('verdict') == 'in_vram' and 'gpu_telemetry' in (f.get('evidence_basis') or []):
