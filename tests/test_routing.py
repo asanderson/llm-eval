@@ -1,3 +1,4 @@
+import gzip
 import json
 from pathlib import Path
 import tempfile
@@ -242,5 +243,207 @@ class RenamedExperimentTests(unittest.TestCase):
             former=Path(tmp)/'former.json';write_json(former,campaign)
             with self.assertRaisesRegex(ValueError,'Experiment llm-routing was renamed decision-models: use the new id in the campaign'):
                 compile_campaign(former,root)
+
+
+PROVENANCE = {'backend_version': '0.40.21', 'placement_notes': 'all 37 layers on the GPU; ollama ps showed 100% GPU',
+              'hardware_attestation': 'Windows 11 Pro; RTX 5090 Laptop GPU, 24 GiB; AC power, Balanced plan'}
+SYSTEMONE = {'kind': 'systemone', 'platform': 'ollama', 'model': 'nimble', 'model_revision': 'a' * 64,
+             'instructions': 'Choose', 'criteria': {'code': 'coding', 'general': 'other'}}
+
+
+def provenance_report(root, router):
+    """A generic decision-models report built from fixed inputs whose one job routes with `router`."""
+    from llm_eval.core.contracts import atomic_json
+    from llm_eval.reporting.experiment import build_report
+    campaign = Path(root) / 'campaign-20261211T000000Z-0000abcd'
+    rel = 'experiments/routing/jobs/job/attempt'
+    out = campaign / rel
+    out.mkdir(parents=True)
+    job = {'job_id': 'job', 'experiment_id': 'decision-models', 'experiment_run_id': 'routing', 'case_id': 'provenance',
+           'mode': 'decision', 'hardware_config_id': 'fixture', 'hardware': {'os_id': 'fixture'},
+           'parameters': {'router': router, 'repeats': 1}, 'status': 'planned', 'reason': None}
+    exp = {'experiment_id': 'decision-models', 'experiment_run_id': 'routing', 'job_ids': ['job'], 'version': 1, 'mode': 'decision'}
+    atomic_json(campaign / 'plan.json', {'campaign_id': 'fixture', 'root': str(root), 'code_revision': 'a' * 40, 'inputs': {},
+                                         'jobs': [job], 'experiments': [exp], 'reporting': {'on_experiment_end': True}})
+    atomic_json(campaign / 'campaign.json', {'schema_version': 2, 'campaign_id': 'fixture', 'created_utc': '2026-12-11T00:00:00+00:00',
+                                             'status': 'succeeded', 'reports': {}, 'jobs': {'job': {
+                                                 'status': 'succeeded', 'reason': None,
+                                                 'attempts': [{'attempt_id': 'attempt', 'output': rel, 'status': 'succeeded'}]}}})
+    atomic_json(campaign / 'experiments/routing/experiment.json', {**exp, 'campaign_id': 'fixture', 'code_revision': 'a' * 40})
+    row = {'task_id': 'a', 'category': 'coding', 'benchmark': 'fixture', 'status': 'ok', 'warmup': False, 'repetition': 0,
+           'synthetic': False, 'expected_choice': 'code', 'choice': 'code', 'decision_correct': True,
+           'probabilities': {'code': .9, 'general': .1}, 'router_s': .05, 'elapsed_s': .05}
+    (out / 'requests.jsonl').write_bytes((json.dumps(row) + '\n').encode())
+    write_json(out / 'job.json', job)
+    write_json(out / 'routing-metadata.json', {'experiment_id': 'decision-models', 'mode': 'decision', 'config': job['parameters'],
+                                               'status': 'completed'})
+    report = build_report(campaign / 'experiments/routing')
+    return report / 'bundle' / read_json(report / 'publication.json')['report_path']
+
+
+class RouterProvenanceTests(unittest.TestCase):
+    """A router's optional backend_version, placement_notes and hardware_attestation: validated, published, and read as a
+    setting (the version) or as notes on a run (the other two)."""
+
+    def suite(self, directory):
+        path = Path(directory) / 'suite.json'
+        write_json(path, {'tasks': [{'id': 'a', 'messages': [{'role': 'user', 'content': 'Write Python'}], 'expected_choice': 'code'},
+                                    {'id': 'b', 'messages': [{'role': 'user', 'content': 'What is 2+2?'}], 'expected_choice': 'general'}]})
+        return str(path)
+
+    def test_the_fields_are_optional_nonempty_strings(self):
+        from llm_eval.experiments.decision_models import validate
+        with tempfile.TemporaryDirectory() as tmp:
+            router = {**SYSTEMONE, 'endpoint': 'http://127.0.0.1:11434/v1/systemone'}
+            case = {'suite': self.suite(tmp), 'router': router}
+            self.assertIsNone(validate(case, tmp))
+            self.assertIsNone(validate({**case, 'router': {**router, **PROVENANCE}}, tmp))
+            self.assertIsNone(validate({**case, 'router': {'kind': 'category', 'default_category': 'general', **PROVENANCE}}, tmp))
+            for key in PROVENANCE:
+                for bad in ('', ' \n', None, 4, ['0.40.21'], {'version': '0.40.21'}):
+                    with self.subTest(key=key, value=bad), self.assertRaisesRegex(ValueError, f'router.{key} must be a nonempty string'):
+                        validate({**case, 'router': {**router, key: bad}}, tmp)
+            with self.assertRaisesRegex(ValueError, 'Unknown fields: backend_commit'):
+                validate({**case, 'router': {**router, 'backend_commit': 'abc'}}, tmp)
+
+    def test_a_decision_run_records_the_fields_and_never_sends_them(self):
+        from llm_eval.experiments.decision_models import execute as run
+        seen = []
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *a): pass
+
+            def do_POST(self):
+                seen.append(json.loads(self.rfile.read(int(self.headers['Content-Length']))))
+                data = json.dumps({'answers': {'route': {'type': 'choice', 'choice': 'code',
+                                                         'probabilities': {'code': .9, 'general': .1}}}}).encode()
+                self.send_response(200); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data)
+        server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+        thread = threading.Thread(target=server.serve_forever)
+        thread.start()
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                router = {**SYSTEMONE, 'endpoint': f'http://127.0.0.1:{server.server_port}/v1/systemone', **PROVENANCE}
+                result = run({'mode': 'decision', 'parameters': {'suite': self.suite(tmp), 'router': router}}, Path(tmp) / 'out', tmp)
+                meta = read_json(Path(tmp) / 'out/routing-metadata.json')
+        finally:
+            server.shutdown(); server.server_close(); thread.join()
+        self.assertEqual(result['status'], 'succeeded')
+        self.assertEqual({k: meta['config']['router'][k] for k in PROVENANCE}, PROVENANCE)
+        self.assertEqual(len(seen), 2)
+        self.assertEqual([sorted(payload) for payload in seen], [['model', 'questions', 'state']] * 2)
+
+    def test_the_bundle_publishes_the_fields_and_the_report_adds_only_the_version_table(self):
+        from llm_eval.experiments.decision_models.metrics import report_supplement
+        with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+            plain, noted = provenance_report(a, SYSTEMONE), provenance_report(b, {**SYSTEMONE, **PROVENANCE})
+            readme = (noted / 'README.md').read_text(encoding='utf-8')
+            block = ('\n\n## Router provenance\n\nThe serving platform and version each router recorded. Placement notes and host '
+                     'attestations, where recorded, are in the [resolved configuration](resolved-config.json).\n\n'
+                     '| Case | Hardware | Platform | Version | Model |\n|---|---|---|---|---|\n| provenance | fixture | ollama | 0.40.21 | nimble |')
+            self.assertIn(block, readme)
+            self.assertEqual(readme.replace(block, '', 1), (plain / 'README.md').read_text(encoding='utf-8'))
+            self.assertNotIn('Router provenance', (plain / 'README.md').read_text(encoding='utf-8'))
+            for name in ('summary.json', 'summary.csv', 'benchmark-summary.json', 'benchmark-summary.csv', 'decision-models-summary.json'):
+                self.assertEqual((noted / name).read_bytes(), (plain / name).read_bytes(), name)
+            router = read_json(noted / 'resolved-config.json')['jobs'][0]['parameters']['router']
+            self.assertEqual({k: router[k] for k in PROVENANCE}, PROVENANCE)
+            records = [json.loads(line) for line in gzip.decompress((noted / 'raw/measurements.jsonl.gz').read_bytes()).splitlines()]
+            published = {r['source_file']: r['data'] for r in records if r['record_type'] == 'metadata'}
+            self.assertEqual({k: published['job.json']['parameters']['router'][k] for k in PROVENANCE}, PROVENANCE)
+            self.assertEqual({k: published['routing-metadata.json']['config']['router'][k] for k in PROVENANCE}, PROVENANCE)
+        job = {'job_id': 'j', 'record_type': 'metadata', 'latest_attempt': True, 'source_file': 'job.json',
+               'data': {'case_id': 'c', 'hardware_config_id': 'h', 'parameters': {'router': {**SYSTEMONE, 'backend_version': '1.0'}}}}
+        self.assertIn('| c | h | ollama | 1.0 | nimble |', report_supplement([job])[1])      # no request yet: no scores, still the version
+        self.assertIsNone(report_supplement([job])[0])
+        job['data']['parameters']['router'] = SYSTEMONE
+        self.assertEqual(report_supplement([job]), (None, ''))
+
+    def test_replay_and_live_pair_across_notes_but_not_across_versions(self):
+        from copy import deepcopy
+        from llm_eval.experiments.decision_models.protocol import cohort, compare, freeze, router_settings
+
+        def arms(router):
+            candidates = {name: {'model': name, 'model_revision': 'r1', 'platform': 'fixture'} for name in ('cheap', 'strong')}
+            result = {}
+            for name, arm_router, choice in (('fixed-cheap', {'kind': 'fixed', 'choice': 'cheap'}, 'cheap'),
+                                             ('fixed-strong', {'kind': 'fixed', 'choice': 'strong'}, 'strong'), ('routed', router, 'strong')):
+                tasks = {str(i): {'status': 'ok', 'selected_model': choice, 'prompt_sha256': str(i), 'task_family': str(i),
+                                  'quality_pass': True, 'elapsed_s': 2, 'generation_s': 1.5, 'cost_usd': 0, 'total_cost_usd': 0}
+                         for i in range(2)}
+                result[name] = {'mode': 'live', 'hardware_config_id': 'fixture', 'synthetic': True, 'suite_sha256': 'suite',
+                                'policy_sha256': 'policy', 'code_revision': 'rev', 'tasks': tasks,
+                                'config': {'router': deepcopy(arm_router), 'candidates': candidates, 'split': 'test'}}
+            return result
+        router = {**SYSTEMONE, 'criteria': {'cheap': 'easy', 'strong': 'hard'}}
+        plain, noted = arms(router), arms({**router, **PROVENANCE})
+        self.assertEqual([cohort(arm) for arm in noted.values()], [cohort(arm) for arm in plain.values()])
+        self.assertEqual(freeze(noted), freeze(plain))
+        replay = deepcopy(noted)
+        for arm in replay.values():
+            arm['mode'] = 'replay'
+            for row in arm['tasks'].values():
+                row.update(quality=1, estimated_total_cost_usd=0, estimated_end_to_end_s=1.75)
+        live = deepcopy(noted)
+        live['routed']['config']['router'].update(placement_notes='22 of 37 layers on the GPU', hardware_attestation='another run')
+        self.assertEqual(compare(replay, live)['candidate_tasks'], 2)
+        for change in ({'backend_version': '0.40.22'}, {'backend_version': None}):
+            other = deepcopy(live)
+            other['routed']['config']['router'].update(change)
+            if change['backend_version'] is None:
+                del other['routed']['config']['router']['backend_version']
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'settings differ for routed'):
+                compare(replay, other)
+        self.assertEqual(router_settings({**router, **PROVENANCE}), {**router, 'backend_version': '0.40.21'})
+
+    def test_matched_comparisons_ignore_the_notes_and_keep_the_version(self):
+        from llm_eval.reporting.evidence import Evidence, comparison_controls
+        from llm_eval.reporting.index import matched
+
+        def record(model, **router):
+            job = {'experiment_version': 1, 'hardware': {'os_id': 'windows-11-native'},
+                   'parameters': {'repeats': 2, 'warmups': 1, 'router': {**SYSTEMONE, 'model': model, 'model_revision': model[0] * 64, **router}}}
+            row = {'ranked': True, 'synthetic': False, 'status': 'succeeded', 'score': (2, 2), 'requests': 2, 'os': 'windows-11-native',
+                   'hardware': 'raider-windows', 'harness': 'ollama', 'experiment': 'decision-models', 'mode': 'decision',
+                   'publication': 'publication', 'model': model, 'job_id': model}
+            raw = Evidence(requests=[{'status': 'ok', 'synthetic': False, 'task_id': 't', 'category': 'coding', 'benchmark': 'routing',
+                                      'prompt_sha256': '3' * 64, 'repetition': i, 'decision_correct': True} for i in (1, 2)],
+                           suites={'coding': {'4' * 64}})
+            controls = comparison_controls({'synthetic': False, 'code_revision': '1' * 40}, job, raw, row)
+            return {**row, 'controls': controls, 'comparison': digest(controls)}
+        plain = [record('a'), record('b')]
+        self.assertEqual(sorted(plain[0]['controls']['parameters']['router']), ['criteria', 'instructions', 'kind', 'platform'])
+        self.assertEqual(len(matched(plain)), 1)
+        noted = [record('a', **PROVENANCE), record('b', **{**PROVENANCE, 'placement_notes': '12 of 37 layers on the GPU',
+                                                         'hardware_attestation': 'another sentence'})]
+        self.assertEqual(noted[0]['comparison'], noted[1]['comparison'])
+        self.assertEqual(noted[0]['controls']['parameters']['router']['backend_version'], '0.40.21')
+        self.assertNotIn('placement_notes', noted[0]['controls']['parameters']['router'])
+        self.assertEqual(matched([record('a', backend_version='0.40.21'), record('b', backend_version='0.40.22')]), {})
+
+    def test_the_index_and_result_inputs_name_the_router_version(self):
+        from llm_eval.reporting.index import collect
+        from llm_eval.reporting.reproduction import result_inputs
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name, extra in (('noted', PROVENANCE), ('plain', {})):
+                dest = root / 'docs/results/decision-models' / ('campaign-' + name)
+                (dest / 'raw').mkdir(parents=True)
+                write_json(dest / 'manifest.json', {'experiment_id': 'decision-models', 'publication_id': 'campaign-' + name,
+                                                    'campaign_id': 'fixture', 'created_utc': '2026-12-11T00:00:00+00:00',
+                                                    'status': 'complete', 'synthetic': False, 'code_revision': 'b' * 40,
+                                                    'coverage': [{'job_id': name, 'status': 'succeeded'}]})
+                write_json(dest / 'resolved-config.json', {'jobs': [{
+                    'job_id': name, 'mode': 'decision', 'case_id': 'ollama-nimble', 'hardware_config_id': 'raider-windows',
+                    'hardware': {'os_id': 'windows-11-native'}, 'parameters': {'router': {**SYSTEMONE, **extra}}}]})
+                (dest / 'raw/measurements.jsonl.gz').write_bytes(gzip.compress(b''))
+            records = {r['job_id']: r for r in collect(root)}
+            self.assertEqual((records['noted']['backend_version'], records['plain']['backend_version']), ('0.40.21', None))
+            self.assertEqual((records['noted']['harness'], records['noted']['model']), ('ollama', 'nimble'))
+            routers = {name: result_inputs(root / 'docs/results/decision-models' / ('campaign-' + name), name)['router']
+                       for name in ('noted', 'plain')}
+            self.assertEqual(routers['plain'], {'kind': 'systemone', 'model': 'nimble', 'model_revision': 'a' * 64, 'platform': 'ollama'})
+            self.assertEqual(routers['noted'], {**routers['plain'], 'backend_version': '0.40.21'})
+
 
 if __name__=='__main__':unittest.main()

@@ -95,10 +95,36 @@ def decision_report(records):
             for (job, benchmark), rows in sorted(groups.items())]
 
 
+def _cell(value):
+    """A table cell: line breaks become spaces and `|` is escaped."""
+    return ' '.join(str(value).splitlines()).replace('|', '\\|')
+
+
+def router_provenance(records):
+    """A table of each job's router platform, version and model, read from the latest attempt's job record. Empty when no
+    router records any provenance field, so the report of a case without them keeps its bytes."""
+    from . import ROUTER_PROVENANCE
+    jobs = [r['data'] for r in records if r['latest_attempt'] and r.get('source_file') == 'job.json']
+    routers = [(job, (job.get('parameters') or {}).get('router') or {}) for job in jobs]
+    if not any(k in router for _, router in routers for k in ROUTER_PROVENANCE):
+        return ''
+    lines = ['## Router provenance', '',
+             'The serving platform and version each router recorded. Placement notes and host attestations, where recorded, '
+             'are in the [resolved configuration](resolved-config.json).', '',
+             '| Case | Hardware | Platform | Version | Model |', '|---|---|---|---|---|']
+    for job, router in sorted(routers, key=lambda pair: (str(pair[0].get('case_id')), str(pair[0].get('hardware_config_id')))):
+        cells = (job.get('case_id', 'unknown'), job.get('hardware_config_id', 'unknown'),
+                 router.get('platform') or router.get('kind', 'unknown'), router.get('backend_version', 'not recorded'),
+                 router.get('model') or router.get('kind', 'unknown'))
+        lines.append('| ' + ' | '.join(map(_cell, cells)) + ' |')
+    return '\n'.join(lines) + '\n\n'
+
+
 def report_supplement(records):
     pooled = decision_report(records)
+    provenance = router_provenance(records)
     if not pooled:
-        return None, ''
+        return None, provenance
     names = {r['job_id']: r['data'].get('case_id', r['job_id']) for r in records
              if r['latest_attempt'] and r.get('source_file') == 'job.json'}
     lines = ['## Pooled decision scores', '',
@@ -114,4 +140,4 @@ def report_supplement(records):
         lines.append(f"| {names.get(r['job_id'], r['job_id'])} | {r['unique_tasks']} | {r['measured_requests']} | "
                      f"{score(r['decision_accuracy'])} | {score(r['macro_f1'])} | {score(r['mean_multiclass_brier'])} | "
                      f"{r['probability_tasks']} |")
-    return pooled, '\n'.join(lines) + '\n\n'
+    return pooled, '\n'.join(lines) + '\n\n' + provenance

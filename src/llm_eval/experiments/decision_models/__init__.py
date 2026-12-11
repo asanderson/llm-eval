@@ -9,6 +9,10 @@ from .metrics import report_supplement
 
 MANIFEST={'id':'decision-models','version':1,'modes':['decision','replay','live'],
           'description':'Decision model accuracy, and the quality, latency and cost of the generators they route to'}
+# Optional provenance strings of a router. The serving platform's version or commit is a setting; the two notes (how the
+# model was placed and served, and the host attestation sentence) describe a run, so no comparison of settings reads them.
+ROUTER_NOTES=('placement_notes','hardware_attestation')
+ROUTER_PROVENANCE=('backend_version',*ROUTER_NOTES)
 
 
 def validate(case, root, mode='decision'):
@@ -23,7 +27,10 @@ def validate(case, root, mode='decision'):
     finite_number(case.get('budget_usd',0),'budget_usd',0)
     suite=load_suite(case['suite']);tasks=selected_tasks(suite,case);router=case['router']
     fields(router, {'kind','choice','default_category','keywords','platform','model','model_revision','endpoint',
-                    'instructions','criteria','timeout_s','api_key_env','network','pricing','context_tokens'}, ['kind'])
+                    'instructions','criteria','timeout_s','api_key_env','network','pricing','context_tokens',
+                    *ROUTER_PROVENANCE}, ['kind'])
+    for k in ROUTER_PROVENANCE:
+        if k in router and (not isinstance(router[k],str) or not router[k].strip()):raise ValueError('router.'+k+' must be a nonempty string')
     if router['kind']=='fixed':
         if not isinstance(router.get('choice'),str):raise ValueError('Fixed router needs a choice')
     elif router['kind']=='category':

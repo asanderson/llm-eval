@@ -138,6 +138,9 @@ def comparison_controls(manifest, job, raw, record):
             return None
         router.pop('model_revision')
         router.pop('model', None)
+        from llm_eval.experiments import plugin_hook
+        for key in plugin_hook(record['experiment'], 'ROUTER_NOTES') or ():      # notes on a run, not settings to match
+            router.pop(key, None)
         params['router'] = router
         timing = params
         metric = 'decision_correct'
