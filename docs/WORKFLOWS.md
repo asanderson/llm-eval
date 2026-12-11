@@ -116,7 +116,7 @@ Run `python3 scripts/upstream_pins.py` or `python3 scripts/model_pins.py` locall
 
 | Platform | Setup implementation | Managed run |
 |---|---|---|
-| llama.cpp / ik_llama.cpp | Clean immutable Git checkout, submodules, CMake CUDA build | `llama-server` with a locked GGUF, explicit context/layers/threads, loopback and `--jinja` (the GGUF's own chat template) |
+| llama.cpp / ik_llama.cpp | Clean immutable Git checkout, submodules, CMake CUDA build | `llama-server` with a locked GGUF, explicit context/layers/threads, loopback and `--jinja` (the GGUF's own chat template); llama.cpp also with `-lv 4` (its model-load log) |
 | KTransformers | Dedicated `kt-kernel` + `sglang-kt` environment; AVX2 selection and runtime check | SGLang's KT server with explicit method, CPU weight path, expert count and thread count |
 | Ollama | SHA256-verified official archive extracted into the prefix | Private local service; import the selected GGUF through a generated Modelfile; cloud features disabled |
 | KoboldCpp | SHA256-verified official executable | CUDA executable, explicit model/layers/context, no launcher UI |

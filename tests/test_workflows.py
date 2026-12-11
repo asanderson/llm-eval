@@ -372,6 +372,26 @@ class LaunchTests(unittest.TestCase):
             c, state = self.config(tmp, 'koboldcpp')
             self.assertNotIn('--jinja', launch_spec(c, state, tmp)['argv'])
 
+    def test_llama_cpp_logs_its_model_load_and_extra_args_cannot_lower_it(self):
+        # llama.cpp files its model-load lines (layers offloaded, buffer sizes) at verbosity 4, above its default of 3.
+        with tempfile.TemporaryDirectory() as tmp:
+            c, state = self.config(tmp, 'llama.cpp')
+            argv = launch_spec(c, state, tmp)['argv']
+            self.assertEqual(argv.count('-lv'), 1)
+            self.assertEqual(argv[argv.index('-lv') + 1], '4')
+            for extra in (['-lv', '2'], ['-lv=3'], ['--verbosity', '3'], ['--log-verbosity=1'], ['--log_verbosity', '1'],
+                          ['--log-disable'], ['--log_disable']):
+                c['launch']['extra_args'] = extra
+                with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, 'cannot lower the log verbosity of llama.cpp'):
+                    launch_spec(c, state, tmp)
+            c['launch']['extra_args'] = ['--verbose']      # raising it further is allowed
+            argv = launch_spec(c, state, tmp)['argv']
+            self.assertEqual(argv[-1], '--verbose')
+            self.assertEqual(argv[argv.index('-lv') + 1], '4')
+        with tempfile.TemporaryDirectory() as tmp:      # ik_llama.cpp prints them at its default
+            c, state = self.config(tmp, 'ik_llama.cpp')
+            self.assertNotIn('-lv', launch_spec(c, state, tmp)['argv'])
+
     def test_llama_server_starts_without_llama_arg_variables_and_its_command_line_is_recorded(self):
         # llama-server takes LLAMA_ARG_* variables as options, ik_llama.cpp even after its command line: none reaches it.
         variables = {'LLAMA_ARG_CHAT_TEMPLATE': 'chatml', 'Llama_Arg_Ctx_Size': '512', 'LLM_EVAL_TEST_KEPT': 'kept'}
