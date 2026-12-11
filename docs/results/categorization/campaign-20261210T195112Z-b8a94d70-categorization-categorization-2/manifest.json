@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "experiment_id": "categorization",
+  "experiment_run_id": "categorization-categorization-2",
+  "publication_id": "campaign-20261210T195112Z-b8a94d70-categorization-categorization-2",
+  "campaign_id": "categorization-raider-windows-s7-cat-medgemma2-e4b-20261210-145101",
+  "created_utc": "2026-12-10T19:51:12.813374+00:00",
+  "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+  "status": "incomplete",
+  "synthetic": false,
+  "coverage": [
+    {
+      "job_id": "categorization-categorization-2-d9476666c984",
+      "status": "failed",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "categorization-categorization-2-0308a53c2b2e",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    }
+  ],
+  "raw_records": 74,
+  "removed_fields": [
+    "absolute_path_values",
+    "backend_pid",
+    "endpoint",
+    "host",
+    "output",
+    "python"
+  ],
+  "files": {
+    "diagrams/results/categorization/campaign-20261210T195112Z-b8a94d70-categorization-categorization-2/latency.png": "797c8a474c5f58418e28e846d1d5d123250e2e3b8664dd3d81b417cfa493c5f5",
+    "docs/results/categorization/campaign-20261210T195112Z-b8a94d70-categorization-categorization-2/benchmark-summary.csv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/results/categorization/campaign-20261210T195112Z-b8a94d70-categorization-categorization-2/benchmark-summary.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "docs/results/categorization/campaign-20261210T195112Z-b8a94d70-categorization-categorization-2/categorization-summary.json": "40107296dca427219345d07d804967823016f1093f22c0f13572fd92b34c0dd1",
+    "docs/results/categorization/campaign-20261210T195112Z-b8a94d70-categorization-categorization-2/raw/measurements.jsonl.gz": "a541c2857b7e70ee5d02f18a0e00cbb14805525a0267a9c3f2f585676b3232a4",
+    "docs/results/categorization/campaign-20261210T195112Z-b8a94d70-categorization-categorization-2/README.md": "aa3eddbfb86ee974956ac4cdc56c0142f2e7a84ca927ac0fe4b0742a5c47dd65",
+    "docs/results/categorization/campaign-20261210T195112Z-b8a94d70-categorization-categorization-2/resolved-config.json": "4d87e3e9ada946c4ccfec8f6a37f3804f196a3517c827233b38be6637256b67b",
+    "docs/results/categorization/campaign-20261210T195112Z-b8a94d70-categorization-categorization-2/summary.csv": "b4f754cf1dbe5c634f8e2278ebf6c889e1cf64e360ac50c1d14183d8655561dd",
+    "docs/results/categorization/campaign-20261210T195112Z-b8a94d70-categorization-categorization-2/summary.json": "470794abfd7aec043786c1e8e64c64317f8680373d48c96fb02c4e8fbccb8d55"
+  },
+  "report_fingerprint": "80e26a83da1e1db03911398ce45f1e94db55e29b85977a4dd1302313856b88cd"
+}

@@ -20,15 +20,15 @@ New models are those created on or after 2026-11-23, the date of the previous re
 - Ollama tags that need the MLX runner do not run on this PC.
 - Specialist and narrow fine-tunes count when they can run.
 - The US model column follows the [model origins](../MODELS.md#model-origins) and never decides inclusion.
-- Nothing in the tables to measure has been measured for this experiment yet, and measuring needs approved downloads.
+- Until 2026-12-10 nothing in the tables to measure had been measured for this experiment; batch 1 ran on 2026-12-10 (see Measured). Measuring needs approved downloads.
 
 Sizes are file sizes in GB (10^9 bytes) as Hugging Face or the Ollama registry list them. A GiB is 2^30 bytes.
 
-In short: 5 models are measured, 40 are to measure (20 US models, 18 not, 2 of unclear origin), 29 entries are not relevant and 2 are deferred. The check found 13 more entries that still need review.
+In short, as of the review of 2026-12-08: 5 models are measured, 40 are to measure (20 US models, 18 not, 2 of unclear origin), 29 entries are not relevant and 2 are deferred. The check found 13 more entries that still need review.
 
 ## Measured
 
-All five are US models. They ran on native Windows 11 only, with the settings of the example cases, on Ollama 0.40.19 and LM Studio 0.4.29+2. Both versions are older than the current pins. The Ollama cases sent `think: false`. On LM Studio, `reasoning_effort: none` switched thinking off for Gemma 4 31B and both Nemotron models, but not for Muse Glimmer 30B. A `-json` case adds `format: json` on Ollama and a JSON-schema response format on LM Studio. The LM Studio arm ran again on 2026-12-10 on the pinned 0.4.30+2 with `sampling: greedy` ([notes](../results/README.md#categorization-summarization-and-visual-analysis-on-lm-studio-with-greedy-sampling-windows-2026-12-10)); its answers are those of 2026-12-06 on every task but one, and the table below lists the runs of 2026-12-06.
+All five are US models. They ran on native Windows 11 only, with the settings of the example cases, on Ollama 0.40.19 and LM Studio 0.4.29+2. Both versions are older than the current pins. The Ollama cases sent `think: false`. On LM Studio, `reasoning_effort: none` switched thinking off for Gemma 4 31B and both Nemotron models, but not for Muse Glimmer 30B. A `-json` case adds `format: json` on Ollama and a JSON-schema response format on LM Studio. The LM Studio arm ran again on 2026-12-10 on the pinned 0.4.30+2 with `sampling: greedy` ([notes](../results/README.md#categorization-summarization-and-visual-analysis-on-lm-studio-with-greedy-sampling-windows-2026-12-10)); its answers are those of 2026-12-06 on every task but one, and the table below lists the runs of 2026-12-06. On 2026-12-10, nineteen candidates from the [list to measure](#to-measure) ran on Ollama 0.40.21 and LM Studio 0.4.30+2 with `sampling: greedy`, and Raon 1 Mini loaded on neither ([notes](../results/README.md#content-candidates-of-batch-1-on-ollama-and-lm-studio-windows-2026-12-10)); the table below does not list them.
 
 | Model | Platform | Date | Single-label (8 tasks) | Multi-label (6 tasks) | Results |
 |---|---|---|---|---|---|

@@ -1,0 +1,12 @@
+# Model: rwkv7-g1m-13.3b
+
+[Results index](../README.md) · [Executive summary](../../README.md)
+
+4 published result(s). Generated from the published bundles by `llm-eval index-results`; do not edit by hand. Ranges are the lowest and highest category medians of a job. Task-specific quality uses the experiment scorer and its stated denominator. Other quality and decision counts describe applicable checks.
+
+| Date | Experiment | Hardware | Harness | Model | Case | Output cap | Status | Requests | Errors | Median wall s | Output tok/s | Quality | Decisions | Report |
+|---|---|---|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|
+| [2026-12-10](../date/2026-12-10.md) | [categorization](../experiment/categorization.md) | [raider-windows](../hardware/raider-windows.md) | [lmstudio](../harness/lmstudio.md) | [rwkv7-g1m-13.3b](../model/rwkv7-g1m-13.3b.md) | lmstudio-rwkv7-g1m-13.3b | – | failed | 24 | 24 | – | – | correct label 0.00% on 8 tasks, macro-F1 0.00%, accepted 0.00% | – | [report](../../categorization/campaign-20261210T200920Z-8d6ec625-categorization-categorization-1/README.md) |
+| [2026-12-10](../date/2026-12-10.md) | [categorization](../experiment/categorization.md) | [raider-windows](../hardware/raider-windows.md) | [lmstudio](../harness/lmstudio.md) | [rwkv7-g1m-13.3b](../model/rwkv7-g1m-13.3b.md) | lmstudio-rwkv7-g1m-13.3b | – | failed | 18 | 18 | – | – | exact set 0.00% on 6 tasks, macro-F1 0.00%, accepted 0.00% | – | [report](../../categorization/campaign-20261210T200920Z-8d6ec625-categorization-categorization-2/README.md) |
+| [2026-12-10](../date/2026-12-10.md) | [categorization](../experiment/categorization.md) | [raider-windows](../hardware/raider-windows.md) | [ollama](../harness/ollama.md) | [rwkv7-g1m-13.3b](../model/rwkv7-g1m-13.3b.md) | ollama-rwkv7-g1m-13.3b | – | failed | 24 | 24 | – | – | correct label 0.00% on 8 tasks, macro-F1 0.00%, accepted 0.00% | – | [report](../../categorization/campaign-20261210T200604Z-e9be61b9-categorization-categorization-1/README.md) |
+| [2026-12-10](../date/2026-12-10.md) | [categorization](../experiment/categorization.md) | [raider-windows](../hardware/raider-windows.md) | [ollama](../harness/ollama.md) | [rwkv7-g1m-13.3b](../model/rwkv7-g1m-13.3b.md) | ollama-rwkv7-g1m-13.3b | – | failed | 18 | 18 | – | – | exact set 0.00% on 6 tasks, macro-F1 0.00%, accepted 0.00% | – | [report](../../categorization/campaign-20261210T200604Z-e9be61b9-categorization-categorization-2/README.md) |
