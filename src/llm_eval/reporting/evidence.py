@@ -11,6 +11,10 @@ from statistics import median
 
 from llm_eval.telemetry import gpu_memory_used
 
+# The decision router's notes on a run (decision_models.ROUTER_NOTES; tests.test_routing checks the two match). Shared
+# reporting code reads no experiment module, and a plugin hook would need a row on every plugin.
+DECISION_ROUTER_NOTES = ('placement_notes', 'hardware_attestation')
+
 
 def number(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
@@ -138,6 +142,8 @@ def comparison_controls(manifest, job, raw, record):
             return None
         router.pop('model_revision')
         router.pop('model', None)
+        for key in DECISION_ROUTER_NOTES:      # notes on a run, not settings to match
+            router.pop(key, None)
         params['router'] = router
         timing = params
         metric = 'decision_correct'

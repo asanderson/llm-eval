@@ -65,7 +65,7 @@ def result_inputs(bundle, job_id=None, artifact_dir=None):
                                         if k in params['vision']}
     if 'router' in params:
         router = params['router']
-        result['router'] = {k: router[k] for k in ('kind', 'model', 'model_revision', 'platform') if k in router}
+        result['router'] = {k: router[k] for k in ('kind', 'model', 'model_revision', 'platform', 'backend_version') if k in router}
         result['candidates'] = {name: {k: candidate[k] for k in ('platform', 'model', 'model_revision',
                                 'backend_version', 'quantization', 'template_sha256') if k in candidate}
                                 for name, candidate in params.get('candidates', {}).items()}

@@ -10,6 +10,7 @@ from llm_eval.core.contracts import identifier
 from llm_eval.orchestration.planner import resolve_paths
 from llm_eval.report import quantile
 from llm_eval.runner import load_suite
+from . import ROUTER_NOTES
 from .evaluation import candidate_fingerprint, generation_settings
 from .metrics import average, first_measured
 from .workload import selected_tasks
@@ -85,6 +86,12 @@ def load_arms(directory):
     return arms
 
 
+def router_settings(router):
+    """A router without its descriptive notes (placement and host attestation): two runs of one setting pair even when
+    their notes differ. The serving platform's version stays, since another version can decide differently."""
+    return {k: v for k, v in router.items() if k not in ROUTER_NOTES}
+
+
 def cohort(arm):
     config = arm['config']
     return {'suite_sha256': arm['suite_sha256'], 'hardware_config_id': arm['hardware_config_id'],
@@ -147,7 +154,7 @@ def compare(arms, live=None):
         for name, arm in live.items():
             ref = arms[name]
             if (arm['mode'] != 'live' or cohort(arm) != cohort(ref)
-                    or arm['config']['router'] != ref['config']['router']
+                    or router_settings(arm['config']['router']) != router_settings(ref['config']['router'])
                     or list(arm['config']['router'].get('criteria', {})) != list(ref['config']['router'].get('criteria', {}))
                     or arm['policy_sha256'] != ref['policy_sha256']):
                 raise ValueError('Replay and live settings differ for ' + name)

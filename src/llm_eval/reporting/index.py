@@ -197,7 +197,9 @@ def collect(root):
                 'class': kind, 'ranked': rankable, 'origin': origin.get(model),
                 'job_id': job['job_id'], 'downloads': downloads, 'revision': manifest.get('code_revision'),
                 'context': config.get('context_tokens'), 'protocol': config.get('protocol') or (parameters.get('router') or {}).get('kind'),
-                'backend_version': config.get('backend_version'), 'gpu': (job.get('hardware_profile') or {}).get('gpu') or {},
+                # A decision model's router records the version of the platform serving it.
+                'backend_version': config.get('backend_version', (parameters.get('router') or {}).get('backend_version')),
+                'gpu': (job.get('hardware_profile') or {}).get('gpu') or {},
                 'reason': (coverage.get(job['job_id']) or {}).get('reason'), 'observation': raw.measured(),
                 'task_scores': scores[job['job_id']], 'legal': raw.legal, 'legal_rows': [l for l in legal_rows if l.get('job_id') == job['job_id']],
                 'launch': config.get('launch') or {}, 'config_sha256': job.get('config_sha256'),
