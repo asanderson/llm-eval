@@ -31,6 +31,13 @@ READINESS_PATHS={'ollama':'/api/tags','sglang':'/ready'}
 # environment variables (ik_llama.cpp after its command line), which managed_backend removes, and llama.cpp from config.ini
 # files that it reads before both (llama_cpp_config_files): a llama.cpp start is refused while one exists.
 LLAMA_SERVER_TEMPLATE_OPTIONS={'--jinja','--no-jinja','--chat-template','--chat-template-file'}
+# llama.cpp, checked at 1579b0254527, files the library's INFO messages at verbosity 4 (common_log_get_verbosity maps
+# GGML_LOG_LEVEL_INFO to LOG_LEVEL_TRACE), above its default threshold of 3 (LOG_LEVEL_INFO). Started without -lv 4,
+# llama-server therefore logs no model-load lines: no "offloaded N/M layers to GPU", no model, KV or compute buffer sizes.
+# Hardware fit and model offloading read placement from those lines, so the managed launcher starts llama.cpp with -lv 4.
+# ik_llama.cpp prints them at its default. These options would lower the verbosity again or switch the log off.
+LLAMA_CPP_LOG_VERBOSITY='4'
+LLAMA_CPP_LOG_OPTIONS={'-lv','--verbosity','--log-verbosity','--log-disable'}
 
 SPLIT_GGUF = re.compile(r'^(?P<stem>.+)-(?P<index>\d{5})-of-(?P<total>\d{5})\.gguf$')
 
@@ -143,6 +150,8 @@ def launch_spec(config, state, workdir):
                              'could replace the chat template or the sampling defaults: move it away for a managed run')
         argv=[exe,'-m',local('model_file'),'--host',host,'--port',str(port),'-c',ctx,'-ngl',layers,
               '-t',threads,'--parallel','1','--alias',config['served_model'],'--jinja']
+        if platform=='llama.cpp':
+            argv+=['-lv',LLAMA_CPP_LOG_VERBOSITY]      # its model-load lines (LLAMA_CPP_LOG_OPTIONS)
     elif platform=='koboldcpp':
         argv=[exe,'--model',local('model_file'),'--host',host,'--port',str(port),'--contextsize',ctx,
               '--gpulayers',layers,'--threads',threads,'--usecublas','--skiplauncher']
@@ -233,6 +242,9 @@ def launch_spec(config, state, workdir):
         raise ValueError('Extra engine arguments cannot override controlled model, network, or execution options')
     if platform in {'llama.cpp','ik_llama.cpp'} and any(n.replace('_','-') in LLAMA_SERVER_TEMPLATE_OPTIONS for n in names):
         raise ValueError("Extra engine arguments cannot override the chat template: llama-server runs with --jinja and the GGUF's own template")
+    if platform=='llama.cpp' and any(n.replace('_','-') in LLAMA_CPP_LOG_OPTIONS for n in names):
+        raise ValueError('Extra engine arguments cannot lower the log verbosity of llama.cpp: it runs with -lv 4, which logs the '
+                         'model-load lines that placement is read from')
     if platform in ARGPARSE_PLATFORMS:
         # These servers parse with argparse, which accepts any unambiguous prefix of a long option and lets the last
         # occurrence win ('--trust-remote' is '--trust-remote-code', '--context-len 32768' replaces the context).
