@@ -160,6 +160,27 @@
     "qwen4-35b-moe-q4_k_m": "qwen4-35b-moe",
     "qwen38-27b-q8_0": "qwen38-27b",
     "minimax-m25-ud-q3_k_xl": "minimax-m25",
-    "devstral2-123b-q5_k_m": "devstral2-123b"
+    "devstral2-123b-q5_k_m": "devstral2-123b",
+    "deepseek-r1-32b-json": "deepseek-r1-32b",
+    "gemma3-27b-json": "gemma3-27b",
+    "gemma4-26b": "gemma4-26b-moe",
+    "gemma4-26b-json": "gemma4-26b-moe",
+    "gpt-oss-20b-json": "gpt-oss-20b",
+    "inkling-2-mini-latest": "inkling2-mini-26b",
+    "inkling-2-mini-latest-json": "inkling2-mini-26b",
+    "kimi-vl-a3b-thinking-2506": "kimi-vl-16b",
+    "kimi-vl-a3b-thinking-2506-json": "kimi-vl-16b",
+    "laguna-xs-2.1-latest": "laguna-xs21",
+    "laguna-xs-2.1-latest-json": "laguna-xs21",
+    "medgemma2-26b": "medgemma2-26b-moe",
+    "medgemma2-26b-json": "medgemma2-26b-moe",
+    "medgemma2-e4b-json": "medgemma2-e4b",
+    "mistral-small3.1-24b": "mistral-small31",
+    "mistral-small3.1-24b-json": "mistral-small31",
+    "nemotron-3-nano-30b": "nemotron-nano-30b",
+    "nemotron-3-nano-30b-json": "nemotron-nano-30b",
+    "phi4-reasoning-plus-json": "phi4-reasoning-plus",
+    "qwen3.8-27b": "qwen38-27b",
+    "qwen3.8-27b-json": "qwen38-27b"
   }
 }

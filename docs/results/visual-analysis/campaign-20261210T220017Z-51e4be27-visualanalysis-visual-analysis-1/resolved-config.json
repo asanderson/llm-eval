@@ -1,0 +1,389 @@
+{
+  "experiment": {
+    "experiment_run_id": "visualanalysis-visual-analysis-1",
+    "experiment_id": "visual-analysis",
+    "version": 1,
+    "mode": "evaluate",
+    "job_ids": [
+      "visualanalysis-visual-analysis-1-efd3597750b1",
+      "visualanalysis-visual-analysis-1-7849a5479ab9"
+    ],
+    "campaign_id": "visual-analysis-raider-windows-lmstudio-vis-medgemma2-26b-20261210-165940",
+    "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "visualanalysis-visual-analysis-1-efd3597750b1",
+      "experiment_run_id": "visualanalysis-visual-analysis-1",
+      "experiment_id": "visual-analysis",
+      "experiment_version": 1,
+      "mode": "evaluate",
+      "case_id": "lmstudio-medgemma2-26b",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native",
+        "attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 32.0 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 469 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), Edge, Brave browser, ProtonVPN client, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: LM Studio 0.4.30+2 (llama.cpp-win-x86_64-nvidia-cuda12-avx2@2.86.1 engine) on 127.0.0.1:1234, started by the repository supervisor (python -m llm_eval.lmstudio serve), which imported the file by hard link and loaded it alone."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "repeats": 2,
+        "warmups": 1,
+        "max_output_tokens": 256,
+        "seed": 1,
+        "temperature": 0,
+        "sampling": "greedy",
+        "save_outputs": true,
+        "synthetic": false,
+        "identity": {
+          "harness": "lmstudio",
+          "model": "medgemma2-26b"
+        },
+        "config": {
+          "platform": "lmstudio",
+          "protocol": "openai",
+          "model_id": "medgemma2-26b",
+          "served_model": "llm-eval-medgemma2-26b",
+          "model_revision": "huggingface.co/ggml-org/medgemma-2-26B-A4B-it-GGUF revision 81e8c820099d82ce84cdc907dcc9618f9749e976",
+          "model_sha256": "b2fcdd1cb5c8f7d78b6996969840f0a189575258ebf9c7a27962391a37b722b9",
+          "template_sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+          "backend_version": "lmstudio 0.4.30+2",
+          "quantization": "Q4_K_M",
+          "context_tokens": 8192,
+          "timeout_s": 600,
+          "placement_notes": "LM Studio 0.4.30+2 (llama.cpp-win-x86_64-nvidia-cuda12-avx2@2.86.1 engine) loaded the file alone through the repository supervisor with --gpu max and context 8192, one parallel slot; lms ps: {\"architecture\": \"gemma4\", \"contextLength\": 8192, \"engine\": \"llama.cpp\", \"identifier\": \"llm-eval-medgemma2-26b\", \"parallel\": 1, \"path\": \"llm-eval/b2fcdd1cb5c8/medgemma-2-26B-A4B-it-Q4_K_M.gguf\", \"quantization\": {\"bits\": 4, \"name\": \"Q4_K_M\"}, \"sizeBytes\": 17587279136, \"vision\": true}; nvidia-smi showed 1135 MiB of GPU memory in use before the load and 19309 MiB after it (LM Studio reports no layer split; with --gpu max it requests every layer on the GPU). The Ollama arm ran the Ollama library's own file of medgemma2:26b; this is a different GGUF file of the same weights. Template: the chat template in the GGUF header (tokenizer.chat_template), which LM Studio applies; template_sha256 is its SHA-256 (18681 characters). Request option reasoning_effort none is a controlled setting that turns thinking off: a probe before the run showed reasoning with no option (125 reasoning tokens, 482 reasoning characters, 128 completion tokens, finish reason length) and an answer-sized reply with it (0 reasoning tokens, 0 reasoning characters, 12 completion tokens, finish reason stop). The Ollama arm sent think=false. Sampling greedy: temperature 0 plus repeat_penalty 1.0, presence_penalty 0 and frequency_penalty 0, so that the repeat penalty of 1.1 that LM Studio 0.4.30+2 applies by default (its global default) does not apply.",
+          "request_options": {
+            "reasoning_effort": "none"
+          },
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 32.0 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 469 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), Edge, Brave browser, ProtonVPN client, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: LM Studio 0.4.30+2 (llama.cpp-win-x86_64-nvidia-cuda12-avx2@2.86.1 engine) on 127.0.0.1:1234, started by the repository supervisor (python -m llm_eval.lmstudio serve), which imported the file by hard link and loaded it alone."
+        },
+        "vision": {
+          "encoder": "separate",
+          "projector_sha256": "f773d51c2cfb97e63503b08d4d4854eb0391c46f393ef9bff2faa35b56ffbe8b",
+          "preprocessing_notes": "Images go to LM Studio as base64 data URLs in image_url content parts; LM Studio 0.4.30+2 preprocesses them with the projector file mmproj-medgemma-2-26B-A4B-it-BF16.gguf (llama.cpp mtmd). The harness sets no resize, crop, frame-limit or vision-token option; sequences are sent as ordered frames with their timestamps in the prompt."
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "115add7009b85f91034af9ea8c56f68d1cc4adae3ed34a98e968f99748b8b786",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "60be635e771355b0e022d58c13dcc5b52c17e1501581e8d77930b6fe3380f33b"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f1f2042209ef813c27a5d693e588b3e719406a13f942ad25baa2c6d1b13a12d3"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "6e48c160db554a9ca95b27a36e9b44f5f6d71a1c4ddc8f96877af68a00faa588"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "5df536b4f9cffdaec8675b8b254d10154c920eb04563dd4d0484ea1622754490"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f6c77474ff592c577954d12ac5a1ca83baf08f39fea663296a6c25c419ba6b50"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "9a1ed6c4003868d7acaf8a4ad110b95ef709df3c45b158333cca94500b0aa329"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "2ffeb1dd99a820a7cf170f91b9099344d5a5e55ef619b5e602807778a3bdbd00"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "visualanalysis-visual-analysis-1-7849a5479ab9",
+      "experiment_run_id": "visualanalysis-visual-analysis-1",
+      "experiment_id": "visual-analysis",
+      "experiment_version": 1,
+      "mode": "evaluate",
+      "case_id": "lmstudio-medgemma2-26b-json",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native",
+        "attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 32.0 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 469 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), Edge, Brave browser, ProtonVPN client, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: LM Studio 0.4.30+2 (llama.cpp-win-x86_64-nvidia-cuda12-avx2@2.86.1 engine) on 127.0.0.1:1234, started by the repository supervisor (python -m llm_eval.lmstudio serve), which imported the file by hard link and loaded it alone."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "repeats": 2,
+        "warmups": 1,
+        "max_output_tokens": 256,
+        "seed": 1,
+        "temperature": 0,
+        "sampling": "greedy",
+        "save_outputs": true,
+        "synthetic": false,
+        "identity": {
+          "harness": "lmstudio",
+          "model": "medgemma2-26b-json"
+        },
+        "config": {
+          "platform": "lmstudio",
+          "protocol": "openai",
+          "model_id": "medgemma2-26b-json",
+          "served_model": "llm-eval-medgemma2-26b",
+          "model_revision": "huggingface.co/ggml-org/medgemma-2-26B-A4B-it-GGUF revision 81e8c820099d82ce84cdc907dcc9618f9749e976",
+          "model_sha256": "b2fcdd1cb5c8f7d78b6996969840f0a189575258ebf9c7a27962391a37b722b9",
+          "template_sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+          "backend_version": "lmstudio 0.4.30+2",
+          "quantization": "Q4_K_M",
+          "context_tokens": 8192,
+          "timeout_s": 600,
+          "placement_notes": "LM Studio 0.4.30+2 (llama.cpp-win-x86_64-nvidia-cuda12-avx2@2.86.1 engine) loaded the file alone through the repository supervisor with --gpu max and context 8192, one parallel slot; lms ps: {\"architecture\": \"gemma4\", \"contextLength\": 8192, \"engine\": \"llama.cpp\", \"identifier\": \"llm-eval-medgemma2-26b\", \"parallel\": 1, \"path\": \"llm-eval/b2fcdd1cb5c8/medgemma-2-26B-A4B-it-Q4_K_M.gguf\", \"quantization\": {\"bits\": 4, \"name\": \"Q4_K_M\"}, \"sizeBytes\": 17587279136, \"vision\": true}; nvidia-smi showed 1135 MiB of GPU memory in use before the load and 19309 MiB after it (LM Studio reports no layer split; with --gpu max it requests every layer on the GPU). The Ollama arm ran the Ollama library's own file of medgemma2:26b; this is a different GGUF file of the same weights. Template: the chat template in the GGUF header (tokenizer.chat_template), which LM Studio applies; template_sha256 is its SHA-256 (18681 characters). Request option reasoning_effort none is a controlled setting that turns thinking off: a probe before the run showed reasoning with no option (125 reasoning tokens, 482 reasoning characters, 128 completion tokens, finish reason length) and an answer-sized reply with it (0 reasoning tokens, 0 reasoning characters, 12 completion tokens, finish reason stop). The Ollama arm sent think=false. Request option response_format json_schema with the schema {\"type\": \"object\"} (LM Studio structured output, constrains decoding to a JSON object) is a second controlled setting of this case, the closest LM Studio match to Ollama's format=json: LM Studio rejects the type json_object. Sampling greedy: temperature 0 plus repeat_penalty 1.0, presence_penalty 0 and frequency_penalty 0, so that the repeat penalty of 1.1 that LM Studio 0.4.30+2 applies by default (its global default) does not apply.",
+          "request_options": {
+            "reasoning_effort": "none",
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "name": "answer",
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 32.0 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 469 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), Edge, Brave browser, ProtonVPN client, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: LM Studio 0.4.30+2 (llama.cpp-win-x86_64-nvidia-cuda12-avx2@2.86.1 engine) on 127.0.0.1:1234, started by the repository supervisor (python -m llm_eval.lmstudio serve), which imported the file by hard link and loaded it alone."
+        },
+        "vision": {
+          "encoder": "separate",
+          "projector_sha256": "f773d51c2cfb97e63503b08d4d4854eb0391c46f393ef9bff2faa35b56ffbe8b",
+          "preprocessing_notes": "Images go to LM Studio as base64 data URLs in image_url content parts; LM Studio 0.4.30+2 preprocesses them with the projector file mmproj-medgemma-2-26B-A4B-it-BF16.gguf (llama.cpp mtmd). The harness sets no resize, crop, frame-limit or vision-token option; sequences are sent as ordered frames with their timestamps in the prompt."
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "6c55026e2b79ef71f7227ba6be1c2d25a47994d771b1e3dc0f3615dde2e55ab1",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "60be635e771355b0e022d58c13dcc5b52c17e1501581e8d77930b6fe3380f33b"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f1f2042209ef813c27a5d693e588b3e719406a13f942ad25baa2c6d1b13a12d3"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "6e48c160db554a9ca95b27a36e9b44f5f6d71a1c4ddc8f96877af68a00faa588"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "5df536b4f9cffdaec8675b8b254d10154c920eb04563dd4d0484ea1622754490"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f6c77474ff592c577954d12ac5a1ca83baf08f39fea663296a6c25c419ba6b50"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "9a1ed6c4003868d7acaf8a4ad110b95ef709df3c45b158333cca94500b0aa329"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "2ffeb1dd99a820a7cf170f91b9099344d5a5e55ef619b5e602807778a3bdbd00"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "97a8c11b1bb4a6a75d1a48971bc939ad6853222e55fbc1fb3b1724969361b521",
+    "9cc91d7021d4665da143a838bca0bdad7322d490aae68dd6c4336840d34efa02",
+    "8086d9e784df6d48b7cde3f0ae092229fa49df23d19105f71359c08eca3c3b8b",
+    "d3f70a94141e801074f420ad0b69fb0f35b4a6856d9c761dd8ec0adc0a236223",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "f13da32e7cf9672dba3d2d39a7e630b2a27d739cbd5913839a92ea986c779d65",
+    "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a",
+    "60be635e771355b0e022d58c13dcc5b52c17e1501581e8d77930b6fe3380f33b",
+    "f1f2042209ef813c27a5d693e588b3e719406a13f942ad25baa2c6d1b13a12d3",
+    "6e48c160db554a9ca95b27a36e9b44f5f6d71a1c4ddc8f96877af68a00faa588",
+    "5df536b4f9cffdaec8675b8b254d10154c920eb04563dd4d0484ea1622754490",
+    "f6c77474ff592c577954d12ac5a1ca83baf08f39fea663296a6c25c419ba6b50",
+    "9a1ed6c4003868d7acaf8a4ad110b95ef709df3c45b158333cca94500b0aa329",
+    "2ffeb1dd99a820a7cf170f91b9099344d5a5e55ef619b5e602807778a3bdbd00"
+  ]
+}

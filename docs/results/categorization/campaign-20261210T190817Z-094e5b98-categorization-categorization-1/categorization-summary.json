@@ -1,0 +1,378 @@
+[
+  {
+    "abstentions": 0,
+    "accepted_accuracy": 1.0,
+    "accepted_share": 0.125,
+    "accepted_tasks": 1,
+    "accuracy": 0.125,
+    "benchmark": "categorization-original-v1",
+    "classification_mode": "single-label",
+    "confusion": [
+      {
+        "count": 2,
+        "expected": "account-access",
+        "predicted": "<invalid>"
+      },
+      {
+        "count": 1,
+        "expected": "billing",
+        "predicted": "<invalid>"
+      },
+      {
+        "count": 1,
+        "expected": "delivery",
+        "predicted": "<invalid>"
+      },
+      {
+        "count": 1,
+        "expected": "delivery",
+        "predicted": "delivery"
+      },
+      {
+        "count": 1,
+        "expected": "product-support",
+        "predicted": "<invalid>"
+      },
+      {
+        "count": 1,
+        "expected": "scheduling",
+        "predicted": "<invalid>"
+      },
+      {
+        "count": 1,
+        "expected": "unknown",
+        "predicted": "<invalid>"
+      }
+    ],
+    "distinct_source_hashes": 8,
+    "errors": 0,
+    "first_request_status": {
+      "invalid": 7,
+      "ok": 1
+    },
+    "invalid_predictions": 7,
+    "job_id": "categorization-categorization-1-4851b5009b0a",
+    "macro_f1": 0.1111111111111111,
+    "macro_f1_class_count": 6,
+    "measured_requests": 24,
+    "micro_f1": 0.2222222222222222,
+    "missing_tasks": 0,
+    "per_class": [
+      {
+        "f1": 0.0,
+        "false_negative": 1,
+        "false_positive": 0,
+        "label": "billing",
+        "precision": 0.0,
+        "predicted": 0,
+        "recall": 0.0,
+        "support": 1,
+        "true_positive": 0
+      },
+      {
+        "f1": 0.0,
+        "false_negative": 2,
+        "false_positive": 0,
+        "label": "account-access",
+        "precision": 0.0,
+        "predicted": 0,
+        "recall": 0.0,
+        "support": 2,
+        "true_positive": 0
+      },
+      {
+        "f1": 0.6666666666666666,
+        "false_negative": 1,
+        "false_positive": 0,
+        "label": "delivery",
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 0.5,
+        "support": 2,
+        "true_positive": 1
+      },
+      {
+        "f1": 0.0,
+        "false_negative": 1,
+        "false_positive": 0,
+        "label": "scheduling",
+        "precision": 0.0,
+        "predicted": 0,
+        "recall": 0.0,
+        "support": 1,
+        "true_positive": 0
+      },
+      {
+        "f1": 0.0,
+        "false_negative": 1,
+        "false_positive": 0,
+        "label": "product-support",
+        "precision": 0.0,
+        "predicted": 0,
+        "recall": 0.0,
+        "support": 1,
+        "true_positive": 0
+      },
+      {
+        "f1": 0.0,
+        "false_negative": 1,
+        "false_positive": 0,
+        "label": "unknown",
+        "precision": 0.0,
+        "predicted": 0,
+        "recall": 0.0,
+        "support": 1,
+        "true_positive": 0
+      }
+    ],
+    "request_status": {
+      "invalid": 21,
+      "ok": 3
+    },
+    "synthetic": false,
+    "taxonomy_id": "service-topics-v1",
+    "taxonomy_sha256": "159d90e8147f297bfbee415c2768cd5e52fb9d33501dadcb799ff7cfd1328039",
+    "timing_all_measured_repetitions": {
+      "backend_decode_tps": {
+        "p50": null,
+        "p95": null,
+        "requests": 0
+      },
+      "backend_load_s": {
+        "p50": null,
+        "p95": null,
+        "requests": 0
+      },
+      "backend_prefill_tps": {
+        "p50": null,
+        "p95": null,
+        "requests": 0
+      },
+      "client_request_wall_s": {
+        "p50": null,
+        "p95": null,
+        "requests": 0
+      },
+      "completion_tokens": {
+        "p50": 123.0,
+        "p95": 123.0,
+        "requests": 3
+      },
+      "elapsed_s": {
+        "p50": 1.325831800000742,
+        "p95": 1.3294696899985865,
+        "requests": 3
+      },
+      "first_output_s": {
+        "p50": 0.1074934000025678,
+        "p95": 0.11224305999894568,
+        "requests": 3
+      },
+      "first_visible_s": {
+        "p50": 1.1337830000011309,
+        "p95": 1.1386919599990506,
+        "requests": 3
+      },
+      "output_tokens_per_wall_second": {
+        "p50": 92.77194890025353,
+        "p95": 92.97330587878422,
+        "requests": 3
+      },
+      "prompt_tokens": {
+        "p50": 426.0,
+        "p95": 426.0,
+        "requests": 3
+      }
+    },
+    "unique_tasks": 8,
+    "unknown_predictions": 0
+  },
+  {
+    "abstentions": 0,
+    "accepted_accuracy": 1.0,
+    "accepted_share": 0.125,
+    "accepted_tasks": 1,
+    "accuracy": 0.125,
+    "benchmark": "categorization-original-v1",
+    "classification_mode": "single-label",
+    "confusion": [
+      {
+        "count": 2,
+        "expected": "account-access",
+        "predicted": "<invalid>"
+      },
+      {
+        "count": 1,
+        "expected": "billing",
+        "predicted": "<invalid>"
+      },
+      {
+        "count": 1,
+        "expected": "delivery",
+        "predicted": "<invalid>"
+      },
+      {
+        "count": 1,
+        "expected": "delivery",
+        "predicted": "delivery"
+      },
+      {
+        "count": 1,
+        "expected": "product-support",
+        "predicted": "<invalid>"
+      },
+      {
+        "count": 1,
+        "expected": "scheduling",
+        "predicted": "<invalid>"
+      },
+      {
+        "count": 1,
+        "expected": "unknown",
+        "predicted": "<invalid>"
+      }
+    ],
+    "distinct_source_hashes": 8,
+    "errors": 0,
+    "first_request_status": {
+      "invalid": 7,
+      "ok": 1
+    },
+    "invalid_predictions": 7,
+    "job_id": "categorization-categorization-1-7caa9101d84e",
+    "macro_f1": 0.1111111111111111,
+    "macro_f1_class_count": 6,
+    "measured_requests": 24,
+    "micro_f1": 0.2222222222222222,
+    "missing_tasks": 0,
+    "per_class": [
+      {
+        "f1": 0.0,
+        "false_negative": 1,
+        "false_positive": 0,
+        "label": "billing",
+        "precision": 0.0,
+        "predicted": 0,
+        "recall": 0.0,
+        "support": 1,
+        "true_positive": 0
+      },
+      {
+        "f1": 0.0,
+        "false_negative": 2,
+        "false_positive": 0,
+        "label": "account-access",
+        "precision": 0.0,
+        "predicted": 0,
+        "recall": 0.0,
+        "support": 2,
+        "true_positive": 0
+      },
+      {
+        "f1": 0.6666666666666666,
+        "false_negative": 1,
+        "false_positive": 0,
+        "label": "delivery",
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 0.5,
+        "support": 2,
+        "true_positive": 1
+      },
+      {
+        "f1": 0.0,
+        "false_negative": 1,
+        "false_positive": 0,
+        "label": "scheduling",
+        "precision": 0.0,
+        "predicted": 0,
+        "recall": 0.0,
+        "support": 1,
+        "true_positive": 0
+      },
+      {
+        "f1": 0.0,
+        "false_negative": 1,
+        "false_positive": 0,
+        "label": "product-support",
+        "precision": 0.0,
+        "predicted": 0,
+        "recall": 0.0,
+        "support": 1,
+        "true_positive": 0
+      },
+      {
+        "f1": 0.0,
+        "false_negative": 1,
+        "false_positive": 0,
+        "label": "unknown",
+        "precision": 0.0,
+        "predicted": 0,
+        "recall": 0.0,
+        "support": 1,
+        "true_positive": 0
+      }
+    ],
+    "request_status": {
+      "invalid": 21,
+      "ok": 3
+    },
+    "synthetic": false,
+    "taxonomy_id": "service-topics-v1",
+    "taxonomy_sha256": "159d90e8147f297bfbee415c2768cd5e52fb9d33501dadcb799ff7cfd1328039",
+    "timing_all_measured_repetitions": {
+      "backend_decode_tps": {
+        "p50": null,
+        "p95": null,
+        "requests": 0
+      },
+      "backend_load_s": {
+        "p50": null,
+        "p95": null,
+        "requests": 0
+      },
+      "backend_prefill_tps": {
+        "p50": null,
+        "p95": null,
+        "requests": 0
+      },
+      "client_request_wall_s": {
+        "p50": null,
+        "p95": null,
+        "requests": 0
+      },
+      "completion_tokens": {
+        "p50": 123.0,
+        "p95": 123.0,
+        "requests": 3
+      },
+      "elapsed_s": {
+        "p50": 1.3178393000016513,
+        "p95": 1.3262167700009742,
+        "requests": 3
+      },
+      "first_output_s": {
+        "p50": 0.10704049999912968,
+        "p95": 0.11267540000117152,
+        "requests": 3
+      },
+      "first_visible_s": {
+        "p50": 1.128424200000154,
+        "p95": 1.1366160900008253,
+        "requests": 3
+      },
+      "output_tokens_per_wall_second": {
+        "p50": 93.33459701789579,
+        "p95": 93.76268231079295,
+        "requests": 3
+      },
+      "prompt_tokens": {
+        "p50": 426.0,
+        "p95": 426.0,
+        "requests": 3
+      }
+    },
+    "unique_tasks": 8,
+    "unknown_predictions": 0
+  }
+]

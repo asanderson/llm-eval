@@ -4,6 +4,816 @@
     {
       "artifact_sha256": [],
       "candidate_comparison_sha256": null,
+      "case": "lmstudio-gemma4-26b",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "29d5fbfe8cd9c10de34bfff4d759d3baf0281cd99fe67521b50c4dbc2ce2abb9",
+      "job_id": "visualanalysis-visual-analysis-1-9cb574ea2ca4",
+      "model": "gemma4-26b",
+      "observed_output_tokens": [
+        17,
+        34
+      ],
+      "observed_prompt_tokens": [
+        164,
+        373
+      ],
+      "report": "visual-analysis/campaign-20261210T224021Z-461d7981-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "lmstudio-gemma4-26b-json",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "71faad3de56442426346892006459c7197e39671890e67928bc34bae23254cf4",
+      "job_id": "visualanalysis-visual-analysis-1-08dba435b4c1",
+      "model": "gemma4-26b-json",
+      "observed_output_tokens": [
+        22,
+        39
+      ],
+      "observed_prompt_tokens": [
+        164,
+        373
+      ],
+      "report": "visual-analysis/campaign-20261210T224021Z-461d7981-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-gemma4-26b",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "a1e8acce095647ee097c825e5aa3b542b8f0cca6d27ed5a52d2f66dffc59db35",
+      "job_id": "visualanalysis-visual-analysis-1-cc203a9dd47f",
+      "model": "gemma4-26b",
+      "observed_output_tokens": [
+        17,
+        34
+      ],
+      "observed_prompt_tokens": [
+        173,
+        384
+      ],
+      "report": "visual-analysis/campaign-20261210T223648Z-ea0c8425-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-gemma4-26b-json",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "e739cb2dab1754bb648e6d44b881abfe9f61b1e6e572f43e2264b961cd400f22",
+      "job_id": "visualanalysis-visual-analysis-1-5b408805473e",
+      "model": "gemma4-26b-json",
+      "observed_output_tokens": [
+        17,
+        34
+      ],
+      "observed_prompt_tokens": [
+        173,
+        384
+      ],
+      "report": "visual-analysis/campaign-20261210T223648Z-ea0c8425-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "lmstudio-qwen3.8-27b",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "b7227781b31b2c0a35044f31e573af63c6ec102e56c199088dd83967fd3ab8fe",
+      "job_id": "visualanalysis-visual-analysis-1-a3be8c6952d6",
+      "model": "qwen3.8-27b",
+      "observed_output_tokens": [
+        22,
+        41
+      ],
+      "observed_prompt_tokens": [
+        182,
+        426
+      ],
+      "report": "visual-analysis/campaign-20261210T222052Z-d368398d-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "lmstudio-qwen3.8-27b-json",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "cbf8072fe36f058a899085ca31cc67cd1b91b302e5bf5cbad14894d8384b3301",
+      "job_id": "visualanalysis-visual-analysis-1-60ef0e6bd315",
+      "model": "qwen3.8-27b-json",
+      "observed_output_tokens": [
+        17,
+        41
+      ],
+      "observed_prompt_tokens": [
+        182,
+        426
+      ],
+      "report": "visual-analysis/campaign-20261210T222052Z-d368398d-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-qwen3.8-27b",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "72381ead508b6a2f3c354b43be215d40eeff5e6144869e621e9e415fc82dedbb",
+      "job_id": "visualanalysis-visual-analysis-1-dc561203263f",
+      "model": "qwen3.8-27b",
+      "observed_output_tokens": [
+        14,
+        37
+      ],
+      "observed_prompt_tokens": [
+        192,
+        438
+      ],
+      "report": "visual-analysis/campaign-20261210T221638Z-bd7cff97-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-qwen3.8-27b-json",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "f1f8e5790effea4d765bef74546e2e6e75be793491282bf4ee3e2e3fea239f89",
+      "job_id": "visualanalysis-visual-analysis-1-d1686175bf7f",
+      "model": "qwen3.8-27b-json",
+      "observed_output_tokens": [
+        14,
+        41
+      ],
+      "observed_prompt_tokens": [
+        192,
+        438
+      ],
+      "report": "visual-analysis/campaign-20261210T221638Z-bd7cff97-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "lmstudio-medgemma2-26b",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "115add7009b85f91034af9ea8c56f68d1cc4adae3ed34a98e968f99748b8b786",
+      "job_id": "visualanalysis-visual-analysis-1-efd3597750b1",
+      "model": "medgemma2-26b",
+      "observed_output_tokens": [
+        17,
+        49
+      ],
+      "observed_prompt_tokens": [
+        164,
+        373
+      ],
+      "report": "visual-analysis/campaign-20261210T220017Z-51e4be27-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "lmstudio-medgemma2-26b-json",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "6c55026e2b79ef71f7227ba6be1c2d25a47994d771b1e3dc0f3615dde2e55ab1",
+      "job_id": "visualanalysis-visual-analysis-1-7849a5479ab9",
+      "model": "medgemma2-26b-json",
+      "observed_output_tokens": [
+        22,
+        49
+      ],
+      "observed_prompt_tokens": [
+        164,
+        373
+      ],
+      "report": "visual-analysis/campaign-20261210T220017Z-51e4be27-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-medgemma2-26b",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "b9faa620e72cbc319f3450cb69d45539c4888da937b90935a58f8e3e9c99fde7",
+      "job_id": "visualanalysis-visual-analysis-1-ae3b1d9d64b9",
+      "model": "medgemma2-26b",
+      "observed_output_tokens": [
+        17,
+        49
+      ],
+      "observed_prompt_tokens": [
+        173,
+        384
+      ],
+      "report": "visual-analysis/campaign-20261210T215625Z-22352523-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-medgemma2-26b-json",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "173b49a9d0ec956e861410b662c19eba022e0ce451be37bb8668a15eb9250f88",
+      "job_id": "visualanalysis-visual-analysis-1-9b0d68940710",
+      "model": "medgemma2-26b-json",
+      "observed_output_tokens": [
+        17,
+        44
+      ],
+      "observed_prompt_tokens": [
+        173,
+        384
+      ],
+      "report": "visual-analysis/campaign-20261210T215625Z-22352523-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "lmstudio-gemma3-27b",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "e103379b85d3e80ba34bf0b551955d162eeeefa56d0dc9e624d85b60b96dee20",
+      "job_id": "visualanalysis-visual-analysis-1-f30e6297c143",
+      "model": "gemma3-27b",
+      "observed_output_tokens": [
+        17,
+        34
+      ],
+      "observed_prompt_tokens": [
+        335,
+        902
+      ],
+      "report": "visual-analysis/campaign-20261210T213949Z-6b885ec2-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "lmstudio-gemma3-27b-json",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "578b40524287808e7662a0222fed7af0d9324f3a9657673e93b8f07ade077c17",
+      "job_id": "visualanalysis-visual-analysis-1-e836ac790e1f",
+      "model": "gemma3-27b-json",
+      "observed_output_tokens": [
+        17,
+        34
+      ],
+      "observed_prompt_tokens": [
+        335,
+        902
+      ],
+      "report": "visual-analysis/campaign-20261210T213949Z-6b885ec2-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-gemma3-27b",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "fecb0a73b80d0ced287701de338880298bf6c6344365af1dfebf5de4a1f3729b",
+      "job_id": "visualanalysis-visual-analysis-1-51048c03fa70",
+      "model": "gemma3-27b",
+      "observed_output_tokens": [
+        17,
+        34
+      ],
+      "observed_prompt_tokens": [
+        362,
+        955
+      ],
+      "report": "visual-analysis/campaign-20261210T213318Z-ff0dc6d4-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-gemma3-27b-json",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "46b2914c7e5750971ded47f578f571586c3becfe154a19577e685909ca413dde",
+      "job_id": "visualanalysis-visual-analysis-1-20b326682c5e",
+      "model": "gemma3-27b-json",
+      "observed_output_tokens": [
+        17,
+        34
+      ],
+      "observed_prompt_tokens": [
+        362,
+        955
+      ],
+      "report": "visual-analysis/campaign-20261210T213318Z-ff0dc6d4-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "lmstudio-mistral-small3.1-24b",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "704e288b4067e09b261d83294ac4fed0bcecb85a5e8f156ffd511d7d49dd45f6",
+      "job_id": "visualanalysis-visual-analysis-1-14d25a48b236",
+      "model": "mistral-small3.1-24b",
+      "observed_output_tokens": [
+        14,
+        38
+      ],
+      "observed_prompt_tokens": [
+        209,
+        526
+      ],
+      "report": "visual-analysis/campaign-20261210T211510Z-1e98aa72-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "lmstudio-mistral-small3.1-24b-json",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "ed87c0af547bf7c2bf8e3faa5edfa38759c0296253e3167fbb258abb5b746ae3",
+      "job_id": "visualanalysis-visual-analysis-1-7665711103d2",
+      "model": "mistral-small3.1-24b-json",
+      "observed_output_tokens": [
+        14,
+        38
+      ],
+      "observed_prompt_tokens": [
+        209,
+        526
+      ],
+      "report": "visual-analysis/campaign-20261210T211510Z-1e98aa72-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-mistral-small3.1-24b",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "dbf588c15d792dca0dac9c6cb6ada8a05af6892cb3a6d65a48983ab75ecd8108",
+      "job_id": "visualanalysis-visual-analysis-1-189e281991e7",
+      "model": "mistral-small3.1-24b",
+      "observed_output_tokens": [
+        19,
+        38
+      ],
+      "observed_prompt_tokens": [
+        217,
+        536
+      ],
+      "report": "visual-analysis/campaign-20261210T210935Z-170d3f5a-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-mistral-small3.1-24b-json",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "10053aaea9b28f29fdc7ee71c2758fd27aa1cf9ecbd1d719b486ef94d56ab141",
+      "job_id": "visualanalysis-visual-analysis-1-e70da62568d6",
+      "model": "mistral-small3.1-24b-json",
+      "observed_output_tokens": [
+        19,
+        38
+      ],
+      "observed_prompt_tokens": [
+        217,
+        536
+      ],
+      "report": "visual-analysis/campaign-20261210T210935Z-170d3f5a-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "lmstudio-kimi-vl-a3b-thinking-2506",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "b35af50a9ebd174fabb721ff38723f3d0541b50ee669f9d483b41ae204dbce98",
+      "job_id": "visualanalysis-visual-analysis-1-b293343df464",
+      "model": "kimi-vl-a3b-thinking-2506",
+      "observed_output_tokens": [
+        95,
+        256
+      ],
+      "observed_prompt_tokens": [
+        205,
+        505
+      ],
+      "report": "visual-analysis/campaign-20261210T204318Z-2400c034-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "lmstudio-kimi-vl-a3b-thinking-2506-json",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "852b29f27c277f218406e3a6291121887f7e9c1b077d7916c762887c8c894583",
+      "job_id": "visualanalysis-visual-analysis-1-418792448c61",
+      "model": "kimi-vl-a3b-thinking-2506-json",
+      "observed_output_tokens": [
+        22,
+        40
+      ],
+      "observed_prompt_tokens": [
+        205,
+        505
+      ],
+      "report": "visual-analysis/campaign-20261210T204318Z-2400c034-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "lmstudio-medgemma2-e4b",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "671946c705363cea70125a787ea2f723e5e150175c109628d90aa0e45c56ad0f",
+      "job_id": "visualanalysis-visual-analysis-1-7c49f82efa7a",
+      "model": "medgemma2-e4b",
+      "observed_output_tokens": [
+        17,
+        34
+      ],
+      "observed_prompt_tokens": [
+        160,
+        369
+      ],
+      "report": "visual-analysis/campaign-20261210T195713Z-ad1fbdcf-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "lmstudio-medgemma2-e4b-json",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "7de90190ccf126a8aa9f18e2196735e76e2e98986de14a17b26e7b10b090fec8",
+      "job_id": "visualanalysis-visual-analysis-1-2e9e88aea42f",
+      "model": "medgemma2-e4b-json",
+      "observed_output_tokens": [
+        28,
+        197
+      ],
+      "observed_prompt_tokens": [
+        160,
+        369
+      ],
+      "report": "visual-analysis/campaign-20261210T195713Z-ad1fbdcf-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-medgemma2-e4b",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "941c187db1c9a663c26c3785ae547e78f67d7a8ba1b7ee48bae93402c63caf96",
+      "job_id": "visualanalysis-visual-analysis-1-d9476666c984",
+      "model": "medgemma2-e4b",
+      "observed_output_tokens": [
+        17,
+        34
+      ],
+      "observed_prompt_tokens": [
+        169,
+        380
+      ],
+      "report": "visual-analysis/campaign-20261210T195318Z-d9df32b1-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-medgemma2-e4b-json",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "a49c0ad9737386866ce79c968a8f655890213eb9fb6fb3e345f2880e9529338b",
+      "job_id": "visualanalysis-visual-analysis-1-0308a53c2b2e",
+      "model": "medgemma2-e4b-json",
+      "observed_output_tokens": [
+        17,
+        34
+      ],
+      "observed_prompt_tokens": [
+        169,
+        380
+      ],
+      "report": "visual-analysis/campaign-20261210T195318Z-d9df32b1-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "lmstudio-inkling-2-mini-latest",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "3dde4283dc7714a9640cdb9017043fe11ae24475575a4263ffc4903f259d671d",
+      "job_id": "visualanalysis-visual-analysis-1-7caa9101d84e",
+      "model": "inkling-2-mini-latest",
+      "observed_output_tokens": [
+        108,
+        238
+      ],
+      "observed_prompt_tokens": [
+        161,
+        362
+      ],
+      "report": "visual-analysis/campaign-20261210T191602Z-9f37f7bd-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "lmstudio-inkling-2-mini-latest-json",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "fbb59334f8330dd72e53d9155e45da560e39226b54ff641fa65e87f214710861",
+      "job_id": "visualanalysis-visual-analysis-1-4851b5009b0a",
+      "model": "inkling-2-mini-latest-json",
+      "observed_output_tokens": [
+        108,
+        238
+      ],
+      "observed_prompt_tokens": [
+        161,
+        362
+      ],
+      "report": "visual-analysis/campaign-20261210T191602Z-9f37f7bd-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-inkling-2-mini-latest",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "c916351da3bce56be98b8e7fdde06e8e9831cdddfc47d2aa457eae0d0dc5e8b1",
+      "job_id": "visualanalysis-visual-analysis-1-92ce9ae40430",
+      "model": "inkling-2-mini-latest",
+      "observed_output_tokens": [
+        86,
+        204
+      ],
+      "observed_prompt_tokens": [
+        169,
+        368
+      ],
+      "report": "visual-analysis/campaign-20261210T190711Z-34916e6d-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-inkling-2-mini-latest-json",
+      "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
+      "cohort_digests": [],
+      "config_sha256": "b3bce745e2249d10d037ce4503e2e6fd0893c1eabb0a59e0810d8a8202937ada",
+      "job_id": "visualanalysis-visual-analysis-1-6fad52a77e1c",
+      "model": "inkling-2-mini-latest-json",
+      "observed_output_tokens": [
+        11,
+        39
+      ],
+      "observed_prompt_tokens": [
+        169,
+        368
+      ],
+      "report": "visual-analysis/campaign-20261210T190711Z-34916e6d-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
       "case": "lmstudio-muse-glimmer-30b",
       "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
       "cohort_digests": [],
