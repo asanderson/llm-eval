@@ -1,8 +1,10 @@
 # Visual analysis
 
+[Top 5 model and server combinations by hardware and OS](../../docs/RANKINGS.md#visual-analysis)
+
 Evaluate a locally served vision model on frozen images and ordered, timestamped frames. The experiment records exact task answers, field accuracy, format validity, latency, token usage when the backend supplies it, and host telemetry. It follows the existing campaign, attempt, report, and publication workflow.
 
-**No model or GPU measurements are shipped with this experiment.** The five original tasks and seven original PNGs are small harness fixtures. A `fixture` run supplies deterministic answers without calling a model; an `evaluate` run measures a real local model on the same images. Neither establishes accuracy on representative photographs, documents, or videos.
+The [published model runs](../../docs/results/index/experiment/visual-analysis.md) use `evaluate` mode to measure real local models on five tasks and seven original PNGs. The `fixture` mode supplies deterministic answers without calling a model and is excluded from the rankings. The small suite cannot establish accuracy on representative photographs, documents, or videos.
 
 ## Test data
 

@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from statistics import median
 
+from llm_eval.common import digest
 from llm_eval.telemetry import gpu_memory_used
 
 # The decision router's notes on a run (decision_models.ROUTER_NOTES; tests.test_routing checks the two match). Shared
@@ -84,7 +85,12 @@ class Evidence:
         def midpoint(key):
             values = [r[key] for r in successful if number(r.get(key))]
             return median(values) if values else None
+        # A suite can be run on different subsets. Equal counts alone do not establish equal workloads.
+        schedule = [(r.get('benchmark'), r.get('category'), r.get('task_id'), r.get('repetition'))
+                    for r in self.requests]
+        measured = complete_ids and all(r.get('synthetic') is False for r in self.requests)
         return {
+            'schedule': digest(sorted(schedule, key=str)) if measured and len(set(schedule)) == len(schedule) else None,
             'task_wall_medians': {task: median(values) for task, values in task_times.items()},
             'tasks': len(tasks) if complete_ids else None, 'repeat_range': sorted(set(tasks.values())) if complete_ids else [],
             'observations': len(self.requests), 'completed': len(successful) if tasks else None,

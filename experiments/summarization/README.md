@@ -1,5 +1,7 @@
 # Summarization
 
+[Top 5 model and server combinations by hardware and OS](../../docs/RANKINGS.md#summarization)
+
 Compare local models on summaries of frozen source text, transcripts or prepared
 visual evidence. The experiment uses the existing campaign planner, hardware
 binding, repeated requests, telemetry, report bundle and publication workflow.

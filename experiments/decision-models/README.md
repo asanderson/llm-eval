@@ -1,5 +1,7 @@
 # Decision models experiment
 
+[Top 5 model and server combinations by hardware and OS](../../docs/RANKINGS.md#decision-models)
+
 This experiment measures decision models: models that answer typed questions about a text (a choice from a list, a yes/no probability or a score on a rubric) with a probability for every allowed answer, instead of generating text. The harness asks one choice question per task, over named criteria, and scores the choice; yes/no and score questions are not asked yet. It measures decision accuracy and latency, and, when a decision routes a request, the quality, latency and API cost of the selected generator. Version 1 supports `decision`, `replay` and `live` modes. It uses one active request per job and can participate in campaigns spanning multiple hardware configurations.
 
 Its id is `decision-models`; until 2026-11-23 it was `llm-routing`. Campaigns planned and results published under the former id keep it: their reports and published results resolve to this experiment, and the [results index](../../docs/results/README.md) lists them under the new id. A new campaign must name `decision-models`; the planner refuses the former id.

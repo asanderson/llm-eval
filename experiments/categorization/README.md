@@ -1,5 +1,7 @@
 # Categorization
 
+[Top 5 model and server combinations by hardware and OS](../../docs/RANKINGS.md#categorization)
+
 Classify text, transcripts, or previously produced visual evidence under a fixed, explicit taxonomy. A case evaluates a local model through Ollama's chat API or an OpenAI-compatible chat endpoint such as LM Studio. The labels describe the content being evaluated; they do not select a generator or routing policy.
 
 The plugin supports `single-label` and `multi-label` modes. It records exact accuracy, macro/micro F1, class precision and recall, abstentions, invalid outputs, failed requests, missing tasks, and inference telemetry. The [original fixture suite](workloads/original-v1/suite.json) contains eight single-label and six multi-label tasks. Its six classes are `billing`, `account-access`, `delivery`, `scheduling`, `product-support`, and `unknown`.

@@ -1,5 +1,7 @@
 # Model offloading experiment
 
+[Top 5 model and server combinations by hardware and OS](../../docs/RANKINGS.md#model-offloading)
+
 A reproducible lab for evaluating **local LLMs larger than GPU VRAM** across inference platforms, hardware, and operating systems. Initial target: **[MSI Raider 18 HX AI A2XWJG-069US][msi-spec]**, [RTX 5090 **Laptop**][nvidia-laptop] 24 GiB, [Intel Core Ultra 9 285HX][intel-cpu] (8P + 16E), 64 GiB DDR5-6400, factory 2 TB NVMe plus [WD_BLACK SN7100 4 TB Gen4][sn7100].
 
 **Published Raider measurements.** The experiment index lists each measured model, backend, OS, request count, status and source bundle. The 2026-11-17 WSL2 Kimi Linear Q6_K run illustrates why workload length matters. Ollama returned two tokens on 18 of its 27 measured category-smoke requests. Use the matched protocol below to measure longer inputs and sustained generation. [Published offloading runs](../../docs/results/index/experiment/model-offloading.md) · [Kimi run and raw measurements](../../docs/results/model-offloading/campaign-20261117T043857Z-d2cbbd81-offload-model-offloading-1/README.md) · [Matched performance and quality protocol](matched/README.md)

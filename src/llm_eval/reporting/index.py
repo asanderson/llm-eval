@@ -177,6 +177,7 @@ def collect(root):
                 'campaign': manifest.get('campaign_id'), 'publication': manifest['publication_id'],
                 'hardware': job.get('hardware_config_id', 'unknown'), 'os': (job.get('hardware') or {}).get('os_id'),
                 'harness': harness, 'model': model, 'case': job.get('case_id'),
+                'model_key': config.get('model_sha256') or config.get('model_id') or model,
                 'status': (coverage.get(job['job_id']) or {}).get('status', manifest.get('status')),
                 'synthetic': bool(parameters.get('synthetic')) if 'projection' in manifest else bool(manifest.get('synthetic')),
                 'output_cap': config.get('max_output_tokens'),
