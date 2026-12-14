@@ -184,3 +184,17 @@ Sessions are placed under `results/session-TIMESTAMP-ID/`, with per-model/catego
 Start at 4K/8K context, one request, a 22 GiB VRAM planning ceiling, and CPU-weight budgets of 52 GiB native / 46 GiB WSL (52 GiB guest cap). These are controls/attestations, **not universal hard process limits**; third-party servers may exceed them during loading or execution. Inspect real startup placement and telemetry. Stop on uncontrolled paging/OOM; record failed fits rather than claiming the SSD solved them. LiveBench agent containers add another working set; see [LIVEBENCH.md](LIVEBENCH.md). Real runs verify artifact hashes, selected OS, target NVIDIA GPU, telemetry availability and AC power before managed server startup. Native/WSL sensor limits and unknown AC state still require operator observations.
 
 See [SECURITY.md](SECURITY.md), [METHODOLOGY.md](METHODOLOGY.md), and [VALIDATION.md](VALIDATION.md) for interpretation and remaining target-hardware gates.
+
+## Nightly experiment rankings
+
+[Refresh experiment rankings](../.github/workflows/experiment-rankings.yml) runs at **08:17 UTC**. It waits up to 30 minutes for that UTC day's scheduled upstream pin check (06:17), model discovery (06:47) and model pin check (07:17) to finish. Those jobs can finish with any conclusion. A missing or unfinished run at the deadline stops the refresh and leaves the guide untouched.
+
+The workflow reads the default branch after the wait. It compares the published bundle manifests with the commit that last changed `docs/RANKINGS.md`. If any changed, it verifies the archive and runs `llm-eval rank-results` over all published measurements. This catches delayed publications and corrections without a separate checkpoint. Only changes to ranked pairs, order, workload, or displayed measurements warrant a PR. A fresh report link or date alone does not. The run summary identifies the affected experiments and environments.
+
+**Review and recovery**
+
+1. Open **Actions → Refresh experiment rankings → Run workflow** on the default branch. A manual run skips the overnight wait and defaults to a dry run. Inspect the summary and guide diff.
+2. To publish a pending change, clear **dry_run**. The final step uses the existing `UPSTREAM_BUMP_TOKEN` repository secret with contents and pull requests write access. The built-in token has read access only. The workflow can check results without that secret.
+3. Review the PR from `auto/experiment-rankings`. Its only changed file is `docs/RANKINGS.md`. Subsequent changes refresh the same branch during review. If the guide already matches the proposed update, the workflow skips the push. Merge through the usual review process. If the base moves during generation, rerun the workflow.
+
+A result PR that leaves the rankings unchanged may be checked again on later nights. The job writes no timestamp or state file and does not launch models, edit published bundles or merge PRs.
