@@ -188,6 +188,59 @@ def experiment_guide(records):
     return '\n'.join(lines)
 
 
+def review_notice(records, index):
+    lines = []
+    pending = [r for r in records if any('all_pass_reviewed' in (row.get('metrics') or {}) for row in r['legal_rows'])
+               and r['legal'].get('review_required') and not r['legal'].get('reviewer_fingerprint')]
+    if pending:
+        lines += ['', f"**Human review is pending** in {len(pending)} published legal jobs on fictional matters. "
+                  f"See the [review denominators]({detail(pending[0], index)}#legal-evaluation)."]
+    return lines
+
+
+def coverage_map(records):
+    """Keep the entry page proportional to experiments and profiles, including empty cells."""
+    if not records:
+        return 'No published jobs yet.'
+    index = 'docs/results/index/'
+    groups = pairs(records)
+    hosts = sorted({r['hardware'] for r in records})
+    columns = [f'<a id="runs-{slug(h)}"></a>[{_cell(h)}]({index}hardware/{slug(h)}.md)' for h in hosts]
+    lines = [
+        '### What ran on this hardware?', '',
+        'Choose an experiment for its **top five**, or a cell for the settings and reports on that host. '
+        'Fractions count **successful model jobs / attempted model jobs**, including reruns. '
+        'Success means the job ran. Check the task scores before choosing a setup. '
+        'A dash means no publication. Other evidence is counted separately.', '',
+        '| Experiment | ' + ' | '.join(columns) + ' |', '|---|' + '---|' * len(hosts)]
+    for exp in sorted(EXPERIMENTS.keys() | {r['experiment'] for r in records}):
+        cells = [f'[{EXPERIMENTS[exp][0]}](docs/RANKINGS.md#{exp})' if exp in EXPERIMENTS else _cell(exp)]
+        for host in hosts:
+            jobs = groups.get((exp, host))
+            if not jobs:
+                cells.append('—')
+                continue
+            other = Counter()
+            runs = passed = 0
+            for job in jobs:
+                kind = job['class'] or ('fixture' if job['synthetic'] else job['mode'])
+                if kind in ('projection', 'replay', 'fixture', 'score-only', 'legacy', 'invalid'):
+                    other['rescore' if kind == 'score-only' else kind] += 1
+                else:
+                    runs += 1
+                    passed += job['status'] == 'succeeded'
+            parts = [f'{passed}/{runs}'] if runs else []
+            parts.extend(f"{n} {kind}" + ('s' if n != 1 else '') for kind, n in sorted(other.items()))
+            anchor = f'runs-{slug(host)}-{slug(exp)}'
+            cells.append(f'<a id="{anchor}"></a>[{" · ".join(parts)}]({detail(jobs[0], index)})')
+        lines.append('| ' + ' | '.join(cells) + ' |')
+    lines += review_notice(records, index)
+    lines += ['', '[Every job, including failures](docs/results/README.md#what-ran-on-this-hardware) · '
+              '[Evidence and reproduction](docs/results/index/recommended/README.md) · '
+              '[Browse by model or server](docs/results/index/README.md)']
+    return '\n'.join(lines)
+
+
 def highlights(records, index, report_prefix):
     lines = ['### What ran on this hardware?', '']
     if not records:
@@ -211,11 +264,7 @@ def highlights(records, index, report_prefix):
         state += f' ({failed} failed)' if failed else ''
         anchor = f"runs-{slug(hardware)}-{slug(experiment)}"
         lines.append(f"| [{_cell(experiment)} · {_cell(hardware)}](#{anchor}) | {state} | [Evidence and reproduction]({detail(group[0], index)}) |")
-    pending = [r for r in records if any('all_pass_reviewed' in (row.get('metrics') or {}) for row in r['legal_rows'])
-               and r['legal'].get('review_required') and not r['legal'].get('reviewer_fingerprint')]
-    if pending:
-        lines += ['', f"**Human review is pending** in {len(pending)} published legal jobs on fictional matters. "
-                  f"See the [review denominators]({detail(pending[0], index)}#legal-evaluation)."]
+    lines += review_notice(records, index)
     if any(r['hardware'] == 'raider-ubuntu' and r['synthetic'] for r in records) and all(
             r['synthetic'] or r['mode'] == 'projection' for r in records if r['hardware'] == 'raider-ubuntu'):
         lines += ['', 'Native Ubuntu on the Raider has fixture coverage only. A measured result there is still open.']

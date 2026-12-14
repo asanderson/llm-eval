@@ -16,6 +16,18 @@ On GitHub, open **Actions → Try an experiment fixture → Run workflow**, choo
 
 ## Measure a real machine
 
+Use the walkthrough for the operating system running the server. Choose [PowerShell on Windows](WINDOWS_RAIDER_WALKTHROUGH.md), [Bash on WSL2](WSL_RAIDER_WALKTHROUGH.md) or [Bash on native Ubuntu](UBUNTU_RAIDER_WALKTHROUGH.md). Record the host and the OS separately when the client and server run in different environments.
+
+| Checkpoint | Where | Evidence to keep | If blocked |
+|---|---|---|---|
+| Plan | Development checkout | Resolved jobs, target IDs, expected cost and publication mode | Review [cases and inventory](CAMPAIGNS.md#configuration-model) before installing anything. |
+| Prepare | Each target OS | Readiness output, engine version, artifact hashes and free space | Check [exit status](READINESS.md#controls-and-exit-status), fix the missing prerequisite and recheck. |
+| Measure | Target or SSH coordinator | Printed campaign directory with `plan.json` and `campaign.json` | [Inspect and resume](CAMPAIGNS.md#run-and-recover) the same run. Confirm remote worker state first. |
+| Review | Report checkout | [Report, manifest and raw evidence](RESULTS.md#outputs) with sample counts | Check omissions and export restrictions. Preview publication before sharing. |
+| Compare | Merged results | [Environment and workload](../README.md#measured-results) and the [ranking rules](RESULTS.md#how-the-top-five-are-selected) | Use [reproduction steps](REPRODUCE.md) to check unmatched controls. |
+
+### Prepare your local campaign
+
 1. Copy the matching [example](../configs/examples) into a local configuration directory and bind the inventory, endpoint, weights or modality assets and expected revisions. Keep your chosen local dataset and licensed inputs on the target. The [platform guide](PLATFORMS.md) covers supported combinations.
 2. Use the [readiness checker](READINESS.md) on each target. For example, use `bash scripts/readiness.sh --campaign configs/local/study/campaign.json --check-only` on Ubuntu/WSL or `powershell -NoProfile -File .\scripts\readiness.ps1 --campaign configs/local/study/campaign.json --check-only` on Windows. For a multi-profile campaign pass its hardware ID to the checker.
 3. Preview and run the same file. Setup is optional for already provisioned engines.

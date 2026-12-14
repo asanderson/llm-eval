@@ -147,7 +147,7 @@ class ResultsIndexTests(unittest.TestCase):
         write_results_index(self.root)
         self.assertEqual(self.summary.read_text(encoding='utf-8'), before)
 
-    def test_both_hardware_summaries_list_every_job_with_its_source_and_status(self):
+    def test_hardware_map_links_to_evidence_and_archive_lists_every_job(self):
         # The same job ID can be published again; two models can use the same harness on one host.
         bundle(self.root, 'hardware-fit', 'fit-repeat', '2026-11-10T11:00:00+00:00',
                [offload_job('b1', 'ollama', 'deepseek-r1-32b', mode='measured', _status='failed'),
@@ -166,25 +166,47 @@ class ResultsIndexTests(unittest.TestCase):
             ('raider-windows', 'hardware-fit', 'fit-candidates', 'projection', 'projection', 'succeeded', 'fit-repeat', 'p1'),
             ('raider-windows', 'hardware-fit', 'another-model', 'Ollama', 'measured', 'succeeded', 'fit-repeat', 'other'),
         ]
-        for path, start, end in ((root_readme, SUMMARY_START, SUMMARY_END), (self.summary, TOP_START, TOP_END)):
-            block = path.read_text(encoding='utf-8').split(start)[1].split(end)[0]
-            links = re.findall(r'\]\(#(runs-[^)]+)\)', block)
-            self.assertCountEqual(links, re.findall(r'<a id="([^"]+)"></a>', block))
-            actual = []
-            hardware = experiment = None
-            for line in block.splitlines():
-                if line.startswith('#### '):
-                    hardware = line[5:]
-                elif line.startswith('##### '):
-                    experiment = line[6:]
-                match = re.search(r'\| \[[^\]]+ · ([^\]]+)\]\(([^)]+/README\.md)\) \|$', line)
-                if match:
-                    job_id, report = match.groups()
-                    self.assertTrue((path.parent / report).is_file())
-                    model, harness, mode, status = line.split(' | ')[:4]
-                    actual.append((hardware, experiment, model.removeprefix('| '), harness, mode, status,
-                                   Path(report).parent.name, job_id))
-            self.assertCountEqual(actual, expected)
+        compact = root_readme.read_text(encoding='utf-8')
+        self.assertIn('[1/2 · 1 projection]', compact)
+        self.assertIn('[2/3]', compact)
+        self.assertIn('[1 fixture]', compact)
+        self.assertIn('[Code generation](docs/RANKINGS.md#code-generation)', compact)
+        self.assertNotIn('campaign-a-routing', compact)
+        for hardware, experiment, *_ in expected:
+            link = f'docs/results/index/recommended/{hardware}/{experiment}.md'
+            self.assertIn(f'({link})', compact)
+            self.assertTrue((self.root / link).is_file())
+            self.assertIn(f'id="runs-{hardware}-{experiment}"', compact)
+        path, start, end = self.summary, TOP_START, TOP_END
+        block = path.read_text(encoding='utf-8').split(start)[1].split(end)[0]
+        links = re.findall(r'\]\(#(runs-[^)]+)\)', block)
+        self.assertCountEqual(links, re.findall(r'<a id="([^"]+)"></a>', block))
+        actual = []
+        hardware = experiment = None
+        for line in block.splitlines():
+            if line.startswith('#### '):
+                hardware = line[5:]
+            elif line.startswith('##### '):
+                experiment = line[6:]
+            match = re.search(r'\| \[[^\]]+ · ([^\]]+)\]\(([^)]+/README\.md)\) \|$', line)
+            if match:
+                job_id, report = match.groups()
+                self.assertTrue((path.parent / report).is_file())
+                model, harness, mode, status = line.split(' | ')[:4]
+                actual.append((hardware, experiment, model.removeprefix('| '), harness, mode, status,
+                               Path(report).parent.name, job_id))
+        self.assertCountEqual(actual, expected)
+
+    def test_coverage_map_separates_rescores_replays_and_new_hardware(self):
+        from llm_eval.reporting.recommend import coverage_map
+        self.assertEqual(coverage_map([]), 'No published jobs yet.')
+        first = dict(collect(self.root)[0], hardware='second-host', synthetic=False, status='succeeded')
+        jobs = [first, dict(first, status='failed'), dict(first, mode='replay'),
+                {**first, 'class': 'score-only'}, dict(first, synthetic=True)]
+        text = coverage_map(jobs)
+        self.assertIn('id="runs-second-host"', text)
+        self.assertIn('[1/2 · 1 fixture · 1 replay · 1 rescore]', text)
+        self.assertEqual(text, coverage_map(jobs[::-1]))
 
     def test_incomplete_historical_metadata_is_displayed_as_an_observation(self):
         records = collect(self.root)
