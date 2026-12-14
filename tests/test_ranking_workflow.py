@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 import textwrap
@@ -28,7 +29,7 @@ class ComparisonTests(unittest.TestCase):
     def test_only_rankings_and_displayed_metrics_count(self):
         self.assertEqual(changes(GUIDE, GUIDE), [])
         self.assertEqual(changes(GUIDE, GUIDE.replace('12-01', '12-02').replace('one/', 'new/')), [])
-        self.assertEqual(changes(GUIDE, GUIDE + '\n### another-host\n\nSynthetic fixtures only.'), [])
+        self.assertEqual(changes(GUIDE, GUIDE + '\nMore reading instructions.'), [])
         for old, new in [('first', 'new'), ('Ollama', 'other'), ('1.25', '1.35'), ('95.00%', '94.00%'),
                          ('9 tasks', '8 tasks'), ('| 1 |', '| 3 |')]:
             self.assertEqual(changes(GUIDE, GUIDE.replace(old, new)), [('Hardware fit', 'test-host · native')])
@@ -37,6 +38,41 @@ class ComparisonTests(unittest.TestCase):
         self.assertTrue(changes('', GUIDE))
         with self.assertRaisesRegex(ValueError, 'every ranking table'):
             changes(GUIDE, '')
+
+    def test_no_data_states_and_aggregate_availability(self):
+        empty = '## Code generation\n\nNo published jobs yet.\n'
+        fixture = '## Code generation\n\n### test-host\n\nSynthetic fixtures only. No measured recommendation.\n'
+        self.assertEqual(changes(GUIDE, GUIDE + fixture), [('Code generation', 'test-host')])
+        self.assertEqual(changes(empty, fixture), [('Code generation', 'all environments'),
+                                                   ('Code generation', 'test-host')])
+        for status in ('No complete, eligible measurement yet.', 'No recommendation. No eligible run passed.',
+                       'No model and server combination completed every workload.', 'No aggregate. Missing suite.'):
+            other = '## Code generation\n\n### test-host\n\n' + status
+            self.assertEqual(changes(fixture, other), [('Code generation', 'test-host')])
+        with self.assertRaisesRegex(ValueError, 'every ranking table'):
+            changes(GUIDE, fixture)
+
+    def test_per_workload_tables_and_coverage(self):
+        details = '\n<details>\n<summary>Workloads</summary>\n\n' + GUIDE[GUIDE.index('measured'):] + '\n</details>'
+        page = GUIDE + '\nNo aggregate. Missing suite B.\n' + details.replace('measured', 'suite A · 3 eligible · 2 tied')
+        self.assertEqual(changes(page, page.replace('Workloads', 'Show workloads')), [])
+        for old, new in [('suite B', 'suite C'), ('3 eligible', '4 eligible'), ('2 tied', '1 tied'), ('suite A', 'suite X')]:
+            with self.subTest(change=new):
+                self.assertEqual(changes(page, page.replace(old, new)), [('Hardware fit', 'test-host · native')])
+        self.assertTrue(changes(GUIDE, GUIDE + details))
+        self.assertTrue(changes(GUIDE + details, GUIDE + details.replace('1.25', '1.24')))
+
+    def test_equivalent_rerun_repairs_removed_report(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            docs = Path(tmp)
+            for name in ('one', 'two', 'new run'):
+                report = docs / 'results' / name / 'README.md'
+                report.parent.mkdir(parents=True)
+                report.touch()
+            rerun = GUIDE.replace('one/', 'new%20run/').replace('12-01', '12-02')
+            self.assertEqual(changes(GUIDE, rerun, docs=docs), [])
+            (docs / 'results/one/README.md').unlink()
+            self.assertEqual(changes(GUIDE, rerun, docs=docs), [('Hardware fit', 'test-host · native')])
 
     def test_order_and_permissions(self):
         self.assertIn('cron: "17 8 * * *"', WORKFLOW)
@@ -47,7 +83,8 @@ class ComparisonTests(unittest.TestCase):
         self.assertNotIn(': write', WORKFLOW)
         self.assertEqual(WORKFLOW.count('secrets.UPSTREAM_BUMP_TOKEN'), 1)
         self.assertIn("steps.rank.outputs.changed == 'true' && (github.event_name == 'schedule' || !inputs.dry_run)", WORKFLOW)
-        order = ['Wait for today', 'actions/checkout@', 'git diff --name-only', 'verify-results',
+        self.assertNotIn('steps.results.outputs', WORKFLOW)
+        order = ['Wait for today', 'actions/checkout@', 'verify-results',
                  'rank-results\n', 'ranking_changes.py', 'rank-results --check', 'secrets.UPSTREAM_BUMP_TOKEN']
         self.assertEqual(sorted(order, key=WORKFLOW.index), order)
 
@@ -97,17 +134,39 @@ if [[ "$*" == *model-pins.yml* && ! -e waited ]]; then echo in_progress; else ec
             self.assertEqual(queries.count('/' + workflow + '.yml/runs'), 2)
         self.assertEqual(queries.count('event=schedule'), 6)
 
-    def test_manifest_detection_including_late_results(self):
-        label = 'Check for new or corrected'
-        self.step(label)
-        self.assertFalse((self.root / 'output').exists())
+    def test_refresh_includes_results_published_before_an_older_guide_merges(self):
         manifest = self.root / 'docs/results/fit/old-date/manifest.json'
         manifest.parent.mkdir(parents=True)
-        manifest.write_text('{}')
+        manifest.write_text('{"winner":"late"}')
         self.git('add', 'docs')
         self.git('commit', '-m', 'late result')
+        self.page.write_text(GUIDE.replace('first', 'earlier'), encoding='utf-8')
+        self.git('commit', '-am', 'merge a guide generated before the result')
+        self.assertEqual(self.git('log', '-1', '--format=%H', '--', 'docs/RANKINGS.md'), self.git('rev-parse', 'HEAD'))
+
+        # Stub only the archive CLI. Exercise the workflow step and real comparison against HEAD.
+        (self.root / 'scripts').mkdir()
+        shutil.copy(ROOT / 'scripts/ranking_changes.py', self.root / 'scripts')
+        (self.root / 'llm_eval.py').write_text("""import json, sys
+from pathlib import Path
+manifest = Path('docs/results/fit/old-date/manifest.json')
+page = Path('docs/RANKINGS.md')
+if sys.argv[1] == 'verify-results':
+    json.loads(manifest.read_text())
+elif sys.argv[1] == 'rank-results':
+    winner = json.loads(manifest.read_text())['winner']
+    page.write_text(page.read_text(encoding='utf-8').replace('earlier', winner), encoding='utf-8')
+else:
+    raise AssertionError(sys.argv)
+""")
+        label = 'Verify the archive'
         self.step(label)
         self.assertEqual((self.root / 'output').read_text().strip(), 'changed=true')
+        self.assertIn('| late |', self.page.read_text(encoding='utf-8'))
+        self.git('commit', '-am', 'merge the refreshed guide')
+        (self.root / 'output').unlink()
+        self.step(label)
+        self.assertFalse((self.root / 'output').exists())
 
     def test_publication_is_scoped_and_idempotent(self):
         self.git('init', '--bare', 'remote.git')

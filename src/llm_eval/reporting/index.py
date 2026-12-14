@@ -180,7 +180,7 @@ def collect(root):
                 'model_key': config.get('model_sha256') or config.get('model_id') or model,
                 'status': (coverage.get(job['job_id']) or {}).get('status', manifest.get('status')),
                 'synthetic': bool(parameters.get('synthetic')) if 'projection' in manifest else bool(manifest.get('synthetic')),
-                'output_cap': config.get('max_output_tokens'),
+                'output_cap': config.get('max_output_tokens', parameters.get('max_output_tokens')),
                 'requests': sum(r.get('requests') or 0 for r in rows),
                 'errors': sum(r.get('errors_or_missing') or 0 for r in rows),
                 'wall_s': _span(r.get('elapsed_s_median') for r in rows),

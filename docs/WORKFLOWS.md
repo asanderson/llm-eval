@@ -189,7 +189,7 @@ See [SECURITY.md](SECURITY.md), [METHODOLOGY.md](METHODOLOGY.md), and [VALIDATIO
 
 [Refresh experiment rankings](../.github/workflows/experiment-rankings.yml) runs at **08:17 UTC**. It waits up to 30 minutes for that UTC day's scheduled upstream pin check (06:17), model discovery (06:47) and model pin check (07:17) to finish. Those jobs can finish with any conclusion. A missing or unfinished run at the deadline stops the refresh and leaves the guide untouched.
 
-The workflow reads the default branch after the wait. It compares the published bundle manifests with the commit that last changed `docs/RANKINGS.md`. If any changed, it verifies the archive and runs `llm-eval rank-results` over all published measurements. This catches delayed publications and corrections without a separate checkpoint. Only changes to ranked pairs, order, workload, or displayed measurements warrant a PR. A fresh report link or date alone does not. The run summary identifies the affected experiments and environments.
+After the wait, the workflow checks out the default branch, verifies the archive and runs `llm-eval rank-results` over all published measurements. A result can land while an earlier guide PR awaits review. Rebuilding each night catches that result even if the commit that merged the guide already contained it. The comparison covers ranked pairs, order, workload, eligibility, ties, displayed measurements and missing evidence. An equivalent rerun with only a new date or link leaves the guide alone while its existing source is available. The run summary identifies the affected experiments and environments.
 
 **Review and recovery**
 

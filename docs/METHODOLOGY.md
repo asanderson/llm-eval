@@ -1,5 +1,7 @@
 # Experimental methodology
 
+[Review the ten experiments and proposed next measurements](EXPERIMENT_REVIEW.md) · [See the published top five](RANKINGS.md)
+
 ## Choose a configuration when accuracy comes first
 
 Begin with the [test data and scoring objective for each experiment](TEST_DATA.md). Fix the physical host, OS, memory budget, target workload and mandatory service limits before choosing models. Select a reference on development data. Pair the finalists on the same unseen sources, scorer and decoding contract. Declare a maximum acceptable quality loss and critical-error and coverage floors in advance.

@@ -32,7 +32,7 @@ class RankingTest(unittest.TestCase):
                 job('slow', 10, 6, harness='lmstudio'), job('b', 9), job('a', 9), job('no-time', 9, None)]
         self.assertEqual(ordered(jobs), [('slow', 1), ('slow-json', 1), ('fast', .9), ('a', .9), ('b', .9)])
         self.assertEqual(rankings.render(jobs), rankings.render(jobs[::-1]))
-        self.assertEqual(rankings.render(jobs), rankings.render(jobs + [job('sixth', 1)]))
+        self.assertEqual(ordered(jobs), ordered(jobs + [job('sixth', 1)]))
         self.assertNotEqual(rankings.render(jobs), rankings.render(jobs + [job('new', 10, .01)]))
 
     def test_only_complete_scored_measurements_and_matching_versions(self):
@@ -43,6 +43,53 @@ class RankingTest(unittest.TestCase):
         self.assertEqual(list(rankings.cohorts(bad)), [])
         self.assertEqual(ordered([job('a'), job('b'), job('different', 10, output_cap=99)]),
                          [('a', .8), ('b', .8)])
+
+    def test_tie_count_includes_eligible_pairs_outside_five_and_excludes_variants(self):
+        runs = [job(str(i), 10, i) for i in range(7)]
+        runs += [job('0-json', 10, 8, model_key='0'), job('other', 9), job('bad', status='failed')]
+        page = rankings.render(runs)
+        self.assertIn('Best quality · 7 of 8 eligible pairs', page)
+        self.assertEqual(page.count('| 5 |'), 1)
+
+    def test_workload_views_do_not_change_the_registered_mix(self):
+        def embed(model, suite, context=8192):
+            row = dict(suite={'id': suite}, planned_queries=5, scored_queries=5, ndcg_at_10=.8, recall_at_10=.5)
+            return job(model, experiment='embedding-models', mode='retrieval', task_scores=[row], context=context)
+        suites = rankings.AGGREGATES['embedding-models']
+        runs = [embed(model, suite) for suite in suites for model in 'abcdef']
+        def section(jobs):
+            return rankings.render(jobs).split('## Embedding models')[1].split('## Hardware fit')[0]
+        combined = section(runs).split('<details>')[0]
+        self.assertIn('Best quality · 6 of 6 eligible pairs', combined)
+        for model in ('a', 'extra'):
+            page = section(runs + [embed(model, 'new-suite')])
+            self.assertEqual(combined, page.split('<details>')[0])
+            self.assertIn('new-suite (5 queries', page.split('<details>')[1])
+        self.assertIn('No aggregate. Missing eligible evidence', section(runs[:6]))
+        mismatch = runs[6:] + [embed('a', suites[0], 512)]
+        self.assertIn('No aggregate. Selected workloads', section(mismatch))
+        both = section(runs + [embed('a', suites[0], 512)])
+        self.assertEqual(combined, both.split('<details>')[0])
+        self.assertIn('512 context tokens', both)
+        self.assertEqual(both.count('| Rank |'), 5)
+
+    def test_content_caps_from_published_parameters_keep_cohorts_separate(self):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            bundle = Path(tmp) / 'docs/results/categorization/run'
+            bundle.mkdir(parents=True)
+            manifest = dict(experiment_id='categorization', publication_id='run', created_utc='2026-01-01')
+            (bundle / 'manifest.json').write_text(json.dumps(manifest), encoding='utf-8')
+            records = [dict(job_id=str(i), parameters=dict(max_output_tokens=cap, config=config))
+                       for i, (cap, config) in enumerate([(128, {}), (256, {}), (256, {'max_output_tokens': 128})])]
+            (bundle / 'resolved-config.json').write_text(json.dumps({'jobs': records}), encoding='utf-8')
+            caps = {j['job_id']: j['output_cap'] for j in rankings.collect(tmp)}
+        self.assertEqual(caps, {'0': 128, '1': 256, '2': 128})
+        row = dict(classification_mode='single-label', unique_tasks=5, macro_f1=.7, accuracy=.8)
+        runs = [job(i, experiment='categorization', mode='single-label', task_scores=[row], output_cap=cap)
+                for i, cap in caps.items()]
+        self.assertEqual(ordered(runs), [('0', .7), ('2', .7)])
 
     def test_subset_and_repetitions_affect_workload_identity(self):
         def schedule(tasks):
