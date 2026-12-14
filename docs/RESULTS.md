@@ -34,6 +34,35 @@ The [results overview](results/README.md) links findings to the measured workloa
 
 Run `llm-eval index-results` to regenerate `docs/results/index/`, including hardware, experiment, harness, model and date pages, the setup evidence and comparison manifests. The command also updates summary charts under `diagrams/results/summary/`, the three generated blocks of the results README, and the findings block of the repository README. The publisher stages these changes with the bundle. Both README summaries list every published job by hardware configuration and experiment. A model and harness can appear more than once when the archive contains reruns. The status, evidence type, publication date and job ID identify each observation.
 
+## How the top five are selected
+
+The [top five by experiment and environment](RANKINGS.md) are starting points for a replication on your hardware. The tables compare complete setups. A change in model, quantization, prompt format, sampling or server version can change the outcome. Use the [matched comparisons](results/index/recommended/README.md) to check which factors were held fixed and the [accuracy-first protocol](METHODOLOGY.md) before choosing a deployment.
+
+1. **Separate the machines and operating systems.** Within each experiment, use the published hardware configuration and OS. A new profile gets its own section. Fixtures, projections, replay, failed jobs, unscored jobs and stand-alone rescoring cannot earn a place. All measured requests must have completed. Warmups do not count.
+2. **Compare like workloads.** Match the mode, suite hashes, task and repetition schedule, and recorded context and output limits. Where versions differ, use the version with the most distinct eligible model/server pairs. The smallest comparison digest breaks a tie. This keeps a one-off short run from displacing the main comparison. The individual reports keep the complete settings.
+3. **Use the latest eligible run** for each published model ID and server on each workload. Break a publication-time tie by the last report path and job ID in lexical order. For categorization require every measured label mode, and for retrieval require every measured suite. Average their scores and median request times with equal weight per workload. The linked scores are in workload order. An incomplete comparison earns no combined rank.
+4. **Sort by task quality first.** Use the unrounded metrics in column order, then lower median wall time per measured request. Missing times sort last on a quality tie. Model ID and server name settle exact ties. Keep the highest ranked variant of a model on each server, using the model SHA-256 when available, otherwise the configured model ID or published ID. Thus plain and JSON responses from the same weights cannot take two places. The same model can appear on different servers.
+5. **Show up to five pairs.** Each report link identifies its job in the link title. Use the full run history for failed attempts, older versions, and other workloads. A small score or timing difference on these pilots need not persist on new inputs.
+
+| Experiment | How to read the quality columns |
+|---|---|
+| Categorization | Macro-F1, then exact accuracy across labels or label sets. |
+| Code generation | Hidden tests passed per planned task, then static pass rate. Compare fully graded generation jobs within each size tier and placement verdict. |
+| Decision models | Correct SystemOne router decisions over all labeled requests in decision mode. |
+| Embedding models | nDCG@10, then Recall@10 on the same judged query sets. |
+| Hardware fit and model offloading | Passing checks over all measured smoke requests, including repetitions. Fit also requires an in-VRAM verdict. These runs do not establish LiveBench accuracy. |
+| Legal models | Candidates for human review on fictional matters only. Use the measured generation arm with retrieved, eligible context (`lexical-eligible`), requiring a valid response on every matter in that arm. Match the suite, scorer, split, rubric, policy, retrieval and prompt template. Rank positive deterministic all-pass rates, then fewer critical errors. This uses the public cohort aggregates. Human review and workflow outcomes remain separate. |
+| Summarization | Proxy pass rate, then key fact recall. Check the source for omissions and unsupported claims. |
+| Transcription | Lower corpus word error rate, then lower real-time factor. Require matching audio, references and normalization. |
+| Visual analysis | Exact task accuracy, then field accuracy. |
+
+To rebuild only this guide from a checkout with the package installed, run the following from the repository root. Add `--check` to the second command for a read-only comparison. The regular results publisher updates the full index separately, so a new report can be reviewed independently of its effect on the top five.
+
+```bash
+python -m llm_eval verify-results
+python -m llm_eval rank-results
+```
+
 ## Verify a fresh clone
 
 ```bash

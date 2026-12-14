@@ -30,7 +30,7 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 | Model platforms | [Setup and compatibility of every platform](docs/PLATFORMS.md): [Ollama](docs/PLATFORMS.md#ollama) · [LM Studio](docs/PLATFORMS.md#lm-studio) · [KoboldCpp](docs/PLATFORMS.md#koboldcpp) · [llama.cpp and ik_llama.cpp](docs/PLATFORMS.md#llamacpp-and-ik_llamacpp) · [KTransformers](docs/PLATFORMS.md#ktransformers) · [vLLM](docs/PLATFORMS.md#vllm) · [SGLang](docs/PLATFORMS.md#sglang) · [Hugging Face Accelerate](docs/PLATFORMS.md#hugging-face-accelerate) · [AirLLM](docs/PLATFORMS.md#airllm) · [Strata](docs/PLATFORMS.md#strata) |
 | Hardware configurations | [Hardware configurations](docs/HARDWARE.md): [raider-windows](docs/HARDWARE.md#raider-windows) · [raider-wsl](docs/HARDWARE.md#raider-wsl) · [raider-ubuntu](docs/HARDWARE.md#raider-ubuntu) |
 | [Running experiments](#start-here) | [Readiness checker](docs/READINESS.md) · [Campaigns, inventories, SSH and recovery](docs/CAMPAIGNS.md) · walkthroughs for [native Windows 11](docs/WINDOWS_RAIDER_WALKTHROUGH.md), [WSL2 / Ubuntu 26.04](docs/WSL_RAIDER_WALKTHROUGH.md) and [native Ubuntu 26.04](docs/UBUNTU_RAIDER_WALKTHROUGH.md) · [Original platform workflows](docs/WORKFLOWS.md) |
-| Results | [Experiment results](docs/results/README.md) · [Results index](docs/results/index/README.md) · [Setup evidence](docs/results/index/recommended/README.md) · [Report generation and results pull requests](docs/RESULTS.md) |
+| Results | [Top 5 by experiment and hardware](docs/RANKINGS.md) · [Experiment results](docs/results/README.md) · [Results index](docs/results/index/README.md) · [Setup evidence](docs/results/index/recommended/README.md) · [Report generation and results pull requests](docs/RESULTS.md) |
 | Reference | [Methodology](docs/METHODOLOGY.md) · [Validation record](docs/VALIDATION.md) · [Security](docs/SECURITY.md) |
 
 </details>
@@ -41,18 +41,18 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 
 <!-- experiment-guide:start -->
 
-| Experiment | Question | Quality or fit evidence | Published coverage |
-|---|---|---|---|
-| [Categorization](experiments/categorization/README.md) | Does the model assign the right labels? | Macro-F1, exact labels and accepted coverage | [206 runs](docs/results/index/experiment/categorization.md) |
-| [Code generation](experiments/code-generation/README.md) | Does the program pass its hidden tests, and at what size tier? | Tests passed in an isolated container, static checks, tier placement | No published jobs |
-| [Decision models](experiments/decision-models/README.md) | Does routing improve the final answer? | Decision accuracy, then downstream quality in live runs | [1 fixture, 40 runs](docs/results/index/experiment/decision-models.md) |
-| [Embedding models](experiments/embedding-models/README.md) | Does the model retrieve the right passage, and how fast? | nDCG@10, recall and MRR on judged queries | [93 runs](docs/results/index/experiment/embedding-models.md) |
-| [Hardware fit](experiments/hardware-fit/README.md) | How much context fits with usable GPU headroom? | Placement, observed tokens and correct answers | [2 projections, 17 runs](docs/results/index/experiment/hardware-fit.md) |
-| [Legal models](experiments/legal-models/README.md) | Does the memo reach a supported disposition? | Retrieval and human-reviewed matter outcomes | [2 fixtures, 44 measured runs, 22 rescores](docs/results/index/experiment/legal-models.md) |
-| [Model offloading](experiments/model-offloading/README.md) | Which memory split preserves answer quality? | Task checks or pinned benchmark score | [181 runs](docs/results/index/experiment/model-offloading.md) |
-| [Summarization](experiments/summarization/README.md) | Does the summary retain the important facts? | Fact and citation proxies, human factuality review | [91 runs](docs/results/index/experiment/summarization.md) |
-| [Transcription](experiments/transcription/README.md) | How accurately does it transcribe local audio? | Word-error rate (lower is better) | [5 runs](docs/results/index/experiment/transcription.md) |
-| [Visual analysis](experiments/visual-analysis/README.md) | Does the model read the image or ordered frames correctly? | Exact tasks, fields and valid format | [48 runs](docs/results/index/experiment/visual-analysis.md) |
+| Experiment | Question | Quality or fit evidence | Published coverage | Rankings |
+|---|---|---|---|---|
+| [Categorization](experiments/categorization/README.md) | Does the model assign the right labels? | Macro-F1, exact labels and accepted coverage | [206 runs](docs/results/index/experiment/categorization.md) | [Top 5](docs/RANKINGS.md#categorization) |
+| [Code generation](experiments/code-generation/README.md) | Does the program pass its hidden tests, and at what size tier? | Tests passed in an isolated container, static checks, tier placement | No published jobs | [Top 5](docs/RANKINGS.md#code-generation) |
+| [Decision models](experiments/decision-models/README.md) | Does routing improve the final answer? | Decision accuracy, then downstream quality in live runs | [1 fixture, 40 runs](docs/results/index/experiment/decision-models.md) | [Top 5](docs/RANKINGS.md#decision-models) |
+| [Embedding models](experiments/embedding-models/README.md) | Does the model retrieve the right passage, and how fast? | nDCG@10, recall and MRR on judged queries | [93 runs](docs/results/index/experiment/embedding-models.md) | [Top 5](docs/RANKINGS.md#embedding-models) |
+| [Hardware fit](experiments/hardware-fit/README.md) | How much context fits with usable GPU headroom? | Placement, observed tokens and correct answers | [2 projections, 17 runs](docs/results/index/experiment/hardware-fit.md) | [Top 5](docs/RANKINGS.md#hardware-fit) |
+| [Legal models](experiments/legal-models/README.md) | Does the memo reach a supported disposition? | Retrieval and human-reviewed matter outcomes | [2 fixtures, 44 measured runs, 22 rescores](docs/results/index/experiment/legal-models.md) | [Top 5](docs/RANKINGS.md#legal-models) |
+| [Model offloading](experiments/model-offloading/README.md) | Which memory split preserves answer quality? | Task checks or pinned benchmark score | [181 runs](docs/results/index/experiment/model-offloading.md) | [Top 5](docs/RANKINGS.md#model-offloading) |
+| [Summarization](experiments/summarization/README.md) | Does the summary retain the important facts? | Fact and citation proxies, human factuality review | [91 runs](docs/results/index/experiment/summarization.md) | [Top 5](docs/RANKINGS.md#summarization) |
+| [Transcription](experiments/transcription/README.md) | How accurately does it transcribe local audio? | Word-error rate (lower is better) | [5 runs](docs/results/index/experiment/transcription.md) | [Top 5](docs/RANKINGS.md#transcription) |
+| [Visual analysis](experiments/visual-analysis/README.md) | Does the model read the image or ordered frames correctly? | Exact tasks, fields and valid format | [48 runs](docs/results/index/experiment/visual-analysis.md) | [Top 5](docs/RANKINGS.md#visual-analysis) |
 
 <!-- experiment-guide:end -->
 

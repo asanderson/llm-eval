@@ -172,7 +172,7 @@ def overview_status(records):
 
 
 def experiment_guide(records):
-    lines = ['| Experiment | Question | Quality or fit evidence | Published coverage |', '|---|---|---|---|']
+    lines = ['| Experiment | Question | Quality or fit evidence | Published coverage | Rankings |', '|---|---|---|---|---|']
     counts = defaultdict(Counter)
     for r in records:
         kind = r['class'] or ('fixture' if r['synthetic'] else r['mode'] if r['mode'] in ('projection', 'replay') else 'run')
@@ -183,7 +183,8 @@ def experiment_guide(records):
         evidence = ', '.join(f'{n} {labels.get(kind, kind)}' + ('s' if n != 1 else '') for kind, n in sorted(runs.items()))
         if runs:
             evidence = f'[{evidence}](docs/results/index/experiment/{key}.md)'
-        lines.append(f'| [{name}](experiments/{key}/README.md) | {question} | {metric} | {evidence or "No published jobs"} |')
+        lines.append(f'| [{name}](experiments/{key}/README.md) | {question} | {metric} | {evidence or "No published jobs"} | '
+                     f'[Top 5](docs/RANKINGS.md#{key}) |')
     return '\n'.join(lines)
 
 

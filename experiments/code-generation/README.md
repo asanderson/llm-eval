@@ -1,5 +1,7 @@
 # Code generation
 
+[Top 5 model and server combinations by hardware and OS](../../docs/RANKINGS.md#code-generation)
+
 Measure whether a local model writes a working function, at five model sizes of one machine. A case starts one model server on one locked model file, asks for six small Python functions from a frozen suite, checks every reply without running it, and then runs the hidden tests of the saved programs in an isolated container. The weight bytes of the file decide the tier of a case. `small`, `medium` and `large` fit in the GPU's memory. `xlarge` does not fit there but fits in the GPU and host memory together, and runs the way the [model offloading experiment](../model-offloading/README.md) runs its models. `2xlarge` fits in neither, so the server reads weights from the drive while it generates.
 
 The plugin has three modes. `fixture` replays the suite's reference solutions through the scheduler and the report on any host. `generate` measures a model through llama.cpp, ik_llama.cpp, KoboldCpp, LM Studio or Ollama. `grade` tests the saved programs of an earlier attempt, for a host that had no container runtime when it generated them.

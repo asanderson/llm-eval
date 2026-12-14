@@ -1,5 +1,7 @@
 # Embedding models
 
+[Top 5 model and server combinations by hardware and OS](../../docs/RANKINGS.md#embedding-models)
+
 Measure how well a local embedding model finds the right passage for a query, and how fast it embeds. A case evaluates one model through Ollama's `/api/embed` endpoint or an OpenAI-compatible `/v1/embeddings` endpoint such as LM Studio or KoboldCpp. The job embeds every passage of a frozen suite, embeds every query alone, ranks the passages by cosine similarity and scores each ranking against the suite's relevance judgments.
 
 The plugin has one mode, `retrieval`. It records nDCG@10, Recall@1, @5 and @10, MRR@10, failed and missing queries, query latency, indexing throughput, vector checks and what happened to over-long input. The [original suite](workloads/original-v1.json) has 48 fictional passages and 24 queries, four in each of six categories: `lexical`, `paraphrase`, `hard-negative`, `numeric-detail`, `negation` and `multi-relevant`.

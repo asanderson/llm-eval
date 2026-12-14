@@ -1,5 +1,7 @@
 # Transcription
 
+[Top 5 model and server combinations by hardware and OS](../../docs/RANKINGS.md#transcription)
+
 Evaluate local automatic speech recognition (ASR) on frozen audio or video files. The experiment reports word and character error rates with their substitution, deletion and insertion counts, decoded audio duration, request wall time and real-time factor (RTF). It uses the normal campaign planner, isolated worker attempts, telemetry, raw exporter and result manifest.
 
 **The shipped campaign is a synthetic protocol test.** Its tiny WAV files contain silence and its adapter returns fixed mock transcripts. They do not contain the reference speech and establish no model accuracy, speed or hardware capability. Real evaluation requires your own speech recordings and reviewed reference transcripts. No GPU/model benchmark results are included in this change.

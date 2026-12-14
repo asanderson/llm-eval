@@ -9,13 +9,14 @@ from .index import write_results_index
 
 def main(argv):
     parser=argparse.ArgumentParser(description='Experiment reports and results pull requests')
-    parser.add_argument('command',choices=['report','publish-results','index-results','verify-results','result-inputs'])
+    parser.add_argument('command',choices=['report','publish-results','index-results','rank-results','verify-results','result-inputs'])
     parser.add_argument('--input',type=Path,default=Path('results'))
     parser.add_argument('--output',type=Path,default=Path('results/report'))
     parser.add_argument('--project-root',type=Path,default=Path(__file__).resolve().parents[3])
     parser.add_argument('--include-synthetic',action='store_true')
     parser.add_argument('--publish-pr',action='store_true')
     parser.add_argument('--dry-run',action='store_true')
+    parser.add_argument('--check',action='store_true',help='With rank-results, check the guide without writing it')
     parser.add_argument('--prepare-fork',metavar='OWNER/REPO',help='Prepare a verified local branch for a fork pull request')
     parser.add_argument('--job',help='Job ID in a published bundle')
     parser.add_argument('--artifact-dir',type=Path,help='Directory holding a local artifact to verify')
@@ -23,6 +24,11 @@ def main(argv):
     try:
         if args.prepare_fork and (args.command!='publish-results' or args.dry_run):
             raise ValueError('Use --prepare-fork with publish-results after the publication dry run')
+        if args.check and args.command!='rank-results':
+            raise ValueError('--check requires rank-results')
+        if args.command=='rank-results':
+            from .rankings import update
+            return update(args.project_root, check=args.check or args.dry_run)
         if args.command=='verify-results':
             from .integrity import verify_results
             print(json.dumps(verify_results(args.project_root),indent=2));return 0
