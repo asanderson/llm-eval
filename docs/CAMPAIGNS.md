@@ -1,6 +1,6 @@
 # Experiment campaigns
 
-[Plan and execute an experiment with one command](RUN_AN_EXPERIMENT.md), or use the individual controls below.
+[Plan and execute an experiment with one command](RUN_AN_EXPERIMENT.md), [automate repeated runs and review results](AUTOMATION.md), or use the individual controls below.
 
 Before setup, use [readiness](READINESS.md) with `--campaign FILE` (and `--hardware-config ID` for a multi-configuration campaign) on the test host. It offers installation of missing prerequisites and rechecks them afterward.
 
