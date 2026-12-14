@@ -132,16 +132,36 @@ def hardware_run_rows(records, report_prefix):
 
 
 EXPERIMENTS = {
-    'hardware-fit': ('Hardware fit', 'How much context fits with usable GPU headroom?', 'Placement, observed tokens and correct answers'),
-    'model-offloading': ('Model offloading', 'Which memory split preserves answer quality?', 'Task checks or pinned benchmark score'),
-    'decision-models': ('Decision models', 'Does routing improve the final answer?', 'Decision accuracy, then downstream quality in live runs'),
-    'legal-models': ('Legal models', 'Does the memo reach a supported disposition?', 'Retrieval and human-reviewed matter outcomes'),
-    'summarization': ('Summarization', 'Does the summary retain the important facts?', 'Fact and citation proxies, human factuality review'),
-    'categorization': ('Categorization', 'Does the model assign the right labels?', 'Macro-F1, exact labels and accepted coverage'),
-    'visual-analysis': ('Visual analysis', 'Does the model read the image or ordered frames correctly?', 'Exact tasks, fields and valid format'),
-    'transcription': ('Transcription', 'How accurately does it transcribe local audio?', 'Word-error rate (lower is better)'),
-    'embedding-models': ('Embedding models', 'Does the model retrieve the right passage, and how fast?', 'nDCG@10, recall and MRR on judged queries'),
-    'code-generation': ('Code generation', 'Does the program pass its hidden tests, and at what size tier?', 'Tests passed in an isolated container, static checks, tier placement'),
+    'categorization': (
+        'Categorization', 'Does the model assign the right labels?',
+        'Exact accuracy checks the entire label set. Macro-F1 gives each class equal weight.'),
+    'code-generation': (
+        'Code generation', 'Does the program pass its hidden tests?',
+        'Models in each size tier write Python functions for static checks and testing in isolated containers.'),
+    'decision-models': (
+        'Decision models', 'Which model should handle a request?',
+        'Decision runs score the router’s choice. Live runs also assess the final answer, latency and cost.'),
+    'embedding-models': (
+        'Embedding models', 'Does a search return relevant passages near the top?',
+        'The test scores the first ten results and measures query embedding time and indexing speed.'),
+    'hardware-fit': (
+        'Hardware fit', 'Can the model stay in GPU memory?',
+        'The test checks placement, free GPU memory and answer quality at each input length tested.'),
+    'legal-models': (
+        'Legal models', 'Can the model draft a supported memo from fictional case files?',
+        'Automated checks flag critical errors and citation problems for human review.'),
+    'model-offloading': (
+        'Model offloading', 'How well do models larger than GPU memory run?',
+        'Compare answer quality, speed and memory use as the server splits weights between GPU and system RAM.'),
+    'summarization': (
+        'Summarization', 'Does the summary preserve key facts?',
+        'Checks cover key phrases, citation IDs and length. Human review catches errors these checks can miss.'),
+    'transcription': (
+        'Transcription', 'How accurately and quickly does the model transcribe speech?',
+        'Compare word error rate and processing time relative to the recording length.'),
+    'visual-analysis': (
+        'Visual analysis', 'Can the model read images and follow a sequence of frames?',
+        'The test scores complete answers, individual fields and response format separately.'),
 }
 
 
@@ -172,19 +192,72 @@ def overview_status(records):
 
 
 def experiment_guide(records):
-    lines = ['| Experiment | Question | Quality or fit evidence | Published coverage | Rankings |', '|---|---|---|---|---|']
+    lines = ['| Experiment | Summary | Published jobs | Rankings |', '|---|---|---|---|']
     counts = defaultdict(Counter)
     for r in records:
         kind = r['class'] or ('fixture' if r['synthetic'] else r['mode'] if r['mode'] in ('projection', 'replay') else 'run')
         counts[r['experiment']][kind] += 1
     labels = {'measured': 'measured run', 'score-only': 'rescore', 'legacy': 'legacy job', 'invalid': 'invalid job'}
-    for key, (name, question, metric) in sorted(EXPERIMENTS.items(), key=lambda item: item[1][0].casefold()):
+    for key, (name, question, summary) in sorted(EXPERIMENTS.items(), key=lambda item: item[1][0].casefold()):
         runs = counts[key]
         evidence = ', '.join(f'{n} {labels.get(kind, kind)}' + ('s' if n != 1 else '') for kind, n in sorted(runs.items()))
         if runs:
             evidence = f'[{evidence}](docs/results/index/experiment/{key}.md)'
-        lines.append(f'| [{name}](experiments/{key}/README.md) | {question} | {metric} | {evidence or "No published jobs"} | '
+        lines.append(f'| [{name}](experiments/{key}/README.md) | {question} {summary} | {evidence or "No published jobs"} | '
                      f'[Top 5](docs/RANKINGS.md#{key}) |')
+    return '\n'.join(lines)
+
+
+def review_notice(records, index):
+    lines = []
+    pending = [r for r in records if any('all_pass_reviewed' in (row.get('metrics') or {}) for row in r['legal_rows'])
+               and r['legal'].get('review_required') and not r['legal'].get('reviewer_fingerprint')]
+    if pending:
+        lines += ['', f"**Human review is pending** in {len(pending)} published legal jobs on fictional matters. "
+                  f"See the [review denominators]({detail(pending[0], index)}#legal-evaluation)."]
+    return lines
+
+
+def coverage_map(records):
+    """Keep the entry page proportional to experiments and profiles, including empty cells."""
+    if not records:
+        return 'No published jobs yet.'
+    index = 'docs/results/index/'
+    groups = pairs(records)
+    hosts = sorted({r['hardware'] for r in records})
+    columns = [f'<a id="runs-{slug(h)}"></a>[{_cell(h)}]({index}hardware/{slug(h)}.md)' for h in hosts]
+    lines = [
+        '### What ran on this hardware?', '',
+        'Choose an experiment for its **top five**, or a cell for the settings and reports on that host. '
+        'Fractions count **successful model jobs / attempted model jobs**, including reruns. '
+        'Success means the job ran. Check the task scores before choosing a setup. '
+        'A dash means no publication. Other evidence is counted separately.', '',
+        '| Experiment | ' + ' | '.join(columns) + ' |', '|---|' + '---|' * len(hosts)]
+    for exp in sorted(EXPERIMENTS.keys() | {r['experiment'] for r in records}):
+        cells = [f'[{EXPERIMENTS[exp][0]}](docs/RANKINGS.md#{exp})' if exp in EXPERIMENTS else _cell(exp)]
+        for host in hosts:
+            jobs = groups.get((exp, host))
+            if not jobs:
+                cells.append('—')
+                continue
+            other = Counter()
+            runs = passed = 0
+            for job in jobs:
+                kind = job['class'] or ('fixture' if job['synthetic'] else job['mode'])
+                if kind in ('projection', 'replay', 'fixture', 'score-only', 'legacy', 'invalid'):
+                    other['rescore' if kind == 'score-only' else kind] += 1
+                else:
+                    runs += 1
+                    passed += job['status'] == 'succeeded'
+            parts = [f'{passed}/{runs}'] if runs else []
+            parts.extend(f"{n} {kind}" + ('s' if n != 1 else '') for kind, n in sorted(other.items()))
+            anchor = f'runs-{slug(host)}-{slug(exp)}'
+            cells.append(f'<a id="{anchor}"></a>[{" · ".join(parts)}]({detail(jobs[0], index)})')
+        lines.append('| ' + ' | '.join(cells) + ' |')
+    lines += review_notice(records, index)
+    lines += ['', '[Every job, including failures](docs/results/README.md#what-ran-on-this-hardware) · '
+              '[Evidence and reproduction](docs/results/index/recommended/README.md) · '
+              '[Browse by model or server](docs/results/index/README.md)']
     return '\n'.join(lines)
 
 
@@ -211,11 +284,7 @@ def highlights(records, index, report_prefix):
         state += f' ({failed} failed)' if failed else ''
         anchor = f"runs-{slug(hardware)}-{slug(experiment)}"
         lines.append(f"| [{_cell(experiment)} · {_cell(hardware)}](#{anchor}) | {state} | [Evidence and reproduction]({detail(group[0], index)}) |")
-    pending = [r for r in records if any('all_pass_reviewed' in (row.get('metrics') or {}) for row in r['legal_rows'])
-               and r['legal'].get('review_required') and not r['legal'].get('reviewer_fingerprint')]
-    if pending:
-        lines += ['', f"**Human review is pending** in {len(pending)} published legal jobs on fictional matters. "
-                  f"See the [review denominators]({detail(pending[0], index)}#legal-evaluation)."]
+    lines += review_notice(records, index)
     if any(r['hardware'] == 'raider-ubuntu' and r['synthetic'] for r in records) and all(
             r['synthetic'] or r['mode'] == 'projection' for r in records if r['hardware'] == 'raider-ubuntu'):
         lines += ['', 'Native Ubuntu on the Raider has fixture coverage only. A measured result there is still open.']

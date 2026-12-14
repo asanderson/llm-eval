@@ -1,8 +1,9 @@
 """Render the visual reader guide from the dated public archive and original frames."""
+import gzip
 import hashlib
 import json
 import sys
-from collections import Counter, defaultdict
+from statistics import mean
 from pathlib import Path
 
 import matplotlib
@@ -13,16 +14,11 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
-from llm_eval.reporting.index import collect
+from llm_eval.reporting.index import PLATFORMS, collect
+from llm_eval.reporting.rankings import cohorts, top_five
 
 OUT = ROOT / 'diagrams/reader-guide'
 CUTOFF = '2026-12-03'
-HOSTS = {'raider-windows': 'Native Windows', 'raider-wsl': 'WSL2', 'raider-ubuntu': 'Native Ubuntu'}
-EXPERIMENTS = {
-    'hardware-fit': 'Hardware fit', 'model-offloading': 'Model offloading', 'decision-models': 'Decision models',
-    'legal-models': 'Legal models', 'summarization': 'Summarization', 'categorization': 'Categorization',
-    'visual-analysis': 'Visual analysis', 'transcription': 'Transcription',
-}
 NAVY = '#193847'
 TEAL = '#006865'
 MUTED = '#415E6A'
@@ -39,29 +35,102 @@ def replace_section(text, name, lines):
     return before + begin + '\n\n' + '\n'.join(lines) + '\n\n' + end + after
 
 
-def coverage(records):
-    counts = defaultdict(Counter)
-    for row in records:
-        key = row['experiment'], row['hardware']
-        kind = row['class']
-        if not kind:
-            kind = 'fixture' if row['synthetic'] else row['mode']
-        if kind in ('decision', 'category-smoke', 'single-label', 'multi-label', 'evaluate', 'transcribe', 'measured'):
-            kind = 'model run'
-        counts[key][kind] += 1
-        if row['status'] == 'failed':
-            counts[key]['failed'] += 1
-    lines = ['| Experiment | ' + ' | '.join(HOSTS.values()) + ' |', '|---|---|---|---|']
-    for exp, label in EXPERIMENTS.items():
-        cells = [f'[{label}](results/index/experiment/{exp}.md)']
-        for host in HOSTS:
-            group = counts[exp, host]
-            parts = [f"{n} {k}{'s' if n != 1 else ''}" for k, n in group.items() if k != 'failed']
-            if group['failed']:
-                parts.append(f"{group['failed']} failed")
-            cells.append(' · '.join(parts) if parts else '—')
-        lines.append('| ' + ' | '.join(cells) + ' |')
-    return lines
+def deadline_example(records):
+    """Count timely passes, retaining late and incorrect replies in the denominator."""
+    source = 'hardware-fit/campaign-20261204T133648Z-f313683c-fit-hardware-fit-1/README.md'
+    raw = Path(source).parent / 'raw/measurements.jsonl.gz'
+    jobs = {r['job_id']: r['harness'] for r in records if r['report'] == source
+            and r['model'] == 'gpt-oss-20b-mxfp4'}
+    observed = {name: [] for name in ('ollama', 'lmstudio', 'koboldcpp')}
+    with gzip.open(ROOT / 'docs/results' / raw, 'rt', encoding='utf-8') as f:
+        for line in f:
+            row = json.loads(line)
+            if row['record_type'] != 'request' or not row['latest_attempt'] or row['job_id'] not in jobs:
+                continue
+            data = row['data']
+            if not data['warmup']:
+                observed[jobs[row['job_id']]].append(data)
+    counts = {}
+    for server, replies in observed.items():
+        if len(replies) != 27 or len({r['task_id'] for r in replies}) != 9:
+            raise ValueError(f'Unexpected hardware-fit workload for {server}')
+        counts[server] = [sum(r['quality_pass'] and r['client_request_wall_s'] <= limit for r in replies)
+                          for limit in (1, 2, float('inf'))]
+
+    fig, ax = plt.subplots(figsize=(10, 5.25))
+    fig.subplots_adjust(.075, .18, .97, .71)
+    fig.text(.04, .90, 'A second of waiting changes the leader', size=20, weight='bold', color=NAVY)
+    fig.text(.04, .82, 'Correct responses out of 27   /   GPT-OSS-20B MXFP4   /   Raider, native Windows',
+             size=11.5, color=MUTED)
+    table = ['| Server | Within 1 s | Within 2 s | Any time |', '|---|---:|---:|---:|']
+    for offset, ((server, values), color) in enumerate(zip(counts.items(), (TEAL, '#3F5E9E', '#94501D'))):
+        bars = ax.bar([i + (offset-1)*.24 for i in range(3)], values, .215, color=color, label=PLATFORMS[server])
+        ax.bar_label(bars, padding=3, weight='bold', color=NAVY, size=12)
+        table.append('| ' + PLATFORMS[server] + ' | ' + ' | '.join(f'{n}/27' for n in values) + ' |')
+    ax.set(ylim=(0, 27), yticks=[0, 9, 18, 27])
+    ax.set_xticks([0, 1, 2], ['Within 1 second', 'Within 2 seconds', 'No deadline'], weight='bold')
+    ax.set_axisbelow(True)
+    ax.grid(axis='y', color='#D8E3E7')
+    ax.spines[:].set_visible(False)
+    ax.tick_params(length=0, pad=7, colors=NAVY, labelsize=11)
+    ax.legend(loc='lower left', bbox_to_anchor=(0, 1.005), ncol=3, frameon=False, fontsize=11, borderaxespad=0)
+    fig.text(.04, .035, '9 short prompts × 3 repetitions per server. Warmups excluded. December 4, 2026.',
+             color=MUTED, size=10.5)
+    fig.savefig(OUT / 'correct-by-deadline.png', dpi=145, metadata={'Software': 'llm-eval'})
+    plt.close(fig)
+    return table + ['', f'[Report](results/{source}) · [Raw requests](results/{raw.as_posix()})']
+
+
+def retrieval_example(records):
+    """Use the published ranking policy on a dated collection of complete comparisons."""
+    runs = [r for r in records if r['date'] <= '2026-12-10' and r['hardware'] == 'raider-windows'
+            and r['os'] == 'windows-11-native' and r['experiment'] == 'embedding-models' and r['context'] == 8192]
+    groups = {next(iter(g.values())).workload: g for g in cohorts(runs)}
+    ordered = [groups[key] for key in ('embedding-original-v1', 'legal-summarization-test', 'scifact-test')]
+    common = set.intersection(*(set(group) for group in ordered))
+    common = {key for key in common if len({g[key].job['model_key'] for g in ordered}) == 1}
+    if len(common) != 21:
+        raise ValueError('The dated embedding comparison has changed. Review the worked example.')
+    complete = [{key: group[key] for key in common} for group in ordered]
+    examples = []
+    for subset in [[group] for group in complete] + [complete]:
+        winner = top_five('embedding-models', subset)[0][1][0].job
+        pair = winner['model'], winner['harness']
+        examples.append([group[pair] for group in complete])
+    fig, ax = plt.subplots(figsize=(10, 5.45))
+    fig.subplots_adjust(0, 0, 1, 1)
+    ax.set(xlim=(0, 10), ylim=(0, 5.45))
+    ax.axis('off')
+    ax.text(.29, 4.94, 'Which collection looks like your search traffic?', size=19, weight='bold', color=NAVY)
+    ax.text(.3, 4.57, 'nDCG@10   /   Higher is better   /   Raider, native Windows   /   8,192 tokens',
+            size=11, color=MUTED)
+    ax.text(.29, 3.91, 'Model and server', color=MUTED, size=11, weight='bold')
+    for i, label in enumerate(['Original\n24 queries', 'Legal\n284 queries', 'SciFact\n300 queries', 'Equal mean\n3 suites']):
+        ax.text(4.47 + 1.50*i, 4.02, label, ha='center', va='center', size=10.5, color=MUTED, weight='bold')
+    table = ['| Model and server | Original | Legal | SciFact | Equal mean |', '|---|---:|---:|---:|---:|']
+    for i, group in enumerate(examples):
+        job = group[0].job
+        y = 3.32 - i*.75
+        name = job['model']
+        server = PLATFORMS[job['harness']]
+        ax.text(.3, y+.055, name, fontsize=11.2, weight='bold', color=NAVY)
+        ax.text(.3, y-.19, server, fontsize=10.5, color=MUTED)
+        values = [r.quality for r in group]
+        values.append(mean(values))
+        cells = [f"[{r.quality:.2%}](results/{r.job['report']} \"Job {r.job['job_id']}\")" for r in group]
+        cells.append(f'{values[-1]:.2%}')
+        cells[i] = '**' + cells[i] + '**'
+        table.append(f'| {name} · {server} | ' + ' | '.join(cells) + ' |')
+        for j, score in enumerate(values):
+            x = 4.47 + j*1.50
+            ax.add_patch(Rectangle((x-.73, y-.30), 1.45, .66, facecolor=TEAL if i == j else '#E8F1F4'))
+            ax.text(x, y+.02, f'{score:.2%}', ha='center', va='center', fontsize=12,
+                    color='white' if i == j else NAVY, weight='bold' if i == j else 'normal')
+    ax.text(.3, .33, 'Highlighted cells mark the first pair in each column among 21 complete pairs. December 10, 2026.',
+            size=10.4, color=MUTED)
+    fig.savefig(OUT / 'retrieval-by-collection.png', dpi=145, metadata={'Software': 'llm-eval'})
+    plt.close(fig)
+    return table
 
 
 def path_diagram():
@@ -185,13 +254,14 @@ def draw_results(rows):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    records = [r for r in collect(ROOT) if r['hardware'] in HOSTS and r['date'] <= CUTOFF]
-    rows = visual_results(records)
+    records = collect(ROOT)
+    rows = visual_results([r for r in records if r['date'] <= CUTOFF])
     path_diagram()
     fixture_sequence()
     draw_results(rows)
     guide = ROOT / 'docs/VISUAL_GUIDE.md'
-    text = replace_section(guide.read_text(encoding='utf-8'), 'coverage', coverage(records))
+    text = replace_section(guide.read_text(encoding='utf-8'), 'deadline', deadline_example(records))
+    text = replace_section(text, 'retrieval', retrieval_example(records))
     table = ['| Model / mode | ' + ' | '.join(COLUMNS.values()) + ' | Source job |', '|---|---|---|---|---|---|---|']
     for name, mode, report, job, cells in rows:
         table.append(f"| {name} / {mode} | " + ' | '.join(cells) + f" | [`{job.rsplit('-', 1)[-1]}`](results/{report}) |")

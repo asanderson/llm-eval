@@ -368,7 +368,7 @@ def write_results_index(root):
             save(index / category / (slug(value) + '.md'),
                  f"# {title}: {_cell(value)}\n\n[Results index](../README.md) · [Executive summary](../../README.md)\n\n"
                  f"{len(chosen)} published result(s). {legend(chosen)}\n\n" + table(chosen, '../', '../../') + '\n')
-    from .recommend import experiment_guide, highlights, overview_status, write_evidence
+    from .recommend import coverage_map, experiment_guide, highlights, overview_status, write_evidence
     write_evidence(root, records, index)
     readme = results / 'README.md'
     text = readme.read_text(encoding='utf-8') if readme.exists() else ''
@@ -387,7 +387,7 @@ def write_results_index(root):
         text = _fill(original, '<!-- overview-status:start -->', '<!-- overview-status:end -->', overview_status(records))
         text = _fill(text, '<!-- experiment-guide:start -->', '<!-- experiment-guide:end -->', experiment_guide(records))
         if SUMMARY_START in text and SUMMARY_END in text:
-            text = _fill(text, SUMMARY_START, SUMMARY_END, highlights(records, 'docs/results/index/', 'docs/results/'))
+            text = _fill(text, SUMMARY_START, SUMMARY_END, coverage_map(records))
         if text != original:
             save(top, text)
     return len(records)
