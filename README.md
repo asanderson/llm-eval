@@ -2,7 +2,7 @@
 
 ## Overview
 
-`llm-eval` helps you choose which language model to self-host on your hardware and which inference engine and settings to use. Start with how accurately each setup handles your workload. Among the setups that meet your quality target, compare response time, throughput, and memory use. Published reports include the configuration, scores, and raw measurements so you can reproduce the comparison.
+`llm-eval` helps you choose a **self-hosted model, inference server and settings** for your workload, hardware and operating system. Compare answer quality first. Among setups that meet your accuracy target, compare response time, throughput and memory use. Each published report includes the configuration, scores and measurements needed to reproduce the comparison.
 
 The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop GPU (24 GiB of VRAM) and 64 GiB of system RAM. You can run the same experiments on another machine using its own hardware profile. [Run an experiment](docs/RUN_AN_EXPERIMENT.md) · [Contribute hardware results](docs/HARDWARE_PARTICIPATION.md)
 
@@ -18,41 +18,45 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 
 ## Contents
 
-[Choose a setup](#measured-results) · [Reproduce a run](docs/REPRODUCE.md) · [Understand the method](docs/METHODOLOGY.md) · [Run an experiment](#start-here)
+| README section | Related guides |
+|---|---|
+| [Overview](#overview) | [How to compare setups](docs/METHODOLOGY.md) · [Hardware configurations](docs/HARDWARE.md) · [Model catalog](docs/MODELS.md) · [Server compatibility](docs/PLATFORMS.md) |
+| [Experiment summaries](#experiments) | [Test data and scoring](docs/TEST_DATA.md) · [Visual guide](docs/VISUAL_GUIDE.md) · [Add an experiment](docs/NEW_EXPERIMENT.md) |
+| [Measured results](#measured-results) | [Top five by experiment and hardware](docs/RANKINGS.md) · [Settings and evidence](docs/results/index/recommended/README.md) · [Results index](docs/results/index/README.md) |
+| [Start here](#start-here) | [Run an experiment](docs/RUN_AN_EXPERIMENT.md) · [Check readiness](docs/READINESS.md) · [Run or resume a campaign](docs/CAMPAIGNS.md) · [Reproduce a run](docs/REPRODUCE.md) |
+| [Experiment results](#experiment-results) | [Report archive](docs/results/README.md) · [Generate and publish reports](docs/RESULTS.md) · [Contribute hardware results](docs/HARDWARE_PARTICIPATION.md) |
+| [Documentation](#documentation) | [Validation](docs/VALIDATION.md) · [Security](docs/SECURITY.md) · [Workflows](docs/WORKFLOWS.md) · [Documentation roadmap](docs/DOCUMENTATION_REVIEW.md) |
 
-<details><summary>All guides, platforms and reference material</summary>
+<details><summary>Individual experiments, models, servers and operating systems</summary>
 
 | Topic | Documents |
 |---|---|
 | [Experiments](#experiments) | [Categorization](experiments/categorization/README.md) · [Code generation](experiments/code-generation/README.md) · [Decision models](experiments/decision-models/README.md) · [Embedding models](experiments/embedding-models/README.md) · [Hardware fit](experiments/hardware-fit/README.md) · [Legal models](experiments/legal-models/README.md) ([walkthrough](docs/LEGAL_MODELS_WALKTHROUGH.md)) · [Model offloading](experiments/model-offloading/README.md) · [Summarization](experiments/summarization/README.md) · [Transcription](experiments/transcription/README.md) · [Visual analysis](experiments/visual-analysis/README.md) · [Add a new experiment](docs/NEW_EXPERIMENT.md) |
-| Summary | [Measured results](#measured-results) by hardware, workload and runtime |
 | Models | [Model catalog](docs/MODELS.md) · [Model origins and US models](docs/MODELS.md#model-origins) · [Candidate models from Ollama, Hugging Face and LM Studio](docs/MODEL_CANDIDATES.md) · [LiveBench integration](docs/LIVEBENCH.md) · [Nightly model discovery](docs/MODEL_DISCOVERY.md) · catalogs: [models](catalog/models.json), [artifact pins](catalog/model-artifacts.json), [origins](catalog/model-origins.json) |
 | Model platforms | [Setup and compatibility of every platform](docs/PLATFORMS.md): [Ollama](docs/PLATFORMS.md#ollama) · [LM Studio](docs/PLATFORMS.md#lm-studio) · [KoboldCpp](docs/PLATFORMS.md#koboldcpp) · [llama.cpp and ik_llama.cpp](docs/PLATFORMS.md#llamacpp-and-ik_llamacpp) · [KTransformers](docs/PLATFORMS.md#ktransformers) · [vLLM](docs/PLATFORMS.md#vllm) · [SGLang](docs/PLATFORMS.md#sglang) · [Hugging Face Accelerate](docs/PLATFORMS.md#hugging-face-accelerate) · [AirLLM](docs/PLATFORMS.md#airllm) · [Strata](docs/PLATFORMS.md#strata) |
 | Hardware configurations | [Hardware configurations](docs/HARDWARE.md): [raider-windows](docs/HARDWARE.md#raider-windows) · [raider-wsl](docs/HARDWARE.md#raider-wsl) · [raider-ubuntu](docs/HARDWARE.md#raider-ubuntu) |
-| [Running experiments](#start-here) | [Readiness checker](docs/READINESS.md) · [Campaigns, inventories, SSH and recovery](docs/CAMPAIGNS.md) · walkthroughs for [native Windows 11](docs/WINDOWS_RAIDER_WALKTHROUGH.md), [WSL2 / Ubuntu 26.04](docs/WSL_RAIDER_WALKTHROUGH.md) and [native Ubuntu 26.04](docs/UBUNTU_RAIDER_WALKTHROUGH.md) · [Original platform workflows](docs/WORKFLOWS.md) |
-| Results | [Top 5 by experiment and hardware](docs/RANKINGS.md) · [Experiment results](docs/results/README.md) · [Results index](docs/results/index/README.md) · [Setup evidence](docs/results/index/recommended/README.md) · [Report generation and results pull requests](docs/RESULTS.md) |
-| Reference | [Methodology](docs/METHODOLOGY.md) · [Validation record](docs/VALIDATION.md) · [Security](docs/SECURITY.md) |
+| Walkthroughs | [Native Windows 11](docs/WINDOWS_RAIDER_WALKTHROUGH.md) · [WSL2 with Ubuntu](docs/WSL_RAIDER_WALKTHROUGH.md) · [Native Ubuntu](docs/UBUNTU_RAIDER_WALKTHROUGH.md) |
 
 </details>
 
 ## Experiments
 
-[Read the charts](docs/VISUAL_GUIDE.md) · [Compare model and server rankings](docs/RANKINGS.md) · [Documentation review and roadmap](docs/DOCUMENTATION_REVIEW.md)
+Choose an experiment to read its protocol. Select a count under **Published jobs** to see the run history, including failures. **Top 5** opens the rankings for each tested environment or explains why a ranking is unavailable.
 
 <!-- experiment-guide:start -->
 
-| Experiment | Question | Quality or fit evidence | Published coverage | Rankings |
-|---|---|---|---|---|
-| [Categorization](experiments/categorization/README.md) | Does the model assign the right labels? | Macro-F1, exact labels and accepted coverage | [206 runs](docs/results/index/experiment/categorization.md) | [Top 5](docs/RANKINGS.md#categorization) |
-| [Code generation](experiments/code-generation/README.md) | Does the program pass its hidden tests, and at what size tier? | Tests passed in an isolated container, static checks, tier placement | No published jobs | [Top 5](docs/RANKINGS.md#code-generation) |
-| [Decision models](experiments/decision-models/README.md) | Does routing improve the final answer? | Decision accuracy, then downstream quality in live runs | [1 fixture, 40 runs](docs/results/index/experiment/decision-models.md) | [Top 5](docs/RANKINGS.md#decision-models) |
-| [Embedding models](experiments/embedding-models/README.md) | Does the model retrieve the right passage, and how fast? | nDCG@10, recall and MRR on judged queries | [93 runs](docs/results/index/experiment/embedding-models.md) | [Top 5](docs/RANKINGS.md#embedding-models) |
-| [Hardware fit](experiments/hardware-fit/README.md) | How much context fits with usable GPU headroom? | Placement, observed tokens and correct answers | [2 projections, 17 runs](docs/results/index/experiment/hardware-fit.md) | [Top 5](docs/RANKINGS.md#hardware-fit) |
-| [Legal models](experiments/legal-models/README.md) | Does the memo reach a supported disposition? | Retrieval and human-reviewed matter outcomes | [2 fixtures, 44 measured runs, 22 rescores](docs/results/index/experiment/legal-models.md) | [Top 5](docs/RANKINGS.md#legal-models) |
-| [Model offloading](experiments/model-offloading/README.md) | Which memory split preserves answer quality? | Task checks or pinned benchmark score | [181 runs](docs/results/index/experiment/model-offloading.md) | [Top 5](docs/RANKINGS.md#model-offloading) |
-| [Summarization](experiments/summarization/README.md) | Does the summary retain the important facts? | Fact and citation proxies, human factuality review | [91 runs](docs/results/index/experiment/summarization.md) | [Top 5](docs/RANKINGS.md#summarization) |
-| [Transcription](experiments/transcription/README.md) | How accurately does it transcribe local audio? | Word-error rate (lower is better) | [5 runs](docs/results/index/experiment/transcription.md) | [Top 5](docs/RANKINGS.md#transcription) |
-| [Visual analysis](experiments/visual-analysis/README.md) | Does the model read the image or ordered frames correctly? | Exact tasks, fields and valid format | [48 runs](docs/results/index/experiment/visual-analysis.md) | [Top 5](docs/RANKINGS.md#visual-analysis) |
+| Experiment | Summary | Published jobs | Rankings |
+|---|---|---|---|
+| [Categorization](experiments/categorization/README.md) | Does the model assign the right labels? Exact accuracy checks the entire label set. Macro-F1 gives each class equal weight. | [206 runs](docs/results/index/experiment/categorization.md) | [Top 5](docs/RANKINGS.md#categorization) |
+| [Code generation](experiments/code-generation/README.md) | Does the program pass its hidden tests? Models in each size tier write Python functions for static checks and testing in isolated containers. | No published jobs | [Top 5](docs/RANKINGS.md#code-generation) |
+| [Decision models](experiments/decision-models/README.md) | Which model should handle a request? Decision runs score the router’s choice. Live runs also assess the final answer, latency and cost. | [1 fixture, 40 runs](docs/results/index/experiment/decision-models.md) | [Top 5](docs/RANKINGS.md#decision-models) |
+| [Embedding models](experiments/embedding-models/README.md) | Does a search return relevant passages near the top? The test scores the first ten results and measures query embedding time and indexing speed. | [93 runs](docs/results/index/experiment/embedding-models.md) | [Top 5](docs/RANKINGS.md#embedding-models) |
+| [Hardware fit](experiments/hardware-fit/README.md) | Can the model stay in GPU memory? The test checks placement, free GPU memory and answer quality at each input length tested. | [2 projections, 17 runs](docs/results/index/experiment/hardware-fit.md) | [Top 5](docs/RANKINGS.md#hardware-fit) |
+| [Legal models](experiments/legal-models/README.md) | Can the model draft a supported memo from fictional case files? Automated checks flag critical errors and citation problems for human review. | [2 fixtures, 44 measured runs, 22 rescores](docs/results/index/experiment/legal-models.md) | [Top 5](docs/RANKINGS.md#legal-models) |
+| [Model offloading](experiments/model-offloading/README.md) | How well do models larger than GPU memory run? Compare answer quality, speed and memory use as the server splits weights between GPU and system RAM. | [181 runs](docs/results/index/experiment/model-offloading.md) | [Top 5](docs/RANKINGS.md#model-offloading) |
+| [Summarization](experiments/summarization/README.md) | Does the summary preserve key facts? Checks cover key phrases, citation IDs and length. Human review catches errors these checks can miss. | [91 runs](docs/results/index/experiment/summarization.md) | [Top 5](docs/RANKINGS.md#summarization) |
+| [Transcription](experiments/transcription/README.md) | How accurately and quickly does the model transcribe speech? Compare word error rate and processing time relative to the recording length. | [5 runs](docs/results/index/experiment/transcription.md) | [Top 5](docs/RANKINGS.md#transcription) |
+| [Visual analysis](experiments/visual-analysis/README.md) | Can the model read images and follow a sequence of frames? The test scores complete answers, individual fields and response format separately. | [48 runs](docs/results/index/experiment/visual-analysis.md) | [Top 5](docs/RANKINGS.md#visual-analysis) |
 
 <!-- experiment-guide:end -->
 
