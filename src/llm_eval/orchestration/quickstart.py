@@ -29,6 +29,10 @@ def configure(parser):
     parser.add_argument('--check-ready', action='store_true', help='Verify this local target’s prerequisites before proceeding')
     parser.add_argument('--hardware-config', help='Local campaign hardware ID for --check-ready')
     parser.add_argument('--output', type=Path, default=Path('results'))
+    parser.add_argument('--require-no-publish', action='store_true',
+                        help='Reject a campaign that enables automatic results publication')
+    parser.add_argument('--run-path-file', type=Path, metavar='FILE',
+                        help='With --run, save the absolute campaign directory to a new UTF-8 file before jobs start')
 
 
 def quickstart(args):
@@ -36,6 +40,13 @@ def quickstart(args):
         raise ValueError('--setup needs --run. The default operation only plans.')
     if args.hardware_config and not args.check_ready:
         raise ValueError('--hardware-config selects the target for --check-ready')
+    if args.run_path_file:
+        if not args.run:
+            raise ValueError('--run-path-file needs --run')
+        if args.run_path_file.exists() or args.run_path_file.is_symlink():
+            raise ValueError('Choose a new --run-path-file or resume the existing campaign')
+        if any(c in str(args.output.resolve()) for c in '\r\n'):
+            raise ValueError('--run-path-file requires a single-line output path')
     root = args.project_root
     campaign = args.campaign or root / PRESETS[args.preset or 'decision-models']
     plan = compile_campaign(campaign, root)
@@ -44,7 +55,10 @@ def quickstart(args):
         print('Protocol fixture or capacity projection. This preset does not measure model performance.')
     for job in plan['jobs']:
         print(f"  {job['experiment_id']} / {job['case_id']} / {job['hardware_config_id']} / {job['mode']} / {job['status']}")
-    print('Publication mode:', (plan['reporting'].get('publish') or {}).get('mode', 'disabled'))
+    publication = plan['reporting'].get('publish', {})
+    print('Publication mode:', publication.get('mode', 'disabled'))
+    if args.require_no_publish and publication.get('mode', 'none') != 'none':
+        raise ValueError('--require-no-publish refuses automatic results publication')
     if args.check_ready:
         from llm_eval.readiness import main as check_readiness
         options = ['--project-root', str(root), '--campaign', str(campaign), '--check-only']
@@ -62,6 +76,11 @@ def quickstart(args):
             return code
     directory = initialize(plan, args.output)
     print('Campaign directory:', directory, flush=True)
+    if args.run_path_file:
+        args.run_path_file.parent.mkdir(parents=True, exist_ok=True)
+        # A competing launch may have claimed the same file during setup.
+        with args.run_path_file.open('x', encoding='utf-8', newline='\n') as handle:
+            handle.write(str(directory) + '\n')
     code = run_campaign(directory)
     state = read_json(directory / 'campaign.json')
     print('Campaign status:', state['status'])
