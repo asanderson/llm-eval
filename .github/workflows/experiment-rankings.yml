@@ -58,25 +58,9 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Check for new or corrected published results
-        id: results
-        run: |
-          set -euo pipefail
-          last=$(git log -1 --format=%H -- docs/RANKINGS.md)
-          if [[ -z "$last" ]]; then
-            echo "::error::Merge the experiment rankings guide before running this workflow."
-            exit 1
-          fi
-          manifests=$(git diff --name-only "$last" HEAD -- ':(glob)docs/results/*/*/manifest.json')
-          if [[ -z "$manifests" ]]; then
-            echo "No changes to published result manifests since the last ranking update." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          echo "Found $(wc -l <<< "$manifests") changed result manifests." >> "$GITHUB_STEP_SUMMARY"
-          echo "changed=true" >> "$GITHUB_OUTPUT"
-
+      # A result can land between guide generation and merge. Rebuild from the
+      # checked-out archive even if no manifests changed since the guide commit.
       - name: Verify the archive and compare the top five
-        if: steps.results.outputs.changed == 'true'
         id: rank
         run: |
           set -euo pipefail

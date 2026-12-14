@@ -26,6 +26,13 @@ METRICS = {
     'transcription': ('Word error rate ↓', None),
     'visual-analysis': ('Exact accuracy', 'Field accuracy'),
 }
+# An exploratory workload can earn its own table without changing a published mix.
+AGGREGATES = {
+    'categorization': ('multi-label', 'single-label'),
+    'embedding-models': ('embedding-original-v1', 'legal-summarization-test', 'scifact-test'),
+}
+LABELS = {'multi-label': 'Multi', 'single-label': 'Single', 'embedding-original-v1': 'Original',
+          'legal-summarization-test': 'Legal', 'scifact-test': 'SciFact'}
 NOTES = {
     'decision-models': 'These short tests score router choices. They do not measure the final answer.',
     'hardware-fit': 'Only runs with an in-VRAM verdict qualify. Short prompts cannot establish the maximum usable context.',
@@ -98,8 +105,6 @@ def measure(job):
         elif mode != 'category-smoke' or not job['quality']:
             return None
         quality = job['score'][0] / job['requests']
-        if job['context']:
-            scope += f" · {job['context']} context tokens · {job['output_cap']} output cap"
     else:
         if len(job['task_scores']) != 1:
             return None
@@ -134,10 +139,14 @@ def measure(job):
             quality, secondary = row.get('pass_at_1'), row.get('static_pass_rate')
         else:
             return None
+    if job['context'] is not None:
+        scope += f" · {job['context']} context tokens"
+    if job['output_cap'] is not None:
+        scope += f" · {job['output_cap']} output cap"
     return Result(job, workload, digest(key), scope, quality, secondary, timing)
 
 
-def cohorts(jobs):
+def cohorts(jobs, *, all_versions=False):
     """Select one comparable version per workload and the newest eligible evidence per pair."""
     groups = defaultdict(lambda: defaultdict(dict))
     for job in sorted(jobs, key=lambda r: (r['created'], r['report'], r['job_id'])):
@@ -157,10 +166,13 @@ def cohorts(jobs):
         def coverage(key):
             pairs = {(r.job['model_key'], r.job['harness']) for r in variants[key].values()}
             return -len(pairs), key
-        yield variants[min(variants, key=coverage)]
+        for key in sorted(variants, key=coverage):
+            yield variants[key]
+            if not all_versions:
+                break
 
 
-def top_five(exp, workloads):
+def eligible_pairs(exp, workloads):
     """Each combination must cover the same workloads. A rerun cannot count as another vote."""
     common = set.intersection(*(set(group) for group in workloads))
     rows = []
@@ -183,30 +195,38 @@ def top_five(exp, workloads):
     for row in sorted(rows, key=lambda row: row[0]):
         job = row[1][0].job
         unique.setdefault((job['model_key'], job['harness']), row)
-    return list(unique.values())[:5]
+    return list(unique.values())
+
+
+def top_five(exp, workloads):
+    return eligible_pairs(exp, workloads)[:5]
 
 
 def table(exp, workloads):
     first, second = METRICS[exp]
-    rows = top_five(exp, workloads)
+    rows = eligible_pairs(exp, workloads)
     if not rows:
         return ['No model and server combination completed every workload.']
     examples = rows[0][1]
     scope = ' · '.join(f'{_cell(r.workload)} ({_cell(r.scope)})' for r in examples)
     if len(workloads) > 1:
         scope += '. Each column averages the workloads equally. Linked scores follow the same order.'
+    tied = sum(row[2:4] == rows[0][2:4] for row in rows)
+    scope += f' **Best quality · {tied} of {len(rows)} eligible pairs.**'
     timing = 'RTF ↓' if exp == 'transcription' else 'Median seconds ↓'
     if len(workloads) > 1:
         timing = 'Mean of medians (s) ↓'
     source = 'Scores by workload' if len(workloads) > 1 else 'Report'
     headings = ['Rank', 'Model as tested', 'Server or runtime', first, *([second] if second else []), timing, source]
     lines = [scope, '', '| ' + ' | '.join(headings) + ' |', '|---:|---|---|' + '---:|' * (len(headings)-4) + '---|']
-    for rank, (_, runs, quality, secondary, seconds) in enumerate(rows, 1):
+    for rank, (_, runs, quality, secondary, seconds) in enumerate(rows[:5], 1):
         job = runs[0].job
         evidence = []
         for r in runs:
             report = quote(r.job['report'], safe='/')
-            label = f'{r.quality:.2%}' if len(workloads) > 1 else _cell(r.job['date'])
+            label = _cell(r.job['date'])
+            if len(workloads) > 1:
+                label = f'{_cell(LABELS.get(r.workload, r.workload))} {r.quality:.2%}'
             evidence.append(f"[{label}](results/{report} \"Job {_cell(r.job['job_id'])}\")")
         cells = [str(rank), _cell(job['model']), _cell(PLATFORMS.get(job['harness'], job['harness'])), f'{quality:.2%}']
         if second:
@@ -216,16 +236,40 @@ def table(exp, workloads):
     return lines
 
 
+def workload_tables(exp, groups):
+    """Group versions arrive in decreasing coverage order within each workload."""
+    selected = {}
+    for group in groups:
+        result = next(iter(group.values()))
+        selected.setdefault(result.workload, group)
+    missing = [name for name in AGGREGATES[exp] if name not in selected]
+    if missing:
+        lines = ['No aggregate. Missing eligible evidence for ' + ', '.join(missing) + '.']
+    else:
+        required = [selected[name] for name in AGGREGATES[exp]]
+        settings = {(r.job['context'], r.job['output_cap']) for group in required for r in group.values()}
+        if len(settings) > 1:
+            lines = ['No aggregate. Selected workloads use different context or output limits.']
+        else:
+            lines = table(exp, required)
+    lines += ['', '<details><summary>Top five by workload and settings</summary>', '']
+    for group in groups:
+        lines += table(exp, [group]) + ['']
+    return lines + ['</details>']
+
+
 def render(records):
     lines = ['# Top 5 model and server combinations by experiment', '',
              '<!-- Generated by python -m llm_eval rank-results -->', '',
              'Choose a hardware profile below to see which combinations to try first. '
-             'Each model and server gets one place. The model ID preserves settings such as `-json` for reproduction. '
+             'Each model and server gets one place per table. The model ID preserves settings such as `-json` for reproduction. '
              'Small pilots, repeated prompts and differences in server settings '
              'limit how far these results generalize.', '',
              'Read each table from left to right after the server name. Higher quality wins, then the next score, '
              'then lower time. Arrows (↓) mark lower-is-better columns. '
-             '[Selection rules](RESULTS.md#how-the-top-five-are-selected) · [Test data](TEST_DATA.md) · '
+             'The best-quality count includes every eligible pair matching the leading quality scores before '
+             'timing and name break ties. Exact ties on small tests give limited evidence about new inputs. '
+             '[What to test next](EXPERIMENT_REVIEW.md) · [Selection rules](RESULTS.md#how-the-top-five-are-selected) · [Test data](TEST_DATA.md) · '
              '[Reproduce a run](REPRODUCE.md)', '',
              '| Experiment | Tested environments |', '|---|---|']
     sections = []
@@ -245,12 +289,14 @@ def render(records):
             links.append(f'[{_cell(hardware)}](#{anchor})')
             sections += ['', f'<a id="{anchor}"></a>', '', f'### {_cell(hardware)} · {_cell(system)}', '',
                          f'[All runs and settings](results/index/recommended/{slug(hardware)}/{exp}.md)', '']
-            workloads = list(cohorts(jobs))
+            workloads = list(cohorts(jobs, all_versions=exp in AGGREGATES))
             if not workloads:
                 sections.append('Synthetic fixtures only. No measured recommendation.' if all(r['synthetic'] for r in jobs)
                                 else 'No complete, eligible measurement yet.')
             elif exp == 'legal-models' and not any(r.quality for r in workloads[0].values()):
                 sections.append('No recommendation. No eligible run passed all deterministic checks on any matter.')
+            elif exp in AGGREGATES:
+                sections += workload_tables(exp, workloads)
             elif exp == 'code-generation':
                 for group in workloads:
                     sections += table(exp, [group]) + ['']
