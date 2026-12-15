@@ -2,11 +2,11 @@
 
 [Setup evidence](../README.md) · [Results index](../../README.md)
 
-**One recent run** · 2026-12-05 · llm-eval-clef-flash:locked on ollama. 2 tasks × 3 measured attempts. 6/6 requests completed and 6/6 checks passed.
+**One recent run** · 2026-12-15 · llm-eval-nimble-v3 on ik_llama.cpp. 2 tasks × 3 measured attempts. 6/6 requests completed and 6/6 checks passed.
 
 Each check asks whether the router selected the expected label. The timing covers the decision. Downstream answer quality and end-to-end generation cost require a different experiment.
 
-[Report](../../../decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md) · [Config](../../../decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/resolved-config.json) · [CSV](../../../decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/summary.csv) · [Raw](../../../decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/raw/measurements.jsonl.gz)
+[Report](../../../decision-models/campaign-20261215T201105Z-2c085407-routing-decision-models-1/README.md) · [Config](../../../decision-models/campaign-20261215T201105Z-2c085407-routing-decision-models-1/resolved-config.json) · [CSV](../../../decision-models/campaign-20261215T201105Z-2c085407-routing-decision-models-1/summary.csv) · [Raw](../../../decision-models/campaign-20261215T201105Z-2c085407-routing-decision-models-1/raw/measurements.jsonl.gz)
 
 ## Matched model comparisons
 
@@ -89,13 +89,109 @@ Choose a dated report in the table. The manifest pins the code revision. Config 
 
 [Read the reproduction recipe](../../../../REPRODUCE.md) · [Download the comparison manifest](decision-models.json).
 
-For the newest listed job (ollama-clef-flash) run this from the repository root.
+For the newest listed job (ik-llama-cpp-nimble-v3) run this from the repository root.
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261215T201105Z-2c085407-routing-decision-models-1 --job routing-decision-models-1-ad4c187debcb
+```
+
+<details><summary>Copy the input command for another job</summary>
+
+2026-12-15 · llm-eval-nimble · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261215T201036Z-97a68e8f-routing-decision-models-1 --job routing-decision-models-1-85e0c62d90e9
+```
+
+2026-12-15 · llm-eval-kev-9b-q8-0 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261215T201008Z-1279263f-routing-decision-models-1 --job routing-decision-models-1-69c14e78e652
+```
+
+2026-12-15 · llm-eval-kev-4b-q8-0 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261215T200937Z-85d89ff6-routing-decision-models-1 --job routing-decision-models-1-7860a2891ff3
+```
+
+2026-12-15 · llm-eval-d3-9b-q8-0 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261215T200912Z-7ad0ed2c-routing-decision-models-1 --job routing-decision-models-1-e77ad5a05631
+```
+
+2026-12-15 · llm-eval-d3-4b-q8-0 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261215T200840Z-66e9b5a3-routing-decision-models-1 --job routing-decision-models-1-a39b774b5422
+```
+
+2026-12-15 · llm-eval-laya · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261215T200817Z-a054fac6-routing-decision-models-1 --job routing-decision-models-1-56c5a49672fa
+```
+
+2026-12-15 · llm-eval-d1-omni · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261215T200800Z-097b9e94-routing-decision-models-1 --job routing-decision-models-1-040c31df9cf9
+```
+
+2026-12-15 · llm-eval-d1 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261215T200744Z-f3e7d24c-routing-decision-models-1 --job routing-decision-models-1-20784872fd99
+```
+
+2026-12-15 · llm-eval-clef-flash · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261215T200723Z-15510d63-routing-decision-models-1 --job routing-decision-models-1-2af5aa5fa59f
+```
+
+2026-12-15 · llm-eval-clef · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261215T200649Z-c7356724-routing-decision-models-1 --job routing-decision-models-1-10e633472f71
+```
+
+2026-12-15 · llm-eval-pplx-decider · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261215T200558Z-5c440ebe-routing-decision-models-1 --job routing-decision-models-1-b50f21851b07
+```
+
+2026-12-15 · llm-eval-nimble-v3 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261215T200513Z-e48f80e4-routing-decision-models-1 --job routing-decision-models-1-bf420a05a76e
+```
+
+2026-12-15 · llm-eval-tev1-0.8b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261215T200442Z-f951b86d-routing-decision-models-1 --job routing-decision-models-1-a8e1ce9cd7a8
+```
+
+2026-12-15 · llm-eval-tev1 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261215T200424Z-bde497ee-routing-decision-models-1 --job routing-decision-models-1-5ec7f64b4ffb
+```
+
+2026-12-15 · llm-eval-nimble · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/decision-models/campaign-20261215T200359Z-d3f2f9d4-routing-decision-models-1 --job routing-decision-models-1-2fe757eed826
+```
+
+2026-12-05 · llm-eval-clef-flash:locked · ollama
 
 ```sh
 llm-eval result-inputs --input docs/results/decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1 --job routing-decision-models-1-53692552efaa
 ```
-
-<details><summary>Copy the input command for another job</summary>
 
 2026-12-05 · llm-eval-clef:locked · ollama
 
@@ -207,6 +303,22 @@ One row per published job, newest first. A completed request can still fail its 
 
 | Date | Model / runtime | Mode and status | Actual workload | Completed | Checks passed | Median wall s | First visible text s | Backend decode tok/s | Evidence |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
+| 2026-12-15 | llm-eval-nimble-v3 · ik_llama.cpp | decision · succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0617 | not recorded | not recorded | [Report](../../../decision-models/campaign-20261215T201105Z-2c085407-routing-decision-models-1/README.md) · [Config](../../../decision-models/campaign-20261215T201105Z-2c085407-routing-decision-models-1/resolved-config.json) · [Manifest](../../../decision-models/campaign-20261215T201105Z-2c085407-routing-decision-models-1/manifest.json) · [CSV](../../../decision-models/campaign-20261215T201105Z-2c085407-routing-decision-models-1/summary.csv) · [Raw](../../../decision-models/campaign-20261215T201105Z-2c085407-routing-decision-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llm-eval-nimble · ik_llama.cpp | decision · succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.064 | not recorded | not recorded | [Report](../../../decision-models/campaign-20261215T201036Z-97a68e8f-routing-decision-models-1/README.md) · [Config](../../../decision-models/campaign-20261215T201036Z-97a68e8f-routing-decision-models-1/resolved-config.json) · [Manifest](../../../decision-models/campaign-20261215T201036Z-97a68e8f-routing-decision-models-1/manifest.json) · [CSV](../../../decision-models/campaign-20261215T201036Z-97a68e8f-routing-decision-models-1/summary.csv) · [Raw](../../../decision-models/campaign-20261215T201036Z-97a68e8f-routing-decision-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llm-eval-kev-9b-q8-0 · llama.cpp | decision · succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0315 | not recorded | not recorded | [Report](../../../decision-models/campaign-20261215T201008Z-1279263f-routing-decision-models-1/README.md) · [Config](../../../decision-models/campaign-20261215T201008Z-1279263f-routing-decision-models-1/resolved-config.json) · [Manifest](../../../decision-models/campaign-20261215T201008Z-1279263f-routing-decision-models-1/manifest.json) · [CSV](../../../decision-models/campaign-20261215T201008Z-1279263f-routing-decision-models-1/summary.csv) · [Raw](../../../decision-models/campaign-20261215T201008Z-1279263f-routing-decision-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llm-eval-kev-4b-q8-0 · llama.cpp | decision · succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0316 | not recorded | not recorded | [Report](../../../decision-models/campaign-20261215T200937Z-85d89ff6-routing-decision-models-1/README.md) · [Config](../../../decision-models/campaign-20261215T200937Z-85d89ff6-routing-decision-models-1/resolved-config.json) · [Manifest](../../../decision-models/campaign-20261215T200937Z-85d89ff6-routing-decision-models-1/manifest.json) · [CSV](../../../decision-models/campaign-20261215T200937Z-85d89ff6-routing-decision-models-1/summary.csv) · [Raw](../../../decision-models/campaign-20261215T200937Z-85d89ff6-routing-decision-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llm-eval-d3-9b-q8-0 · llama.cpp | decision · succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0493 | not recorded | not recorded | [Report](../../../decision-models/campaign-20261215T200912Z-7ad0ed2c-routing-decision-models-1/README.md) · [Config](../../../decision-models/campaign-20261215T200912Z-7ad0ed2c-routing-decision-models-1/resolved-config.json) · [Manifest](../../../decision-models/campaign-20261215T200912Z-7ad0ed2c-routing-decision-models-1/manifest.json) · [CSV](../../../decision-models/campaign-20261215T200912Z-7ad0ed2c-routing-decision-models-1/summary.csv) · [Raw](../../../decision-models/campaign-20261215T200912Z-7ad0ed2c-routing-decision-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llm-eval-d3-4b-q8-0 · llama.cpp | decision · succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0403 | not recorded | not recorded | [Report](../../../decision-models/campaign-20261215T200840Z-66e9b5a3-routing-decision-models-1/README.md) · [Config](../../../decision-models/campaign-20261215T200840Z-66e9b5a3-routing-decision-models-1/resolved-config.json) · [Manifest](../../../decision-models/campaign-20261215T200840Z-66e9b5a3-routing-decision-models-1/manifest.json) · [CSV](../../../decision-models/campaign-20261215T200840Z-66e9b5a3-routing-decision-models-1/summary.csv) · [Raw](../../../decision-models/campaign-20261215T200840Z-66e9b5a3-routing-decision-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llm-eval-laya · llama.cpp | decision · succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.016 | not recorded | not recorded | [Report](../../../decision-models/campaign-20261215T200817Z-a054fac6-routing-decision-models-1/README.md) · [Config](../../../decision-models/campaign-20261215T200817Z-a054fac6-routing-decision-models-1/resolved-config.json) · [Manifest](../../../decision-models/campaign-20261215T200817Z-a054fac6-routing-decision-models-1/manifest.json) · [CSV](../../../decision-models/campaign-20261215T200817Z-a054fac6-routing-decision-models-1/summary.csv) · [Raw](../../../decision-models/campaign-20261215T200817Z-a054fac6-routing-decision-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llm-eval-d1-omni · llama.cpp | decision · succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0309 | not recorded | not recorded | [Report](../../../decision-models/campaign-20261215T200800Z-097b9e94-routing-decision-models-1/README.md) · [Config](../../../decision-models/campaign-20261215T200800Z-097b9e94-routing-decision-models-1/resolved-config.json) · [Manifest](../../../decision-models/campaign-20261215T200800Z-097b9e94-routing-decision-models-1/manifest.json) · [CSV](../../../decision-models/campaign-20261215T200800Z-097b9e94-routing-decision-models-1/summary.csv) · [Raw](../../../decision-models/campaign-20261215T200800Z-097b9e94-routing-decision-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llm-eval-d1 · llama.cpp | decision · succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0141 | not recorded | not recorded | [Report](../../../decision-models/campaign-20261215T200744Z-f3e7d24c-routing-decision-models-1/README.md) · [Config](../../../decision-models/campaign-20261215T200744Z-f3e7d24c-routing-decision-models-1/resolved-config.json) · [Manifest](../../../decision-models/campaign-20261215T200744Z-f3e7d24c-routing-decision-models-1/manifest.json) · [CSV](../../../decision-models/campaign-20261215T200744Z-f3e7d24c-routing-decision-models-1/summary.csv) · [Raw](../../../decision-models/campaign-20261215T200744Z-f3e7d24c-routing-decision-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llm-eval-clef-flash · llama.cpp | decision · succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0557 | not recorded | not recorded | [Report](../../../decision-models/campaign-20261215T200723Z-15510d63-routing-decision-models-1/README.md) · [Config](../../../decision-models/campaign-20261215T200723Z-15510d63-routing-decision-models-1/resolved-config.json) · [Manifest](../../../decision-models/campaign-20261215T200723Z-15510d63-routing-decision-models-1/manifest.json) · [CSV](../../../decision-models/campaign-20261215T200723Z-15510d63-routing-decision-models-1/summary.csv) · [Raw](../../../decision-models/campaign-20261215T200723Z-15510d63-routing-decision-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llm-eval-clef · llama.cpp | decision · succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.127 | not recorded | not recorded | [Report](../../../decision-models/campaign-20261215T200649Z-c7356724-routing-decision-models-1/README.md) · [Config](../../../decision-models/campaign-20261215T200649Z-c7356724-routing-decision-models-1/resolved-config.json) · [Manifest](../../../decision-models/campaign-20261215T200649Z-c7356724-routing-decision-models-1/manifest.json) · [CSV](../../../decision-models/campaign-20261215T200649Z-c7356724-routing-decision-models-1/summary.csv) · [Raw](../../../decision-models/campaign-20261215T200649Z-c7356724-routing-decision-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llm-eval-pplx-decider · llama.cpp | decision · succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.112 | not recorded | not recorded | [Report](../../../decision-models/campaign-20261215T200558Z-5c440ebe-routing-decision-models-1/README.md) · [Config](../../../decision-models/campaign-20261215T200558Z-5c440ebe-routing-decision-models-1/resolved-config.json) · [Manifest](../../../decision-models/campaign-20261215T200558Z-5c440ebe-routing-decision-models-1/manifest.json) · [CSV](../../../decision-models/campaign-20261215T200558Z-5c440ebe-routing-decision-models-1/summary.csv) · [Raw](../../../decision-models/campaign-20261215T200558Z-5c440ebe-routing-decision-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llm-eval-nimble-v3 · llama.cpp | decision · succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0541 | not recorded | not recorded | [Report](../../../decision-models/campaign-20261215T200513Z-e48f80e4-routing-decision-models-1/README.md) · [Config](../../../decision-models/campaign-20261215T200513Z-e48f80e4-routing-decision-models-1/resolved-config.json) · [Manifest](../../../decision-models/campaign-20261215T200513Z-e48f80e4-routing-decision-models-1/manifest.json) · [CSV](../../../decision-models/campaign-20261215T200513Z-e48f80e4-routing-decision-models-1/summary.csv) · [Raw](../../../decision-models/campaign-20261215T200513Z-e48f80e4-routing-decision-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llm-eval-tev1-0.8b · llama.cpp | decision · succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0391 | not recorded | not recorded | [Report](../../../decision-models/campaign-20261215T200442Z-f951b86d-routing-decision-models-1/README.md) · [Config](../../../decision-models/campaign-20261215T200442Z-f951b86d-routing-decision-models-1/resolved-config.json) · [Manifest](../../../decision-models/campaign-20261215T200442Z-f951b86d-routing-decision-models-1/manifest.json) · [CSV](../../../decision-models/campaign-20261215T200442Z-f951b86d-routing-decision-models-1/summary.csv) · [Raw](../../../decision-models/campaign-20261215T200442Z-f951b86d-routing-decision-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llm-eval-tev1 · llama.cpp | decision · succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0313 | not recorded | not recorded | [Report](../../../decision-models/campaign-20261215T200424Z-bde497ee-routing-decision-models-1/README.md) · [Config](../../../decision-models/campaign-20261215T200424Z-bde497ee-routing-decision-models-1/resolved-config.json) · [Manifest](../../../decision-models/campaign-20261215T200424Z-bde497ee-routing-decision-models-1/manifest.json) · [CSV](../../../decision-models/campaign-20261215T200424Z-bde497ee-routing-decision-models-1/summary.csv) · [Raw](../../../decision-models/campaign-20261215T200424Z-bde497ee-routing-decision-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llm-eval-nimble · llama.cpp | decision · succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.0482 | not recorded | not recorded | [Report](../../../decision-models/campaign-20261215T200359Z-d3f2f9d4-routing-decision-models-1/README.md) · [Config](../../../decision-models/campaign-20261215T200359Z-d3f2f9d4-routing-decision-models-1/resolved-config.json) · [Manifest](../../../decision-models/campaign-20261215T200359Z-d3f2f9d4-routing-decision-models-1/manifest.json) · [CSV](../../../decision-models/campaign-20261215T200359Z-d3f2f9d4-routing-decision-models-1/summary.csv) · [Raw](../../../decision-models/campaign-20261215T200359Z-d3f2f9d4-routing-decision-models-1/raw/measurements.jsonl.gz) |
 | 2026-12-05 | llm-eval-clef-flash:locked · ollama | decision · succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.174 | not recorded | not recorded | [Report](../../../decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md) · [Config](../../../decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/resolved-config.json) · [Manifest](../../../decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/manifest.json) · [CSV](../../../decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/summary.csv) · [Raw](../../../decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/raw/measurements.jsonl.gz) |
 | 2026-12-05 | llm-eval-clef:locked · ollama | decision · succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.474 | not recorded | not recorded | [Report](../../../decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md) · [Config](../../../decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/resolved-config.json) · [Manifest](../../../decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/manifest.json) · [CSV](../../../decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/summary.csv) · [Raw](../../../decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/raw/measurements.jsonl.gz) |
 | 2026-12-05 | llm-eval-d1-omni:locked · ollama | decision · succeeded | 2 tasks × 3 measured attempts | 6/6 | 6/6 | 0.015 | not recorded | not recorded | [Report](../../../decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/README.md) · [Config](../../../decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/resolved-config.json) · [Manifest](../../../decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/manifest.json) · [CSV](../../../decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/summary.csv) · [Raw](../../../decision-models/campaign-20261205T121606Z-1ada7b86-routing-decision-models-1/raw/measurements.jsonl.gz) |

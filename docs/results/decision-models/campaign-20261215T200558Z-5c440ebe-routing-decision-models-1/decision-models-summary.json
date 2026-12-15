@@ -1,0 +1,184 @@
+[
+  {
+    "abstentions": 0,
+    "accepted_accuracy": 1,
+    "accepted_labelled_tasks": 2,
+    "accepted_share": 1.0,
+    "benchmark": "original-routing-smoke",
+    "confusion": [
+      {
+        "count": 1,
+        "expected": "coding",
+        "predicted": "coding"
+      },
+      {
+        "count": 1,
+        "expected": "math",
+        "predicted": "math"
+      }
+    ],
+    "decision_accuracy": 1.0,
+    "fallback_answers_passed": 0,
+    "fallback_tasks": 0,
+    "first_request_status": {
+      "ok": 2
+    },
+    "job_id": "routing-decision-models-1-b50f21851b07",
+    "labelled_tasks": 2,
+    "macro_f1": 1.0,
+    "mean_multiclass_brier": 9.009318531269886e-06,
+    "measured_requests": 6,
+    "per_class": [
+      {
+        "f1": 1.0,
+        "label": "coding",
+        "recall": 1.0,
+        "tasks": 1
+      },
+      {
+        "f1": 1.0,
+        "label": "math",
+        "recall": 1.0,
+        "tasks": 1
+      }
+    ],
+    "probability_tasks": 2,
+    "reliability_bins": [
+      {
+        "accuracy": null,
+        "lower": 0.0,
+        "mean_confidence": null,
+        "tasks": 0,
+        "upper": 0.1
+      },
+      {
+        "accuracy": null,
+        "lower": 0.1,
+        "mean_confidence": null,
+        "tasks": 0,
+        "upper": 0.2
+      },
+      {
+        "accuracy": null,
+        "lower": 0.2,
+        "mean_confidence": null,
+        "tasks": 0,
+        "upper": 0.3
+      },
+      {
+        "accuracy": null,
+        "lower": 0.3,
+        "mean_confidence": null,
+        "tasks": 0,
+        "upper": 0.4
+      },
+      {
+        "accuracy": null,
+        "lower": 0.4,
+        "mean_confidence": null,
+        "tasks": 0,
+        "upper": 0.5
+      },
+      {
+        "accuracy": null,
+        "lower": 0.5,
+        "mean_confidence": null,
+        "tasks": 0,
+        "upper": 0.6
+      },
+      {
+        "accuracy": null,
+        "lower": 0.6,
+        "mean_confidence": null,
+        "tasks": 0,
+        "upper": 0.7
+      },
+      {
+        "accuracy": null,
+        "lower": 0.7,
+        "mean_confidence": null,
+        "tasks": 0,
+        "upper": 0.8
+      },
+      {
+        "accuracy": null,
+        "lower": 0.8,
+        "mean_confidence": null,
+        "tasks": 0,
+        "upper": 0.9
+      },
+      {
+        "accuracy": 1,
+        "lower": 0.9,
+        "mean_confidence": 0.9977835164941531,
+        "tasks": 2,
+        "upper": 1.0
+      }
+    ],
+    "request_status": {
+      "ok": 6
+    },
+    "tasks_without_choice": 0,
+    "threshold_sensitivity": [
+      {
+        "accepted_tasks": 2,
+        "accuracy": 1,
+        "share_of_probability_tasks": 1.0,
+        "threshold": 0
+      },
+      {
+        "accepted_tasks": 2,
+        "accuracy": 1,
+        "share_of_probability_tasks": 1.0,
+        "threshold": 0.5
+      },
+      {
+        "accepted_tasks": 2,
+        "accuracy": 1,
+        "share_of_probability_tasks": 1.0,
+        "threshold": 0.7
+      },
+      {
+        "accepted_tasks": 2,
+        "accuracy": 1,
+        "share_of_probability_tasks": 1.0,
+        "threshold": 0.9
+      },
+      {
+        "accepted_tasks": 2,
+        "accuracy": 1,
+        "share_of_probability_tasks": 1.0,
+        "threshold": 0.95
+      },
+      {
+        "accepted_tasks": 0,
+        "accuracy": null,
+        "share_of_probability_tasks": 0.0,
+        "threshold": 1
+      }
+    ],
+    "timing_all_measured_repetitions": {
+      "elapsed_s": {
+        "p50": 0.1116230000188807,
+        "p95": 0.13226274997578003,
+        "requests": 6
+      },
+      "estimated_end_to_end_s": {
+        "p50": null,
+        "p95": null,
+        "requests": 0
+      },
+      "generation_s": {
+        "p50": null,
+        "p95": null,
+        "requests": 0
+      },
+      "router_s": {
+        "p50": 0.11157839998486452,
+        "p95": 0.13220054999692366,
+        "requests": 6
+      }
+    },
+    "unique_tasks": 2
+  }
+]
