@@ -1355,8 +1355,8 @@ The campaigns, one bundle per report:
 | `granite3.2-vision-2b` (visual analysis) | 289.4 | 143.9 | 283.6 | 303.9 |
 | `gemma4-31b` (visual analysis) | 32.9 | 6.2 | 31.6 | 32.9 |
 | `nemotron3-33b` (visual analysis) | 223.0 | – | 15.7 | 100.0 |
-Ollama gives no rate for Muse Glimmer 30B: it counts 276 to 376 completion tokens per summary but does not return the reasoning among them, so the rate would be meaningless.
 
+Ollama gives no rate for Muse Glimmer 30B: it counts 276 to 376 completion tokens per summary but does not return the reasoning among them, so the rate would be meaningless.
 
 - **Gemma 4 31B does not fit on the card with ik_llama.cpp's defaults.** That server allocates the cache of the model's sliding-window layers for the whole context; its `--swa-compress` option, off by default, sizes them to the window, as llama.cpp does. The logs show a cache of 7,040 MiB at 8,192 tokens and 14,080 MiB at 16,384, against 1,840 and 2,480 MiB on llama.cpp. With the weights and compute buffers that makes 25,369 MiB for categorization, 32,409 for summarization and 26,900 for visual analysis (projector included), more than the card's 24,463 MiB, although the log reports all 61 layers on the GPU. The rest must have been in system memory: the server process held up to 3.9, 11.8 and 6.8 GiB of RAM, against at most 2.1 GiB for the other models on this server. That is the likely reason for the slow decoding. `--swa-compress` was not tried.
 - **Nemotron is fast on llama.cpp and about half as fast on ik_llama.cpp.** llama.cpp decodes both models at 201 to 229 tokens per second in every job and ik_llama.cpp at 109 to 123. Why ik_llama.cpp is slower is not established. The LM Studio rates of 1.5 to 1.7 in categorization and summarization were already marked as unrepresentative.
