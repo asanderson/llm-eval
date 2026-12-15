@@ -8,9 +8,9 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 
 <!-- overview-status:start -->
 
-**Latest published results (2026-12-10 UTC).** The archive contains 752 jobs across 9 experiments in 359 reports. [Latest report](docs/results/summarization/campaign-20261210T235810Z-dd2a93c4-summarization-summarization-1/README.md)
+**Latest published results (2026-12-11 UTC).** The archive contains 778 jobs across 9 experiments in 365 reports. [Latest report](docs/results/hardware-fit/campaign-20261211T195837Z-ebff8304-fit-hardware-fit-1/README.md)
 
-**Raider coverage** · [Native Windows (658 jobs)](#runs-raider-windows) · [WSL2 (93 jobs)](#runs-raider-wsl) · [Native Ubuntu (1 synthetic fixture)](#runs-raider-ubuntu)
+**Raider coverage** · [Native Windows (684 jobs)](#runs-raider-windows) · [WSL2 (93 jobs)](#runs-raider-wsl) · [Native Ubuntu (1 synthetic fixture)](#runs-raider-ubuntu)
 
 <!-- overview-status:end -->
 
@@ -47,7 +47,7 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 | [Code generation](experiments/code-generation/README.md) | Does the program pass its hidden tests, and at what size tier? | Tests passed in an isolated container, static checks, tier placement | No published jobs |
 | [Decision models](experiments/decision-models/README.md) | Does routing improve the final answer? | Decision accuracy, then downstream quality in live runs | [1 fixture, 40 runs](docs/results/index/experiment/decision-models.md) |
 | [Embedding models](experiments/embedding-models/README.md) | Does the model retrieve the right passage, and how fast? | nDCG@10, recall and MRR on judged queries | [93 runs](docs/results/index/experiment/embedding-models.md) |
-| [Hardware fit](experiments/hardware-fit/README.md) | How much context fits with usable GPU headroom? | Placement, observed tokens and correct answers | [2 projections, 17 runs](docs/results/index/experiment/hardware-fit.md) |
+| [Hardware fit](experiments/hardware-fit/README.md) | How much context fits with usable GPU headroom? | Placement, observed tokens and correct answers | [3 projections, 42 runs](docs/results/index/experiment/hardware-fit.md) |
 | [Legal models](experiments/legal-models/README.md) | Does the memo reach a supported disposition? | Retrieval and human-reviewed matter outcomes | [2 fixtures, 44 measured runs, 22 rescores](docs/results/index/experiment/legal-models.md) |
 | [Model offloading](experiments/model-offloading/README.md) | Which memory split preserves answer quality? | Task checks or pinned benchmark score | [181 runs](docs/results/index/experiment/model-offloading.md) |
 | [Summarization](experiments/summarization/README.md) | Does the summary retain the important facts? | Fact and citation proxies, human factuality review | [91 runs](docs/results/index/experiment/summarization.md) |
@@ -72,6 +72,7 @@ Jump to [raider-windows](#runs-raider-windows) · [raider-wsl](#runs-raider-wsl)
 
 | Experiment and hardware | Evidence available | Read the runs |
 |---|---|---|
+| [hardware-fit · raider-windows](#runs-raider-windows-hardware-fit) | 31 model runs, 1 projection (4 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/hardware-fit.md) |
 | [summarization · raider-windows](#runs-raider-windows-summarization) | 91 jobs (38 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/summarization.md) |
 | [categorization · raider-windows](#runs-raider-windows-categorization) | 206 jobs (72 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/categorization.md) |
 | [visual-analysis · raider-windows](#runs-raider-windows-visual-analysis) | 48 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/visual-analysis.md) |
@@ -79,7 +80,6 @@ Jump to [raider-windows](#runs-raider-windows) · [raider-wsl](#runs-raider-wsl)
 | [embedding-models · raider-windows](#runs-raider-windows-embedding-models) | 93 jobs (1 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/embedding-models.md) |
 | [decision-models · raider-windows](#runs-raider-windows-decision-models) | 18 model runs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/decision-models.md) |
 | [model-offloading · raider-windows](#runs-raider-windows-model-offloading) | 127 model runs (7 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/model-offloading.md) |
-| [hardware-fit · raider-windows](#runs-raider-windows-hardware-fit) | 6 model runs (3 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-windows/hardware-fit.md) |
 | [transcription · raider-windows](#runs-raider-windows-transcription) | 5 jobs | [Evidence and reproduction](docs/results/index/recommended/raider-windows/transcription.md) |
 | [hardware-fit · raider-wsl](#runs-raider-wsl-hardware-fit) | 11 model runs, 2 projections (1 failed) | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/hardware-fit.md) |
 | [decision-models · raider-wsl](#runs-raider-wsl-decision-models) | 22 model runs | [Evidence and reproduction](docs/results/index/recommended/raider-wsl/decision-models.md) |
@@ -95,7 +95,7 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 #### raider-windows
 
-658 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
+684 published jobs · windows-11-native · NVIDIA GeForce RTX 5090 Laptop GPU (24 GiB)
 
 <a id="runs-raider-windows-categorization"></a>
 
@@ -457,16 +457,42 @@ Native Ubuntu on the Raider has fixture coverage only. A measured result there i
 
 ##### hardware-fit
 
-<details><summary>Show all 6 published jobs</summary>
+<details><summary>Show all 32 published jobs</summary>
 
 | Model | Harness | Mode | Status | Workload | Completed | Checks passed | First text (median s) | Input / configured context (tokens) | Placement evidence | Publication / job |
 |---|---|---|---|---|---|---|---|---|---|---|
+| gpt-oss-20b-mxfp4 | ik_llama.cpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 21/27 | 0.418 | 79–103 / 8192 | 25 of 25 layers reported on GPU, 587 MiB of weights in host memory | [2026-12-11T18:56:56.384441+00:00 · fit-hardware-fit-1-3345c6df97a0](docs/results/hardware-fit/campaign-20261211T185656Z-3e95e40c-fit-hardware-fit-1/README.md) |
+| gpt-oss-20b-mxfp4 | KoboldCpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 0.591 | 33–57 / 8192 | 25 of 25 layers reported on GPU, 587 MiB of weights in host memory | [2026-12-11T18:56:56.384441+00:00 · fit-hardware-fit-1-8587148155bf](docs/results/hardware-fit/campaign-20261211T185656Z-3e95e40c-fit-hardware-fit-1/README.md) |
 | gpt-oss-20b-mxfp4 | KoboldCpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 15/27 | 0.574 | 33–57 / 4096 | 25 of 25 layers reported on GPU | [2026-12-04T13:36:48.124308+00:00 · fit-hardware-fit-1-8587148155bf](docs/results/hardware-fit/campaign-20261204T133648Z-f313683c-fit-hardware-fit-1/README.md) |
+| gpt-oss-20b-mxfp4 | llama.cpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 0.619 | 79–103 / 8192 | 25 of 25 layers reported on GPU, 587 MiB of weights in host memory | [2026-12-11T18:56:56.384441+00:00 · fit-hardware-fit-1-99ca1901d6f9](docs/results/hardware-fit/campaign-20261211T185656Z-3e95e40c-fit-hardware-fit-1/README.md) |
+| gpt-oss-20b-mxfp4 | LM Studio | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 21/27 | 0.617 | 79–103 / 8192 | fit inferred from device memory, layer count unknown | [2026-12-11T18:56:56.384441+00:00 · fit-hardware-fit-1-ac8e9fc2194f](docs/results/hardware-fit/campaign-20261211T185656Z-3e95e40c-fit-hardware-fit-1/README.md) |
 | gpt-oss-20b-mxfp4 | LM Studio | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 0.505 | 79–103 / 4096 | fit inferred from device memory, layer count unknown | [2026-12-04T13:36:48.124308+00:00 · fit-hardware-fit-1-ac8e9fc2194f](docs/results/hardware-fit/campaign-20261204T133648Z-f313683c-fit-hardware-fit-1/README.md) |
+| gpt-oss-20b-mxfp4 | Ollama | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 0.571 | 79–103 / 8192 | 25 of 25 layers reported on GPU, 587 MiB of weights in host memory | [2026-12-11T18:56:56.384441+00:00 · fit-hardware-fit-1-6606b76c7d4d](docs/results/hardware-fit/campaign-20261211T185656Z-3e95e40c-fit-hardware-fit-1/README.md) |
 | gpt-oss-20b-mxfp4 | Ollama | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 0.419 | 79–103 / 4096 | 25 of 25 layers reported on GPU | [2026-12-04T13:36:48.124308+00:00 · fit-hardware-fit-1-6606b76c7d4d](docs/results/hardware-fit/campaign-20261204T133648Z-f313683c-fit-hardware-fit-1/README.md) |
+| inkling2-mini-26b-iq4_nl | ik_llama.cpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 27/27 | 0.999 | 27–56 / 8192 | 49 of 49 layers reported on GPU, 469 MiB of weights in host memory | [2026-12-11T19:09:57.654314+00:00 · fit-hardware-fit-1-716576a70867](docs/results/hardware-fit/campaign-20261211T190957Z-b99316fe-fit-hardware-fit-1/README.md) |
+| inkling2-mini-26b-iq4_nl | KoboldCpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 27/27 | 1.16 | 15–44 / 8192 | 49 of 49 layers reported on GPU, 469 MiB of weights in host memory | [2026-12-11T19:09:57.654314+00:00 · fit-hardware-fit-1-96e12a92e072](docs/results/hardware-fit/campaign-20261211T190957Z-b99316fe-fit-hardware-fit-1/README.md) |
+| inkling2-mini-26b-iq4_nl | llama.cpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 27/27 | 0.871 | 27–56 / 8192 | 49 of 49 layers reported on GPU, 469 MiB of weights in host memory | [2026-12-11T19:09:57.654314+00:00 · fit-hardware-fit-1-6f817fbf363d](docs/results/hardware-fit/campaign-20261211T190957Z-b99316fe-fit-hardware-fit-1/README.md) |
+| inkling2-mini-26b-iq4_nl | LM Studio | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 27/27 | 0.878 | 27–56 / 8192 | fit inferred from device memory, layer count unknown | [2026-12-11T19:09:57.654314+00:00 · fit-hardware-fit-1-8fc3a6dd20fd](docs/results/hardware-fit/campaign-20261211T190957Z-b99316fe-fit-hardware-fit-1/README.md) |
+| inkling2-mini-26b-iq4_nl | Ollama | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 27/27 | 0.887 | 27–56 / 8192 | 49 of 49 layers reported on GPU, 469 MiB of weights in host memory | [2026-12-11T19:09:57.654314+00:00 · fit-hardware-fit-1-1ea08520e48a](docs/results/hardware-fit/campaign-20261211T190957Z-b99316fe-fit-hardware-fit-1/README.md) |
+| measured-models-gguf | projection | projection | succeeded | capacity estimates | no model call | unscored | not recorded | not recorded / not recorded | capacity estimate | [2026-12-11T11:22:33.585351+00:00 · fit-hardware-fit-1-9414c2b2e983](docs/results/hardware-fit/campaign-20261211T112233Z-8d2b5700-fit-hardware-fit-1/README.md) |
+| medgemma2-e4b-q8_0 | ik_llama.cpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 2.49 | 30–53 / 8192 | 43 of 43 layers reported on GPU, 3536 MiB of weights in host memory | [2026-12-11T19:58:37.352236+00:00 · fit-hardware-fit-1-5e9285060553](docs/results/hardware-fit/campaign-20261211T195837Z-ebff8304-fit-hardware-fit-1/README.md) |
+| medgemma2-e4b-q8_0 | KoboldCpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 6/27 | 0.594 | 23–46 / 8192 | 43 of 43 layers reported on GPU, 3536 MiB of weights in host memory | [2026-12-11T19:58:37.352236+00:00 · fit-hardware-fit-1-c80026de3b59](docs/results/hardware-fit/campaign-20261211T195837Z-ebff8304-fit-hardware-fit-1/README.md) |
 | medgemma2-e4b-q8_0 | KoboldCpp | measured | failed | 9 tasks × 3 measured attempts | 27/27 | 6/27 | 0.582 | 23–46 / 4096 | 43 of 43 layers reported on GPU | [2026-12-04T13:45:49.012279+00:00 · fit-hardware-fit-1-c80026de3b59](docs/results/hardware-fit/campaign-20261204T134548Z-10e4ab89-fit-hardware-fit-1/README.md) |
+| medgemma2-e4b-q8_0 | llama.cpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 1.82 | 30–53 / 8192 | 43 of 43 layers reported on GPU, 3536 MiB of weights in host memory | [2026-12-11T19:58:37.352236+00:00 · fit-hardware-fit-1-5d5dadb89041](docs/results/hardware-fit/campaign-20261211T195837Z-ebff8304-fit-hardware-fit-1/README.md) |
+| medgemma2-e4b-q8_0 | LM Studio | measured | failed | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 1.83 | 30–53 / 8192 | layer placement unknown | [2026-12-11T19:58:37.352236+00:00 · fit-hardware-fit-1-02af95d1512b](docs/results/hardware-fit/campaign-20261211T195837Z-ebff8304-fit-hardware-fit-1/README.md) |
 | medgemma2-e4b-q8_0 | LM Studio | measured | failed | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 1.94 | 30–53 / 4096 | layer placement unknown | [2026-12-04T13:45:49.012279+00:00 · fit-hardware-fit-1-02af95d1512b](docs/results/hardware-fit/campaign-20261204T134548Z-10e4ab89-fit-hardware-fit-1/README.md) |
+| medgemma2-e4b-q8_0 | Ollama | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 1.84 | 30–53 / 8192 | 43 of 43 layers reported on GPU, 3536 MiB of weights in host memory | [2026-12-11T19:58:37.352236+00:00 · fit-hardware-fit-1-aa2ebcbf6f59](docs/results/hardware-fit/campaign-20261211T195837Z-ebff8304-fit-hardware-fit-1/README.md) |
 | medgemma2-e4b-q8_0 | Ollama | measured | failed | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 1.84 | 30–53 / 4096 | 43 of 43 layers reported on GPU | [2026-12-04T13:45:49.012279+00:00 · fit-hardware-fit-1-aa2ebcbf6f59](docs/results/hardware-fit/campaign-20261204T134548Z-10e4ab89-fit-hardware-fit-1/README.md) |
+| muse-glimmer-30b-kquant-17gb-q4_k_m | ik_llama.cpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 0/27 | 0.0629 | 68–91 / 8192 | 53 of 53 layers reported on GPU, 721 MiB of weights in host memory | [2026-12-11T19:24:02.298792+00:00 · fit-hardware-fit-1-456e94b8a39d](docs/results/hardware-fit/campaign-20261211T192402Z-1fa673a5-fit-hardware-fit-1/README.md) |
+| muse-glimmer-30b-kquant-17gb-q4_k_m | KoboldCpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 18/27 | 0.605 | 22–45 / 8192 | 53 of 53 layers reported on GPU, 721 MiB of weights in host memory | [2026-12-11T19:24:02.298792+00:00 · fit-hardware-fit-1-763411199d80](docs/results/hardware-fit/campaign-20261211T192402Z-1fa673a5-fit-hardware-fit-1/README.md) |
+| muse-glimmer-30b-kquant-17gb-q4_k_m | llama.cpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 3.2 | 68–91 / 8192 | 53 of 53 layers reported on GPU, 721 MiB of weights in host memory | [2026-12-11T19:24:02.298792+00:00 · fit-hardware-fit-1-d9b4969e3654](docs/results/hardware-fit/campaign-20261211T192402Z-1fa673a5-fit-hardware-fit-1/README.md) |
+| muse-glimmer-30b-kquant-17gb-q4_k_m | LM Studio | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 3.36 | 68–91 / 8192 | fit inferred from device memory, layer count unknown | [2026-12-11T19:24:02.298792+00:00 · fit-hardware-fit-1-0f8a18bcb1c4](docs/results/hardware-fit/campaign-20261211T192402Z-1fa673a5-fit-hardware-fit-1/README.md) |
+| muse-glimmer-30b-kquant-17gb-q4_k_m | Ollama | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 3.21 | 68–91 / 8192 | 53 of 53 layers reported on GPU, 721 MiB of weights in host memory | [2026-12-11T19:24:02.298792+00:00 · fit-hardware-fit-1-60a5c0d1d881](docs/results/hardware-fit/campaign-20261211T192402Z-1fa673a5-fit-hardware-fit-1/README.md) |
+| qwen38-27b-ud-q4_k_xl | ik_llama.cpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 1.84 | 66–88 / 8192 | 66 of 66 layers reported on GPU, 682 MiB of weights in host memory | [2026-12-11T19:44:30.516245+00:00 · fit-hardware-fit-1-d723ddb0e9ec](docs/results/hardware-fit/campaign-20261211T194430Z-f0437e90-fit-hardware-fit-1/README.md) |
+| qwen38-27b-ud-q4_k_xl | KoboldCpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 2.51 | 23–45 / 8192 | 66 of 66 layers reported on GPU, 682 MiB of weights in host memory | [2026-12-11T19:44:30.516245+00:00 · fit-hardware-fit-1-a3b585952397](docs/results/hardware-fit/campaign-20261211T194430Z-f0437e90-fit-hardware-fit-1/README.md) |
+| qwen38-27b-ud-q4_k_xl | llama.cpp | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 1.73 | 66–88 / 8192 | 66 of 66 layers reported on GPU, 682 MiB of weights in host memory | [2026-12-11T19:44:30.516245+00:00 · fit-hardware-fit-1-74d6a5a35395](docs/results/hardware-fit/campaign-20261211T194430Z-f0437e90-fit-hardware-fit-1/README.md) |
+| qwen38-27b-ud-q4_k_xl | LM Studio | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 0.758 | 66–88 / 8192 | fit inferred from device memory, layer count unknown | [2026-12-11T19:44:30.516245+00:00 · fit-hardware-fit-1-cb4ffca406cb](docs/results/hardware-fit/campaign-20261211T194430Z-f0437e90-fit-hardware-fit-1/README.md) |
+| qwen38-27b-ud-q4_k_xl | Ollama | measured | succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 1.74 | 66–88 / 8192 | 66 of 66 layers reported on GPU, 682 MiB of weights in host memory | [2026-12-11T19:44:30.516245+00:00 · fit-hardware-fit-1-77c7656be603](docs/results/hardware-fit/campaign-20261211T194430Z-f0437e90-fit-hardware-fit-1/README.md) |
 
 </details>
 
