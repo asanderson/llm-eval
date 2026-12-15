@@ -1,0 +1,13 @@
+# Harness: llama.cpp
+
+[Results index](../README.md) · [Executive summary](../../README.md)
+
+5 published result(s). Generated from the published bundles by `llm-eval index-results`; do not edit by hand. Ranges are the lowest and highest category medians of a job. Quality and decision counts are passes over applicable checks.
+
+| Date | Experiment | Hardware | Harness | Model | Case | Output cap | Status | Requests | Errors | Median wall s | Output tok/s | Quality | Decisions | Report |
+|---|---|---|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|
+| [2026-12-11](../date/2026-12-11.md) | [hardware-fit](../experiment/hardware-fit.md) | [raider-windows](../hardware/raider-windows.md) | [llama.cpp](../harness/llama.cpp.md) | [medgemma2-e4b-q8_0](../model/medgemma2-e4b-q8_0.md) | medgemma2-e4b-q8_0-llama.cpp | 2048 | succeeded | 27 | 0 | 1.69–2.05 | 112 | 18/27 | – | [report](../../hardware-fit/campaign-20261211T195837Z-ebff8304-fit-hardware-fit-1/README.md) |
+| [2026-12-11](../date/2026-12-11.md) | [hardware-fit](../experiment/hardware-fit.md) | [raider-windows](../hardware/raider-windows.md) | [llama.cpp](../harness/llama.cpp.md) | [qwen38-27b-ud-q4_k_xl](../model/qwen38-27b-ud-q4_k_xl.md) | qwen38-27b-ud-q4_k_xl-llama.cpp | 2048 | succeeded | 27 | 0 | 1.35–1.89 | 34.8–35.4 | 24/27 | – | [report](../../hardware-fit/campaign-20261211T194430Z-f0437e90-fit-hardware-fit-1/README.md) |
+| [2026-12-11](../date/2026-12-11.md) | [hardware-fit](../experiment/hardware-fit.md) | [raider-windows](../hardware/raider-windows.md) | [llama.cpp](../harness/llama.cpp.md) | [muse-glimmer-30b-kquant-17gb-q4_k_m](../model/muse-glimmer-30b-kquant-17gb-q4_k_m.md) | muse-glimmer-30b-kquant-17gb-q4_k_m-llama.cpp | 2048 | succeeded | 27 | 0 | 2.42–5.04 | 38–38.2 | 24/27 | – | [report](../../hardware-fit/campaign-20261211T192402Z-1fa673a5-fit-hardware-fit-1/README.md) |
+| [2026-12-11](../date/2026-12-11.md) | [hardware-fit](../experiment/hardware-fit.md) | [raider-windows](../hardware/raider-windows.md) | [llama.cpp](../harness/llama.cpp.md) | [inkling2-mini-26b-iq4_nl](../model/inkling2-mini-26b-iq4_nl.md) | inkling2-mini-26b-iq4_nl-llama.cpp | 2048 | succeeded | 27 | 0 | 0.728–1.38 | 93.3–97.8 | 27/27 | – | [report](../../hardware-fit/campaign-20261211T190957Z-b99316fe-fit-hardware-fit-1/README.md) |
+| [2026-12-11](../date/2026-12-11.md) | [hardware-fit](../experiment/hardware-fit.md) | [raider-windows](../hardware/raider-windows.md) | [llama.cpp](../harness/llama.cpp.md) | [gpt-oss-20b-mxfp4](../model/gpt-oss-20b-mxfp4.md) | gpt-oss-20b-mxfp4-llama.cpp | 2048 | succeeded | 27 | 0 | 0.368–1.08 | 181–189 | 24/27 | – | [report](../../hardware-fit/campaign-20261211T185656Z-3e95e40c-fit-hardware-fit-1/README.md) |

@@ -1,0 +1,1001 @@
+{
+  "experiment": {
+    "experiment_run_id": "fit-hardware-fit-1",
+    "experiment_id": "hardware-fit",
+    "version": 1,
+    "mode": "measured",
+    "job_ids": [
+      "fit-hardware-fit-1-77c7656be603",
+      "fit-hardware-fit-1-a3b585952397",
+      "fit-hardware-fit-1-74d6a5a35395",
+      "fit-hardware-fit-1-d723ddb0e9ec",
+      "fit-hardware-fit-1-cb4ffca406cb"
+    ],
+    "campaign_id": "fit8k-qwen38-27b-ud-q4kxl",
+    "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "fit-hardware-fit-1-77c7656be603",
+      "experiment_run_id": "fit-hardware-fit-1",
+      "experiment_id": "hardware-fit",
+      "experiment_version": 1,
+      "mode": "measured",
+      "case_id": "qwen38-27b-ud-q4_k_xl-ollama",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "ollama",
+          "model": "qwen38-27b-ud-q4_k_xl"
+        },
+        "config": {
+          "schema_version": 1,
+          "model_id": "qwen38-27b",
+          "os_id": "windows-11-native",
+          "lane": "control",
+          "context_tokens": 8192,
+          "max_output_tokens": 2048,
+          "repeats": 3,
+          "warmups": 1,
+          "temperature": 0.0,
+          "seed": 20261005,
+          "concurrency": 1,
+          "timeout_s": 900,
+          "load_timeout_s": 1800,
+          "telemetry_interval_s": 1.0,
+          "ram_budget_gib": 52,
+          "gpu_budget_gib": 22,
+          "suite": "[local path omitted]",
+          "backend_version": "0.40.21",
+          "tokenizer_revision": "unsloth/Qwen3.8-27B-GGUF@4ca720788d1e01f1bff70c033e0d0028fd02e502 (tokenizer embedded in locked GGUF)",
+          "chat_template_sha256": "12827f24b742ea4e80cdc12dbcf9622227056b9f797252a3149263d4f9aaadce",
+          "placement_notes": "Requested every layer on the GPU (launch.gpu_layers 999), context 8192, sampling greedy, 16 CPU threads. Actual placement is in the backend log and the hardware-fit verdict.",
+          "hardware_attestation": {
+            "bios": "E1824IMS.318",
+            "os_build": "10.0.26300.10248",
+            "nvidia_driver": "610.74",
+            "ac_connected": true,
+            "ram_configured_mhz": [
+              6400,
+              6400
+            ],
+            "msi_power_fan_profile": "not observed in this run (Best Performance was user-reported on 2026-11-08)",
+            "mux_hybrid_setting": "not observed in this run (MSHybrid was observed on 2026-11-08)",
+            "gpu_tgp_power_limit": "nvidia-smi power.limit N/A; default 95 W, max 175 W",
+            "model_ssd_filesystem": "Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS, NTFS C:, 447 GiB free when this config was written",
+            "model_path": "[local path omitted]",
+            "other_workloads": "Hardware-fit run of 2026-12-11 (context 8192, sampling greedy, platforms ollama, koboldcpp, llama.cpp, ik_llama.cpp, lmstudio), LM Studio served by a headless daemon the harness starts. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), Brave browser, ProtonVPN client, Claude desktop app. No virtual machine and no LM Studio desktop app running.",
+            "process_environment": "fit.py run started llm-eval run with the CUDA Toolkit 13.3 bin\\x64 and bin directories first on PATH and CUDA_PATH and CUDA_PATH_V13_3 set to the toolkit (fit.py run_env), as in a session started after the toolkit install; the workers and the servers they start inherit that environment."
+          },
+          "save_outputs": false,
+          "cache_condition": "warm_process_repeated_prompt; prefix-cache policy must be recorded",
+          "speculative_decoding": "disabled",
+          "reasoning_mode": "model default; OpenAI-protocol harnesses may return reasoning inline in content",
+          "platform": "ollama",
+          "protocol": "ollama",
+          "served_model": "llm-eval-qwen38-27b-ud-q4kxl:matrix",
+          "request_usage": true,
+          "request_options": {
+            "keep_alive": "30m"
+          },
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "launch": {
+            "model_file": "Qwen3.8-27B-UD-Q4_K_XL.gguf",
+            "threads": 16,
+            "gpu_layers": 999
+          },
+          "sampling": "greedy"
+        },
+        "server_mode": "managed",
+        "categories": [
+          "reasoning",
+          "coding",
+          "math"
+        ],
+        "fit": {
+          "min_gpu_weight_fraction": 0.8,
+          "require_layer_evidence": false
+        },
+        "prediction": {
+          "data": "[local path omitted]",
+          "candidate_id": "qwen38-27b-ud-q4_k_xl",
+          "policy": {
+            "gpu_baseline_gib": 2.06
+          }
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "8b9877150cdd272eb37bb91cad4b00ad9623613e99dbd41334635ef4325090c4",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "26892545cadcda503b23da4ec13e63820ea43f8c605b9a9e2e248d6049800bd2"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "543e986551bcec15e549069fba9bb1a89148e25abe976ccbfa9678578e7f8f3d"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "de65fbdf4f2668fb1035359b75280620242e7e70337e3b8a5cfb2ef86748f1e5"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "fit-hardware-fit-1-a3b585952397",
+      "experiment_run_id": "fit-hardware-fit-1",
+      "experiment_id": "hardware-fit",
+      "experiment_version": 1,
+      "mode": "measured",
+      "case_id": "qwen38-27b-ud-q4_k_xl-koboldcpp",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "koboldcpp",
+          "model": "qwen38-27b-ud-q4_k_xl"
+        },
+        "config": {
+          "schema_version": 1,
+          "model_id": "qwen38-27b",
+          "os_id": "windows-11-native",
+          "lane": "control",
+          "context_tokens": 8192,
+          "max_output_tokens": 2048,
+          "repeats": 3,
+          "warmups": 1,
+          "temperature": 0.0,
+          "seed": 20261005,
+          "concurrency": 1,
+          "timeout_s": 900,
+          "load_timeout_s": 1800,
+          "telemetry_interval_s": 1.0,
+          "ram_budget_gib": 52,
+          "gpu_budget_gib": 22,
+          "suite": "[local path omitted]",
+          "backend_version": "1.126.1",
+          "tokenizer_revision": "unsloth/Qwen3.8-27B-GGUF@4ca720788d1e01f1bff70c033e0d0028fd02e502 (tokenizer embedded in locked GGUF)",
+          "chat_template_sha256": "12827f24b742ea4e80cdc12dbcf9622227056b9f797252a3149263d4f9aaadce",
+          "placement_notes": "Requested every layer on the GPU (launch.gpu_layers 999), context 8192, sampling greedy, 16 CPU threads. Actual placement is in the backend log and the hardware-fit verdict. KoboldCpp ran without --jinja and formatted chat requests with the built-in adapter its AutoGuess heuristic picked, which the \"Chat completion heuristic:\" line of the backend log names, not with the GGUF template; no KoboldCpp 1.126.1 run of this file had recorded that adapter when this config was written, so chat_template_sha256 is the sha256 of the GGUF template.",
+          "hardware_attestation": {
+            "bios": "E1824IMS.318",
+            "os_build": "10.0.26300.10248",
+            "nvidia_driver": "610.74",
+            "ac_connected": true,
+            "ram_configured_mhz": [
+              6400,
+              6400
+            ],
+            "msi_power_fan_profile": "not observed in this run (Best Performance was user-reported on 2026-11-08)",
+            "mux_hybrid_setting": "not observed in this run (MSHybrid was observed on 2026-11-08)",
+            "gpu_tgp_power_limit": "nvidia-smi power.limit N/A; default 95 W, max 175 W",
+            "model_ssd_filesystem": "Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS, NTFS C:, 447 GiB free when this config was written",
+            "model_path": "[local path omitted]",
+            "other_workloads": "Hardware-fit run of 2026-12-11 (context 8192, sampling greedy, platforms ollama, koboldcpp, llama.cpp, ik_llama.cpp, lmstudio), LM Studio served by a headless daemon the harness starts. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), Brave browser, ProtonVPN client, Claude desktop app. No virtual machine and no LM Studio desktop app running.",
+            "process_environment": "fit.py run started llm-eval run with the CUDA Toolkit 13.3 bin\\x64 and bin directories first on PATH and CUDA_PATH and CUDA_PATH_V13_3 set to the toolkit (fit.py run_env), as in a session started after the toolkit install; the workers and the servers they start inherit that environment."
+          },
+          "save_outputs": false,
+          "cache_condition": "warm_process_repeated_prompt; prefix-cache policy must be recorded",
+          "speculative_decoding": "disabled",
+          "reasoning_mode": "model default; OpenAI-protocol harnesses may return reasoning inline in content",
+          "platform": "koboldcpp",
+          "protocol": "openai",
+          "served_model": "koboldcpp",
+          "request_usage": true,
+          "request_options": {},
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "launch": {
+            "model_file": "Qwen3.8-27B-UD-Q4_K_XL.gguf",
+            "threads": 16,
+            "gpu_layers": 999
+          },
+          "sampling": "greedy"
+        },
+        "server_mode": "managed",
+        "categories": [
+          "reasoning",
+          "coding",
+          "math"
+        ],
+        "fit": {
+          "min_gpu_weight_fraction": 0.8,
+          "require_layer_evidence": false
+        },
+        "prediction": {
+          "data": "[local path omitted]",
+          "candidate_id": "qwen38-27b-ud-q4_k_xl",
+          "policy": {
+            "gpu_baseline_gib": 2.06
+          }
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "b1fabd817137a6b800d628cdc8807dddc6415a1c58a58dd22b8719caeb881b99",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "26892545cadcda503b23da4ec13e63820ea43f8c605b9a9e2e248d6049800bd2"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "543e986551bcec15e549069fba9bb1a89148e25abe976ccbfa9678578e7f8f3d"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "de65fbdf4f2668fb1035359b75280620242e7e70337e3b8a5cfb2ef86748f1e5"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "fit-hardware-fit-1-74d6a5a35395",
+      "experiment_run_id": "fit-hardware-fit-1",
+      "experiment_id": "hardware-fit",
+      "experiment_version": 1,
+      "mode": "measured",
+      "case_id": "qwen38-27b-ud-q4_k_xl-llama.cpp",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "llama.cpp",
+          "model": "qwen38-27b-ud-q4_k_xl"
+        },
+        "config": {
+          "schema_version": 1,
+          "model_id": "qwen38-27b",
+          "os_id": "windows-11-native",
+          "lane": "control",
+          "context_tokens": 8192,
+          "max_output_tokens": 2048,
+          "repeats": 3,
+          "warmups": 1,
+          "temperature": 0.0,
+          "seed": 20261005,
+          "concurrency": 1,
+          "timeout_s": 900,
+          "load_timeout_s": 1800,
+          "telemetry_interval_s": 1.0,
+          "ram_budget_gib": 52,
+          "gpu_budget_gib": 22,
+          "suite": "[local path omitted]",
+          "backend_version": "1579b02545274244eb159d204218d8dfab37baf0",
+          "tokenizer_revision": "unsloth/Qwen3.8-27B-GGUF@4ca720788d1e01f1bff70c033e0d0028fd02e502 (tokenizer embedded in locked GGUF)",
+          "chat_template_sha256": "12827f24b742ea4e80cdc12dbcf9622227056b9f797252a3149263d4f9aaadce",
+          "placement_notes": "Requested every layer on the GPU (launch.gpu_layers 999), context 8192, sampling greedy, 16 CPU threads. llama-server is started by the harness with --jinja (the chat template of the GGUF); its CUDA 13.3 runtime DLLs come from the CUDA Toolkit bin\\x64 directory, which fit.py run puts first on PATH. Actual placement is in the backend log and the hardware-fit verdict.",
+          "hardware_attestation": {
+            "bios": "E1824IMS.318",
+            "os_build": "10.0.26300.10248",
+            "nvidia_driver": "610.74",
+            "ac_connected": true,
+            "ram_configured_mhz": [
+              6400,
+              6400
+            ],
+            "msi_power_fan_profile": "not observed in this run (Best Performance was user-reported on 2026-11-08)",
+            "mux_hybrid_setting": "not observed in this run (MSHybrid was observed on 2026-11-08)",
+            "gpu_tgp_power_limit": "nvidia-smi power.limit N/A; default 95 W, max 175 W",
+            "model_ssd_filesystem": "Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS, NTFS C:, 447 GiB free when this config was written",
+            "model_path": "[local path omitted]",
+            "other_workloads": "Hardware-fit run of 2026-12-11 (context 8192, sampling greedy, platforms ollama, koboldcpp, llama.cpp, ik_llama.cpp, lmstudio), LM Studio served by a headless daemon the harness starts. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), Brave browser, ProtonVPN client, Claude desktop app. No virtual machine and no LM Studio desktop app running.",
+            "process_environment": "fit.py run started llm-eval run with the CUDA Toolkit 13.3 bin\\x64 and bin directories first on PATH and CUDA_PATH and CUDA_PATH_V13_3 set to the toolkit (fit.py run_env), as in a session started after the toolkit install; the workers and the servers they start inherit that environment. llama-server loads the CUDA runtime from bin\\x64."
+          },
+          "save_outputs": false,
+          "cache_condition": "warm_process_repeated_prompt; prefix-cache policy must be recorded",
+          "speculative_decoding": "disabled",
+          "reasoning_mode": "model default; OpenAI-protocol harnesses may return reasoning inline in content",
+          "platform": "llama.cpp",
+          "protocol": "openai",
+          "served_model": "llm-eval-qwen38-27b-ud-q4kxl",
+          "request_usage": true,
+          "request_options": {},
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "launch": {
+            "model_file": "Qwen3.8-27B-UD-Q4_K_XL.gguf",
+            "threads": 16,
+            "gpu_layers": 999
+          },
+          "sampling": "greedy"
+        },
+        "server_mode": "managed",
+        "categories": [
+          "reasoning",
+          "coding",
+          "math"
+        ],
+        "fit": {
+          "min_gpu_weight_fraction": 0.8,
+          "require_layer_evidence": false
+        },
+        "prediction": {
+          "data": "[local path omitted]",
+          "candidate_id": "qwen38-27b-ud-q4_k_xl",
+          "policy": {
+            "gpu_baseline_gib": 2.06
+          }
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "97445bbce7db62ce4bbda46f1c63b40178b01b129e18977b809d6d1375a2ac17",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "26892545cadcda503b23da4ec13e63820ea43f8c605b9a9e2e248d6049800bd2"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "543e986551bcec15e549069fba9bb1a89148e25abe976ccbfa9678578e7f8f3d"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "de65fbdf4f2668fb1035359b75280620242e7e70337e3b8a5cfb2ef86748f1e5"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "fit-hardware-fit-1-d723ddb0e9ec",
+      "experiment_run_id": "fit-hardware-fit-1",
+      "experiment_id": "hardware-fit",
+      "experiment_version": 1,
+      "mode": "measured",
+      "case_id": "qwen38-27b-ud-q4_k_xl-ik_llama.cpp",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "ik_llama.cpp",
+          "model": "qwen38-27b-ud-q4_k_xl"
+        },
+        "config": {
+          "schema_version": 1,
+          "model_id": "qwen38-27b",
+          "os_id": "windows-11-native",
+          "lane": "control",
+          "context_tokens": 8192,
+          "max_output_tokens": 2048,
+          "repeats": 3,
+          "warmups": 1,
+          "temperature": 0.0,
+          "seed": 20261005,
+          "concurrency": 1,
+          "timeout_s": 900,
+          "load_timeout_s": 1800,
+          "telemetry_interval_s": 1.0,
+          "ram_budget_gib": 52,
+          "gpu_budget_gib": 22,
+          "suite": "[local path omitted]",
+          "backend_version": "40d4ad0bf0febae50bf9893b9ea82cbe8799402d",
+          "tokenizer_revision": "unsloth/Qwen3.8-27B-GGUF@4ca720788d1e01f1bff70c033e0d0028fd02e502 (tokenizer embedded in locked GGUF)",
+          "chat_template_sha256": "12827f24b742ea4e80cdc12dbcf9622227056b9f797252a3149263d4f9aaadce",
+          "placement_notes": "Requested every layer on the GPU (launch.gpu_layers 999), context 8192, sampling greedy, 16 CPU threads. llama-server is started by the harness with --jinja (the chat template of the GGUF); its CUDA 13.3 runtime DLLs come from the CUDA Toolkit bin\\x64 directory, which fit.py run puts first on PATH. Actual placement is in the backend log and the hardware-fit verdict.",
+          "hardware_attestation": {
+            "bios": "E1824IMS.318",
+            "os_build": "10.0.26300.10248",
+            "nvidia_driver": "610.74",
+            "ac_connected": true,
+            "ram_configured_mhz": [
+              6400,
+              6400
+            ],
+            "msi_power_fan_profile": "not observed in this run (Best Performance was user-reported on 2026-11-08)",
+            "mux_hybrid_setting": "not observed in this run (MSHybrid was observed on 2026-11-08)",
+            "gpu_tgp_power_limit": "nvidia-smi power.limit N/A; default 95 W, max 175 W",
+            "model_ssd_filesystem": "Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS, NTFS C:, 447 GiB free when this config was written",
+            "model_path": "[local path omitted]",
+            "other_workloads": "Hardware-fit run of 2026-12-11 (context 8192, sampling greedy, platforms ollama, koboldcpp, llama.cpp, ik_llama.cpp, lmstudio), LM Studio served by a headless daemon the harness starts. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), Brave browser, ProtonVPN client, Claude desktop app. No virtual machine and no LM Studio desktop app running.",
+            "process_environment": "fit.py run started llm-eval run with the CUDA Toolkit 13.3 bin\\x64 and bin directories first on PATH and CUDA_PATH and CUDA_PATH_V13_3 set to the toolkit (fit.py run_env), as in a session started after the toolkit install; the workers and the servers they start inherit that environment. llama-server loads the CUDA runtime from bin\\x64.",
+            "backend_build_note": "Built with `scripts/setup.py --non-interactive --platform ik_llama.cpp --os windows-11-native --jobs 16` at ik_llama.cpp 40d4ad0bf0febae50bf9893b9ea82cbe8799402d (catalog pin of 2026-12-11; the 0af42f7 build is kept as ../ik_llama.cpp-0af42f7), CUDA 13.3 (nvcc 13.3.73), MSVC 19.44 (VS 2022 Build Tools 17.14), Windows SDK 10.0.26100, CMake 4.4.4, CUDA architecture 120. Deviation from the plain recipe (applied as at 0af42f7, where it was needed; not re-tested without it at this pin): the environment set CUDAFLAGS, CXXFLAGS and CFLAGS to `-DWIN32_LEAN_AND_MEAN`. Without it the build fails in ggml/src/ggml-cuda/indexer_topk.cu: ggml-cuda/common.cuh line 49 defines `CC_PASCAL` as 600, and windows.h (pulled in through the CUDA and MSVC headers) then includes oaidl.h, whose `tagCALLCONV` enum has a member `CC_PASCAL` (\"expected an identifier\"). WIN32_LEAN_AND_MEAN keeps the OLE headers out of windows.h. No source file was changed. The clone also needed git core.longpaths (examples/server/webui_llamacpp paths exceed MAX_PATH)."
+          },
+          "save_outputs": false,
+          "cache_condition": "warm_process_repeated_prompt; prefix-cache policy must be recorded",
+          "speculative_decoding": "disabled",
+          "reasoning_mode": "model default; OpenAI-protocol harnesses may return reasoning inline in content",
+          "platform": "ik_llama.cpp",
+          "protocol": "openai",
+          "served_model": "llm-eval-qwen38-27b-ud-q4kxl",
+          "request_usage": true,
+          "request_options": {},
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "launch": {
+            "model_file": "Qwen3.8-27B-UD-Q4_K_XL.gguf",
+            "threads": 16,
+            "gpu_layers": 999
+          },
+          "sampling": "greedy"
+        },
+        "server_mode": "managed",
+        "categories": [
+          "reasoning",
+          "coding",
+          "math"
+        ],
+        "fit": {
+          "min_gpu_weight_fraction": 0.8,
+          "require_layer_evidence": false
+        },
+        "prediction": {
+          "data": "[local path omitted]",
+          "candidate_id": "qwen38-27b-ud-q4_k_xl",
+          "policy": {
+            "gpu_baseline_gib": 2.06
+          }
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "566cdf667725b69902746fe9c3a3c2b658d3f1f08c2015fffa9dc731a801b46a",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "26892545cadcda503b23da4ec13e63820ea43f8c605b9a9e2e248d6049800bd2"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "543e986551bcec15e549069fba9bb1a89148e25abe976ccbfa9678578e7f8f3d"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "de65fbdf4f2668fb1035359b75280620242e7e70337e3b8a5cfb2ef86748f1e5"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "fit-hardware-fit-1-cb4ffca406cb",
+      "experiment_run_id": "fit-hardware-fit-1",
+      "experiment_id": "hardware-fit",
+      "experiment_version": 1,
+      "mode": "measured",
+      "case_id": "qwen38-27b-ud-q4_k_xl-lmstudio",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "lmstudio",
+          "model": "qwen38-27b-ud-q4_k_xl"
+        },
+        "config": {
+          "schema_version": 1,
+          "model_id": "qwen38-27b",
+          "os_id": "windows-11-native",
+          "lane": "control",
+          "context_tokens": 8192,
+          "max_output_tokens": 2048,
+          "repeats": 3,
+          "warmups": 1,
+          "temperature": 0.0,
+          "seed": 20261005,
+          "concurrency": 1,
+          "timeout_s": 900,
+          "load_timeout_s": 1800,
+          "telemetry_interval_s": 1.0,
+          "ram_budget_gib": 52,
+          "gpu_budget_gib": 22,
+          "suite": "[local path omitted]",
+          "backend_version": "0.4.30+2",
+          "tokenizer_revision": "unsloth/Qwen3.8-27B-GGUF@4ca720788d1e01f1bff70c033e0d0028fd02e502 (tokenizer embedded in locked GGUF)",
+          "chat_template_sha256": "12827f24b742ea4e80cdc12dbcf9622227056b9f797252a3149263d4f9aaadce",
+          "placement_notes": "Requested every layer on the GPU (launch.gpu_offload max), context 8192, sampling greedy, LM Studio thread count at the app default. Actual placement is in the backend log and the hardware-fit verdict.",
+          "hardware_attestation": {
+            "bios": "E1824IMS.318",
+            "os_build": "10.0.26300.10248",
+            "nvidia_driver": "610.74",
+            "ac_connected": true,
+            "ram_configured_mhz": [
+              6400,
+              6400
+            ],
+            "msi_power_fan_profile": "not observed in this run (Best Performance was user-reported on 2026-11-08)",
+            "mux_hybrid_setting": "not observed in this run (MSHybrid was observed on 2026-11-08)",
+            "gpu_tgp_power_limit": "nvidia-smi power.limit N/A; default 95 W, max 175 W",
+            "model_ssd_filesystem": "Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS, NTFS C:, 447 GiB free when this config was written",
+            "model_path": "[local path omitted]",
+            "other_workloads": "Hardware-fit run of 2026-12-11 (context 8192, sampling greedy, platforms ollama, koboldcpp, llama.cpp, ik_llama.cpp, lmstudio), LM Studio served by a headless daemon the harness starts. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), Brave browser, ProtonVPN client, Claude desktop app. No virtual machine and no LM Studio desktop app running.",
+            "process_environment": "fit.py run started llm-eval run with the CUDA Toolkit 13.3 bin\\x64 and bin directories first on PATH and CUDA_PATH and CUDA_PATH_V13_3 set to the toolkit (fit.py run_env), as in a session started after the toolkit install; the workers and the servers they start inherit that environment. The exception is the LM Studio daemon that serves the model: it may have been started before the campaign (by the LM Studio app, by fit.py's lms import or by an earlier teardown) and keeps the environment it started with."
+          },
+          "save_outputs": false,
+          "cache_condition": "warm_process_repeated_prompt; prefix-cache policy must be recorded",
+          "speculative_decoding": "disabled",
+          "reasoning_mode": "model default; OpenAI-protocol harnesses may return reasoning inline in content",
+          "platform": "lmstudio",
+          "protocol": "openai",
+          "served_model": "llm-eval-qwen38-27b-ud-q4kxl",
+          "request_usage": true,
+          "request_options": {},
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "launch": {
+            "model_file": "Qwen3.8-27B-UD-Q4_K_XL.gguf",
+            "import_mode": "hard-link",
+            "gpu_offload": "max"
+          },
+          "sampling": "greedy"
+        },
+        "server_mode": "managed",
+        "categories": [
+          "reasoning",
+          "coding",
+          "math"
+        ],
+        "fit": {
+          "min_gpu_weight_fraction": 0.8,
+          "require_layer_evidence": false
+        },
+        "prediction": {
+          "data": "[local path omitted]",
+          "candidate_id": "qwen38-27b-ud-q4_k_xl",
+          "policy": {
+            "gpu_baseline_gib": 2.06
+          }
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "2c5ce0b821aee293d9dca4b11eb0c23d2c2c155b5a4ea657a4b2f69bbd76594b",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "26892545cadcda503b23da4ec13e63820ea43f8c605b9a9e2e248d6049800bd2"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "543e986551bcec15e549069fba9bb1a89148e25abe976ccbfa9678578e7f8f3d"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "de65fbdf4f2668fb1035359b75280620242e7e70337e3b8a5cfb2ef86748f1e5"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "89ec6be8ee8be9bc9146298702153768e6717970af2f8f1c135b8a088773bec4",
+    "005c3d62f96dd4fa9b7a777c73aff65c9742c1ad2151d422795c9e006afa95d5",
+    "fc052abf37226d236f6c3646f2d57cebdfa6b17dd23a20700b7a4bf33533e94c",
+    "9b0385675ea4e536b9912ebe724438193ba9f53f9ab4ef481f027f2d98811b54",
+    "ed66823773808de07c493087c09b191a15ac5b3ea4f2d8002a658f309a6946de",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "3893708060979d1e81a1e3fcbdccc1d982210735a38c28e299d99a137eac54ff",
+    "c9a4daa1c15c5ef12e900adf456bbbffb9d614fdafbde06b4d7c9dd866ca6a65",
+    "e4d33ccdfe26bb07f89577caadead3e62e73fc92c64867ad3b066dccae1a0dd4",
+    "4b5d8abc7b297e91d0d6fb2b2e61b61387143bfe416090651f2eca4d512616c3",
+    "ff0f4e7dd120aed255b97e7cf238902a3fd39e7932ec48a44b50391678ab5471",
+    "380f15547ae97afd4424457b06163939f4f34f3f7fe21f5511e8cccef406aaa0",
+    "d58fb5ffa6c08b01460c4c37404d82f1dca62fb4f4413f024907eddca10d0448",
+    "5fb3b5b3507883c8b1ad681a7229a399c05447eeb031cd14b5f7451ea0938fd0",
+    "26892545cadcda503b23da4ec13e63820ea43f8c605b9a9e2e248d6049800bd2",
+    "543e986551bcec15e549069fba9bb1a89148e25abe976ccbfa9678578e7f8f3d",
+    "de65fbdf4f2668fb1035359b75280620242e7e70337e3b8a5cfb2ef86748f1e5"
+  ]
+}

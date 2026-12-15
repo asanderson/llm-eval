@@ -5,6 +5,898 @@
       "artifact_sha256": [
         "1e71052b06cab859970e7229c0724b95d21c724d7e7849d16ebfe4d29184ed6e"
       ],
+      "candidate_comparison_sha256": "c2ac9b136129727fc205c4777a1e3f7dc2e4bfcd4afd2853407b19db6993a481",
+      "case": "medgemma2-e4b-q8_0-ik_llama.cpp",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "e9efc8d8e416a6ab8456e9cf34b6cfe85f3f4a2e41389fdafab2cb1f522f3423",
+      "job_id": "fit-hardware-fit-1-5e9285060553",
+      "model": "medgemma2-e4b-q8_0",
+      "observed_output_tokens": [
+        133,
+        339
+      ],
+      "observed_prompt_tokens": [
+        30,
+        53
+      ],
+      "report": "hardware-fit/campaign-20261211T195837Z-ebff8304-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "1e71052b06cab859970e7229c0724b95d21c724d7e7849d16ebfe4d29184ed6e"
+      ],
+      "candidate_comparison_sha256": "ace3dac593ccca087c5d68b46ef6712a348cd975d05cf82bb4d4526aec7f23ec",
+      "case": "medgemma2-e4b-q8_0-koboldcpp",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "53e7a849ff94d4c9cda234251ee0a2f6825d253e63bb460d14c93fff6295b689",
+      "job_id": "fit-hardware-fit-1-c80026de3b59",
+      "model": "medgemma2-e4b-q8_0",
+      "observed_output_tokens": [
+        2,
+        167
+      ],
+      "observed_prompt_tokens": [
+        23,
+        46
+      ],
+      "report": "hardware-fit/campaign-20261211T195837Z-ebff8304-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "1e71052b06cab859970e7229c0724b95d21c724d7e7849d16ebfe4d29184ed6e"
+      ],
+      "candidate_comparison_sha256": "fcee57b82d100fc923fb617091b0e172cb6f295ff096bebde4e0edd5f286ef37",
+      "case": "medgemma2-e4b-q8_0-llama.cpp",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "cd6bb2bf3a5fe64cfb2890e08861af4aad4a932bc5ddde7734378fb553d8d825",
+      "job_id": "fit-hardware-fit-1-5d5dadb89041",
+      "model": "medgemma2-e4b-q8_0",
+      "observed_output_tokens": [
+        133,
+        339
+      ],
+      "observed_prompt_tokens": [
+        30,
+        53
+      ],
+      "report": "hardware-fit/campaign-20261211T195837Z-ebff8304-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "1e71052b06cab859970e7229c0724b95d21c724d7e7849d16ebfe4d29184ed6e"
+      ],
+      "candidate_comparison_sha256": null,
+      "case": "medgemma2-e4b-q8_0-lmstudio",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "f02ddb2b5bd64564a2b72f8da7111d86f966f00daaf0fdc9667afa3d95263f8c",
+      "job_id": "fit-hardware-fit-1-02af95d1512b",
+      "model": "medgemma2-e4b-q8_0",
+      "observed_output_tokens": [
+        133,
+        339
+      ],
+      "observed_prompt_tokens": [
+        30,
+        53
+      ],
+      "report": "hardware-fit/campaign-20261211T195837Z-ebff8304-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "failed",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "1e71052b06cab859970e7229c0724b95d21c724d7e7849d16ebfe4d29184ed6e"
+      ],
+      "candidate_comparison_sha256": "3b6e76d2cde4ff8a91baac4a7e3c2dff26256778bd83c4bc5822c632a71f7938",
+      "case": "medgemma2-e4b-q8_0-ollama",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "d4fad73a54696f9f873c5023aede2ab69f3686c417cfcd9c4c4d0e07dd7c51de",
+      "job_id": "fit-hardware-fit-1-aa2ebcbf6f59",
+      "model": "medgemma2-e4b-q8_0",
+      "observed_output_tokens": [
+        133,
+        339
+      ],
+      "observed_prompt_tokens": [
+        30,
+        53
+      ],
+      "report": "hardware-fit/campaign-20261211T195837Z-ebff8304-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "963f92d6d13480f7ba26138bed111d5fc7b0a118b96d894c98f2fe13b41475ca"
+      ],
+      "candidate_comparison_sha256": "de799f592df9657f3b91e2517674c400cc9a8753e37dc4e35b3ba1178187c431",
+      "case": "qwen38-27b-ud-q4_k_xl-ik_llama.cpp",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "566cdf667725b69902746fe9c3a3c2b658d3f1f08c2015fffa9dc731a801b46a",
+      "job_id": "fit-hardware-fit-1-d723ddb0e9ec",
+      "model": "qwen38-27b-ud-q4_k_xl",
+      "observed_output_tokens": [
+        42,
+        111
+      ],
+      "observed_prompt_tokens": [
+        66,
+        88
+      ],
+      "report": "hardware-fit/campaign-20261211T194430Z-f0437e90-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "963f92d6d13480f7ba26138bed111d5fc7b0a118b96d894c98f2fe13b41475ca"
+      ],
+      "candidate_comparison_sha256": "efdddbb7c987b6642ee3d2a86fec8c6b16eb5c2bae2f32a7cb4470a43766df45",
+      "case": "qwen38-27b-ud-q4_k_xl-koboldcpp",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "b1fabd817137a6b800d628cdc8807dddc6415a1c58a58dd22b8719caeb881b99",
+      "job_id": "fit-hardware-fit-1-a3b585952397",
+      "model": "qwen38-27b-ud-q4_k_xl",
+      "observed_output_tokens": [
+        74,
+        112
+      ],
+      "observed_prompt_tokens": [
+        23,
+        45
+      ],
+      "report": "hardware-fit/campaign-20261211T194430Z-f0437e90-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "963f92d6d13480f7ba26138bed111d5fc7b0a118b96d894c98f2fe13b41475ca"
+      ],
+      "candidate_comparison_sha256": "8f31eb3b33f02548b297ca0cddb695b40e053d4b10d6e2ada2b7efdf17c7bcea",
+      "case": "qwen38-27b-ud-q4_k_xl-llama.cpp",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "97445bbce7db62ce4bbda46f1c63b40178b01b129e18977b809d6d1375a2ac17",
+      "job_id": "fit-hardware-fit-1-74d6a5a35395",
+      "model": "qwen38-27b-ud-q4_k_xl",
+      "observed_output_tokens": [
+        42,
+        111
+      ],
+      "observed_prompt_tokens": [
+        66,
+        88
+      ],
+      "report": "hardware-fit/campaign-20261211T194430Z-f0437e90-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "963f92d6d13480f7ba26138bed111d5fc7b0a118b96d894c98f2fe13b41475ca"
+      ],
+      "candidate_comparison_sha256": "68ce0c5b1e67b5f226dee4ca7ba93384e9e8e841736adc2927aa827ad8ad682a",
+      "case": "qwen38-27b-ud-q4_k_xl-lmstudio",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "2c5ce0b821aee293d9dca4b11eb0c23d2c2c155b5a4ea657a4b2f69bbd76594b",
+      "job_id": "fit-hardware-fit-1-cb4ffca406cb",
+      "model": "qwen38-27b-ud-q4_k_xl",
+      "observed_output_tokens": [
+        42,
+        111
+      ],
+      "observed_prompt_tokens": [
+        66,
+        88
+      ],
+      "report": "hardware-fit/campaign-20261211T194430Z-f0437e90-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "963f92d6d13480f7ba26138bed111d5fc7b0a118b96d894c98f2fe13b41475ca"
+      ],
+      "candidate_comparison_sha256": "ae0274c23136d532728941f39ed527e5943205ee90e7af9900714cedd2bdfeea",
+      "case": "qwen38-27b-ud-q4_k_xl-ollama",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "8b9877150cdd272eb37bb91cad4b00ad9623613e99dbd41334635ef4325090c4",
+      "job_id": "fit-hardware-fit-1-77c7656be603",
+      "model": "qwen38-27b-ud-q4_k_xl",
+      "observed_output_tokens": [
+        42,
+        111
+      ],
+      "observed_prompt_tokens": [
+        66,
+        88
+      ],
+      "report": "hardware-fit/campaign-20261211T194430Z-f0437e90-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "6123ca6e89b288a099f677fb761126a7917d88e881b147f67823bb3d50847ca7"
+      ],
+      "candidate_comparison_sha256": "e40d7a612c8f114863e261360fc41ac491c47430bc1f18dfbe68ae916e2e624c",
+      "case": "muse-glimmer-30b-kquant-17gb-q4_k_m-ik_llama.cpp",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "27c339e6920863a03290e77636c57dd79dddf21c4aa3736b46eab28c43e3e18d",
+      "job_id": "fit-hardware-fit-1-456e94b8a39d",
+      "model": "muse-glimmer-30b-kquant-17gb-q4_k_m",
+      "observed_output_tokens": [
+        80,
+        254
+      ],
+      "observed_prompt_tokens": [
+        68,
+        91
+      ],
+      "report": "hardware-fit/campaign-20261211T192402Z-1fa673a5-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "6123ca6e89b288a099f677fb761126a7917d88e881b147f67823bb3d50847ca7"
+      ],
+      "candidate_comparison_sha256": "97e69473fa93b49f2561d1a6597508a7d845446d5064c8b0633ada0cad58c9a2",
+      "case": "muse-glimmer-30b-kquant-17gb-q4_k_m-koboldcpp",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "a96558be5a5ad53842f51e37540352d3da4b4de7a260aff44b916adca1ebfb42",
+      "job_id": "fit-hardware-fit-1-763411199d80",
+      "model": "muse-glimmer-30b-kquant-17gb-q4_k_m",
+      "observed_output_tokens": [
+        2,
+        21
+      ],
+      "observed_prompt_tokens": [
+        22,
+        45
+      ],
+      "report": "hardware-fit/campaign-20261211T192402Z-1fa673a5-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "6123ca6e89b288a099f677fb761126a7917d88e881b147f67823bb3d50847ca7"
+      ],
+      "candidate_comparison_sha256": "cb11501f8c31729ea6f70d818f1cc6348e4278aaf33a9368bcd2ae15fe729d26",
+      "case": "muse-glimmer-30b-kquant-17gb-q4_k_m-llama.cpp",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "88fab51576cd4e2732ee85381e1094c30d32d5e99d2147ec3d74c4a225e080b2",
+      "job_id": "fit-hardware-fit-1-d9b4969e3654",
+      "model": "muse-glimmer-30b-kquant-17gb-q4_k_m",
+      "observed_output_tokens": [
+        80,
+        254
+      ],
+      "observed_prompt_tokens": [
+        68,
+        91
+      ],
+      "report": "hardware-fit/campaign-20261211T192402Z-1fa673a5-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "6123ca6e89b288a099f677fb761126a7917d88e881b147f67823bb3d50847ca7"
+      ],
+      "candidate_comparison_sha256": "151732c1174d9f9f98b2172bc0901110195404cb1d647a616088c8729dec2ec4",
+      "case": "muse-glimmer-30b-kquant-17gb-q4_k_m-lmstudio",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "b33e9724440a47a7d9cac68f374dc6be35e08ea3a81a6954bbd7acf6fa797d12",
+      "job_id": "fit-hardware-fit-1-0f8a18bcb1c4",
+      "model": "muse-glimmer-30b-kquant-17gb-q4_k_m",
+      "observed_output_tokens": [
+        80,
+        254
+      ],
+      "observed_prompt_tokens": [
+        68,
+        91
+      ],
+      "report": "hardware-fit/campaign-20261211T192402Z-1fa673a5-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "6123ca6e89b288a099f677fb761126a7917d88e881b147f67823bb3d50847ca7"
+      ],
+      "candidate_comparison_sha256": "bc078b49675eacc84c87e60adce031bdc6f7e704b6e88b678ebcb18fccde4a25",
+      "case": "muse-glimmer-30b-kquant-17gb-q4_k_m-ollama",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "e29c7328dd0ce1cc7c373ff9ca0b8b975ccbb3bbffa3f7a806e9ad4e040da57e",
+      "job_id": "fit-hardware-fit-1-60a5c0d1d881",
+      "model": "muse-glimmer-30b-kquant-17gb-q4_k_m",
+      "observed_output_tokens": [
+        80,
+        254
+      ],
+      "observed_prompt_tokens": [
+        68,
+        91
+      ],
+      "report": "hardware-fit/campaign-20261211T192402Z-1fa673a5-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "0d9aa44ea2528cc6f242fb9bc39d92adad26c3b4d4f37983f26f670db068b59f"
+      ],
+      "candidate_comparison_sha256": "2e0564d54d2b6b2bb6c88bd8596d8036a3a0b12b871518acdc06f27afae1e41b",
+      "case": "inkling2-mini-26b-iq4_nl-ik_llama.cpp",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "c16f45ba1211ba1ca3bd710fd02e3ffbaf6956403459fceb88ee6169fef49541",
+      "job_id": "fit-hardware-fit-1-716576a70867",
+      "model": "inkling2-mini-26b-iq4_nl",
+      "observed_output_tokens": [
+        38,
+        253
+      ],
+      "observed_prompt_tokens": [
+        27,
+        56
+      ],
+      "report": "hardware-fit/campaign-20261211T190957Z-b99316fe-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "0d9aa44ea2528cc6f242fb9bc39d92adad26c3b4d4f37983f26f670db068b59f"
+      ],
+      "candidate_comparison_sha256": "07e2838bf16f9e7e2102c7ad509c99886b6f8624cd421ef0757f46abc55216e4",
+      "case": "inkling2-mini-26b-iq4_nl-koboldcpp",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "b82d7bed340ac31e2c3f5254b7d9448bf7178398e44c64b3b518b9d43509f5dc",
+      "job_id": "fit-hardware-fit-1-96e12a92e072",
+      "model": "inkling2-mini-26b-iq4_nl",
+      "observed_output_tokens": [
+        52,
+        165
+      ],
+      "observed_prompt_tokens": [
+        15,
+        44
+      ],
+      "report": "hardware-fit/campaign-20261211T190957Z-b99316fe-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "0d9aa44ea2528cc6f242fb9bc39d92adad26c3b4d4f37983f26f670db068b59f"
+      ],
+      "candidate_comparison_sha256": "0f22af300385647cf093f2d82b8caa75ce43f61a3de4cfb30e9f244d4b91ba30",
+      "case": "inkling2-mini-26b-iq4_nl-llama.cpp",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "9c53e72b872d2bd19d9b470c2cdbe8bc8d79ece00297f037ad8a377bba60e254",
+      "job_id": "fit-hardware-fit-1-6f817fbf363d",
+      "model": "inkling2-mini-26b-iq4_nl",
+      "observed_output_tokens": [
+        38,
+        224
+      ],
+      "observed_prompt_tokens": [
+        27,
+        56
+      ],
+      "report": "hardware-fit/campaign-20261211T190957Z-b99316fe-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "0d9aa44ea2528cc6f242fb9bc39d92adad26c3b4d4f37983f26f670db068b59f"
+      ],
+      "candidate_comparison_sha256": "1a0348eaca0f32c5b1a815a887ebdb3eb1b038aa8954d584b60c56b3fedd5b5b",
+      "case": "inkling2-mini-26b-iq4_nl-lmstudio",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "53f29b5ef54d7917e48dba7a09549291f5b24eda2b43dfd2c60081bfa1fa1e8e",
+      "job_id": "fit-hardware-fit-1-8fc3a6dd20fd",
+      "model": "inkling2-mini-26b-iq4_nl",
+      "observed_output_tokens": [
+        38,
+        172
+      ],
+      "observed_prompt_tokens": [
+        27,
+        56
+      ],
+      "report": "hardware-fit/campaign-20261211T190957Z-b99316fe-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "0d9aa44ea2528cc6f242fb9bc39d92adad26c3b4d4f37983f26f670db068b59f"
+      ],
+      "candidate_comparison_sha256": "4d079c629bce33b24e55e7ed14d5b4587d62f714f0c1d0879f7a12b0b4caee3f",
+      "case": "inkling2-mini-26b-iq4_nl-ollama",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "2d84c46b65dd95843e3f43c306e43e6330bd6f3d385ea98a500b5807b7c921b7",
+      "job_id": "fit-hardware-fit-1-1ea08520e48a",
+      "model": "inkling2-mini-26b-iq4_nl",
+      "observed_output_tokens": [
+        38,
+        172
+      ],
+      "observed_prompt_tokens": [
+        27,
+        56
+      ],
+      "report": "hardware-fit/campaign-20261211T190957Z-b99316fe-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "9e9a2ed1d87e155d4e9a45a34649dab90f564422371c1871a190ca5b38131036"
+      ],
+      "candidate_comparison_sha256": "ede56468c48781ed2bc7c2dee43c2e269a12cb651079788ba348b8c7fd6dc1f2",
+      "case": "gpt-oss-20b-mxfp4-ik_llama.cpp",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "00de89be92760ef6e33ada5ca70ed59205b1726bf3ec8562dc41cfe7c18177fd",
+      "job_id": "fit-hardware-fit-1-3345c6df97a0",
+      "model": "gpt-oss-20b-mxfp4",
+      "observed_output_tokens": [
+        41,
+        198
+      ],
+      "observed_prompt_tokens": [
+        79,
+        103
+      ],
+      "report": "hardware-fit/campaign-20261211T185656Z-3e95e40c-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "9e9a2ed1d87e155d4e9a45a34649dab90f564422371c1871a190ca5b38131036"
+      ],
+      "candidate_comparison_sha256": "09c2f43bc0b5c14fc5023004a0586230d29c5b94e1b517a375d96e424f9c8b5a",
+      "case": "gpt-oss-20b-mxfp4-koboldcpp",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "07d83ba6e6056e99c57a6425898c428df56eaf84f36148c4d85a7219549b9338",
+      "job_id": "fit-hardware-fit-1-8587148155bf",
+      "model": "gpt-oss-20b-mxfp4",
+      "observed_output_tokens": [
+        2,
+        12
+      ],
+      "observed_prompt_tokens": [
+        33,
+        57
+      ],
+      "report": "hardware-fit/campaign-20261211T185656Z-3e95e40c-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "9e9a2ed1d87e155d4e9a45a34649dab90f564422371c1871a190ca5b38131036"
+      ],
+      "candidate_comparison_sha256": "27b91f33ddca8e0d660e9fc52df940f3b4aa984fa12cede9f100a6a25d48a857",
+      "case": "gpt-oss-20b-mxfp4-llama.cpp",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "fc93c78b25aae3817569f60759ee57b56e72ded4790032e4d5b2fce1df7b694c",
+      "job_id": "fit-hardware-fit-1-99ca1901d6f9",
+      "model": "gpt-oss-20b-mxfp4",
+      "observed_output_tokens": [
+        58,
+        300
+      ],
+      "observed_prompt_tokens": [
+        79,
+        103
+      ],
+      "report": "hardware-fit/campaign-20261211T185656Z-3e95e40c-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "9e9a2ed1d87e155d4e9a45a34649dab90f564422371c1871a190ca5b38131036"
+      ],
+      "candidate_comparison_sha256": "414eef6369a09cb6a6175f0482e0fafe4026436a6058f156db6d403d1e60aa4b",
+      "case": "gpt-oss-20b-mxfp4-lmstudio",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "44697a6b3b0952db9567cf248919ac0e108e7163868137ae7a6154635dabfbeb",
+      "job_id": "fit-hardware-fit-1-ac8e9fc2194f",
+      "model": "gpt-oss-20b-mxfp4",
+      "observed_output_tokens": [
+        41,
+        210
+      ],
+      "observed_prompt_tokens": [
+        79,
+        103
+      ],
+      "report": "hardware-fit/campaign-20261211T185656Z-3e95e40c-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "9e9a2ed1d87e155d4e9a45a34649dab90f564422371c1871a190ca5b38131036"
+      ],
+      "candidate_comparison_sha256": "f6d3b0de2cac5ece2d0e7b9d70ad91264f32bf2aa4d5bb80e17f0dbf9da10bdd",
+      "case": "gpt-oss-20b-mxfp4-ollama",
+      "code_revision": "36661c964703c7703b4d245b1551bd9a35ce5797",
+      "cohort_digests": [],
+      "config_sha256": "6ccc356a7ab961879fd5d3a000952d8e7a290bc733b029d2f318e7e161926780",
+      "job_id": "fit-hardware-fit-1-6606b76c7d4d",
+      "model": "gpt-oss-20b-mxfp4",
+      "observed_output_tokens": [
+        49,
+        194
+      ],
+      "observed_prompt_tokens": [
+        79,
+        103
+      ],
+      "report": "hardware-fit/campaign-20261211T185656Z-3e95e40c-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "projection-measured-models",
+      "code_revision": "e84f641fe4da0ea567f55dca49c73d73382036fd",
+      "cohort_digests": [],
+      "config_sha256": "0a55a6a18131238df1900a18d35567e31b19d47696b9afd2c5d194bdf5502205",
+      "job_id": "fit-hardware-fit-1-9414c2b2e983",
+      "model": "measured-models-gguf",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "hardware-fit/campaign-20261211T112233Z-8d2b5700-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "projection",
+      "status": "succeeded",
+      "suite_sha256": {}
+    },
+    {
+      "artifact_sha256": [
+        "1e71052b06cab859970e7229c0724b95d21c724d7e7849d16ebfe4d29184ed6e"
+      ],
       "candidate_comparison_sha256": null,
       "case": "medgemma2-e4b-q8_0-koboldcpp",
       "code_revision": "67b4a1b981e645953478a21d94fc5eb5fd7b308b",

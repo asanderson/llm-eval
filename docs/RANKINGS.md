@@ -238,13 +238,15 @@ Only runs with an in-VRAM verdict qualify. Short prompts cannot establish the ma
 
 [All runs and settings](results/index/recommended/raider-windows/hardware-fit.md)
 
-measured (9 tasks · 27 requests · 4096 context tokens · 2048 output cap) **Best quality · 2 of 3 eligible pairs.**
+measured (9 tasks · 27 requests · 8192 context tokens · 2048 output cap) **Best quality · 5 of 24 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | Checks passed | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---|
-| 1 | gpt-oss-20b-mxfp4 | Ollama | 88.89% | 0.4244 | [2026-12-04](results/hardware-fit/campaign-20261204T133648Z-f313683c-fit-hardware-fit-1/README.md "Job fit-hardware-fit-1-6606b76c7d4d") |
-| 2 | gpt-oss-20b-mxfp4 | LM Studio | 88.89% | 0.5113 | [2026-12-04](results/hardware-fit/campaign-20261204T133648Z-f313683c-fit-hardware-fit-1/README.md "Job fit-hardware-fit-1-ac8e9fc2194f") |
-| 3 | gpt-oss-20b-mxfp4 | KoboldCpp | 55.56% | 0.5742 | [2026-12-04](results/hardware-fit/campaign-20261204T133648Z-f313683c-fit-hardware-fit-1/README.md "Job fit-hardware-fit-1-8587148155bf") |
+| 1 | inkling2-mini-26b-iq4_nl | llama.cpp | 100.00% | 0.8907 | [2026-12-11](results/hardware-fit/campaign-20261211T190957Z-b99316fe-fit-hardware-fit-1/README.md "Job fit-hardware-fit-1-6f817fbf363d") |
+| 2 | inkling2-mini-26b-iq4_nl | LM Studio | 100.00% | 0.8988 | [2026-12-11](results/hardware-fit/campaign-20261211T190957Z-b99316fe-fit-hardware-fit-1/README.md "Job fit-hardware-fit-1-8fc3a6dd20fd") |
+| 3 | inkling2-mini-26b-iq4_nl | Ollama | 100.00% | 0.9074 | [2026-12-11](results/hardware-fit/campaign-20261211T190957Z-b99316fe-fit-hardware-fit-1/README.md "Job fit-hardware-fit-1-1ea08520e48a") |
+| 4 | inkling2-mini-26b-iq4_nl | ik_llama.cpp | 100.00% | 1.021 | [2026-12-11](results/hardware-fit/campaign-20261211T190957Z-b99316fe-fit-hardware-fit-1/README.md "Job fit-hardware-fit-1-716576a70867") |
+| 5 | inkling2-mini-26b-iq4_nl | KoboldCpp | 100.00% | 1.17 | [2026-12-11](results/hardware-fit/campaign-20261211T190957Z-b99316fe-fit-hardware-fit-1/README.md "Job fit-hardware-fit-1-96e12a92e072") |
 
 <a id="hardware-fit-raider-wsl-windows-11-wsl2-ubuntu-26.04"></a>
 
