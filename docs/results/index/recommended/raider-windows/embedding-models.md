@@ -2,9 +2,9 @@
 
 [Setup evidence](../README.md) · [Results index](../../README.md)
 
-**One recent run** · 2026-12-06 · qwen3-embedding-8b on lmstudio. 284 tasks × 3 measured attempts. 852/852 measured requests completed. nDCG@10 70.52% on 284 queries, recall@10 83.22%, 24.7 passages/s indexed.
+**One recent run** · 2026-12-15 · bge-m3 on ik_llama.cpp. 284 tasks × 3 measured attempts. 852/852 measured requests completed. nDCG@10 63.25% on 284 queries, recall@10 76.78%, 99.1 passages/s indexed.
 
-[Report](../../../embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/resolved-config.json) · [CSV](../../../embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/raw/measurements.jsonl.gz)
+[Report](../../../embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1/resolved-config.json) · [CSV](../../../embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1/raw/measurements.jsonl.gz)
 
 ## Reproduce a run
 
@@ -12,13 +12,337 @@ Choose a dated report in the table. The manifest pins the code revision. Config 
 
 [Read the reproduction recipe](../../../../REPRODUCE.md) · [Download the comparison manifest](embedding-models.json).
 
-For the newest listed job (lmstudio-qwen3-embedding-8b-legal) run this from the repository root.
+For the newest listed job (ik_llama.cpp-bge-m3-legal) run this from the repository root.
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1 --job embed-embedding-models-1-7ada8f761f8f
+```
+
+<details><summary>Copy the input command for another job</summary>
+
+2026-12-15 · bge-m3 · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1 --job embed-embedding-models-1-644dd2835794
+```
+
+2026-12-15 · bge-m3 · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1 --job embed-embedding-models-1-060c8ee20451
+```
+
+2026-12-15 · nomic-embed-text-v1.5 · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T140338Z-dafa377f-embed-embedding-models-1 --job embed-embedding-models-1-35dec8df8a85
+```
+
+2026-12-15 · nomic-embed-text-v1.5 · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T140338Z-dafa377f-embed-embedding-models-1 --job embed-embedding-models-1-f3e240db0437
+```
+
+2026-12-15 · nomic-embed-text-v1.5 · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T140338Z-dafa377f-embed-embedding-models-1 --job embed-embedding-models-1-58e5f8aadcb9
+```
+
+2026-12-15 · llama-nemotron-embed-1b-v2 · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T134957Z-33b5b42f-embed-embedding-models-1 --job embed-embedding-models-1-5c7338acf438
+```
+
+2026-12-15 · llama-nemotron-embed-1b-v2 · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T134957Z-33b5b42f-embed-embedding-models-1 --job embed-embedding-models-1-0e5f12ec607e
+```
+
+2026-12-15 · llama-nemotron-embed-1b-v2 · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T134957Z-33b5b42f-embed-embedding-models-1 --job embed-embedding-models-1-271bf1317237
+```
+
+2026-12-15 · qwen3-embedding-0.6b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T133946Z-07d1656f-embed-embedding-models-1 --job embed-embedding-models-1-f12744bc7347
+```
+
+2026-12-15 · qwen3-embedding-0.6b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T133946Z-07d1656f-embed-embedding-models-1 --job embed-embedding-models-1-331f8fb9ab57
+```
+
+2026-12-15 · qwen3-embedding-0.6b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T133946Z-07d1656f-embed-embedding-models-1 --job embed-embedding-models-1-787161b2d428
+```
+
+2026-12-15 · qwen3-embedding-4b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T131505Z-49e5dbbf-embed-embedding-models-1 --job embed-embedding-models-1-6ebd0a5a890e
+```
+
+2026-12-15 · qwen3-embedding-4b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T131505Z-49e5dbbf-embed-embedding-models-1 --job embed-embedding-models-1-a742f448ea7f
+```
+
+2026-12-15 · qwen3-embedding-4b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T131505Z-49e5dbbf-embed-embedding-models-1 --job embed-embedding-models-1-aec27d91adb0
+```
+
+2026-12-15 · qwen3-embedding-8b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T123556Z-0e1dd4f9-embed-embedding-models-1 --job embed-embedding-models-1-ea7aafd99337
+```
+
+2026-12-15 · qwen3-embedding-8b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T123556Z-0e1dd4f9-embed-embedding-models-1 --job embed-embedding-models-1-6c3166a0653c
+```
+
+2026-12-15 · qwen3-embedding-8b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T123556Z-0e1dd4f9-embed-embedding-models-1 --job embed-embedding-models-1-babefa5f579e
+```
+
+2026-12-15 · bge-m3 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T122611Z-22efa248-embed-embedding-models-1 --job embed-embedding-models-1-d50089eb8d07
+```
+
+2026-12-15 · bge-m3 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T122611Z-22efa248-embed-embedding-models-1 --job embed-embedding-models-1-153fa74ab78c
+```
+
+2026-12-15 · bge-m3 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T122611Z-22efa248-embed-embedding-models-1 --job embed-embedding-models-1-73219baa5abb
+```
+
+2026-12-15 · lfm2.5-embedding-350m · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T121850Z-0ddeb533-embed-embedding-models-1 --job embed-embedding-models-1-785452921819
+```
+
+2026-12-15 · lfm2.5-embedding-350m · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T121850Z-0ddeb533-embed-embedding-models-1 --job embed-embedding-models-1-ffae650d2930
+```
+
+2026-12-15 · lfm2.5-embedding-350m · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T121850Z-0ddeb533-embed-embedding-models-1 --job embed-embedding-models-1-6adc45cb42db
+```
+
+2026-12-15 · nomic-embed-text-v1.5 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T121313Z-1047b19a-embed-embedding-models-1 --job embed-embedding-models-1-0276ecbd7437
+```
+
+2026-12-15 · nomic-embed-text-v1.5 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T121313Z-1047b19a-embed-embedding-models-1 --job embed-embedding-models-1-ad4a3cef8095
+```
+
+2026-12-15 · nomic-embed-text-v1.5 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T121313Z-1047b19a-embed-embedding-models-1 --job embed-embedding-models-1-c754f1bf3adc
+```
+
+2026-12-15 · nomic-embed-text-v2-moe · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1 --job embed-embedding-models-1-aa0761202764
+```
+
+2026-12-15 · nomic-embed-text-v2-moe · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1 --job embed-embedding-models-1-aff2521ee6d9
+```
+
+2026-12-15 · nomic-embed-text-v2-moe · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1 --job embed-embedding-models-1-7fd42d0e8eab
+```
+
+2026-12-15 · granite-embedding-311m-multilingual-r2 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T120110Z-a8139405-embed-embedding-models-1 --job embed-embedding-models-1-0563f330d318
+```
+
+2026-12-15 · granite-embedding-311m-multilingual-r2 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T120110Z-a8139405-embed-embedding-models-1 --job embed-embedding-models-1-b844d31dcc97
+```
+
+2026-12-15 · granite-embedding-311m-multilingual-r2 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T120110Z-a8139405-embed-embedding-models-1 --job embed-embedding-models-1-eb992ef4a97b
+```
+
+2026-12-15 · granite-embedding-english-r2 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T115426Z-4f9828bc-embed-embedding-models-1 --job embed-embedding-models-1-52c6a6856a79
+```
+
+2026-12-15 · granite-embedding-english-r2 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T115426Z-4f9828bc-embed-embedding-models-1 --job embed-embedding-models-1-c00395d47919
+```
+
+2026-12-15 · granite-embedding-english-r2 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T115426Z-4f9828bc-embed-embedding-models-1 --job embed-embedding-models-1-e0ff6fc8a7d1
+```
+
+2026-12-15 · llama-nemotron-embed-1b-v2 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1 --job embed-embedding-models-1-5959b1497e9b
+```
+
+2026-12-15 · llama-nemotron-embed-1b-v2 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1 --job embed-embedding-models-1-6e8c3a2726bd
+```
+
+2026-12-15 · llama-nemotron-embed-1b-v2 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1 --job embed-embedding-models-1-7d9b26f6bd28
+```
+
+2026-12-15 · embeddinggemma-2 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T113234Z-2a1ec833-embed-embedding-models-1 --job embed-embedding-models-1-a1c667b267b7
+```
+
+2026-12-15 · embeddinggemma-2 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T113234Z-2a1ec833-embed-embedding-models-1 --job embed-embedding-models-1-57670f3d6b20
+```
+
+2026-12-15 · embeddinggemma-2 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T113234Z-2a1ec833-embed-embedding-models-1 --job embed-embedding-models-1-45a55884c63f
+```
+
+2026-12-15 · voyage-4-nano · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T112219Z-d3ba15bf-embed-embedding-models-1 --job embed-embedding-models-1-84fc913f9bcf
+```
+
+2026-12-15 · voyage-4-nano · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T112219Z-d3ba15bf-embed-embedding-models-1 --job embed-embedding-models-1-8baeab1d9680
+```
+
+2026-12-15 · voyage-4-nano · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T112219Z-d3ba15bf-embed-embedding-models-1 --job embed-embedding-models-1-eff407c578f5
+```
+
+2026-12-15 · qwen3-embedding-0.6b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T111226Z-18c1d4dd-embed-embedding-models-1 --job embed-embedding-models-1-5c6ece744ce0
+```
+
+2026-12-15 · qwen3-embedding-0.6b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T111226Z-18c1d4dd-embed-embedding-models-1 --job embed-embedding-models-1-cdb8b7956d68
+```
+
+2026-12-15 · qwen3-embedding-0.6b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T111226Z-18c1d4dd-embed-embedding-models-1 --job embed-embedding-models-1-8ef47a522771
+```
+
+2026-12-15 · qwen3-embedding-4b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T104931Z-f860b49b-embed-embedding-models-1 --job embed-embedding-models-1-26e6ad819dc9
+```
+
+2026-12-15 · qwen3-embedding-4b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T104931Z-f860b49b-embed-embedding-models-1 --job embed-embedding-models-1-fc91afe8f3da
+```
+
+2026-12-15 · qwen3-embedding-4b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T104931Z-f860b49b-embed-embedding-models-1 --job embed-embedding-models-1-532163ef7953
+```
+
+2026-12-15 · qwen3-embedding-8b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T101216Z-7c324eeb-embed-embedding-models-1 --job embed-embedding-models-1-8a76b63c1023
+```
+
+2026-12-15 · qwen3-embedding-8b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T101216Z-7c324eeb-embed-embedding-models-1 --job embed-embedding-models-1-d3312967024d
+```
+
+2026-12-15 · qwen3-embedding-8b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/embedding-models/campaign-20261215T101216Z-7c324eeb-embed-embedding-models-1 --job embed-embedding-models-1-3a4c076de2b2
+```
+
+2026-12-06 · qwen3-embedding-8b · lmstudio
 
 ```sh
 llm-eval result-inputs --input docs/results/embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1 --job embed-embedding-models-1-0bb39362366f
 ```
-
-<details><summary>Copy the input command for another job</summary>
 
 2026-12-06 · qwen3-embedding-8b · lmstudio
 
@@ -580,6 +904,60 @@ One row per published job, newest first. A completed request can still fail its 
 
 | Date | Model / runtime | Mode and status | Actual workload | Completed | Task quality | Median wall s | First visible text s | Backend decode tok/s | Evidence |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
+| 2026-12-15 | bge-m3 · ik_llama.cpp | retrieval · succeeded | 284 tasks × 3 measured attempts | 852/852 | nDCG@10 63.25% on 284 queries, recall@10 76.78%, 99.1 passages/s indexed | 0.0203 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | bge-m3 · ik_llama.cpp | retrieval · succeeded | 24 tasks × 3 measured attempts | 72/72 | nDCG@10 97.98% on 24 queries, recall@10 100.00%, 113 passages/s indexed | 0.0146 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | bge-m3 · ik_llama.cpp | retrieval · succeeded | 300 tasks × 3 measured attempts | 900/900 | nDCG@10 64.35% on 300 queries, recall@10 78.34%, 73.5 passages/s indexed | 0.0433 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nomic-embed-text-v1.5 · ik_llama.cpp | retrieval · succeeded | 284 tasks × 3 measured attempts | 852/852 | nDCG@10 61.53% on 284 queries, recall@10 76.30%, 192 passages/s indexed | 0.00764 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T140338Z-dafa377f-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T140338Z-dafa377f-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T140338Z-dafa377f-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T140338Z-dafa377f-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T140338Z-dafa377f-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nomic-embed-text-v1.5 · ik_llama.cpp | retrieval · succeeded | 24 tasks × 3 measured attempts | 72/72 | nDCG@10 91.32% on 24 queries, recall@10 100.00%, 191 passages/s indexed | 0.015 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T140338Z-dafa377f-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T140338Z-dafa377f-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T140338Z-dafa377f-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T140338Z-dafa377f-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T140338Z-dafa377f-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nomic-embed-text-v1.5 · ik_llama.cpp | retrieval · succeeded | 300 tasks × 3 measured attempts | 900/900 | nDCG@10 70.23% on 300 queries, recall@10 84.36%, 151 passages/s indexed | 0.0239 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T140338Z-dafa377f-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T140338Z-dafa377f-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T140338Z-dafa377f-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T140338Z-dafa377f-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T140338Z-dafa377f-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llama-nemotron-embed-1b-v2 · ik_llama.cpp | retrieval · succeeded | 284 tasks × 3 measured attempts | 852/852 | nDCG@10 71.34% on 284 queries, recall@10 83.42%, 110 passages/s indexed | 0.00989 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T134957Z-33b5b42f-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T134957Z-33b5b42f-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T134957Z-33b5b42f-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T134957Z-33b5b42f-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T134957Z-33b5b42f-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llama-nemotron-embed-1b-v2 · ik_llama.cpp | retrieval · succeeded | 24 tasks × 3 measured attempts | 72/72 | nDCG@10 97.94% on 24 queries, recall@10 100.00%, 136 passages/s indexed | 0.0131 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T134957Z-33b5b42f-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T134957Z-33b5b42f-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T134957Z-33b5b42f-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T134957Z-33b5b42f-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T134957Z-33b5b42f-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llama-nemotron-embed-1b-v2 · ik_llama.cpp | retrieval · succeeded | 300 tasks × 3 measured attempts | 900/900 | nDCG@10 77.65% on 300 queries, recall@10 90.87%, 65.4 passages/s indexed | 0.0806 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T134957Z-33b5b42f-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T134957Z-33b5b42f-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T134957Z-33b5b42f-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T134957Z-33b5b42f-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T134957Z-33b5b42f-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | qwen3-embedding-0.6b · ik_llama.cpp | retrieval · succeeded | 284 tasks × 3 measured attempts | 852/852 | nDCG@10 62.22% on 284 queries, recall@10 75.60%, 92.3 passages/s indexed | 0.0203 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T133946Z-07d1656f-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T133946Z-07d1656f-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T133946Z-07d1656f-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T133946Z-07d1656f-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T133946Z-07d1656f-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | qwen3-embedding-0.6b · ik_llama.cpp | retrieval · succeeded | 24 tasks × 3 measured attempts | 72/72 | nDCG@10 95.53% on 24 queries, recall@10 100.00%, 105 passages/s indexed | 0.0145 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T133946Z-07d1656f-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T133946Z-07d1656f-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T133946Z-07d1656f-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T133946Z-07d1656f-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T133946Z-07d1656f-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | qwen3-embedding-0.6b · ik_llama.cpp | retrieval · succeeded | 300 tasks × 3 measured attempts | 900/900 | nDCG@10 69.76% on 300 queries, recall@10 83.60%, 68.3 passages/s indexed | 0.0537 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T133946Z-07d1656f-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T133946Z-07d1656f-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T133946Z-07d1656f-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T133946Z-07d1656f-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T133946Z-07d1656f-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | qwen3-embedding-4b · ik_llama.cpp | retrieval · succeeded | 284 tasks × 3 measured attempts | 852/852 | nDCG@10 66.29% on 284 queries, recall@10 78.73%, 44 passages/s indexed | 0.0335 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T131505Z-49e5dbbf-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T131505Z-49e5dbbf-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T131505Z-49e5dbbf-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T131505Z-49e5dbbf-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T131505Z-49e5dbbf-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | qwen3-embedding-4b · ik_llama.cpp | retrieval · succeeded | 24 tasks × 3 measured attempts | 72/72 | nDCG@10 94.62% on 24 queries, recall@10 100.00%, 60.6 passages/s indexed | 0.0281 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T131505Z-49e5dbbf-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T131505Z-49e5dbbf-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T131505Z-49e5dbbf-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T131505Z-49e5dbbf-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T131505Z-49e5dbbf-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | qwen3-embedding-4b · ik_llama.cpp | retrieval · succeeded | 300 tasks × 3 measured attempts | 900/900 | nDCG@10 78.57% on 300 queries, recall@10 92.50%, 23.2 passages/s indexed | 0.0293 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T131505Z-49e5dbbf-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T131505Z-49e5dbbf-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T131505Z-49e5dbbf-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T131505Z-49e5dbbf-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T131505Z-49e5dbbf-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | qwen3-embedding-8b · ik_llama.cpp | retrieval · succeeded | 284 tasks × 3 measured attempts | 852/852 | nDCG@10 70.64% on 284 queries, recall@10 83.10%, 29.6 passages/s indexed | 0.0332 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T123556Z-0e1dd4f9-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T123556Z-0e1dd4f9-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T123556Z-0e1dd4f9-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T123556Z-0e1dd4f9-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T123556Z-0e1dd4f9-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | qwen3-embedding-8b · ik_llama.cpp | retrieval · succeeded | 24 tasks × 3 measured attempts | 72/72 | nDCG@10 95.98% on 24 queries, recall@10 100.00%, 45.5 passages/s indexed | 0.0263 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T123556Z-0e1dd4f9-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T123556Z-0e1dd4f9-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T123556Z-0e1dd4f9-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T123556Z-0e1dd4f9-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T123556Z-0e1dd4f9-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | qwen3-embedding-8b · ik_llama.cpp | retrieval · succeeded | 300 tasks × 3 measured attempts | 900/900 | nDCG@10 78.67% on 300 queries, recall@10 92.06%, 14.4 passages/s indexed | 0.0372 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T123556Z-0e1dd4f9-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T123556Z-0e1dd4f9-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T123556Z-0e1dd4f9-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T123556Z-0e1dd4f9-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T123556Z-0e1dd4f9-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | bge-m3 · llama.cpp | retrieval · succeeded | 284 tasks × 3 measured attempts | 852/852 | nDCG@10 63.25% on 284 queries, recall@10 76.78%, 99.7 passages/s indexed | 0.0201 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T122611Z-22efa248-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T122611Z-22efa248-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T122611Z-22efa248-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T122611Z-22efa248-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T122611Z-22efa248-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | bge-m3 · llama.cpp | retrieval · succeeded | 24 tasks × 3 measured attempts | 72/72 | nDCG@10 97.98% on 24 queries, recall@10 100.00%, 115 passages/s indexed | 0.0164 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T122611Z-22efa248-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T122611Z-22efa248-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T122611Z-22efa248-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T122611Z-22efa248-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T122611Z-22efa248-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | bge-m3 · llama.cpp | retrieval · succeeded | 300 tasks × 3 measured attempts | 900/900 | nDCG@10 64.36% on 300 queries, recall@10 78.34%, 73.1 passages/s indexed | 0.0445 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T122611Z-22efa248-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T122611Z-22efa248-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T122611Z-22efa248-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T122611Z-22efa248-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T122611Z-22efa248-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | lfm2.5-embedding-350m · llama.cpp | retrieval · succeeded | 284 tasks × 3 measured attempts | 852/852 | nDCG@10 61.18% on 284 queries, recall@10 75.36%, 148 passages/s indexed | 0.0201 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T121850Z-0ddeb533-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T121850Z-0ddeb533-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T121850Z-0ddeb533-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T121850Z-0ddeb533-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T121850Z-0ddeb533-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | lfm2.5-embedding-350m · llama.cpp | retrieval · succeeded | 24 tasks × 3 measured attempts | 72/72 | nDCG@10 95.39% on 24 queries, recall@10 100.00%, 183 passages/s indexed | 0.0144 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T121850Z-0ddeb533-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T121850Z-0ddeb533-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T121850Z-0ddeb533-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T121850Z-0ddeb533-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T121850Z-0ddeb533-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | lfm2.5-embedding-350m · llama.cpp | retrieval · succeeded | 300 tasks × 3 measured attempts | 900/900 | nDCG@10 70.15% on 300 queries, recall@10 83.62%, 122 passages/s indexed | 0.0268 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T121850Z-0ddeb533-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T121850Z-0ddeb533-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T121850Z-0ddeb533-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T121850Z-0ddeb533-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T121850Z-0ddeb533-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nomic-embed-text-v1.5 · llama.cpp | retrieval · succeeded | 284 tasks × 3 measured attempts | 852/852 | nDCG@10 61.47% on 284 queries, recall@10 76.30%, 200 passages/s indexed | 0.00754 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T121313Z-1047b19a-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T121313Z-1047b19a-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T121313Z-1047b19a-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T121313Z-1047b19a-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T121313Z-1047b19a-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nomic-embed-text-v1.5 · llama.cpp | retrieval · succeeded | 24 tasks × 3 measured attempts | 72/72 | nDCG@10 92.71% on 24 queries, recall@10 100.00%, 233 passages/s indexed | 0.0147 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T121313Z-1047b19a-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T121313Z-1047b19a-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T121313Z-1047b19a-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T121313Z-1047b19a-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T121313Z-1047b19a-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nomic-embed-text-v1.5 · llama.cpp | retrieval · succeeded | 300 tasks × 3 measured attempts | 900/900 | nDCG@10 70.49% on 300 queries, recall@10 84.29%, 147 passages/s indexed | 0.0242 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T121313Z-1047b19a-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T121313Z-1047b19a-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T121313Z-1047b19a-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T121313Z-1047b19a-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T121313Z-1047b19a-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nomic-embed-text-v2-moe · llama.cpp | retrieval · succeeded | 284 tasks × 3 measured attempts | 852/852 | nDCG@10 65.14% on 284 queries, recall@10 79.49%, 199 passages/s indexed | 0.00748 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nomic-embed-text-v2-moe · llama.cpp | retrieval · succeeded | 24 tasks × 3 measured attempts | 72/72 | nDCG@10 97.68% on 24 queries, recall@10 100.00%, 216 passages/s indexed | 0.0148 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nomic-embed-text-v2-moe · llama.cpp | retrieval · succeeded | 300 tasks × 3 measured attempts | 900/900 | nDCG@10 67.40% on 300 queries, recall@10 80.40%, 192 passages/s indexed | 0.0269 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | granite-embedding-311m-multilingual-r2 · llama.cpp | retrieval · succeeded | 284 tasks × 3 measured attempts | 852/852 | nDCG@10 61.39% on 284 queries, recall@10 76.54%, 144 passages/s indexed | 0.0077 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T120110Z-a8139405-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T120110Z-a8139405-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T120110Z-a8139405-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T120110Z-a8139405-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T120110Z-a8139405-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | granite-embedding-311m-multilingual-r2 · llama.cpp | retrieval · succeeded | 24 tasks × 3 measured attempts | 72/72 | nDCG@10 93.78% on 24 queries, recall@10 100.00%, 163 passages/s indexed | 0.0146 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T120110Z-a8139405-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T120110Z-a8139405-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T120110Z-a8139405-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T120110Z-a8139405-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T120110Z-a8139405-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | granite-embedding-311m-multilingual-r2 · llama.cpp | retrieval · succeeded | 300 tasks × 3 measured attempts | 900/900 | nDCG@10 70.90% on 300 queries, recall@10 84.36%, 102 passages/s indexed | 0.0248 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T120110Z-a8139405-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T120110Z-a8139405-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T120110Z-a8139405-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T120110Z-a8139405-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T120110Z-a8139405-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | granite-embedding-english-r2 · llama.cpp | retrieval · succeeded | 284 tasks × 3 measured attempts | 852/852 | nDCG@10 62.38% on 284 queries, recall@10 77.10%, 141 passages/s indexed | 0.0079 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T115426Z-4f9828bc-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T115426Z-4f9828bc-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T115426Z-4f9828bc-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T115426Z-4f9828bc-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T115426Z-4f9828bc-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | granite-embedding-english-r2 · llama.cpp | retrieval · succeeded | 24 tasks × 3 measured attempts | 72/72 | nDCG@10 92.47% on 24 queries, recall@10 100.00%, 176 passages/s indexed | 0.0147 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T115426Z-4f9828bc-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T115426Z-4f9828bc-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T115426Z-4f9828bc-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T115426Z-4f9828bc-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T115426Z-4f9828bc-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | granite-embedding-english-r2 · llama.cpp | retrieval · succeeded | 300 tasks × 3 measured attempts | 900/900 | nDCG@10 75.87% on 300 queries, recall@10 89.17%, 106 passages/s indexed | 0.0246 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T115426Z-4f9828bc-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T115426Z-4f9828bc-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T115426Z-4f9828bc-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T115426Z-4f9828bc-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T115426Z-4f9828bc-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llama-nemotron-embed-1b-v2 · llama.cpp | retrieval · succeeded | 284 tasks × 3 measured attempts | 852/852 | nDCG@10 71.06% on 284 queries, recall@10 83.30%, 111 passages/s indexed | 0.00945 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llama-nemotron-embed-1b-v2 · llama.cpp | retrieval · succeeded | 24 tasks × 3 measured attempts | 72/72 | nDCG@10 97.94% on 24 queries, recall@10 100.00%, 135 passages/s indexed | 0.0121 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llama-nemotron-embed-1b-v2 · llama.cpp | retrieval · succeeded | 300 tasks × 3 measured attempts | 900/900 | nDCG@10 77.63% on 300 queries, recall@10 90.87%, 70.3 passages/s indexed | 0.0691 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | embeddinggemma-2 · llama.cpp | retrieval · succeeded | 284 tasks × 3 measured attempts | 852/852 | nDCG@10 61.99% on 284 queries, recall@10 73.85%, 86.5 passages/s indexed | 0.0229 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T113234Z-2a1ec833-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T113234Z-2a1ec833-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T113234Z-2a1ec833-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T113234Z-2a1ec833-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T113234Z-2a1ec833-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | embeddinggemma-2 · llama.cpp | retrieval · succeeded | 24 tasks × 3 measured attempts | 72/72 | nDCG@10 97.76% on 24 queries, recall@10 100.00%, 93.4 passages/s indexed | 0.0149 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T113234Z-2a1ec833-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T113234Z-2a1ec833-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T113234Z-2a1ec833-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T113234Z-2a1ec833-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T113234Z-2a1ec833-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | embeddinggemma-2 · llama.cpp | retrieval · succeeded | 300 tasks × 3 measured attempts | 900/900 | nDCG@10 86.25% on 300 queries, recall@10 94.76%, 72.4 passages/s indexed | 0.0269 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T113234Z-2a1ec833-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T113234Z-2a1ec833-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T113234Z-2a1ec833-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T113234Z-2a1ec833-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T113234Z-2a1ec833-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | voyage-4-nano · llama.cpp | retrieval · succeeded | 284 tasks × 3 measured attempts | 852/852 | nDCG@10 72.12% on 284 queries, recall@10 84.98%, 152 passages/s indexed | 0.00934 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T112219Z-d3ba15bf-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T112219Z-d3ba15bf-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T112219Z-d3ba15bf-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T112219Z-d3ba15bf-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T112219Z-d3ba15bf-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | voyage-4-nano · llama.cpp | retrieval · succeeded | 24 tasks × 3 measured attempts | 72/72 | nDCG@10 97.17% on 24 queries, recall@10 100.00%, 172 passages/s indexed | 0.0136 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T112219Z-d3ba15bf-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T112219Z-d3ba15bf-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T112219Z-d3ba15bf-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T112219Z-d3ba15bf-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T112219Z-d3ba15bf-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | voyage-4-nano · llama.cpp | retrieval · succeeded | 300 tasks × 3 measured attempts | 900/900 | nDCG@10 74.97% on 300 queries, recall@10 86.59%, 115 passages/s indexed | 0.0239 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T112219Z-d3ba15bf-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T112219Z-d3ba15bf-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T112219Z-d3ba15bf-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T112219Z-d3ba15bf-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T112219Z-d3ba15bf-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | qwen3-embedding-0.6b · llama.cpp | retrieval · succeeded | 284 tasks × 3 measured attempts | 852/852 | nDCG@10 62.05% on 284 queries, recall@10 75.25%, 93.9 passages/s indexed | 0.0201 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T111226Z-18c1d4dd-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T111226Z-18c1d4dd-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T111226Z-18c1d4dd-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T111226Z-18c1d4dd-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T111226Z-18c1d4dd-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | qwen3-embedding-0.6b · llama.cpp | retrieval · succeeded | 24 tasks × 3 measured attempts | 72/72 | nDCG@10 95.53% on 24 queries, recall@10 100.00%, 108 passages/s indexed | 0.0143 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T111226Z-18c1d4dd-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T111226Z-18c1d4dd-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T111226Z-18c1d4dd-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T111226Z-18c1d4dd-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T111226Z-18c1d4dd-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | qwen3-embedding-0.6b · llama.cpp | retrieval · succeeded | 300 tasks × 3 measured attempts | 900/900 | nDCG@10 69.74% on 300 queries, recall@10 83.43%, 68.4 passages/s indexed | 0.0408 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T111226Z-18c1d4dd-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T111226Z-18c1d4dd-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T111226Z-18c1d4dd-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T111226Z-18c1d4dd-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T111226Z-18c1d4dd-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | qwen3-embedding-4b · llama.cpp | retrieval · succeeded | 284 tasks × 3 measured attempts | 852/852 | nDCG@10 66.22% on 284 queries, recall@10 78.57%, 49.2 passages/s indexed | 0.0199 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T104931Z-f860b49b-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T104931Z-f860b49b-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T104931Z-f860b49b-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T104931Z-f860b49b-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T104931Z-f860b49b-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | qwen3-embedding-4b · llama.cpp | retrieval · succeeded | 24 tasks × 3 measured attempts | 72/72 | nDCG@10 96.16% on 24 queries, recall@10 100.00%, 70 passages/s indexed | 0.028 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T104931Z-f860b49b-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T104931Z-f860b49b-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T104931Z-f860b49b-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T104931Z-f860b49b-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T104931Z-f860b49b-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | qwen3-embedding-4b · llama.cpp | retrieval · succeeded | 300 tasks × 3 measured attempts | 900/900 | nDCG@10 78.48% on 300 queries, recall@10 92.50%, 25.9 passages/s indexed | 0.0262 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T104931Z-f860b49b-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T104931Z-f860b49b-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T104931Z-f860b49b-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T104931Z-f860b49b-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T104931Z-f860b49b-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | qwen3-embedding-8b · llama.cpp | retrieval · succeeded | 284 tasks × 3 measured attempts | 852/852 | nDCG@10 70.52% on 284 queries, recall@10 83.22%, 31.1 passages/s indexed | 0.0332 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T101216Z-7c324eeb-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T101216Z-7c324eeb-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T101216Z-7c324eeb-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T101216Z-7c324eeb-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T101216Z-7c324eeb-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | qwen3-embedding-8b · llama.cpp | retrieval · succeeded | 24 tasks × 3 measured attempts | 72/72 | nDCG@10 95.98% on 24 queries, recall@10 100.00%, 48 passages/s indexed | 0.0263 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T101216Z-7c324eeb-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T101216Z-7c324eeb-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T101216Z-7c324eeb-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T101216Z-7c324eeb-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T101216Z-7c324eeb-embed-embedding-models-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | qwen3-embedding-8b · llama.cpp | retrieval · succeeded | 300 tasks × 3 measured attempts | 900/900 | nDCG@10 78.55% on 300 queries, recall@10 92.06%, 15.5 passages/s indexed | 0.0366 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261215T101216Z-7c324eeb-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261215T101216Z-7c324eeb-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261215T101216Z-7c324eeb-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261215T101216Z-7c324eeb-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261215T101216Z-7c324eeb-embed-embedding-models-1/raw/measurements.jsonl.gz) |
 | 2026-12-06 | qwen3-embedding-8b · lmstudio | retrieval · succeeded | 284 tasks × 3 measured attempts | 852/852 | nDCG@10 70.52% on 284 queries, recall@10 83.22%, 24.7 passages/s indexed | 0.04 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/raw/measurements.jsonl.gz) |
 | 2026-12-06 | qwen3-embedding-8b · lmstudio | retrieval · succeeded | 24 tasks × 3 measured attempts | 72/72 | nDCG@10 95.98% on 24 queries, recall@10 100.00%, 37.4 passages/s indexed | 0.0355 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/raw/measurements.jsonl.gz) |
 | 2026-12-06 | qwen3-embedding-8b · lmstudio | retrieval · succeeded | 300 tasks × 3 measured attempts | 900/900 | nDCG@10 78.55% on 300 queries, recall@10 92.06%, 12.1 passages/s indexed | 0.0421 | not recorded | not recorded | [Report](../../../embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/README.md) · [Config](../../../embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/resolved-config.json) · [Manifest](../../../embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/manifest.json) · [CSV](../../../embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/summary.csv) · [Raw](../../../embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/raw/measurements.jsonl.gz) |

@@ -125,104 +125,107 @@ decision (2 tasks · 6 requests) **Best quality · 10 of 10 eligible pairs.**
 
 [All runs and settings](results/index/recommended/raider-windows/embedding-models.md)
 
-embedding-original-v1 (24 queries · 8192 context tokens) · legal-summarization-test (284 queries · 8192 context tokens) · scifact-test (300 queries · 8192 context tokens). Each column averages the workloads equally. Linked scores follow the same order. **Best quality · 2 of 21 eligible pairs.**
+embedding-original-v1 (24 queries · 8192 context tokens) · legal-summarization-test (284 queries · 8192 context tokens) · scifact-test (300 queries · 8192 context tokens). Each column averages the workloads equally. Linked scores follow the same order. **Best quality · 1 of 35 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | nDCG@10 | Recall@10 | Mean of medians (s) ↓ | Scores by workload |
 |---:|---|---|---:|---:|---:|---|
-| 1 | llama-nemotron-embed-1b-v2 | Ollama | 82.21% | 91.39% | 0.04145 | [Original 97.94%](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-a92e620e7775") · [Legal 71.06%](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-c143880b6771") · [SciFact 77.63%](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-190db6647eaf") |
-| 2 | llama-nemotron-embed-1b-v2 | KoboldCpp | 82.21% | 91.39% | 0.1036 | [Original 97.94%](results/embedding-models/campaign-20261205T174132Z-4bd29d68-embed-embedding-models-1/README.md "Job embed-embedding-models-1-ac5aef26274c") · [Legal 71.06%](results/embedding-models/campaign-20261205T174132Z-4bd29d68-embed-embedding-models-1/README.md "Job embed-embedding-models-1-f7d6885dd908") · [SciFact 77.63%](results/embedding-models/campaign-20261205T174132Z-4bd29d68-embed-embedding-models-1/README.md "Job embed-embedding-models-1-6521f97011e8") |
-| 3 | embeddinggemma-2 | LM Studio | 82.17% | 89.60% | 0.02268 | [Original 97.76%](results/embedding-models/campaign-20261205T232614Z-47ce908a-embed-embedding-models-1/README.md "Job embed-embedding-models-1-8991f4a7def3") · [Legal 62.14%](results/embedding-models/campaign-20261205T232614Z-47ce908a-embed-embedding-models-1/README.md "Job embed-embedding-models-1-edcf8028c3b6") · [SciFact 86.60%](results/embedding-models/campaign-20261205T232614Z-47ce908a-embed-embedding-models-1/README.md "Job embed-embedding-models-1-16619c644d87") |
-| 4 | embeddinggemma-2 | Ollama | 82.17% | 89.60% | 0.03189 | [Original 97.76%](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-0c9069efb513") · [Legal 62.14%](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-966ee337afb6") · [SciFact 86.60%](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-e44f8a0eb004") |
-| 5 | qwen3-embedding-8b | LM Studio | 81.68% | 91.76% | 0.03919 | [Original 95.98%](results/embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/README.md "Job embed-embedding-models-1-e151886f4631") · [Legal 70.52%](results/embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/README.md "Job embed-embedding-models-1-0bb39362366f") · [SciFact 78.55%](results/embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/README.md "Job embed-embedding-models-1-4b95a2a17595") |
+| 1 | llama-nemotron-embed-1b-v2 | ik_llama.cpp | 82.31% | 91.43% | 0.03454 | [Original 97.94%](results/embedding-models/campaign-20261215T134957Z-33b5b42f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-0e5f12ec607e") · [Legal 71.34%](results/embedding-models/campaign-20261215T134957Z-33b5b42f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-5c7338acf438") · [SciFact 77.65%](results/embedding-models/campaign-20261215T134957Z-33b5b42f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-271bf1317237") |
+| 2 | llama-nemotron-embed-1b-v2 | llama.cpp | 82.21% | 91.39% | 0.03022 | [Original 97.94%](results/embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1/README.md "Job embed-embedding-models-1-6e8c3a2726bd") · [Legal 71.06%](results/embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1/README.md "Job embed-embedding-models-1-5959b1497e9b") · [SciFact 77.63%](results/embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1/README.md "Job embed-embedding-models-1-7d9b26f6bd28") |
+| 3 | llama-nemotron-embed-1b-v2 | Ollama | 82.21% | 91.39% | 0.04145 | [Original 97.94%](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-a92e620e7775") · [Legal 71.06%](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-c143880b6771") · [SciFact 77.63%](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-190db6647eaf") |
+| 4 | llama-nemotron-embed-1b-v2 | KoboldCpp | 82.21% | 91.39% | 0.1036 | [Original 97.94%](results/embedding-models/campaign-20261205T174132Z-4bd29d68-embed-embedding-models-1/README.md "Job embed-embedding-models-1-ac5aef26274c") · [Legal 71.06%](results/embedding-models/campaign-20261205T174132Z-4bd29d68-embed-embedding-models-1/README.md "Job embed-embedding-models-1-f7d6885dd908") · [SciFact 77.63%](results/embedding-models/campaign-20261205T174132Z-4bd29d68-embed-embedding-models-1/README.md "Job embed-embedding-models-1-6521f97011e8") |
+| 5 | embeddinggemma-2 | LM Studio | 82.17% | 89.60% | 0.02268 | [Original 97.76%](results/embedding-models/campaign-20261205T232614Z-47ce908a-embed-embedding-models-1/README.md "Job embed-embedding-models-1-8991f4a7def3") · [Legal 62.14%](results/embedding-models/campaign-20261205T232614Z-47ce908a-embed-embedding-models-1/README.md "Job embed-embedding-models-1-edcf8028c3b6") · [SciFact 86.60%](results/embedding-models/campaign-20261205T232614Z-47ce908a-embed-embedding-models-1/README.md "Job embed-embedding-models-1-16619c644d87") |
 
 <details><summary>Top five by workload and settings</summary>
 
-embedding-original-v1 (24 queries · 8192 context tokens) **Best quality · 3 of 22 eligible pairs.**
+embedding-original-v1 (24 queries · 8192 context tokens) **Best quality · 5 of 36 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | nDCG@10 | Recall@10 | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
 | 1 | bge-m3 | LM Studio | 97.98% | 100.00% | 0.01333 | [2026-12-05](results/embedding-models/campaign-20261205T235229Z-cd36faec-embed-embedding-models-1/README.md "Job embed-embedding-models-1-2a1759ed347e") |
-| 2 | bge-m3 | Ollama | 97.98% | 100.00% | 0.02115 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-bb961a212401") |
-| 3 | bge-m3 | KoboldCpp | 97.98% | 100.00% | 0.06287 | [2026-12-05](results/embedding-models/campaign-20261205T195330Z-9afa3c02-embed-embedding-models-1/README.md "Job embed-embedding-models-1-ad7224cc1f38") |
-| 4 | llama-nemotron-embed-1b-v2 | Ollama | 97.94% | 100.00% | 0.02543 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-a92e620e7775") |
-| 5 | llama-nemotron-embed-1b-v2 | KoboldCpp | 97.94% | 100.00% | 0.09914 | [2026-12-05](results/embedding-models/campaign-20261205T174132Z-4bd29d68-embed-embedding-models-1/README.md "Job embed-embedding-models-1-ac5aef26274c") |
+| 2 | bge-m3 | ik_llama.cpp | 97.98% | 100.00% | 0.01455 | [2026-12-15](results/embedding-models/campaign-20261215T140919Z-f9d75e50-embed-embedding-models-1/README.md "Job embed-embedding-models-1-644dd2835794") |
+| 3 | bge-m3 | llama.cpp | 97.98% | 100.00% | 0.0164 | [2026-12-15](results/embedding-models/campaign-20261215T122611Z-22efa248-embed-embedding-models-1/README.md "Job embed-embedding-models-1-153fa74ab78c") |
+| 4 | bge-m3 | Ollama | 97.98% | 100.00% | 0.02115 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-bb961a212401") |
+| 5 | bge-m3 | KoboldCpp | 97.98% | 100.00% | 0.06287 | [2026-12-05](results/embedding-models/campaign-20261205T195330Z-9afa3c02-embed-embedding-models-1/README.md "Job embed-embedding-models-1-ad7224cc1f38") |
 
-embedding-original-v1 (24 queries · 512 context tokens) **Best quality · 2 of 5 eligible pairs.**
+embedding-original-v1 (24 queries · 512 context tokens) **Best quality · 3 of 7 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | nDCG@10 | Recall@10 | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
 | 1 | nomic-embed-text-v2-moe | LM Studio | 97.68% | 100.00% | 0.009163 | [2026-12-05](results/embedding-models/campaign-20261205T233540Z-a59bee8e-embed-embedding-models-1/README.md "Job embed-embedding-models-1-37de99b49711") |
-| 2 | nomic-embed-text-v2-moe | Ollama | 97.68% | 100.00% | 0.02905 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-940b5782c370") |
-| 3 | nomic-embed-text-v2-moe | KoboldCpp | 97.13% | 100.00% | 0.06279 | [2026-12-05](results/embedding-models/campaign-20261205T181327Z-284d8dce-embed-embedding-models-1/README.md "Job embed-embedding-models-1-3b12e258ff9b") |
-| 4 | lfm2.5-embedding-350m | Ollama | 95.39% | 100.00% | 0.01348 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-dbbbf9f972df") |
-| 5 | lfm2.5-embedding-350m | KoboldCpp | 95.39% | 100.00% | 0.07775 | [2026-12-05](results/embedding-models/campaign-20261205T172628Z-122167b5-embed-embedding-models-1/README.md "Job embed-embedding-models-1-c44983e88b0c") |
+| 2 | nomic-embed-text-v2-moe | llama.cpp | 97.68% | 100.00% | 0.01477 | [2026-12-15](results/embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1/README.md "Job embed-embedding-models-1-aff2521ee6d9") |
+| 3 | nomic-embed-text-v2-moe | Ollama | 97.68% | 100.00% | 0.02905 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-940b5782c370") |
+| 4 | nomic-embed-text-v2-moe | KoboldCpp | 97.13% | 100.00% | 0.06279 | [2026-12-05](results/embedding-models/campaign-20261205T181327Z-284d8dce-embed-embedding-models-1/README.md "Job embed-embedding-models-1-3b12e258ff9b") |
+| 5 | lfm2.5-embedding-350m | Ollama | 95.39% | 100.00% | 0.01348 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-dbbbf9f972df") |
 
-embedding-original-v1 (24 queries · 2048 context tokens) **Best quality · 1 of 4 eligible pairs.**
+embedding-original-v1 (24 queries · 2048 context tokens) **Best quality · 1 of 6 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | nDCG@10 | Recall@10 | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
 | 1 | embeddinggemma-300m | Ollama | 97.20% | 100.00% | 0.01613 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-45e880e2adfa") |
 | 2 | nomic-embed-text-v1.5 | Ollama | 92.71% | 100.00% | 0.01122 | [2026-12-05](results/embedding-models/campaign-20261205T135852Z-4f6e24bc-embed-embedding-models-1/README.md "Job embed-embedding-models-1-18e2d3bd4530") |
 | 3 | nomic-embed-text-v1.5 | LM Studio | 92.71% | 100.00% | 0.01439 | [2026-12-05](results/embedding-models/campaign-20261205T141453Z-0447188b-embed-embedding-models-1/README.md "Job embed-embedding-models-1-feea70f748b6") |
-| 4 | nomic-embed-text-v1.5 | KoboldCpp | 92.71% | 100.00% | 0.06266 | [2026-12-05](results/embedding-models/campaign-20261205T140705Z-70ee9649-embed-embedding-models-1/README.md "Job embed-embedding-models-1-ae1af5222fd9") |
+| 4 | nomic-embed-text-v1.5 | llama.cpp | 92.71% | 100.00% | 0.01472 | [2026-12-15](results/embedding-models/campaign-20261215T121313Z-1047b19a-embed-embedding-models-1/README.md "Job embed-embedding-models-1-ad4a3cef8095") |
+| 5 | nomic-embed-text-v1.5 | KoboldCpp | 92.71% | 100.00% | 0.06266 | [2026-12-05](results/embedding-models/campaign-20261205T140705Z-70ee9649-embed-embedding-models-1/README.md "Job embed-embedding-models-1-ae1af5222fd9") |
 
-legal-summarization-test (284 queries · 8192 context tokens) **Best quality · 1 of 21 eligible pairs.**
+legal-summarization-test (284 queries · 8192 context tokens) **Best quality · 2 of 35 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | nDCG@10 | Recall@10 | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
-| 1 | voyage-4-nano | Ollama | 72.12% | 84.98% | 0.03074 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-60eec540309f") |
-| 2 | llama-nemotron-embed-1b-v2 | Ollama | 71.06% | 83.30% | 0.02309 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-c143880b6771") |
-| 3 | llama-nemotron-embed-1b-v2 | KoboldCpp | 71.06% | 83.30% | 0.08617 | [2026-12-05](results/embedding-models/campaign-20261205T174132Z-4bd29d68-embed-embedding-models-1/README.md "Job embed-embedding-models-1-f7d6885dd908") |
-| 4 | qwen3-embedding-8b | LM Studio | 70.52% | 83.22% | 0.04003 | [2026-12-06](results/embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/README.md "Job embed-embedding-models-1-0bb39362366f") |
-| 5 | qwen3-embedding-8b | Ollama | 70.52% | 83.22% | 0.0402 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-e3a38bc91915") |
+| 1 | voyage-4-nano | llama.cpp | 72.12% | 84.98% | 0.009342 | [2026-12-15](results/embedding-models/campaign-20261215T112219Z-d3ba15bf-embed-embedding-models-1/README.md "Job embed-embedding-models-1-84fc913f9bcf") |
+| 2 | voyage-4-nano | Ollama | 72.12% | 84.98% | 0.03074 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-60eec540309f") |
+| 3 | llama-nemotron-embed-1b-v2 | ik_llama.cpp | 71.34% | 83.42% | 0.009892 | [2026-12-15](results/embedding-models/campaign-20261215T134957Z-33b5b42f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-5c7338acf438") |
+| 4 | llama-nemotron-embed-1b-v2 | llama.cpp | 71.06% | 83.30% | 0.009449 | [2026-12-15](results/embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1/README.md "Job embed-embedding-models-1-5959b1497e9b") |
+| 5 | llama-nemotron-embed-1b-v2 | Ollama | 71.06% | 83.30% | 0.02309 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-c143880b6771") |
 
-legal-summarization-test (284 queries · 512 context tokens) **Best quality · 1 of 5 eligible pairs.**
+legal-summarization-test (284 queries · 512 context tokens) **Best quality · 1 of 7 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | nDCG@10 | Recall@10 | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
 | 1 | nomic-embed-text-v2-moe | KoboldCpp | 65.28% | 79.49% | 0.07052 | [2026-12-05](results/embedding-models/campaign-20261205T181327Z-284d8dce-embed-embedding-models-1/README.md "Job embed-embedding-models-1-a10621d41113") |
 | 2 | nomic-embed-text-v2-moe | Ollama | 65.17% | 79.93% | 0.02876 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-04b69b7dcd42") |
 | 3 | nomic-embed-text-v2-moe | LM Studio | 65.17% | 79.93% | 0.02079 | [2026-12-05](results/embedding-models/campaign-20261205T233540Z-a59bee8e-embed-embedding-models-1/README.md "Job embed-embedding-models-1-c308df1c735f") |
-| 4 | lfm2.5-embedding-350m | Ollama | 61.18% | 75.36% | 0.03205 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-08c0ab7d883c") |
-| 5 | lfm2.5-embedding-350m | KoboldCpp | 61.15% | 75.47% | 0.08353 | [2026-12-05](results/embedding-models/campaign-20261205T172628Z-122167b5-embed-embedding-models-1/README.md "Job embed-embedding-models-1-72a2dc93c21e") |
+| 4 | nomic-embed-text-v2-moe | llama.cpp | 65.14% | 79.49% | 0.007482 | [2026-12-15](results/embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1/README.md "Job embed-embedding-models-1-aa0761202764") |
+| 5 | lfm2.5-embedding-350m | llama.cpp | 61.18% | 75.36% | 0.02008 | [2026-12-15](results/embedding-models/campaign-20261215T121850Z-0ddeb533-embed-embedding-models-1/README.md "Job embed-embedding-models-1-785452921819") |
 
-legal-summarization-test (284 queries · 2048 context tokens) **Best quality · 1 of 4 eligible pairs.**
+legal-summarization-test (284 queries · 2048 context tokens) **Best quality · 1 of 6 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | nDCG@10 | Recall@10 | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
 | 1 | embeddinggemma-300m | Ollama | 68.53% | 81.53% | 0.03447 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-47ab5043d97a") |
-| 2 | nomic-embed-text-v1.5 | LM Studio | 61.47% | 76.30% | 0.02077 | [2026-12-05](results/embedding-models/campaign-20261205T141453Z-0447188b-embed-embedding-models-1/README.md "Job embed-embedding-models-1-f37bc28b542a") |
-| 3 | nomic-embed-text-v1.5 | Ollama | 61.47% | 76.30% | 0.0255 | [2026-12-05](results/embedding-models/campaign-20261205T135852Z-4f6e24bc-embed-embedding-models-1/README.md "Job embed-embedding-models-1-b5353e391d19") |
-| 4 | nomic-embed-text-v1.5 | KoboldCpp | 61.47% | 76.30% | 0.05583 | [2026-12-05](results/embedding-models/campaign-20261205T140705Z-70ee9649-embed-embedding-models-1/README.md "Job embed-embedding-models-1-cf666a1f5c10") |
+| 2 | nomic-embed-text-v1.5 | ik_llama.cpp | 61.53% | 76.30% | 0.007635 | [2026-12-15](results/embedding-models/campaign-20261215T140338Z-dafa377f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-35dec8df8a85") |
+| 3 | nomic-embed-text-v1.5 | llama.cpp | 61.47% | 76.30% | 0.007541 | [2026-12-15](results/embedding-models/campaign-20261215T121313Z-1047b19a-embed-embedding-models-1/README.md "Job embed-embedding-models-1-0276ecbd7437") |
+| 4 | nomic-embed-text-v1.5 | LM Studio | 61.47% | 76.30% | 0.02077 | [2026-12-05](results/embedding-models/campaign-20261205T141453Z-0447188b-embed-embedding-models-1/README.md "Job embed-embedding-models-1-f37bc28b542a") |
+| 5 | nomic-embed-text-v1.5 | Ollama | 61.47% | 76.30% | 0.0255 | [2026-12-05](results/embedding-models/campaign-20261205T135852Z-4f6e24bc-embed-embedding-models-1/README.md "Job embed-embedding-models-1-b5353e391d19") |
 
-scifact-test (300 queries · 8192 context tokens) **Best quality · 2 of 22 eligible pairs.**
+scifact-test (300 queries · 8192 context tokens) **Best quality · 2 of 36 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | nDCG@10 | Recall@10 | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
 | 1 | embeddinggemma-2 | Ollama | 86.60% | 95.09% | 0.03414 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-e44f8a0eb004") |
 | 2 | embeddinggemma-2 | LM Studio | 86.60% | 95.09% | 0.03444 | [2026-12-05](results/embedding-models/campaign-20261205T232614Z-47ce908a-embed-embedding-models-1/README.md "Job embed-embedding-models-1-16619c644d87") |
-| 3 | qwen3-embedding-4b | KoboldCpp | 78.69% | 92.50% | 0.1828 | [2026-12-05](results/embedding-models/campaign-20261205T201053Z-38736270-embed-embedding-models-1/README.md "Job embed-embedding-models-1-1e2fc7bc62b1") |
-| 4 | qwen3-embedding-8b | Ollama | 78.55% | 92.06% | 0.04133 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-184915f38855") |
-| 5 | qwen3-embedding-8b | LM Studio | 78.55% | 92.06% | 0.04206 | [2026-12-06](results/embedding-models/campaign-20261206T002945Z-cd67d6e2-embed-embedding-models-1/README.md "Job embed-embedding-models-1-4b95a2a17595") |
+| 3 | embeddinggemma-2 | llama.cpp | 86.25% | 94.76% | 0.0269 | [2026-12-15](results/embedding-models/campaign-20261215T113234Z-2a1ec833-embed-embedding-models-1/README.md "Job embed-embedding-models-1-45a55884c63f") |
+| 4 | qwen3-embedding-4b | KoboldCpp | 78.69% | 92.50% | 0.1828 | [2026-12-05](results/embedding-models/campaign-20261205T201053Z-38736270-embed-embedding-models-1/README.md "Job embed-embedding-models-1-1e2fc7bc62b1") |
+| 5 | qwen3-embedding-8b | ik_llama.cpp | 78.67% | 92.06% | 0.03718 | [2026-12-15](results/embedding-models/campaign-20261215T123556Z-0e1dd4f9-embed-embedding-models-1/README.md "Job embed-embedding-models-1-babefa5f579e") |
 
-scifact-test (300 queries · 512 context tokens) **Best quality · 1 of 5 eligible pairs.**
+scifact-test (300 queries · 512 context tokens) **Best quality · 1 of 7 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | nDCG@10 | Recall@10 | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
 | 1 | lfm2.5-embedding-350m | KoboldCpp | 70.34% | 83.96% | 0.03964 | [2026-12-05](results/embedding-models/campaign-20261205T172628Z-122167b5-embed-embedding-models-1/README.md "Job embed-embedding-models-1-db7682edd575") |
-| 2 | lfm2.5-embedding-350m | Ollama | 70.15% | 83.62% | 0.03738 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-3b2d22102f80") |
-| 3 | nomic-embed-text-v2-moe | LM Studio | 67.35% | 80.22% | 0.03429 | [2026-12-05](results/embedding-models/campaign-20261205T233540Z-a59bee8e-embed-embedding-models-1/README.md "Job embed-embedding-models-1-c70b2dd05a5a") |
-| 4 | nomic-embed-text-v2-moe | Ollama | 67.35% | 80.22% | 0.03473 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-2adffa1143b1") |
-| 5 | nomic-embed-text-v2-moe | KoboldCpp | 66.89% | 80.22% | 0.02685 | [2026-12-05](results/embedding-models/campaign-20261205T181327Z-284d8dce-embed-embedding-models-1/README.md "Job embed-embedding-models-1-9d0ef8313983") |
+| 2 | lfm2.5-embedding-350m | llama.cpp | 70.15% | 83.62% | 0.02676 | [2026-12-15](results/embedding-models/campaign-20261215T121850Z-0ddeb533-embed-embedding-models-1/README.md "Job embed-embedding-models-1-6adc45cb42db") |
+| 3 | lfm2.5-embedding-350m | Ollama | 70.15% | 83.62% | 0.03738 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-3b2d22102f80") |
+| 4 | nomic-embed-text-v2-moe | llama.cpp | 67.40% | 80.40% | 0.02686 | [2026-12-15](results/embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1/README.md "Job embed-embedding-models-1-7fd42d0e8eab") |
+| 5 | nomic-embed-text-v2-moe | LM Studio | 67.35% | 80.22% | 0.03429 | [2026-12-05](results/embedding-models/campaign-20261205T233540Z-a59bee8e-embed-embedding-models-1/README.md "Job embed-embedding-models-1-c70b2dd05a5a") |
 
-scifact-test (300 queries · 2048 context tokens) **Best quality · 1 of 4 eligible pairs.**
+scifact-test (300 queries · 2048 context tokens) **Best quality · 1 of 6 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | nDCG@10 | Recall@10 | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
 | 1 | embeddinggemma-300m | Ollama | 78.65% | 91.62% | 0.03098 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-52d24a6df985") |
 | 2 | nomic-embed-text-v1.5 | LM Studio | 70.49% | 84.29% | 0.02312 | [2026-12-05](results/embedding-models/campaign-20261205T141453Z-0447188b-embed-embedding-models-1/README.md "Job embed-embedding-models-1-d7666284b687") |
 | 3 | nomic-embed-text-v1.5 | KoboldCpp | 70.49% | 84.29% | 0.02356 | [2026-12-05](results/embedding-models/campaign-20261205T140705Z-70ee9649-embed-embedding-models-1/README.md "Job embed-embedding-models-1-96d51e259910") |
-| 4 | nomic-embed-text-v1.5 | Ollama | 70.49% | 84.29% | 0.02871 | [2026-12-05](results/embedding-models/campaign-20261205T135852Z-4f6e24bc-embed-embedding-models-1/README.md "Job embed-embedding-models-1-f9f1015098ca") |
+| 4 | nomic-embed-text-v1.5 | llama.cpp | 70.49% | 84.29% | 0.02421 | [2026-12-15](results/embedding-models/campaign-20261215T121313Z-1047b19a-embed-embedding-models-1/README.md "Job embed-embedding-models-1-c754f1bf3adc") |
+| 5 | nomic-embed-text-v1.5 | Ollama | 70.49% | 84.29% | 0.02871 | [2026-12-05](results/embedding-models/campaign-20261205T135852Z-4f6e24bc-embed-embedding-models-1/README.md "Job embed-embedding-models-1-f9f1015098ca") |
 
 </details>
 
