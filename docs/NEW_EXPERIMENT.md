@@ -7,6 +7,13 @@
 5. Emit `requests.jsonl` with task/category IDs, status, repetition, warmup/synthetic labels and applicable measured values; use metadata/telemetry files for provenance. Preserve null for unavailable measurements. Register a custom exporter/summary if your experiment's metrics do not fit the shared report fields.
 6. Add deterministic protocol/metric fixtures and an example campaign. Keep optional runtime dependencies isolated. Verify your new experiment with the existing campaign planner, scheduler and report workflow.
 
+## Help readers choose and reproduce a run
+
+- Start the experiment README with the user decision, quality measure, independent unit and one failure example. Identify fixtures, projections and unmeasured claims explicitly.
+- Link to the hardware rankings and the versioned workload, its license and the grader. Add a runnable example with its expected report and a path back to the full protocol.
+- Update the [experiment list and coverage table](../src/llm_eval/reporting/recommend.py), [ranking logic](../src/llm_eval/reporting/rankings.py) and [test data guide](TEST_DATA.md). Check that an empty profile never names a winner.
+- Use a [visual and a table](VISUAL_GUIDE.md) with units, counts, source links and the date. Rebuild the index and rankings and check that the links survive regeneration.
+
 ## Optional plugin hooks
 
 A plugin module may also export any of these. Experiments that do not export them keep the default behavior.

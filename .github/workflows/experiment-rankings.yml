@@ -1,0 +1,83 @@
+name: Refresh experiment rankings
+
+on:
+  schedule:
+    - cron: "17 8 * * *"  # 08:17 UTC, one hour after the last nightly pin check
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Show the proposed changes without pushing or opening a pull request"
+        type: boolean
+        default: true
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: experiment-rankings
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      BASE: ${{ github.event.repository.default_branch }}
+      PYTHONPATH: src
+    steps:
+      - name: Wait for today's earlier scheduled workflows
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          today=$(date -u +%F)
+          for attempt in {1..31}; do
+            pending=()
+            for workflow in upstream-pins.yml model-discovery.yml model-pins.yml; do
+              state=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs" \
+                -f event=schedule -f branch="$BASE" -f created="$today" \
+                --jq '.workflow_runs[0].status // "missing"')
+              if [[ "$state" != completed ]]; then pending+=("$workflow=$state"); fi
+            done
+            if (( ${#pending[@]} == 0 )); then exit 0; fi
+            echo "Waiting for ${pending[*]}"
+            if (( attempt < 31 )); then sleep 60; fi
+          done
+          echo "::error::Earlier nightly runs did not finish. Check their status and dispatch a manual refresh."
+          exit 1
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      # A result can land between guide generation and merge. Rebuild from the
+      # checked-out archive even if no manifests changed since the guide commit.
+      - name: Verify the archive and compare the top five
+        id: rank
+        run: |
+          set -euo pipefail
+          python -m llm_eval verify-results
+          python -m llm_eval rank-results
+          python scripts/ranking_changes.py
+
+      - name: Validate the proposed guide
+        if: steps.rank.outputs.changed == 'true'
+        run: |
+          python -m unittest discover -s tests -p 'test_rankings.py' -v
+          python -m llm_eval rank-results --check
+          git diff --check -- docs/RANKINGS.md
+          git diff -- docs/RANKINGS.md
+
+      - name: Open or refresh the rankings pull request
+        if: steps.rank.outputs.changed == 'true' && (github.event_name == 'schedule' || !inputs.dry_run)
+        env:
+          GH_TOKEN: ${{ secrets.UPSTREAM_BUMP_TOKEN }}
+        run: bash scripts/ranking_pr.sh

@@ -2,6 +2,8 @@
 
 Choose an experiment to see its current workload and the next test that would support a hardware-specific recommendation. These are the checked-in suites and published examples at the December 2026 baseline. Each run selects its own tasks. Use the linked job and its suite hash to establish what actually ran.
 
+For reuse of the authored examples, see the [embedding workload license](../experiments/embedding-models/workloads/LICENSE.md) and [summarization workload license](../experiments/summarization/workloads/LICENSE.md). Each external dataset has its own terms.
+
 | Experiment | Current data and scope | Next data to collect and how to grade it |
 |---|---|---|
 | [Hardware fit](../experiments/hardware-fit/README.md) | The measured WSL example used nine short prompts from reasoning, coding and math, each three times. The context sweep separately generates token-length probes. Projections have zero prompts. | Pair actual 2K, 4K and near-8K inputs with an output reserve. Hide different facts near the beginning, middle and end, plus unanswerable controls. Grade retrieved facts and sustained residency separately. Freeze the memory forecast before measurement. |

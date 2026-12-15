@@ -1,5 +1,7 @@
 # Legal models experiment
 
+[Top 5 model and server combinations by hardware and OS](../../docs/RANKINGS.md#legal-models)
+
 Its id is `legal-models`; until 2026-11-24 it was `legal-benchmark`. Attempts, manifests, reports and published bundles of that time keep the former id and stay valid: the plugin reads both ids as its own, still claims content that carries the former id, and computes cohort digests with the former id so that a run after the rename is comparable with one before it. A new campaign must name `legal-models`; the planner refuses the former id, and a run never mixes the two ids. A campaign planned before the rename still reports under the former id, with the bytes it always had. Its plan and its attempts name the suite by the path it had then (`experiments/legal-benchmark/...`). A step that only reads such an attempt takes the suite from its own case or argument and binds it to the attempt by the lock digest: a `score` job, the `routing` commands `replay`, `verify`, `evaluate` and `calibrate`, a case that pins an earlier calibration, and the review packet with `--suite`. Reporting or publishing the old campaign itself needs the suite file at its old path: keep a checkout or worktree of its measured revision at the campaign's root.
 
 Measures whether locally served models can retrieve applicable law, analyze a matter packet and draft a source-grounded internal screening memo **for human review**. The experiment never files, charges, contacts anyone or discloses evidence, and every output carries `review_required: true`.

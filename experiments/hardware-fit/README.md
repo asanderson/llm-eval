@@ -1,5 +1,7 @@
 # Hardware fit: the best model artifact that stays inside GPU VRAM
 
+[Top 5 model and server combinations by hardware and OS](../../docs/RANKINGS.md#hardware-fit)
+
 `hardware-fit` answers one question for one hardware configuration: which model artifact (a model at one quantization) is the best fit when every layer, the key and value cache and the compute buffers must stay inside GPU VRAM. The weights must stay there too, except the input embedding tables that llama.cpp and the engines built on it keep in host memory by design. For most models these tables are a few percent of the weights; for a model with per-layer embeddings they are close to half (see the rise basis under [Measured](#measured)).
 
 It is the counterpart of [model offloading](../model-offloading/README.md). That experiment requires weights larger than VRAM and measures the split between GPU and RAM. This one refuses that regime: a run that leaves VRAM fails.

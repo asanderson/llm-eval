@@ -1,5 +1,7 @@
 # A visual guide to llm-eval
 
+[Hardware coverage](#where-do-we-have-hardware-evidence) · [Response deadlines](#how-long-can-the-user-wait) · [Retrieval workloads](#what-should-a-search-team-compare) · [Answer format](#why-do-answer-format-and-accuracy-get-separate-scores)
+
 Start with the question you want to answer. A fixture helps you learn the software. Choosing a deployment requires scored answers on the target hardware. [Experiment guides](../README.md#experiments) · [All models and harnesses by hardware](results/README.md#what-ran-on-this-hardware)
 
 ## Which setup path should I take?
@@ -23,24 +25,48 @@ Start with the question you want to answer. A fixture helps you learn the softwa
 
 ## Where do we have hardware evidence?
 
-This snapshot covers the MSI Raider 18 HX AI through December 3, 2026 UTC. Columns are three OS configurations of the same physical laptop. Each count is a published job. Failed jobs are included in the preceding counts and shown separately. A dash means there was no published job for that cell.
+[Open the current experiment and hardware table](../README.md#measured-results). Read across a row to see which operating systems have published runs. Select a cell to see model, server, settings and failures. Select the experiment name to open the top five. The [full inventory](results/README.md#what-ran-on-this-hardware) includes every job.
 
-<!-- coverage:start -->
+A fixture verifies software. A projection estimates capacity. A successful job completes a run. To choose a setup, check the workload, the score denominator and whether the evidence meets your requirements. These two worked examples use fixed historical reports so the calculations can be reproduced even as the rankings change.
 
-| Experiment | Native Windows | WSL2 | Native Ubuntu |
-|---|---|---|---|
-| [Hardware fit](results/index/experiment/hardware-fit.md) | — | 11 model runs · 2 projections · 1 failed | — |
-| [Model offloading](results/index/experiment/model-offloading.md) | 106 model runs · 6 failed | 54 model runs · 2 failed | — |
-| [Decision models](results/index/experiment/decision-models.md) | 4 model runs | 22 model runs | 1 fixture |
-| [Legal models](results/index/experiment/legal-models.md) | 1 score-only · 1 fixture · 2 model runs | 1 score-only · 1 fixture · 2 model runs | — |
-| [Summarization](results/index/experiment/summarization.md) | 9 model runs · 2 failed | — | — |
-| [Categorization](results/index/experiment/categorization.md) | 18 model runs · 4 failed | — | — |
-| [Visual analysis](results/index/experiment/visual-analysis.md) | 6 model runs | — | — |
-| [Transcription](results/index/experiment/transcription.md) | 5 model runs | — | — |
+## How long can the user wait?
 
-<!-- coverage:end -->
+![GPT-OSS on Windows. Ollama leads at one second, LM Studio at two. Both eventually deliver 24 correct responses in 27 attempts.](../diagrams/reader-guide/correct-by-deadline.png)
 
-The native Ubuntu routing fixture checks the protocol. A measured run on that OS would fill a different evidence gap. A model run can use a small authored workload. For example, the offloading jobs in this snapshot used category smoke tests. Open a row to inspect the workload before drawing an accuracy conclusion. [Current, complete hardware inventory](results/README.md#what-ran-on-this-hardware)
+With a one-second deadline, Ollama delivers six more correct replies than LM Studio. At two seconds LM Studio leads by three. Both pass the same number of checks overall. The example gives late and incorrect replies zero credit. It uses client wall time on the latest attempt, excluding warmups.
+
+<!-- deadline:start -->
+
+| Server | Within 1 s | Within 2 s | Any time |
+|---|---:|---:|---:|
+| Ollama | 21/27 | 21/27 | 24/27 |
+| LM Studio | 15/27 | 24/27 | 24/27 |
+| KoboldCpp | 15/27 | 15/27 | 15/27 |
+
+[Report](results/hardware-fit/campaign-20261204T133648Z-f313683c-fit-hardware-fit-1/README.md) · [Raw requests](results/hardware-fit/campaign-20261204T133648Z-f313683c-fit-hardware-fit-1/raw/measurements.jsonl.gz)
+
+<!-- deadline:end -->
+
+These thresholds illustrate a service requirement. Choose yours before the experiment. Nine prompts repeated three times provide limited evidence about new inputs. Check [how placement was verified](../experiments/hardware-fit/README.md#reading-a-fit-record) before assuming the whole workload stayed on GPU.
+
+## What should a search team compare?
+
+![Four Windows retrieval configurations. BGE-M3 leads on the original collection, Voyage on legal, EmbeddingGemma on SciFact and Nemotron on the three-suite mean.](../diagrams/reader-guide/retrieval-by-collection.png)
+
+A search team retrieving scientific evidence would start with EmbeddingGemma 2. A team searching the legal collection would start with Voyage 4 Nano. The equally weighted average favors a fourth configuration. Read **down a column** to compare systems on the same queries. nDCG@10 rewards placing the most relevant results near the top.
+
+<!-- retrieval:start -->
+
+| Model and server | Original | Legal | SciFact | Equal mean |
+|---|---:|---:|---:|---:|
+| bge-m3 · LM Studio | **[97.98%](results/embedding-models/campaign-20261205T235229Z-cd36faec-embed-embedding-models-1/README.md "Job embed-embedding-models-1-2a1759ed347e")** | [63.13%](results/embedding-models/campaign-20261205T235229Z-cd36faec-embed-embedding-models-1/README.md "Job embed-embedding-models-1-2fd2043ae213") | [64.35%](results/embedding-models/campaign-20261205T235229Z-cd36faec-embed-embedding-models-1/README.md "Job embed-embedding-models-1-a7cb812899e5") | 75.15% |
+| voyage-4-nano · Ollama | [97.17%](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-5db683d638e1") | **[72.12%](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-60eec540309f")** | [74.97%](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-906d42008477") | 81.42% |
+| embeddinggemma-2 · Ollama | [97.76%](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-0c9069efb513") | [62.14%](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-966ee337afb6") | **[86.60%](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-e44f8a0eb004")** | 82.17% |
+| llama-nemotron-embed-1b-v2 · Ollama | [97.94%](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-a92e620e7775") | [71.06%](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-c143880b6771") | [77.63%](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-190db6647eaf") | **82.21%** |
+
+<!-- retrieval:end -->
+
+Each percentage in a collection column opens its source report. The four rows show the first pair for each column after the [quality and timing tie breaks](RESULTS.md#how-the-top-five-are-selected). All 21 compared pairs completed all three collections. Several servers tie on quality. Validate on held-out queries and check [query latency, recall and indexing speed](../experiments/embedding-models/README.md#scores-and-denominators) before selecting a server.
 
 ## Why do answer format and accuracy get separate scores?
 
