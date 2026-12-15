@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-12-14",
+  "checked_on": "2026-12-15",
   "qualification": "Recipe pins, not verified laptop installations. Transitive Python dependencies are captured with pip freeze after installation; not a fully hashed dependency lock.",
   "harness_packages": [
     "psutil==7.2.2"
@@ -22,7 +22,7 @@
     "ik_llama.cpp": {
       "kind": "cmake",
       "repository": "https://github.com/ikawrakow/ik_llama.cpp.git",
-      "revision": "b08153acfd660798cb90ec386212e51d27a6a2c9"
+      "revision": "cbccaf356e139553a06ad11f0ff22e77378ab524"
     },
     "ktransformers": {
       "kind": "pip",
@@ -105,12 +105,12 @@
     "strata": {
       "kind": "strata",
       "repository": "https://github.com/Niko1221/Strata.git",
-      "revision": "68d642db54d4e41054f74ff09d9d173dbcaa446d"
+      "revision": "53f58154dc32c889d34be7ccd2a0985fc4fa97c7"
     },
     "lmstudio": {
       "kind": "lmstudio",
-      "version": "0.4.30+2",
-      "release_date": "2026-12-05",
+      "version": "0.4.31+1",
+      "release_date": "2026-12-10",
       "installation": "operator-installed; setup verifies the lms CLI and launch verifies the running app/daemon version",
       "cli_paths": {
         "linux": "~/.lmstudio/bin/lms",
@@ -119,15 +119,15 @@
       "winget_id": "ElementLabs.LMStudio",
       "assets": {
         "windows": {
-          "url": "https://installers.lmstudio.ai/win32/x64/0.4.30-2/LM-Studio-0.4.30-2-x64.exe",
-          "sha256": "efecb2fdda3caf1d54176af498181b4b84331c2e1e7a01201d2d3712cab4191c",
-          "filename": "LM-Studio-0.4.30-2-x64.exe",
-          "sha256_source": "https://github.com/microsoft/winget-pkgs/blob/master/manifests/e/ElementLabs/LMStudio/0.4.30%2B2/ElementLabs.LMStudio.installer.yaml"
+          "url": "https://installers.lmstudio.ai/win32/x64/0.4.31-1/LM-Studio-0.4.31-1-x64.exe",
+          "sha256": "89b684c3b09154598345b79af3460b91f298a7d3dcb29c149c7e65500df087e4",
+          "filename": "LM-Studio-0.4.31-1-x64.exe",
+          "sha256_source": "https://github.com/microsoft/winget-pkgs/blob/master/manifests/e/ElementLabs/LMStudio/0.4.31%2B1/ElementLabs.LMStudio.installer.yaml"
         },
         "linux": {
-          "url": "https://installers.lmstudio.ai/linux/x64/0.4.30-2/LM-Studio-0.4.30-2-x64.AppImage",
+          "url": "https://installers.lmstudio.ai/linux/x64/0.4.31-1/LM-Studio-0.4.31-1-x64.AppImage",
           "sha256": null,
-          "filename": "LM-Studio-0.4.30-2-x64.AppImage",
+          "filename": "LM-Studio-0.4.31-1-x64.AppImage",
           "sha256_source": "vendor publishes no checksum; record the observed hash in placement_notes"
         }
       },
