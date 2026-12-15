@@ -2,9 +2,9 @@
 
 [Setup evidence](../README.md) · [Results index](../../README.md)
 
-**One recent run** · 2026-12-10 · laguna-xs-2.1-latest on lmstudio. 8 tasks × 3 measured attempts. 24/24 measured requests completed. correct label 100.00% on 8 tasks, macro-F1 100.00%, accepted 100.00%.
+**One recent run** · 2026-12-15 · nemotron3-33b on ik_llama.cpp. 8 tasks × 3 measured attempts. 24/24 measured requests completed. correct label 87.50% on 8 tasks, macro-F1 83.33%, accepted 87.50%.
 
-[Report](../../../categorization/campaign-20261210T235700Z-2aba7784-categorization-categorization-1/README.md) · [Config](../../../categorization/campaign-20261210T235700Z-2aba7784-categorization-categorization-1/resolved-config.json) · [CSV](../../../categorization/campaign-20261210T235700Z-2aba7784-categorization-categorization-1/summary.csv) · [Raw](../../../categorization/campaign-20261210T235700Z-2aba7784-categorization-categorization-1/raw/measurements.jsonl.gz)
+[Report](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-1/README.md) · [Config](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-1/resolved-config.json) · [CSV](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-1/summary.csv) · [Raw](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-1/raw/measurements.jsonl.gz)
 
 ## Reproduce a run
 
@@ -12,13 +12,229 @@ Choose a dated report in the table. The manifest pins the code revision. Config 
 
 [Read the reproduction recipe](../../../../REPRODUCE.md) · [Download the comparison manifest](categorization.json).
 
-For the newest listed job (lmstudio-laguna-xs-2.1-latest) run this from the repository root.
+For the newest listed job (ik_llama.cpp-muse-glimmer-30b) run this from the repository root.
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T162602Z-9a62b9e6-categorization-categorization-1 --job categorization-categorization-1-14b570531b01
+```
+
+<details><summary>Copy the input command for another job</summary>
+
+2026-12-15 · muse-glimmer-30b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T162602Z-9a62b9e6-categorization-categorization-2 --job categorization-categorization-2-14b570531b01
+```
+
+2026-12-15 · muse-glimmer-30b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T161507Z-6f415252-categorization-categorization-1 --job categorization-categorization-1-bb00c2fa54db
+```
+
+2026-12-15 · muse-glimmer-30b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T161507Z-6f415252-categorization-categorization-2 --job categorization-categorization-2-bb00c2fa54db
+```
+
+2026-12-15 · nemotron3-33b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-1 --job categorization-categorization-1-681df503fd9e
+```
+
+2026-12-15 · nemotron3-33b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-2 --job categorization-categorization-2-681df503fd9e
+```
+
+2026-12-15 · nemotron3-33b-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-1 --job categorization-categorization-1-c87469652ff6
+```
+
+2026-12-15 · nemotron3-33b-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-2 --job categorization-categorization-2-c87469652ff6
+```
+
+2026-12-15 · nemotron3-33b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-1 --job categorization-categorization-1-66f990083327
+```
+
+2026-12-15 · nemotron3-33b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-2 --job categorization-categorization-2-66f990083327
+```
+
+2026-12-15 · nemotron3-33b-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-1 --job categorization-categorization-1-ba65385af031
+```
+
+2026-12-15 · nemotron3-33b-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-2 --job categorization-categorization-2-ba65385af031
+```
+
+2026-12-15 · nemotron-3.5-lightning-latest · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-1 --job categorization-categorization-1-0191d96c1e0a
+```
+
+2026-12-15 · nemotron-3.5-lightning-latest · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-2 --job categorization-categorization-2-0191d96c1e0a
+```
+
+2026-12-15 · nemotron-3.5-lightning-latest-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-1 --job categorization-categorization-1-4fcd38ef3ab2
+```
+
+2026-12-15 · nemotron-3.5-lightning-latest-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-2 --job categorization-categorization-2-4fcd38ef3ab2
+```
+
+2026-12-15 · nemotron-3.5-lightning-latest · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-1 --job categorization-categorization-1-b2c6afbed10e
+```
+
+2026-12-15 · nemotron-3.5-lightning-latest · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-2 --job categorization-categorization-2-b2c6afbed10e
+```
+
+2026-12-15 · nemotron-3.5-lightning-latest-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-1 --job categorization-categorization-1-4fe58b101eeb
+```
+
+2026-12-15 · nemotron-3.5-lightning-latest-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-2 --job categorization-categorization-2-4fe58b101eeb
+```
+
+2026-12-15 · llama3.1-8b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-1 --job categorization-categorization-1-3e6d7f3b9207
+```
+
+2026-12-15 · llama3.1-8b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-2 --job categorization-categorization-2-3e6d7f3b9207
+```
+
+2026-12-15 · llama3.1-8b-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-1 --job categorization-categorization-1-0481038817cb
+```
+
+2026-12-15 · llama3.1-8b-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-2 --job categorization-categorization-2-0481038817cb
+```
+
+2026-12-15 · llama3.1-8b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-1 --job categorization-categorization-1-b4e56b13145d
+```
+
+2026-12-15 · llama3.1-8b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-2 --job categorization-categorization-2-b4e56b13145d
+```
+
+2026-12-15 · llama3.1-8b-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-1 --job categorization-categorization-1-ac2066cedf11
+```
+
+2026-12-15 · llama3.1-8b-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-2 --job categorization-categorization-2-ac2066cedf11
+```
+
+2026-12-15 · gemma4-31b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T154236Z-54888968-categorization-categorization-1 --job categorization-categorization-1-b4126ffed20e
+```
+
+2026-12-15 · gemma4-31b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T154236Z-54888968-categorization-categorization-2 --job categorization-categorization-2-b4126ffed20e
+```
+
+2026-12-15 · gemma4-31b-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T154236Z-54888968-categorization-categorization-1 --job categorization-categorization-1-c3e3a5702803
+```
+
+2026-12-15 · gemma4-31b-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T154236Z-54888968-categorization-categorization-2 --job categorization-categorization-2-c3e3a5702803
+```
+
+2026-12-15 · gemma4-31b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-1 --job categorization-categorization-1-64cbe03e627f
+```
+
+2026-12-15 · gemma4-31b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-2 --job categorization-categorization-2-64cbe03e627f
+```
+
+2026-12-15 · gemma4-31b-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-1 --job categorization-categorization-1-261a3d9f4465
+```
+
+2026-12-15 · gemma4-31b-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-2 --job categorization-categorization-2-261a3d9f4465
+```
+
+2026-12-10 · laguna-xs-2.1-latest · lmstudio
 
 ```sh
 llm-eval result-inputs --input docs/results/categorization/campaign-20261210T235700Z-2aba7784-categorization-categorization-1 --job categorization-categorization-1-76b8417a0f7c
 ```
-
-<details><summary>Copy the input command for another job</summary>
 
 2026-12-10 · laguna-xs-2.1-latest · lmstudio
 
@@ -1258,6 +1474,42 @@ One row per published job, newest first. A completed request can still fail its 
 
 | Date | Model / runtime | Mode and status | Actual workload | Completed | Task quality | Median wall s | First visible text s | Backend decode tok/s | Evidence |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
+| 2026-12-15 | muse-glimmer-30b · ik_llama.cpp | single-label · failed (8 failed warmups) | 8 tasks × 3 measured attempts | 0/24 | correct label 0.00% on 8 tasks, macro-F1 0.00%, accepted 0.00% | not recorded | not recorded | not recorded | [Report](../../../categorization/campaign-20261215T162602Z-9a62b9e6-categorization-categorization-1/README.md) · [Config](../../../categorization/campaign-20261215T162602Z-9a62b9e6-categorization-categorization-1/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T162602Z-9a62b9e6-categorization-categorization-1/manifest.json) · [CSV](../../../categorization/campaign-20261215T162602Z-9a62b9e6-categorization-categorization-1/summary.csv) · [Raw](../../../categorization/campaign-20261215T162602Z-9a62b9e6-categorization-categorization-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | muse-glimmer-30b · ik_llama.cpp | multi-label · failed (6 failed warmups) | 6 tasks × 3 measured attempts | 0/18 | exact set 0.00% on 6 tasks, macro-F1 0.00%, accepted 0.00% | not recorded | not recorded | not recorded | [Report](../../../categorization/campaign-20261215T162602Z-9a62b9e6-categorization-categorization-2/README.md) · [Config](../../../categorization/campaign-20261215T162602Z-9a62b9e6-categorization-categorization-2/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T162602Z-9a62b9e6-categorization-categorization-2/manifest.json) · [CSV](../../../categorization/campaign-20261215T162602Z-9a62b9e6-categorization-categorization-2/summary.csv) · [Raw](../../../categorization/campaign-20261215T162602Z-9a62b9e6-categorization-categorization-2/raw/measurements.jsonl.gz) |
+| 2026-12-15 | muse-glimmer-30b · llama.cpp | single-label · failed (8 failed warmups) | 8 tasks × 3 measured attempts | 0/24 | correct label 0.00% on 8 tasks, macro-F1 0.00%, accepted 0.00% | not recorded | not recorded | not recorded | [Report](../../../categorization/campaign-20261215T161507Z-6f415252-categorization-categorization-1/README.md) · [Config](../../../categorization/campaign-20261215T161507Z-6f415252-categorization-categorization-1/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T161507Z-6f415252-categorization-categorization-1/manifest.json) · [CSV](../../../categorization/campaign-20261215T161507Z-6f415252-categorization-categorization-1/summary.csv) · [Raw](../../../categorization/campaign-20261215T161507Z-6f415252-categorization-categorization-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | muse-glimmer-30b · llama.cpp | multi-label · failed (6 failed warmups) | 6 tasks × 3 measured attempts | 0/18 | exact set 0.00% on 6 tasks, macro-F1 0.00%, accepted 0.00% | not recorded | not recorded | not recorded | [Report](../../../categorization/campaign-20261215T161507Z-6f415252-categorization-categorization-2/README.md) · [Config](../../../categorization/campaign-20261215T161507Z-6f415252-categorization-categorization-2/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T161507Z-6f415252-categorization-categorization-2/manifest.json) · [CSV](../../../categorization/campaign-20261215T161507Z-6f415252-categorization-categorization-2/summary.csv) · [Raw](../../../categorization/campaign-20261215T161507Z-6f415252-categorization-categorization-2/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nemotron3-33b · ik_llama.cpp | single-label · succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 87.50% on 8 tasks, macro-F1 83.33%, accepted 87.50% | 0.23 | 0.08 | 122 | [Report](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-1/README.md) · [Config](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-1/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-1/manifest.json) · [CSV](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-1/summary.csv) · [Raw](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nemotron3-33b · ik_llama.cpp | multi-label · succeeded | 6 tasks × 3 measured attempts | 18/18 | exact set 83.33% on 6 tasks, macro-F1 83.33%, accepted 83.33% | 0.26 | 0.0769 | 123 | [Report](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-2/README.md) · [Config](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-2/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-2/manifest.json) · [CSV](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-2/summary.csv) · [Raw](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-2/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nemotron3-33b-json · ik_llama.cpp | single-label · succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 87.50% on 8 tasks, macro-F1 83.33%, accepted 87.50% | 0.24 | 0.0838 | 116 | [Report](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-1/README.md) · [Config](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-1/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-1/manifest.json) · [CSV](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-1/summary.csv) · [Raw](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nemotron3-33b-json · ik_llama.cpp | multi-label · succeeded | 6 tasks × 3 measured attempts | 18/18 | exact set 83.33% on 6 tasks, macro-F1 83.33%, accepted 83.33% | 0.277 | 0.0833 | 115 | [Report](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-2/README.md) · [Config](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-2/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-2/manifest.json) · [CSV](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-2/summary.csv) · [Raw](../../../categorization/campaign-20261215T161306Z-6a0b18d1-categorization-categorization-2/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nemotron3-33b · llama.cpp | single-label · succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 87.50% on 8 tasks, macro-F1 83.33%, accepted 87.50% | 0.138 | 0.0555 | 219 | [Report](../../../categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-1/README.md) · [Config](../../../categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-1/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-1/manifest.json) · [CSV](../../../categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-1/summary.csv) · [Raw](../../../categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nemotron3-33b · llama.cpp | multi-label · succeeded | 6 tasks × 3 measured attempts | 18/18 | exact set 83.33% on 6 tasks, macro-F1 83.33%, accepted 83.33% | 0.155 | 0.0541 | 215 | [Report](../../../categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-2/README.md) · [Config](../../../categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-2/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-2/manifest.json) · [CSV](../../../categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-2/summary.csv) · [Raw](../../../categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-2/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nemotron3-33b-json · llama.cpp | single-label · succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 87.50% on 8 tasks, macro-F1 83.33%, accepted 87.50% | 0.139 | 0.0572 | 218 | [Report](../../../categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-1/README.md) · [Config](../../../categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-1/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-1/manifest.json) · [CSV](../../../categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-1/summary.csv) · [Raw](../../../categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nemotron3-33b-json · llama.cpp | multi-label · succeeded | 6 tasks × 3 measured attempts | 18/18 | exact set 83.33% on 6 tasks, macro-F1 83.33%, accepted 83.33% | 0.158 | 0.0557 | 215 | [Report](../../../categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-2/README.md) · [Config](../../../categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-2/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-2/manifest.json) · [CSV](../../../categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-2/summary.csv) · [Raw](../../../categorization/campaign-20261215T161050Z-fde9e509-categorization-categorization-2/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nemotron-3.5-lightning-latest · ik_llama.cpp | single-label · succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 100.00% on 8 tasks, macro-F1 100.00%, accepted 100.00% | 0.269 | 0.154 | 123 | [Report](../../../categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-1/README.md) · [Config](../../../categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-1/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-1/manifest.json) · [CSV](../../../categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-1/summary.csv) · [Raw](../../../categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nemotron-3.5-lightning-latest · ik_llama.cpp | multi-label · succeeded | 6 tasks × 3 measured attempts | 18/18 | exact set 100.00% on 6 tasks, macro-F1 100.00%, accepted 100.00% | 0.33 | 0.151 | 120 | [Report](../../../categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-2/README.md) · [Config](../../../categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-2/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-2/manifest.json) · [CSV](../../../categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-2/summary.csv) · [Raw](../../../categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-2/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nemotron-3.5-lightning-latest-json · ik_llama.cpp | single-label · succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 100.00% on 8 tasks, macro-F1 100.00%, accepted 100.00% | 0.28 | 0.155 | 117 | [Report](../../../categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-1/README.md) · [Config](../../../categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-1/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-1/manifest.json) · [CSV](../../../categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-1/summary.csv) · [Raw](../../../categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nemotron-3.5-lightning-latest-json · ik_llama.cpp | multi-label · succeeded | 6 tasks × 3 measured attempts | 18/18 | exact set 100.00% on 6 tasks, macro-F1 100.00%, accepted 100.00% | 0.344 | 0.156 | 115 | [Report](../../../categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-2/README.md) · [Config](../../../categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-2/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-2/manifest.json) · [CSV](../../../categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-2/summary.csv) · [Raw](../../../categorization/campaign-20261215T160844Z-fdfaca79-categorization-categorization-2/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nemotron-3.5-lightning-latest · llama.cpp | single-label · succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 100.00% on 8 tasks, macro-F1 100.00%, accepted 100.00% | 0.113 | 0.0441 | 217 | [Report](../../../categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-1/README.md) · [Config](../../../categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-1/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-1/manifest.json) · [CSV](../../../categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-1/summary.csv) · [Raw](../../../categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nemotron-3.5-lightning-latest · llama.cpp | multi-label · succeeded | 6 tasks × 3 measured attempts | 18/18 | exact set 100.00% on 6 tasks, macro-F1 100.00%, accepted 100.00% | 0.145 | 0.0474 | 214 | [Report](../../../categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-2/README.md) · [Config](../../../categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-2/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-2/manifest.json) · [CSV](../../../categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-2/summary.csv) · [Raw](../../../categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-2/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nemotron-3.5-lightning-latest-json · llama.cpp | single-label · succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 100.00% on 8 tasks, macro-F1 100.00%, accepted 100.00% | 0.111 | 0.0441 | 217 | [Report](../../../categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-1/README.md) · [Config](../../../categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-1/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-1/manifest.json) · [CSV](../../../categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-1/summary.csv) · [Raw](../../../categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | nemotron-3.5-lightning-latest-json · llama.cpp | multi-label · succeeded | 6 tasks × 3 measured attempts | 18/18 | exact set 100.00% on 6 tasks, macro-F1 100.00%, accepted 100.00% | 0.15 | 0.0466 | 213 | [Report](../../../categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-2/README.md) · [Config](../../../categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-2/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-2/manifest.json) · [CSV](../../../categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-2/summary.csv) · [Raw](../../../categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-2/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llama3.1-8b · ik_llama.cpp | single-label · succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 100.00% on 8 tasks, macro-F1 100.00%, accepted 100.00% | 0.128 | 0.0185 | 136 | [Report](../../../categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-1/README.md) · [Config](../../../categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-1/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-1/manifest.json) · [CSV](../../../categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-1/summary.csv) · [Raw](../../../categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llama3.1-8b · ik_llama.cpp | multi-label · failed (6 failed warmups) | 6 tasks × 3 measured attempts | 3/18 | exact set 16.67% on 6 tasks, macro-F1 16.67%, accepted 16.67% | 0.126 | 0.0248 | 139 | [Report](../../../categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-2/README.md) · [Config](../../../categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-2/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-2/manifest.json) · [CSV](../../../categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-2/summary.csv) · [Raw](../../../categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-2/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llama3.1-8b-json · ik_llama.cpp | single-label · succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 100.00% on 8 tasks, macro-F1 100.00%, accepted 100.00% | 0.134 | 0.0238 | 133 | [Report](../../../categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-1/README.md) · [Config](../../../categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-1/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-1/manifest.json) · [CSV](../../../categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-1/summary.csv) · [Raw](../../../categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llama3.1-8b-json · ik_llama.cpp | multi-label · succeeded | 6 tasks × 3 measured attempts | 18/18 | exact set 100.00% on 6 tasks, macro-F1 100.00%, accepted 100.00% | 0.226 | 0.0479 | 129 | [Report](../../../categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-2/README.md) · [Config](../../../categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-2/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-2/manifest.json) · [CSV](../../../categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-2/summary.csv) · [Raw](../../../categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-2/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llama3.1-8b · llama.cpp | single-label · succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 100.00% on 8 tasks, macro-F1 100.00%, accepted 100.00% | 0.127 | 0.0198 | 138 | [Report](../../../categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-1/README.md) · [Config](../../../categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-1/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-1/manifest.json) · [CSV](../../../categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-1/summary.csv) · [Raw](../../../categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llama3.1-8b · llama.cpp | multi-label · failed (5 failed warmups) | 6 tasks × 3 measured attempts | 6/18 | exact set 33.33% on 6 tasks, macro-F1 36.11%, accepted 33.33% | 0.152 | 0.0152 | 135 | [Report](../../../categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-2/README.md) · [Config](../../../categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-2/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-2/manifest.json) · [CSV](../../../categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-2/summary.csv) · [Raw](../../../categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-2/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llama3.1-8b-json · llama.cpp | single-label · succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 100.00% on 8 tasks, macro-F1 100.00%, accepted 100.00% | 0.127 | 0.0205 | 139 | [Report](../../../categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-1/README.md) · [Config](../../../categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-1/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-1/manifest.json) · [CSV](../../../categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-1/summary.csv) · [Raw](../../../categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | llama3.1-8b-json · llama.cpp | multi-label · succeeded | 6 tasks × 3 measured attempts | 18/18 | exact set 100.00% on 6 tasks, macro-F1 100.00%, accepted 100.00% | 0.21 | 0.0392 | 134 | [Report](../../../categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-2/README.md) · [Config](../../../categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-2/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-2/manifest.json) · [CSV](../../../categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-2/summary.csv) · [Raw](../../../categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-2/raw/measurements.jsonl.gz) |
+| 2026-12-15 | gemma4-31b · ik_llama.cpp | single-label · succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 100.00% on 8 tasks, macro-F1 100.00%, accepted 100.00% | 2.14 | 0.173 | 6.71 | [Report](../../../categorization/campaign-20261215T154236Z-54888968-categorization-categorization-1/README.md) · [Config](../../../categorization/campaign-20261215T154236Z-54888968-categorization-categorization-1/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T154236Z-54888968-categorization-categorization-1/manifest.json) · [CSV](../../../categorization/campaign-20261215T154236Z-54888968-categorization-categorization-1/summary.csv) · [Raw](../../../categorization/campaign-20261215T154236Z-54888968-categorization-categorization-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | gemma4-31b · ik_llama.cpp | multi-label · failed (1 failed warmup) | 6 tasks × 3 measured attempts | 15/18 | exact set 83.33% on 6 tasks, macro-F1 91.11%, accepted 83.33% | 2.5 | 0.165 | 7.17 | [Report](../../../categorization/campaign-20261215T154236Z-54888968-categorization-categorization-2/README.md) · [Config](../../../categorization/campaign-20261215T154236Z-54888968-categorization-categorization-2/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T154236Z-54888968-categorization-categorization-2/manifest.json) · [CSV](../../../categorization/campaign-20261215T154236Z-54888968-categorization-categorization-2/summary.csv) · [Raw](../../../categorization/campaign-20261215T154236Z-54888968-categorization-categorization-2/raw/measurements.jsonl.gz) |
+| 2026-12-15 | gemma4-31b-json · ik_llama.cpp | single-label · succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 100.00% on 8 tasks, macro-F1 100.00%, accepted 100.00% | 2.99 | 0.671 | 6.54 | [Report](../../../categorization/campaign-20261215T154236Z-54888968-categorization-categorization-1/README.md) · [Config](../../../categorization/campaign-20261215T154236Z-54888968-categorization-categorization-1/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T154236Z-54888968-categorization-categorization-1/manifest.json) · [CSV](../../../categorization/campaign-20261215T154236Z-54888968-categorization-categorization-1/summary.csv) · [Raw](../../../categorization/campaign-20261215T154236Z-54888968-categorization-categorization-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | gemma4-31b-json · ik_llama.cpp | multi-label · succeeded | 6 tasks × 3 measured attempts | 18/18 | exact set 100.00% on 6 tasks, macro-F1 100.00%, accepted 100.00% | 3.28 | 0.605 | 7.39 | [Report](../../../categorization/campaign-20261215T154236Z-54888968-categorization-categorization-2/README.md) · [Config](../../../categorization/campaign-20261215T154236Z-54888968-categorization-categorization-2/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T154236Z-54888968-categorization-categorization-2/manifest.json) · [CSV](../../../categorization/campaign-20261215T154236Z-54888968-categorization-categorization-2/summary.csv) · [Raw](../../../categorization/campaign-20261215T154236Z-54888968-categorization-categorization-2/raw/measurements.jsonl.gz) |
+| 2026-12-15 | gemma4-31b · llama.cpp | single-label · succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 100.00% on 8 tasks, macro-F1 100.00%, accepted 100.00% | 0.613 | 0.219 | 34.9 | [Report](../../../categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-1/README.md) · [Config](../../../categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-1/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-1/manifest.json) · [CSV](../../../categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-1/summary.csv) · [Raw](../../../categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | gemma4-31b · llama.cpp | multi-label · failed (1 failed warmup) | 6 tasks × 3 measured attempts | 15/18 | exact set 83.33% on 6 tasks, macro-F1 91.11%, accepted 83.33% | 0.712 | 0.222 | 34.4 | [Report](../../../categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-2/README.md) · [Config](../../../categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-2/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-2/manifest.json) · [CSV](../../../categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-2/summary.csv) · [Raw](../../../categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-2/raw/measurements.jsonl.gz) |
+| 2026-12-15 | gemma4-31b-json · llama.cpp | single-label · succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 100.00% on 8 tasks, macro-F1 100.00%, accepted 100.00% | 0.76 | 0.325 | 34.4 | [Report](../../../categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-1/README.md) · [Config](../../../categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-1/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-1/manifest.json) · [CSV](../../../categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-1/summary.csv) · [Raw](../../../categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-1/raw/measurements.jsonl.gz) |
+| 2026-12-15 | gemma4-31b-json · llama.cpp | multi-label · succeeded | 6 tasks × 3 measured attempts | 18/18 | exact set 100.00% on 6 tasks, macro-F1 100.00%, accepted 100.00% | 0.883 | 0.32 | 34 | [Report](../../../categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-2/README.md) · [Config](../../../categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-2/resolved-config.json) · [Manifest](../../../categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-2/manifest.json) · [CSV](../../../categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-2/summary.csv) · [Raw](../../../categorization/campaign-20261215T153701Z-198a409e-categorization-categorization-2/raw/measurements.jsonl.gz) |
 | 2026-12-10 | laguna-xs-2.1-latest · lmstudio | single-label · succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 100.00% on 8 tasks, macro-F1 100.00%, accepted 100.00% | 0.146 | 0.0655 | not recorded | [Report](../../../categorization/campaign-20261210T235700Z-2aba7784-categorization-categorization-1/README.md) · [Config](../../../categorization/campaign-20261210T235700Z-2aba7784-categorization-categorization-1/resolved-config.json) · [Manifest](../../../categorization/campaign-20261210T235700Z-2aba7784-categorization-categorization-1/manifest.json) · [CSV](../../../categorization/campaign-20261210T235700Z-2aba7784-categorization-categorization-1/summary.csv) · [Raw](../../../categorization/campaign-20261210T235700Z-2aba7784-categorization-categorization-1/raw/measurements.jsonl.gz) |
 | 2026-12-10 | laguna-xs-2.1-latest · lmstudio | multi-label · succeeded | 6 tasks × 3 measured attempts | 18/18 | exact set 83.33% on 6 tasks, macro-F1 83.33%, accepted 83.33% | 0.158 | 0.0652 | not recorded | [Report](../../../categorization/campaign-20261210T235700Z-2aba7784-categorization-categorization-2/README.md) · [Config](../../../categorization/campaign-20261210T235700Z-2aba7784-categorization-categorization-2/resolved-config.json) · [Manifest](../../../categorization/campaign-20261210T235700Z-2aba7784-categorization-categorization-2/manifest.json) · [CSV](../../../categorization/campaign-20261210T235700Z-2aba7784-categorization-categorization-2/summary.csv) · [Raw](../../../categorization/campaign-20261210T235700Z-2aba7784-categorization-categorization-2/raw/measurements.jsonl.gz) |
 | 2026-12-10 | laguna-xs-2.1-latest-json · lmstudio | single-label · succeeded | 8 tasks × 3 measured attempts | 24/24 | correct label 100.00% on 8 tasks, macro-F1 100.00%, accepted 100.00% | 0.141 | 0.0634 | not recorded | [Report](../../../categorization/campaign-20261210T235700Z-2aba7784-categorization-categorization-1/README.md) · [Config](../../../categorization/campaign-20261210T235700Z-2aba7784-categorization-categorization-1/resolved-config.json) · [Manifest](../../../categorization/campaign-20261210T235700Z-2aba7784-categorization-categorization-1/manifest.json) · [CSV](../../../categorization/campaign-20261210T235700Z-2aba7784-categorization-categorization-1/summary.csv) · [Raw](../../../categorization/campaign-20261210T235700Z-2aba7784-categorization-categorization-1/raw/measurements.jsonl.gz) |

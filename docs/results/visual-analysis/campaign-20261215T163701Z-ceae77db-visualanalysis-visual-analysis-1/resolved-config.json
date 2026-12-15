@@ -1,0 +1,201 @@
+{
+  "experiment": {
+    "experiment_run_id": "visualanalysis-visual-analysis-1",
+    "experiment_id": "visual-analysis",
+    "version": 1,
+    "mode": "evaluate",
+    "job_ids": [
+      "visualanalysis-visual-analysis-1-03563dbd59f4"
+    ],
+    "campaign_id": "visual-analysis-raider-windows-ik_llama.cpp-granite3.2-vision-2b-20261215t163650z",
+    "code_revision": "cdd61c91dfe7829712558c2c9a192a188a224a91"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "visualanalysis-visual-analysis-1-03563dbd59f4",
+      "experiment_run_id": "visualanalysis-visual-analysis-1",
+      "experiment_id": "visual-analysis",
+      "experiment_version": 1,
+      "mode": "evaluate",
+      "case_id": "ik_llama.cpp-granite3.2-vision-2b",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native",
+        "attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 47.8 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 295 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: llama-server of ik_llama.cpp 40d4ad0bf0fe on 127.0.0.1:8131, started for this model and experiment by the step 6 content driver and stopped after its campaign, serving one model and its projector. Other model servers listening at the start: 127.0.0.1:11434 (ollama.exe)."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "repeats": 2,
+        "warmups": 1,
+        "max_output_tokens": 256,
+        "seed": 1,
+        "temperature": 0,
+        "sampling": "greedy",
+        "save_outputs": true,
+        "identity": {
+          "harness": "ik_llama.cpp",
+          "model": "granite3.2-vision-2b"
+        },
+        "config": {
+          "platform": "ik_llama.cpp",
+          "protocol": "openai",
+          "model_id": "granite3.2-vision-2b",
+          "served_model": "llm-eval-granite3.2-vision-2b",
+          "model_revision": "huggingface.co/ibm-research/granite-vision-3.2-2b-GGUF revision f5bf90fdfd834d3ea56ce8bd506e94ab9b5bcd5f",
+          "model_sha256": "1aefcd9a8a15091b670951963b5f8a7e6653bb1350345e9621e179685ac9bc5f",
+          "template_sha256": "e12c4dc646c106495214104412193be02c4a68ea52418bb530c769aa45d9dfa8",
+          "backend_version": "ik_llama.cpp 40d4ad0bf0febae50bf9893b9ea82cbe8799402d",
+          "quantization": "Q4_K_M",
+          "context_tokens": 8192,
+          "timeout_s": 600,
+          "placement_notes": "llama-server of ik_llama.cpp loaded the file alone with its projector mmproj-granite-vision-3.2-2b-f16.gguf (--mmproj), context 8192, one parallel slot, every layer requested on the GPU (-ngl 999); batch sizes, flash attention, KV cache types, image token limits and every other option at the build's defaults. The server log shows: architecture granite, n_ctx 8192, n_batch 2048, n_ubatch 512, flash attention 1, fused_moe 1, fused_up_gate 1, 41/41 layers offloaded to the GPU (NVIDIA GeForce RTX 5090 Laptop GPU, compute capability 12.0), model buffers of 1472.05 MiB on the GPU and 78.76 MiB on the host, projector type mlp. nvidia-smi showed 342 MiB of GPU memory in use before the load and 3693 MiB after it. The GGUF file is the one the LM Studio arm loaded in its greedy rerun of 2026-12-10 (sha256 1aefcd9a8a15, campaign-20261210T181335Z-61216fa3). The file is byte-identical to the model layer the Ollama arm ran. Template: the chat template in the GGUF header (tokenizer.chat_template), which llama-server renders itself (--jinja); template_sha256 is the SHA-256 of the GGUF template's own bytes. Before the run, the chat template the server's /props returned was compared with the GGUF template and was byte-identical to it (sha256 e12c4dc646c1). No thinking switch sent: a probe on this server before the run returned no separate reasoning and no reasoning marker in the reply with no option (0 reasoning characters, 128 completion tokens, finish reason length). The LM Studio arm sent no thinking option. The Ollama arm sent think=false. Sampling greedy: temperature 0 plus repeat_penalty 1.0, presence_penalty 0, frequency_penalty 0, dry_multiplier 0 and xtc_probability 0 (llm_eval.adapters.GREEDY_PENALTIES), sent with every request so that no penalty, DRY or XTC setting from the GGUF's general.sampling metadata or a server default applies. llama-server of ik_llama.cpp 40d4ad0bf0fe (build 1 (commit 40d4ad0), built with MSVC 19.44.35230.0 for x64), started as: llama-server.exe -m granite-vision-3.2-2b-Q4_K_M.gguf --host 127.0.0.1 --port 8131 -c 8192 -ngl 999 -t 16 --parallel 1 --alias llm-eval-granite3.2-vision-2b --jinja --mmproj mmproj-granite-vision-3.2-2b-f16.gguf. CUDA runtime: toolkit 13.3.1 (cudart 13.3.29, cuBLAS 13.6.0.2) from its bin\\x64. The process loaded cublas64_13.dll from CUDA Toolkit v13.3 bin\\x64, cublasLt64_13.dll from CUDA Toolkit v13.3 bin\\x64. Environment: CUDA_PATH and CUDA_PATH_V13_3 set to the CUDA 13.3 toolkit, its bin\\x64 and bin first on PATH; no inherited LLAMA_*, MTMD_* or GGML_* variable, which llama-server, its multimodal library and ggml read as settings (llm_eval.launch.backend_env and llamaserver.server_env; removed at this start: none was set); no llama.cpp config.ini present. Build note of the operator (BUILD-NOTE.md): Built with `scripts/setup.py --non-interactive --platform ik_llama.cpp --os windows-11-native --jobs 16` at ik_llama.cpp 40d4ad0bf0febae50bf9893b9ea82cbe8799402d (catalog pin of 2026-12-11; the 0af42f7 build is kept as ../ik_llama.cpp-0af42f7), CUDA 13.3 (nvcc 13.3.73), MSVC 19.44 (VS 2022 Build Tools 17.14), Windows SDK 10.0.26100, CMake 4.4.4, CUDA architecture 120. Deviation from the plain recipe (applied as at 0af42f7, where it was needed; not re-tested without it at this pin): the environment set CUDAFLAGS, CXXFLAGS and CFLAGS to `-DWIN32_LEAN_AND_MEAN`. Without it the build fails in ggml/src/ggml-cuda/indexer_topk.cu: ggml-cuda/common.cuh line 49 defines `CC_PASCAL` as 600, and windows.h (pulled in through the CUDA and MSVC headers) then includes oaidl.h, whose `tagCALLCONV` enum has a member `CC_PASCAL` (\"expected an identifier\"). WIN32_LEAN_AND_MEAN keeps the OLE headers out of windows.h. No source file was changed. The clone also needed git core.longpaths (examples/server/webui_llamacpp paths exceed MAX_PATH).",
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 47.8 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 295 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: llama-server of ik_llama.cpp 40d4ad0bf0fe on 127.0.0.1:8131, started for this model and experiment by the step 6 content driver and stopped after its campaign, serving one model and its projector. Other model servers listening at the start: 127.0.0.1:11434 (ollama.exe)."
+        },
+        "synthetic": false,
+        "vision": {
+          "encoder": "separate",
+          "projector_sha256": "4d464be24899cf8dc1862945432e0cef4366c4181fa38b14754cc9279b727608",
+          "preprocessing_notes": "Images go to llama-server as base64 data URLs in image_url content parts; ik_llama.cpp 40d4ad0bf0fe decodes and resizes them in its own multimodal library (examples/mtmd) for the projector file mmproj-granite-vision-3.2-2b-f16.gguf (projector type mlp as the server log printed it). The harness sets no resize, crop, frame-limit or vision-token option, and the server runs with its default image token limits; a check request before the run with the suite's first image (384x256) took 729 prompt tokens more than the same request without it; sequences are sent as ordered frames with their timestamps in the prompt."
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "67c6050fa7d0461a07cb9c1bd62862c51c44acb3080bfd0f93b5a97396b7c98a",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "60be635e771355b0e022d58c13dcc5b52c17e1501581e8d77930b6fe3380f33b"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f1f2042209ef813c27a5d693e588b3e719406a13f942ad25baa2c6d1b13a12d3"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "6e48c160db554a9ca95b27a36e9b44f5f6d71a1c4ddc8f96877af68a00faa588"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "5df536b4f9cffdaec8675b8b254d10154c920eb04563dd4d0484ea1622754490"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f6c77474ff592c577954d12ac5a1ca83baf08f39fea663296a6c25c419ba6b50"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "9a1ed6c4003868d7acaf8a4ad110b95ef709df3c45b158333cca94500b0aa329"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "2ffeb1dd99a820a7cf170f91b9099344d5a5e55ef619b5e602807778a3bdbd00"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "bd964d4029707ab02569dbfd07686922e8e72b193b992c58fc7313ce4eeed0f4",
+    "41febbc961931fb43279bdff75c65fbd419417ca088fc4a4be6a93b95a7eed94",
+    "8086d9e784df6d48b7cde3f0ae092229fa49df23d19105f71359c08eca3c3b8b",
+    "e2fa51612c06a076d95406c4628fdad0399dd79736620486f75d3cd890ac9945",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a",
+    "60be635e771355b0e022d58c13dcc5b52c17e1501581e8d77930b6fe3380f33b",
+    "f1f2042209ef813c27a5d693e588b3e719406a13f942ad25baa2c6d1b13a12d3",
+    "6e48c160db554a9ca95b27a36e9b44f5f6d71a1c4ddc8f96877af68a00faa588",
+    "5df536b4f9cffdaec8675b8b254d10154c920eb04563dd4d0484ea1622754490",
+    "f6c77474ff592c577954d12ac5a1ca83baf08f39fea663296a6c25c419ba6b50",
+    "9a1ed6c4003868d7acaf8a4ad110b95ef709df3c45b158333cca94500b0aa329",
+    "2ffeb1dd99a820a7cf170f91b9099344d5a5e55ef619b5e602807778a3bdbd00"
+  ]
+}
