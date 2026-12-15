@@ -2,7 +2,7 @@
 
 [Top 5 model and server combinations by hardware and OS](../../docs/RANKINGS.md#embedding-models)
 
-Measure how well a local embedding model finds the right passage for a query, and how fast it embeds. A case evaluates one model through Ollama's `/api/embed` endpoint or an OpenAI-compatible `/v1/embeddings` endpoint such as LM Studio or KoboldCpp. The job embeds every passage of a frozen suite, embeds every query alone, ranks the passages by cosine similarity and scores each ranking against the suite's relevance judgments.
+Measure how well a local embedding model finds the right passage for a query, and how fast it embeds. A case evaluates one model through Ollama's `/api/embed` endpoint or an OpenAI-compatible `/v1/embeddings` endpoint such as that of LM Studio, KoboldCpp, llama.cpp or ik_llama.cpp. The job embeds every passage of a frozen suite, embeds every query alone, ranks the passages by cosine similarity and scores each ranking against the suite's relevance judgments.
 
 The plugin has one mode, `retrieval`. It records nDCG@10, Recall@1, @5 and @10, MRR@10, failed and missing queries, query latency, indexing throughput, vector checks and what happened to over-long input. The [original suite](workloads/original-v1.json) has 48 fictional passages and 24 queries, four in each of six categories: `lexical`, `paraphrase`, `hard-negative`, `numeric-detail`, `negation` and `multi-relevant`.
 
@@ -55,7 +55,7 @@ Models are served externally. Start the selected server and load the exact model
 | `embedding.query_prefix`, `embedding.document_prefix` | Text placed before every query and every passage, exactly as the model's card gives it. Use an empty string for a model that takes none. A measured case must state both, because a missing prefix lowers the score without an error. |
 | `embedding.batch_size` | Passages per indexing request, 1 to 256, default 16. A query is always embedded alone. |
 | `embedding.max_input_chars` | Optional. Cut every passage and query to this many characters before the prefix is added. The report counts the inputs that were cut. |
-| `config.context_tokens` | The context length the model is loaded with. Ollama receives it as `num_ctx` and `num_batch` in every request. On LM Studio and KoboldCpp it records what the operator loaded. |
+| `config.context_tokens` | The context length the model is loaded with. Ollama receives it as `num_ctx` and `num_batch` in every request. On the other servers it records what the operator loaded. |
 | `config.request_options` | Extra request fields, such as `keep_alive`. For Ollama, `options` may hold server options such as `num_gpu` (0 for a CPU run). The fields the benchmark sets itself are refused: `model`, `input`, `truncate`, `dimensions`, `encoding_format`, `prompt`, `stream`, and the Ollama options `num_ctx` and `num_batch`. |
 | `published` | Optional. `ndcg_at_10` and `citation` of a published score for the same model and dataset. `embedding-models-summary.json` gives the difference. |
 | `repeats`, `warmups` | Measured and warmup passes, defaults 3 and 1. A pass embeds every passage and then every query. |
@@ -73,27 +73,31 @@ An embedding server can drop part of an input, or answer with another model, wit
 - **Where the message is.** A campaign records only the type of the error in the job's result. The job also prints the type and the message to standard error, which the campaign keeps in `worker.log` in the job's attempt directory, under `experiments/RUN/jobs/JOB/` of the campaign. A failed batch or query after the checks does not stop the job, and it prints a line of its own that starts with the pass, counting the warmup passes first, and then names the positions of the batch's passages in the suite, counted from 1, or the query id. A query that fails only because its pass could not embed every passage prints nothing more. On Ollama and KoboldCpp, an input that does not fit fails at the same batch in every pass.
 - **Character cap.** `embedding.max_input_chars` makes over-long inputs fit. It cuts the end of the text in the client, so every server receives the same input, and the report states how many passages and queries were cut. As a starting point, allow three characters for each token of context: about 6,000 characters for a 2,048-token context.
 
-The probe covers the longest input by characters. A shorter input with unusually many tokens for its length can still exceed the context. Ollama and KoboldCpp fail such a request; LM Studio would cut it without an error. Run a model on Ollama or KoboldCpp with the same context length and cap before trusting an LM Studio result on a new dataset.
+The probe covers the longest input by characters. A shorter input with unusually many tokens for its length can still exceed the context. Ollama, KoboldCpp, llama.cpp and ik_llama.cpp fail such a request; LM Studio would cut it without an error. Run a model on one of those four with the same context length and cap before trusting an LM Studio result on a new dataset.
 
 ### What the pinned servers do
 
-Measured on 2026-12-04 on native Windows 11 with one model file on all three servers: nomic-embed-text v1.5 at Q4_K_M, loaded with a 2,048-token context. KoboldCpp was measured that day at 1.125.1 and again on 2026-12-05 at 1.126, the pinned version, with the same file and the same checks. The two versions differ only in speed: every other row is the same, and they returned the same vectors (cosine 1.000000, no value more than 0.000001 apart).
+Ollama, LM Studio and KoboldCpp were measured on 2026-12-04 on native Windows 11 with one model file on all three servers: nomic-embed-text v1.5 at Q4_K_M, loaded with a 2,048-token context. KoboldCpp was measured that day at 1.125.1 and again on 2026-12-05 at 1.126, the pinned version, with the same file and the same checks. The two versions differ only in speed: every other row is the same, and they returned the same vectors (cosine 1.000000, no value more than 0.000001 apart).
 
-| Behaviour | Ollama 0.40.21, `/api/embed` | LM Studio 0.4.29+2, `/v1/embeddings` | KoboldCpp 1.126, `/v1/embeddings` |
-|---|---|---|---|
-| Over-long input with `truncate: false` | HTTP 400 | Embeds the first 2,048 tokens, no error | HTTP 200 with an empty vector, which the client refuses |
-| Over-long input without that field | Embeds the first 2,048 tokens | Embeds the first 2,048 tokens | Embeds the last 2,047 tokens |
-| Request that names another model | HTTP 404 | Answers with the loaded model | Answers with the loaded model |
-| Model name in the reply | The requested name | The identifier given at load | The model's file name without `.gguf` |
-| Token counts | Sum over the inputs of a request | Always 0, recorded as unavailable | Sum over the inputs of a request |
-| `dimensions` request field | Shortens the vector | Ignored | Ignored |
-| Vector length | 1 | 1 | 1, printed with six decimals |
-| A batch of 16 against one input at a time | Same vectors | Same vectors | Same vectors |
-| Sockets left in `TIME_WAIT` for each embedded input | About 3.3 | One for each request | One for each request |
-| Passages embedded per second (about 40 tokens each, batches of 16) | 170 to 192 | 208 to 227 | 133 to 144 (109 to 132 on 1.125.1) |
-| nDCG@10 on the original suite | 0.9334 | 0.9334 | 0.9334 |
+llama.cpp and ik_llama.cpp were measured on 2026-12-15 with the Q8_0 file of the same model, also at a 2,048-token context, with `--embedding --pooling mean -b 2048 -ub 2048` (and `--attention non-causal` on ik_llama.cpp). Their last two rows come from that day's [published runs](../../docs/results/README.md#embedding-models-on-llamacpp-and-ik_llamacpp-windows-2026-12-15) and are not comparable with the Q4_K_M figures beside them; with the Q8_0 file the other three servers score 0.9271.
 
-The same text gave the same vector on all three servers (cosine 1.000000 between any two), with and without a prefix, so no server adds a prefix of its own.
+| Behaviour | Ollama 0.40.21, `/api/embed` | LM Studio 0.4.29+2, `/v1/embeddings` | KoboldCpp 1.126, `/v1/embeddings` | llama.cpp `1579b02`, `/v1/embeddings` | ik_llama.cpp `40d4ad0`, `/v1/embeddings` |
+|---|---|---|---|---|---|
+| Over-long input with `truncate: false` | HTTP 400 | Embeds the first 2,048 tokens, no error | HTTP 200 with an empty vector, which the client refuses | HTTP 500 | HTTP 500 |
+| Over-long input without that field | Embeds the first 2,048 tokens | Embeds the first 2,048 tokens | Embeds the last 2,047 tokens | HTTP 500 | HTTP 500 |
+| Request that names another model | HTTP 404 | Answers with the loaded model | Answers with the loaded model | Answers with the loaded model | Answers with the loaded model |
+| Model name in the reply | The requested name | The identifier given at load | The model's file name without `.gguf` | The requested name | The requested name |
+| Token counts | Sum over the inputs of a request | Always 0, recorded as unavailable | Sum over the inputs of a request | Sum over the inputs of a request | Sum over the inputs of a request |
+| `dimensions` request field | Shortens the vector | Ignored | Ignored | Ignored | Ignored |
+| Vector length | 1 | 1 | 1, printed with six decimals | 1 | 1 |
+| A batch of 16 against one input at a time | Same vectors | Same vectors | Same vectors | Same vectors (batch of 4) | Same vectors (batch of 4) |
+| Sockets left in `TIME_WAIT` for each embedded input | About 3.3 | One for each request | One for each request | Not measured | Not measured |
+| Passages embedded per second (about 40 tokens each, batches of 16) | 170 to 192 | 208 to 227 | 133 to 144 (109 to 132 on 1.125.1) | 233 (Q8_0) | 191 (Q8_0) |
+| nDCG@10 on the original suite | 0.9334 | 0.9334 | 0.9334 | 0.9271 (Q8_0) | 0.9132 (Q8_0) |
+
+On 2026-12-04 the same text gave the same vector on Ollama, LM Studio and KoboldCpp (cosine 1.000000 between any two), with and without a prefix, so none of the three adds a prefix of its own.
+
+Two settings matter on llama.cpp and ik_llama.cpp. Both embed an input in one physical batch and refuse one longer than `-ub`, so set `-b` and `-ub` to the context length. And both repeat the requested model name in the reply, so the `WrongModel` check cannot notice that another model is loaded: check the file the server was started with.
 
 On the first run of Ollama and of each KoboldCpp version, three of the first eight requests (25 inputs in all) took 4 to 20 seconds each; a second run of the same server showed none. The warmup pass absorbs such stalls: keep `warmups` at 1 or more.
 

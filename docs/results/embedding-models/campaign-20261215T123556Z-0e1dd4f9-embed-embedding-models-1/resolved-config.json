@@ -1,0 +1,478 @@
+{
+  "experiment": {
+    "experiment_run_id": "embed-embedding-models-1",
+    "experiment_id": "embedding-models",
+    "version": 1,
+    "mode": "retrieval",
+    "job_ids": [
+      "embed-embedding-models-1-6c3166a0653c",
+      "embed-embedding-models-1-babefa5f579e",
+      "embed-embedding-models-1-ea7aafd99337"
+    ],
+    "campaign_id": "embedding-step6-ik_llama.cpp-qwen3-embedding-8b",
+    "code_revision": "3f3ef78401bf4b27fdaa3181b815bf7a68455026"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "embed-embedding-models-1-6c3166a0653c",
+      "experiment_run_id": "embed-embedding-models-1",
+      "experiment_id": "embedding-models",
+      "experiment_version": 1,
+      "mode": "retrieval",
+      "case_id": "ik_llama.cpp-qwen3-embedding-8b-original",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "ik_llama.cpp",
+          "model": "qwen3-embedding-8b"
+        },
+        "suite": "[local path omitted]",
+        "config": {
+          "platform": "ik_llama.cpp",
+          "protocol": "openai",
+          "model_id": "qwen3-embedding-8b",
+          "served_model": "qwen3-embedding-8b-q8",
+          "model_revision": "huggingface.co/Qwen/Qwen3-Embedding-8B-GGUF@69d0e58a13e463cd99a9b83e3f5fee7c10265fab Qwen3-Embedding-8B-Q8_0.gguf",
+          "model_sha256": "d20ddc71e8a5c4344f2343481e242233a997dc5eaff442427a945836c97b4deb",
+          "backend_version": "ik_llama.cpp 40d4ad0bf0febae50bf9893b9ea82cbe8799402d",
+          "quantization": "Q8_0",
+          "context_tokens": 8192,
+          "timeout_s": 300,
+          "placement_notes": "Server flags of this embedding model: --embedding; --pooling last, the GGUF's own pooling type; -c, -b and -ub all 8192, so that an input of up to the whole context is embedded in one physical batch (the Ollama runs sent num_batch equal to num_ctx); every layer requested on the GPU (-ngl 999). The server log shows: architecture qwen3, pooling type last and causal attention 1 as the GGUF declares them, n_ctx 8192, n_batch 8192, n_ubatch 8192, offloaded 37/37 layers to GPU on NVIDIA GeForce RTX 5090 Laptop GPU (compute capability 12.0). llama-server of ik_llama.cpp 40d4ad0bf0fe (build 1 (commit 40d4ad0), built with MSVC 19.44.35230.0 for x64), started as: llama-server.exe -m Qwen3-Embedding-8B-Q8_0.gguf --host 127.0.0.1 --port 8131 -c 8192 -ngl 999 -t 16 --parallel 1 --alias qwen3-embedding-8b-q8 --jinja --embedding --pooling last -b 8192 -ub 8192. CUDA runtime: toolkit 13.3.1 (cudart 13.3.29, cuBLAS 13.6.0.2) from its bin\\x64. The process loaded cublas64_13.dll from CUDA Toolkit v13.3 bin\\x64, cublasLt64_13.dll from CUDA Toolkit v13.3 bin\\x64. Environment: CUDA_PATH and CUDA_PATH_V13_3 set to the CUDA 13.3 toolkit, its bin\\x64 and bin first on PATH; no inherited LLAMA_*, MTMD_* or GGML_* variable, which llama-server, its multimodal library and ggml read as settings (llm_eval.launch.backend_env and llamaserver.server_env; removed at this start: none was set); no llama.cpp config.ini present. Build note of the operator (BUILD-NOTE.md): Built with `scripts/setup.py --non-interactive --platform ik_llama.cpp --os windows-11-native --jobs 16` at ik_llama.cpp 40d4ad0bf0febae50bf9893b9ea82cbe8799402d (catalog pin of 2026-12-11; the 0af42f7 build is kept as ../ik_llama.cpp-0af42f7), CUDA 13.3 (nvcc 13.3.73), MSVC 19.44 (VS 2022 Build Tools 17.14), Windows SDK 10.0.26100, CMake 4.4.4, CUDA architecture 120. Deviation from the plain recipe (applied as at 0af42f7, where it was needed; not re-tested without it at this pin): the environment set CUDAFLAGS, CXXFLAGS and CFLAGS to `-DWIN32_LEAN_AND_MEAN`. Without it the build fails in ggml/src/ggml-cuda/indexer_topk.cu: ggml-cuda/common.cuh line 49 defines `CC_PASCAL` as 600, and windows.h (pulled in through the CUDA and MSVC headers) then includes oaidl.h, whose `tagCALLCONV` enum has a member `CC_PASCAL` (\"expected an identifier\"). WIN32_LEAN_AND_MEAN keeps the OLE headers out of windows.h. No source file was changed. The clone also needed git core.longpaths (examples/server/webui_llamacpp paths exceed MAX_PATH).",
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 48.4 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 357 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: llama-server of ik_llama.cpp 40d4ad0bf0fe on 127.0.0.1:8131, started for this model by the step 6 embedding driver and stopped after its campaign, serving one embedding model and no text model. Other model servers listening at the start: 127.0.0.1:11434 (ollama.exe)."
+        },
+        "embedding": {
+          "dimensions": 4096,
+          "query_prefix": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+          "document_prefix": "",
+          "batch_size": 16
+        },
+        "synthetic": false,
+        "warmups": 1,
+        "repeats": 3
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "2a2398f3b1deeae838f0092fa0d4f0273d508792debb560e21d543d599fca9bb",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "9f2f179c10e4061b3ff7b26042f1788daeaa88da394bd90e44f0baaaa777fc91"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "721d1dde279494958c9028ce8259d1ef095fded87db5ed880524f28373232068"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "188da33a2dfef145d348423dedcad26ad73052082502c9f80933abcb01e15ab4"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "embed-embedding-models-1-babefa5f579e",
+      "experiment_run_id": "embed-embedding-models-1",
+      "experiment_id": "embedding-models",
+      "experiment_version": 1,
+      "mode": "retrieval",
+      "case_id": "ik_llama.cpp-qwen3-embedding-8b-scifact",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "ik_llama.cpp",
+          "model": "qwen3-embedding-8b"
+        },
+        "suite": "[local path omitted]",
+        "config": {
+          "platform": "ik_llama.cpp",
+          "protocol": "openai",
+          "model_id": "qwen3-embedding-8b",
+          "served_model": "qwen3-embedding-8b-q8",
+          "model_revision": "huggingface.co/Qwen/Qwen3-Embedding-8B-GGUF@69d0e58a13e463cd99a9b83e3f5fee7c10265fab Qwen3-Embedding-8B-Q8_0.gguf",
+          "model_sha256": "d20ddc71e8a5c4344f2343481e242233a997dc5eaff442427a945836c97b4deb",
+          "backend_version": "ik_llama.cpp 40d4ad0bf0febae50bf9893b9ea82cbe8799402d",
+          "quantization": "Q8_0",
+          "context_tokens": 8192,
+          "timeout_s": 300,
+          "placement_notes": "Server flags of this embedding model: --embedding; --pooling last, the GGUF's own pooling type; -c, -b and -ub all 8192, so that an input of up to the whole context is embedded in one physical batch (the Ollama runs sent num_batch equal to num_ctx); every layer requested on the GPU (-ngl 999). The server log shows: architecture qwen3, pooling type last and causal attention 1 as the GGUF declares them, n_ctx 8192, n_batch 8192, n_ubatch 8192, offloaded 37/37 layers to GPU on NVIDIA GeForce RTX 5090 Laptop GPU (compute capability 12.0). llama-server of ik_llama.cpp 40d4ad0bf0fe (build 1 (commit 40d4ad0), built with MSVC 19.44.35230.0 for x64), started as: llama-server.exe -m Qwen3-Embedding-8B-Q8_0.gguf --host 127.0.0.1 --port 8131 -c 8192 -ngl 999 -t 16 --parallel 1 --alias qwen3-embedding-8b-q8 --jinja --embedding --pooling last -b 8192 -ub 8192. CUDA runtime: toolkit 13.3.1 (cudart 13.3.29, cuBLAS 13.6.0.2) from its bin\\x64. The process loaded cublas64_13.dll from CUDA Toolkit v13.3 bin\\x64, cublasLt64_13.dll from CUDA Toolkit v13.3 bin\\x64. Environment: CUDA_PATH and CUDA_PATH_V13_3 set to the CUDA 13.3 toolkit, its bin\\x64 and bin first on PATH; no inherited LLAMA_*, MTMD_* or GGML_* variable, which llama-server, its multimodal library and ggml read as settings (llm_eval.launch.backend_env and llamaserver.server_env; removed at this start: none was set); no llama.cpp config.ini present. Build note of the operator (BUILD-NOTE.md): Built with `scripts/setup.py --non-interactive --platform ik_llama.cpp --os windows-11-native --jobs 16` at ik_llama.cpp 40d4ad0bf0febae50bf9893b9ea82cbe8799402d (catalog pin of 2026-12-11; the 0af42f7 build is kept as ../ik_llama.cpp-0af42f7), CUDA 13.3 (nvcc 13.3.73), MSVC 19.44 (VS 2022 Build Tools 17.14), Windows SDK 10.0.26100, CMake 4.4.4, CUDA architecture 120. Deviation from the plain recipe (applied as at 0af42f7, where it was needed; not re-tested without it at this pin): the environment set CUDAFLAGS, CXXFLAGS and CFLAGS to `-DWIN32_LEAN_AND_MEAN`. Without it the build fails in ggml/src/ggml-cuda/indexer_topk.cu: ggml-cuda/common.cuh line 49 defines `CC_PASCAL` as 600, and windows.h (pulled in through the CUDA and MSVC headers) then includes oaidl.h, whose `tagCALLCONV` enum has a member `CC_PASCAL` (\"expected an identifier\"). WIN32_LEAN_AND_MEAN keeps the OLE headers out of windows.h. No source file was changed. The clone also needed git core.longpaths (examples/server/webui_llamacpp paths exceed MAX_PATH).",
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 48.4 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 357 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: llama-server of ik_llama.cpp 40d4ad0bf0fe on 127.0.0.1:8131, started for this model by the step 6 embedding driver and stopped after its campaign, serving one embedding model and no text model. Other model servers listening at the start: 127.0.0.1:11434 (ollama.exe)."
+        },
+        "embedding": {
+          "dimensions": 4096,
+          "query_prefix": "Instruct: Given a scientific claim, retrieve documents that support or refute the claim\nQuery:",
+          "document_prefix": "",
+          "batch_size": 16
+        },
+        "synthetic": false,
+        "warmups": 1,
+        "repeats": 3,
+        "published": {
+          "ndcg_at_10": 0.78457,
+          "citation": "MTEB results repository at f19e32b2, results/Qwen__Qwen3-Embedding-8B/4e423935c619ae4df87b646a3ce949610c66241c/SciFact.json, scores.test[0].ndcg_at_10 (mteb 1.38.9), read 2026-12-05"
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "df5fd3216278136ed2dfad1d9c363f914ac77e8adfa17469009329da14a6141b",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "541abde718e44305bcdbb488fd96a96e4109f12a3562f938ea8cd94fe6a06b5f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "a709af1800e845f0c26cec7550aaef9b6eb230c29648cf0d8a129309cc6cf447"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "90e38eafe42489ed5154ce2d788c2f35cc68ff30b41003aff1cbc66e9fb5bc3e"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "embed-embedding-models-1-ea7aafd99337",
+      "experiment_run_id": "embed-embedding-models-1",
+      "experiment_id": "embedding-models",
+      "experiment_version": 1,
+      "mode": "retrieval",
+      "case_id": "ik_llama.cpp-qwen3-embedding-8b-legal",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "ik_llama.cpp",
+          "model": "qwen3-embedding-8b"
+        },
+        "suite": "[local path omitted]",
+        "config": {
+          "platform": "ik_llama.cpp",
+          "protocol": "openai",
+          "model_id": "qwen3-embedding-8b",
+          "served_model": "qwen3-embedding-8b-q8",
+          "model_revision": "huggingface.co/Qwen/Qwen3-Embedding-8B-GGUF@69d0e58a13e463cd99a9b83e3f5fee7c10265fab Qwen3-Embedding-8B-Q8_0.gguf",
+          "model_sha256": "d20ddc71e8a5c4344f2343481e242233a997dc5eaff442427a945836c97b4deb",
+          "backend_version": "ik_llama.cpp 40d4ad0bf0febae50bf9893b9ea82cbe8799402d",
+          "quantization": "Q8_0",
+          "context_tokens": 8192,
+          "timeout_s": 300,
+          "placement_notes": "Server flags of this embedding model: --embedding; --pooling last, the GGUF's own pooling type; -c, -b and -ub all 8192, so that an input of up to the whole context is embedded in one physical batch (the Ollama runs sent num_batch equal to num_ctx); every layer requested on the GPU (-ngl 999). The server log shows: architecture qwen3, pooling type last and causal attention 1 as the GGUF declares them, n_ctx 8192, n_batch 8192, n_ubatch 8192, offloaded 37/37 layers to GPU on NVIDIA GeForce RTX 5090 Laptop GPU (compute capability 12.0). llama-server of ik_llama.cpp 40d4ad0bf0fe (build 1 (commit 40d4ad0), built with MSVC 19.44.35230.0 for x64), started as: llama-server.exe -m Qwen3-Embedding-8B-Q8_0.gguf --host 127.0.0.1 --port 8131 -c 8192 -ngl 999 -t 16 --parallel 1 --alias qwen3-embedding-8b-q8 --jinja --embedding --pooling last -b 8192 -ub 8192. CUDA runtime: toolkit 13.3.1 (cudart 13.3.29, cuBLAS 13.6.0.2) from its bin\\x64. The process loaded cublas64_13.dll from CUDA Toolkit v13.3 bin\\x64, cublasLt64_13.dll from CUDA Toolkit v13.3 bin\\x64. Environment: CUDA_PATH and CUDA_PATH_V13_3 set to the CUDA 13.3 toolkit, its bin\\x64 and bin first on PATH; no inherited LLAMA_*, MTMD_* or GGML_* variable, which llama-server, its multimodal library and ggml read as settings (llm_eval.launch.backend_env and llamaserver.server_env; removed at this start: none was set); no llama.cpp config.ini present. Build note of the operator (BUILD-NOTE.md): Built with `scripts/setup.py --non-interactive --platform ik_llama.cpp --os windows-11-native --jobs 16` at ik_llama.cpp 40d4ad0bf0febae50bf9893b9ea82cbe8799402d (catalog pin of 2026-12-11; the 0af42f7 build is kept as ../ik_llama.cpp-0af42f7), CUDA 13.3 (nvcc 13.3.73), MSVC 19.44 (VS 2022 Build Tools 17.14), Windows SDK 10.0.26100, CMake 4.4.4, CUDA architecture 120. Deviation from the plain recipe (applied as at 0af42f7, where it was needed; not re-tested without it at this pin): the environment set CUDAFLAGS, CXXFLAGS and CFLAGS to `-DWIN32_LEAN_AND_MEAN`. Without it the build fails in ggml/src/ggml-cuda/indexer_topk.cu: ggml-cuda/common.cuh line 49 defines `CC_PASCAL` as 600, and windows.h (pulled in through the CUDA and MSVC headers) then includes oaidl.h, whose `tagCALLCONV` enum has a member `CC_PASCAL` (\"expected an identifier\"). WIN32_LEAN_AND_MEAN keeps the OLE headers out of windows.h. No source file was changed. The clone also needed git core.longpaths (examples/server/webui_llamacpp paths exceed MAX_PATH).",
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 48.4 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 357 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: llama-server of ik_llama.cpp 40d4ad0bf0fe on 127.0.0.1:8131, started for this model by the step 6 embedding driver and stopped after its campaign, serving one embedding model and no text model. Other model servers listening at the start: 127.0.0.1:11434 (ollama.exe)."
+        },
+        "embedding": {
+          "dimensions": 4096,
+          "query_prefix": "Instruct: Retrieve text based on user query.\nQuery:",
+          "document_prefix": "",
+          "batch_size": 16
+        },
+        "synthetic": false,
+        "warmups": 1,
+        "repeats": 3,
+        "published": {
+          "ndcg_at_10": 0.70741,
+          "citation": "MTEB results repository at f19e32b2, results/Qwen__Qwen3-Embedding-8B/4e423935c619ae4df87b646a3ce949610c66241c/LegalSummarization.json, scores.test[0].ndcg_at_10 (mteb 1.38.43), read 2026-12-05"
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "371a5aa683d2f28c19d6fe0724860087e50f76cbfeb1976973d7da3e5c823cd6",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "1733e4de8896e16da5ce7e2d63409ae2995338ec2e6b228efb431299e2fe24a5"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "9bed785303059a1c05fa5b0f0325729920387a7c41ebd1a775e144e4a3fb8d32"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "fa0b67d4010c096ba22a1cd14d4c9b9a60a5a113880af1376e22e603272e2c5f"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "5d14cdd3bc772f7fef7292294fabf565391c439ada65c5d66f52de9cdc8a1b13",
+    "005c3d62f96dd4fa9b7a777c73aff65c9742c1ad2151d422795c9e006afa95d5",
+    "451f08ef102c5e90ff67788ce5b08ea0c68e51e786686df02aa4f0d7e0ba6821",
+    "a8d6ee649de47a2971589171f1694d6f0ed75504b60bc316fa296b6307709ea1",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "82976516c771b0c4c9ab23d736b691c57bfd71e28aeddc655aa73587457e5fc9",
+    "d2a2fbd874152315a431a6e1dd42bcb10659a115bbaf84d58b9704791c897656",
+    "9f2f179c10e4061b3ff7b26042f1788daeaa88da394bd90e44f0baaaa777fc91",
+    "721d1dde279494958c9028ce8259d1ef095fded87db5ed880524f28373232068",
+    "188da33a2dfef145d348423dedcad26ad73052082502c9f80933abcb01e15ab4",
+    "541abde718e44305bcdbb488fd96a96e4109f12a3562f938ea8cd94fe6a06b5f",
+    "a709af1800e845f0c26cec7550aaef9b6eb230c29648cf0d8a129309cc6cf447",
+    "90e38eafe42489ed5154ce2d788c2f35cc68ff30b41003aff1cbc66e9fb5bc3e",
+    "1733e4de8896e16da5ce7e2d63409ae2995338ec2e6b228efb431299e2fe24a5",
+    "9bed785303059a1c05fa5b0f0325729920387a7c41ebd1a775e144e4a3fb8d32",
+    "fa0b67d4010c096ba22a1cd14d4c9b9a60a5a113880af1376e22e603272e2c5f"
+  ]
+}
