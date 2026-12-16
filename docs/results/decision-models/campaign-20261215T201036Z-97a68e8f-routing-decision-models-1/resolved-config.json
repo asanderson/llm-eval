@@ -1,0 +1,151 @@
+{
+  "experiment": {
+    "experiment_run_id": "routing-decision-models-1",
+    "experiment_id": "decision-models",
+    "version": 1,
+    "mode": "decision",
+    "job_ids": [
+      "routing-decision-models-1-85e0c62d90e9"
+    ],
+    "campaign_id": "decision-step6-ik-llama-cpp-40d4ad0-nimble",
+    "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "routing-decision-models-1-85e0c62d90e9",
+      "experiment_run_id": "routing-decision-models-1",
+      "experiment_id": "decision-models",
+      "experiment_version": 1,
+      "mode": "decision",
+      "case_id": "ik-llama-cpp-nimble",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "router": {
+          "kind": "systemone",
+          "platform": "ik_llama.cpp",
+          "model": "llm-eval-nimble",
+          "model_revision": "15d64cb733d619b7cd85b81973f3fae7d2d0387f0cb3931bd265623f4dabbc6f",
+          "instructions": "Choose the category that best describes the user request.",
+          "criteria": {
+            "coding": "Writing or debugging software",
+            "math": "Mathematical reasoning",
+            "general": "Other requests"
+          },
+          "timeout_s": 300,
+          "context_tokens": 4096,
+          "backend_version": "ik_llama.cpp 40d4ad0bf0febae50bf9893b9ea82cbe8799402d",
+          "placement_notes": "llama-server of ik_llama.cpp served the model layer of the Ollama library tag nimble alone (the GGUF blob, sha256 15d64cb733d6; the tag's manifest is the one the 2026-12-05 Ollama run recorded, 6aa3fde96874; its other layers are not served), context 4096, one parallel slot, every layer requested on the GPU (-ngl 999), llama-server's default batch sizes. The server log shows: decision type nimble, architecture qwen35, n_ctx 4096, n_batch 2048, n_ubatch 512, flash attention 1, 33/33 layers offloaded to the GPU (NVIDIA GeForce RTX 5090 Laptop GPU, compute capability 12.0). llama-server of ik_llama.cpp 40d4ad0bf0fe (build 1 (commit 40d4ad0), built with MSVC 19.44.35230.0 for x64), started as: llama-server.exe -m sha256-15d64cb733d619b7cd85b81973f3fae7d2d0387f0cb3931bd265623f4dabbc6f --host 127.0.0.1 --port 8131 -c 4096 -ngl 999 -t 16 --parallel 1 --alias llm-eval-nimble --jinja. CUDA runtime: toolkit 13.3.1 (cudart 13.3.29, cuBLAS 13.6.0.2) from its bin\\x64. The process loaded cublas64_13.dll from CUDA Toolkit v13.3 bin\\x64, cublasLt64_13.dll from CUDA Toolkit v13.3 bin\\x64. Environment: CUDA_PATH and CUDA_PATH_V13_3 set to the CUDA 13.3 toolkit, its bin\\x64 and bin first on PATH; no inherited LLAMA_*, MTMD_* or GGML_* variable, which llama-server, its multimodal library and ggml read as settings (llm_eval.launch.backend_env and llamaserver.server_env; removed at this start: none was set); no llama.cpp config.ini present. Build note of the operator (BUILD-NOTE.md): Built with `scripts/setup.py --non-interactive --platform ik_llama.cpp --os windows-11-native --jobs 16` at ik_llama.cpp 40d4ad0bf0febae50bf9893b9ea82cbe8799402d (catalog pin of 2026-12-11; the 0af42f7 build is kept as ../ik_llama.cpp-0af42f7), CUDA 13.3 (nvcc 13.3.73), MSVC 19.44 (VS 2022 Build Tools 17.14), Windows SDK 10.0.26100, CMake 4.4.4, CUDA architecture 120. Deviation from the plain recipe (applied as at 0af42f7, where it was needed; not re-tested without it at this pin): the environment set CUDAFLAGS, CXXFLAGS and CFLAGS to `-DWIN32_LEAN_AND_MEAN`. Without it the build fails in ggml/src/ggml-cuda/indexer_topk.cu: ggml-cuda/common.cuh line 49 defines `CC_PASCAL` as 600, and windows.h (pulled in through the CUDA and MSVC headers) then includes oaidl.h, whose `tagCALLCONV` enum has a member `CC_PASCAL` (\"expected an identifier\"). WIN32_LEAN_AND_MEAN keeps the OLE headers out of windows.h. No source file was changed. The clone also needed git core.longpaths (examples/server/webui_llamacpp paths exceed MAX_PATH).",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 48.0 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 194 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: llama-server of ik_llama.cpp 40d4ad0bf0fe on 127.0.0.1:8131, started for this model by the step 6 decision driver and stopped after its campaign, serving one decision model."
+        },
+        "repeats": 3,
+        "warmups": 1,
+        "save_outputs": false
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "4dd0ff92ebd05750140fccc4d445b605917f6d930d274f09bac12e1134a2a92b",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "819cafec81eb9ba56db56b4a1c360fae55d5caf49fa0e1f14668b2952f4eb797"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "f378e263f907f69f132d47e2cf4e3a466738c2aedbdbfa9a15e52dec5f12bd42",
+    "b835974a2966ab67575720e350699a4cd4c90667657b714f251f3311fe76f954",
+    "bbfa89f2eccc6cb0f021dd2e6a4c945bebf3533e7446a5bb184ca35de98f986d",
+    "762dd52c4d42138a2cf95ef0942346f51d4211e99cb4dfc4127efc810f4865da",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "819cafec81eb9ba56db56b4a1c360fae55d5caf49fa0e1f14668b2952f4eb797"
+  ]
+}

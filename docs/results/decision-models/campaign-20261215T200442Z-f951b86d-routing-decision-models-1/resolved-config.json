@@ -1,0 +1,151 @@
+{
+  "experiment": {
+    "experiment_run_id": "routing-decision-models-1",
+    "experiment_id": "decision-models",
+    "version": 1,
+    "mode": "decision",
+    "job_ids": [
+      "routing-decision-models-1-a8e1ce9cd7a8"
+    ],
+    "campaign_id": "decision-step6-llama-cpp-1579b02-tev1-0.8b",
+    "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "routing-decision-models-1-a8e1ce9cd7a8",
+      "experiment_run_id": "routing-decision-models-1",
+      "experiment_id": "decision-models",
+      "experiment_version": 1,
+      "mode": "decision",
+      "case_id": "llama-cpp-tev1-0.8b",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "router": {
+          "kind": "systemone",
+          "platform": "llama.cpp",
+          "model": "llm-eval-tev1-0.8b",
+          "model_revision": "7daa72d2ed4fa16f5120bc1bb89713531d0f511c360e9228905ba88c092f13b5",
+          "instructions": "Choose the category that best describes the user request.",
+          "criteria": {
+            "coding": "Writing or debugging software",
+            "math": "Mathematical reasoning",
+            "general": "Other requests"
+          },
+          "timeout_s": 300,
+          "context_tokens": 4096,
+          "backend_version": "llama.cpp 1579b02545274244eb159d204218d8dfab37baf0",
+          "placement_notes": "llama-server of llama.cpp served the model layer of the Ollama library tag tev1:0.8b alone (the GGUF blob, sha256 7daa72d2ed4f; the tag's manifest is the one the 2026-12-05 Ollama run recorded, abc31fdb0bf5; its other layers are not served), context 4096, one parallel slot, every layer requested on the GPU (-ngl 999), llama-server's default batch sizes. The server log shows: decision type pplx-decider, architecture qwen35, n_ctx 4096, n_batch 2048, n_ubatch 512, flash attention auto, 26/26 layers offloaded to the GPU (NVIDIA GeForce RTX 5090 Laptop GPU, compute capability None). llama-server of llama.cpp 1579b0254527 (build 1 (commit 1579b02), built with MSVC 19.44.35230.0 for x64), started as: llama-server.exe -m sha256-7daa72d2ed4fa16f5120bc1bb89713531d0f511c360e9228905ba88c092f13b5 --host 127.0.0.1 --port 8130 -c 4096 -ngl 999 -t 16 --parallel 1 --alias llm-eval-tev1-0.8b --jinja -lv 4. CUDA runtime: toolkit 13.3.1 (cudart 13.3.29, cuBLAS 13.6.0.2) from its bin\\x64. The process loaded cublas64_13.dll from CUDA Toolkit v13.3 bin\\x64, cublasLt64_13.dll from CUDA Toolkit v13.3 bin\\x64. Environment: CUDA_PATH and CUDA_PATH_V13_3 set to the CUDA 13.3 toolkit, its bin\\x64 and bin first on PATH; no inherited LLAMA_*, MTMD_* or GGML_* variable, which llama-server, its multimodal library and ggml read as settings (llm_eval.launch.backend_env and llamaserver.server_env; removed at this start: none was set); no llama.cpp config.ini present.",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 47.4 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 194 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: llama-server of llama.cpp 1579b0254527 on 127.0.0.1:8130, started for this model by the step 6 decision driver and stopped after its campaign, serving one decision model."
+        },
+        "repeats": 3,
+        "warmups": 1,
+        "save_outputs": false
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "87883209caac015964c868ab91af02197eabef1094eed639e8028755996bea25",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "819cafec81eb9ba56db56b4a1c360fae55d5caf49fa0e1f14668b2952f4eb797"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "c56ca59d72b228b4849c5f62489c55388c809b3eb5a26a0b8cc4c9896486bbc8",
+    "b835974a2966ab67575720e350699a4cd4c90667657b714f251f3311fe76f954",
+    "bbfa89f2eccc6cb0f021dd2e6a4c945bebf3533e7446a5bb184ca35de98f986d",
+    "1f6be687963617c214c177812c029149ff5992efb6e38d0c2132a1eb8d1086e9",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "819cafec81eb9ba56db56b4a1c360fae55d5caf49fa0e1f14668b2952f4eb797"
+  ]
+}

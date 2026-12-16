@@ -3,6 +3,390 @@
   "jobs": [
     {
       "artifact_sha256": [],
+      "candidate_comparison_sha256": "05332173416f3664d03ff6f4594ec467a8130df2f6248bc74ebad856111c762c",
+      "case": "ik-llama-cpp-nimble-v3",
+      "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+      "cohort_digests": [],
+      "config_sha256": "e9a74319845d67d436c29f6f46fcdf2232082400189c5d6217971dd809b06668",
+      "job_id": "routing-decision-models-1-ad4c187debcb",
+      "model": "llm-eval-nimble-v3",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [
+        213,
+        218
+      ],
+      "report": "decision-models/campaign-20261215T201105Z-2c085407-routing-decision-models-1/README.md",
+      "router_revision": "9386bcbb10011662be9033857f00c02d9e19d2b72f6a37cbbb086b098e3bb869",
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "3302251a6bb9d7184acb0627a9131fab50abad76bf67ab276e981b1912b17cf8"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": "9e8c79f6c0a9d9fe076c9e4a50bbd5c1e6498550bfdd1309adbfca4adb4ee6fc",
+      "case": "ik-llama-cpp-nimble",
+      "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+      "cohort_digests": [],
+      "config_sha256": "4dd0ff92ebd05750140fccc4d445b605917f6d930d274f09bac12e1134a2a92b",
+      "job_id": "routing-decision-models-1-85e0c62d90e9",
+      "model": "llm-eval-nimble",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [
+        213,
+        218
+      ],
+      "report": "decision-models/campaign-20261215T201036Z-97a68e8f-routing-decision-models-1/README.md",
+      "router_revision": "15d64cb733d619b7cd85b81973f3fae7d2d0387f0cb3931bd265623f4dabbc6f",
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "3302251a6bb9d7184acb0627a9131fab50abad76bf67ab276e981b1912b17cf8"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": "cf34481cbe01c228a8e4f2dfd257d187c24643da29b2df8f8162012b3b89520a",
+      "case": "llama-cpp-kev-9b-q8-0",
+      "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+      "cohort_digests": [],
+      "config_sha256": "b8d0bd8a302739a0267c84b9243c4a5ac73d4e0501df71a2bc3e66dce647dbe8",
+      "job_id": "routing-decision-models-1-69c14e78e652",
+      "model": "llm-eval-kev-9b-q8-0",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [
+        54,
+        58
+      ],
+      "report": "decision-models/campaign-20261215T201008Z-1279263f-routing-decision-models-1/README.md",
+      "router_revision": "2c70c1e87b8678deb325e73c269e0644decc406a16c15e04a314aa387f0c4625",
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "3302251a6bb9d7184acb0627a9131fab50abad76bf67ab276e981b1912b17cf8"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": "d36ee3cc3273375bfeaab1bee6a60a758e56fe8de613a22c8616d5a1f50f009f",
+      "case": "llama-cpp-kev-4b-q8-0",
+      "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+      "cohort_digests": [],
+      "config_sha256": "835d45696c9480f12ab74b7dcdca0438c8cf6f4752185eb9263f83d1e44b473f",
+      "job_id": "routing-decision-models-1-7860a2891ff3",
+      "model": "llm-eval-kev-4b-q8-0",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [
+        54,
+        58
+      ],
+      "report": "decision-models/campaign-20261215T200937Z-85d89ff6-routing-decision-models-1/README.md",
+      "router_revision": "281ac659125382a7a92b2cf391fef127e7d4ce6f5b747fb596281d87d552d309",
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "3302251a6bb9d7184acb0627a9131fab50abad76bf67ab276e981b1912b17cf8"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": "c28ea5986bb34f1e8217b42a1bcc22e3ebdb0722de3727ced4146137fdca642e",
+      "case": "llama-cpp-d3-9b-q8-0",
+      "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+      "cohort_digests": [],
+      "config_sha256": "3249d0f07e902e085781379d1063221d587e303463aeeb67115927323c0bc1ec",
+      "job_id": "routing-decision-models-1-e77ad5a05631",
+      "model": "llm-eval-d3-9b-q8-0",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [
+        129,
+        134
+      ],
+      "report": "decision-models/campaign-20261215T200912Z-7ad0ed2c-routing-decision-models-1/README.md",
+      "router_revision": "2d93d972eace90a0fb8f1c70d34f557a5dad40078f697c8796aee9abfdffeef8",
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "3302251a6bb9d7184acb0627a9131fab50abad76bf67ab276e981b1912b17cf8"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": "2bd86fcc69f33c5734ea9990a4bfbf3c91ce3587c7f9cc598c8890a178bba391",
+      "case": "llama-cpp-d3-4b-q8-0",
+      "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+      "cohort_digests": [],
+      "config_sha256": "cf1b5cb61b9de8685bc3d9be23e5f69c0284ed8c94ebafbe6055f7df0b8ab6b3",
+      "job_id": "routing-decision-models-1-a39b774b5422",
+      "model": "llm-eval-d3-4b-q8-0",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [
+        129,
+        134
+      ],
+      "report": "decision-models/campaign-20261215T200840Z-66e9b5a3-routing-decision-models-1/README.md",
+      "router_revision": "bea9ace37fcca311cf7fa973bfd2b37b1599d771bed23639416a7d73109d5eda",
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "3302251a6bb9d7184acb0627a9131fab50abad76bf67ab276e981b1912b17cf8"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": "9bb9a4e0504105a690407b5446971bad9f53b3cadf1496fbce1c24fd6fbd67ee",
+      "case": "llama-cpp-laya",
+      "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+      "cohort_digests": [],
+      "config_sha256": "2943f98f49015e5b546c988ca1f9c75c0c9f2f26eb656eee1d0561b3c97a3320",
+      "job_id": "routing-decision-models-1-56c5a49672fa",
+      "model": "llm-eval-laya",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [
+        59,
+        60
+      ],
+      "report": "decision-models/campaign-20261215T200817Z-a054fac6-routing-decision-models-1/README.md",
+      "router_revision": "f78e1d7cba4fda48446fe66552c421d36119f927ff5e8b177a3bd3fbeb236427",
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "3302251a6bb9d7184acb0627a9131fab50abad76bf67ab276e981b1912b17cf8"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": "227abb42ae6b89ab7176f3d3c6185908a2e42de2fda76d178c089196d9c62d63",
+      "case": "llama-cpp-d1-omni",
+      "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+      "cohort_digests": [],
+      "config_sha256": "27111c1191df7f6fc7986e18c063d315dcf8a2205a6d658d2c2f1e3536542abe",
+      "job_id": "routing-decision-models-1-040c31df9cf9",
+      "model": "llm-eval-d1-omni",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [
+        64,
+        68
+      ],
+      "report": "decision-models/campaign-20261215T200800Z-097b9e94-routing-decision-models-1/README.md",
+      "router_revision": "cd94463f4cac9c700ec6750df8df005bb6846de410e159d1f5e985e1171693d3",
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "3302251a6bb9d7184acb0627a9131fab50abad76bf67ab276e981b1912b17cf8"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": "521e8917f136364f1a3e33c9781eeca44d7798ee2611c32e555c780ee10ab8f3",
+      "case": "llama-cpp-d1",
+      "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+      "cohort_digests": [],
+      "config_sha256": "bdd41a2ce0410b88b386f83f3eb76e2bd91e7a48514e4f283fd5f383e466759c",
+      "job_id": "routing-decision-models-1-20784872fd99",
+      "model": "llm-eval-d1",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [
+        78,
+        82
+      ],
+      "report": "decision-models/campaign-20261215T200744Z-f3e7d24c-routing-decision-models-1/README.md",
+      "router_revision": "2f0942d5a5f64cf69c3356d2be439b71644b1f0eb3a580912a5a0179eeaba77d",
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "3302251a6bb9d7184acb0627a9131fab50abad76bf67ab276e981b1912b17cf8"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": "dbf073cb7a073d8c1646ed12a25a533f78289e3c5dbd08ac0b3dddf2b6bcc071",
+      "case": "llama-cpp-clef-flash",
+      "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+      "cohort_digests": [],
+      "config_sha256": "3330a0bf29b793905b5c144e9b606664d439e3aae391c634fb38a76b65b3334a",
+      "job_id": "routing-decision-models-1-2af5aa5fa59f",
+      "model": "llm-eval-clef-flash",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [
+        171,
+        176
+      ],
+      "report": "decision-models/campaign-20261215T200723Z-15510d63-routing-decision-models-1/README.md",
+      "router_revision": "d7c352faf1bdd9ea24d0b9347e8eb1eb4bbadeff6c02383bf750215a74f2f1f1",
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "3302251a6bb9d7184acb0627a9131fab50abad76bf67ab276e981b1912b17cf8"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": "4c1898652185f9b9f1119652aaee691cce62bd0b1d798607fbde04042cd370fd",
+      "case": "llama-cpp-clef",
+      "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+      "cohort_digests": [],
+      "config_sha256": "c57e99cf07d5b02c38f85f4eae6233ca05c224c5891ff449e7aee0c30c7f5c11",
+      "job_id": "routing-decision-models-1-10e633472f71",
+      "model": "llm-eval-clef",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [
+        171,
+        176
+      ],
+      "report": "decision-models/campaign-20261215T200649Z-c7356724-routing-decision-models-1/README.md",
+      "router_revision": "bd9b8ae24c5752a2bb5e2733d5168340d5f04457e02b8bf0d1bc9285ec3d4f61",
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "3302251a6bb9d7184acb0627a9131fab50abad76bf67ab276e981b1912b17cf8"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": "3dede5870df5a67c8657cdc682a13b56dda92aa938a4e9f758ae432b09f4861d",
+      "case": "llama-cpp-pplx-decider",
+      "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+      "cohort_digests": [],
+      "config_sha256": "8e4f8b3a5e3992196a4587ab4ca47adbce93568748607ca860f9058b0507b053",
+      "job_id": "routing-decision-models-1-b50f21851b07",
+      "model": "llm-eval-pplx-decider",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [
+        124,
+        129
+      ],
+      "report": "decision-models/campaign-20261215T200558Z-5c440ebe-routing-decision-models-1/README.md",
+      "router_revision": "c5789d85610cd8b70be07e89164f3d2dd571c5ad5b1af65f2446f7598a329201",
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "3302251a6bb9d7184acb0627a9131fab50abad76bf67ab276e981b1912b17cf8"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": "ba757f98532b0f7822751026d50309b01d2f6b3bef361fd7e0aa843ecc059efb",
+      "case": "llama-cpp-nimble-v3",
+      "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+      "cohort_digests": [],
+      "config_sha256": "fbdd1a8cc0b508412c1f7bec7198c7e54b8000ae056b66f56f84628ebedb01f8",
+      "job_id": "routing-decision-models-1-bf420a05a76e",
+      "model": "llm-eval-nimble-v3",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [
+        213,
+        218
+      ],
+      "report": "decision-models/campaign-20261215T200513Z-e48f80e4-routing-decision-models-1/README.md",
+      "router_revision": "9386bcbb10011662be9033857f00c02d9e19d2b72f6a37cbbb086b098e3bb869",
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "3302251a6bb9d7184acb0627a9131fab50abad76bf67ab276e981b1912b17cf8"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": "bb46b810b01bf38deaa34ef2b05a990d9f2bacb8525760e5b6f68285dc457361",
+      "case": "llama-cpp-tev1-0.8b",
+      "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+      "cohort_digests": [],
+      "config_sha256": "87883209caac015964c868ab91af02197eabef1094eed639e8028755996bea25",
+      "job_id": "routing-decision-models-1-a8e1ce9cd7a8",
+      "model": "llm-eval-tev1-0.8b",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [
+        155,
+        160
+      ],
+      "report": "decision-models/campaign-20261215T200442Z-f951b86d-routing-decision-models-1/README.md",
+      "router_revision": "7daa72d2ed4fa16f5120bc1bb89713531d0f511c360e9228905ba88c092f13b5",
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "3302251a6bb9d7184acb0627a9131fab50abad76bf67ab276e981b1912b17cf8"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": "a99d6433ee23a310359e17296b4c6720791278b1f06f3d3d614349773e33a2fd",
+      "case": "llama-cpp-tev1",
+      "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+      "cohort_digests": [],
+      "config_sha256": "abd81bc47fb3d825209b47f8f313a00ccfa4ed8ee94cb0eb6d9b9f40ab78a80a",
+      "job_id": "routing-decision-models-1-5ec7f64b4ffb",
+      "model": "llm-eval-tev1",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [
+        155,
+        160
+      ],
+      "report": "decision-models/campaign-20261215T200424Z-bde497ee-routing-decision-models-1/README.md",
+      "router_revision": "50696f76ca4ee208f01de2727a48eedabbf2f4c1ed6da7e2b8626e37baace809",
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "3302251a6bb9d7184acb0627a9131fab50abad76bf67ab276e981b1912b17cf8"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": "122fc05f846ca07e20ccc05385c8b35db7e06af493a9e5040ffd0d93eb51d29d",
+      "case": "llama-cpp-nimble",
+      "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+      "cohort_digests": [],
+      "config_sha256": "64d356d9b028bfdca947baefb0dd5d8303de5d9c7ba2916a20e0ab7c65922483",
+      "job_id": "routing-decision-models-1-2fe757eed826",
+      "model": "llm-eval-nimble",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [
+        213,
+        218
+      ],
+      "report": "decision-models/campaign-20261215T200359Z-d3f2f9d4-routing-decision-models-1/README.md",
+      "router_revision": "15d64cb733d619b7cd85b81973f3fae7d2d0387f0cb3931bd265623f4dabbc6f",
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "3302251a6bb9d7184acb0627a9131fab50abad76bf67ab276e981b1912b17cf8"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
       "candidate_comparison_sha256": "5369a659e963d1fb064dcac6dfab1fef944ed2165a73bd56d69e963c9fe638c6",
       "case": "ollama-clef-flash",
       "code_revision": "b05e2132cbc26914539c838d249f9e28118856b7",

@@ -68,7 +68,7 @@ Models whose weights exceed 24 GiB of VRAM but fit in VRAM and RAM together.
 
 ## Decision models
 
-Official decision models of the Ollama library on 2026-11-23, and `d3` and `kev`, recorded on 2026-12-05. The harness serves decision models through Ollama's SystemOne endpoint (`/v1/systemone`), and the pinned Ollama 0.40.21 meets every minimum version listed. LM Studio's catalog lists no decision model. Each runnable model has a case template in the [decision models experiment](../experiments/decision-models/README.md#decision-models-and-case-templates).
+Official decision models of the Ollama library on 2026-11-23, and `d3` and `kev`, recorded on 2026-12-05. The harness serves decision models through Ollama's SystemOne endpoint (`/v1/systemone`) and, since 2026-12-15, through that of llama.cpp (all fourteen measured models) and ik_llama.cpp (`nimble` and `nimble-v3` only; [results](results/README.md#decision-models-on-llamacpp-and-ik_llamacpp-windows-2026-12-15)), and the pinned Ollama 0.40.21 meets every minimum version listed. LM Studio's catalog lists no decision model. Each runnable model has a case template in the [decision models experiment](../experiments/decision-models/README.md#decision-models-and-case-templates).
 
 | Ollama tag | Developer | Base model | Sizes | License | US model | Note |
 |---|---|---|---|---|---|---|

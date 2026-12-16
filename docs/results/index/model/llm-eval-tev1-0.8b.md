@@ -1,0 +1,9 @@
+# Model: llm-eval-tev1-0.8b
+
+[Results index](../README.md) · [Executive summary](../../README.md)
+
+1 published result(s). Generated from the published bundles by `llm-eval index-results`; do not edit by hand. Ranges are the lowest and highest category medians of a job. Quality and decision counts are passes over applicable checks.
+
+| Date | Experiment | Hardware | Harness | Model | Case | Output cap | Status | Requests | Errors | Median wall s | Output tok/s | Quality | Decisions | Report |
+|---|---|---|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|
+| [2026-12-15](../date/2026-12-15.md) | [decision-models](../experiment/decision-models.md) | [raider-windows](../hardware/raider-windows.md) | [llama.cpp](../harness/llama.cpp.md) | [llm-eval-tev1-0.8b](../model/llm-eval-tev1-0.8b.md) | llama-cpp-tev1-0.8b | – | succeeded | 6 | 0 | 0.0156–0.0672 | – | – | 6/6 | [report](../../decision-models/campaign-20261215T200442Z-f951b86d-routing-decision-models-1/README.md) |

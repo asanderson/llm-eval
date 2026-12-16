@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "experiment_id": "decision-models",
+  "experiment_run_id": "routing-decision-models-1",
+  "publication_id": "campaign-20261215T200424Z-bde497ee-routing-decision-models-1",
+  "campaign_id": "decision-step6-llama-cpp-1579b02-tev1",
+  "created_utc": "2026-12-15T20:04:24.982075+00:00",
+  "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+  "status": "complete",
+  "synthetic": false,
+  "coverage": [
+    {
+      "job_id": "routing-decision-models-1-5ec7f64b4ffb",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    }
+  ],
+  "raw_records": 14,
+  "removed_fields": [
+    "absolute_path_values",
+    "endpoint",
+    "python"
+  ],
+  "files": {
+    "diagrams/results/decision-models/campaign-20261215T200424Z-bde497ee-routing-decision-models-1/latency.png": "af7719b778d15eca965efad031694199de0135842059cdef2706ff01b830cbb0",
+    "docs/results/decision-models/campaign-20261215T200424Z-bde497ee-routing-decision-models-1/benchmark-summary.csv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/results/decision-models/campaign-20261215T200424Z-bde497ee-routing-decision-models-1/benchmark-summary.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "docs/results/decision-models/campaign-20261215T200424Z-bde497ee-routing-decision-models-1/decision-models-summary.json": "2dd961bf53786de771a9019aa285b91a3382c9c948fd62ee3888f6137e9da4c4",
+    "docs/results/decision-models/campaign-20261215T200424Z-bde497ee-routing-decision-models-1/raw/measurements.jsonl.gz": "5a79871a2b546c9f00895c8a90a122a53a14416981fb7182be6a4018e3f09dc8",
+    "docs/results/decision-models/campaign-20261215T200424Z-bde497ee-routing-decision-models-1/README.md": "fc67d7a7575f6929b9f9b094324aed30ad618dd7c6a9214ceca5d38b2c08d3d6",
+    "docs/results/decision-models/campaign-20261215T200424Z-bde497ee-routing-decision-models-1/resolved-config.json": "3eb964eba21fbddc0465ed8e9b5b451eb6a7ad3bea6586289f814b5741f2c2b4",
+    "docs/results/decision-models/campaign-20261215T200424Z-bde497ee-routing-decision-models-1/summary.csv": "619cf84b7dddb7f98a2b014c98092046f5d20f24cd53de49d80181119ad32380",
+    "docs/results/decision-models/campaign-20261215T200424Z-bde497ee-routing-decision-models-1/summary.json": "f0fba1174db42186b29009552cd5258e59cf8d25b4a159d0e106e6b6e8d99516"
+  },
+  "report_fingerprint": "7567f653eb70b397be8b15e64c008c58c9998f21bf7b2513f230472d461e0fd9"
+}
