@@ -2,9 +2,9 @@
 
 [Setup evidence](../README.md) · [Results index](../../README.md)
 
-**One recent run** · 2026-12-15 · granite3.2-vision-2b on ik_llama.cpp. 5 tasks × 2 measured attempts. 10/10 measured requests completed. exact task 0.00% on 5 tasks, valid format 0.00%.
+**One recent run** · 2026-12-17 · gemma4-31b-swa-compress on ik_llama.cpp. 5 tasks × 2 measured attempts. 10/10 measured requests completed. exact task 100.00% on 5 tasks, valid format 100.00%.
 
-[Report](../../../visual-analysis/campaign-20261215T163701Z-ceae77db-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261215T163701Z-ceae77db-visualanalysis-visual-analysis-1/resolved-config.json) · [CSV](../../../visual-analysis/campaign-20261215T163701Z-ceae77db-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261215T163701Z-ceae77db-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz)
+[Report](../../../visual-analysis/campaign-20261217T025214Z-1ab46f64-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261217T025214Z-1ab46f64-visualanalysis-visual-analysis-1/resolved-config.json) · [CSV](../../../visual-analysis/campaign-20261217T025214Z-1ab46f64-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261217T025214Z-1ab46f64-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz)
 
 ## Reproduce a run
 
@@ -12,13 +12,19 @@ Choose a dated report in the table. The manifest pins the code revision. Config 
 
 [Read the reproduction recipe](../../../../REPRODUCE.md) · [Download the comparison manifest](visual-analysis.json).
 
-For the newest listed job (ik_llama.cpp-granite3.2-vision-2b) run this from the repository root.
+For the newest listed job (ik_llama.cpp-gemma4-31b-swa-compress) run this from the repository root.
+
+```sh
+llm-eval result-inputs --input docs/results/visual-analysis/campaign-20261217T025214Z-1ab46f64-visualanalysis-visual-analysis-1 --job visualanalysis-visual-analysis-1-724a66bd867d
+```
+
+<details><summary>Copy the input command for another job</summary>
+
+2026-12-15 · granite3.2-vision-2b · ik_llama.cpp
 
 ```sh
 llm-eval result-inputs --input docs/results/visual-analysis/campaign-20261215T163701Z-ceae77db-visualanalysis-visual-analysis-1 --job visualanalysis-visual-analysis-1-03563dbd59f4
 ```
-
-<details><summary>Copy the input command for another job</summary>
 
 2026-12-15 · granite3.2-vision-2b · llama.cpp
 
@@ -370,6 +376,7 @@ One row per published job, newest first. A completed request can still fail its 
 
 | Date | Model / runtime | Mode and status | Actual workload | Completed | Task quality | Median wall s | First visible text s | Backend decode tok/s | Evidence |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
+| 2026-12-17 | gemma4-31b-swa-compress · ik_llama.cpp | evaluate · succeeded | 5 tasks × 2 measured attempts | 10/10 | exact task 100.00% on 5 tasks, valid format 100.00% | 0.862 | 0.172 | 30.7 | [Report](../../../visual-analysis/campaign-20261217T025214Z-1ab46f64-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261217T025214Z-1ab46f64-visualanalysis-visual-analysis-1/resolved-config.json) · [Manifest](../../../visual-analysis/campaign-20261217T025214Z-1ab46f64-visualanalysis-visual-analysis-1/manifest.json) · [CSV](../../../visual-analysis/campaign-20261217T025214Z-1ab46f64-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261217T025214Z-1ab46f64-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz) |
 | 2026-12-15 | granite3.2-vision-2b · ik_llama.cpp | evaluate · succeeded | 5 tasks × 2 measured attempts | 10/10 | exact task 0.00% on 5 tasks, valid format 0.00% | 1.81 | 0.0326 | 144 | [Report](../../../visual-analysis/campaign-20261215T163701Z-ceae77db-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261215T163701Z-ceae77db-visualanalysis-visual-analysis-1/resolved-config.json) · [Manifest](../../../visual-analysis/campaign-20261215T163701Z-ceae77db-visualanalysis-visual-analysis-1/manifest.json) · [CSV](../../../visual-analysis/campaign-20261215T163701Z-ceae77db-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261215T163701Z-ceae77db-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz) |
 | 2026-12-15 | granite3.2-vision-2b · llama.cpp | evaluate · succeeded | 5 tasks × 2 measured attempts | 10/10 | exact task 40.00% on 5 tasks, valid format 80.00% | 0.109 | 0.0214 | 302 | [Report](../../../visual-analysis/campaign-20261215T163645Z-5e6c8bf8-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261215T163645Z-5e6c8bf8-visualanalysis-visual-analysis-1/resolved-config.json) · [Manifest](../../../visual-analysis/campaign-20261215T163645Z-5e6c8bf8-visualanalysis-visual-analysis-1/manifest.json) · [CSV](../../../visual-analysis/campaign-20261215T163645Z-5e6c8bf8-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261215T163645Z-5e6c8bf8-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz) |
 | 2026-12-15 | gemma3-12b · ik_llama.cpp | evaluate · succeeded | 5 tasks × 2 measured attempts | 10/10 | exact task 0.00% on 5 tasks, valid format 0.00% | 0.543 | 0.0504 | 66.8 | [Report](../../../visual-analysis/campaign-20261215T163612Z-f8d30ccd-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261215T163612Z-f8d30ccd-visualanalysis-visual-analysis-1/resolved-config.json) · [Manifest](../../../visual-analysis/campaign-20261215T163612Z-f8d30ccd-visualanalysis-visual-analysis-1/manifest.json) · [CSV](../../../visual-analysis/campaign-20261215T163612Z-f8d30ccd-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261215T163612Z-f8d30ccd-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz) |

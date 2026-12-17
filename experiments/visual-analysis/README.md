@@ -6,7 +6,7 @@ Evaluate a locally served vision model on frozen images and ordered, timestamped
 
 The [published model runs](../../docs/results/index/experiment/visual-analysis.md) use `evaluate` mode to measure real local models on five tasks and seven original PNGs. The `fixture` mode supplies deterministic answers without calling a model and is excluded from the rankings. The small suite cannot establish accuracy on representative photographs, documents, or videos.
 
-Models have been measured on Ollama, LM Studio and, since 2026-12-15, llama.cpp and ik_llama.cpp. At `40d4ad0` ik_llama.cpp has no projector support for Nemotron 3 33B or Muse Glimmer, and Granite Vision 3.2 2B returns only dots on it. Gemma 4 gets a different number of image tokens there than on the other servers; see the [runs of 2026-12-15](../../docs/results/README.md#categorization-summarization-and-visual-analysis-on-llamacpp-and-ik_llamacpp-windows-2026-12-15).
+Models have been measured on Ollama, LM Studio and, since 2026-12-15, llama.cpp and ik_llama.cpp. At `40d4ad0` ik_llama.cpp has no projector support for Nemotron 3 33B or Muse Glimmer, and Granite Vision 3.2 2B returns only dots on it because of an [error in that server](../../docs/results/README.md#gemma-4-31b-with-a-smaller-cache-and-the-cause-of-granite-visions-dots-on-ik_llamacpp-windows-2026-12-17). Gemma 4 gets a different number of image tokens there than on the other servers; see the [runs of 2026-12-15](../../docs/results/README.md#categorization-summarization-and-visual-analysis-on-llamacpp-and-ik_llamacpp-windows-2026-12-15).
 
 ## Test data
 
