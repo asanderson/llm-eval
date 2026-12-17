@@ -155,7 +155,7 @@ Kimi-Dev's [LICENSE.md](https://huggingface.co/moonshotai/Kimi-Dev-72B/blob/main
 | `precision` | The selected quantization. |
 | `files` | The selected files, each with `path`, `bytes` and `sha256` as Hugging Face lists them at that commit. A split GGUF lists every part. |
 
-The 17 entries were seeded on 2026-11-22 from the published `model-offloading` results. Each seeded entry equals the artifact lock that those runs recorded: repository, revision, precision, file paths, sizes and SHA-256. The top-level `checked_on` is the date of the last check that moved a pin. `new_models_since` is the date from which new publisher repositories are reported.
+The first 17 entries were seeded on 2026-11-22 from the published `model-offloading` results. Seven more were added on 2026-12-17 from the runs of 2026-12-04 and 2026-12-05: gpt-oss-120b, MedGemma 2 26B, Muse Glimmer 30B, Qwen3.5 122B, Qwen4 35B, GLM-4.5-Air and Inkling 2 Mini. Each entry, when added, equals the artifact lock that those runs recorded: repository, revision, precision, file paths, sizes and SHA-256. The top-level `checked_on` is the date of the last check that moved a pin. `new_models_since` is the date from which new publisher repositories are reported.
 
 No run reads the pin file, and it starts no download. A run loads what the operator's artifact lock names, as before. The pins reach a run through a download manifest:
 

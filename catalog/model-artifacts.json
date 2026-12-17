@@ -33,6 +33,20 @@
       ]
     },
     {
+      "model_id": "gpt-oss-120b",
+      "base_model": "openai/gpt-oss-120b",
+      "source_repo": "ggml-org/gpt-oss-120b-GGUF",
+      "source_revision": "f59990363fbbb67f01bce03e5e7bf0929e3e320b",
+      "precision": "MXFP4",
+      "files": [
+        {
+          "path": "gpt-oss-120b-MXFP4.gguf",
+          "bytes": 63387346208,
+          "sha256": "582bd40f6886200101f4c4ed9f25f3fe80cc14c86e9e2b37746cd8904a0c622d"
+        }
+      ]
+    },
+    {
       "model_id": "gemma4-31b",
       "base_model": "google/gemma-4-31B-it",
       "source_repo": "bartowski/google_gemma-4-31B-it-GGUF",
@@ -80,6 +94,20 @@
       ]
     },
     {
+      "model_id": "medgemma2-26b-moe",
+      "base_model": "google/medgemma-2-26B-A4B-it",
+      "source_repo": "ggml-org/medgemma-2-26B-A4B-it-GGUF",
+      "source_revision": "45b0d6b03715c0b5616e54c66ea91f3aa46830ee",
+      "precision": "Q8_0",
+      "files": [
+        {
+          "path": "medgemma-2-26B-A4B-it-Q8_0.gguf",
+          "bytes": 26859860928,
+          "sha256": "c48c963ed86303fabae18e60bd815ab2b8b2587fa8c66dddfb3a431f58278098"
+        }
+      ]
+    },
+    {
       "model_id": "llama33-70b",
       "base_model": "meta-llama/Llama-3.3-70B-Instruct",
       "source_repo": "bartowski/Llama-3.3-70B-Instruct-GGUF",
@@ -118,6 +146,20 @@
           "path": "Meta-Llama-3-70B-Instruct-Q4_K_M.gguf",
           "bytes": 42520393504,
           "sha256": "7b602f72406b1cd28466f84506abe8ff0e67dd867937ff1c393a78de29b8d07e"
+        }
+      ]
+    },
+    {
+      "model_id": "muse-glimmer-30b",
+      "base_model": "meta-models/Muse-Glimmer-30B",
+      "source_repo": "unsloth/Muse-Glimmer-30B-GGUF",
+      "source_revision": "faa5b025c584459c13febfa5c59883516710ae39",
+      "precision": "Q8_0",
+      "files": [
+        {
+          "path": "Muse-Glimmer-30B-Q8_0.gguf",
+          "bytes": 29612957984,
+          "sha256": "f2c087d694ca8242a4a436076df7c041703ab051ac4b72bb1bfe2698299b0e86"
         }
       ]
     },
@@ -192,6 +234,39 @@
       ]
     },
     {
+      "model_id": "qwen35-122b-moe",
+      "base_model": "Qwen/Qwen3.5-122B-A10B",
+      "source_repo": "bartowski/Qwen_Qwen3.5-122B-A10B-GGUF",
+      "source_revision": "fec8b222a2eddc3346d6b6d7f7c85efea93cd6bf",
+      "precision": "IQ3_XXS",
+      "files": [
+        {
+          "path": "Qwen_Qwen3.5-122B-A10B-IQ3_XXS/Qwen_Qwen3.5-122B-A10B-IQ3_XXS-00001-of-00002.gguf",
+          "bytes": 39740938976,
+          "sha256": "52e614e94a13efd70abd3b4bc1beaff6459353bb7188a6079baf7d1cfcafa0d1"
+        },
+        {
+          "path": "Qwen_Qwen3.5-122B-A10B-IQ3_XXS/Qwen_Qwen3.5-122B-A10B-IQ3_XXS-00002-of-00002.gguf",
+          "bytes": 14741569120,
+          "sha256": "144dbe2daa1acefef238ad4b1fb5129baf40e72ffcb25cb5a0ed5f9809fa4ef4"
+        }
+      ]
+    },
+    {
+      "model_id": "qwen4-35b-moe",
+      "base_model": "Qwen/Qwen4-35B-A3B",
+      "source_repo": "bartowski/Qwen4-35B-A3B-GGUF",
+      "source_revision": "33a60f7aedffa60a622991c2356900ca24506920",
+      "precision": "Q4_K_M",
+      "files": [
+        {
+          "path": "Qwen4-35B-A3B-Q4_K_M.gguf",
+          "bytes": 37308182816,
+          "sha256": "e460b427a02773d2efb8f7c267460763333991ef46fb7e6db632894f7a2da3e7"
+        }
+      ]
+    },
+    {
       "model_id": "deepseek-r1-32b",
       "base_model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
       "source_repo": "bartowski/DeepSeek-R1-Distill-Qwen-32B-GGUF",
@@ -220,6 +295,25 @@
       ]
     },
     {
+      "model_id": "glm45-air",
+      "base_model": "zai-org/GLM-4.5-Air",
+      "source_repo": "bartowski/zai-org_GLM-4.5-Air-GGUF",
+      "source_revision": "bd907156c1ca4dd837540eda77043fddfd6d5caf",
+      "precision": "IQ3_XXS",
+      "files": [
+        {
+          "path": "zai-org_GLM-4.5-Air-IQ3_XXS/zai-org_GLM-4.5-Air-IQ3_XXS-00001-of-00002.gguf",
+          "bytes": 39908443488,
+          "sha256": "fc2f1d806040b11cbe3e86f3a6192a10171c7d200f17874f3d1fbd101d8b46ad"
+        },
+        {
+          "path": "zai-org_GLM-4.5-Air-IQ3_XXS/zai-org_GLM-4.5-Air-IQ3_XXS-00002-of-00002.gguf",
+          "bytes": 10434622816,
+          "sha256": "61f0ec99ea8e4fb8aef504dd3389f40d6379b13fa19b37193a10972183a7965e"
+        }
+      ]
+    },
+    {
       "model_id": "mistral-small31",
       "base_model": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
       "source_repo": "bartowski/mistralai_Mistral-Small-3.1-24B-Instruct-2503-GGUF",
@@ -244,6 +338,20 @@
           "path": "microsoft_Phi-4-reasoning-plus-bf16.gguf",
           "bytes": 29323400928,
           "sha256": "7477d516c142b68a6513a777ebba5ad196fa487ba79ee460f8e6e2435313b4e7"
+        }
+      ]
+    },
+    {
+      "model_id": "inkling2-mini-26b",
+      "base_model": "thinkingmachines/Inkling-2-Mini",
+      "source_repo": "bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
+      "source_revision": "ad66863fd3b7f3236c0b7a0862412c9e00f78a6e",
+      "precision": "Q8_0",
+      "files": [
+        {
+          "path": "Inkling-2-Mini-Q8_0.gguf",
+          "bytes": 27820099648,
+          "sha256": "3c3e71178cb56db6e355cacf38e5b2711e1acbd6eeff4b9870c6f2195d1652d3"
         }
       ]
     }
