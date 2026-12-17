@@ -50,9 +50,10 @@ class Handler(BaseHTTPRequestHandler):
                 if self.mode == "lmstudio":
                     events[-1].update(usage={"prompt_tokens": 12, "completion_tokens": 4},
                                       stats={"tokens_per_second": 41.5, "time_to_first_token": 0.2, "stop_reason": "eosFound"})
-                elif self.mode == "lmstudio_drafts":
-                    events[-1].update(usage={"prompt_tokens": 12, "completion_tokens": 4, "total_draft_tokens_count": 6,
-                                             "accepted_draft_tokens_count": 3, "rejected_draft_tokens_count": 3})
+                elif self.mode == "lmstudio_drafts":      # the last event LM Studio 0.4.30+2 streams while it drafts
+                    events.append({"choices": [], "usage": {"prompt_tokens": 12, "completion_tokens": 4},
+                                   "stats": {"total_draft_tokens_count": 6, "accepted_draft_tokens_count": 3,
+                                             "rejected_draft_tokens_count": 3}})
                 elif self.mode == "llama_server_drafts":
                     events[-1].update(usage={"prompt_tokens": 12, "completion_tokens": 4},
                                       timings={"predicted_n": 4, "predicted_ms": 100.0, "draft_n": 6, "draft_n_accepted": 3})

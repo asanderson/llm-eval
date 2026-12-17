@@ -292,11 +292,11 @@ class HTTPAdapter:
                     backend_decode_tps = timings["predicted_n"] * 1000 / timings["predicted_ms"]
                 if timings.get("prompt_ms", 0) > 0:
                     backend_prefill_tps = timings["prompt_n"] * 1000 / timings["prompt_ms"]
-                # Draft tokens of speculative decoding: LM Studio counts them in `usage`, llama-server in `timings`.
-                drafts = usage.get("total_draft_tokens_count") or timings.get("draft_n") or drafts
                 # LM Studio's native /api/v0 responses report an explicit decode rate.
-                stats = event.get("stats") or {}
-                rate = stats.get("tokens_per_second") if isinstance(stats, dict) else None
+                stats = event.get("stats") if isinstance(event.get("stats"), dict) else {}
+                rate = stats.get("tokens_per_second")
+                # Draft tokens of speculative decoding: LM Studio counts them in `stats`, llama-server in `timings`.
+                drafts = stats.get("total_draft_tokens_count") or timings.get("draft_n") or drafts
                 if isinstance(rate, (int, float)) and not isinstance(rate, bool) and rate > 0:
                     backend_decode_tps = float(rate)
             if not isinstance(visible, str) or not isinstance(hidden, str):
