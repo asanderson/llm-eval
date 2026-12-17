@@ -2,10 +2,11 @@
 
 [Results index](../README.md) · [Executive summary](../../README.md)
 
-9 published result(s). Generated from the published bundles by `llm-eval index-results`; do not edit by hand. Ranges are the lowest and highest category medians of a job. Quality and decision counts are passes over applicable checks.
+10 published result(s). Generated from the published bundles by `llm-eval index-results`; do not edit by hand. Ranges are the lowest and highest category medians of a job. Quality and decision counts are passes over applicable checks.
 
 | Date | Experiment | Hardware | Harness | Model | Case | Output cap | Status | Requests | Errors | Median wall s | Output tok/s | Quality | Decisions | Report |
 |---|---|---|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|
+| [2026-12-16](../date/2026-12-16.md) | [legal-models](../experiment/legal-models.md) | [raider-windows](../hardware/raider-windows.md) | [llama.cpp](../harness/llama.cpp.md) | [llm-eval-muse-glimmer-30b](../model/llm-eval-muse-glimmer-30b.md) | legal-workflow | – | succeeded (measured) | 48 | 14 | 43.9–57.2 | 36.7–37.7 | 4/32 | – | [report](../../legal-models/campaign-20261216T083939Z-6f2206b3-workflow-legal-models-1/README.md) |
 | [2026-12-10](../date/2026-12-10.md) | [legal-models](../experiment/legal-models.md) | [raider-windows](../hardware/raider-windows.md) | [lmstudio](../harness/lmstudio.md) | [llm-eval-muse-glimmer-30b](../model/llm-eval-muse-glimmer-30b.md) | legal-score | – | succeeded (score-only) | 48 | 17 | – | – | 4/32 | – | [report](../../legal-models/campaign-20261210T060301Z-ef825547-score-legal-models-1/README.md) |
 | [2026-12-10](../date/2026-12-10.md) | [legal-models](../experiment/legal-models.md) | [raider-windows](../hardware/raider-windows.md) | [lmstudio](../harness/lmstudio.md) | [llm-eval-muse-glimmer-30b](../model/llm-eval-muse-glimmer-30b.md) | legal-generation | – | succeeded (measured) | 48 | 17 | 63.4–64.2 | 35.8–36.8 | 4/32 | – | [report](../../legal-models/campaign-20261210T025857Z-98b220c9-generation-legal-models-1/README.md) |
 | [2026-12-10](../date/2026-12-10.md) | [legal-models](../experiment/legal-models.md) | [raider-windows](../hardware/raider-windows.md) | [lmstudio](../harness/lmstudio.md) | [llm-eval-muse-glimmer-30b](../model/llm-eval-muse-glimmer-30b.md) | legal-workflow | – | succeeded (measured) | 48 | 16 | 116–175 | 35.6–36.5 | 1/32 | – | [report](../../legal-models/campaign-20261210T025857Z-98b220c9-workflow-legal-models-1/README.md) |
