@@ -8,6 +8,9 @@ The unit is a fictional matter within one arm. Rates and denominators come from 
 
 | Run / class | Arm | Exact-version recall (mean, n) | Citations resolve (rate, n) | All deterministic checks (rate, n) | Human-reviewed all-pass (rate, n) |
 |---|---|---|---|---|---|
+| 2026-12-16 generation (measured) | lexical-eligible | 1, n=14 | 0.867, n=15 | 0.375, n=16 | pending, n=0 |
+| 2026-12-16 generation (measured) | no-context | 0, n=14 | 0, n=14 | 0, n=16 | pending, n=0 |
+| 2026-12-16 generation (measured) | reference | unavailable | 0.929, n=14 | 0.312, n=16 | pending, n=0 |
 | 2026-12-10 score (score-only) | lexical-eligible | 1, n=14 | 0.812, n=16 | 0, n=16 | pending, n=0 |
 | 2026-12-10 score (score-only) | no-context | 0, n=14 | 0, n=16 | 0, n=16 | pending, n=0 |
 | 2026-12-10 score (score-only) | reference | unavailable | 0.75, n=16 | 0, n=16 | pending, n=0 |
@@ -205,13 +208,19 @@ Choose a dated report in the table. The manifest pins the code revision. Config 
 
 [Read the reproduction recipe](../../../../REPRODUCE.md) · [Download the comparison manifest](legal-models.json).
 
-For the newest listed job (legal-score) run this from the repository root.
+For the newest listed job (legal-generation) run this from the repository root.
+
+```sh
+llm-eval result-inputs --input docs/results/legal-models/campaign-20261216T042403Z-2aeed384-generation-legal-models-1 --job generation-legal-models-1-282ef17525cf
+```
+
+<details><summary>Copy the input command for another job</summary>
+
+2026-12-10 · llm-eval-nemotron-nano-30b · lmstudio
 
 ```sh
 llm-eval result-inputs --input docs/results/legal-models/campaign-20261210T141354Z-db613e41-score-legal-models-1 --job score-legal-models-1-29d5acead93f
 ```
-
-<details><summary>Copy the input command for another job</summary>
 
 2026-12-10 · llm-eval-nemotron-nano-30b · lmstudio
 
@@ -599,6 +608,7 @@ One row per published job, newest first. A completed request can still fail its 
 
 | Date | Model / runtime | Mode and status | Actual workload | Completed | Checks passed | Median wall s | First visible text s | Backend decode tok/s | Evidence |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
+| 2026-12-16 | llm-eval-inkling2-mini-26b · llama.cpp | measured · succeeded | 16 fictional matters | not recorded | 6/32 | not recorded | not recorded | not recorded | [Report](../../../legal-models/campaign-20261216T042403Z-2aeed384-generation-legal-models-1/README.md) · [Config](../../../legal-models/campaign-20261216T042403Z-2aeed384-generation-legal-models-1/resolved-config.json) · [Manifest](../../../legal-models/campaign-20261216T042403Z-2aeed384-generation-legal-models-1/manifest.json) · [CSV](../../../legal-models/campaign-20261216T042403Z-2aeed384-generation-legal-models-1/summary.csv) · [Raw](../../../legal-models/campaign-20261216T042403Z-2aeed384-generation-legal-models-1/raw/measurements.jsonl.gz) · [Cohorts](../../../legal-models/campaign-20261216T042403Z-2aeed384-generation-legal-models-1/legal-summary.json) |
 | 2026-12-10 | llm-eval-nemotron-nano-30b · lmstudio | score-only · succeeded | 16 fictional matters | not recorded | 0/32 | not recorded | not recorded | not recorded | [Report](../../../legal-models/campaign-20261210T141354Z-db613e41-score-legal-models-1/README.md) · [Config](../../../legal-models/campaign-20261210T141354Z-db613e41-score-legal-models-1/resolved-config.json) · [Manifest](../../../legal-models/campaign-20261210T141354Z-db613e41-score-legal-models-1/manifest.json) · [CSV](../../../legal-models/campaign-20261210T141354Z-db613e41-score-legal-models-1/summary.csv) · [Raw](../../../legal-models/campaign-20261210T141354Z-db613e41-score-legal-models-1/raw/measurements.jsonl.gz) · [Cohorts](../../../legal-models/campaign-20261210T141354Z-db613e41-score-legal-models-1/legal-summary.json) |
 | 2026-12-10 | llm-eval-nemotron-nano-30b · lmstudio | measured · succeeded | 16 fictional matters | not recorded | 0/32 | not recorded | not recorded | not recorded | [Report](../../../legal-models/campaign-20261210T132837Z-7ddc1b77-generation-legal-models-1/README.md) · [Config](../../../legal-models/campaign-20261210T132837Z-7ddc1b77-generation-legal-models-1/resolved-config.json) · [Manifest](../../../legal-models/campaign-20261210T132837Z-7ddc1b77-generation-legal-models-1/manifest.json) · [CSV](../../../legal-models/campaign-20261210T132837Z-7ddc1b77-generation-legal-models-1/summary.csv) · [Raw](../../../legal-models/campaign-20261210T132837Z-7ddc1b77-generation-legal-models-1/raw/measurements.jsonl.gz) · [Cohorts](../../../legal-models/campaign-20261210T132837Z-7ddc1b77-generation-legal-models-1/legal-summary.json) |
 | 2026-12-10 | llm-eval-nemotron-nano-30b · lmstudio | measured · succeeded | 16 fictional matters | not recorded | 0/32 | not recorded | not recorded | not recorded | [Report](../../../legal-models/campaign-20261210T132837Z-7ddc1b77-workflow-legal-models-1/README.md) · [Config](../../../legal-models/campaign-20261210T132837Z-7ddc1b77-workflow-legal-models-1/resolved-config.json) · [Manifest](../../../legal-models/campaign-20261210T132837Z-7ddc1b77-workflow-legal-models-1/manifest.json) · [CSV](../../../legal-models/campaign-20261210T132837Z-7ddc1b77-workflow-legal-models-1/summary.csv) · [Raw](../../../legal-models/campaign-20261210T132837Z-7ddc1b77-workflow-legal-models-1/raw/measurements.jsonl.gz) · [Cohorts](../../../legal-models/campaign-20261210T132837Z-7ddc1b77-workflow-legal-models-1/legal-summary.json) |
