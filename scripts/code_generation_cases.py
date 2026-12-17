@@ -24,6 +24,7 @@ EXAMPLES = ROOT / 'configs/examples/code-generation'
 IN_VRAM = ('small', 'medium', 'large')
 GROUPS = {'in-vram': IN_VRAM, 'xlarge': ('xlarge',), '2xlarge': ('2xlarge',)}
 PROBE_TOKENS = 16      # a probe shows where a server puts the model, so it asks for a few tokens only
+PROBE_TIMEOUT_S = 1800      # and gives a request half an hour at most, where a 2xlarge case allows twelve hours
 SYSTEMS = {'raider-windows': {'os_id': 'windows-11-native'},
            'raider-wsl': {'os_id': 'windows-11-wsl2-ubuntu-26.04', 'lock_root': 'REPLACE_WITH_SHARED_WINDOWS_LOCK_ROOT'},
            'raider-ubuntu': {'os_id': 'ubuntu-26.04-native'}}
@@ -201,8 +202,9 @@ def subset(out, patterns, name, each, probe):
     """Campaigns over part of an operator-owned copy as {path: data}. The cases are those of its three group campaigns
     whose names match one of the patterns, in the order of these campaigns. With `each`, every case gets a campaign of
     its own, named like the case; otherwise one campaign `name` holds them all. With `probe`, the campaigns run short
-    copies of the cases instead: one pass, no warmup, a cap of PROBE_TOKENS output tokens and no grading. A probe is
-    another configuration than the case it copies, and its case carries the prefix `probe-`."""
+    copies of the cases instead: one pass, no warmup, a cap of PROBE_TOKENS output tokens, a request limit of at most
+    PROBE_TIMEOUT_S seconds and no grading. A probe is another configuration than the case it copies, and its case
+    carries the prefix `probe-`."""
     listed, hardware = [], set()
     for group in GROUPS:
         data = _object(out / f'campaign-{group}.json')
@@ -225,6 +227,8 @@ def subset(out, patterns, name, each, probe):
                 raise ValueError(f'{case} is missing from the copy: generate the copy again')
             parameters = {key: value for key, value in data['parameters'].items() if key != 'grade'}
             parameters.update(repeats=1, warmups=0, max_output_tokens=PROBE_TOKENS)
+            if isinstance(parameters.get('config'), dict):
+                parameters['config'] = dict(parameters['config'], timeout_s=min(parameters['config'].get('timeout_s', PROBE_TIMEOUT_S), PROBE_TIMEOUT_S))
             chosen[index] = 'probe-' + case
             files[out / chosen[index]] = {'id': _name('probe-' + case[:-5], 'case identifier'), 'parameters': parameters}
     hardware = hardware.pop()
@@ -262,7 +266,8 @@ def main(argv=None):
     parser.add_argument('--campaign', metavar='NAME', help='With --cases or --grade-from: write campaign-NAME.json, or campaign-grade-NAME.json')
     parser.add_argument('--each', action='store_true', help='With --cases: write one campaign for each matching case, named like the case')
     parser.add_argument('--probe', action='store_true',
-                        help=f'With --cases: run short copies of the cases, one pass with a cap of {PROBE_TOKENS} output tokens and no grading')
+                        help=f'With --cases: run short copies of the cases, one pass with a cap of {PROBE_TOKENS} output tokens, '
+                             f'at most {PROBE_TIMEOUT_S} s for a request and no grading')
     parser.add_argument('--grade-from', type=Path, nargs='+', metavar='CAMPAIGN_DIR',
                         help='With --out: add the grade cases and the grade campaign of finished campaigns that ran without grading')
     args = parser.parse_args(argv)

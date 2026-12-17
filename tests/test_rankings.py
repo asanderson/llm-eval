@@ -172,6 +172,11 @@ class RankingTest(unittest.TestCase):
                 self.assertEqual(ranked([run, {**grade, **change}]), [])
         own = {**run, 'task_scores': [{**row, 'graded_tasks': 4, 'pass_at_1': .5}]}
         self.assertEqual(ranked([own, grade]), [])      # a run that tested part of its programs is judged by its own row
+        elsewhere = {**grade, 'hardware': 'another-host'}      # the page ranks by hardware: the grade job may lie under another
+        page = rankings.render([run, elsewhere])
+        self.assertIn('| 1 | m |', page)
+        self.assertEqual(page.count('No complete, eligible measurement yet.'), 1)      # the grade job alone ranks nothing there
+        self.assertNotIn('| 1 | m |', rankings.render([run]))
 
     def test_experiment_links_survive_reindexing(self):
         root = Path(__file__).resolve().parents[1]

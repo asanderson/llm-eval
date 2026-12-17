@@ -1511,8 +1511,10 @@ class ExampleTests(unittest.TestCase):
             mixed = cases('mixed')      # in the order of the group campaigns: tier, model, harness
             self.assertEqual(mixed[0].split('-large-')[0], harnesses[0])
             self.assertEqual([name for name in mixed if '-xlarge-' in name], [f'llamacpp-xlarge-{script.label(model)}.json' for model in beyond])
-            said = run('--cases', 'llamacpp-xlarge-*', 'llamacpp-small-*', '--campaign', 'probes', '--probe')
-            self.assertIn(f'Wrote {len(beyond) + sum(model["tier"] == "small" for model in matrix["models"]) + 1} files', said)
+            said = run('--cases', 'llamacpp-xlarge-*', 'llamacpp-small-*', first, '--campaign', 'probes', '--probe')
+            self.assertIn(f'Wrote {len(beyond) + sum(model["tier"] == "small" for model in matrix["models"]) + 2} files', said)
+            self.assertEqual(read_json(out / f'probe-{first}.json')['parameters']['config']['timeout_s'], script.PROBE_TIMEOUT_S)
+            self.assertEqual(read_json(out / f'{first}.json')['parameters']['config']['timeout_s'], matrix['tiers']['2xlarge']['timeout_s'])
             self.assertTrue(all(name.startswith('probe-llamacpp-') for name in cases('probes')))
             self.assertTrue(all(found['status'] == 'planned' for found in compile_campaign(out / 'campaign-probes.json', ROOT)['jobs']))
             for name in cases('probes'):
@@ -1522,8 +1524,10 @@ class ExampleTests(unittest.TestCase):
                     parameters, source = probe['parameters'], measured['parameters']
                     self.assertEqual((parameters['repeats'], parameters['warmups'], parameters['max_output_tokens']), (1, 0, script.PROBE_TOKENS))
                     self.assertNotIn('grade', parameters)      # a probe is read for its placement record, never for its replies
-                    same = [key for key in source if key not in ('repeats', 'warmups', 'max_output_tokens', 'grade')]
+                    same = [key for key in source if key not in ('repeats', 'warmups', 'max_output_tokens', 'grade', 'config')]
                     self.assertEqual({key: parameters[key] for key in same}, {key: source[key] for key in same})
+                    limit = min(source['config']['timeout_s'], script.PROBE_TIMEOUT_S)      # a 2xlarge case allows a request twelve hours
+                    self.assertEqual(parameters['config'], dict(source['config'], timeout_s=limit))
                     self.assertEqual('grade' in source, parameters['placement']['tier'] in tiers.IN_VRAM)
             for arguments in (['--cases', 'probe-*', '--campaign', 'again'], ['--cases', 'nothing-*', '--each'],
                               ['--cases', '*', '--campaign', 'xlarge'], ['--cases', '*', '--campaign', 'grade-x'],

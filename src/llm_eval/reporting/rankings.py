@@ -163,10 +163,12 @@ def measure(job, grades=None):
     return Result(job, workload, digest(key), scope, quality, secondary, timing)
 
 
-def cohorts(jobs, *, all_versions=False):
-    """Select one comparable version per workload and the newest eligible evidence per pair."""
+def cohorts(jobs, *, all_versions=False, grades=None):
+    """Select one comparable version per workload and the newest eligible evidence per pair. `grades` are the late grade
+    jobs to draw on, by default those among `jobs`: a grade job may be published under another hardware configuration
+    than the run it tested."""
     groups = defaultdict(lambda: defaultdict(dict))
-    grades = late_grades(jobs)
+    grades = late_grades(jobs) if grades is None else grades
     for job in sorted(jobs, key=lambda r: (r['created'], r['report'], r['job_id'])):
         result = measure(job, grades)
         if result is None:
@@ -302,12 +304,13 @@ def render(records):
         if not profiles:
             sections += ['', 'No published jobs yet.']
         links = []
+        grades = late_grades([r for r in records if r['experiment'] == exp])
         for (hardware, system), jobs in sorted(profiles.items()):
             anchor = f'{exp}-{slug(hardware)}-{slug(system)}'
             links.append(f'[{_cell(hardware)}](#{anchor})')
             sections += ['', f'<a id="{anchor}"></a>', '', f'### {_cell(hardware)} · {_cell(system)}', '',
                          f'[All runs and settings](results/index/recommended/{slug(hardware)}/{exp}.md)', '']
-            workloads = list(cohorts(jobs, all_versions=exp in AGGREGATES))
+            workloads = list(cohorts(jobs, all_versions=exp in AGGREGATES, grades=grades))
             if not workloads:
                 sections.append('Synthetic fixtures only. No measured recommendation.' if all(r['synthetic'] for r in jobs)
                                 else 'No complete, eligible measurement yet.')

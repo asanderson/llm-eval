@@ -40,19 +40,23 @@ class HostPagingTests(unittest.TestCase):
         path.write_text('\r\n'.join(lines) + '\r\n', encoding='utf-8')
         return path
 
-    def campaign(self, name='campaign-20261220T100000Z-1a2b3c4d', paging='none', run_read=0.4, begin=10, end=590, case='llamacpp-xlarge-m-q4_k_m'):
+    def campaign(self, name='campaign-20261220T100000Z-1a2b3c4d', paging='none', run_read=0.4, begin=10, end=590, case='llamacpp-xlarge-m-q4_k_m',
+                 tier='xlarge', swap='unknown', finished='utc'):
         folder = self.dir / name / 'experiments/code-code-generation-1/jobs/job-1/attempt-1'
         folder.mkdir(parents=True)
         (folder / 'job.json').write_text(json.dumps({
             'job_id': 'job-1', 'experiment_id': 'code-generation', 'mode': 'generate', 'case_id': case,
-            'parameters': {'identity': {'harness': 'llama.cpp', 'model': 'm-q4_k_m'}}}), encoding='utf-8')
-        placement = {'record': 'placement', 'tier': 'xlarge', 'verdict': {'none': 'offloaded_resident', 'observed': 'offloaded_paging'}.get(paging, 'offloaded_unknown'),
+            'parameters': {'identity': {'harness': 'llama.cpp', 'model': 'm-q4_k_m'}, 'placement': {'tier': tier}}}), encoding='utf-8')
+        placement = {'record': 'placement', 'tier': tier, 'verdict': {'none': 'offloaded_resident', 'observed': 'offloaded_paging'}.get(paging, 'offloaded_unknown'),
                      'host_paging': paging or 'unknown', 'host_paging_basis': 'operator_attestation' if paging else None,
-                     'sampled_swap_activity': 'unknown', 'weight_gib': 34.75, 'disk_read_load_gib': 1.5, 'disk_read_run_gib': run_read}
-        (folder / 'result.json').write_text(json.dumps({'status': 'succeeded', 'placement': placement}), encoding='utf-8')
+                     'sampled_swap_activity': swap, 'weight_gib': 34.75, 'disk_read_load_gib': 1.5, 'disk_read_run_gib': run_read}
+        clock = (START + datetime.timedelta(seconds=end)).timestamp()
+        (folder / 'result.json').write_text(json.dumps({'status': 'succeeded', 'placement': placement,
+                                                        **({'finished_unix': clock} if finished == 'result' else {})}), encoding='utf-8')
         stamp = lambda second: (START + datetime.timedelta(seconds=second)).isoformat()      # noqa: E731
+        ended = {'utc': {'finished_utc': stamp(end)}, 'unix': {'finished_unix': clock}}.get(finished, {})
         journal = {'jobs': {'job-1': {'status': 'succeeded', 'attempts': [
-            {'attempt_id': 'attempt-1', 'status': 'succeeded', 'started_utc': stamp(begin), 'finished_utc': stamp(end),
+            {'attempt_id': 'attempt-1', 'status': 'succeeded', 'started_utc': stamp(begin), **ended,
              'output': 'experiments\\code-code-generation-1\\jobs\\job-1\\attempt-1'}]},
             'job-2': {'status': 'planned', 'attempts': []}}}
         (self.dir / name / 'campaign.json').write_text(json.dumps(journal), encoding='utf-8')
@@ -79,9 +83,10 @@ class HostPagingTests(unittest.TestCase):
     def test_an_attestation_of_no_paging_is_borne_out_by_a_quiet_host(self):
         status, text = self.report('--log', self.log(), '--campaigns', self.campaign())
         self.assertEqual(status, 0)
-        self.assertIn('1a2b3c4d | llamacpp-xlarge-m-q4_k_m | offloaded_resident | none | none | yes | 20.0 | 43.4 | 1000 -> 1000', text)
-        self.assertIn('1 jobs; 0 with an attestation that the counters do not bear out', text)
-        self.assertIn('Rule: none = samples no more than 30 s apart, at least 2 GiB available throughout', text)
+        self.assertIn('1a2b3c4d | llamacpp-xlarge-m-q4_k_m | offloaded_resident | none | none | unknown | yes | 20.0 | 43.4 | 1000 -> 1000', text)
+        self.assertIn('1 xlarge jobs; 0 with an attestation that the counters do not bear out; 0 jobs of other tiers left out', text)
+        self.assertIn('none = both counters read no more than 30 s apart, at least 2 GiB available throughout', text)
+        self.assertIn('no evidence = no sample inside the attempt, or samples more than 30 s apart', text)
 
     def test_a_page_file_that_grew_or_weights_read_again_contradict_it(self):
         grew = self.log(pagefile=lambda second: 1000 + second)      # 578 MB more between the first and the last sample of the attempt
@@ -114,8 +119,38 @@ class HostPagingTests(unittest.TestCase):
     def test_a_job_without_an_attestation_is_reported_and_fails_nothing(self):
         status, text = self.report('--log', self.log(), '--campaigns', self.campaign(paging=None), self.campaign('campaign-y-0e0e0e0e'))
         self.assertEqual(status, 0)
-        self.assertIn('| offloaded_unknown | n/a | none | nothing attested |', text)
-        self.assertIn('2 jobs; 0 with', text)
+        self.assertIn('| offloaded_unknown | n/a | none | unknown | nothing attested |', text)
+        self.assertIn('2 xlarge jobs; 0 with', text)
+
+    def test_a_counter_that_is_read_only_now_and_then_never_counts_as_no_paging(self):
+        """The logger asks for the page file with errors silenced, so a cell can be empty in most samples."""
+        status, rows = self.rows(self.log(pagefile=lambda second: 1000 if second < 20 or second > 580 else ''), self.campaign())
+        self.assertEqual((status, rows[0]['host_showed'], rows[0]['samples'], rows[0]['longest_gap_s'] < 30,
+                          rows[0]['longest_gap_of_both_counters_s'] > 30), (1, 'unclear', 290, True, True))
+
+    def test_only_xlarge_jobs_are_judged(self):
+        """A 2xlarge run reads its weights again by design, and no verdict of the tiers in VRAM rests on paging."""
+        disk = self.campaign('campaign-z-0f0f0f0f', run_read=120.0, tier='2xlarge', case='llamacpp-2xlarge-m-q3')
+        status, text = self.report('--log', self.log(), '--campaigns', disk, self.campaign())
+        self.assertEqual(status, 0)
+        self.assertNotIn('llamacpp-2xlarge-m-q3', text)
+        self.assertIn('1 xlarge jobs; 0 with an attestation that the counters do not bear out; 1 jobs of other tiers left out', text)
+
+    def test_the_end_of_an_attempt_is_also_read_from_its_clock_time(self):
+        for index, finished in enumerate(('unix', 'result')):      # an attempt reconciled on resume has no finished_utc in the journal
+            with self.subTest(finished=finished):
+                status, rows = self.rows(self.log(), self.campaign(f'campaign-r-0a0a0a0{index}', finished=finished))
+                self.assertEqual((status, rows[0]['host_showed'], rows[0]['samples']), (0, 'none', 290))
+        status, rows = self.rows(self.log(), self.campaign('campaign-r-0a0a0a09', finished=None))
+        self.assertEqual((status, rows[0]['host_showed'], rows[0]['samples']), (1, 'no evidence', 0))
+
+    def test_swap_that_the_job_itself_sampled_contradicts_an_attestation_of_none(self):
+        """Under WSL2 the job samples the swap of the guest: a quiet Windows host does not make that run resident."""
+        status, text = self.report('--log', self.log(), '--campaigns', self.campaign(swap='observed'))
+        self.assertEqual(status, 1)
+        self.assertIn('| none | none | observed | NO |', text)
+        status, _ = self.report('--log', self.log(), '--campaigns', self.campaign('campaign-s-0b0b0b0c', swap='none_detected'))
+        self.assertEqual(status, 0)
 
     def test_a_directory_that_is_no_campaign_is_refused(self):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as stopped:
