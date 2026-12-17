@@ -1408,8 +1408,8 @@ class ExampleTests(unittest.TestCase):
             with contextlib.redirect_stdout(said):
                 self.assertEqual(script.main(['--out', str(out), '--grade-from', str(runs)]), 0)
             self.assertEqual(sorted(line for line in said.getvalue().splitlines() if line.startswith('not graded:')),
-                             ['not graded: job-own: its own job graded it', 'not graded: job-planned: it has no attempt',
-                              'not graded: job-refused: its latest attempt saved no reply to test'])
+                             [f'not graded: {runs.name}/job-own: its own job graded it', f'not graded: {runs.name}/job-planned: it has no attempt',
+                              f'not graded: {runs.name}/job-refused: its latest attempt saved no reply to test'])
             self.assertIn('Wrote 2 files', said.getvalue())
             self.assertEqual((out / 'inventory.json').read_bytes(), inventory)      # it may hold the operator's attestation by now
             case = read_json(out / f'grade-1a2b3c4d-{late}.json')
@@ -1448,11 +1448,110 @@ class ExampleTests(unittest.TestCase):
                               ['--grade-from', str(runs)],
                               ['--out', str(Path(directory) / 'elsewhere'), '--grade-from', str(runs)],      # no inventory.json there
                               ['--out', str(out), '--grade-from', str(Path(directory) / 'runs')],            # holds no campaign.json
-                              ['--out', str(out), '--grade-from', str(out)]):
+                              ['--out', str(out), '--grade-from', str(out)],
+                              ['--out', str(out), '--grade-from', str(runs), '--each'],
+                              ['--out', str(out), '--grade-from', str(runs), '--cases', '*']):
                 with self.subTest(arguments=arguments[1:]), contextlib.redirect_stderr(io.StringIO()):
                     with self.assertRaises(SystemExit) as stopped:
                         script.main(arguments)
                     self.assertEqual(stopped.exception.code, 2)
+
+    def test_one_grade_campaign_can_cover_several_campaigns_and_leaves_probes_out(self):
+        from llm_eval.orchestration.planner import compile_campaign
+        script = cases_script()
+        matrix = read_json(EXPERIMENT / 'matrix.json')
+        with tempfile.TemporaryDirectory() as directory:
+            out, runs, late = self.campaign_to_grade(directory, script, matrix)
+            other = runs.with_name('campaign-20261221T080000Z-9f8e7d6c')
+            shutil.copytree(runs, other)
+            probe = runs.with_name('campaign-20261219T080000Z-0a0b0c0d')      # a probe of the same case: never graded
+            shutil.copytree(runs, probe)
+            for folder in (probe / 'experiments/code-code-generation-1/jobs/job-late').iterdir():
+                write_json(folder / 'job.json', dict(read_json(folder / 'job.json'), case_id='probe-' + late))
+            said = io.StringIO()
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):      # two campaigns need a name
+                script.main(['--out', str(out), '--grade-from', str(runs), str(other)])
+            with contextlib.redirect_stdout(said):
+                self.assertEqual(script.main(['--out', str(out), '--grade-from', str(runs), str(other), str(probe), '--campaign', 'xlarge']), 0)
+            self.assertIn(f'not graded: {probe.name}/job-late: it is a probe', said.getvalue())
+            jobs = compile_campaign(out / 'campaign-grade-xlarge.json', ROOT)['jobs']
+            self.assertEqual(sorted(job['case_id'] for job in jobs), [f'grade-1a2b3c4d-{late}', f'grade-9f8e7d6c-{late}'])
+            self.assertEqual({Path(job['parameters']['output_manifest']).parents[5].name for job in jobs}, {runs.name, other.name})
+
+    def test_part_of_a_copy_runs_as_one_campaign_as_one_campaign_per_case_or_as_probes(self):
+        from llm_eval.experiments.code_generation import placement as tiers
+        from llm_eval.orchestration.planner import compile_campaign
+        script = cases_script()
+        matrix = read_json(EXPERIMENT / 'matrix.json')
+        harnesses = [harness['id'] for harness in matrix['harnesses']]
+        beyond = [model for model in matrix['models'] if model['tier'] == 'xlarge']
+        disk = next(model for model in matrix['models'] if model['tier'] == '2xlarge' and model.get('primary'))
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory) / 'copy'
+
+            def run(*arguments):
+                with contextlib.redirect_stdout(io.StringIO()) as said:
+                    self.assertEqual(script.main(['--out', str(out), *arguments]), 0)
+                return said.getvalue()
+
+            def cases(name):
+                return read_json(out / f'campaign-{name}.json')['phases'][0]['experiments'][0]['cases']
+            run('--hardware-config', 'raider-windows')
+            first = f'llamacpp-2xlarge-{script.label(disk)}'
+            self.assertIn('Wrote 1 files', run('--cases', first, '--campaign', '2xlarge-first'))
+            self.assertEqual(cases('2xlarge-first'), [first + '.json'])      # `llamacpp-*` is not `ik-llamacpp-*`
+            run('--cases', '*-xlarge-*', '--each')
+            own = sorted(path.name for path in out.glob('campaign-*-xlarge-*.json'))
+            self.assertEqual(own, sorted(f'campaign-{harness}-xlarge-{script.label(model)}.json' for harness in harnesses for model in beyond))
+            job = compile_campaign(out / own[0], ROOT)['jobs']
+            self.assertEqual([(found['mode'], found['status'], found['hardware_config_id']) for found in job], [('generate', 'planned', 'raider-windows')])
+            run('--cases', '*-xlarge-*', '--each')      # written again: a campaign of a case is no case, so nothing new matches
+            self.assertEqual(sorted(path.name for path in out.glob('campaign-*-xlarge-*.json')), own)
+            run('--cases', '*-large-*', 'llamacpp-xlarge-*', '--campaign', 'mixed')
+            mixed = cases('mixed')      # in the order of the group campaigns: tier, model, harness
+            self.assertEqual(mixed[0].split('-large-')[0], harnesses[0])
+            self.assertEqual([name for name in mixed if '-xlarge-' in name], [f'llamacpp-xlarge-{script.label(model)}.json' for model in beyond])
+            said = run('--cases', 'llamacpp-xlarge-*', 'llamacpp-small-*', '--campaign', 'probes', '--probe')
+            self.assertIn(f'Wrote {len(beyond) + sum(model["tier"] == "small" for model in matrix["models"]) + 1} files', said)
+            self.assertTrue(all(name.startswith('probe-llamacpp-') for name in cases('probes')))
+            self.assertTrue(all(found['status'] == 'planned' for found in compile_campaign(out / 'campaign-probes.json', ROOT)['jobs']))
+            for name in cases('probes'):
+                with self.subTest(case=name):
+                    probe, measured = read_json(out / name), read_json(out / name[len('probe-'):])
+                    self.assertEqual(probe['id'], 'probe-' + measured['id'])
+                    parameters, source = probe['parameters'], measured['parameters']
+                    self.assertEqual((parameters['repeats'], parameters['warmups'], parameters['max_output_tokens']), (1, 0, script.PROBE_TOKENS))
+                    self.assertNotIn('grade', parameters)      # a probe is read for its placement record, never for its replies
+                    same = [key for key in source if key not in ('repeats', 'warmups', 'max_output_tokens', 'grade')]
+                    self.assertEqual({key: parameters[key] for key in same}, {key: source[key] for key in same})
+                    self.assertEqual('grade' in source, parameters['placement']['tier'] in tiers.IN_VRAM)
+            for arguments in (['--cases', 'probe-*', '--campaign', 'again'], ['--cases', 'nothing-*', '--each'],
+                              ['--cases', '*', '--campaign', 'xlarge'], ['--cases', '*', '--campaign', 'grade-x'],
+                              ['--cases', '*', '--campaign', 'Upper'], ['--cases', '*'], ['--cases', '*', '--campaign', 'a', '--each'],
+                              ['--campaign', 'a'], ['--each'], ['--probe'], ['--cases', '*', '--each', '--hardware-config', 'raider-windows']):
+                with self.subTest(arguments=arguments), contextlib.redirect_stderr(io.StringIO()):
+                    with self.assertRaises(SystemExit) as stopped:
+                        script.main(['--out', str(out), *arguments])
+                    self.assertEqual(stopped.exception.code, 2)
+
+    def test_generating_a_copy_again_keeps_the_inventory_the_operator_wrote_into(self):
+        script = cases_script()
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory) / 'copy'
+
+            def generate(hardware):
+                with contextlib.redirect_stdout(io.StringIO()) as said:
+                    self.assertEqual(script.main(['--out', str(out), '--hardware-config', hardware]), 0)
+                return said.getvalue()
+            self.assertNotIn('Kept', generate('raider-wsl'))
+            inventory = read_json(out / 'inventory.json')
+            inventory['targets']['raider']['lock_root'] = '/mnt/c/Users/someone/.cache/llm-eval/locks'
+            inventory['hardware_configs']['raider-wsl']['attestation'] = {'paging': 'none', 'power_mode': 'Best Performance'}
+            write_json(out / 'inventory.json', inventory)
+            self.assertIn('Kept the inventory.json that is there', generate('raider-wsl'))
+            self.assertEqual(read_json(out / 'inventory.json'), inventory)
+            self.assertNotIn('Kept', generate('raider-windows'))      # another OS is another inventory
+            self.assertEqual(list(read_json(out / 'inventory.json')['hardware_configs']), ['raider-windows'])
 
     def test_every_model_of_the_matrix_has_recorded_benchmark_evidence(self):
         matrix = read_json(EXPERIMENT / 'matrix.json')
