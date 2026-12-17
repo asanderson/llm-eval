@@ -1,0 +1,43 @@
+{
+  "campaign_id": "llama.cpp-r8k",
+  "canonical_bytes": 1,
+  "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+  "cohorts": 3,
+  "coverage": [
+    {
+      "attempts": 1,
+      "job_id": "score-legal-models-1-29d5acead93f",
+      "reason": null,
+      "status": "succeeded"
+    }
+  ],
+  "created_utc": "2026-12-16T03:30:55.388531+00:00",
+  "data_class": "public-synthetic",
+  "execution_kinds": [
+    "score-only"
+  ],
+  "experiment_id": "legal-models",
+  "experiment_run_id": "score-legal-models-1",
+  "files": {
+    "docs/results/legal-models/campaign-20261216T033055Z-42deb09a-score-legal-models-1/README.md": "7cf314e82054c0f3bb2764bb2bb98df5d1df2808d90cd897e94a9675db8b412d",
+    "docs/results/legal-models/campaign-20261216T033055Z-42deb09a-score-legal-models-1/legal-summary.json": "26db019490c125411d5921759198e26ab563c15085470a2b758026f802cba84c",
+    "docs/results/legal-models/campaign-20261216T033055Z-42deb09a-score-legal-models-1/raw/measurements.jsonl.gz": "41278400ca6e0984c7e9157fa6fa2187cabdd64056bc029777c49fd7702ee593",
+    "docs/results/legal-models/campaign-20261216T033055Z-42deb09a-score-legal-models-1/resolved-config.json": "00d9b00eb7ed51ad7b6fabd78f7e280cc9625b18f512b0cb90ac90b381975c73",
+    "docs/results/legal-models/campaign-20261216T033055Z-42deb09a-score-legal-models-1/summary.csv": "785ac433c6eac00ca8239bf4ca3181c78766854ffdd664b8a2d4ddb04ff32736",
+    "docs/results/legal-models/campaign-20261216T033055Z-42deb09a-score-legal-models-1/summary.json": "8896141456567703546ec33b5b503aa3192653073612977d965d4a0fbf8391ca"
+  },
+  "projection": {
+    "id": "legal-projection",
+    "version": 1
+  },
+  "publication_id": "campaign-20261216T033055Z-42deb09a-score-legal-models-1",
+  "raw_records": 1,
+  "removed_fields": [],
+  "report_fingerprint": "9ab5b67db6bfcba732c673f8d7fbbc479dfc621d270bd45021547dfe144330b4",
+  "schema_version": 2,
+  "status": "complete",
+  "suite_lock_sha256": [
+    "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae"
+  ],
+  "synthetic": false
+}
