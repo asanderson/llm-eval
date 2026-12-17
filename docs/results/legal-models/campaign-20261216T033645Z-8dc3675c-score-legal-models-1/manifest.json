@@ -1,0 +1,43 @@
+{
+  "campaign_id": "ik-llama.cpp-r8k",
+  "canonical_bytes": 1,
+  "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+  "cohorts": 3,
+  "coverage": [
+    {
+      "attempts": 1,
+      "job_id": "score-legal-models-1-29d5acead93f",
+      "reason": null,
+      "status": "succeeded"
+    }
+  ],
+  "created_utc": "2026-12-16T03:36:45.679142+00:00",
+  "data_class": "public-synthetic",
+  "execution_kinds": [
+    "score-only"
+  ],
+  "experiment_id": "legal-models",
+  "experiment_run_id": "score-legal-models-1",
+  "files": {
+    "docs/results/legal-models/campaign-20261216T033645Z-8dc3675c-score-legal-models-1/README.md": "fad97f0fbee4dbf3b8b5911a67271f74619cbf2b0ee4dfef049d79296b09ff67",
+    "docs/results/legal-models/campaign-20261216T033645Z-8dc3675c-score-legal-models-1/legal-summary.json": "891c99236296c01234bb9f56271f2e8fc59ee3943e76ec89dd85277234558231",
+    "docs/results/legal-models/campaign-20261216T033645Z-8dc3675c-score-legal-models-1/raw/measurements.jsonl.gz": "77f447e38f797f8de2b89b47cfeedd6afc77134e3482ed807318eaea4c3b06af",
+    "docs/results/legal-models/campaign-20261216T033645Z-8dc3675c-score-legal-models-1/resolved-config.json": "309921b9a616ed1644f8f91eac4061de6b179a051b155223be1315216b8cbce4",
+    "docs/results/legal-models/campaign-20261216T033645Z-8dc3675c-score-legal-models-1/summary.csv": "5ac16bfab21cca202558e35f21144a4959e536ff0d32bf453893567434001e20",
+    "docs/results/legal-models/campaign-20261216T033645Z-8dc3675c-score-legal-models-1/summary.json": "a33fc7b4154198d1aee747d720cfa1663aa56069419d3125440ed0644b04b90f"
+  },
+  "projection": {
+    "id": "legal-projection",
+    "version": 1
+  },
+  "publication_id": "campaign-20261216T033645Z-8dc3675c-score-legal-models-1",
+  "raw_records": 1,
+  "removed_fields": [],
+  "report_fingerprint": "8ed01f8a7b9503da8b0afd21996b0b2c812598e591f4b198113008f132fd8410",
+  "schema_version": 2,
+  "status": "complete",
+  "suite_lock_sha256": [
+    "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae"
+  ],
+  "synthetic": false
+}
