@@ -8,9 +8,9 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 
 <!-- overview-status:start -->
 
-**Latest published results (2026-12-15 UTC).** The archive contains 912 jobs across 9 experiments in 437 reports. [Latest report](docs/results/decision-models/campaign-20261215T201105Z-2c085407-routing-decision-models-1/README.md)
+**Latest published results (2026-12-16 UTC).** The archive contains 913 jobs across 9 experiments in 438 reports. [Latest report](docs/results/legal-models/campaign-20261216T032316Z-3afc5061-workflow-legal-models-1/README.md)
 
-**Raider coverage** · [Native Windows (818 jobs)](#runs-raider-windows) · [WSL2 (93 jobs)](#runs-raider-wsl) · [Native Ubuntu (1 synthetic fixture)](#runs-raider-ubuntu)
+**Raider coverage** · [Native Windows (819 jobs)](#runs-raider-windows) · [WSL2 (93 jobs)](#runs-raider-wsl) · [Native Ubuntu (1 synthetic fixture)](#runs-raider-ubuntu)
 
 <!-- overview-status:end -->
 
@@ -52,7 +52,7 @@ Choose an experiment to read its protocol. Select a count under **Published jobs
 | [Decision models](experiments/decision-models/README.md) | Which model should handle a request? Decision runs score the router’s choice. Live runs also assess the final answer, latency and cost. | [1 fixture, 56 runs](docs/results/index/experiment/decision-models.md) | [Top 5](docs/RANKINGS.md#decision-models) |
 | [Embedding models](experiments/embedding-models/README.md) | Does a search return relevant passages near the top? The test scores the first ten results and measures query embedding time and indexing speed. | [147 runs](docs/results/index/experiment/embedding-models.md) | [Top 5](docs/RANKINGS.md#embedding-models) |
 | [Hardware fit](experiments/hardware-fit/README.md) | Can the model stay in GPU memory? The test checks placement, free GPU memory and answer quality at each input length tested. | [3 projections, 42 runs](docs/results/index/experiment/hardware-fit.md) | [Top 5](docs/RANKINGS.md#hardware-fit) |
-| [Legal models](experiments/legal-models/README.md) | Can the model draft a supported memo from fictional case files? Automated checks flag critical errors and citation problems for human review. | [2 fixtures, 44 measured runs, 22 rescores](docs/results/index/experiment/legal-models.md) | [Top 5](docs/RANKINGS.md#legal-models) |
+| [Legal models](experiments/legal-models/README.md) | Can the model draft a supported memo from fictional case files? Automated checks flag critical errors and citation problems for human review. | [2 fixtures, 45 measured runs, 22 rescores](docs/results/index/experiment/legal-models.md) | [Top 5](docs/RANKINGS.md#legal-models) |
 | [Model offloading](experiments/model-offloading/README.md) | How well do models larger than GPU memory run? Compare answer quality, speed and memory use as the server splits weights between GPU and system RAM. | [181 runs](docs/results/index/experiment/model-offloading.md) | [Top 5](docs/RANKINGS.md#model-offloading) |
 | [Summarization](experiments/summarization/README.md) | Does the summary preserve key facts? Checks cover key phrases, citation IDs and length. Human review catches errors these checks can miss. | [109 runs](docs/results/index/experiment/summarization.md) | [Top 5](docs/RANKINGS.md#summarization) |
 | [Transcription](experiments/transcription/README.md) | How accurately and quickly does the model transcribe speech? Compare word error rate and processing time relative to the recording length. | [5 runs](docs/results/index/experiment/transcription.md) | [Top 5](docs/RANKINGS.md#transcription) |
@@ -79,13 +79,13 @@ Choose an experiment for its **top five**, or a cell for the settings and report
 | [Decision models](docs/RANKINGS.md#decision-models) | <a id="runs-raider-ubuntu-decision-models"></a>[1 fixture](docs/results/index/recommended/raider-ubuntu/decision-models.md) | <a id="runs-raider-windows-decision-models"></a>[34/34](docs/results/index/recommended/raider-windows/decision-models.md) | <a id="runs-raider-wsl-decision-models"></a>[22/22](docs/results/index/recommended/raider-wsl/decision-models.md) |
 | [Embedding models](docs/RANKINGS.md#embedding-models) | — | <a id="runs-raider-windows-embedding-models"></a>[146/147](docs/results/index/recommended/raider-windows/embedding-models.md) | — |
 | [Hardware fit](docs/RANKINGS.md#hardware-fit) | — | <a id="runs-raider-windows-hardware-fit"></a>[27/31 · 1 projection](docs/results/index/recommended/raider-windows/hardware-fit.md) | <a id="runs-raider-wsl-hardware-fit"></a>[10/11 · 2 projections](docs/results/index/recommended/raider-wsl/hardware-fit.md) |
-| [Legal models](docs/RANKINGS.md#legal-models) | — | <a id="runs-raider-windows-legal-models"></a>[42/42 · 1 fixture · 21 rescores](docs/results/index/recommended/raider-windows/legal-models.md) | <a id="runs-raider-wsl-legal-models"></a>[2/2 · 1 fixture · 1 rescore](docs/results/index/recommended/raider-wsl/legal-models.md) |
+| [Legal models](docs/RANKINGS.md#legal-models) | — | <a id="runs-raider-windows-legal-models"></a>[43/43 · 1 fixture · 21 rescores](docs/results/index/recommended/raider-windows/legal-models.md) | <a id="runs-raider-wsl-legal-models"></a>[2/2 · 1 fixture · 1 rescore](docs/results/index/recommended/raider-wsl/legal-models.md) |
 | [Model offloading](docs/RANKINGS.md#model-offloading) | — | <a id="runs-raider-windows-model-offloading"></a>[120/127](docs/results/index/recommended/raider-windows/model-offloading.md) | <a id="runs-raider-wsl-model-offloading"></a>[52/54](docs/results/index/recommended/raider-wsl/model-offloading.md) |
 | [Summarization](docs/RANKINGS.md#summarization) | — | <a id="runs-raider-windows-summarization"></a>[63/109](docs/results/index/recommended/raider-windows/summarization.md) | — |
 | [Transcription](docs/RANKINGS.md#transcription) | — | <a id="runs-raider-windows-transcription"></a>[5/5](docs/results/index/recommended/raider-windows/transcription.md) | — |
 | [Visual analysis](docs/RANKINGS.md#visual-analysis) | — | <a id="runs-raider-windows-visual-analysis"></a>[58/58](docs/results/index/recommended/raider-windows/visual-analysis.md) | — |
 
-**Human review is pending** in 66 published legal jobs on fictional matters. See the [review denominators](docs/results/index/recommended/raider-windows/legal-models.md#legal-evaluation).
+**Human review is pending** in 67 published legal jobs on fictional matters. See the [review denominators](docs/results/index/recommended/raider-windows/legal-models.md#legal-evaluation).
 
 [Every job, including failures](docs/results/README.md#what-ran-on-this-hardware) · [Evidence and reproduction](docs/results/index/recommended/README.md) · [Browse by model or server](docs/results/index/README.md)
 
