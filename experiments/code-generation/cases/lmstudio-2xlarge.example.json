@@ -38,10 +38,6 @@
         "gpu_offload": 0.15
       },
       "load_timeout_s": 7200
-    },
-    "grade": {
-      "image": "llm-eval-code-grader",
-      "timeout_s": 10
     }
   }
 }

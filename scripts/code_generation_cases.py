@@ -4,10 +4,15 @@
 Without --out this rewrites the checked-in examples: the primary model of every tier on every harness, with unresolved
 provenance, and one campaign per OS and placement group. With --check it only reports whether those files are current.
 With --out it writes an operator-owned copy for one OS: every model of the matrix on every harness, absolute paths,
-and the provenance values of a pins file, ready to plan and run."""
+and the provenance values of a pins file, ready to plan and run. With --out and --grade-from it adds to such a copy the
+grade cases and the grade campaign of a finished campaign whose jobs ran without grading.
+
+A tier whose matrix entry sets late_grading gets cases without a grade block: beyond VRAM the memory of the host is what
+a job measures, so no container daemon runs beside it, and a later grade job tests the replies it saved."""
 import argparse
 import json
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,16 +56,18 @@ def case(matrix, harness, model, case_id, suite, models_dir, locks_dir, pins):
                  'launch': {'model_file': pinned.get('model_file', 'REPLACE_WITH_WEIGHT_FILE_NAME.gguf'), 'threads': threads, field: value}}
     if 'load_timeout_s' in settings:      # a file of tens of GiB can take longer to import and load than the launcher's 900 s
         placement['load_timeout_s'] = settings['load_timeout_s']
-    return {'id': case_id, 'parameters': {
+    parameters = {
         'suite': suite, 'repeats': settings['repeats'], 'warmups': settings['warmups'], 'seed': 7, 'temperature': 0,
         'max_output_tokens': settings['max_output_tokens'], 'save_outputs': True, 'synthetic': False,
-        'identity': {'harness': harness['platform'], 'model': label(model)}, 'config': config,
-        'placement': placement, 'grade': matrix['grade']}}
+        'identity': {'harness': harness['platform'], 'model': label(model)}, 'config': config, 'placement': placement}
+    if not settings.get('late_grading'):      # a job with a grade block needs the container daemon from its start to its end
+        parameters['grade'] = matrix['grade']
+    return {'id': case_id, 'parameters': parameters}
 
 
-def campaign(hardware, group, cases):
+def campaign(hardware, group, cases, mode='generate'):
     return {'schema_version': 2, 'id': f'code-generation-{hardware}-{group}', 'inventory': 'inventory.json',
-            'phases': [{'id': 'code', 'experiments': [{'id': 'code-generation', 'version': 1, 'mode': 'generate', 'cases': cases,
+            'phases': [{'id': 'code', 'experiments': [{'id': 'code-generation', 'version': 1, 'mode': mode, 'cases': cases,
                                                        'hardware_configs': [hardware]}]}],
             'execution': {'max_parallel_jobs': 1, 'measurement_isolation': 'physical-host'},
             'reporting': {'on_experiment_end': True, 'include_outputs': False, 'publish': {'mode': 'none'}}}
@@ -113,6 +120,67 @@ def local(matrix, out, hardware, pins):
     return files
 
 
+def _object(path):
+    """The JSON object in a file, or None when the file is missing or holds anything else."""
+    try:
+        data = json.loads(Path(path).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _saved_reply(path):
+    """Whether a requests.jsonl holds at least one reply that a grade job can test."""
+    try:
+        rows = [json.loads(line) for line in Path(path).read_text(encoding='utf-8').split('\n') if line.strip()]
+    except (OSError, ValueError):
+        return False
+    return any(isinstance(row, dict) and isinstance(row.get('output'), str) for row in rows)
+
+
+def late_grading(matrix, out, directory):
+    """The late grading of a finished campaign as ({path: data}, skipped): one grade case for the latest attempt of each
+    generate job that ran without a grade block and saved a reply, and one campaign that runs these cases. `skipped`
+    names every other job of the campaign with the reason, so that none is left out without a word. A grade job checks
+    for itself that the attempt belongs to its identity and to this suite; here only the selection is made."""
+    state = _object(directory / 'campaign.json')
+    if state is None or not isinstance(state.get('jobs'), dict):
+        raise ValueError(f'{directory} holds no campaign.json with jobs: name the directory that `llm-eval run` printed')
+    token = directory.name.rsplit('-', 1)[-1].lower()
+    if not re.fullmatch('[a-z0-9]{1,32}', token):
+        raise ValueError('The name of the campaign directory must end in its identifier, as in campaign-TIME-IDENTIFIER')
+    files, names, skipped, hardware = {}, [], [], set()
+    for job_id, record in sorted(state['jobs'].items()):
+        attempts = record.get('attempts') if isinstance(record, dict) else None
+        if not attempts or not isinstance(attempts[-1], dict) or not isinstance(attempts[-1].get('output'), str):
+            skipped.append((job_id, 'it has no attempt'))
+            continue
+        attempt = directory.joinpath(*re.split(r'[\\/]+', attempts[-1]['output']))
+        job = _object(attempt / 'job.json') or {}
+        parameters = job.get('parameters') if isinstance(job.get('parameters'), dict) else {}
+        if job.get('experiment_id') != 'code-generation' or job.get('mode') != 'generate':
+            skipped.append((job_id, 'it is not a generate job of this experiment'))
+        elif 'grade' in parameters:
+            skipped.append((job_id, 'its own job graded it'))
+        elif not _saved_reply(attempt / 'requests.jsonl'):
+            skipped.append((job_id, 'its latest attempt saved no reply to test'))
+        else:
+            name = f'grade-{token}-{job.get("case_id")}'
+            if not re.fullmatch('[a-z0-9][a-z0-9._-]{0,99}', name):
+                raise ValueError(f'{name} is no case identifier: lower case, at most 100 characters')
+            identity = (_object(attempt / 'metadata.json') or {}).get('identity', parameters.get('identity'))
+            hardware.add(job.get('hardware_config_id'))
+            names.append(name + '.json')
+            files[out / names[-1]] = {'id': name, 'parameters': {
+                'suite': (EXPERIMENT / matrix['suite']).as_posix(), 'output_manifest': (attempt / 'requests.jsonl').as_posix(),
+                'grade': matrix['grade'], 'synthetic': False, 'identity': identity}}
+    if names:
+        if len(hardware) != 1 or not isinstance(next(iter(hardware)), str):
+            raise ValueError('The jobs to grade must name one hardware configuration: ' + ', '.join(sorted(map(str, hardware))))
+        files[out / f'campaign-grade-{token}.json'] = campaign(hardware.pop(), f'grade-{token}', names, mode='grade')
+    return files, skipped
+
+
 def text(data):
     return json.dumps(data, indent=2, ensure_ascii=False) + '\n'
 
@@ -123,9 +191,26 @@ def main(argv=None):
     parser.add_argument('--out', type=Path, help='Write an operator-owned copy to this directory instead of the examples')
     parser.add_argument('--hardware-config', choices=sorted(SYSTEMS), help='The OS of the operator-owned copy')
     parser.add_argument('--pins', type=Path, help='JSON with the provenance values of models and harnesses for --out')
+    parser.add_argument('--grade-from', type=Path, metavar='CAMPAIGN_DIR',
+                        help='With --out: add the grade cases and the grade campaign of a finished campaign that ran without grading')
     args = parser.parse_args(argv)
     matrix = json.loads((EXPERIMENT / 'matrix.json').read_text(encoding='utf-8'))
-    if args.out:
+    if args.grade_from:
+        if not args.out or args.check or args.hardware_config or args.pins:
+            parser.error('--grade-from needs --out alone: the hardware configuration is that of the jobs it grades')
+        out = args.out.resolve()
+        if not (out / 'inventory.json').is_file():
+            parser.error('--grade-from adds to an operator-owned copy: --out must hold its inventory.json')
+        try:
+            files, skipped = late_grading(matrix, out, args.grade_from.resolve())
+        except ValueError as exc:
+            parser.error(str(exc))
+        for job_id, reason in skipped:
+            print(f'not graded: {job_id}: {reason}')
+        if not files:
+            print('Nothing to grade')
+            return 1
+    elif args.out:
         if args.check or not args.hardware_config:
             parser.error('--out needs --hardware-config and does not combine with --check')
         pins = json.loads(args.pins.read_text(encoding='utf-8')) if args.pins else {}

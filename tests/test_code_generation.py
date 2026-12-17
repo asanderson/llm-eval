@@ -3,6 +3,7 @@ import contextlib
 import gzip
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -1271,7 +1272,9 @@ class ExampleTests(unittest.TestCase):
                     self.assertEqual({job['parameters']['placement']['tier'] for job in jobs}, tier_names)
                     self.assertEqual({job['parameters']['identity']['harness'] for job in jobs},
                                      {'llama.cpp', 'ik_llama.cpp', 'koboldcpp', 'lmstudio', 'ollama'})
-                    self.assertTrue(all(job['parameters']['save_outputs'] and job['parameters']['grade']['image'] == 'llm-eval-code-grader' for job in jobs))
+                    self.assertTrue(all(job['parameters']['save_outputs'] for job in jobs))
+                    images = {job['parameters'].get('grade', {}).get('image') for job in jobs}      # beyond VRAM a later job grades
+                    self.assertEqual(images, {'llm-eval-code-grader'} if group == 'in-vram' else {None})
                     suite_files = [item for job in jobs[:1] for item in job['input_files'] if Path(item['path']).parent.name in ('tests', 'solutions')]
                     self.assertEqual(len(suite_files), 12)
                     self.assertTrue(all(item['sha256'] == sha256_file(item['path']) for item in suite_files))
@@ -1337,6 +1340,119 @@ class ExampleTests(unittest.TestCase):
         self.assertEqual(config('ollama', dict(model, think=False))['request_options'], {'think': False})
         self.assertNotIn('request_options', config('ollama', matrix['models'][0]))      # unset: the model's own default
         self.assertNotIn('request_options', config('llamacpp', model))      # the other harnesses take no such field from a case
+
+    def test_tiers_beyond_vram_leave_grading_to_a_later_job(self):
+        """Beyond VRAM the memory of the host is what a job measures, so its case holds no grade block: the job then needs
+        no container daemon, and readiness asks for none."""
+        from llm_eval.experiments import code_generation as plugin
+        from llm_eval.experiments.code_generation import placement as tiers
+        script = cases_script()
+        matrix = read_json(EXPERIMENT / 'matrix.json')
+        late = {tier for tier, settings in matrix['tiers'].items() if settings.get('late_grading')}
+        self.assertEqual(late, set(tiers.TIERS) - set(tiers.IN_VRAM))
+        harness = matrix['harnesses'][0]
+        for model in matrix['models']:
+            with self.subTest(model=script.label(model)):
+                case = script.case(matrix, harness, model, 'case', str(SUITE), 'models', 'locks', {})['parameters']
+                self.assertEqual('grade' in case, model['tier'] in tiers.IN_VRAM)
+                self.assertTrue(case['save_outputs'])      # what a later grade job tests
+                self.assertEqual(plugin.host_requirements(case, 'generate'), {'gpu': True, 'docker': model['tier'] in tiers.IN_VRAM})
+
+    def campaign_to_grade(self, directory, script, matrix):
+        """An operator-owned copy and beside it a finished campaign as the scheduler leaves it: one job beyond VRAM with an
+        old and a new attempt, one job that graded itself, one whose server answered no request and one that never ran."""
+        from llm_eval.experiments.code_generation.metrics import score
+        from llm_eval.experiments.code_generation.workload import fixture_response, load_suite
+        out, runs = Path(directory) / 'copy', Path(directory) / 'runs/campaign-20261220T101500Z-1A2B3C4D'
+        with contextlib.redirect_stdout(None):
+            self.assertEqual(script.main(['--out', str(out), '--hardware-config', 'raider-windows']), 0)
+        suite = load_suite(SUITE)
+        rows = [{'task_id': task['id'], 'category': task['category'], 'warmup': False, 'repetition': 0, 'status': 'ok', 'synthetic': False,
+                 'elapsed_s': 2.0, 'output': fixture_response(task), **score(fixture_response(task), task)} for task in suite['tasks']]
+        beyond = next(model for model in matrix['models'] if model['tier'] == 'xlarge')
+        inside = next(model for model in matrix['models'] if model['tier'] == 'small')
+        late, own = f'llamacpp-xlarge-{script.label(beyond)}', f'llamacpp-small-{script.label(inside)}'
+        jobs = {}
+
+        def attempt(job_id, case_id, name, saved, separator='/'):
+            relative = separator.join(('experiments', 'code-code-generation-1', 'jobs', job_id, name))
+            folder = runs / 'experiments/code-code-generation-1/jobs' / job_id / name
+            folder.mkdir(parents=True)
+            parameters = read_json(out / f'{case_id}.json')['parameters']
+            write_json(folder / 'job.json', {'job_id': job_id, 'experiment_id': 'code-generation', 'mode': 'generate', 'case_id': case_id,
+                                             'hardware_config_id': 'raider-windows', 'parameters': parameters})
+            write_json(folder / 'metadata.json', {'experiment_id': 'code-generation', 'benchmark': suite['id'], 'synthetic': False,
+                                                  'identity': parameters['identity'], 'suite_sha256': sha256_file(SUITE),
+                                                  'planned_tasks': [{'task_id': task['id']} for task in suite['tasks']]})
+            write_json(folder / 'result.json', {'status': 'succeeded', 'placement': {'tier': parameters['placement']['tier'], 'verdict': 'offloaded_unknown',
+                                                                                     'weight_gib': 34.75}})
+            (folder / 'requests.jsonl').write_text(''.join(json.dumps(row) + '\n' for row in rows) if saved else '', encoding='utf-8')
+            jobs.setdefault(job_id, {'status': 'succeeded', 'attempts': []})['attempts'].append({'attempt_id': name, 'output': relative})
+        attempt('job-late', late, 'old', True)
+        attempt('job-late', late, 'new', True, separator='\\')      # the journal of a Windows host writes its paths with backslashes
+        attempt('job-own', own, 'only', True)
+        attempt('job-refused', late.replace('llamacpp', 'koboldcpp'), 'only', False)
+        jobs['job-planned'] = {'status': 'planned', 'attempts': []}
+        write_json(runs / 'campaign.json', {'schema_version': 2, 'jobs': jobs})
+        return out, runs, late
+
+    def test_grade_cases_of_a_finished_campaign_name_its_latest_ungraded_attempts(self):
+        from llm_eval.experiments import code_generation as plugin
+        from llm_eval.orchestration.planner import compile_campaign
+        script = cases_script()
+        matrix = read_json(EXPERIMENT / 'matrix.json')
+        with tempfile.TemporaryDirectory() as directory:
+            out, runs, late = self.campaign_to_grade(directory, script, matrix)
+            inventory = (out / 'inventory.json').read_bytes()
+            said = io.StringIO()
+            with contextlib.redirect_stdout(said):
+                self.assertEqual(script.main(['--out', str(out), '--grade-from', str(runs)]), 0)
+            self.assertEqual(sorted(line for line in said.getvalue().splitlines() if line.startswith('not graded:')),
+                             ['not graded: job-own: its own job graded it', 'not graded: job-planned: it has no attempt',
+                              'not graded: job-refused: its latest attempt saved no reply to test'])
+            self.assertIn('Wrote 2 files', said.getvalue())
+            self.assertEqual((out / 'inventory.json').read_bytes(), inventory)      # it may hold the operator's attestation by now
+            case = read_json(out / f'grade-1a2b3c4d-{late}.json')
+            manifest = runs / 'experiments/code-code-generation-1/jobs/job-late/new/requests.jsonl'
+            self.assertEqual(case, {'id': f'grade-1a2b3c4d-{late}', 'parameters': {
+                'suite': SUITE.as_posix(), 'output_manifest': manifest.resolve().as_posix(), 'grade': matrix['grade'], 'synthetic': False,
+                'identity': {'harness': 'llama.cpp', 'model': late.split('-xlarge-')[1]}}})
+            jobs = compile_campaign(out / 'campaign-grade-1a2b3c4d.json', ROOT)['jobs']
+            self.assertEqual([(job['mode'], job['status'], job['hardware_config_id'], job['case_id']) for job in jobs],
+                             [('grade', 'planned', 'raider-windows', f'grade-1a2b3c4d-{late}')])
+            self.assertEqual(plugin.host_requirements(jobs[0]['parameters'], 'grade'), {'gpu': False, 'docker': True})
+
+            def passes(solution, tests, entry_point, timeout, count):
+                return {'kind': 'result', 'total': count, 'passed': count, 'failures': [], 'load_error': None}
+            with patch('llm_eval.experiments.code_generation.grade.image_id', return_value=IMAGE_ID), \
+                    patch('llm_eval.experiments.code_generation.grade.docker_runner', return_value=passes):
+                result = plugin.execute(jobs[0], Path(directory) / 'graded', ROOT)      # the plugin takes the case as written
+            self.assertEqual((result['status'], result['grading']['graded_rows'], result['grading']['grader_errors']), ('succeeded', 6, 0))
+            settings = read_json(Path(directory) / 'graded/metadata.json')['experiment_settings']
+            self.assertEqual((settings['graded_job_id'], settings['graded_attempt_id'], settings['tier'], settings['placement_verdict']),
+                             ('job-late', 'new', 'xlarge', 'offloaded_unknown'))
+
+    def test_grade_cases_need_a_campaign_directory_and_an_operator_copy(self):
+        script = cases_script()
+        matrix = read_json(EXPERIMENT / 'matrix.json')
+        with tempfile.TemporaryDirectory() as directory:
+            out, runs, _ = self.campaign_to_grade(directory, script, matrix)
+            state = read_json(runs / 'campaign.json')
+            write_json(runs / 'campaign.json', dict(state, jobs={key: value for key, value in state['jobs'].items() if key != 'job-late'}))
+            said = io.StringIO()
+            with contextlib.redirect_stdout(said):
+                self.assertEqual(script.main(['--out', str(out), '--grade-from', str(runs)]), 1)      # nothing is left to grade
+            self.assertIn('Nothing to grade', said.getvalue())
+            self.assertEqual(list(out.glob('*grade*')), [])
+            for arguments in (['--out', str(out), '--grade-from', str(runs), '--hardware-config', 'raider-windows'],
+                              ['--grade-from', str(runs)],
+                              ['--out', str(Path(directory) / 'elsewhere'), '--grade-from', str(runs)],      # no inventory.json there
+                              ['--out', str(out), '--grade-from', str(Path(directory) / 'runs')],            # holds no campaign.json
+                              ['--out', str(out), '--grade-from', str(out)]):
+                with self.subTest(arguments=arguments[1:]), contextlib.redirect_stderr(io.StringIO()):
+                    with self.assertRaises(SystemExit) as stopped:
+                        script.main(arguments)
+                    self.assertEqual(stopped.exception.code, 2)
 
     def test_every_model_of_the_matrix_has_recorded_benchmark_evidence(self):
         matrix = read_json(EXPERIMENT / 'matrix.json')
