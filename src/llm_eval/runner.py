@@ -9,7 +9,7 @@ import time
 import uuid
 
 from . import __version__
-from .adapters import SAMPLING_MODES, HTTPAdapter, sampling_fields
+from .adapters import SAMPLING_MODES, HTTPAdapter, drafts_off, sampling_fields
 from .artifacts import verify_artifact
 from .common import digest, environment_kind, finite_number, read_json, write_json
 from .local_adapter import LocalAdapter
@@ -69,6 +69,7 @@ def validate_config(c, root, synthetic=False):
     if sampling != "engine" and engine["protocol"] == "worker":
         raise ValueError("sampling " + sampling + " sends penalty fields, which the " + c["platform"] + " worker does not take: use engine")
     sampling_fields(sampling, c["platform"], c["temperature"], c.get("request_options"))
+    drafts_off(c)      # refuses a `speculative_decoding` that only reads like `disabled`
     if not synthetic:
         for key in ("backend_version", "tokenizer_revision", "chat_template_sha256", "placement_notes"):
             if not c.get(key) or "REPLACE" in c[key] or "TODO" in c[key]:

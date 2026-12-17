@@ -13,7 +13,7 @@ import socket
 import subprocess
 import time
 
-from .adapters import endpoint_parts
+from .adapters import drafts_off, endpoint_parts
 from .common import read_json, safe_relative, write_json
 
 # Servers whose command line is parsed by argparse (SGLang and its KTransformers fork), which accepts unambiguous prefixes.
@@ -38,6 +38,11 @@ LLAMA_SERVER_TEMPLATE_OPTIONS={'--jinja','--no-jinja','--chat-template','--chat-
 # ik_llama.cpp prints them at its default. These options would lower the verbosity again or switch the log off.
 LLAMA_CPP_LOG_VERBOSITY='4'
 LLAMA_CPP_LOG_OPTIONS={'-lv','--verbosity','--log-verbosity','--log-disable'}
+# How the options that give an engine a draft model or method begin, with '_' read as '-': LM Studio, vLLM and SGLang
+# (--speculative-*), llama-server (--spec-*, --model-draft, and --multi-token-prediction on ik_llama.cpp) and KoboldCpp
+# (--draftmodel); and llama-server's short names.
+DRAFT_OPTIONS=('--speculative-','--spec-','--model-draft','--draft','--multi-token-prediction')
+DRAFT_SHORT_OPTIONS={'-md','-mtp'}
 
 SPLIT_GGUF = re.compile(r'^(?P<stem>.+)-(?P<index>\d{5})-of-(?P<total>\d{5})\.gguf$')
 
@@ -131,7 +136,7 @@ def launch_spec(config, state, workdir):
         if not p.is_relative_to(root) or not p.exists():
             raise ValueError(f'launch.{name} must exist inside the locked artifact root')
         return str(p)
-    no_speculation=config.get('speculative_decoding','disabled')=='disabled'
+    no_drafts=drafts_off(config,missing=True)      # docs/METHODOLOGY.md: no speculation unless the run records it
     ctx=str(config['context_tokens']); threads=str(launch.get('threads',min(16,bounds['threads']))); layers=str(launch.get('gpu_layers',20))
     if not threads.isdigit() or not 1<=int(threads)<=bounds['threads']:
         raise ValueError('launch.threads exceeds hardware profile capacity')
@@ -226,9 +231,7 @@ def launch_spec(config, state, workdir):
               '--import-mode',mode,'--state',state_file,'--load-timeout',str(config.get('load_timeout_s',900))]
         expected=state.get('plan',{}).get('recipe',{}).get('version')
         if expected:argv+=['--expected-version',expected]
-        # LM Studio turns on speculative decoding by itself for some files with an MTP head ("creating MTP draft context" in its
-        # server log, seen with Qwen3.5 and 3.8). Without a recorded setting it stays off, as docs/METHODOLOGY.md asks.
-        if no_speculation:argv.append('--no-speculative-draft-mtp')
+        if not no_drafts:argv.append('--keep-drafts')      # the supervisor switches LM Studio's own drafts off otherwise
         cleanup=[[py,'-m','llm_eval.lmstudio','cleanup','--lms',exe,'--state',state_file]]
     else:raise ValueError('No launch recipe for platform')
     extra=launch.get('extra_args',[])
@@ -237,16 +240,16 @@ def launch_spec(config, state, workdir):
     protected={'--host','--port','--listen','--bind','--model','--model-path','--model_path','-m',
                '--served-model-name','--alias','--api-key','--api_key','--trust-remote-code','--config','--script',
                '--mcp-config','--before-load','--open','--websearch','--identifier','--context-length','--bind',
-               '--ttl','--lms','--state','--artifact-id','--expected-version','--import-mode','--engine',
+               '--ttl','--lms','--state','--artifact-id','--expected-version','--import-mode','--keep-drafts','--engine',
                # Set from launch options of the SGLang and vLLM recipes; a later duplicate would win and break the recorded
                # configuration (one request at a time, the GPU budget, the offload amount). The last one deletes the checkpoint.
                '--cpu-offload-gb','--max-running-requests','--mem-fraction-static','--delete-ckpt-after-loading'}
     names=[v.split('=',1)[0] for v in extra]
     if any(n in protected for n in names):
         raise ValueError('Extra engine arguments cannot override controlled model, network, or execution options')
-    if platform=='lmstudio' and no_speculation and any(n.startswith('--speculative-draft') for n in names):
-        raise ValueError('Extra engine arguments cannot turn on speculative decoding while speculative_decoding is disabled: record '
-                         'the setting in speculative_decoding first')
+    if no_drafts and any(n in DRAFT_SHORT_OPTIONS or n.replace('_','-').startswith(DRAFT_OPTIONS) for n in names):
+        raise ValueError('Extra engine arguments cannot turn on speculative decoding that the run does not record: describe the '
+                         'setting in speculative_decoding first')
     if platform in {'llama.cpp','ik_llama.cpp'} and any(n.replace('_','-') in LLAMA_SERVER_TEMPLATE_OPTIONS for n in names):
         raise ValueError("Extra engine arguments cannot override the chat template: llama-server runs with --jinja and the GGUF's own template")
     if platform=='llama.cpp' and any(n.replace('_','-') in LLAMA_CPP_LOG_OPTIONS for n in names):

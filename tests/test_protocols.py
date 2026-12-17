@@ -168,6 +168,18 @@ class ProtocolTests(unittest.TestCase):
         self.assertIsNone(result["backend_prefill_tps"])
         self.assertEqual(result["finish_reason"], "stop")
 
+    def test_only_disabled_means_no_drafts_and_look_alikes_are_refused(self):
+        self.assertTrue(adapters.drafts_off({"speculative_decoding": "disabled"}))
+        for used in ("draft-mtp, LM Studio default", "record_actual_MTP_setting", "not read; server default"):
+            self.assertFalse(adapters.drafts_off({"speculative_decoding": used}))
+        self.assertEqual((adapters.drafts_off({}), adapters.drafts_off({}, missing=True)), (False, True))
+        # each reads like "off" in a record, while a server would draft
+        for value in (None, False, 0, "", " ", "off", "OFF", "none", "No", "false", "Disabled", "disabled ", "disable"):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "speculative_decoding must be `disabled` or describe"):
+                adapters.drafts_off({"speculative_decoding": value})
+            with self.subTest(value=value, adapter=True), self.assertRaisesRegex(ValueError, "speculative_decoding"):
+                HTTPAdapter(dict(self.config, speculative_decoding=value))
+
     def test_speculation_recorded_as_disabled_is_switched_off_in_ollama(self):
         """A library package can carry a draft model, or use the model's MTP head; `draft_num_predict` 0 runs it without."""
         self.handler.bodies, self.handler.mode, self.config["protocol"] = [], "ollama", "ollama"
@@ -177,7 +189,11 @@ class ProtocolTests(unittest.TestCase):
                 if setting is not None:
                     self.config["speculative_decoding"] = setting
                 self.assertEqual(self.generate()["text"], "3973")
-                self.assertEqual(self.handler.bodies[-1]["options"].get("draft_num_predict"), sent)
+                options = self.handler.bodies[-1]["options"]
+                self.assertEqual(options.get("draft_num_predict"), sent)
+                # Ollama loads the model again when one of these differs from the request that loaded it
+                load = adapters.ollama_load_options(self.config)
+                self.assertEqual({k: options.get(k) for k in ("num_ctx", "draft_num_predict")}, {"draft_num_predict": None, **load})
         self.handler.mode, self.config["protocol"] = "openai", "openai"
         self.config["speculative_decoding"] = "disabled"
         self.generate()
@@ -190,9 +206,10 @@ class ProtocolTests(unittest.TestCase):
                 self.config["speculative_decoding"] = "disabled"
                 with self.assertRaisesRegex(adapters.DraftsReported, "speculative_decoding"):
                     self.generate()
-                for setting in ("draft-mtp, server default", None):      # recorded as used, or no statement to contradict
-                    self.config["speculative_decoding"] = setting
-                    self.assertEqual(self.generate()["completion_tokens"], 4)
+                self.config["speculative_decoding"] = "draft-mtp, server default"      # recorded as used
+                self.assertEqual(self.generate()["completion_tokens"], 4)
+                del self.config["speculative_decoding"]      # no statement to contradict
+                self.assertEqual(self.generate()["completion_tokens"], 4)
         self.handler.mode, self.config["speculative_decoding"] = "lmstudio", "disabled"
         self.assertEqual(self.generate()["completion_tokens"], 4)      # no drafts reported
 

@@ -67,6 +67,32 @@ def sampling_fields(mode, platform, temperature, request_options=None) -> dict:
     return dict(GREEDY_PENALTIES[platform])
 
 
+# What a run config records for speculative decoding switched off; any other text describes the setting in use. Some servers
+# draft by themselves: LM Studio with the MTP head of some GGUF files, Ollama with the packages of its library that ask for it.
+DRAFTS_OFF = "disabled"
+DRAFTS_OFF_LOOKALIKES = frozenset({"", "disabled", "disable", "off", "none", "no", "never", "false", "0"})
+
+
+def drafts_off(config, missing=False) -> bool:
+    """True when `config` records `speculative_decoding` as `disabled`, False when it describes the setting in use, `missing`
+    when it records nothing. A value that only reads like off (another spelling or letter case, null, a boolean) is refused:
+    the server would draft while the record says that it did not."""
+    if "speculative_decoding" not in config:
+        return missing
+    value = config["speculative_decoding"]
+    if value == DRAFTS_OFF:
+        return True
+    if not isinstance(value, str) or value.strip().lower() in DRAFTS_OFF_LOOKALIKES:
+        raise ValueError("speculative_decoding must be `disabled` or describe the setting used")
+    return False
+
+
+def ollama_load_options(config) -> dict:
+    """The request options that decide how Ollama loads the model. It loads the model again for a request that differs in one
+    of them, so every request of a run carries the same."""
+    return {"num_ctx": config["context_tokens"], **({"draft_num_predict": 0} if drafts_off(config) else {})}
+
+
 def endpoint_parts(url):
     # urlsplit lowercases the scheme and drops whitespace and control characters: an endpoint has one spelling.
     if not isinstance(url, str) or not url.startswith("http://") or any(c <= " " or c == "\x7f" for c in url):
@@ -215,21 +241,19 @@ class HTTPAdapter:
     def __init__(self, config):
         self.config = config
         self.protocol = config["protocol"]
+        self.no_drafts = drafts_off(config)
         configured_endpoint(config["endpoint"], config.get("network"))
 
     def generate(self, messages, max_tokens, seed, temperature):
         c = self.config
         extra = c.get("request_options", {})
-        no_drafts = c.get("speculative_decoding") == "disabled"
         if any(k in extra for k in ("model", "messages", "stream", "max_tokens", "options")):
             raise ValueError("request_options cannot override benchmark-controlled fields")
         sampling = c.get("sampling", {})      # `sampling_fields`: inside Ollama's options, else beside the other fields
         if sampling and PENALTY_FIELDS & set(extra):
             raise ValueError("sampling cannot override benchmark-controlled fields or request_options: a penalty or sampler field is set twice")
         if self.protocol == "ollama":
-            options = {"num_predict": max_tokens, "num_ctx": c["context_tokens"], "seed": seed, "temperature": temperature}
-            if no_drafts:      # a library package can draft by itself, with a draft model or the model's MTP head
-                options["draft_num_predict"] = 0
+            options = {"num_predict": max_tokens, **ollama_load_options(c), "seed": seed, "temperature": temperature}
             if set(sampling) & set(options):
                 raise ValueError("sampling cannot override benchmark-controlled fields")
             payload = {"model": c["served_model"], "messages": messages, "stream": True,
@@ -309,7 +333,7 @@ class HTTPAdapter:
             reasoning.append(hidden)
         if not done:
             raise IncompleteStream("Incomplete stream: no completion marker or finish reason")
-        if no_drafts and drafts:
+        if self.no_drafts and drafts:
             raise DraftsReported("The server used speculative decoding, but the run config records speculative_decoding as disabled")
         elapsed = time.perf_counter() - start
         return {"text": "".join(content), "reasoning_chars": sum(map(len, reasoning)),

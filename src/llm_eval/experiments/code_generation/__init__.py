@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from llm_eval.adapters import endpoint_parts
+from llm_eval.adapters import endpoint_parts, ollama_load_options
 from llm_eval.common import read_json, write_json
 from llm_eval.core import hardware
 from llm_eval.core.contracts import fields, identifier, integer
@@ -124,7 +124,7 @@ def _ollama_load(config, timeout_s):
     the other harnesses load it before they report ready. Without this the load would be part of the first request."""
     parts = endpoint_parts(config['endpoint'])
     body = json.dumps({'model': config['served_model'], 'messages': [], 'stream': False,
-                       'options': {'num_ctx': config['context_tokens']}}).encode('utf-8')
+                       'options': ollama_load_options(config)}).encode('utf-8')
     connection = http.client.HTTPConnection(parts.hostname, parts.port or 80, timeout=timeout_s)
     try:
         connection.request('POST', '/api/chat', body, {'Content-Type': 'application/json'})

@@ -351,6 +351,22 @@ class LaunchTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 launch_spec(c, state, tmp)
 
+    def test_extra_args_cannot_turn_on_drafts_that_the_run_records_as_disabled(self):
+        options = (('koboldcpp', ['--draftmodel', 'd.gguf']), ('llama.cpp', ['--spec_type', 'draft-mtp']), ('llama.cpp', ['-md', 'd.gguf']),
+                   ('ik_llama.cpp', ['--threads-batch=8', '-mtp']))
+        for platform, extra in options:
+            with self.subTest(platform=platform), tempfile.TemporaryDirectory() as tmp:
+                c, state = self.config(tmp, platform)
+                c['launch']['extra_args'] = extra
+                for setting in ('disabled', None):
+                    c.pop('speculative_decoding', None)
+                    if setting:
+                        c['speculative_decoding'] = setting
+                    with self.assertRaisesRegex(ValueError, 'cannot turn on speculative decoding'):
+                        launch_spec(c, state, tmp)
+                c['speculative_decoding'] = 'a draft model, up to 4 tokens'
+                self.assertEqual(launch_spec(c, state, tmp)['argv'][-2:], extra)
+
     def test_llama_server_renders_the_gguf_template_and_extra_args_cannot_change_it(self):
         for platform in ('llama.cpp', 'ik_llama.cpp'):
             with self.subTest(platform=platform), tempfile.TemporaryDirectory() as tmp:

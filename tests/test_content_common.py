@@ -163,7 +163,7 @@ class ContentExecutionTests(unittest.TestCase):
     def test_a_recorded_speculation_setting_reaches_the_server_and_the_measurement_identity(self):
         self.real_config()
         self.case.update(warmups=0, repeats=1)
-        for value in ('', '  ', None, False, 0):
+        for value in ('', '  ', None, False, 0, 'off', 'Disabled'):
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'speculative_decoding'):
                 validate_settings(dict(self.case, config=dict(self.case['config'], speculative_decoding=value)), 'evaluate')
         identities = []

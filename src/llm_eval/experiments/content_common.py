@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 import time
 
-from llm_eval.adapters import SAMPLING_MODES, HTTPAdapter, endpoint_parts, sampling_fields
+from llm_eval.adapters import SAMPLING_MODES, HTTPAdapter, drafts_off, endpoint_parts, sampling_fields
 from llm_eval.common import digest, finite_number, sha256_file, write_json
 from llm_eval.core.contracts import fields, identifier, integer, no_credentials
 from llm_eval.telemetry import Sampler, host_snapshot
@@ -94,8 +94,7 @@ def validate_settings(case, mode, *, allowed_fields=(), required_fields=()):
     for key in ('ram_budget_gib', 'gpu_budget_gib'):
         if key in config:
             finite_number(config[key], key, 0)
-    if 'speculative_decoding' in config and (not isinstance(config['speculative_decoding'], str) or not config['speculative_decoding'].strip()):
-        raise ValueError('config.speculative_decoding must be a nonempty string, `disabled` or the setting used')
+    drafts_off(config)      # refuses a setting that only reads like `disabled`
     extra = config.get('request_options', {})
     if not isinstance(extra, dict) or CONTROLLED.intersection(extra):
         raise ValueError('request_options cannot override benchmark-controlled fields')

@@ -24,6 +24,9 @@ GPU_VALUES = {'off', 'max'}
 IMPORT_MODES = ('symbolic-link', 'hard-link', 'copy')
 LIST_TIMEOUT_S = 300      # longest wait for LM Studio to list a new import before `lms load`
 LIST_POLL_S = 1.0         # seconds between two `lms ls --json` checks
+# LM Studio turns on speculative decoding by itself for some files with an MTP head ("creating MTP draft context" in its
+# server log, seen with Qwen3.5 and Qwen 3.8 on 0.4.28+2 to 0.4.30+2). A load says no unless the caller keeps the drafts.
+NO_DRAFTS = '--no-speculative-draft-mtp'
 
 
 def gpu_offload(value):
@@ -130,7 +133,7 @@ def serve(args, load_args):
     if not wait_until_listed(args.lms, key, wait):
         return fail(f'LM Studio did not list the imported model {key} within {wait} s; `lms ls --json` shows the models it has indexed')
     argv = [args.lms, 'load', key, '--identifier', args.identifier, '--context-length', str(args.context_length),
-            '--gpu', args.gpu, '--parallel', '1', '--exact', '--yes', *load_args]
+            '--gpu', args.gpu, '--parallel', '1', '--exact', '--yes', *([] if args.keep_drafts else [NO_DRAFTS]), *load_args]
     code, out = run(argv, timeout=args.load_timeout)
     if code:
         return fail('lms load failed\n' + out[-2000:])
@@ -173,7 +176,7 @@ def cleanup(args):
 def parser():
     p = argparse.ArgumentParser(description='Internal LM Studio supervisor for managed benchmark runs')
     sub = p.add_subparsers(dest='command', required=True)
-    s = sub.add_parser('serve')
+    s = sub.add_parser('serve', allow_abbrev=False)      # anything else goes to `lms load`, a shortened option of ours too
     s.add_argument('--lms', required=True)
     s.add_argument('--model-file', required=True)
     s.add_argument('--artifact-id', required=True)
@@ -185,6 +188,7 @@ def parser():
     s.add_argument('--state', required=True)
     s.add_argument('--load-timeout', type=int, default=900)
     s.add_argument('--expected-version')
+    s.add_argument('--keep-drafts', action='store_true', help='leave the speculative decoding that LM Studio starts by itself as it is')
     c = sub.add_parser('cleanup')
     c.add_argument('--lms', required=True)
     c.add_argument('--state', required=True)
