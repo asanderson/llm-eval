@@ -1,0 +1,65 @@
+{
+  "experiment": {
+    "campaign_id": "llama.cpp",
+    "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+    "experiment_id": "legal-models",
+    "experiment_run_id": "generation-legal-models-1",
+    "job_ids": [
+      "generation-legal-models-1-282ef17525cf"
+    ],
+    "mode": "generation",
+    "version": 2
+  },
+  "input_hashes": [
+    "0894c7d2f055caa62122ab3a48395074027c93ad22148ac915b894ace0f66cbe",
+    "1a87f5eb15c9c358a61c9d720386139b4daecb76eefcb27493d4f11bbed78db3",
+    "293573cb6f495a565a7138a6fbf301838cb39d80405ca820058e3054fbd24739",
+    "54dc75f6c8c825e38c3b85bf518556defec72471bf7acd05a430ecf62c7a2106",
+    "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae"
+  ],
+  "jobs": [
+    {
+      "case_id": "legal-generation",
+      "experiment_id": "legal-models",
+      "experiment_version": 2,
+      "hardware": {
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_config_id": "raider-windows",
+      "input_files": [
+        {
+          "sha256": "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae"
+        },
+        {
+          "sha256": "293573cb6f495a565a7138a6fbf301838cb39d80405ca820058e3054fbd24739"
+        },
+        {
+          "sha256": "1a87f5eb15c9c358a61c9d720386139b4daecb76eefcb27493d4f11bbed78db3"
+        },
+        {
+          "sha256": "54dc75f6c8c825e38c3b85bf518556defec72471bf7acd05a430ecf62c7a2106"
+        },
+        {
+          "sha256": "0894c7d2f055caa62122ab3a48395074027c93ad22148ac915b894ace0f66cbe"
+        }
+      ],
+      "job_id": "generation-legal-models-1-282ef17525cf",
+      "mode": "generation",
+      "parameters": {
+        "cohorts": [
+          "091d9be97b652f73e3eca4e6368e9c107c5eda972293fd2b80f54720ccfefd89",
+          "df147abdd3d74a4f48f28fce2fcacd87ba4062a1f5d2ec2c88b13b03c25d4e83",
+          "fdb01d442cc0ab603817dfc7643eea8f27cc124fca499272c55272ede4146375"
+        ],
+        "data_class": "public-synthetic",
+        "execution_kind": "model-run",
+        "identity": {
+          "harness": "llama.cpp",
+          "model": "llm-eval-gemma4-31b"
+        },
+        "synthetic": false
+      }
+    }
+  ]
+}
