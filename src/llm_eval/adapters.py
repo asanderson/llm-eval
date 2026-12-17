@@ -116,6 +116,10 @@ class ToolCallRefused(ValueError):
     """A reply carried a tool call while the config sets `refuse_tool_calls`."""
 
 
+class DraftsReported(RuntimeError):
+    """The server counted draft tokens in a reply while the config records `speculative_decoding` as disabled."""
+
+
 def request_events(url, payload, protocol, timeout_s, api_key_env=None, network=None, connect_timeout_s=None):
     parts = configured_endpoint(url, network)
     connection = http.client.HTTPSConnection if parts.scheme == 'https' else http.client.HTTPConnection
@@ -216,6 +220,7 @@ class HTTPAdapter:
     def generate(self, messages, max_tokens, seed, temperature):
         c = self.config
         extra = c.get("request_options", {})
+        no_drafts = c.get("speculative_decoding") == "disabled"
         if any(k in extra for k in ("model", "messages", "stream", "max_tokens", "options")):
             raise ValueError("request_options cannot override benchmark-controlled fields")
         sampling = c.get("sampling", {})      # `sampling_fields`: inside Ollama's options, else beside the other fields
@@ -223,6 +228,8 @@ class HTTPAdapter:
             raise ValueError("sampling cannot override benchmark-controlled fields or request_options: a penalty or sampler field is set twice")
         if self.protocol == "ollama":
             options = {"num_predict": max_tokens, "num_ctx": c["context_tokens"], "seed": seed, "temperature": temperature}
+            if no_drafts:      # a library package can draft by itself, with a draft model or the model's MTP head
+                options["draft_num_predict"] = 0
             if set(sampling) & set(options):
                 raise ValueError("sampling cannot override benchmark-controlled fields")
             payload = {"model": c["served_model"], "messages": messages, "stream": True,
@@ -238,7 +245,7 @@ class HTTPAdapter:
         start = time.perf_counter()
         first = first_visible = None
         content, reasoning = [], []
-        input_tokens = output_tokens = None
+        input_tokens = output_tokens = drafts = None
         backend_decode_tps = backend_prefill_tps = backend_load_s = None
         done = False
         finish_reason = None
@@ -285,6 +292,8 @@ class HTTPAdapter:
                     backend_decode_tps = timings["predicted_n"] * 1000 / timings["predicted_ms"]
                 if timings.get("prompt_ms", 0) > 0:
                     backend_prefill_tps = timings["prompt_n"] * 1000 / timings["prompt_ms"]
+                # Draft tokens of speculative decoding: LM Studio counts them in `usage`, llama-server in `timings`.
+                drafts = usage.get("total_draft_tokens_count") or timings.get("draft_n") or drafts
                 # LM Studio's native /api/v0 responses report an explicit decode rate.
                 stats = event.get("stats") or {}
                 rate = stats.get("tokens_per_second") if isinstance(stats, dict) else None
@@ -300,6 +309,8 @@ class HTTPAdapter:
             reasoning.append(hidden)
         if not done:
             raise IncompleteStream("Incomplete stream: no completion marker or finish reason")
+        if no_drafts and drafts:
+            raise DraftsReported("The server used speculative decoding, but the run config records speculative_decoding as disabled")
         elapsed = time.perf_counter() - start
         return {"text": "".join(content), "reasoning_chars": sum(map(len, reasoning)),
                 "elapsed_s": elapsed, "first_output_s": first, "first_visible_s": first_visible,

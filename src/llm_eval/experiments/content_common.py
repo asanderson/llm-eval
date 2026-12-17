@@ -22,7 +22,7 @@ CASE_FIELDS = {'identity', 'suite', 'config', 'repeats', 'warmups', 'max_output_
 CONFIG_REQUIRED = {'platform', 'protocol', 'endpoint', 'model_id', 'served_model',
                    'model_revision', 'model_sha256', 'template_sha256', 'backend_version',
                    'quantization', 'context_tokens', 'timeout_s', 'placement_notes'}
-CONFIG_FIELDS = CONFIG_REQUIRED | {'backend_pid', 'api_key_env', 'request_options',
+CONFIG_FIELDS = CONFIG_REQUIRED | {'backend_pid', 'api_key_env', 'request_options', 'speculative_decoding',
                                   'hardware_profile', 'os_id', 'hardware_attestation',
                                   'ram_budget_gib', 'gpu_budget_gib'}
 CONTROLLED = {'model', 'messages', 'stream', 'options', 'seed', 'temperature', 'max_tokens',
@@ -94,6 +94,8 @@ def validate_settings(case, mode, *, allowed_fields=(), required_fields=()):
     for key in ('ram_budget_gib', 'gpu_budget_gib'):
         if key in config:
             finite_number(config[key], key, 0)
+    if 'speculative_decoding' in config and (not isinstance(config['speculative_decoding'], str) or not config['speculative_decoding'].strip()):
+        raise ValueError('config.speculative_decoding must be a nonempty string, `disabled` or the setting used')
     extra = config.get('request_options', {})
     if not isinstance(extra, dict) or CONTROLLED.intersection(extra):
         raise ValueError('request_options cannot override benchmark-controlled fields')

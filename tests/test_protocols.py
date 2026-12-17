@@ -50,6 +50,12 @@ class Handler(BaseHTTPRequestHandler):
                 if self.mode == "lmstudio":
                     events[-1].update(usage={"prompt_tokens": 12, "completion_tokens": 4},
                                       stats={"tokens_per_second": 41.5, "time_to_first_token": 0.2, "stop_reason": "eosFound"})
+                elif self.mode == "lmstudio_drafts":
+                    events[-1].update(usage={"prompt_tokens": 12, "completion_tokens": 4, "total_draft_tokens_count": 6,
+                                             "accepted_draft_tokens_count": 3, "rejected_draft_tokens_count": 3})
+                elif self.mode == "llama_server_drafts":
+                    events[-1].update(usage={"prompt_tokens": 12, "completion_tokens": 4},
+                                      timings={"predicted_n": 4, "predicted_ms": 100.0, "draft_n": 6, "draft_n_accepted": 3})
                 elif self.mode != "no_usage":
                     events.append({"choices": [], "usage": {"prompt_tokens": 12, "completion_tokens": 4}})
             for e in events:
@@ -160,6 +166,34 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(result["backend_decode_tps"], 41.5)
         self.assertIsNone(result["backend_prefill_tps"])
         self.assertEqual(result["finish_reason"], "stop")
+
+    def test_speculation_recorded_as_disabled_is_switched_off_in_ollama(self):
+        """A library package can carry a draft model, or use the model's MTP head; `draft_num_predict` 0 runs it without."""
+        self.handler.bodies, self.handler.mode, self.config["protocol"] = [], "ollama", "ollama"
+        for setting, sent in (("disabled", 0), ("draft-mtp, package default", None), (None, None)):
+            with self.subTest(setting=setting):
+                self.config.pop("speculative_decoding", None)
+                if setting is not None:
+                    self.config["speculative_decoding"] = setting
+                self.assertEqual(self.generate()["text"], "3973")
+                self.assertEqual(self.handler.bodies[-1]["options"].get("draft_num_predict"), sent)
+        self.handler.mode, self.config["protocol"] = "openai", "openai"
+        self.config["speculative_decoding"] = "disabled"
+        self.generate()
+        self.assertNotIn("draft_num_predict", self.handler.bodies[-1])      # an Ollama option; other servers get none
+
+    def test_a_reply_with_drafts_fails_a_run_that_records_none(self):
+        for mode in ("lmstudio_drafts", "llama_server_drafts"):
+            with self.subTest(mode=mode):
+                self.handler.mode = mode
+                self.config["speculative_decoding"] = "disabled"
+                with self.assertRaisesRegex(adapters.DraftsReported, "speculative_decoding"):
+                    self.generate()
+                for setting in ("draft-mtp, server default", None):      # recorded as used, or no statement to contradict
+                    self.config["speculative_decoding"] = setting
+                    self.assertEqual(self.generate()["completion_tokens"], 4)
+        self.handler.mode, self.config["speculative_decoding"] = "lmstudio", "disabled"
+        self.assertEqual(self.generate()["completion_tokens"], 4)      # no drafts reported
 
     def test_truncation_is_failure(self):
         self.handler.mode = "truncated"

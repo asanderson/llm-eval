@@ -19,6 +19,7 @@
       "quantization": "REPLACE_WITH_LOADED_PRECISION",
       "context_tokens": 8192,
       "timeout_s": 180,
+      "speculative_decoding": "disabled",
       "placement_notes": "REPLACE_WITH_OBSERVED_CPU_GPU_PLACEMENT",
       "hardware_profile": "msi-raider-18-hx-ai",
       "os_id": "ubuntu-26.04-native",

@@ -26,6 +26,7 @@
       "quantization": "REPLACE_WITH_ACTUAL_QUANTIZATION",
       "context_tokens": 16384,
       "timeout_s": 1800,
+      "speculative_decoding": "disabled",
       "placement_notes": "REPLACE_WITH_CPU_GPU_LAYERS_KV_CACHE_AND_MEMORY_SETTINGS"
     }
   }
