@@ -26,6 +26,27 @@
       "artifact_sha256": [],
       "candidate_comparison_sha256": null,
       "case": "legal-score",
+      "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+      "cohort_digests": [
+        "11022eec803676cc67b9a4c9cf492cb97c1508907a81fe894d5b2cd45db000bf",
+        "70f65c5cc714b23972f8e28759b5fe6df149a80793ee119daa935afa5c6d5521",
+        "ba5b3bbcf825f0d04e9957a05480730a1bc482e998cebedd94dcd571e95907a5"
+      ],
+      "config_sha256": null,
+      "job_id": "score-legal-models-1-29d5acead93f",
+      "model": "llm-eval-gemma4-31b",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "legal-models/campaign-20261216T161418Z-194b4035-score-legal-models-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {}
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "legal-score",
       "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
       "cohort_digests": [
         "098bab0f1df558e092979b7b37453329be469ed7dec537ab657b9fb9e4235df7",
