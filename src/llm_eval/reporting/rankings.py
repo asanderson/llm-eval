@@ -290,7 +290,7 @@ def render(records):
              'The best-quality count includes every eligible pair matching the leading quality scores before '
              'timing and name break ties. Exact ties on small tests give limited evidence about new inputs. '
              'Some older times are shorter because the server used speculative decoding: Qwen3.5 and Qwen 3.8 on LM Studio, '
-             'and Gemma 4 and Qwen 3.8 from the Ollama library '
+             'and Gemma 4 26B and E4B on Ollama '
              '([correction](results/README.md#correction-runs-that-used-speculative-decoding-2026-12-17)). '
              '[What to test next](EXPERIMENT_REVIEW.md) · [Selection rules](RESULTS.md#how-the-top-five-are-selected) · [Test data](TEST_DATA.md) · '
              '[Reproduce a run](REPRODUCE.md)', '',

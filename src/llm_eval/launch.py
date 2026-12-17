@@ -226,8 +226,8 @@ def launch_spec(config, state, workdir):
               '--import-mode',mode,'--state',state_file,'--load-timeout',str(config.get('load_timeout_s',900))]
         expected=state.get('plan',{}).get('recipe',{}).get('version')
         if expected:argv+=['--expected-version',expected]
-        # LM Studio turns on speculative decoding by itself for a GGUF with an MTP head ("creating MTP draft context" in its
-        # server log, seen with 0.4.30+2). Without a recorded setting it stays off, as docs/METHODOLOGY.md asks.
+        # LM Studio turns on speculative decoding by itself for some files with an MTP head ("creating MTP draft context" in its
+        # server log, seen with Qwen3.5 and 3.8). Without a recorded setting it stays off, as docs/METHODOLOGY.md asks.
         if no_speculation:argv.append('--no-speculative-draft-mtp')
         cleanup=[[py,'-m','llm_eval.lmstudio','cleanup','--lms',exe,'--state',state_file]]
     else:raise ValueError('No launch recipe for platform')
