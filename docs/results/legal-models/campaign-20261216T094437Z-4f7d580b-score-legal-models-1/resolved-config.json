@@ -1,0 +1,97 @@
+{
+  "experiment": {
+    "campaign_id": "llama.cpp-r8k",
+    "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+    "experiment_id": "legal-models",
+    "experiment_run_id": "score-legal-models-1",
+    "job_ids": [
+      "score-legal-models-1-29d5acead93f"
+    ],
+    "mode": "score",
+    "version": 2
+  },
+  "input_hashes": [
+    "062b4caaa6febc6b74ad842386d596698825c5bd0749c527dc548eabe9eff131",
+    "0894c7d2f055caa62122ab3a48395074027c93ad22148ac915b894ace0f66cbe",
+    "1a87f5eb15c9c358a61c9d720386139b4daecb76eefcb27493d4f11bbed78db3",
+    "3d3e7da425723bc99714db977ec4efd6d98dedbee69c8cd172de213d433cdcb2",
+    "54dc75f6c8c825e38c3b85bf518556defec72471bf7acd05a430ecf62c7a2106",
+    "552ccdc108583c896cf3cae70b26cb9c3fbf2a5083df02986a114838489508eb",
+    "7b41515140b2a1b9100db45ca491868500dfac8a496b939225487b8e1c883589",
+    "9a01685b30a3cee78422c0be8e61f4d7f8b5c42012f512da8b6f4fa5da47fa34",
+    "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae",
+    "c55e499cb60a00f1700b08a5aef78a26d4f61bc21a3cce16e3072afe2b697131",
+    "cadab745b8d13ee1f5b85e4b66d70eee9193cd03624d6f2a333404f3fcee2e38",
+    "cd15e866b4e9a8e4a3f1323f858c76a3a2a471e4dd2f4d5354e9bdab20ed9f5c",
+    "dd88f1693909b6bfdb59f1737f30ba9c8c1aacc60ca33871c48bb7c9fb6f8182"
+  ],
+  "jobs": [
+    {
+      "case_id": "legal-score",
+      "experiment_id": "legal-models",
+      "experiment_version": 2,
+      "hardware": {
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_config_id": "raider-windows",
+      "input_files": [
+        {
+          "sha256": "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae"
+        },
+        {
+          "sha256": "062b4caaa6febc6b74ad842386d596698825c5bd0749c527dc548eabe9eff131"
+        },
+        {
+          "sha256": "1a87f5eb15c9c358a61c9d720386139b4daecb76eefcb27493d4f11bbed78db3"
+        },
+        {
+          "sha256": "54dc75f6c8c825e38c3b85bf518556defec72471bf7acd05a430ecf62c7a2106"
+        },
+        {
+          "sha256": "0894c7d2f055caa62122ab3a48395074027c93ad22148ac915b894ace0f66cbe"
+        },
+        {
+          "sha256": "cd15e866b4e9a8e4a3f1323f858c76a3a2a471e4dd2f4d5354e9bdab20ed9f5c"
+        },
+        {
+          "sha256": "3d3e7da425723bc99714db977ec4efd6d98dedbee69c8cd172de213d433cdcb2"
+        },
+        {
+          "sha256": "c55e499cb60a00f1700b08a5aef78a26d4f61bc21a3cce16e3072afe2b697131"
+        },
+        {
+          "sha256": "552ccdc108583c896cf3cae70b26cb9c3fbf2a5083df02986a114838489508eb"
+        },
+        {
+          "sha256": "7b41515140b2a1b9100db45ca491868500dfac8a496b939225487b8e1c883589"
+        },
+        {
+          "sha256": "cadab745b8d13ee1f5b85e4b66d70eee9193cd03624d6f2a333404f3fcee2e38"
+        },
+        {
+          "sha256": "9a01685b30a3cee78422c0be8e61f4d7f8b5c42012f512da8b6f4fa5da47fa34"
+        },
+        {
+          "sha256": "dd88f1693909b6bfdb59f1737f30ba9c8c1aacc60ca33871c48bb7c9fb6f8182"
+        }
+      ],
+      "job_id": "score-legal-models-1-29d5acead93f",
+      "mode": "score",
+      "parameters": {
+        "cohorts": [
+          "04b7334800c339e5ac3fe4eb67fbaa65d891f1c58e3312c54b860603f4e34f77",
+          "5967fca7c223c10d9082e73adf3fb86c8633d6f218bdc5da0fe8ee5f08b5594e",
+          "dae1148ab88e0515297de35c1605a88aadd63478fb87fb262ecbc253b01e3794"
+        ],
+        "data_class": "public-synthetic",
+        "execution_kind": "score-only",
+        "identity": {
+          "harness": "llama.cpp",
+          "model": "llm-eval-muse-glimmer-30b"
+        },
+        "synthetic": false
+      }
+    }
+  ]
+}
