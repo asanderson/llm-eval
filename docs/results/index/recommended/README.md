@@ -4,7 +4,7 @@
 
 | Experiment | Hardware | Published jobs | Matched groups | Evidence |
 |---|---|---:|---:|---|
-| [legal-models](../experiment/legal-models.md) | [raider-windows](../hardware/raider-windows.md) | 65 | 0 | [Results and reproduction](raider-windows/legal-models.md) |
+| [legal-models](../experiment/legal-models.md) | [raider-windows](../hardware/raider-windows.md) | 109 | 0 | [Results and reproduction](raider-windows/legal-models.md) |
 | [decision-models](../experiment/decision-models.md) | [raider-windows](../hardware/raider-windows.md) | 34 | 3 | [Results and reproduction](raider-windows/decision-models.md) |
 | [visual-analysis](../experiment/visual-analysis.md) | [raider-windows](../hardware/raider-windows.md) | 58 | 0 | [Results and reproduction](raider-windows/visual-analysis.md) |
 | [summarization](../experiment/summarization.md) | [raider-windows](../hardware/raider-windows.md) | 109 | 0 | [Results and reproduction](raider-windows/summarization.md) |
