@@ -1,0 +1,65 @@
+{
+  "experiment": {
+    "campaign_id": "llama.cpp",
+    "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+    "experiment_id": "legal-models",
+    "experiment_run_id": "workflow-legal-models-1",
+    "job_ids": [
+      "workflow-legal-models-1-047c18a9ef19"
+    ],
+    "mode": "workflow",
+    "version": 2
+  },
+  "input_hashes": [
+    "0894c7d2f055caa62122ab3a48395074027c93ad22148ac915b894ace0f66cbe",
+    "1a87f5eb15c9c358a61c9d720386139b4daecb76eefcb27493d4f11bbed78db3",
+    "54dc75f6c8c825e38c3b85bf518556defec72471bf7acd05a430ecf62c7a2106",
+    "79768740863c33875defb46fe09ab056efa636d392b26a597a52e0224025fff5",
+    "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae"
+  ],
+  "jobs": [
+    {
+      "case_id": "legal-workflow",
+      "experiment_id": "legal-models",
+      "experiment_version": 2,
+      "hardware": {
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native"
+      },
+      "hardware_config_id": "raider-windows",
+      "input_files": [
+        {
+          "sha256": "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae"
+        },
+        {
+          "sha256": "79768740863c33875defb46fe09ab056efa636d392b26a597a52e0224025fff5"
+        },
+        {
+          "sha256": "1a87f5eb15c9c358a61c9d720386139b4daecb76eefcb27493d4f11bbed78db3"
+        },
+        {
+          "sha256": "54dc75f6c8c825e38c3b85bf518556defec72471bf7acd05a430ecf62c7a2106"
+        },
+        {
+          "sha256": "0894c7d2f055caa62122ab3a48395074027c93ad22148ac915b894ace0f66cbe"
+        }
+      ],
+      "job_id": "workflow-legal-models-1-047c18a9ef19",
+      "mode": "workflow",
+      "parameters": {
+        "cohorts": [
+          "53a99319645ed8210e5243a950347426f5c0255ecc55483d50b6fa8346c06b6d",
+          "964bd28aaf2b4bd63ffbe7ea38e4dd6847ee678ee4dc2f8d1988b3c35b38c521",
+          "de768ce3cd11791f1f39c9b0c0dc483898bad6ed26b2746d627ad5dda50ab7c4"
+        ],
+        "data_class": "public-synthetic",
+        "execution_kind": "model-run",
+        "identity": {
+          "harness": "llama.cpp",
+          "model": "llm-eval-inkling2-mini-26b"
+        },
+        "synthetic": false
+      }
+    }
+  ]
+}

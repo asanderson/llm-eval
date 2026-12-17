@@ -279,15 +279,15 @@ measured (9 tasks · 27 requests · 8192 context tokens · 2048 output cap) **Be
 
 [All runs and settings](results/index/recommended/raider-windows/legal-models.md)
 
-generation (lexical-eligible · 16 matters · legal-scorer-2) **Best quality · 1 of 5 eligible pairs.**
+generation (lexical-eligible · 16 matters · legal-scorer-2) **Best quality · 1 of 7 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | All checks passed | Critical errors ↓ | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
 | 1 | llm-eval-inkling2-mini-26b | KoboldCpp | 37.50% | 0.00% | 7.269 | [2026-12-07](results/legal-models/campaign-20261207T170144Z-3beb2bb4-generation-legal-models-1/README.md "Job generation-legal-models-1-282ef17525cf") |
 | 2 | llm-eval-muse-glimmer-30b:locked | Ollama | 37.50% | 12.50% | 58.59 | [2026-12-07](results/legal-models/campaign-20261207T191320Z-2d0adb91-generation-legal-models-1/README.md "Job generation-legal-models-1-282ef17525cf") |
-| 3 | llm-eval-muse-glimmer-30b | LM Studio | 25.00% | 12.50% | 61.85 | [2026-12-10](results/legal-models/campaign-20261210T025857Z-98b220c9-generation-legal-models-1/README.md "Job generation-legal-models-1-282ef17525cf") |
-| 4 | llm-eval-gemma4-31b | KoboldCpp | 25.00% | 50.00% | 156.2 | [2026-12-09](results/legal-models/campaign-20261209T201712Z-61e5ac06-generation-legal-models-1/README.md "Job generation-legal-models-1-282ef17525cf") |
-| 5 | llm-eval-gemma4-31b:locked | Ollama | 25.00% | 50.00% | 156.4 | [2026-12-08](results/legal-models/campaign-20261208T062955Z-08b0a5ef-generation-legal-models-1/README.md "Job generation-legal-models-1-282ef17525cf") |
+| 3 | llm-eval-muse-glimmer-30b | llama.cpp | 31.25% | 6.25% | 24.62 | [2026-12-16](results/legal-models/campaign-20261216T083939Z-6f2206b3-generation-legal-models-1/README.md "Job generation-legal-models-1-282ef17525cf") |
+| 4 | llm-eval-gemma4-31b | ik_llama.cpp | 31.25% | 43.75% | 165.9 | [2026-12-16](results/legal-models/campaign-20261216T111301Z-e61718dd-generation-legal-models-1/README.md "Job generation-legal-models-1-282ef17525cf") |
+| 5 | llm-eval-muse-glimmer-30b | LM Studio | 25.00% | 12.50% | 61.85 | [2026-12-10](results/legal-models/campaign-20261210T025857Z-98b220c9-generation-legal-models-1/README.md "Job generation-legal-models-1-282ef17525cf") |
 
 <a id="legal-models-raider-wsl-windows-11-wsl2-ubuntu-26.04"></a>
 

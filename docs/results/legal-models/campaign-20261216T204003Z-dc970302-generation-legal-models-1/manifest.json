@@ -1,0 +1,43 @@
+{
+  "campaign_id": "llama.cpp",
+  "canonical_bytes": 1,
+  "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+  "cohorts": 3,
+  "coverage": [
+    {
+      "attempts": 1,
+      "job_id": "generation-legal-models-1-282ef17525cf",
+      "reason": null,
+      "status": "succeeded"
+    }
+  ],
+  "created_utc": "2026-12-16T20:40:03.973978+00:00",
+  "data_class": "public-synthetic",
+  "execution_kinds": [
+    "model-run"
+  ],
+  "experiment_id": "legal-models",
+  "experiment_run_id": "generation-legal-models-1",
+  "files": {
+    "docs/results/legal-models/campaign-20261216T204003Z-dc970302-generation-legal-models-1/README.md": "03008d42c9703d3f2d6decb8b6895ae982faae1a0ed56c9cea0ff239e248b0af",
+    "docs/results/legal-models/campaign-20261216T204003Z-dc970302-generation-legal-models-1/legal-summary.json": "af175bed35fe5985084fec43ff9433f4b067a17b4a56856a8621fee064b70b70",
+    "docs/results/legal-models/campaign-20261216T204003Z-dc970302-generation-legal-models-1/raw/measurements.jsonl.gz": "526b25037a6fc605a1a8d8c1e42e26b316b466fda4fa0a8267c516248dcfec7d",
+    "docs/results/legal-models/campaign-20261216T204003Z-dc970302-generation-legal-models-1/resolved-config.json": "98f5d9b78fbb61423d0781d58afd9ca7c7c47a8a42b8acb160a667d27343ab26",
+    "docs/results/legal-models/campaign-20261216T204003Z-dc970302-generation-legal-models-1/summary.csv": "d5c915dbc9237b645615a83354f0065c4f621e19022080fa61f6b646404222df",
+    "docs/results/legal-models/campaign-20261216T204003Z-dc970302-generation-legal-models-1/summary.json": "4923fd222e33558a76a51155ea7939c1ea1f15708a0f6c0bf435bc591b629b5c"
+  },
+  "projection": {
+    "id": "legal-projection",
+    "version": 1
+  },
+  "publication_id": "campaign-20261216T204003Z-dc970302-generation-legal-models-1",
+  "raw_records": 1,
+  "removed_fields": [],
+  "report_fingerprint": "8e2e0a74ee3fa6886afcaa1f556fa7fbce645cc5fb5437da9fc9b0c2aaaf3d6f",
+  "schema_version": 2,
+  "status": "complete",
+  "suite_lock_sha256": [
+    "ad3c2e3a506a9730ff2ac55b82ac62fbb4d3e9ea37365e9aebea7a6222f6c6ae"
+  ],
+  "synthetic": false
+}
