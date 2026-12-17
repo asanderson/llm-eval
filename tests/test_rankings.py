@@ -186,7 +186,7 @@ class RankingTest(unittest.TestCase):
             self.assertIn(link, experiment_guide([]))
             self.assertIn(link, (root / 'experiments' / exp / 'README.md').read_text(encoding='utf-8'))
             self.assertIn(f'## {name}\n', page)
-        for path in re.findall(r'\]\((results/[^ )]+)', page):
+        for path in re.findall(r'\]\((results/[^ )#]+)', page):      # without the anchor of a section
             self.assertTrue((root / 'docs' / path).is_file(), path)
 
 

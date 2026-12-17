@@ -63,7 +63,7 @@ Pin source model revision, quantized artifact revision, tokenizer, chat template
 
 The catalog pins original model metadata to public Hugging Face revisions. It does **not** pretend those revisions identify a community quantization. Select and hash that artifact separately. External server identity and active placement are operator attestations; the harness cannot prove what a separately started process loaded. Save backend startup information locally to verify tensor placement and quantized CPU kernels.
 
-Record effective CPU threads, expert placement, GPU layers, KV type/location, prefill batch, context, cache settings, speculative decoding, and reasoning mode. Disable speculation for the initial controlled comparison; add a separate tuned lane afterward. Reasoning tokens can dominate apparent speed: preserve provider-native format and report visible-answer latency independently when available. gpt-oss requires Harmony. A safety classifier is not scored as a coding assistant.
+Record effective CPU threads, expert placement, GPU layers, KV type/location, prefill batch, context, cache settings, speculative decoding, and reasoning mode. Disable speculation for the initial controlled comparison; add a separate tuned lane afterward. [LM Studio](PLATFORMS.md#lm-studio) and some packages of the [Ollama](PLATFORMS.md#ollama) library turn it on by themselves. Reasoning tokens can dominate apparent speed: preserve provider-native format and report visible-answer latency independently when available. gpt-oss requires Harmony. A safety classifier is not scored as a coding assistant.
 
 ## Workload schedule
 
