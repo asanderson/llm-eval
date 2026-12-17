@@ -1208,6 +1208,9 @@ These notes describe the dated campaigns below. Later reruns, different protocol
 
 MSI Raider 18 HX AI A2XWJG, Intel Core Ultra 9 285HX, NVIDIA RTX 5090 Laptop (24,463 MiB, driver 610.74), 63.4 GiB RAM, Phison 2 TB NVMe (NTFS), Windows 11 Pro 10.0.26300, AC power, MSI Center "Best Performance", MUX in MSHybrid mode. VMware, the consumer Ollama tray app and Teams were closed before the measured runs, with one exception: the Ollama tray app was running idle, with no model loaded, during the Gemma 4 26B A4B campaign of 2026-11-11, and a Claude Code session with background agents was reading source files on the host during that campaign. The sections from 2026-12-02 on state their own conditions, and the attestations of those runs list the other programs that were running.
 
+<!-- legal-llama-windows-2026-12-bullet:start -->
+- **Legal models on llama.cpp and ik_llama.cpp, Windows, 2026-12-15 to 2026-12-17** ([tables and notes](#legal-models-on-llamacpp-and-ik_llamacpp-windows-2026-12-15-to-2026-12-17)). The first published legal runs on llama.cpp `1579b02` and ik_llama.cpp `40d4ad0`, with the five US models, files, reasoning levels, placements and two budgets of the comparison on Ollama, LM Studio and KoboldCpp: 15 of 16 pairs evaluated, 45 reports. Nemotron 3 Nano 30B and Gemma 4 31B give the same picture as on the other platforms, and gpt-oss-20b the same as on Ollama. At the `r8k` budget Inkling 2 Mini on both servers and Muse Glimmer 30B on llama.cpp reason less than on Ollama and LM Studio, because the level they are asked for reaches their chat templates: 15 of 16 Inkling 2 Mini drafts are valid instead of 10, and Muse Glimmer 30B writes a draft in less than half the time. No Muse Glimmer 30B reply on ik_llama.cpp is valid, because that server returns the reasoning as part of the answer; at the shipped budget its qualification was inconclusive, so that pair has no evaluation. On llama.cpp Gemma 4 31B stayed inside the memory limit only with context checkpoints and the prompt cache switched off. Human review of the outputs is pending.
+<!-- legal-llama-windows-2026-12-bullet:end -->
 <!-- decision-models-llama-windows-2026-12-15-bullet:start -->
 - **Decision models on llama.cpp and ik_llama.cpp, Windows, 2026-12-15** ([table and notes](#decision-models-on-llamacpp-and-ik_llamacpp-windows-2026-12-15)). The first published decision runs on llama.cpp `1579b02` and ik_llama.cpp `40d4ad0`, with the models and the two smoke prompts of the Ollama run of 2026-12-05: 16 campaigns of one job, all succeeded, every choice correct. llama.cpp serves all fourteen models and returns Ollama's probabilities, equal for ten and within 0.0014 for the other four. `clef` and `clef-flash`, which Ollama had placed mostly outside the GPU, run there with every layer on it and decide in 127 and 56 ms instead of 474 and 174. ik_llama.cpp serves only `nimble` and `nimble-v3`: its source does not handle the decision types of the other twelve.
 <!-- decision-models-llama-windows-2026-12-15-bullet:end -->
@@ -1324,6 +1327,100 @@ The laptop of `raider-windows` (MSI Raider 18 HX AI A2XWJG, Intel Core Ultra 9 2
 #### `raider-ubuntu`
 
 Synthetic fixture run only. No conclusions.
+
+<!-- legal-llama-windows-2026-12:start -->
+
+### Legal models on llama.cpp and ik_llama.cpp, Windows, 2026-12-15 to 2026-12-17
+
+From 2026-12-15 20:51 UTC to 2026-12-17 01:23 UTC version 2 of the [legal models](../../experiments/legal-models/README.md) experiment ran on `raider-windows` on native Windows builds of llama.cpp `1579b02` and ik_llama.cpp `40d4ad0` (compiled with `-DWIN32_LEAN_AND_MEAN`), with the CUDA 13.3 runtime, at code revision `7d72dc4`. These are the first published legal runs on either platform. The rest follows the [comparison of Ollama, LM Studio and KoboldCpp](#legal-models-five-us-models-on-ollama-lm-studio-and-koboldcpp-windows-2026-12-07-to-2026-12-10), called the comparison below: the public-synthetic suite `legal-original-smoke` of 16 fictional matters (no bundle holds private matter), the five US models and their files (one `artifact_sha256` per model on all five platforms), the reasoning levels, the layer placements, and the two budgets, shipped (context 4,096 tokens, output cap 1,024) and `r8k` (8,192 and 4,096). That makes 16 pairs of a server and a model at one budget. 15 were evaluated, each with a generation, a workflow and a score report, 45 in all. The repository owner authorized their publication in writing on 2026-12-16 (local time).
+
+**Server settings.** Each qualification and each evaluation had its own `llama-server`, with `-c` at the budget's context, `-ngl 999` (20 for Nemotron 3 Nano 30B and Gemma 4 31B), `-t 16`, `--parallel 1`, `--jinja` and, on llama.cpp, `-lv 4` for its load log. Before each run the server's chat template was checked against the one in the model file. Every run used `sampling: greedy`; no platform of the comparison applied a penalty either.
+
+The results index does not show the budget; this table does.
+
+| Model | Platform | Budget | Reasoning asked | Qualification, peak system memory | Reports |
+|---|---|---|---|---|---|
+| gpt-oss-20b | llama.cpp | shipped | `low` | passed, 27.2 GiB | [generation](legal-models/campaign-20261216T031134Z-f7a78418-generation-legal-models-1/README.md), [workflow](legal-models/campaign-20261216T031134Z-f7a78418-workflow-legal-models-1/README.md), [score](legal-models/campaign-20261216T031718Z-ffe00a1f-score-legal-models-1/README.md) |
+| gpt-oss-20b | ik_llama.cpp | shipped | `low` | passed, 17.0 GiB | [generation](legal-models/campaign-20261216T031738Z-841c5f6a-generation-legal-models-1/README.md), [workflow](legal-models/campaign-20261216T031738Z-841c5f6a-workflow-legal-models-1/README.md), [score](legal-models/campaign-20261216T032254Z-e26bb0d0-score-legal-models-1/README.md) |
+| gpt-oss-20b | llama.cpp | r8k | `low` | passed, 27.4 GiB | [generation](legal-models/campaign-20261216T032316Z-3afc5061-generation-legal-models-1/README.md), [workflow](legal-models/campaign-20261216T032316Z-3afc5061-workflow-legal-models-1/README.md), [score](legal-models/campaign-20261216T033055Z-42deb09a-score-legal-models-1/README.md) |
+| gpt-oss-20b | ik_llama.cpp | r8k | `low` | passed, 17.0 GiB | [generation](legal-models/campaign-20261216T033115Z-34a07d56-generation-legal-models-1/README.md), [workflow](legal-models/campaign-20261216T033115Z-34a07d56-workflow-legal-models-1/README.md), [score](legal-models/campaign-20261216T033645Z-8dc3675c-score-legal-models-1/README.md) |
+| Inkling 2 Mini | llama.cpp | shipped | `off` | passed, 39.9 GiB | [generation](legal-models/campaign-20261216T033713Z-62f578a2-generation-legal-models-1/README.md), [workflow](legal-models/campaign-20261216T033713Z-62f578a2-workflow-legal-models-1/README.md), [score](legal-models/campaign-20261216T035926Z-c2121ae1-score-legal-models-1/README.md) |
+| Inkling 2 Mini | ik_llama.cpp | shipped | `off` | passed, 23.3 GiB | [generation](legal-models/campaign-20261216T035949Z-42103798-generation-legal-models-1/README.md), [workflow](legal-models/campaign-20261216T035949Z-42103798-workflow-legal-models-1/README.md), [score](legal-models/campaign-20261216T042338Z-c0a16b17-score-legal-models-1/README.md) |
+| Inkling 2 Mini | llama.cpp | r8k | `off` | passed, 38.8 GiB | [generation](legal-models/campaign-20261216T042403Z-2aeed384-generation-legal-models-1/README.md), [workflow](legal-models/campaign-20261216T042403Z-2aeed384-workflow-legal-models-1/README.md), [score](legal-models/campaign-20261216T051646Z-0f3d524a-score-legal-models-1/README.md) |
+| Inkling 2 Mini | ik_llama.cpp | r8k | `off` | passed, 23.8 GiB | [generation](legal-models/campaign-20261216T051708Z-23727398-generation-legal-models-1/README.md), [workflow](legal-models/campaign-20261216T051708Z-23727398-workflow-legal-models-1/README.md), [score](legal-models/campaign-20261216T061616Z-42e986d8-score-legal-models-1/README.md) |
+| Muse Glimmer 30B | llama.cpp | shipped | `off` | passed, 34.4 GiB | [generation](legal-models/campaign-20261216T074107Z-c1b5fb93-generation-legal-models-1/README.md), [workflow](legal-models/campaign-20261216T074107Z-c1b5fb93-workflow-legal-models-1/README.md), [score](legal-models/campaign-20261216T083915Z-5704d238-score-legal-models-1/README.md) |
+| Muse Glimmer 30B | ik_llama.cpp | shipped | `off` | inconclusive, 18.6 GiB | not evaluated |
+| Muse Glimmer 30B | llama.cpp | r8k | `off` | passed, 34.7 GiB | [generation](legal-models/campaign-20261216T083939Z-6f2206b3-generation-legal-models-1/README.md), [workflow](legal-models/campaign-20261216T083939Z-6f2206b3-workflow-legal-models-1/README.md), [score](legal-models/campaign-20261216T094437Z-4f7d580b-score-legal-models-1/README.md) |
+| Muse Glimmer 30B | ik_llama.cpp | r8k | `off` | passed, 22.7 GiB | [generation](legal-models/campaign-20261216T171026Z-9fa7d5b0-generation-legal-models-1/README.md), [workflow](legal-models/campaign-20261216T171026Z-9fa7d5b0-workflow-legal-models-1/README.md), [score](legal-models/campaign-20261216T191428Z-ccf93406-score-legal-models-1/README.md) |
+| Nemotron 3 Nano 30B | llama.cpp | shipped | `off` | passed, 49.7 GiB | [generation](legal-models/campaign-20261216T061645Z-a4482288-generation-legal-models-1/README.md), [workflow](legal-models/campaign-20261216T061645Z-a4482288-workflow-legal-models-1/README.md), [score](legal-models/campaign-20261216T065727Z-d9ba7747-score-legal-models-1/README.md) |
+| Nemotron 3 Nano 30B | ik_llama.cpp | shipped | `off` | passed, 37.3 GiB | [generation](legal-models/campaign-20261216T065750Z-4b496ef4-generation-legal-models-1/README.md), [workflow](legal-models/campaign-20261216T065750Z-4b496ef4-workflow-legal-models-1/README.md), [score](legal-models/campaign-20261216T074041Z-8fb3e55a-score-legal-models-1/README.md) |
+| Gemma 4 31B | llama.cpp | shipped | `off` | failed, 57.0 GiB; passed, 49.2 GiB with two more flags | [generation](legal-models/campaign-20261216T204003Z-dc970302-generation-legal-models-1/README.md), [workflow](legal-models/campaign-20261216T204003Z-dc970302-workflow-legal-models-1/README.md), [score](legal-models/campaign-20261217T012343Z-a0473119-score-legal-models-1/README.md) |
+| Gemma 4 31B | ik_llama.cpp | shipped | `off` | passed, 49.7 GiB | [generation](legal-models/campaign-20261216T111301Z-e61718dd-generation-legal-models-1/README.md), [workflow](legal-models/campaign-20261216T111301Z-e61718dd-workflow-legal-models-1/README.md), [score](legal-models/campaign-20261216T161418Z-194b4035-score-legal-models-1/README.md) |
+
+**Qualification.** As in the comparison, an unpublished `model-offloading` run over the `legal-shaped` workload had to pass before an evaluation. It fails when the system uses more than 51.4 GiB, which keeps the declared reserve of 12 GiB free on this 63.4 GiB host.
+
+- **Gemma 4 31B on llama.cpp** failed at first, with `memory_reserve_exceeded` at 57.0 GiB. By default both servers keep up to 8,192 MiB of earlier prompts in system memory, and up to 32 context checkpoints (`common/common.h`). Their logs show that llama.cpp made checkpoints for each of the other four models, ik_llama.cpp only for Inkling 2 Mini and Nemotron 3 Nano 30B. The repository owner chose a rerun with both switched off, `--ctx-checkpoints 0 --cache-ram 0`. It passed at 49.2 GiB, and the evaluation ran with the same two flags. The published bundles do not record them; no other pair had them. They have a cost: the server processed 164 of the evaluation's 168 prompts in full, and from the first qualification to the rerun the median time to the first output rose from 6.3 to 8.0 s on the first request of a task and from 1.2 to 5.8 s on its repeat. In the arm below the drafts' median is 8.0 s, against 3.7 to 4.2 s on the other three platforms. Part of that gap does not come from the flags, since llama.cpp was already slower in the first qualification (6.3 s against 3.7 to 4.3 s); its cause is not established. For the other models llama.cpp peaked 10 to 17 GiB above ik_llama.cpp; the reason is not established.
+- **Muse Glimmer 30B on ik_llama.cpp at the shipped budget** was inconclusive, with `all_responses_truncated`: all 16 replies reached the 1,024-token cap, as they had on Ollama and LM Studio. It has no evaluation.
+- The first qualification of Gemma 4 31B on ik_llama.cpp was cut off when the operator's session ended; the table gives the repeat.
+
+**The `lexical-eligible` arm beside the comparison.** Each cell counts, out of 16, the valid replies · the matters that pass every check · the replies cut at the output cap, as defined in the comparison. The first table adds the median wall time of the valid replies (n/a without any). A dash means not evaluated. The other arms are in the reports.
+
+Generation:
+
+| Model | Budget | llama.cpp | ik_llama.cpp | Ollama | LM Studio | KoboldCpp |
+|---|---|---:|---:|---:|---:|---:|
+| gpt-oss-20b | shipped | 13 · 4 · 2 · 2.00 s | 15 · 5 · 1 · 2.03 s | 15 · 3 · 0 · 2.17 s | 3 · 2 · 13 · 4.72 s | 3 · 0 · 6 · 2.49 s |
+| gpt-oss-20b | r8k | 13 · 4 · 2 · 2.00 s | 15 · 5 · 1 · 1.91 s | 14 · 4 · 1 · 2.07 s | 15 · 5 · 0 · 7.60 s | 3 · 0 · 4 · 2.44 s |
+| Inkling 2 Mini | shipped | 3 · 3 · 13 · 10.7 s | 3 · 3 · 13 · 9.93 s | 0 · 0 · 16 · n/a | – | 16 · 6 · 0 · 7.21 s |
+| Inkling 2 Mini | r8k | 15 · 6 · 1 · 16.6 s | 15 · 5 · 0 · 18.4 s | 10 · 5 · 6 · 25.1 s | 10 · 5 · 6 · 22.7 s | 16 · 6 · 0 · 7.27 s |
+| Muse Glimmer 30B | shipped | 9 · 4 · 7 · 23.7 s | – | – | – | 16 · 0 · 0 · 14.4 s |
+| Muse Glimmer 30B | r8k | 16 · 5 · 0 · 24.6 s | 0 · 0 · 1 · n/a | 16 · 6 · 0 · 58.6 s | 16 · 4 · 0 · 61.8 s | 16 · 0 · 0 · 14.4 s |
+| Nemotron 3 Nano 30B | shipped | 16 · 0 · 0 · 15.3 s | 16 · 0 · 0 · 17.3 s | 15 · 0 · 0 · 14.0 s | 16 · 0 · 0 · 18.1 s | 16 · 0 · 0 · 15.0 s |
+| Gemma 4 31B | shipped | 15 · 4 · 0 · 169 s | 16 · 5 · 0 · 166 s | 16 · 4 · 0 · 156 s | – | 16 · 4 · 0 · 156 s |
+
+Workflow:
+
+| Model | Budget | llama.cpp | ik_llama.cpp | Ollama | LM Studio | KoboldCpp |
+|---|---|---:|---:|---:|---:|---:|
+| gpt-oss-20b | shipped | 16 · 3 · 3 | 14 · 1 · 1 | 15 · 0 · 2 | 1 · 0 · 14 | 13 · 0 · 2 |
+| gpt-oss-20b | r8k | 16 · 3 · 1 | 15 · 1 · 0 | 16 · 3 · 0 | 13 · 2 · 4 | 13 · 0 · 2 |
+| Inkling 2 Mini | shipped | 1 · 1 · 15 | 1 · 1 · 15 | 0 · 0 · 16 | – | 15 · 4 · 1 |
+| Inkling 2 Mini | r8k | 16 · 2 · 0 | 15 · 1 · 1 | 1 · 0 · 15 | 3 · 2 · 13 | 16 · 4 · 0 |
+| Muse Glimmer 30B | shipped | 9 · 4 · 7 | – | – | – | 16 · 3 · 0 |
+| Muse Glimmer 30B | r8k | 16 · 4 · 0 | 0 · 0 · 0 | 14 · 1 · 2 | 16 · 1 · 0 | 16 · 3 · 0 |
+| Nemotron 3 Nano 30B | shipped | 15 · 0 · 0 | 15 · 0 · 0 | 16 · 0 · 0 | 15 · 0 · 0 | 15 · 0 · 0 |
+| Gemma 4 31B | shipped | 14 · 4 · 0 | 14 · 4 · 0 | 14 · 4 · 0 | – | 15 · 4 · 0 |
+
+Generation replies with separate reasoning text · its median length in characters. Nemotron 3 Nano 30B and Gemma 4 31B returned none on any platform, and KoboldCpp's 50 characters are a notice of its own.
+
+| Model | Budget | llama.cpp | ik_llama.cpp | Ollama | LM Studio | KoboldCpp |
+|---|---|---:|---:|---:|---:|---:|
+| gpt-oss-20b | shipped | 16 · 343 | 16 · 445 | 16 · 418 | 16 · 4,072 | 0 |
+| gpt-oss-20b | r8k | 16 · 343 | 16 · 445 | 16 · 385 | 16 · 4,227 | 0 |
+| Inkling 2 Mini | shipped | 16 · 3,779 | 16 · 3,942 | 16 · 3,679 | – | 16 · 50 |
+| Inkling 2 Mini | r8k | 16 · 3,989 | 16 · 3,328 | 16 · 8,617 | 16 · 10,017 | 16 · 50 |
+| Muse Glimmer 30B | shipped | 16 · 2,645 | – | – | – | 0 |
+| Muse Glimmer 30B | r8k | 16 · 2,645 | 0 | 16 · 8,212 | 16 · 8,102 | 0 |
+
+**Where the platforms agree.** Few matters pass every check: at most 6 of 16 in this arm and none in the `no-context` arm, as in the comparison. Differences of one or two matters rank nothing, and their causes are not established.
+
+- **The two servers agree with each other** in this arm, except on Muse Glimmer 30B: their counts of valid replies and of matters that pass every check differ by at most 2. In the `no-context` arm the valid replies of gpt-oss-20b differ by 3 to 5, with more on llama.cpp.
+- **Nemotron 3 Nano 30B and Gemma 4 31B** do as on every other platform that ran them. The first has 15 or 16 valid replies and passes every check on no matter, in any arm; the second has 14 to 16 valid replies and passes every check on 4 or 5 matters.
+- **gpt-oss-20b** does as on Ollama in generation: at both budgets 13 to 15 valid drafts, 3 to 5 that pass every check and at most 2 cut. These three servers act on its level `low`. LM Studio ignores it and reasons about ten times as long, which costs 13 of 16 drafts at the shipped cap; KoboldCpp's adapter fills the analysis channel itself, and 3 drafts are valid.
+
+**Where they do not agree.**
+
+- **Shorter reasoning.** At `r8k` Inkling 2 Mini on both servers and Muse Glimmer 30B on llama.cpp reason less than on Ollama and LM Studio, although `off` was asked everywhere. At the shipped budget the cap cuts 13 to 16 of Inkling 2 Mini's 16 drafts on these two servers and on Ollama, which hides the difference. The chat templates of these models cannot switch reasoning off; they only tell the model a level. Here the level arrives: Inkling 2 Mini's prompt says 0 instead of the template's default 0.9, which makes it two tokens shorter than on Ollama and LM Studio (the other models' prompts have equal token counts), and llama.cpp passes the level to Muse Glimmer 30B's template too. In an unmeasured probe with one short prompt before the runs, `off` shortened Inkling 2 Mini's reasoning from 2,057 to 837 characters on llama.cpp and from 1,834 to 1,065 on ik_llama.cpp, and Muse Glimmer 30B's on llama.cpp from 4,176, where the probe's cap cut it, to 574. In the same probe on Ollama and LM Studio on 2026-12-07 `off` had changed nothing for Inkling 2 Mini, and Muse Glimmer 30B had run into the cap with and without it.
+- **What that changes.** At `r8k` 15 of 16 Inkling 2 Mini generation drafts are valid on both servers, against 10 on Ollama and on LM Studio, because at most one is cut instead of 6. The number that pass every check hardly moves: 6 and 5, against 5 and 5. In workflow the effect on validity is larger: 16 and 15 valid replies, against 1 on Ollama and 3 on LM Studio. The shipped cap still cuts 13 of 16 on both. Muse Glimmer 30B on llama.cpp matches Ollama and LM Studio at `r8k`, with 16 valid drafts of which 5 pass every check (6 and 4 there), after a median of 24.6 s instead of 58.6 and 61.8. At the shipped budget, at which those two have no evaluation, 9 of its drafts are valid and 7 are cut.
+- **Muse Glimmer 30B on ik_llama.cpp has no valid reply in any arm, and that shows the server, not the model.** `40d4ad0` has no parser for this model's output, so the raw reply comes back as the answer, reasoning included, as in the [hardware-fit](#hardware-fit-of-five-models-on-five-platforms-windows-2026-12-11) and [content](#categorization-summarization-and-visual-analysis-on-llamacpp-and-ik_llamacpp-windows-2026-12-15) runs. The reasoning count of 0 has the same cause. The level has no effect there either: the template reads it from a variable named `reasoning_strength`, which llama.cpp sets from the request (`common/jinja/caps.cpp`) and ik_llama.cpp does not, so the template's default, `high`, always applies. In the probe each of the four levels gave 4,134 characters, cut at the cap. The request without a level gave 3,998, also cut; the records do not show why it differs.
+
+**Paging, host and review.**
+
+- Of the 47 finished campaigns only one saw a page-out (`Pages Output/sec`), the evaluation of Nemotron 3 Nano 30B on llama.cpp: 10,234 pages/s in one of its 1,211 two-second samples, with never less than 8,224 MB available. The comparison repeated the qualifications that paged, and published the one evaluation that did with a note on its timings; this evaluation is treated the same way. The sample fell 29 seconds before the end of the generation job, in its `reference` arm, for which the reports give no times, so no time above includes it. The same evaluation used up to 55.4 GiB of system memory. That is more than the 51.4 GiB allowed in a qualification, where this pair had peaked at 49.7; evaluations are not checked against that limit.
+- Windows 11 Pro build 26300.10253, NVIDIA driver 610.74, AC power. The attestations of the 17 finished qualifications in the table (Gemma 4 31B on llama.cpp has two), which are not published, list the same programs: the consumer Ollama tray app (idle, no model loaded), VMware's tray and authorization service (no virtual machine running), the Brave browser, the ProtonVPN client, and the ChatGPT and Claude desktop apps. The comparison ran six to nine days earlier on an older Windows build, so the wall times compare sessions as well as servers. WSL2 and native Ubuntu were not run.
+- Human review of the outputs is pending, as for the earlier legal bundles.
+
+<!-- legal-llama-windows-2026-12:end -->
 
 <!-- decision-models-llama-windows-2026-12-15:start -->
 
