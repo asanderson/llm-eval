@@ -4,6 +4,33 @@
     {
       "artifact_sha256": [],
       "candidate_comparison_sha256": null,
+      "case": "ik_llama.cpp-gemma4-31b-swa-compress",
+      "code_revision": "d1fb06ce39eb9cd82b22f2b906df0bd0b0680c30",
+      "cohort_digests": [],
+      "config_sha256": "0765e5bfb7f8b354f3c42feae9a3586aba56b6673b8701762b706178a8dee7ef",
+      "job_id": "visualanalysis-visual-analysis-1-724a66bd867d",
+      "model": "gemma4-31b-swa-compress",
+      "observed_output_tokens": [
+        17,
+        34
+      ],
+      "observed_prompt_tokens": [
+        348,
+        923
+      ],
+      "report": "visual-analysis/campaign-20261217T025214Z-1ab46f64-visualanalysis-visual-analysis-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
       "case": "ik_llama.cpp-granite3.2-vision-2b",
       "code_revision": "cdd61c91dfe7829712558c2c9a192a188a224a91",
       "cohort_digests": [],

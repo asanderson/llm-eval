@@ -133,6 +133,8 @@
     "llm-eval-nemotron-nano-30b": "nemotron-nano-30b",
     "llm-eval-gemma4-31b:locked": "gemma4-31b",
     "llm-eval-gemma4-31b": "gemma4-31b",
+    "gemma4-31b-swa-compress": "gemma4-31b",
+    "gemma4-31b-swa-compress-json": "gemma4-31b-json",
     "llm-eval-nimble:locked": "nimble",
     "llm-eval-tev1:locked": "tev1",
     "tev1:0.8b": "tev1",
