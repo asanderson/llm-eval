@@ -148,6 +148,36 @@ class RankingTest(unittest.TestCase):
         fit['observation']['fit']['verdict'] = 'in_vram'
         self.assertEqual(ordered([fit]), [('m', .8)])
 
+    def test_code_beyond_vram_takes_its_hidden_tests_from_the_later_grade_job(self):
+        def ranked(records):
+            return ordered(records) if list(rankings.cohorts(records)) else []
+        row = dict(job_id='run', attempt_id='a1', graded_tasks=0, distinct_tasks=5, tier='xlarge',
+                   placement_verdict='offloaded_resident', pass_at_1=None, static_pass_rate=1)
+        run = job(experiment='code-generation', mode='generate', ranked=False, task_scores=[row])
+        self.assertEqual(ranked([run]), [])      # a run without hidden tests is not ranked
+        tested = dict(kind='grade', graded_job_id='run', graded_attempt_id='a1', graded_tasks=5, distinct_tasks=5,
+                      tier='xlarge', placement_verdict='offloaded_resident', pass_at_1=.8, static_pass_rate=1)
+        grade = job(experiment='code-generation', mode='grade', ranked=False, job_id='grade', report='exp/grade/README.md',
+                    task_scores=[tested])
+        self.assertEqual(ranked([grade]), [])      # a grade job is no measurement of its own
+        self.assertEqual(ranked([run, grade]), [('m', .8)])      # ranked once, as the run, with the grade job's result
+        self.assertEqual(ranked([grade, run]), [('m', .8)])
+        newer = {**grade, 'created': '2026-01-02', 'task_scores': [{**tested, 'pass_at_1': .4}]}
+        self.assertEqual(ranked([run, newer, grade]), [('m', .4)])      # the newest grade job of the attempt
+        for change in ({'graded_attempt_id': 'a0'}, {'graded_job_id': 'other'}, {'graded_tasks': 4}, {'distinct_tasks': 4}):
+            with self.subTest(change=change):
+                self.assertEqual(ranked([run, {**grade, 'task_scores': [{**tested, **change}]}]), [])
+        for change in ({'model': 'other'}, {'harness': 'koboldcpp'}, {'status': 'failed'}, {'synthetic': True}):
+            with self.subTest(change=change):
+                self.assertEqual(ranked([run, {**grade, **change}]), [])
+        own = {**run, 'task_scores': [{**row, 'graded_tasks': 4, 'pass_at_1': .5}]}
+        self.assertEqual(ranked([own, grade]), [])      # a run that tested part of its programs is judged by its own row
+        elsewhere = {**grade, 'hardware': 'another-host'}      # the page ranks by hardware: the grade job may lie under another
+        page = rankings.render([run, elsewhere])
+        self.assertIn('| 1 | m |', page)
+        self.assertEqual(page.count('No complete, eligible measurement yet.'), 1)      # the grade job alone ranks nothing there
+        self.assertNotIn('| 1 | m |', rankings.render([run]))
+
     def test_experiment_links_survive_reindexing(self):
         root = Path(__file__).resolve().parents[1]
         page = (root / rankings.PAGE).read_text(encoding='utf-8')

@@ -77,7 +77,21 @@ def legal_result(job):
                   checks.get('value'), errors.get('value'), metrics.get('elapsed_s.median', {}).get('value'))
 
 
-def measure(job):
+def late_grades(jobs):
+    """Code generation tests a run beyond VRAM in a later grade job. Its row, by the model, the server and the attempt it
+    graded; the newest grade job of an attempt counts."""
+    grades = {}
+    for job in sorted(jobs, key=lambda r: (r['created'], r['report'], r['job_id'])):
+        if (job['experiment'] != 'code-generation' or job['mode'] != 'grade' or job['status'] != 'succeeded' or job['synthetic']
+                or len(job['task_scores']) != 1):
+            continue
+        row = job['task_scores'][0]
+        if row.get('graded_job_id') and row.get('graded_attempt_id'):
+            grades[job['model'], job['harness'], row['graded_job_id'], row['graded_attempt_id']] = row
+    return grades
+
+
+def measure(job, grades=None):
     exp, mode, obs = job['experiment'], job['mode'], job['observation']
     if (job['status'] != 'succeeded' or job['synthetic'] or job['class'] not in (None, 'measured')
             or any(not job[k] or job[k] == 'unknown' for k in ('model', 'harness', 'hardware', 'os'))):
@@ -132,11 +146,14 @@ def measure(job):
             quality, timing = words.get('rate'), row['timing'].get('rtf')
             scope = f"{tasks} clips · {words['reference']} reference words"
         elif exp == 'code-generation' and mode == 'generate':
-            if (row.get('graded_tasks') != tasks or row.get('distinct_tasks') != tasks or not row.get('tier')
-                    or row.get('placement_verdict') in (None, 'not_in_vram', 'load_failed')):
+            tested = row      # the run tested its own programs, or a later grade job tested the programs of this attempt
+            if not row.get('graded_tasks'):
+                tested = (grades or {}).get((job['model'], job['harness'], row.get('job_id'), row.get('attempt_id')), row)
+            if (tested.get('graded_tasks') != tasks or tested.get('distinct_tasks') != tasks or row.get('distinct_tasks') != tasks
+                    or not row.get('tier') or row.get('placement_verdict') in (None, 'not_in_vram', 'load_failed')):
                 return None
             workload = f"{row['tier']} · {row['placement_verdict']}"
-            quality, secondary = row.get('pass_at_1'), row.get('static_pass_rate')
+            quality, secondary = tested.get('pass_at_1'), row.get('static_pass_rate')
         else:
             return None
     if job['context'] is not None:
@@ -146,11 +163,14 @@ def measure(job):
     return Result(job, workload, digest(key), scope, quality, secondary, timing)
 
 
-def cohorts(jobs, *, all_versions=False):
-    """Select one comparable version per workload and the newest eligible evidence per pair."""
+def cohorts(jobs, *, all_versions=False, grades=None):
+    """Select one comparable version per workload and the newest eligible evidence per pair. `grades` are the late grade
+    jobs to draw on, by default those among `jobs`: a grade job may be published under another hardware configuration
+    than the run it tested."""
     groups = defaultdict(lambda: defaultdict(dict))
+    grades = late_grades(jobs) if grades is None else grades
     for job in sorted(jobs, key=lambda r: (r['created'], r['report'], r['job_id'])):
-        result = measure(job)
+        result = measure(job, grades)
         if result is None:
             continue
         exp = job['experiment']
@@ -284,12 +304,13 @@ def render(records):
         if not profiles:
             sections += ['', 'No published jobs yet.']
         links = []
+        grades = late_grades([r for r in records if r['experiment'] == exp])
         for (hardware, system), jobs in sorted(profiles.items()):
             anchor = f'{exp}-{slug(hardware)}-{slug(system)}'
             links.append(f'[{_cell(hardware)}](#{anchor})')
             sections += ['', f'<a id="{anchor}"></a>', '', f'### {_cell(hardware)} · {_cell(system)}', '',
                          f'[All runs and settings](results/index/recommended/{slug(hardware)}/{exp}.md)', '']
-            workloads = list(cohorts(jobs, all_versions=exp in AGGREGATES))
+            workloads = list(cohorts(jobs, all_versions=exp in AGGREGATES, grades=grades))
             if not workloads:
                 sections.append('Synthetic fixtures only. No measured recommendation.' if all(r['synthetic'] for r in jobs)
                                 else 'No complete, eligible measurement yet.')

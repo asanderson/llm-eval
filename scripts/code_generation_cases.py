@@ -4,10 +4,18 @@
 Without --out this rewrites the checked-in examples: the primary model of every tier on every harness, with unresolved
 provenance, and one campaign per OS and placement group. With --check it only reports whether those files are current.
 With --out it writes an operator-owned copy for one OS: every model of the matrix on every harness, absolute paths,
-and the provenance values of a pins file, ready to plan and run."""
+and the provenance values of a pins file, ready to plan and run; an inventory that is already there is kept, with what
+the operator wrote into it. Two more commands add to such a copy. With --out and --cases it writes a campaign over part
+of the copy, one campaign for each matching case (--each), or short probes of the matching cases (--probe). With --out
+and --grade-from it writes the grade cases and the grade campaign of finished campaigns whose jobs ran without grading.
+
+A tier whose matrix entry sets late_grading gets cases without a grade block: beyond VRAM the memory of the host is what
+a job measures, so no container daemon runs beside it, and a later grade job tests the replies it saved."""
 import argparse
+import fnmatch
 import json
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,6 +23,8 @@ EXPERIMENT = ROOT / 'experiments/code-generation'
 EXAMPLES = ROOT / 'configs/examples/code-generation'
 IN_VRAM = ('small', 'medium', 'large')
 GROUPS = {'in-vram': IN_VRAM, 'xlarge': ('xlarge',), '2xlarge': ('2xlarge',)}
+PROBE_TOKENS = 16      # a probe shows where a server puts the model, so it asks for a few tokens only
+PROBE_TIMEOUT_S = 1800      # and gives a request half an hour at most, where a 2xlarge case allows twelve hours
 SYSTEMS = {'raider-windows': {'os_id': 'windows-11-native'},
            'raider-wsl': {'os_id': 'windows-11-wsl2-ubuntu-26.04', 'lock_root': 'REPLACE_WITH_SHARED_WINDOWS_LOCK_ROOT'},
            'raider-ubuntu': {'os_id': 'ubuntu-26.04-native'}}
@@ -51,16 +61,18 @@ def case(matrix, harness, model, case_id, suite, models_dir, locks_dir, pins):
                  'launch': {'model_file': pinned.get('model_file', 'REPLACE_WITH_WEIGHT_FILE_NAME.gguf'), 'threads': threads, field: value}}
     if 'load_timeout_s' in settings:      # a file of tens of GiB can take longer to import and load than the launcher's 900 s
         placement['load_timeout_s'] = settings['load_timeout_s']
-    return {'id': case_id, 'parameters': {
+    parameters = {
         'suite': suite, 'repeats': settings['repeats'], 'warmups': settings['warmups'], 'seed': 7, 'temperature': 0,
         'max_output_tokens': settings['max_output_tokens'], 'save_outputs': True, 'synthetic': False,
-        'identity': {'harness': harness['platform'], 'model': label(model)}, 'config': config,
-        'placement': placement, 'grade': matrix['grade']}}
+        'identity': {'harness': harness['platform'], 'model': label(model)}, 'config': config, 'placement': placement}
+    if not settings.get('late_grading'):      # a job with a grade block needs the container daemon from its start to its end
+        parameters['grade'] = matrix['grade']
+    return {'id': case_id, 'parameters': parameters}
 
 
-def campaign(hardware, group, cases):
+def campaign(hardware, group, cases, mode='generate'):
     return {'schema_version': 2, 'id': f'code-generation-{hardware}-{group}', 'inventory': 'inventory.json',
-            'phases': [{'id': 'code', 'experiments': [{'id': 'code-generation', 'version': 1, 'mode': 'generate', 'cases': cases,
+            'phases': [{'id': 'code', 'experiments': [{'id': 'code-generation', 'version': 1, 'mode': mode, 'cases': cases,
                                                        'hardware_configs': [hardware]}]}],
             'execution': {'max_parallel_jobs': 1, 'measurement_isolation': 'physical-host'},
             'reporting': {'on_experiment_end': True, 'include_outputs': False, 'publish': {'mode': 'none'}}}
@@ -113,6 +125,132 @@ def local(matrix, out, hardware, pins):
     return files
 
 
+def _object(path):
+    """The JSON object in a file, or None when the file is missing or holds anything else."""
+    try:
+        data = json.loads(Path(path).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _saved_reply(path):
+    """Whether a requests.jsonl holds at least one reply that a grade job can test."""
+    try:
+        rows = [json.loads(line) for line in Path(path).read_text(encoding='utf-8').split('\n') if line.strip()]
+    except (OSError, ValueError):
+        return False
+    return any(isinstance(row, dict) and isinstance(row.get('output'), str) for row in rows)
+
+
+def _name(value, what):
+    if not isinstance(value, str) or not re.fullmatch('[a-z0-9][a-z0-9._-]{0,99}', value):
+        raise ValueError(f'{value} is no {what}: lower case letters, digits, dots, hyphens and underscores, at most 100 characters')
+    return value
+
+
+def late_grading(matrix, out, directories, name=None):
+    """The late grading of finished campaigns as ({path: data}, skipped): one grade case for the latest attempt of each
+    generate job that ran without a grade block and saved a reply, and one campaign that runs these cases. `skipped`
+    names every other job of the campaigns with the reason, so that none is left out without a word. A grade job checks
+    for itself that the attempt belongs to its identity and to this suite; here only the selection is made."""
+    files, names, skipped, hardware, tokens = {}, [], [], set(), []
+    for directory in directories:
+        state = _object(directory / 'campaign.json')
+        if state is None or not isinstance(state.get('jobs'), dict):
+            raise ValueError(f'{directory} holds no campaign.json with jobs: name a directory that `llm-eval run` printed')
+        token = directory.name.rsplit('-', 1)[-1].lower()
+        if not re.fullmatch('[a-z0-9]{1,32}', token) or token in tokens:
+            raise ValueError(f'{directory.name}: the name of a campaign directory ends in its own identifier, as in campaign-TIME-IDENTIFIER')
+        tokens.append(token)
+        for job_id, record in sorted(state['jobs'].items()):
+            attempts = record.get('attempts') if isinstance(record, dict) else None
+            if not attempts or not isinstance(attempts[-1], dict) or not isinstance(attempts[-1].get('output'), str):
+                skipped.append((directory.name, job_id, 'it has no attempt'))
+                continue
+            attempt = directory.joinpath(*re.split(r'[\\/]+', attempts[-1]['output']))
+            job = _object(attempt / 'job.json') or {}
+            parameters = job.get('parameters') if isinstance(job.get('parameters'), dict) else {}
+            if job.get('experiment_id') != 'code-generation' or job.get('mode') != 'generate':
+                skipped.append((directory.name, job_id, 'it is not a generate job of this experiment'))
+            elif str(job.get('case_id')).startswith('probe-'):
+                skipped.append((directory.name, job_id, 'it is a probe'))
+            elif 'grade' in parameters:
+                skipped.append((directory.name, job_id, 'its own job graded it'))
+            elif not _saved_reply(attempt / 'requests.jsonl'):
+                skipped.append((directory.name, job_id, 'its latest attempt saved no reply to test'))
+            else:
+                case_id = _name(f'grade-{token}-{job.get("case_id")}', 'case identifier')
+                identity = (_object(attempt / 'metadata.json') or {}).get('identity', parameters.get('identity'))
+                hardware.add(job.get('hardware_config_id'))
+                names.append(case_id + '.json')
+                files[out / names[-1]] = {'id': case_id, 'parameters': {
+                    'suite': (EXPERIMENT / matrix['suite']).as_posix(), 'output_manifest': (attempt / 'requests.jsonl').as_posix(),
+                    'grade': matrix['grade'], 'synthetic': False, 'identity': identity}}
+    if names:
+        if len(hardware) != 1 or not isinstance(next(iter(hardware)), str):
+            raise ValueError('The jobs to grade must name one hardware configuration: ' + ', '.join(sorted(map(str, hardware))))
+        if name is None and len(tokens) > 1:
+            raise ValueError('Several campaign directories need a name for their grade campaign: add --campaign NAME')
+        group = 'grade-' + (name or tokens[0])
+        files[out / f'campaign-{group}.json'] = campaign(hardware.pop(), group, names, mode='grade')
+        _name(files[out / f'campaign-{group}.json']['id'], 'campaign identifier')
+    return files, skipped
+
+
+def subset(out, patterns, name, each, probe):
+    """Campaigns over part of an operator-owned copy as {path: data}. The cases are those of its three group campaigns
+    whose names match one of the patterns, in the order of these campaigns. With `each`, every case gets a campaign of
+    its own, named like the case; otherwise one campaign `name` holds them all. With `probe`, the campaigns run short
+    copies of the cases instead: one pass, no warmup, a cap of PROBE_TOKENS output tokens, a request limit of at most
+    PROBE_TIMEOUT_S seconds and no grading. A probe is another configuration than the case it copies, and its case
+    carries the prefix `probe-`."""
+    listed, hardware = [], set()
+    for group in GROUPS:
+        data = _object(out / f'campaign-{group}.json')
+        try:
+            experiment = data['phases'][0]['experiments'][0]
+            listed += [case for case in experiment['cases'] if isinstance(case, str) and case.endswith('.json')]
+            hardware.update(experiment['hardware_configs'])
+        except (TypeError, KeyError, IndexError):
+            raise ValueError(f'{out} holds no campaign-{group}.json of an operator-owned copy: generate the copy first') from None
+    chosen = [case for case in listed if any(fnmatch.fnmatchcase(case[:-5], pattern) for pattern in patterns)]
+    if not chosen:
+        raise ValueError('No case of the copy matches ' + ' or '.join(patterns) + ': a case is named HARNESS-TIER-MODEL')
+    if len(hardware) != 1:
+        raise ValueError('The campaigns of the copy must name one hardware configuration')
+    files = {}
+    if probe:
+        for index, case in enumerate(chosen):
+            data = _object(out / case)
+            if data is None or not isinstance(data.get('parameters'), dict):
+                raise ValueError(f'{case} is missing from the copy: generate the copy again')
+            parameters = {key: value for key, value in data['parameters'].items() if key != 'grade'}
+            parameters.update(repeats=1, warmups=0, max_output_tokens=PROBE_TOKENS)
+            if isinstance(parameters.get('config'), dict):
+                parameters['config'] = dict(parameters['config'], timeout_s=min(parameters['config'].get('timeout_s', PROBE_TIMEOUT_S), PROBE_TIMEOUT_S))
+            chosen[index] = 'probe-' + case
+            files[out / chosen[index]] = {'id': _name('probe-' + case[:-5], 'case identifier'), 'parameters': parameters}
+    hardware = hardware.pop()
+    for group, cases in ([(case[:-5], [case]) for case in chosen] if each else [(name, chosen)]):
+        if group in GROUPS or group.startswith('grade-'):
+            raise ValueError(f'campaign-{group}.json belongs to the copy or to a grade campaign: choose another name')
+        files[out / f'campaign-{group}.json'] = campaign(hardware, _name(group, 'campaign name'), cases)
+        _name(files[out / f'campaign-{group}.json']['id'], 'campaign identifier')
+    return files
+
+
+def kept_inventory(out, hardware):
+    """Whether the copy already holds an inventory for this hardware configuration. It is then left as it is: the operator
+    writes the attestation into it and, for WSL, the shared lock directory."""
+    existing, wanted = _object(out / 'inventory.json') or {}, inventory(hardware)
+    found = existing.get('hardware_configs', {}).get(hardware) if isinstance(existing.get('hardware_configs'), dict) else None
+    target = existing.get('targets', {}).get('raider') if isinstance(existing.get('targets'), dict) else None
+    return (isinstance(found, dict) and isinstance(target, dict)
+            and all(found.get(key) == value for key, value in wanted['hardware_configs'][hardware].items())
+            and all(target.get(key) == wanted['targets']['raider'][key] for key in ('transport', 'physical_host_id')))
+
+
 def text(data):
     return json.dumps(data, indent=2, ensure_ascii=False) + '\n'
 
@@ -123,13 +261,50 @@ def main(argv=None):
     parser.add_argument('--out', type=Path, help='Write an operator-owned copy to this directory instead of the examples')
     parser.add_argument('--hardware-config', choices=sorted(SYSTEMS), help='The OS of the operator-owned copy')
     parser.add_argument('--pins', type=Path, help='JSON with the provenance values of models and harnesses for --out')
+    parser.add_argument('--cases', nargs='+', metavar='PATTERN',
+                        help='With --out: the cases of the copy whose names match, such as "*-xlarge-*", for --campaign or --each')
+    parser.add_argument('--campaign', metavar='NAME', help='With --cases or --grade-from: write campaign-NAME.json, or campaign-grade-NAME.json')
+    parser.add_argument('--each', action='store_true', help='With --cases: write one campaign for each matching case, named like the case')
+    parser.add_argument('--probe', action='store_true',
+                        help=f'With --cases: run short copies of the cases, one pass with a cap of {PROBE_TOKENS} output tokens, '
+                             f'at most {PROBE_TIMEOUT_S} s for a request and no grading')
+    parser.add_argument('--grade-from', type=Path, nargs='+', metavar='CAMPAIGN_DIR',
+                        help='With --out: add the grade cases and the grade campaign of finished campaigns that ran without grading')
     args = parser.parse_args(argv)
     matrix = json.loads((EXPERIMENT / 'matrix.json').read_text(encoding='utf-8'))
-    if args.out:
+    if args.grade_from or args.cases:
+        if not args.out or args.check or args.hardware_config or args.pins or (args.grade_from and args.cases):
+            parser.error('--cases and --grade-from each need --out alone: they add to an operator-owned copy')
+        if args.grade_from and (args.each or args.probe):
+            parser.error('--each and --probe belong to --cases')
+        if args.cases and bool(args.campaign) == args.each:
+            parser.error('--cases needs either --campaign NAME or --each')
+        out = args.out.resolve()
+        if not (out / 'inventory.json').is_file():
+            parser.error('--out must hold the inventory.json of an operator-owned copy')
+        try:
+            if args.cases:
+                files, skipped = subset(out, args.cases, args.campaign, args.each, args.probe), []
+            else:
+                files, skipped = late_grading(matrix, out, [path.resolve() for path in args.grade_from],
+                                              _name(args.campaign, 'campaign name') if args.campaign else None)
+        except ValueError as exc:
+            parser.error(str(exc))
+        for directory, job_id, reason in skipped:
+            print(f'not graded: {directory}/{job_id}: {reason}')
+        if not files:
+            print('Nothing to grade')
+            return 1
+    elif args.campaign or args.each or args.probe:
+        parser.error('--campaign, --each and --probe belong to --cases; --campaign also names the campaign of --grade-from')
+    elif args.out:
         if args.check or not args.hardware_config:
             parser.error('--out needs --hardware-config and does not combine with --check')
         pins = json.loads(args.pins.read_text(encoding='utf-8')) if args.pins else {}
         files = local(matrix, args.out.resolve(), args.hardware_config, pins)
+        if kept_inventory(args.out.resolve(), args.hardware_config):
+            del files[args.out.resolve() / 'inventory.json']
+            print('Kept the inventory.json that is there')
     else:
         if args.hardware_config or args.pins:
             parser.error('--hardware-config and --pins belong to --out')
