@@ -171,7 +171,8 @@ Checked on 2026-12-04. No experiment includes these models. Each has a `deferred
 |---|---|---|---|---|---|
 | MiniMax M4 | MiniMax | 2.74T (66B active) | "Soon", by its [README](https://github.com/MiniMax-AI/MiniMax-M4); no date | Too large: 638 GiB at 2 bits | 2027-01-15 |
 | GLM-5.4 | Z.ai | about 750B | Planned, by [press coverage](https://www.vktr.com/ai-platforms/zais-glm54-runs-its-layers-twice-to-rival-2t-3t-parameter-models/); no date | Too large: about 175 GiB at 2 bits | 2027-01-15 |
-| Sico-GUI 0.8B, 2B, 4B, 9B | Microsoft | 0.8B to 9B | No date; the [repositories](https://huggingface.co/microsoft/Sico-GUI-9B) exist with a model card and no weights | Fits; Android GUI agents, to be judged against the visual-analysis tasks | 2026-12-18 |
+
+Microsoft's Sico-GUI (0.8B to 9B) was on this list until its weights were published. It was rejected on 2026-12-17: its models operate Android apps, which no experiment measures.
 
 ## Repeating the review
 

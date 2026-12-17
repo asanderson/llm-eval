@@ -10,7 +10,7 @@
 
 **Spec:** [2026-12-07-code-generation-design.md](../specs/2026-12-07-code-generation-design.md)
 
-**Since Part A was merged.** Part A is carried out: do not carry it out again, and start at [Part B](#part-b-the-first-measurement-on-the-raider). On 2026-12-09 the owner had the models chosen again, by published benchmarks with independent ones first, and asked for every chosen model on all five harnesses. The [candidate review](../../candidates/code-generation.md) of that day replaced the 17 files of this plan's Part A by 14. That list is provisional, because its session could not reach the leaderboard sites or Hugging Face: [Task 10](#task-10-look-up-the-benchmarks-and-settle-the-model-list), the first task of Part B, repeats the lookup on the measuring machine with `scripts/code_generation_evidence.py`, which fetches the leaderboards, recomputes every recorded score and reads the file listings. That changed `experiments/code-generation/matrix.json` and the examples generated from it, `catalog/model-origins.json`, the candidate documents and four tests; it added `experiments/code-generation/model-evidence.json`, `scripts/code_generation_evidence.py` and their tests; and it changed one rule of `scripts/code_generation_cases.py`: a case carries Ollama's reasoning switch only when the matrix sets `think` for its model, and no model does, so every harness runs a model's own default. The blocks of Part A below show those files as pull requests 176 and 180 merged them, and the repository is the source of truth for them. Part B and the open decisions below are current.
+**Since Part A was merged.** Part A is carried out: do not carry it out again, and start at [Part B](#part-b-the-first-measurement-on-the-raider). On 2026-12-09 the owner had the models chosen again, by published benchmarks with independent ones first, and asked for every chosen model on all five harnesses. The [candidate review](../../candidates/code-generation.md) of that day replaced the 17 files of this plan's Part A by 14. That list is provisional, because its session could not reach the leaderboard sites or Hugging Face: [Task 10](#task-10-look-up-the-benchmarks-and-settle-the-model-list), the first task of Part B, repeats the lookup on the measuring machine with `scripts/code_generation_evidence.py`, which fetches the leaderboards, recomputes every recorded score and reads the file listings. That changed `experiments/code-generation/matrix.json` and the examples generated from it, `catalog/model-origins.json`, the candidate documents and four tests; it added `experiments/code-generation/model-evidence.json`, `scripts/code_generation_evidence.py` and their tests; and it changed one rule of `scripts/code_generation_cases.py`: a case carries Ollama's reasoning switch only when the matrix sets `think` for its model, and no model does, so every harness runs a model's own default. On 2026-12-17 the owner answered what Part B needs decided: both native Windows and then WSL2, downloads approved in advance within stated limits, the runs beyond VRAM graded by a later job, the host's paging counters sampled through every `xlarge` job, one `2xlarge` job first, and the start at the owner's word. That changed the matrix (the tiers `xlarge` and `2xlarge` set `late_grading`, so their cases carry no `grade` block), gave `scripts/code_generation_cases.py` the commands `--cases` with `--campaign`, `--each` or `--probe` and `--grade-from`, added `scripts/code_generation_host_paging.py`, and let the rankings take the hidden tests of a run beyond VRAM from the grade job of its attempt. The blocks of Part A below show those files as pull requests 176 and 180 merged them, and the repository is the source of truth for them. Part B and the open decisions below are current.
 
 **Status:** Part A was built and tested as a prototype, and then a script carried out the instructions of this document, in order, in a new worktree of `main` at `98922eb`: see [Validation evidence](#validation-evidence). Part A is in `main` since pull requests 176 and 180. Part B has not been run. Nothing here is a published measurement, and every model size in this plan that the repository does not already record is unconfirmed.
 
@@ -25,7 +25,7 @@
 - A fixture run records `null` for time and tokens. Its scores describe the reference solutions, not a model.
 - Files in the repository are UTF-8 with LF line endings and one final line break. The suite pins the SHA-256 of its test and solution files, so each must be created byte for byte; `.gitattributes` already keeps `.py` and `.json` files at LF on every platform.
 - Part A needs no model, no GPU and no container. Only `git fetch`, `git push` and `gh` use the network.
-- Part B downloads a file only after the owner has approved it by name, source and size, and deletes every downloaded model after its runs unless the owner keeps it.
+- Part B downloads within the advance approval the owner gave on 2026-12-17 and stops where Task 11, Step 1 says. Every download stays until the results of both rounds are merged (Task 18).
 - Do not run the whole test suite, `tests.test_quickstart` or a campaign while a measurement campaign is running on the machine: they take the host lock `raider`.
 - Work on a branch or worktree of your own, never on `main`. Commit once for each task with the repository's configured identity. The commit commands below give the subject line only: if your session's instructions ask for an attribution trailer, add it with a second `-m` option.
 - No closing keyword (`close`, `fix`, `resolve`) before an issue number in a commit message or a pull request body.
@@ -4867,13 +4867,28 @@ Expected: PASS. The second command prints the address of the pull request. Read 
 
 ## Part B: the first measurement on the Raider
 
-Part B is a runbook, not code, for a session on the measuring machine. It starts with Task 10 once the pull request that holds this revision of the plan is merged into `main`: Task 10 needs `scripts/code_generation_evidence.py` from it. Nothing is downloaded before the owner has merged the list of Task 10 and approved the downloads of Task 11. **Nothing in Part B has been run as written.** Each step says in a Status line what is known about it.
+Part B is a runbook, not code, for a session on the measuring machine. It starts with Task 10 once the pull request that holds this revision of the plan is merged into `main`: Task 10 needs `scripts/code_generation_evidence.py` from it, and the later tasks need the commands that `scripts/code_generation_cases.py` and `scripts/code_generation_host_paging.py` gained on 2026-12-17. Nothing is downloaded before the owner has merged the list of Task 10 and said that the measurement may start. **Nothing in Part B has been run as written.** Each step says in a Status line what is known about it.
 
-To carry it out, open a session in the main checkout on the Raider, update `main` (`git switch main && git pull --ff-only`), check that `scripts/code_generation_evidence.py` is there, read [How to read a step](#how-to-read-a-step) for the shell and the import path, and work through Tasks 10 to 17 in order. Task 10 needs the network and no GPU; Tasks 12 to 15 need Docker, the GPU and the model files.
+**The owner's decisions of 2026-12-17** shape this part. [Open decisions](#open-decisions) records each with its date:
 
-Every local file of Part B lives under `configs/local/code-generation/`, except the models under `models/`, their locks under `artifacts/`, the harness installations under `.platforms/`, the campaign results under `results/` and the worktrees of Tasks 10 and 16 under `configs/local/wt/`; git ignores all of them. Run the campaigns from the main checkout at the merged commit: a campaign records the commit it runs from, and a measured job refuses a checkout whose tracked files have changes. Every command runs in Git Bash from the root of the main checkout, with `PYTHONPATH` and the long-path setting of "How to read a step" exported; Task 10 alone works in a worktree, and says where it enters and leaves it. The commands name the hardware configuration `raider-windows`; for WSL2 or native Ubuntu use `raider-wsl` or `raider-ubuntu` and repeat Tasks 12 to 14 there, because the tier of a file, the installed harnesses and the paging evidence all depend on the OS.
+- **Two rounds.** Native Windows first (Tasks 11 to 16), then WSL2 (Task 17). Native Ubuntu is not part of this measurement.
+- **The start waits for the owner's word** (Task 11, Step 3).
+- **Downloads are approved in advance**, within the limits that Task 11, Step 1 states. The session still stops for five licences, for a gated repository and for a file that the provisional list does not name.
+- **Grading.** The tiers in VRAM grade in their job. The `xlarge` and `2xlarge` jobs run with Docker stopped, and a grade campaign tests their saved replies afterwards (Task 15, Step 5).
+- **Paging evidence.** A logger samples the memory counters of the Windows host through every `xlarge` job, and the owner confirms the paging attestation before a run is graded or published (Task 15, Step 3).
+- **The `2xlarge` group.** One job runs first, MiniMax-M2.5 on llama.cpp. The owner sets the time limit for the other nine from what it shows (Task 15, Step 4).
+- **A file in another tier** is replaced by another quantization of the same model. The model does not change its tier.
+- **Cleanup.** Every download stays until the results of both rounds are merged (Task 18).
 
-Measure one group at a time, in this order: the tiers in VRAM, then `xlarge`, then `2xlarge`. Within a group, measure the primary model of each tier on all five harnesses before the other models, so that a problem of the setup shows on the small downloads.
+To carry it out, open a session in the main checkout on the Raider, update `main` (`git switch main && git pull --ff-only`), check that `scripts/code_generation_evidence.py` and `scripts/code_generation_host_paging.py` are there, read [How to read a step](#how-to-read-a-step) for the shell and the import path, and work through Tasks 10 to 18 in order. Task 10 needs the network and no GPU; Tasks 12 to 17 need Docker, the GPU and the model files.
+
+**One commit for the whole measurement.** A campaign records the commit it runs from, and the versions of the harnesses come from `catalog/installers.json` at that commit, which a nightly job changes. After the pull that follows the merge of Task 10, do not pull again in this checkout until the last job of the Windows round has finished, and check out the same commit in the WSL2 clone of Task 17. If the checkout has to move before that, because another campaign needs a newer pin, finish the group that is running first, and write into the field notes which group ran at which commit and with which harness versions. On 2026-12-17 the catalog pinned Ollama 0.40.22, KoboldCpp 1.126.2, LM Studio 0.4.31+1, llama.cpp `1579b02` and ik_llama.cpp `30df28a`. Read the catalog on the day, not this line.
+
+Every local file of Part B lives under `configs/local/code-generation/`, except the models under `models/`, their locks under `artifacts/`, the harness installations under `.platforms/`, the campaign results under `results/code-generation/` and the worktrees of Tasks 10 and 16 under `configs/local/wt/`; git ignores all of them. Run the campaigns from the main checkout at the merged commit: a campaign records the commit it runs from, and a measured job refuses a checkout whose tracked files have changes. Every command of Tasks 10 to 16 runs in Git Bash from the root of the main checkout, with `PYTHONPATH` and the long-path setting of "How to read a step" exported; Task 10 works in a worktree and Task 16, Steps 3 to 5 in another, and each says where it enters and leaves it. The commands of the Windows round name the hardware configuration `raider-windows`; Task 17 says what changes for `raider-wsl`.
+
+Every `run` command names a directory for its group with `--output`, such as `results/code-generation/windows-xlarge`. `run` prints `Campaign results:` and the campaign directory it made there, `campaign-TIME-ID`. The later steps take every campaign of a group from that directory, so keep one directory for one group, and move a campaign that is withdrawn out of it.
+
+Measure one group at a time, in this order: the tiers in VRAM, then `xlarge`, then `2xlarge`. The campaigns go tier by tier and, within a tier, file by file with the primary file first, each file on all five harnesses. One small job runs before all of them (Task 15, Step 1), so that a problem of the setup shows on a small download.
 
 ### Task 10: Look up the benchmarks and settle the model list
 
@@ -4972,8 +4987,8 @@ The rules are those of the review (`docs/candidates/code-generation.md`, "Rules"
 
 1. **A newer LiveBench release.** A model with open weights that the newer release scores, and of which a file fits a tier, has evidence of the best class (rule 2). Inside that release, the Coding score orders the models (rule 3). It enters its tier before every file whose evidence is of a lower class, and becomes the primary file when it is first.
 2. **A figure read at a source in Step 4** for a row that had none. The row then has evidence of class (d). That never moves it before a file with a score from a data file, and it orders it among the rows of its tier only where the same page scores them too.
-3. **A file that is not there, or lies in another tier**, as Step 6 shows: take another quantization of the same model by rule 5 of the review; if none fits the tier, the model leaves it.
-4. **A file that at least three of the five harnesses are known to refuse** at the versions of `catalog/installers.json` (rule 7): the model leaves the list. Check each model that has not run in this repository on that harness; the review's table says which ran where. What counts as known: a failed load in this repository's published runs; a release note or an issue that says the architecture is unsupported at or after the pinned version (`https://github.com/ollama/ollama/releases`, `https://github.com/LostRuins/koboldcpp/releases`, `https://lmstudio.ai/changelog/lmstudio`); and for llama.cpp and ik_llama.cpp, which are pinned at commits, an architecture name that the source at the pinned commit does not contain. The page of a GGUF file on Hugging Face shows that name as `general.architecture`; in llama.cpp the names are listed in `src/llama-arch.cpp`. Where the notes are silent, the file stays and its row says that the harness is unverified.
+3. **A file that is not there, or lies in another tier**, as Step 6 shows: take another quantization of the same model by rule 5 of the review; if none fits the tier, the model leaves it. The owner confirmed this on 2026-12-17: the model does not move to the tier its file has. A replacing file is not in the provisional list, so name it to the owner before its download (Task 11, Step 1).
+4. **A file that at least three of the five harnesses are known to refuse** at the versions of `catalog/installers.json` (rule 7): the model leaves the list. Check each model that has not run in this repository on that harness; the review's table says which ran where, and `docs/results/README.md` names the runs published since: on 2026-12-11 hardware fit ran Qwen3.8-27B at UD-Q4_K_XL and Inkling 2 Mini at IQ4_NL inside VRAM on all five harnesses of native Windows. What counts as known: a failed load in this repository's published runs; a release note or an issue that says the architecture is unsupported at or after the pinned version (`https://github.com/ollama/ollama/releases`, `https://github.com/LostRuins/koboldcpp/releases`, `https://lmstudio.ai/changelog/lmstudio`); and for llama.cpp and ik_llama.cpp, which are pinned at commits, an architecture name that the source at the pinned commit does not contain. The page of a GGUF file on Hugging Face shows that name as `general.architecture`; in llama.cpp the names are listed in `src/llama-arch.cpp`. Where the notes are silent, the file stays and its row says that the harness is unverified.
 
 When a tier would hold more than four files, or `2xlarge` more than two, the file that leaves is one without a score of its own, and then the last by rules 2 and 3 (rule 4). Keep the exception of the review unless a run has changed its reason: Qwen2.5-Coder-14B is the `medium` primary although Phi-4-reasoning-plus has a LiveBench score.
 
@@ -5013,7 +5028,7 @@ Repeat Step 5 and this command until every line is `ok`. Then record, in the wor
 - **`docs/candidates/code-generation.md`**: the table "To measure" with the files of the matrix in its order, each size in bytes from `files.json`, the evidence as recorded, whether the file is split, and for each harness that has not loaded the model here whether it is unverified; the table "Left out"; the open questions that the lookup answered; and a new section "Confirmed on" with the date, which says what was read this time and lists every change from the list of 2026-12-09 with its reason. Say there, too, when nothing changed.
 - **`docs/MODEL_CANDIDATES.md`**, the table under "Code generation": one row for each file of the matrix, in its order, with the quantization and a link to `https://huggingface.co/` followed by the `source`; a test compares the table with the matrix. Put the licence and the `gated` flag of `files.json` into the row.
 - **`catalog/model-origins.json`**: under `aliases`, the label of every file (its `id`, a hyphen and its `quantization`, in lower case) mapped to its `id`. For a model that is new, an entry under `models`, keyed by the `id`, with `developer` (the name of an entry of `organizations`), `bases` (a list of such names, for the developers of the models it was built from; leave it out when it has none), `source` (the https address of its model card) and, where something is unconfirmed, `note`. An organization that is new needs an entry under `organizations` with `country` (two capital letters), `headquarters` and `source` (an https address). Remove the entries and aliases of a model that left the matrix, unless `catalog/models.json` or a published result names it. Tests refuse a label without an origin and an entry without these fields.
-- **This plan**, where the list changed: the table of Task 11, Step 1 with the sizes of `files.json`, and the paragraph under it (the totals, the files that may be on the machine, the licences); the starting splits of Task 14, Step 3; the name of the case file and the count of the files that reason in Task 15, Step 1, and the Status lines of Task 15 that name models; the count of labels in Task 16, Step 3; the directory that Task 17, Step 2 leaves alone; and the totals of open decision 1.
+- **This plan**, where the list changed: the table of Task 11, Step 1 with the sizes of `files.json`, the licences above it that the session stops for, and the paragraphs under it (the totals, the files that may be on the machine); the starting splits of Task 14, Step 4; the name of the case file and the count of the files that reason in Task 15, Step 1; the names of the files in the loop of Task 15, Step 3 and in the commands of Task 15, Step 4, and the Status lines of Task 15 that name models; the count of labels in Task 16, Step 3; the sizes in Task 17, Step 3; the directory that Task 18, Step 2 leaves alone; and the totals and the licences of open decision 1.
 - **The guides**, where the list changed: the count of files and the date of the review in `experiments/code-generation/README.md`, the table under "Models" in the spec, and the example label in `configs/examples/code-generation/README.md` if the `small` primary changed.
 
 Status: the tests of `tests/test_code_generation_evidence.py` run `files` against a scripted listing: a file in its tier, a file in another tier, a complete split set, an incomplete one, a missing quantization, a pinned file at its pinned commit, a pin that names other files, and a failed lookup. The command has not run against Hugging Face, which the session that wrote this task could not reach. With the sizes that the provisional list records, the tier rule of the code gives every file its tier on all three OS profiles.
@@ -5033,7 +5048,7 @@ The first command prints `Wrote 38 files`, the second `status 0`. The tests end 
 
 - [ ] **Step 8: Have the list merged, and return to the main checkout**
 
-Write `"$EVIDENCE/pull-request.md"` first: the list by tier, what changed since 2026-12-09 and why, every case that the rules of Step 5 left open, and what is still not verified. Then:
+Write `"$EVIDENCE/pull-request.md"` first: the list by tier, with the bytes, the licence and the `gated` flag of each file from `files.json`; what changed since 2026-12-09 and why; every case that the rules of Step 5 left open; which files the owner's advance approval covers and which the session will stop for (Task 11, Step 1); and what is still not verified. Then:
 
 ```bash
 git push -u origin code-generation-models
@@ -5055,11 +5070,20 @@ The second-last command prints nothing. From here on every command of Part B run
 
 Status: not run. The tests of this revision pass with the provisional list.
 
-### Task 11: Approvals and the state of the host
+### Task 11: Approvals, the state of the host and the owner's word
 
-- [ ] **Step 1: Ask the owner to approve each download by name, source and size**
+- [ ] **Step 1: Name the downloads, and stop where the advance approval ends**
 
-The model files, one row for each file of the [matrix](../../../experiments/code-generation/matrix.json), as Task 10 settled it. Ask from `configs/local/code-generation/evidence/files.json`, which Task 10, Step 6 wrote: it has the repository, the full commit, every file name with its bytes and SHA-256, the licence field and the `gated` flag of each file. The table below is the provisional list of 2026-12-09, and Task 10 replaces it: there, a size in bytes was recorded in this repository, and every other size was a planning figure that web search results quoted.
+On 2026-12-17 the owner approved in advance: every file of the merged list whose licence is a plain permissive one (Apache 2.0, MIT or BSD, with no added terms), the base image of the grading container, and the harness installations at the versions that `catalog/installers.json` pins. Before the first download, tell the owner what you fetch under that approval: for each file its repository, its full commit, its file names with their bytes, and its licence, all from `configs/local/code-generation/evidence/files.json`, which Task 10, Step 6 wrote.
+
+Stop and ask, naming the file, its source, its size and its terms, for each of these:
+
+- **A licence that is not plain permissive, or that the review did not read.** In the provisional list these are the usage policy of gpt-oss, the modified MIT licence with a revenue limit (Devstral 2), the use policy that Inkling 2 Mini's card links, and the licences of MiniMax-M2.5 and Qwen3.5-9B, which were not read. Read each licence to the owner from the page of its repository.
+- **A gated repository.** The owner accepts its terms on Hugging Face and provides `HF_TOKEN`.
+- **A file that the provisional list below does not name.** That includes another quantization which replaces a file that landed in another tier (Task 13, Step 3), and every model that Task 10 added.
+- **A program that is not a harness of the catalog.** Docker Desktop, if `docker info` fails because it is not installed, and the build tools or the CUDA toolkit that a harness needs. LM Studio at the pinned version is installed by the operator, not by setup: on Windows the readiness check offers the exact WinGet build after consent.
+
+The model files, one row for each file of the [matrix](../../../experiments/code-generation/matrix.json), as Task 10 settled it. The table below is the provisional list of 2026-12-09, and Task 10 replaces it: there, a size in bytes was recorded in this repository, and every other size was a planning figure that web search results quoted.
 
 | Tier | Label | GGUF repository | File | Size |
 |---|---|---|---|---:|
@@ -5078,30 +5102,42 @@ The model files, one row for each file of the [matrix](../../../experiments/code
 | 2xlarge | `minimax-m25-ud-q3_k_xl` (primary) | `unsloth/MiniMax-M2.5-GGUF` | `MiniMax-M2.5-UD-Q3_K_XL-00001-of-00004.gguf` and its three other parts | about 101 GB (94 GiB) |
 | 2xlarge | `devstral2-123b-q5_k_m` | `bartowski/mistralai_Devstral-2-123B-Instruct-2512-GGUF` | Q5_K_M, in parts | 82.25 GiB |
 
-Together about 399 GiB, of which the five primary files are about 158 GiB. The [candidate review](../../candidates/code-generation.md) gives the benchmark evidence for each file. Several files may already be on the machine with a lock that verifies, and such a file needs no download: Qwen3.8-27B at Q8_0 under `models/qwen38-27b`, Qwen4 35B-A3B at Q4_K_M and gpt-oss-120b at MXFP4 from the model offloading runs; Qwen3.8-27B at UD-Q4_K_XL from hardware fit; Inkling 2 Mini at IQ4_NL from hardware fit and the legal-models runs. A file that another campaign still uses stays where it is: lock a copy or wait for that campaign. Each licence is on the page of its repository; read it to the owner, and name the ones that are not a plain permissive licence or that the review did not read: the usage policy of gpt-oss, the modified MIT licence with a revenue limit (Devstral 2), the use policy that Inkling 2 Mini's card links, and the licences of MiniMax-M2.5 and Qwen3.5-9B, which were not read.
+Together about 399 GiB, of which the five primary files are about 158 GiB. The [candidate review](../../candidates/code-generation.md) gives the benchmark evidence for each file. Several files may already be on the machine with a lock that verifies, and such a file needs no download: Qwen3.8-27B at Q8_0 under `models/qwen38-27b`, Qwen4 35B-A3B at Q4_K_M and gpt-oss-120b at MXFP4 from the model offloading runs; Qwen3.8-27B at UD-Q4_K_XL from hardware fit; Inkling 2 Mini at IQ4_NL from hardware fit and the legal-models runs. Together these five are about 154 GiB. A file that another campaign still uses stays where it is: lock a copy or wait for that campaign.
 
-Both `2xlarge` files are split into parts, and the LM Studio launcher imports one file. Look, in the listing you read, whether the repository or another one of the same publisher offers the quantization as a single file; if not, the two LM Studio jobs of that tier end as `load_failed`, which is a result.
+Both `2xlarge` files are split into parts, and the LM Studio launcher imports one file. Look, in the listing you read, whether the repository or another one of the same publisher offers the quantization as a single file; if not, the two LM Studio jobs of that tier end as `load_failed`, which the owner accepted as a result on 2026-12-17.
 
-Two more downloads belong to the request:
+Two more downloads are covered by the advance approval. Name them with their size:
 
-- the base image of the grading container, `python:3.12-slim-bookworm` from Docker Hub, some tens of megabytes; read its size and digest from Docker Hub before you ask;
-- the harnesses that `llm-eval setup` installs at the versions of `catalog/installers.json` (Ollama 0.40.21, KoboldCpp 1.126.2, llama.cpp and ik_llama.cpp at their pinned commits), unless `.platforms/windows-11-native/PLATFORM/state.json` shows them installed. LM Studio 0.4.30+2 is installed by the operator, not by setup.
+- the base image of the grading container, `python:3.12-slim-bookworm` from Docker Hub, some tens of megabytes; read its size and digest from Docker Hub;
+- the harnesses that `llm-eval setup` installs at the versions of `catalog/installers.json`, unless `.platforms/windows-11-native/PLATFORM/state.json` shows them installed at those versions. On 2026-12-17 these were Ollama 0.40.22, KoboldCpp 1.126.2, llama.cpp `1579b02` and ik_llama.cpp `30df28a`, and LM Studio 0.4.31+1 for the operator's installation.
 
 Status: no file of this table was fetched for this plan. The byte sizes are those of `catalog/model-artifacts.json`, of the hardware-fit candidate file and of the published model offloading and hardware-fit runs. With these sizes every file has its tier on all three OS profiles; the tier rule of the code printed them.
 
 - [ ] **Step 2: Record the state of the host before changing anything**
 
+Write what you find into `configs/local/code-generation/host-state.md`: Task 18 restores from it.
+
 - No measurement campaign is running. Neither `~/.cache/llm-eval/locks/raider` nor `~/.cache/llm-eval/locks/coordinator/raider` exists: either one is a reservation of the host.
 - The laptop runs on AC power. A measured job on battery is blocked, and the campaign stops there.
-- `git status --short --untracked-files=no` in the main checkout prints nothing.
-- The drive that holds `models/` has room for what you measure next. The second Ollama keeps a copy of every file it imports until its store is deleted, so one model at a time needs its file twice: about 40 GB for the largest file in VRAM, 130 GB for `xlarge` and 200 GB for `2xlarge`. A whole group at once, with its copies, needs about 220, 260 and 380 GB.
-- Docker runs: `docker info` ends without an error. On Windows this is Docker Desktop with Linux containers.
-- LM Studio: check whether it runs without starting it, with `tasklist | grep -i "LM Studio"`. An `lms` command that talks to LM Studio starts it when it is not running. A managed LM Studio job needs the LM Studio server stopped; write down whether it runs and which models are loaded, so that Task 17 can restore exactly this state.
+- `git status --short --untracked-files=no` in the main checkout prints nothing, and `git rev-parse HEAD` prints the commit of the whole measurement: write it down.
+- The drive that holds `models/` has room for what you measure next. The second Ollama keeps a copy of every file it imports until its store is deleted, so one model at a time needs its file twice: about 40 GB for the largest file in VRAM, 130 GB for `xlarge` and 200 GB for `2xlarge`. A whole group at once, with its copies, needs about 220, 260 and 380 GB. Every download stays until the results are merged, and the WSL2 round keeps a second copy of each file inside the guest's virtual disk (Task 17, Step 3): if the drive cannot hold what a step needs, tell the owner the figures before you fetch.
+- Docker: `docker info` ends without an error. On Windows this is Docker Desktop with Linux containers. Write down whether it ran before you started it.
+- WSL: `wsl.exe --list --running` names the distributions that run. Apart from Docker Desktop's own, none should run during the Windows round, because every WSL2 distribution takes memory of the host. Do not shut one down yourself: tell the owner which ones run.
+- LM Studio: check whether it runs without starting it, with `tasklist | grep -i "LM Studio"`. An `lms` command that talks to LM Studio starts it when it is not running. A managed LM Studio job needs the LM Studio server stopped; write down whether it runs and which models are loaded.
 - The owner's own programs stay as they are: an Ollama tray application on port 11434 with its model store, and the models the owner downloaded in LM Studio. Do not stop, change or delete them. The Ollama jobs of this plan start a second Ollama on port 11435, with a store of its own under `.platforms/windows-11-native/ollama/ollama-models`.
 - Nothing listens on the ports of the generated cases: `netstat -ano | grep -E ':(8120|8121|8122|1234|11435) .*LISTENING'` prints nothing. A managed job refuses a port that is in use.
+- List the model directories under `models/` and the locks under `artifacts/` that are there now. Task 18 deletes only what Part B added.
 - Write down the other programs that are running. The inventory states them in `attestation`. Name what runs; never state that a program was closed while it runs.
 
+- [ ] **Step 3: Wait for the owner's word**
+
+Asked on 2026-12-17 when Part B may have the machine, which also runs other campaigns and which Part B needs alone for days, the owner answered: "I'll let you know when to start". Do not download, install or measure before the owner has told this session to begin.
+
+Whether Task 10 and the two steps above may run before that word is this plan's reading, not the owner's statement: they need no GPU and change nothing on the machine but files under `configs/local/` and the branch of Task 10, and the answer was given to a question about the machine. A session that the owner opened with the instruction to carry out Part B has the word. A session that came here for another reason asks before Task 10.
+
 ### Task 12: The grading image, and the reference solutions inside it
+
+Docker runs for this task, for the tiers in VRAM (Task 15, Steps 1 and 2) and for the late grading of the runs beyond VRAM (Task 15, Step 5). It is stopped while an `xlarge` or `2xlarge` job runs.
 
 - [ ] **Step 1: Build the image and record its ID**
 
@@ -5180,8 +5216,8 @@ Copy `configs/examples/code-generation/raider-windows/inventory.json` to `config
 ```
 
 ```bash
-python -m llm_eval run --campaign configs/local/code-generation/campaign-fixture-graded.json
-grep -h "| fixture |" results/CAMPAIGN/experiments/code-code-generation-1/report/bundle/docs/results/code-generation/*/README.md
+python -m llm_eval run --campaign configs/local/code-generation/campaign-fixture-graded.json --output results/code-generation/windows-fixture
+grep -h "| fixture | n/a |" results/code-generation/windows-fixture/campaign-*/experiments/code-code-generation-1/report/bundle/docs/results/code-generation/*/README.md
 ```
 
 The row reads `| ... | fixture | n/a | synthetic fixture | 6 | 6/6 | 6/6 | 6/6 | n/a | n/a |`: six of six tasks pass their hidden tests. Anything else is a fault of the container setup; read `worker.log` in the attempt directory and the `grade_status` of the rows in its `requests.jsonl`.
@@ -5202,11 +5238,11 @@ Status: this path downloaded the model offloading artifacts; it has not been run
 
 - [ ] **Step 2: Fetch every other approved file at a full commit, one variant in a directory of its own**
 
-The download tooling of setup accepts catalogued models only, so fetch these with the pinned `huggingface-hub==2.6.0` of `catalog/installers.json` in a virtual environment of its own, never in the project's environment:
+The download tooling of setup accepts catalogued models only, so fetch these with the download package that `catalog/installers.json` pins as `model_download_package` (`huggingface-hub==2.7.0` on 2026-12-17), in a virtual environment of its own, never in the project's environment:
 
 ```bash
 python -m venv configs/local/code-generation/download-venv
-configs/local/code-generation/download-venv/Scripts/python -m pip install huggingface-hub==2.6.0
+configs/local/code-generation/download-venv/Scripts/python -m pip install "$(python -c 'import json; print(json.load(open("catalog/installers.json"))["model_download_package"])')"
 configs/local/code-generation/download-venv/Scripts/hf download REPOSITORY FILE --revision FULL_COMMIT --local-dir models/LABEL
 ```
 
@@ -5229,7 +5265,7 @@ print(f"{lock['weight_bytes'] / GIB:.2f} GiB", tier_of(lock['weight_bytes'], bou
 EOF
 ```
 
-`BASE_REPOSITORY` is the publisher's repository of the model, the `source` of its entry in `catalog/model-origins.json` without the address of the site. The second command prints the weight size, the tier on this OS, and the value that `config.model_sha256` must have. If the tier is not the one of the matrix, or is `None`, do not run the file: tell the owner, and either choose another quantization of the same model or move the model to the tier it has, in the matrix, with a pull request of its own. Run the second command with `windows-11-wsl2-ubuntu-26.04` as well if you will measure under WSL2: a file between 68 and 74 GiB changes its tier there.
+`BASE_REPOSITORY` is the publisher's repository of the model, the `source` of its entry in `catalog/model-origins.json` without the address of the site. The second command prints the weight size, the tier on this OS, and the value that `config.model_sha256` must have. If the tier is not the one of the matrix, or is `None`, do not run the file. The owner decided on 2026-12-17 what follows: take another quantization of the same model that lies in the tier, by rule 5 of the candidate review, and change the matrix with a pull request of its own; the model does not move to the tier its file has. Name the replacing file to the owner before its download, because the provisional list does not hold it (Task 11, Step 1). If no quantization lies in the tier, the model leaves it, and the owner hears that. Run the second command with `windows-11-wsl2-ubuntu-26.04` as well if you will measure under WSL2: a file between 68 and 74 GiB changes its tier there.
 
 Status: on 2026-12-08 the second command printed `33.15 GiB xlarge` and the file's SHA-256 for a lock with the pinned size of Laguna XS 2.1 at Q8_0, for both OS ids. On 2026-12-09 the same tier rule gave every file of Task 11 its planned tier on all three OS profiles, from the sizes of the table. `llm-eval lock` is the command of the existing workflows.
 
@@ -5248,11 +5284,11 @@ python scripts/code_generation_cases.py --out configs/local/code-generation --ha
 python -m llm_eval plan --campaign configs/local/code-generation/campaign-in-vram.json > /dev/null
 ```
 
-The second command ends with status 0 once every lock that exists agrees with its case. An error such as `the locked weights (19.14 GiB) are tier None` or `config.model_sha256 must be the SHA256 of the locked weight file` names the case to correct. Remove from the three campaign files the cases of models that were not fetched; their placeholders would stop those jobs anyway.
+The first command keeps an `inventory.json` that is already in the directory. The second command ends with status 0 once every lock that exists agrees with its case. An error such as `the locked weights (19.14 GiB) are tier xlarge on this hardware profile and OS, not large` or `config.model_sha256 must be the SHA256 of the locked weight file` names the case to correct. The script writes the three campaign files again each time, with every case of the matrix. A case of a model that was not fetched keeps its placeholders and refuses to run, which its campaign reports as a failed job. To leave such models out, run a part campaign over the models you have (`--cases` with one pattern for each, and `--campaign NAME`) in place of the group campaign, and leave them out of the loops of Task 15 as well.
 
 Status: generating a copy with a pins file and planning its three campaigns is a test of Part A. It has not been done with real locks.
 
-### Task 14: Install the harnesses and choose the splits
+### Task 14: Install the harnesses, attest the host and choose the splits
 
 - [ ] **Step 1: Check readiness and install**
 
@@ -5261,33 +5297,85 @@ python -m llm_eval quickstart --campaign configs/local/code-generation/campaign-
 python -m llm_eval setup --campaign configs/local/code-generation/campaign-in-vram.json
 ```
 
-The readiness check asks for the Docker CLI and a reachable daemon, because the cases grade; it does not look for the grading image, which Task 12 built and which every graded job resolves before it loads a model. Setup installs llama.cpp, ik_llama.cpp, KoboldCpp and Ollama under `.platforms/windows-11-native/` and verifies the LM Studio that the operator installed. Write the version or commit that each `state.json` records into `harnesses` of the pins file, as `backend_version`, and generate the copy again (Task 13, Step 5).
+The readiness check asks for the Docker CLI and a reachable daemon, because the cases of this campaign grade; it does not look for the grading image, which Task 12 built and which every graded job resolves before it loads a model. Setup installs llama.cpp, ik_llama.cpp, KoboldCpp and Ollama under `.platforms/windows-11-native/` and verifies the LM Studio that the operator installed. Write the version or commit that each `state.json` records into `harnesses` of the pins file, as `backend_version`, and generate the copy again (Task 13, Step 5).
 
 Status: these commands installed the harnesses for the hardware fit campaigns. They have not been run with a campaign of this experiment, whose `setup_platforms` hook names the harness of each `generate` case.
 
-- [ ] **Step 2: Record the attestation**
+- [ ] **Step 2: Record the attestation, without a word on paging yet**
 
-In `configs/local/code-generation/inventory.json`, add an `attestation` to the hardware configuration: the power mode, the GPU driver, the other programs of Task 11, Step 2, and, on Windows, `"paging": "none"` or `"paging": "observed"` once you have watched the host during an `xlarge` run. Windows gives the sampler no swap counters, so without the attestation an `xlarge` run on Windows ends as `offloaded_unknown`. Under WSL2 the sampler reads the swap counters of the guest: they can show paging, but only the attestation of the Windows host can rule it out, so a WSL2 run needs `"paging": "none"` for `offloaded_resident` as well. There, add `"windows_host_used_gib_peak"` with the highest memory use you saw on the Windows host: the placement record keeps it. The script writes the inventory again each time it generates the copy: add the attestation after the last generation, or keep it in a file of your own and copy it in.
+In `configs/local/code-generation/inventory.json`, add an `attestation` to the hardware configuration: the power mode, the GPU driver, the OS build and the other programs of Task 11, Step 2. Leave `paging` out for now: the tiers in VRAM do not read it, and Task 15, Step 3 sets it for the `xlarge` jobs. The script keeps this file when it generates the copy again, and prints `Kept the inventory.json that is there`.
 
-- [ ] **Step 3: Choose the split of each model beyond VRAM**
+Status: keeping the inventory is a test of the script. Until 2026-12-17 the script wrote the inventory again each time.
 
-For each `xlarge` and `2xlarge` file, run one llama.cpp job with the default split, read `layers_offloaded`, `layers_total`, `peak_used_mib`, `total_mib` and `reserve_mib` in the `placement` of its `result.json`, and raise `gpu_layers` until the next step would bring the peak above `total_mib` minus `reserve_mib`. Use the same count for ik_llama.cpp, KoboldCpp and Ollama, and for LM Studio the share that gives the nearest count. Put the values into the pins file and generate the copy again. A probe with another split is another configuration: keep its attempt out of the published results, or publish it as what it is.
+- [ ] **Step 3: Save the logger of the host's memory counters**
 
-Start from what the published offloading runs used on this machine, and put it into the pins file before the first job: Qwen4 35B-A3B at Q4_K_M ran with 20 of 42 layers on the GPU (a share of 0.476 on LM Studio) and a GPU peak of 11.1 GiB, which leaves room to raise it; gpt-oss-120b at MXFP4 ran with 11 of 37 layers (a share of 0.297), which put 16.6 GiB of weights on the GPU. The matrix's default of 20 layers would put about 32 GiB of gpt-oss-120b on a 24 GiB GPU: never start that model without its own value.
+On Windows the sampler of a job has no swap counters, so a job cannot say by itself whether the host paged. This logger reads the counters of the whole Windows host every two seconds. It is the loop of the [WSL2 walkthrough](../../WSL_RAIDER_WALKTHROUGH.md#8-run-the-combined-campaign), with the use of the page file added and the directory given as an argument. Save it as `configs/local/code-generation/host-logger.ps1`:
 
-Status: not run. The default of the matrix, 20 layers for `xlarge` and 10 for `2xlarge`, is a starting point, not a measured choice.
+```powershell
+param([Parameter(Mandatory = $true)][string]$Evidence)
+$ErrorActionPreference = 'Stop'
+New-Item -ItemType Directory -Force $Evidence | Out-Null
+Get-CimInstance Win32_ComputerSystem | Select-Object TotalPhysicalMemory | ConvertTo-Json | Out-File (Join-Path $Evidence 'physical-memory.json')
+Write-Host "Windows host observations: $Evidence"
+while ($true) {
+    $Os = Get-CimInstance Win32_OperatingSystem
+    $Mem = Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory -ErrorAction SilentlyContinue
+    $PageFile = (Get-CimInstance Win32_PageFileUsage -ErrorAction SilentlyContinue | Measure-Object -Property CurrentUsage -Sum).Sum
+    [pscustomobject]@{
+        utc = (Get-Date).ToUniversalTime().ToString('o')
+        visible_total_kib = $Os.TotalVisibleMemorySize
+        free_physical_kib = $Os.FreePhysicalMemory
+        pages_input_per_s = $Mem.PagesInputPersec
+        pages_output_per_s = $Mem.PagesOutputPersec
+        pagefile_used_mb = $PageFile
+    } | Export-Csv (Join-Path $Evidence 'windows-host-memory.csv') -Append -NoTypeInformation
+    Start-Sleep -Seconds 2
+}
+```
+
+Start it so that it keeps running while campaigns run, in a terminal of its own or as a background task of the session, and write down its process id: you stop this process, and no other, when a group has finished.
+
+```bash
+mkdir -p configs/local/code-generation/host-observations/windows
+powershell.exe -NoProfile -File configs/local/code-generation/host-logger.ps1 -Evidence "$(cygpath -w "$PWD/configs/local/code-generation/host-observations/windows")"
+```
+
+After half a minute, `configs/local/code-generation/host-observations/windows/windows-host-memory.csv` holds a header and one line for every two seconds, with a number in every column. An empty column is a counter that this Windows does not give: tell the owner, because `scripts/code_generation_host_paging.py` then reports `unclear` and never `none`. If PowerShell refuses to run the file, do not change its execution policy: paste the block into a PowerShell window, with the directory in place of `$Evidence`. A logger that was stopped and started again appends to the same file, and the report shows the gap.
+
+Status: not run. The loop without the page file is the one of the WSL2 walkthrough. `Win32_PageFileUsage.CurrentUsage` is the megabytes in use of each page file, as Microsoft documents the class. The report script is tested against logs of this shape, written by its tests.
+
+- [ ] **Step 4: Choose the split of each `xlarge` file with probes**
+
+A probe is a short copy of a case: one pass, no warmup, 16 output tokens, at most half an hour for a request, no grading. It loads the model as the measured job will and ends as failed, because 16 tokens hold no program; its placement record is complete. Stop Docker before a probe, as before every run of a file beyond VRAM (Task 15, Step 3 says how), and start it again before Task 15, Step 1.
+
+Put the starting values of the last paragraph into the pins file, under each model's label as `gpu_layers` (and `gpu_offload` for LM Studio), then generate the copy and probe the three `xlarge` files on llama.cpp:
+
+```bash
+python scripts/code_generation_cases.py --out configs/local/code-generation --hardware-config raider-windows --pins configs/local/code-generation/pins.json
+python scripts/code_generation_cases.py --out configs/local/code-generation --cases "llamacpp-xlarge-*" --campaign probes --probe
+python -m llm_eval run --campaign configs/local/code-generation/campaign-probes.json --output results/code-generation/windows-probes
+```
+
+In `result.json` of each attempt, read `layers_offloaded`, `layers_total`, `baseline_used_mib`, `peak_used_mib`, `total_mib` and `reserve_mib` in `placement`. The room is `total_mib` minus `reserve_mib` minus `peak_used_mib`. One more layer costs about the rise of the peak over the baseline, divided by `layers_offloaded`. Raise `gpu_layers` by the whole layers that fit into the room, less one, and put the value into the pins file. Then generate the copy again and probe that one case again, with its name in place of the pattern (`--cases "llamacpp-xlarge-LABEL" --campaign probes --probe`), to confirm that the peak stays below `total_mib` minus `reserve_mib`. Use the same count for ik_llama.cpp, KoboldCpp and Ollama, and for LM Studio the share `gpu_offload` nearest to the count divided by `layers_total`. A probe is another configuration than the measured case: its attempts are not graded and not published, and the grade command leaves them out.
+
+Start from what the published offloading runs used on this machine: Qwen4 35B-A3B at Q4_K_M ran with 20 of 42 layers on the GPU (a share of 0.476 on LM Studio) and a GPU peak of 11.1 GiB, which leaves room to raise it; gpt-oss-120b at MXFP4 ran with 11 of 37 layers (a share of 0.297), which put 16.6 GiB of weights on the GPU. The matrix's default of 20 layers would put about 32 GiB of gpt-oss-120b on a 24 GiB GPU: never start that model without its own value.
+
+The two `2xlarge` files are not probed here. Loading one of them is the first thing the owner's decision on that tier covers, so Task 15, Step 4 probes each of them inside it.
+
+Status: not run. Writing the probes and planning their campaign is a test of the script. The default of the matrix, 20 layers for `xlarge` and 10 for `2xlarge`, is a starting point, not a measured choice.
 
 ### Task 15: Measure
 
 - [ ] **Step 1: Run one small case first**
 
-In a copy of `campaign-in-vram.json` named `campaign-first.json`, keep only `llamacpp-small-qwen25-coder-7b-q4_k_m.json`, and run it:
+Docker runs for this step and the next: the tiers in VRAM grade in their job. Start it again after the probes of Task 14, Step 4, and wait until `docker info` ends without an error.
 
 ```bash
-python -m llm_eval run --campaign configs/local/code-generation/campaign-first.json
+python scripts/code_generation_cases.py --out configs/local/code-generation --cases "llamacpp-small-qwen25-coder-7b-q4_k_m" --campaign first
+python -m llm_eval run --campaign configs/local/code-generation/campaign-first.json --output results/code-generation/windows-first
 ```
 
-Read the report row: tier `small`, placement `in_vram`, six tasks, and the counts of valid formats, static passes and hidden tests passed. A model of this size that follows the contract passes most of the six tasks; many invalid replies point at the reply format or at an output cap spent on reasoning, not at the model's programming. Read one saved reply in `requests.jsonl` of the attempt before you go on.
+Read the report row: tier `small`, placement `in_vram`, six tasks, and the counts of valid formats, static passes and hidden tests passed. A model of this size that follows the contract passes most of the six tasks; many invalid replies point at the reply format or at an output cap spent on reasoning, not at the model's programming. Read one saved reply in `requests.jsonl` of the attempt before you go on. This job checks the setup; the next step measures the same case again, and only that one is published.
 
 Seven of the fourteen files reason before they answer, and no case switches that off. For the first job of each such model, read the completion tokens and one saved reply on every harness before you compare harnesses: a harness that skips the reasoning, as KoboldCpp's own chat prompt has done in published runs, answers another question than one that does not. Phi-4-reasoning-plus reasons in the text of its reply, and it has not yet stayed within a cap on Ollama or LM Studio here.
 
@@ -5296,53 +5384,130 @@ Status: not run.
 - [ ] **Step 2: The tiers in VRAM**
 
 ```bash
-python -m llm_eval run --campaign configs/local/code-generation/campaign-in-vram.json
+python -m llm_eval run --campaign configs/local/code-generation/campaign-in-vram.json --output results/code-generation/windows-in-vram
 ```
 
 Every job hashes its artifact, starts its server, runs one warmup and three measured passes of six tasks, stops the server and grades. A job that ends `not_in_vram` failed its tier, and the reason says how: `vram_reserve_exceeded` (the peak crossed the reserve), `layers_on_cpu` (the backend placed layers or cache on the CPU), `gpu_use_below_weights`, `gpu_memory_unobserved`, or `artifact_exceeds_free_vram` (the weights were larger than the VRAM that was free before the launch, so no server was started). Do not shrink the context or close programs to make it pass and then report it as the same case: report the failed run, and run a changed configuration as a case of its own. A job whose model wrote a reply without a code block ends as failed with every row recorded; that is a result.
 
-Status: not run. The in-VRAM verdict is the one hardware fit has published for the same harnesses.
+Status: not run. The in-VRAM verdict is the one hardware fit has published for the same harnesses. On 2026-12-11 hardware fit measured Qwen3.8-27B at UD-Q4_K_XL and Inkling 2 Mini at IQ4_NL inside VRAM on all five harnesses of native Windows, at a context of 8,192 tokens.
 
-- [ ] **Step 3: The xlarge tier**
+- [ ] **Step 3: The xlarge tier, one campaign for each job, with the counters of the host**
 
-```bash
-python -m llm_eval run --campaign configs/local/code-generation/campaign-xlarge.json
-```
+The verdict of an `xlarge` run says whether memory was paged while it ran. On Windows it rests on the `paging` value of the attestation, which a job takes from the inventory when its campaign is planned: `none` gives `offloaded_resident`, `observed` gives `offloaded_paging`, and no value gives `offloaded_unknown`. An attestation is therefore written before the run it speaks of. The owner decided on 2026-12-17 that the session samples the counters of the host through every job, and that the owner confirms the attestation before anything is published. So the attestation of a job is a statement that the counters of the same run must bear out, and a run whose counters do not bear it out is run again with the value they support, and is not published. Each job gets a campaign of its own, so that such a run costs one job.
 
-Watch the host's memory during the first job of each model. The verdict is `offloaded_resident` when paging was ruled out, `offloaded_paging` when it was seen, by the host's evidence or by the swap counters of the system the server runs in, and `offloaded_unknown` when there is no evidence either way. A paging run is not a clean `xlarge` result, because the offload lane excludes paging-dependent operation: keep it apart in the notes. Under WSL2 the sampler sees the guest only; record the Windows host's memory in the attestation as model offloading does (Task 14, Step 2).
+Stop Docker first: these jobs do not grade, and Docker's virtual machine would take memory of the host. Use `docker desktop stop` where the installed Docker Desktop has that command, or quit it from its tray menu, or ask the owner to. `docker info` then ends with an error, and the readiness check of these campaigns asks for no Docker. The logger of Task 14, Step 3 runs.
 
-Status: not run. In the model offloading experiment on this machine, Qwen4 35B-A3B at Q4_K_M ran at 26 to 32 output tokens per second on Ollama 0.40.21 and LM Studio 0.4.29+2, and KoboldCpp 1.125.1 could not load it; gpt-oss-120b at MXFP4 ran at 21 to 27 on Ollama and LM Studio and answered without reasoning on KoboldCpp; Qwen3.8-27B at Q8_0 is a file of that experiment's matrix. None of the three has run on llama.cpp or ik_llama.cpp here.
-
-- [ ] **Step 4: The 2xlarge tier**
+Write one campaign for each job, and attest that the host does not page:
 
 ```bash
-python -m llm_eval run --campaign configs/local/code-generation/campaign-2xlarge.json
+python scripts/code_generation_cases.py --out configs/local/code-generation --cases "*-xlarge-*" --each
+python - none <<'EOF'
+import json
+import sys
+from pathlib import Path
+path = Path('configs/local/code-generation/inventory.json')
+data = json.loads(path.read_text(encoding='utf-8'))
+attestation = next(iter(data['hardware_configs'].values())).setdefault('attestation', {})
+attestation.pop('paging', None)
+attestation.pop('paging_basis', None)
+if sys.argv[1] in ('none', 'observed'):
+    attestation['paging'] = sys.argv[1]
+    attestation['paging_basis'] = 'stated before the run; the counters of the Windows host during the same run must bear it out'
+path.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
+print('paging attested:', attestation.get('paging', 'nothing'))
+EOF
 ```
 
-Run it when the machine can be left alone: each job may take hours, and its request limit is 12 hours. Expect four kinds of outcome, all of which are results: a job that completes with `disk_streamed` and a low token rate; a job that completes with `disk_read_once`, because the installed memory held the file after all; a job that ends `load_failed` because the harness refused the file, ran out of memory, did not become ready within `load_timeout_s` or answered no request; and, for a file that is split into parts, `load_failed` on LM Studio. The placement record says how much the system read from the drive while the server loaded (`disk_read_load_gib`) and during the run (`disk_read_run_gib`). The verdict is `disk_streamed` only when the run read more than the weights hold, which one reading of the file cannot do.
+The second command prints `paging attested: none`. Called with `observed` it attests paging, and with `unknown` it attests nothing. Then run the fifteen jobs, the primary file first:
+
+```bash
+for model in qwen4-35b-moe-q4_k_m qwen38-27b-q8_0 gpt-oss-120b-mxfp4; do
+  for harness in llamacpp ik-llamacpp koboldcpp lmstudio ollama; do
+    python -m llm_eval run --campaign "configs/local/code-generation/campaign-$harness-xlarge-$model.json" --output results/code-generation/windows-xlarge
+    echo "status $? $harness $model"
+  done
+done
+```
+
+Status 1 covers two things, so read the status of the job in `campaign.json` of its campaign directory. `failed` is a result, and the loop goes on. `blocked` or `lost` is none: the job did not run, because the laptop was on battery, another campaign held the host, or the checkout had changes. Remove the cause, move that campaign directory to `results/code-generation/windows-xlarge-withdrawn/` and run the campaign again. Take the names of the models from the merged matrix if Task 10 changed them. When the loop has ended, set the counters beside the attestations:
+
+```bash
+python scripts/code_generation_host_paging.py --log configs/local/code-generation/host-observations/windows/windows-host-memory.csv --campaigns results/code-generation/windows-xlarge/campaign-* --json configs/local/code-generation/host-paging-windows-xlarge.json; echo "status $?"
+```
+
+It prints its rule, and one line for each `xlarge` job: the verdict, what was attested, what the host showed (`none`, `paging`, `unclear` or `no evidence`), whether the job itself sampled swap activity, whether the attestation is borne out, the lowest available memory, the peak of the host's memory use, the use of the page file, and how much the run read from the drive beside the size of the weights. The rule is a working rule of this plan, not a law of Windows: `paging` is a page file that grew by more than 256 MB, or a run that read more from the drive than the weights hold; `no evidence` is an attempt without a sample, or with samples more than 30 seconds apart; `none` needs both counters read no more than 30 seconds apart, at least 2 GiB of available memory throughout and a page file that grew by no more than that; anything else is `unclear`. For every job whose line says `NO`:
+
+- **The host showed `paging`.** Attest `observed` (the Python command above with `observed`), run that one campaign again into the same directory, and attest `none` again afterwards.
+- **The host showed `unclear`.** The counters support neither statement. Attest nothing (`unknown`), run that one campaign again, and attest `none` again afterwards: the new run ends as `offloaded_unknown`, which is what the evidence gives.
+- **`no evidence`.** The logger did not cover the run. Start the logger and run that one campaign again as it was.
+- **Attested `observed`, and the host showed `none`.** Run that one campaign once more, attested `none`. If that run shows paging again, attest nothing (`unknown`), so that it ends as `offloaded_unknown`, and give the owner the figures of both runs.
+
+Each time, move the campaign directory of the run that was not borne out to `results/code-generation/windows-xlarge-withdrawn/`: it is kept, and it is neither graded nor published. Run the report again until its last line says `0 with an attestation that the counters do not bear out`.
+
+Then put the table and its rule before the owner, and ask whether each attestation stands, before any of these runs is graded or pushed. It is the owner's statement about their machine. For an attestation the owner does not confirm, run that job again with the value the owner gives, withdraw the earlier run as above, and show the new line. Write the date of the owner's confirmation into the JSON file's directory as `host-paging-windows-xlarge.confirmed.txt`, with the owner's words, and keep the JSON file: Task 16 gives its figures in the field notes.
+
+Status: not run. The report script and the two commands of the case script are tested without a machine. In the model offloading experiment on this machine, Qwen4 35B-A3B at Q4_K_M ran at 26 to 32 output tokens per second on Ollama 0.40.21 and LM Studio 0.4.29+2, and KoboldCpp 1.125.1 could not load it; gpt-oss-120b at MXFP4 ran at 21 to 27 on Ollama and LM Studio and answered without reasoning on KoboldCpp, and LM Studio held 52.4 GiB of memory for it, which is close to what the host has; Qwen3.8-27B at Q8_0 is a file of that experiment's matrix. None of the three has run on llama.cpp or ik_llama.cpp here.
+
+- [ ] **Step 4: The 2xlarge tier: one job first, then the owner's time limit**
+
+Docker stays stopped, and the logger runs. Attest nothing on paging for this tier: its verdict rests on what the run read from the drive, and no step checks a paging statement for it. The Python command of Step 3, called with `unknown`, prints `paging attested: nothing`.
+
+Each job may take hours: a request may take up to 12 hours, and a job has six. The owner decided on 2026-12-17 that the primary file runs on llama.cpp first. Tell the owner before you load it that this begins. First choose its split with a probe, as Task 14, Step 4 does for `xlarge`; nothing is known about this file, so start from the matrix's default of 10 layers and read from the probe how many layers it has. A probe allows a request half an hour and the load two hours.
+
+```bash
+python scripts/code_generation_cases.py --out configs/local/code-generation --cases "llamacpp-2xlarge-minimax-m25-ud-q3_k_xl" --campaign probes --probe
+python -m llm_eval run --campaign configs/local/code-generation/campaign-probes.json --output results/code-generation/windows-probes
+```
+
+Put the split into the pins file, generate the copy again, write one campaign for each job and run the first one:
+
+```bash
+python scripts/code_generation_cases.py --out configs/local/code-generation --hardware-config raider-windows --pins configs/local/code-generation/pins.json
+python scripts/code_generation_cases.py --out configs/local/code-generation --cases "*-2xlarge-*" --each
+python -m llm_eval run --campaign configs/local/code-generation/campaign-llamacpp-2xlarge-minimax-m25-ud-q3_k_xl.json --output results/code-generation/windows-2xlarge
+```
+
+Then stop and report to the owner: the verdict and its reason; `disk_read_load_gib` and `disk_read_run_gib` of the placement record; the output tokens per second and the seconds of each request, from the report row and from `requests.jsonl`; how long the probe and the whole job took; and whether the replies hold programs or end inside reasoning. Give the projection with what it rests on: the other jobs of the same file at about the same rate, the two LM Studio jobs probably `load_failed` (their load limit is two hours), and no figure for Devstral 2, which is dense, so every token touches every weight and its first job is its own first measurement. The owner then sets the time limit for the other nine jobs. The 1,024-token cap stays.
+
+Run the nine within that limit, one campaign each, in this order: the primary file on ik_llama.cpp, KoboldCpp, Ollama and LM Studio; then the second file, first its probe on llama.cpp as above with its own name, then its jobs on llama.cpp, ik_llama.cpp, KoboldCpp, Ollama and LM Studio. The probe of the second file counts against the limit. Before each job, compare the time spent with the limit, and do not start a job that the limit no longer covers. When a job is still running at the limit, ask the owner whether it ends (`python -m llm_eval cancel --campaign-dir DIR` from a second shell) or finishes. A job that did not run is named in the field notes with that reason. As in Step 3, status 1 with a job that is `blocked` or `lost` in `campaign.json` is no result: remove the cause, move that campaign directory to `results/code-generation/windows-2xlarge-withdrawn/` and run it again.
+
+Expect four kinds of outcome, all of which are results: a job that completes with `disk_streamed` and a low token rate; a job that completes with `disk_read_once`, because the installed memory held the file after all; a job that ends `load_failed` because the harness refused the file, ran out of memory, did not become ready within `load_timeout_s` or answered no request; and, for a file that is split into parts, `load_failed` on LM Studio. The placement record says how much the system read from the drive while the server loaded (`disk_read_load_gib`) and during the run (`disk_read_run_gib`). The verdict is `disk_streamed` only when the run read more than the weights hold, which one reading of the file cannot do. A harness that needs a flag to read a file larger than memory gets none in this version: report what it logged, and name the flag to the owner (open decision 7).
 
 Status: not run. What each harness does with a file larger than memory is not known for the pinned versions.
 
-- [ ] **Step 5: Grade later what was generated without a container**
+- [ ] **Step 5: Grade the runs beyond VRAM**
 
-Only for a host that ran cases without the `grade` block. For each finished attempt, copy `experiments/code-generation/cases/grade.example.json` to `configs/local/code-generation/grade-LABEL-HARNESS.json`, set `suite` to the absolute path of the suite, `output_manifest` to the `requests.jsonl` of the attempt, and `identity` to that of the graded case, which the grade job checks, and run a campaign with mode `grade` that names these files as its cases, on a host with the image of Task 12.
+Grade the `xlarge` runs only after the owner has confirmed their attestations (Step 3). Start Docker and wait until `docker info` ends without an error. `docker image inspect --format '{{.Id}}' llm-eval-code-grader` prints the ID that Task 12 recorded: every row of this round is then graded by one image. Write the grade cases of each group and run them:
 
-Status: late grading of a prepared attempt directory is a test of Part A. It has not run through the scheduler.
+```bash
+python scripts/code_generation_cases.py --out configs/local/code-generation --grade-from results/code-generation/windows-xlarge/campaign-* --campaign windows-xlarge
+python -m llm_eval run --campaign configs/local/code-generation/campaign-grade-windows-xlarge.json --output results/code-generation/windows-grade
+python scripts/code_generation_cases.py --out configs/local/code-generation --grade-from results/code-generation/windows-2xlarge/campaign-* --campaign windows-2xlarge
+python -m llm_eval run --campaign configs/local/code-generation/campaign-grade-windows-2xlarge.json --output results/code-generation/windows-grade
+```
+
+The first command of each pair prints `not graded:` with the reason for every job it leaves out, and `Wrote N files`: one grade case for every job that saved a reply, and the campaign. A job whose server answered no request has nothing to test, and its line says so. If a command prints `Nothing to grade`, no job of the group saved a reply: there is no grade campaign to run. A grade job writes a new attempt and never changes the one it tests; its report row repeats the tier, the verdict and the timings of the run and adds the hidden tests passed. This step can also run between Steps 3 and 4, as long as Docker is stopped again before Step 4.
+
+On a host without Docker the tiers in VRAM are graded in the same way: remove the `grade` block from their cases, and write a grade case by hand from `experiments/code-generation/cases/grade.example.json` on a host that has the image.
+
+Status: writing the grade cases from a campaign directory, planning their campaign and running one of them through the plugin with a scripted container runner are tests of the script. A grade campaign has not run through the scheduler, and not against a Docker daemon.
 
 ### Task 16: Publish
 
 - [ ] **Step 1: Check every report without publishing**
 
-Follow [docs/RESULTS.md](../../RESULTS.md). For each campaign:
+Follow [docs/RESULTS.md](../../RESULTS.md). The reports of a round are those of the in-VRAM campaign, of every `xlarge` and `2xlarge` campaign that was not withdrawn, and of the grade campaigns. The job of Task 15, Step 1 checked the setup and was measured again in the in-VRAM campaign; the probes are another configuration. Neither is published.
 
 ```bash
-python -m llm_eval publish-results --input results/CAMPAIGN/experiments/code-code-generation-1/report --dry-run
+for report in results/code-generation/windows-{in-vram,xlarge,2xlarge,grade}/campaign-*/experiments/code-code-generation-1/report; do
+  python -m llm_eval publish-results --input "$report" --dry-run; echo "status $? $report"
+done
 ```
 
 - [ ] **Step 2: Publish one report and make its pull request a draft**
 
 ```bash
-GH_TOKEN="$(gh auth token)" python -m llm_eval publish-results --input results/CAMPAIGN/experiments/code-code-generation-1/report
+GH_TOKEN="$(gh auth token)" python -m llm_eval publish-results --input results/code-generation/windows-in-vram/CAMPAIGN/experiments/code-code-generation-1/report
 gh pr ready NUMBER --undo
 ```
 
@@ -5354,7 +5519,9 @@ gh pr ready NUMBER --undo
 git fetch origin results/code-generation/PUBLICATION_ID
 git worktree add -b code-generation-results configs/local/wt/code-generation-results origin/results/code-generation/PUBLICATION_ID
 cd configs/local/wt/code-generation-results
-cp -r ../../../../results/CAMPAIGN2/experiments/code-code-generation-1/report/bundle/. .
+for bundle in ../../../../results/code-generation/windows-{xlarge,2xlarge,grade}/campaign-*/experiments/code-code-generation-1/report/bundle; do
+  cp -r "$bundle/." .
+done
 python -m llm_eval index-results --project-root .
 git add README.md catalog diagrams docs
 git commit -m "Add the other code generation campaigns to the results"
@@ -5362,31 +5529,144 @@ python -m llm_eval verify-results --project-root .
 git push origin HEAD:refs/heads/results/code-generation/PUBLICATION_ID
 ```
 
-`verify-results` checks the bundles of the committed tree, so it runs after the commit and before the push. The results index names a model by `identity.model`, which is the label of the matrix; The repository records an alias for each of the 14 labels, so every row shows its origin. A model you measured outside the matrix needs its origin and alias first.
+`verify-results` checks the bundles of the committed tree, so it runs after the commit and before the push. The results index names a model by `identity.model`, which is the label of the matrix; the repository records an alias for each of the 14 labels, so every row shows its origin. A model you measured outside the matrix needs its origin and alias first. A run beyond VRAM has two rows in the index, the run and the grade job that tested it; the [top-five guide](../../RANKINGS.md#code-generation) ranks the run and takes the hidden tests from the grade job of its attempt.
 
-Status: this sequence published the categorization results of 2026-12-02; it has not been run for this experiment.
+Status: this sequence published the categorization results of 2026-12-02; it has not been run for this experiment, and never with a loop over several bundles. The rule of the rankings is a test.
 
 - [ ] **Step 4: Write the field notes**
 
-In the worktree of Step 3, add a dated section to `docs/results/README.md`, under "Historical run notes by hardware configuration", as the earlier runs have: the files with their revisions, hashes and sizes; the harness versions; for each tier and harness the placement verdict with its reason, the tasks that passed their hidden tests out of six, the invalid replies and failed requests, the output tokens per second and the request times; the split and the paging evidence of each run beyond VRAM; every `load_failed` with the line the backend logged; and what did not run and why. State that six tasks are a contract check. Replace the planning sizes in `docs/MODEL_CANDIDATES.md` by the locked ones, and correct the origin notes that Part A marked as unconfirmed. Commit and push as in Step 3.
+In the worktree of Step 3, add a dated section to `docs/results/README.md`, under "Historical run notes by hardware configuration", as the earlier runs have: the commit of the measurement; the files with their revisions, hashes and sizes; the harness versions; for each tier and harness the placement verdict with its reason, the tasks that passed their hidden tests out of six, the invalid replies and failed requests, the output tokens per second and the request times; the split of each run beyond VRAM; every `load_failed` with the line the backend logged; and what did not run and why, the `2xlarge` jobs beyond the owner's time limit among them. State that six tasks are a contract check, and that the runs beyond VRAM were tested by a later grade job with the image ID you name.
 
-- [ ] **Step 5: Have the figures recomputed independently, then mark the pull request ready**
+For the `xlarge` jobs, give the paging evidence as a table from `configs/local/code-generation/host-paging-windows-xlarge.json`: for each job what was attested, the lowest available memory, the peak of the host's memory use, the use of the page file at the start and at its highest, what the run read from the drive, the number of samples and the longest gap. State the rule the report printed, say that the attestation was written before each run and checked against these counters afterwards, give the date on which the owner confirmed the attestations (Task 15, Step 3), and name every run that was withdrawn and run again, with what the counters had shown.
 
-A second reader recomputes every figure of the notes from the raw records of the bundles, without the notes' own arithmetic. Correct the notes, push, read the checks of the pull request once, and mark it ready when they pass. The owner merges.
+Replace the planning sizes in `docs/MODEL_CANDIDATES.md` by the locked ones, and correct the origin notes that Part A marked as unconfirmed. Commit and push as in Step 3.
 
-### Task 17: Clean up
+- [ ] **Step 5: A second reader recomputes the figures; then leave the worktree**
+
+A second reader recomputes every figure of the notes from the raw records of the bundles, without the notes' own arithmetic. Correct the notes, push, read the checks of the pull request once, and mark it ready when they pass. The owner merges. Return to the root of the main checkout, four directories above the worktree, with `cd ../../../..`: every later command runs there.
+
+### Task 17: The second round, under WSL2
+
+The owner asked on 2026-12-17 for both environments: native Windows, then WSL2. This round repeats Tasks 12 to 16 in the Ubuntu 26.04 guest, with the hardware configuration `raider-wsl` and the OS id `windows-11-wsl2-ubuntu-26.04`. It starts when the last campaign of the Windows round has finished; it does not wait for the Windows results to be merged. The [WSL2 walkthrough](../../WSL_RAIDER_WALKTHROUGH.md) is the reference for the guest, and this task names what differs from the Windows round. Under WSL2 the RAM budget is 46 GiB inside a guest of 52 GiB, so `xlarge` ends at 68 GiB of weights; every file of the provisional list keeps its tier there.
+
+Wherever a command or a name of Tasks 12 to 16 says `windows`, this round says `wsl`: the hardware configuration `raider-wsl`; the directories `results/code-generation/wsl-fixture`, `wsl-first`, `wsl-probes`, `wsl-in-vram`, `wsl-xlarge`, `wsl-xlarge-withdrawn`, `wsl-2xlarge`, `wsl-2xlarge-withdrawn` and `wsl-grade`; the grade campaigns `--campaign wsl-xlarge` and `--campaign wsl-2xlarge`; and the file `host-paging-wsl-xlarge.json`.
+
+- [ ] **Step 1: Prepare the guest and a clone at the commit of the measurement**
+
+Sections 0 and 1 of the walkthrough prepare a guest. The published `raider-wsl` runs of other experiments used such a guest, so first look at what is there: `cat /etc/os-release`, `nvidia-smi`, `free -h`, `swapon --show`, and whether `~/src/llm-eval` exists with a Python 3.12 environment. Use what is there and install nothing that is there already. Everything those two sections would install is outside the owner's advance approval, which covers model files, the grading base image and the harnesses of the catalog: the distribution itself, the apt packages, the uv-managed Python and the Python packages of the project. Name to the owner what is missing before you install it (Task 11, Step 1). `%UserProfile%\.wslconfig` gives the guest 52 GB of memory, 24 processors and no swap; changing it needs `wsl --shutdown`, which stops every distribution and Docker Desktop with them, so ask the owner before you change the file or shut WSL down.
+
+In the guest, `nvidia-smi` shows the RTX 5090 Laptop GPU, and `free -h` and `swapon --show` show the memory cap and no swap. On the Windows side nothing of the first round holds the GPU: no server of Part B listens (Task 18, Step 1 gives the check), and LM Studio has no model loaded.
+
+This round needs a checkout in the Linux home of the guest, not under `/mnt/c`, at the commit of the Windows round, which Task 11, Step 2 wrote down. If `~/src/llm-eval` exists, it is the checkout of other campaigns: do not clone over it, do not move it, and do not detach it. Make a clone of its own for this measurement:
+
+```bash
+git clone https://github.com/asanderson/llm-eval.git ~/src/llm-eval-code-generation
+cd ~/src/llm-eval-code-generation
+git switch --detach COMMIT_OF_THE_MEASUREMENT
+```
+
+Every path of this task, and of the guest's part of Task 18, means this clone; setup installs the harnesses under its own `.platforms/`. Create its Python 3.12 environment as the walkthrough's section 1 does (`.venv`), install the project into it with `.venv/bin/python -m pip install -e ".[telemetry,reporting]"`, and export `PYTHONPATH="$PWD/src"`. In this task `python` is `.venv/bin/python` of this clone: activate the environment in each shell (`source .venv/bin/activate`). Every command runs in the guest's bash from the root of this clone, unless it says PowerShell.
+
+Status: the walkthrough's preparation was used for the published `raider-wsl` runs of other experiments. Not run for this experiment.
+
+- [ ] **Step 2: Docker in the guest, the grading image and the graded fixture**
+
+`docker info` must work in the guest. The repository's way under WSL is Docker Desktop's WSL integration: when it is switched on for this distribution, the guest's `docker` talks to the daemon of the Windows round, and `docker image inspect --format '{{.Id}}' llm-eval-code-grader` prints the ID that Task 12 recorded there. If `docker info` fails in the guest, ask the owner to switch the integration on for this distribution. A Docker Engine inside the guest is the alternative only if the owner prefers it; build the image there with the command of Task 12, Step 1 and record its ID, which may differ from the Windows one. Either way the daemon runs inside the virtual machine that also runs the server, so the rule of the first round holds here as well: Docker runs for the tiers in VRAM and is stopped for every run of a file beyond VRAM.
+
+Copy `configs/examples/code-generation/raider-wsl/inventory.json` to `configs/local/code-generation/inventory.json` and replace `REPLACE_WITH_SHARED_WINDOWS_LOCK_ROOT` in it by the Windows lock directory as the guest sees it, such as `/mnt/c/Users/NAME/.cache/llm-eval/locks`, as the walkthrough's section 2 describes: a campaign of either environment then reserves the one physical host, and a job under WSL refuses to run without it. Then grade the fixture as Task 12, Step 2 does, with `raider-wsl` in the campaign file.
+
+Status: not run. No job of this repository has used Docker under WSL2.
+
+- [ ] **Step 3: Bring the model files into the guest**
+
+The repository keeps models inside the guest's ext4 file system: a run from `/mnt/c` measures another file system, and the disk counters of the guest, which the `2xlarge` verdict reads, count block devices of the guest. The files were approved and fetched in the first round, so this step copies them into the guest and downloads nothing. Set the path of the Windows checkout once in each shell of this task:
+
+```bash
+export WINDOWS_CHECKOUT=/mnt/c/PATH/TO/llm-eval
+test -d "$WINDOWS_CHECKOUT/models" && echo found
+```
+
+It prints `found`. Then, for each label:
+
+```bash
+mkdir -p models/LABEL artifacts
+cp -r "$WINDOWS_CHECKOUT"/models/LABEL/. models/LABEL/
+python -m llm_eval lock --root models/LABEL --source-repo REPOSITORY --source-revision FULL_COMMIT --base-model BASE_REPOSITORY --precision QUANTIZATION --output artifacts/LABEL.lock.json
+python - "$WINDOWS_CHECKOUT/artifacts/LABEL.lock.json" artifacts/LABEL.lock.json <<'EOF'
+import json
+import sys
+first, second = (json.load(open(path, encoding='utf-8')) for path in sys.argv[1:])
+different = sorted(key for key in set(first) | set(second) if first.get(key) != second.get(key))
+print('same lock' if not different else 'DIFFERENT, do not measure: ' + ', '.join(different))
+EOF
+```
+
+Use the directory of the catalog's pin, `models/qwen38-27b`, for the file the catalog pins, as in the first round, and the values of `--source-repo`, `--source-revision`, `--base-model` and `--precision` that Task 13, Step 3 used. The last command prints `same lock`: the two locks then name the same files with the same bytes and hashes, so the `model_sha256` of the first round holds for this one too, also for a file in parts, where that value is the digest of the lock. Read the tier of each lock with the command of Task 13, Step 3 and the OS id `windows-11-wsl2-ubuntu-26.04`.
+
+The virtual disk of the guest grows by every byte copied, and the Windows drive must hold that beside the first copies, because every download stays until the results are merged: about 399 GiB again for the whole provisional list, and a second time what each Ollama job imports. Check `df -h ~` in the guest and the free space of the Windows drive first, and tell the owner the figures before you copy. If the drive cannot hold a whole round, copy the files of one group, measure it, grade it and delete these copies in the guest before the next group; if it cannot hold one group, stop there.
+
+Status: not run. The snippet ran on Linux against two locks in the form `python -m llm_eval lock` writes: equal locks print `same lock`, and a file that differs names `files` and `weight_bytes`.
+
+- [ ] **Step 4: Pins, the copy, the harnesses and the attestation**
+
+Write `configs/local/code-generation/pins.json` in the guest: for each model the `model_revision`, `model_sha256`, `template_sha256` and `model_file` of the first round, which Step 3 showed to describe the same files; `models_dir` and `locks_dir` as the absolute paths of this clone; and no splits yet. Generate the copy:
+
+```bash
+python scripts/code_generation_cases.py --out configs/local/code-generation --hardware-config raider-wsl --pins configs/local/code-generation/pins.json
+```
+
+It prints `Kept the inventory.json that is there`: the inventory of Step 2, with the lock directory.
+
+Check readiness and install with the two commands of Task 14, Step 1 and `raider-wsl`. Setup builds llama.cpp and ik_llama.cpp from source at the pinned commits and fetches the Linux builds of KoboldCpp and Ollama into `.platforms/windows-11-wsl2-ubuntu-26.04/`. A compiler, CMake or a CUDA toolkit that the build needs is a system package of the guest: the readiness check names what is missing, and the owner approves its installation (Task 11, Step 1). LM Studio in the guest is the `llmster` daemon or the AppImage at the pinned version, installed by the operator as [docs/PLATFORMS.md](../../PLATFORMS.md#lm-studio) describes. Write each `backend_version` into the pins file and generate the copy again.
+
+Add the attestation as in Task 14, Step 2, without `paging`, and with what this environment adds: the values of `.wslconfig`, the output of `wsl.exe --version` and the kernel that `uname -r` prints. Choose the splits of the `xlarge` files again with the probes of Task 14, Step 4: the baseline of the GPU and the memory of the guest differ from the first round, so a split of the first round is a starting value, not a result. The `2xlarge` files are probed inside Step 5, as in the first round.
+
+Status: not run. Published runs of other experiments exist under `raider-wsl` for Ollama, KoboldCpp and LM Studio. llama.cpp and ik_llama.cpp have not been built or run under WSL2 in a published run of this repository, and no split GGUF has been tried there except on Ollama 0.40.16.
+
+- [ ] **Step 5: Measure, with the logger on the Windows host**
+
+Under WSL2 the sampler of a job reads the swap counters of the guest: they can show paging, and with `swap=0` they show none. Only the Windows host can rule paging out, so the verdict rests on the attestation as in the first round. Start the logger of Task 14, Step 3 on the Windows side, from the file the first round saved, with a directory of its own:
+
+```bash
+mkdir -p "$WINDOWS_CHECKOUT/configs/local/code-generation/host-observations/wsl"
+powershell.exe -NoProfile -File "$(wslpath -w "$WINDOWS_CHECKOUT/configs/local/code-generation/host-logger.ps1")" -Evidence "$(wslpath -w "$WINDOWS_CHECKOUT/configs/local/code-generation/host-observations/wsl")"
+```
+
+Then carry out Task 15, with the names of this round and these differences:
+
+- Docker is stopped for the files beyond VRAM by stopping what Step 2 set up: Docker Desktop on the Windows side, or the Docker service of the guest.
+- The paging report reads the log from the Windows side: `--log "$WINDOWS_CHECKOUT/configs/local/code-generation/host-observations/wsl/windows-host-memory.csv"`, with `--campaigns results/code-generation/wsl-xlarge/campaign-*` and `--json configs/local/code-generation/host-paging-wsl-xlarge.json`. Its column `swap sampled by the job` is the guest's own reading here: an attestation of `none` is not borne out when the guest swapped, whatever the Windows host showed. Its column of the host's peak memory use is the figure the field notes give for the Windows host; leave `windows_host_used_gib_peak` out of the attestation, because an attestation is written before the run.
+- For `2xlarge`, tell the owner what the first round showed for each job, and ask for the time limit of this round before its first probe. A server that needs more memory than the guest has is ended by the guest, which has no swap: that job ends as `load_failed`, which is a result.
+
+Status: not run. Whether `wslpath -w` accepts a path that does not exist yet was not tried, so the directory is made first.
+
+- [ ] **Step 6: Publish the round**
+
+Carry out Task 16 for the directories of this round, in a pull request of its own, with the field notes under the WSL2 configuration; give the WSL version and the kernel there. `publish-results` needs a GitHub token in `GH_TOKEN`. If `gh auth status` works in the guest, publish from the guest as Task 16 does. If it does not, do not put a token into the guest on your own: copy the whole `report` directory of the in-VRAM campaign into a directory of the Windows checkout through `/mnt/c`, and run `publish-results --input` on that copy in Git Bash there, which creates this round's branch and pull request. Then add the other bundles in a new worktree of that branch, as Task 16, Step 3 does, copying each `report/bundle` directory from the guest. A report is a finished export; a campaign directory stays where it was measured.
+
+Status: not run. Publishing a `report` directory that was copied out of its campaign has not been tried; the publisher reads the bundle and its `publication.json` from that directory.
+
+### Task 18: Clean up
+
+The owner decided on 2026-12-17 that every download stays until the results are merged, and that then everything goes that no other experiment uses. Steps 1 and 3 belong to the end of each round. Step 2 waits for the merge of the results of both rounds.
 
 - [ ] **Step 1: Check that nothing of Part B still runs**
 
-A managed job stops its own server. Check that none is left: `netstat -ano | grep -E ':(8120|8121|8122|1234|11435) .*LISTENING'` prints nothing. If the second Ollama still listens on 11435, end it by the process id that `netstat` shows, never by its name: the owner's Ollama is also `ollama.exe`. Never stop the Ollama tray application.
+A managed job stops its own server. Check that none is left: `netstat -ano | grep -E ':(8120|8121|8122|1234|11435) .*LISTENING'` prints nothing on Windows, and `ss -ltn | grep -E ':(8120|8121|8122|1234|11435) '` prints nothing in the guest. If the second Ollama still listens on 11435, end it by the process id that `netstat` shows, never by its name: the owner's Ollama is also `ollama.exe`. Never stop the Ollama tray application. Stop the logger of the host's counters by the process id you wrote down, and no other PowerShell.
 
-- [ ] **Step 2: Delete the downloads and the imports**
+- [ ] **Step 2: After the merge, delete what no other experiment uses**
 
-Run this from the root of the main checkout. Delete the models of Part B under `models/` and their locks under `artifacts/`, unless the owner keeps them; leave alone every model directory that was on the machine before Task 13, such as `models/qwen38-27b` from the model offloading runs. Delete the store of the second Ollama, `.platforms/windows-11-native/ollama/ollama-models`, which holds a copy of every file an Ollama job imported. List the folders under `~/.lmstudio/models/llm-eval/` and delete those that Part B created; a folder that was there before belongs to another run. Delete `configs/local/code-generation/download-venv`. Remove the grading image with `docker image rm llm-eval-code-grader` if the owner does not want it kept. Once the owner has merged the results, remove the worktree of Task 16 and its branch. Report what was deleted and how much space it freed.
+Run this from the root of the main checkout, once the owner has merged the results of both rounds. Delete the model directories under `models/` and the locks under `artifacts/` that Task 13 added, by the list of Task 11, Step 2: a directory that was on the machine before, such as `models/qwen38-27b` from the model offloading runs, stays, and so does a file that the cases of another experiment name. The store of the second Ollama, `.platforms/windows-11-native/ollama/ollama-models`, holds a copy of every file an Ollama job imported, and it is the store of every managed Ollama job of this checkout, those of other experiments included, which import again when they next run. Ask the owner before you delete it, and never while a campaign runs: repeat the check for reservations of Task 11, Step 2 first. List the folders under `~/.lmstudio/models/llm-eval/` and delete those that Part B created; a folder that was there before belongs to another run. Delete `configs/local/code-generation/download-venv`, and remove the grading image with `docker image rm llm-eval-code-grader`. Remove the worktree of Task 16 and its branch. Keep `results/code-generation/` and `configs/local/code-generation/`: they are the raw records of what was published.
 
-- [ ] **Step 3: Restore LM Studio**
+In the guest, delete the same things in the WSL2 clone: the models and locks of Task 17, Step 3, the Ollama store under its `.platforms/windows-11-wsl2-ubuntu-26.04/ollama/ollama-models`, and the imports of LM Studio that this round created. The virtual disk of the guest does not shrink when files are deleted. Giving the space back to Windows needs every distribution shut down, so ask the owner first, and use what Microsoft's WSL documentation describes for the installed version: `wsl --manage Ubuntu-26.04 --set-sparse true`, or `Optimize-VHD` on the virtual disk.
 
-If LM Studio did not run when Task 11 recorded the host, quit it and check with `tasklist | grep -i "LM Studio"` that it is gone. If it ran, bring its server and its loaded models back to the recorded state, and check with `lms server status` and `lms ps`.
+Report what was deleted and how much space it freed.
+
+Status: not run. The two commands for the virtual disk are quoted from memory of Microsoft's documentation and were not checked: read `wsl --help` on the machine first.
+
+- [ ] **Step 3: Restore LM Studio and Docker**
+
+If LM Studio did not run when Task 11 recorded the host, quit it and check with `tasklist | grep -i "LM Studio"` that it is gone. If it ran, bring its server and its loaded models back to the recorded state, and check with `lms server status` and `lms ps`. Leave Docker Desktop as Task 11 found it: running if it ran, stopped if it did not.
 
 ## Validation evidence
 
@@ -5402,6 +5682,8 @@ Checked on 2026-12-07 and 2026-12-08 on Linux, in a cloud container without a GP
 - **Reviewed again, after Part A was carried out.** Three more reviewers read the tree of Part A: one for completeness against the request, one for correctness and one for the security of the grading lane. A verifier then tried to refute the most serious finding of each and confirmed all three. Their 19 findings were checked against the code and are answered in this document. A server that answers no request gets `load_failed` and no tier verdict. Under WSL2 the swap counters of the guest can show paging. A program that fills memory with small objects fails its calls instead of ending the script, and a script that ends after it started the program counts against the program, not against the lane. `disk_streamed` needs more bytes read during the run than the weights hold, and a disk counter that went backwards gives no figure, as in the legal models experiment. Ollama loads the model before the first request. The prompt names every rule that the static checks enforce. Fences are read in linear time and lose their indentation. An expected exception matches its subclasses. Late grading takes only known forms from an attempt, and the report escapes its table. The container has a kernel limit of processor time. The samples behind a placement record are kept. The readiness check asks for Docker when a campaign grades, and the nightly dependency check covers the grading image. The documents name the harnesses that are not measured, the limit of the per-call timer and what late grading needs. Two findings remain as open decisions 8 and 9.
 - **The checks of pull request 176** ran the whole suite on Windows and on Linux with Python 3.11, 3.12 and 3.13 at the revision that was merged: 1,058 tests in each of the six jobs, with 9 skipped on Windows (the five tests of the container's script at that revision, and four that need Bash, FFmpeg or POSIX process groups) and 2 on Linux. The checks of this revision run when it is pushed.
 - **The benchmark lookup** (Task 10). On 2026-12-09, `scripts/code_generation_evidence.py fetch` downloaded the 27 public leaderboard files, and `check` recomputed the 25 recorded scores of the 13 models from them and from the nightly discovery report of that day: all agree, after it had moved two scores to the newest release table that has their row. Its tests run every command without the network, the file listings against a scripted Hugging Face client.
+- **The decisions of 2026-12-17.** The tests cover what they added: cases beyond VRAM without a `grade` block, and no Docker asked of their jobs; grade cases written from a finished campaign directory, planned, and run through the plugin with a scripted container runner; part campaigns, one campaign for each case, and probes; an inventory kept when a copy is generated again; the report of the host's memory counters beside each attestation, against logs in the form the logger writes; and a run beyond VRAM ranked with the hidden tests of its grade job. The snippet of Task 15, Step 3 that sets the attestation ran on Linux against a generated copy, and a job planned from it carried the attestation; the snippet of Task 17, Step 3 that compares two locks ran against locks that `python -m llm_eval lock` wrote. Nothing of this ran on Windows, under WSL2, with a model or against a Docker daemon.
+- **Reviewed on 2026-12-17.** Three reviewers read the change of that day, one the code, one the Windows round of the runbook and one the WSL2 round, each against the code and the documents it rests on, and a verifier then tried to refute each finding. Of 34 findings, 31 were confirmed, two could not be decided from the repository and one was refuted; three were reported twice. All are answered in this document and in the code. The owner's confirmation of the paging attestation now comes before a run is graded or pushed, where the first draft asked for it after the push. The `2xlarge` files are probed inside the owner's decision on that tier, and a probe allows a request half an hour. The `2xlarge` jobs attest nothing on paging. The paging report judges `xlarge` jobs only, needs both of its counters all through an attempt, and counts swap that the job itself sampled. The rankings join a grade job that was published under another hardware configuration than its run. The WSL2 round uses a clone of its own, names what its preparation would install, and publishes by a path that exists. One reviewer also ran a real `xlarge` attempt without grading through the plugin, graded it with a case that `--grade-from` wrote, built both reports and read them with the index: the rankings then took the hidden tests from the grade job.
 - **A measured job without a model.** The tests of Task 6 run `generate` end to end against a loopback server that replies with the reference solutions, with a scripted launcher, scripted GPU readings and a scripted grader, for a run in VRAM, a run that left VRAM, an offloaded run, a server that never became ready, a fault of the setup and a missing grading image.
 - **Other Python versions and an unprivileged user.** On 2026-12-08 the whole suite of the finished tree also passed on Python 3.11 (`Ran 1,071 tests`, `OK (skipped=1)`), and the tests of this plan passed on Python 3.12 and as a user other than root, which is how the checks of a pull request run them.
 
@@ -5409,15 +5691,15 @@ Checked on 2026-12-07 and 2026-12-08 on Linux, in a cloud container without a GP
 
 ## Open decisions
 
-Part A needs none of these: it ships the recommended choices, and a different answer changes a later run or a small, named part of Part A. Part B needs the first before its first download. The spec gives the reasons.
+Part A needs none of these: it ships the recommended choices, and a different answer changes a later run or a small, named part of Part A. The owner settled items 1, 4 and 15 to 20 on 2026-12-17, in answer to the question what Part B needs decided; the others stand as recommended unless the owner says otherwise. The spec gives the reasons.
 
-1. **Downloads.** Decided on 2026-12-09: the owner left the choice of the model files to a review by published benchmarks and asked for every chosen file on all five harnesses. Task 10 repeats that review on the measuring machine and ends in a pull request; the owner's merge of it settles the list. Provisionally that is the 14 files of Task 11 (about 399 GiB, the five primary ones about 158 GiB). Still to approve by name: the base image of the grading container and the harness installations. Every size that is not in bytes is read again before its download, and a file whose size puts it in another tier goes back to the owner.
+1. **Downloads.** Decided on 2026-12-09: the owner left the choice of the model files to a review by published benchmarks and asked for every chosen file on all five harnesses. Task 10 repeats that review on the measuring machine and ends in a pull request; the owner's merge of it settles the list. Provisionally that is the 14 files of Task 11 (about 399 GiB, the five primary ones about 158 GiB). Decided on 2026-12-17: every file of the merged list with a plain permissive licence is approved in advance, with the base image of the grading container and the harness installations at the catalog's pins. The session still stops for a licence that is not plain permissive or was not read (gpt-oss, Devstral 2, Inkling 2 Mini, MiniMax-M2.5, Qwen3.5-9B), for a gated repository, for a file that the provisional list does not name, and for a program that is not a harness of the catalog (Task 11, Step 1). LM Studio at the pinned version is the owner's to install.
 2. **The `large` bound.** Recommended: 85 % of the GPU budget, 18.7 GiB on the Raider, from the baseline and rise that hardware fit published. A higher bound admits files that the capacity rule is likely to fail; the constant is `IN_VRAM_SHARE` in `placement.py`, and the diagram and two tests state the number.
-3. **Primary models and origin.** Decided on 2026-12-09 by the rule of the candidate review, which Task 10 applies again: the model with the best independent coding score read at its source, not its origin. Four US models are in the matrix, none as a primary file. Open: whether Phi-4-reasoning-plus becomes the `medium` primary once a run shows that it answers within the cap. A change of the `primary` flag in the matrix needs a run of the script.
-4. **Grading inside the job.** Recommended: yes, with Docker on each measuring host. Without it, remove the `grade` block and grade later (Task 15, Step 5).
+3. **Primary models and origin.** Decided on 2026-12-09 by the rule of the candidate review, which Task 10 applies again: the model with the best independent coding score read at its source, not its origin. Four US models are in the matrix, none as a primary file. Open until a run shows it: whether Phi-4-reasoning-plus becomes the `medium` primary once it answers within the cap. A change of the `primary` flag in the matrix needs a run of the script.
+4. **Grading inside the job.** Decided on 2026-12-17: in the job for `small`, `medium` and `large`, with Docker on the measuring host; by a later grade job for `xlarge` and `2xlarge`, whose campaigns run with Docker stopped, because a job that grades needs the daemon from its start and beyond VRAM the memory of the host is what is measured. The matrix states this as `late_grading`, and the top-five guide takes the hidden tests of such a run from the grade job of its attempt. A host without Docker grades everything later (Task 15, Step 5).
 5. **Reasoning.** Changed on 2026-12-09 with the choice of models: no case sends Ollama's `think`, so all five harnesses run the model's default inside the output cap, as the published scores did. Until then the Ollama cases sent `think: false`, or `"low"` for gpt-oss, which made Ollama alone answer without reasoning. To go back for one model, set `think` in its matrix entry and run the script. An explicit setting on every harness still needs a check of what each accepts.
 6. **An invalid reply fails the attempt.** Recommended: keep the rule of the other content experiments. Counting a reply without a code block as wrong inside a successful attempt would change the shared request loop.
-7. **Extra engine arguments.** Recommended: refuse them. If Task 15, Step 4 shows that a harness needs a flag to read a file larger than memory, allow that flag by name in `placement.py`, with a test.
+7. **Extra engine arguments.** Recommended: refuse them. If Task 15, Step 4 shows that a harness needs a flag to read a file larger than memory, the session names the flag to the owner; allowing it by name in `placement.py`, with a test, is a change of its own.
 8. **A separate result channel for the grader.** Recommended: not in this version. The container protects the host, and the harness bounds and checks what comes back, but a program that sets out to forge its counts still could. A child process for the program, with the tests kept in the parent, would close that. It would also give a call that stays inside one built-in operation a limit of its own, where the timer of this version cannot interrupt it, and it would end the program when the harness is gone, where this version relies on the kernel's limit of processor time.
 9. **More harnesses.** The repository supports eleven harnesses, and this experiment measures the five that load one GGUF file; a case for vLLM, SGLang, KTransformers, Accelerate, AirLLM or Strata is refused, and the experiment guide says so. Recommended: measure the five first. AirLLM's layer streaming is the next candidate for the disk lane; it needs the worker protocol, which the shared request loop does not speak.
 10. **The report builder's line splitting.** `reporting/experiment.py` reads `requests.jsonl` with `str.splitlines()`, which also splits at U+2028, U+2029 and U+0085, so a saved reply that holds one of them breaks the report of its experiment. This plugin writes its rows with such characters escaped and changes no shared code. Recommended: split at the newline only in the report builder, in a change of its own, because any experiment with `save_outputs` can meet it.
@@ -5425,3 +5707,9 @@ Part A needs none of these: it ships the recommended choices, and a different an
 12. **A program that breaks a rule of the prompt is not run.** A program with a forbidden import, call or name fails the static checks and its hidden tests count as failed. The prompt now names every such rule. Recommended: keep it, as a rule of the task like the line budget. The alternative is to run every program that parses, since the container and not the list is the boundary; `pass_at_1` would then say nothing about the rules.
 13. **The grading image in the readiness check.** The readiness check asks for the Docker CLI and a reachable daemon when a campaign grades; it does not look for the image. Recommended: leave it so. A graded job resolves the image before it loads a model, so a missing image costs seconds.
 14. **More tasks and languages.** Recommended: measure first with the six tasks, then extend the suite with tasks from real work, in a suite outside the repository.
+15. **Operating systems.** Decided on 2026-12-17: both native Windows and then WSL2 (Task 17). Native Ubuntu is not part of this measurement.
+16. **Paging evidence on Windows.** Decided on 2026-12-17: the session samples the memory counters of the Windows host through every `xlarge` job and records what they showed, and the owner confirms the `paging` attestation before a run is graded or published (Task 15, Step 3). The verdict of a record still rests on the attestation, which a job takes from the inventory before it runs: a run whose counters do not bear its attestation out is run again and not published. The rule that reads the counters is a working rule of this plan, printed with every report; its three numbers are the owner's to change.
+17. **The time of the `2xlarge` group.** Decided on 2026-12-17: MiniMax-M2.5 runs on llama.cpp first; the session reports its token rate with a projection, and the owner sets the time limit for the other nine jobs (Task 15, Step 4). The 1,024-token cap stays. The two LM Studio jobs of files that are split into parts are expected to end as `load_failed`, which is accepted as a result; teaching the launcher to import every part is a change of its own.
+18. **A file in another tier.** Decided on 2026-12-17: take another quantization of the same model that lies in the tier (rule 5 of the candidate review); the model does not move to the tier its file has. The replacing file is not in the provisional list, so the session names it to the owner before its download.
+19. **Cleanup.** Decided on 2026-12-17: every downloaded file and the grading image stay until the results of both rounds are merged; then everything is deleted that no other experiment uses (Task 18).
+20. **The start, and the machine.** Decided on 2026-12-17: the owner says when the measurement starts ("I'll let you know when to start"). Part B needs the machine alone and at one commit until its last job has finished. That Task 10 and the first two steps of Task 11 may run before that word is this plan's reading of the answer, which Task 11, Step 3 states as such.

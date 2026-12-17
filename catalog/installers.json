@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-12-16",
+  "checked_on": "2026-12-17",
   "qualification": "Recipe pins, not verified laptop installations. Transitive Python dependencies are captured with pip freeze after installation; not a fully hashed dependency lock.",
   "harness_packages": [
     "psutil==7.2.2"
@@ -17,12 +17,12 @@
     "llama.cpp": {
       "kind": "cmake",
       "repository": "https://github.com/ggml-org/llama.cpp.git",
-      "revision": "1579b02545274244eb159d204218d8dfab37baf0"
+      "revision": "7b923e60af99239b876f33c192b736623ab573cf"
     },
     "ik_llama.cpp": {
       "kind": "cmake",
       "repository": "https://github.com/ikawrakow/ik_llama.cpp.git",
-      "revision": "30df28a3fac15821d256edd118c9f9b1352394aa"
+      "revision": "131e3178fdcb123f0a7239ad09824fc3478df549"
     },
     "ktransformers": {
       "kind": "pip",
@@ -35,18 +35,18 @@
     },
     "ollama": {
       "kind": "archive",
-      "version": "0.40.22",
+      "version": "0.40.23",
       "assets": {
         "linux": {
-          "url": "https://github.com/ollama/ollama/releases/download/v0.40.22/ollama-linux-amd64.tar.zst",
-          "sha256": "6145ff43ff5238ad5ff4ddec271f45ab87e6f068dd6be8c288b95417e78c4bc2",
-          "bytes": 1681162041,
+          "url": "https://github.com/ollama/ollama/releases/download/v0.40.23/ollama-linux-amd64.tar.zst",
+          "sha256": "fbf188459b018a528cfac8b6b0c084bf090999a4d68e7508d74cc714b30b5963",
+          "bytes": 1761554062,
           "filename": "ollama-linux-amd64.tar.zst"
         },
         "windows": {
-          "url": "https://github.com/ollama/ollama/releases/download/v0.40.22/ollama-windows-amd64.zip",
-          "sha256": "8c07d3b7cdc20d8d5a5e129b44f2001e1bd55a06623c448ddcfa91673103f0a8",
-          "bytes": 1770695005,
+          "url": "https://github.com/ollama/ollama/releases/download/v0.40.23/ollama-windows-amd64.zip",
+          "sha256": "c43626a8ce01eb4c7b87cc2feca472871ce4acf040c8a3ddccde176e02af8358",
+          "bytes": 1819531063,
           "filename": "ollama-windows-amd64.zip"
         }
       }
@@ -105,7 +105,7 @@
     "strata": {
       "kind": "strata",
       "repository": "https://github.com/Niko1221/Strata.git",
-      "revision": "5b5df5c206da229f3b68069034b8f85d7eff482b"
+      "revision": "4f07a6b1821ddb9f367ed113d68341d7761b1ceb"
     },
     "lmstudio": {
       "kind": "lmstudio",

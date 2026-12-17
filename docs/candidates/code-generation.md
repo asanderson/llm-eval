@@ -51,7 +51,7 @@ Rows are in the order of the matrix: the first file of a tier is its primary one
 
 The fourteen files are thirteen models of six developers; Qwen3.8-27B appears at two precisions. Four US models have evidence that was read at its source: Phi-4 and Phi-4-reasoning-plus (`medium`), Inkling 2 Mini (`large`) and gpt-oss-120b (`xlarge`). No US model of the `small` or the `2xlarge` tier has such evidence near the top of its tier.
 
-Sizes without bytes are planning figures: read the file names, sizes and the newest commit of each repository again before a download is approved, and choose another quantization, or move the row, when a size puts a file in another tier. The [plan](../superpowers/plans/2026-12-07-code-generation.md#part-b-the-first-measurement-on-the-raider) has the steps.
+Sizes without bytes are planning figures: read the file names, sizes and the newest commit of each repository again before a download is approved, and choose another quantization of the same model when a size puts a file in another tier: the owner decided on 2026-12-17 that a model does not move to the tier its file has. The [plan](../superpowers/plans/2026-12-07-code-generation.md#part-b-the-first-measurement-on-the-raider) has the steps.
 
 ## Left out
 

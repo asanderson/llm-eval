@@ -187,7 +187,7 @@ The independent check found these models, which the review did not list. They ha
    - The catalog says that no GGUF or llama.cpp support is verified for `nemotron-super-vl-120b` ([NVIDIA](../MODELS.md#nvidia)). But ggml-org and unsloth publish GGUF files, and LM Studio lists the model.
    - `qwen4-35b-moe` stays conditional until a pinned engine loads it ([Qwen](../MODELS.md#qwen)). But it ran on Ollama 0.40.21 and LM Studio 0.4.29+2.
    - The Inkling 2 Mini row says that Ollama announced the model for Apple silicon ([Thinking Machines Lab](../MODELS.md#thinking-machines-lab)). But it ran on Windows with Ollama 0.40.21.
-   - Sico-GUI now has weights, so its deferral in `catalog/model-discovery.json` and in [announced, weights not published yet](../MODEL_CANDIDATES.md#announced-weights-not-published-yet) is out of date.
+   - Sico-GUI now has weights, so its deferral in `catalog/model-discovery.json` and in [announced, weights not published yet](../MODEL_CANDIDATES.md#announced-weights-not-published-yet) is out of date. (Done on 2026-12-17: both now record it as rejected.)
 9. **US status.**
    - Unverified for Flint 1.1 (San Francisco or London), RWKV7-G1m, Iris-Content-Guard (base not stated) and H2O.ai.
    - Ergo names no base model. This review left its status unclear, but the summarization review counts it as a US model.
