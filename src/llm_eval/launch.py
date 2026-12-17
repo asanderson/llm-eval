@@ -131,6 +131,7 @@ def launch_spec(config, state, workdir):
         if not p.is_relative_to(root) or not p.exists():
             raise ValueError(f'launch.{name} must exist inside the locked artifact root')
         return str(p)
+    no_speculation=config.get('speculative_decoding','disabled')=='disabled'
     ctx=str(config['context_tokens']); threads=str(launch.get('threads',min(16,bounds['threads']))); layers=str(launch.get('gpu_layers',20))
     if not threads.isdigit() or not 1<=int(threads)<=bounds['threads']:
         raise ValueError('launch.threads exceeds hardware profile capacity')
@@ -225,6 +226,9 @@ def launch_spec(config, state, workdir):
               '--import-mode',mode,'--state',state_file,'--load-timeout',str(config.get('load_timeout_s',900))]
         expected=state.get('plan',{}).get('recipe',{}).get('version')
         if expected:argv+=['--expected-version',expected]
+        # LM Studio turns on speculative decoding by itself for a GGUF with an MTP head ("creating MTP draft context" in its
+        # server log, seen with 0.4.30+2). Without a recorded setting it stays off, as docs/METHODOLOGY.md asks.
+        if no_speculation:argv.append('--no-speculative-draft-mtp')
         cleanup=[[py,'-m','llm_eval.lmstudio','cleanup','--lms',exe,'--state',state_file]]
     else:raise ValueError('No launch recipe for platform')
     extra=launch.get('extra_args',[])
@@ -240,6 +244,9 @@ def launch_spec(config, state, workdir):
     names=[v.split('=',1)[0] for v in extra]
     if any(n in protected for n in names):
         raise ValueError('Extra engine arguments cannot override controlled model, network, or execution options')
+    if platform=='lmstudio' and no_speculation and any(n.startswith('--speculative-draft') for n in names):
+        raise ValueError('Extra engine arguments cannot turn on speculative decoding while speculative_decoding is disabled: record '
+                         'the setting in speculative_decoding first')
     if platform in {'llama.cpp','ik_llama.cpp'} and any(n.replace('_','-') in LLAMA_SERVER_TEMPLATE_OPTIONS for n in names):
         raise ValueError("Extra engine arguments cannot override the chat template: llama-server runs with --jinja and the GGUF's own template")
     if platform=='llama.cpp' and any(n.replace('_','-') in LLAMA_CPP_LOG_OPTIONS for n in names):

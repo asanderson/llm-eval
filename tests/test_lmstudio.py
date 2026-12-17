@@ -234,6 +234,33 @@ class LaunchAndSetupTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'gpu_offload'):
                 launch_spec(c, state, tmp)
 
+    def test_launch_turns_off_the_speculation_lm_studio_starts_by_itself(self):
+        """LM Studio loads a GGUF that has an MTP head with speculative decoding on unless `lms load` is told otherwise."""
+        off = '--no-speculative-draft-mtp'
+        with tempfile.TemporaryDirectory() as tmp:
+            c = read_json(ROOT / 'configs/runs/lmstudio.example.json')
+            (Path(tmp) / 'model.gguf').write_bytes(b'fixture')
+            c.update(artifact_root=tmp, served_model='eval-model')
+            state = {'plan': {'platform': 'lmstudio', 'os_id': c['os_id'], 'prefix': tmp, 'recipe': {'version': PINNED}},
+                     'python': 'python', 'executable': '/opt/lms'}
+
+            def argv(setting, extra=()):
+                c['launch'] = {'model_file': 'model.gguf', 'gpu_offload': 'max', 'extra_args': list(extra)}
+                c.pop('speculative_decoding', None)
+                if setting is not None:
+                    c['speculative_decoding'] = setting
+                return launch_spec(c, state, tmp)['argv']
+
+            self.assertEqual(argv('disabled').count(off), 1)
+            self.assertEqual(argv(None).count(off), 1)      # a config that records no setting gets none switched on
+            self.assertEqual(argv('disabled', ['--flash-attention'])[-2:], [off, '--flash-attention'])
+            self.assertNotIn(off, argv('draft-mtp, LM Studio default'))
+            tuned = ['--speculative-draft-mtp', '--speculative-draft-max-tokens', '3']
+            self.assertEqual(argv('draft-mtp, up to 3 draft tokens', tuned)[-3:], tuned)
+            for extra in (tuned, ['--speculative-draft-simple'], ['--speculative-draft-model=llm-eval/x/y.gguf']):
+                with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, 'speculative_decoding'):
+                    argv('disabled', extra)
+
     def test_install_plan_declares_operator_installed_app_and_no_build_tools(self):
         for os_id in OS_IDS:
             plan = install_plan(ROOT, 'lmstudio', os_id, ROOT / '.not-created')
