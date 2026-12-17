@@ -299,6 +299,27 @@
       "artifact_sha256": [],
       "candidate_comparison_sha256": null,
       "case": "legal-score",
+      "code_revision": "7d72dc4f68ca469c3d977f0db4b722f9fa3751f7",
+      "cohort_digests": [
+        "21b16ea79402d6c206a66a5cffe1e72e399a95e834378df6d4218a9acb367964",
+        "2b84952b48d7cc73aff192a6fa11e20e65a148cb2ef36e76774536f3cddfd280",
+        "edacf301b4957f63ce51eb03e0b7ef3dc91def563f4125e8e60ab5aab1846742"
+      ],
+      "config_sha256": null,
+      "job_id": "score-legal-models-1-29d5acead93f",
+      "model": "llm-eval-nemotron-nano-30b",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "legal-models/campaign-20261216T074041Z-8fb3e55a-score-legal-models-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {}
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "legal-score",
       "code_revision": "7b0e2ac849f9511cf9b51fd1f769914b941249be",
       "cohort_digests": [
         "098bab0f1df558e092979b7b37453329be469ed7dec537ab657b9fb9e4235df7",
