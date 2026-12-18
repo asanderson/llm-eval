@@ -14,7 +14,7 @@ Read each table from left to right after the server name. Higher quality wins, t
 | [Embedding models](#embedding-models) | [raider-windows](#embedding-models-raider-windows-windows-11-native) |
 | [Hardware fit](#hardware-fit) | [raider-windows](#hardware-fit-raider-windows-windows-11-native) · [raider-wsl](#hardware-fit-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
 | [Legal models](#legal-models) | [raider-windows](#legal-models-raider-windows-windows-11-native) · [raider-wsl](#legal-models-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
-| [Model offloading](#model-offloading) | [raider-windows](#model-offloading-raider-windows-windows-11-native) · [raider-wsl](#model-offloading-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
+| [Model offloading](#model-offloading) | [raider-windows](#model-offloading-raider-windows-windows-11-native) · [raider-windows-20-layers](#model-offloading-raider-windows-20-layers-windows-11-native) · [raider-windows-32-layers](#model-offloading-raider-windows-32-layers-windows-11-native) · [raider-wsl](#model-offloading-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
 | [Summarization](#summarization) | [raider-windows](#summarization-raider-windows-windows-11-native) |
 | [Transcription](#transcription) | [raider-windows](#transcription-raider-windows-windows-11-native) |
 | [Visual analysis](#visual-analysis) | [raider-windows](#visual-analysis-raider-windows-windows-11-native) |
@@ -309,15 +309,31 @@ Short answers can pass these smoke checks. Verify sustained output and paging on
 
 [All runs and settings](results/index/recommended/raider-windows/model-offloading.md)
 
-category-smoke (9 tasks · 27 requests · 4096 context tokens · 2048 output cap) **Best quality · 3 of 69 eligible pairs.**
+category-smoke (9 tasks · 27 requests · 4096 context tokens · 2048 output cap) **Best quality · 5 of 98 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | Checks passed | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---|
-| 1 | inkling2-mini-26b | Ollama | 100.00% | 10.67 | [2026-12-04](results/model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1/README.md "Job offload-model-offloading-1-0846483be630") |
-| 2 | inkling2-mini-26b | LM Studio | 100.00% | 12.33 | [2026-12-04](results/model-offloading/campaign-20261204T142552Z-8f7bcee0-offload-model-offloading-1/README.md "Job offload-model-offloading-1-43d615bb4763") |
-| 3 | qwen35-122b-moe | LM Studio | 100.00% | 23.71 | [2026-12-05](results/model-offloading/campaign-20261205T063937Z-e5b963f8-offload-model-offloading-1/README.md "Job offload-model-offloading-1-02b8e8db0a72") |
-| 4 | kimi-linear-48b | Ollama | 88.89% | 0.1408 | [2026-11-15](results/model-offloading/campaign-20261115T140213Z-85f189ba-offload-model-offloading-1/README.md "Job offload-model-offloading-1-400d91c422e5") |
-| 5 | kimi-linear-48b | LM Studio | 88.89% | 0.1431 | [2026-11-15](results/model-offloading/campaign-20261115T140213Z-85f189ba-offload-model-offloading-1/README.md "Job offload-model-offloading-1-fdca39ed8f98") |
+| 1 | inkling2-mini-26b | ik_llama.cpp | 100.00% | 2.842 | [2026-12-18](results/model-offloading/campaign-20261218T070702Z-bcd806b0-offload-model-offloading-1/README.md "Job offload-model-offloading-1-88d9fa6a9dde") |
+| 2 | inkling2-mini-26b | llama.cpp | 100.00% | 8.668 | [2026-12-18](results/model-offloading/campaign-20261218T070702Z-bcd806b0-offload-model-offloading-1/README.md "Job offload-model-offloading-1-44dca7f51f77") |
+| 3 | inkling2-mini-26b | Ollama | 100.00% | 10.62 | [2026-12-18](results/model-offloading/campaign-20261218T070702Z-bcd806b0-offload-model-offloading-1/README.md "Job offload-model-offloading-1-0846483be630") |
+| 4 | inkling2-mini-26b | LM Studio | 100.00% | 11.1 | [2026-12-18](results/model-offloading/campaign-20261218T070702Z-bcd806b0-offload-model-offloading-1/README.md "Job offload-model-offloading-1-43d615bb4763") |
+| 5 | inkling2-mini-26b | KoboldCpp | 100.00% | 11.44 | [2026-12-18](results/model-offloading/campaign-20261218T070702Z-bcd806b0-offload-model-offloading-1/README.md "Job offload-model-offloading-1-8ae344a3999b") |
+
+<a id="model-offloading-raider-windows-20-layers-windows-11-native"></a>
+
+### raider-windows-20-layers · windows-11-native
+
+[All runs and settings](results/index/recommended/raider-windows-20-layers/model-offloading.md)
+
+No complete, eligible measurement yet.
+
+<a id="model-offloading-raider-windows-32-layers-windows-11-native"></a>
+
+### raider-windows-32-layers · windows-11-native
+
+[All runs and settings](results/index/recommended/raider-windows-32-layers/model-offloading.md)
+
+No complete, eligible measurement yet.
 
 <a id="model-offloading-raider-wsl-windows-11-wsl2-ubuntu-26.04"></a>
 

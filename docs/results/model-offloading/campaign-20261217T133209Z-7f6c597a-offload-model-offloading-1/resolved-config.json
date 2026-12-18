@@ -1,0 +1,382 @@
+{
+  "experiment": {
+    "experiment_run_id": "offload-model-offloading-1",
+    "experiment_id": "model-offloading",
+    "version": 1,
+    "mode": "matched-performance",
+    "job_ids": [
+      "offload-model-offloading-1-3f9bbd0237b9",
+      "offload-model-offloading-1-3544c0ce4c82"
+    ],
+    "campaign_id": "matched-offload-windows",
+    "code_revision": "d1fb06ce39eb9cd82b22f2b906df0bd0b0680c30"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "offload-model-offloading-1-3f9bbd0237b9",
+      "experiment_run_id": "offload-model-offloading-1",
+      "experiment_id": "model-offloading",
+      "experiment_version": 1,
+      "mode": "matched-performance",
+      "case_id": "llama33-70b-q4km",
+      "hardware_config_id": "raider-windows-20-layers",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native",
+        "overrides": {
+          "launch": {
+            "model_file": "Llama-3.3-70B-Instruct-Q4_K_M.gguf",
+            "threads": 16,
+            "gpu_layers": 20
+          }
+        }
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "config": {
+          "schema_version": 1,
+          "model_id": "llama33-70b",
+          "os_id": "windows-11-native",
+          "lane": "offload",
+          "context_tokens": 16384,
+          "max_output_tokens": 1024,
+          "repeats": 3,
+          "warmups": 1,
+          "temperature": 0.0,
+          "seed": 20261005,
+          "concurrency": 1,
+          "timeout_s": 900,
+          "load_timeout_s": 1800,
+          "telemetry_interval_s": 1.0,
+          "ram_budget_gib": 46,
+          "gpu_budget_gib": 22,
+          "suite": "[local path omitted]",
+          "backend_version": "1579b02545274244eb159d204218d8dfab37baf0",
+          "tokenizer_revision": "bartowski/Llama-3.3-70B-Instruct-GGUF@b6c5c9f176f3279204034e1d16d393105e95cb88 (tokenizer embedded in locked GGUF)",
+          "chat_template_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+          "placement_notes": "Matched placement pair: 20 and 32 of 81 layers requested on the GPU, per hardware configuration (arch llama, 39.6 GiB weights), 16 CPU threads, context 16384, sampling greedy, cache_prompt false. llama-server is started by the harness with --jinja (the chat template of the GGUF); its CUDA 13.3 runtime DLLs come from the CUDA Toolkit bin\\x64 directory, which offload.py puts first on PATH. Actual placement is in the backend log of each attempt.",
+          "hardware_attestation": {
+            "bios": "E1824IMS.318",
+            "os_build": "10.0.26300.10253",
+            "nvidia_driver": "610.74",
+            "ac_connected": true,
+            "ram_configured_mhz": [
+              6400,
+              6400
+            ],
+            "msi_power_fan_profile": "not observed in this run (Best Performance was user-reported on 2026-11-08)",
+            "mux_hybrid_setting": "not observed in this run (MSHybrid was observed on 2026-11-08)",
+            "gpu_tgp_power_limit": "nvidia-smi power.limit N/A; default 95 W, max 175 W",
+            "model_ssd_filesystem": "Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS, NTFS C:, 196 GiB free when this config was written",
+            "model_path": "[local path omitted]",
+            "other_workloads": "Model-offloading run of 2026-12-17 (context 4096, sampling greedy, platforms ollama, koboldcpp, llama.cpp, ik_llama.cpp, lmstudio), LM Studio served by a headless daemon the harness starts. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running.",
+            "windows_power_plan": "Balanced",
+            "process_environment": "offload.py run started llm-eval run with the CUDA Toolkit 13.3 bin\\x64 and bin directories first on PATH and CUDA_PATH and CUDA_PATH_V13_3 set to the toolkit (offload.py run_env), as in a session started after the toolkit install; the workers and the servers they start inherit that environment. llama-server loads the CUDA runtime from bin\\x64."
+          },
+          "save_outputs": false,
+          "cache_condition": "warm process, repeated prompt, cache_prompt=false requested",
+          "speculative_decoding": "disabled",
+          "reasoning_mode": "model default; OpenAI-protocol harnesses may return reasoning inline in content",
+          "platform": "llama.cpp",
+          "protocol": "openai",
+          "served_model": "llm-eval-llama33-70b",
+          "request_usage": true,
+          "request_options": {
+            "cache_prompt": false
+          },
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "launch": {
+            "model_file": "Llama-3.3-70B-Instruct-Q4_K_M.gguf",
+            "threads": 16,
+            "gpu_layers": 20
+          },
+          "sampling": "greedy"
+        },
+        "server_mode": "managed"
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "25a2a9205d0936b6da92a04d8c55cb73f9eaa3fd7fd2b8560e1c1663c03c3c00",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "ed6ef33ff3341ebc2ecfcc33dd4952d3c0ce63acf49b6862000f7c9e1cd66f27"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "464da3d48513e69ee64289126ab23f2c0546f70cd1ff4599387da396c5b1402f"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "offload-model-offloading-1-3544c0ce4c82",
+      "experiment_run_id": "offload-model-offloading-1",
+      "experiment_id": "model-offloading",
+      "experiment_version": 1,
+      "mode": "matched-performance",
+      "case_id": "llama33-70b-q4km",
+      "hardware_config_id": "raider-windows-32-layers",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native",
+        "overrides": {
+          "launch": {
+            "model_file": "Llama-3.3-70B-Instruct-Q4_K_M.gguf",
+            "threads": 16,
+            "gpu_layers": 32
+          }
+        }
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "config": {
+          "schema_version": 1,
+          "model_id": "llama33-70b",
+          "os_id": "windows-11-native",
+          "lane": "offload",
+          "context_tokens": 16384,
+          "max_output_tokens": 1024,
+          "repeats": 3,
+          "warmups": 1,
+          "temperature": 0.0,
+          "seed": 20261005,
+          "concurrency": 1,
+          "timeout_s": 900,
+          "load_timeout_s": 1800,
+          "telemetry_interval_s": 1.0,
+          "ram_budget_gib": 46,
+          "gpu_budget_gib": 22,
+          "suite": "[local path omitted]",
+          "backend_version": "1579b02545274244eb159d204218d8dfab37baf0",
+          "tokenizer_revision": "bartowski/Llama-3.3-70B-Instruct-GGUF@b6c5c9f176f3279204034e1d16d393105e95cb88 (tokenizer embedded in locked GGUF)",
+          "chat_template_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+          "placement_notes": "Matched placement pair: 20 and 32 of 81 layers requested on the GPU, per hardware configuration (arch llama, 39.6 GiB weights), 16 CPU threads, context 16384, sampling greedy, cache_prompt false. llama-server is started by the harness with --jinja (the chat template of the GGUF); its CUDA 13.3 runtime DLLs come from the CUDA Toolkit bin\\x64 directory, which offload.py puts first on PATH. Actual placement is in the backend log of each attempt.",
+          "hardware_attestation": {
+            "bios": "E1824IMS.318",
+            "os_build": "10.0.26300.10253",
+            "nvidia_driver": "610.74",
+            "ac_connected": true,
+            "ram_configured_mhz": [
+              6400,
+              6400
+            ],
+            "msi_power_fan_profile": "not observed in this run (Best Performance was user-reported on 2026-11-08)",
+            "mux_hybrid_setting": "not observed in this run (MSHybrid was observed on 2026-11-08)",
+            "gpu_tgp_power_limit": "nvidia-smi power.limit N/A; default 95 W, max 175 W",
+            "model_ssd_filesystem": "Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS, NTFS C:, 196 GiB free when this config was written",
+            "model_path": "[local path omitted]",
+            "other_workloads": "Model-offloading run of 2026-12-17 (context 4096, sampling greedy, platforms ollama, koboldcpp, llama.cpp, ik_llama.cpp, lmstudio), LM Studio served by a headless daemon the harness starts. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running.",
+            "windows_power_plan": "Balanced",
+            "process_environment": "offload.py run started llm-eval run with the CUDA Toolkit 13.3 bin\\x64 and bin directories first on PATH and CUDA_PATH and CUDA_PATH_V13_3 set to the toolkit (offload.py run_env), as in a session started after the toolkit install; the workers and the servers they start inherit that environment. llama-server loads the CUDA runtime from bin\\x64."
+          },
+          "save_outputs": false,
+          "cache_condition": "warm process, repeated prompt, cache_prompt=false requested",
+          "speculative_decoding": "disabled",
+          "reasoning_mode": "model default; OpenAI-protocol harnesses may return reasoning inline in content",
+          "platform": "llama.cpp",
+          "protocol": "openai",
+          "served_model": "llm-eval-llama33-70b",
+          "request_usage": true,
+          "request_options": {
+            "cache_prompt": false
+          },
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "launch": {
+            "model_file": "Llama-3.3-70B-Instruct-Q4_K_M.gguf",
+            "threads": 16,
+            "gpu_layers": 32
+          },
+          "sampling": "greedy"
+        },
+        "server_mode": "managed"
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "8425d213797486b0c9d22f911e957535c3d9aacad359e6fe634b850170c83968",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "ed6ef33ff3341ebc2ecfcc33dd4952d3c0ce63acf49b6862000f7c9e1cd66f27"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "464da3d48513e69ee64289126ab23f2c0546f70cd1ff4599387da396c5b1402f"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "83acbbe4c3c7f3c62209f6893573b9d765f34e7ecb2e96ec6530bb217fd1f1c9",
+    "8d866a700ec5141ed675d2368b79509fc4c33d28b6041d93793db3b8bf71aab4",
+    "f2e69f11cacd2dc87edb3c0645fcad2d5f281646e58db49cf578c96bfdea9fa6",
+    "1c1a03ad17e8585846c2aab40b15c228dda5f05a73c4c58bb381c00af1089026",
+    "ba9137cf502a435e6a34c2d02bc2b26a8951229f147ee5aba5c2911d17c3adc0",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "ed6ef33ff3341ebc2ecfcc33dd4952d3c0ce63acf49b6862000f7c9e1cd66f27",
+    "464da3d48513e69ee64289126ab23f2c0546f70cd1ff4599387da396c5b1402f"
+  ]
+}

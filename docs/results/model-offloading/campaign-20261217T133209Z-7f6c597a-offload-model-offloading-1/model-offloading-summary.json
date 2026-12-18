@@ -1,0 +1,1610 @@
+[
+  {
+    "attempt_id": "fde9cbacde5e45439d81fdcea0952520",
+    "benchmark": "matched-offload-v1",
+    "controls": {
+      "artifact_sha256": "5bdcb9b7a23e8829881ed4cedd95b318a8e61979e927846b93e99d3d200f2b1b",
+      "code_revision": "d1fb06ce39eb9cd82b22f2b906df0bd0b0680c30",
+      "config": {
+        "backend_version": "1579b02545274244eb159d204218d8dfab37baf0",
+        "cache_condition": "warm process, repeated prompt, cache_prompt=false requested",
+        "chat_template_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+        "concurrency": 1,
+        "context_tokens": 16384,
+        "gpu_budget_gib": 22,
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "lane": "offload",
+        "load_timeout_s": 1800,
+        "max_output_tokens": 1024,
+        "model_id": "llama33-70b",
+        "platform": "llama.cpp",
+        "protocol": "openai",
+        "ram_budget_gib": 46,
+        "reasoning_mode": "model default; OpenAI-protocol harnesses may return reasoning inline in content",
+        "repeats": 3,
+        "request_options": {
+          "cache_prompt": false
+        },
+        "request_usage": true,
+        "sampling": "greedy",
+        "save_outputs": false,
+        "schema_version": 1,
+        "seed": 20261005,
+        "served_model": "llm-eval-llama33-70b",
+        "speculative_decoding": "disabled",
+        "telemetry_interval_s": 1.0,
+        "temperature": 0.0,
+        "timeout_s": 900,
+        "tokenizer_revision": "bartowski/Llama-3.3-70B-Instruct-GGUF@b6c5c9f176f3279204034e1d16d393105e95cb88 (tokenizer embedded in locked GGUF)",
+        "warmups": 1
+      },
+      "hardware_profile_sha256": "c3107e2d0ea738fba43f65a877fbfb653e743d5df7fbc5c1cda3a03d8706377e",
+      "harness_version": "0.3.0",
+      "physical_host_id": "raider",
+      "server_mode": "managed",
+      "suite_sha256": "374daca07b0bb79b81c4d059bba931c8941b7ce8f1d43de0b5229f41fb666d58"
+    },
+    "hardware_attestation": {
+      "ac_connected": true,
+      "bios": "E1824IMS.318",
+      "gpu_tgp_power_limit": "nvidia-smi power.limit N/A; default 95 W, max 175 W",
+      "model_path": "[local path omitted]",
+      "model_ssd_filesystem": "Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS, NTFS C:, 196 GiB free when this config was written",
+      "msi_power_fan_profile": "not observed in this run (Best Performance was user-reported on 2026-11-08)",
+      "mux_hybrid_setting": "not observed in this run (MSHybrid was observed on 2026-11-08)",
+      "nvidia_driver": "610.74",
+      "os_build": "10.0.26300.10253",
+      "other_workloads": "Model-offloading run of 2026-12-17 (context 4096, sampling greedy, platforms ollama, koboldcpp, llama.cpp, ik_llama.cpp, lmstudio), LM Studio served by a headless daemon the harness starts. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running.",
+      "process_environment": "offload.py run started llm-eval run with the CUDA Toolkit 13.3 bin\\x64 and bin directories first on PATH and CUDA_PATH and CUDA_PATH_V13_3 set to the toolkit (offload.py run_env), as in a session started after the toolkit install; the workers and the servers they start inherit that environment. llama-server loads the CUDA runtime from bin\\x64.",
+      "ram_configured_mhz": [
+        6400,
+        6400
+      ],
+      "windows_power_plan": "Balanced"
+    },
+    "job_id": "offload-model-offloading-1-3f9bbd0237b9",
+    "launch": {
+      "gpu_layers": 20,
+      "model_file": "Llama-3.3-70B-Instruct-Q4_K_M.gguf",
+      "threads": 16
+    },
+    "managed_backend_start_to_ready_s": 16.875,
+    "memory": {
+      "host_paging": "unknown",
+      "host_paging_source": null,
+      "sample_scope": "host",
+      "sampled_swap_activity": "unknown",
+      "telemetry": {
+        "backend_pid_supplied": true,
+        "backend_tree_rss_gib_peak": 46.468257904052734,
+        "gpu_used_mib_peak": 13341.0,
+        "interval_s": 1.0,
+        "limitations": "Sampled peaks can miss transients; GPU/system counters include other applications; RSS may double count shared pages; WSL excludes Windows host usage.",
+        "samples": 1432,
+        "swap_used_gib_peak": 0.08601760864257812,
+        "system_used_gib_peak": 61.70343017578125
+      },
+      "windows_host_used_gib_peak_attested": null
+    },
+    "observed_placement": {
+      "gpu_model_buffer_mib": 10327.73,
+      "host_model_buffer_mib": 30215.38,
+      "layers_offloaded": 20,
+      "layers_total": 81,
+      "model_loads": 1
+    },
+    "os_id": "windows-11-native",
+    "placement_notes": "Matched placement pair: 20 and 32 of 81 layers requested on the GPU, per hardware configuration (arch llama, 39.6 GiB weights), 16 CPU threads, context 16384, sampling greedy, cache_prompt false. llama-server is started by the harness with --jinja (the chat template of the GGUF); its CUDA 13.3 runtime DLLs come from the CUDA Toolkit bin\\x64 directory, which offload.py puts first on PATH. Actual placement is in the backend log of each attempt.",
+    "schema_version": 1,
+    "status": "completed",
+    "synthetic": false,
+    "thermal": {
+      "first": {
+        "power_w": {
+          "max": 76.39,
+          "median": 55.125,
+          "min": 7.09,
+          "n": 56,
+          "p95": 74.58
+        },
+        "sm_clock_mhz": {
+          "max": 1717.0,
+          "median": 915.0,
+          "min": 202.0,
+          "n": 56,
+          "p95": 1081.75
+        },
+        "temperature_c": {
+          "max": 53.0,
+          "median": 45.0,
+          "min": 36.0,
+          "n": 56,
+          "p95": 48.0
+        }
+      },
+      "gpu_index": "0",
+      "last": {
+        "power_w": {
+          "max": 26.15,
+          "median": 24.845,
+          "min": 21.39,
+          "n": 54,
+          "p95": 26.08
+        },
+        "sm_clock_mhz": {
+          "max": 435.0,
+          "median": 397.0,
+          "min": 180.0,
+          "n": 54,
+          "p95": 422.44999999999993
+        },
+        "temperature_c": {
+          "max": 49.0,
+          "median": 45.0,
+          "min": 45.0,
+          "n": 54,
+          "p95": 48.0
+        }
+      },
+      "sample_span_s": 1602.6570000000065,
+      "window_s": 60
+    },
+    "worker_load_s": null,
+    "workloads": {
+      "long-input-4k": {
+        "empty_visible_responses": 0,
+        "errors": {},
+        "finish_reasons": {
+          "stop": 3
+        },
+        "input_text_chars": 11228,
+        "length_target": {
+          "below": 0,
+          "met": 3,
+          "metric": "prompt_tokens",
+          "min_tokens": 4096,
+          "unknown": 0
+        },
+        "measured_requests": 3,
+        "metrics": {
+          "backend_decode_tps": {
+            "max": 2.29997717714955,
+            "median": 2.298181237047318,
+            "min": 2.293286667889753,
+            "n": 3,
+            "p95": 2.2997975831393265
+          },
+          "backend_load_s": {
+            "max": null,
+            "median": null,
+            "min": null,
+            "n": 0,
+            "p95": null
+          },
+          "backend_prefill_tps": {
+            "max": 156.11261794967237,
+            "median": 155.59530653930656,
+            "min": 155.23481743288065,
+            "n": 3,
+            "p95": 156.0608868086358
+          },
+          "client_output_tps": {
+            "max": 0.3862646845352233,
+            "median": 0.3850034076802746,
+            "min": 0.3840742535366772,
+            "n": 3,
+            "p95": 0.3861385568497284
+          },
+          "client_request_wall_s": {
+            "max": 33.84762159996899,
+            "median": 33.76593489997322,
+            "min": 33.65567840001313,
+            "n": 3,
+            "p95": 33.83945292996941
+          },
+          "completion_tokens": {
+            "max": 13,
+            "median": 13,
+            "min": 13,
+            "n": 3,
+            "p95": 13.0
+          },
+          "first_output_s": {
+            "max": 28.178746499994304,
+            "median": 28.109165799978655,
+            "min": 28.002841900044587,
+            "n": 3,
+            "p95": 28.171788429992738
+          },
+          "first_visible_s": {
+            "max": 28.178746499994304,
+            "median": 28.109165799978655,
+            "min": 28.002841900044587,
+            "n": 3,
+            "p95": 28.171788429992738
+          },
+          "output_chars": {
+            "max": 36,
+            "median": 36,
+            "min": 36,
+            "n": 3,
+            "p95": 36.0
+          },
+          "prompt_tokens": {
+            "max": 4371,
+            "median": 4371,
+            "min": 4371,
+            "n": 3,
+            "p95": 4371.0
+          },
+          "reasoning_chars": {
+            "max": 0,
+            "median": 0,
+            "min": 0,
+            "n": 3,
+            "p95": 0.0
+          }
+        },
+        "planned_requests": 3,
+        "prompt_sha256": "40087601f009c2836221750e5fb8f899938bb719f1d8b06bfdcbbc623a73ac7b",
+        "qualifying_metrics": {
+          "backend_decode_tps": {
+            "max": 2.29997717714955,
+            "median": 2.298181237047318,
+            "min": 2.293286667889753,
+            "n": 3,
+            "p95": 2.2997975831393265
+          },
+          "backend_load_s": {
+            "max": null,
+            "median": null,
+            "min": null,
+            "n": 0,
+            "p95": null
+          },
+          "backend_prefill_tps": {
+            "max": 156.11261794967237,
+            "median": 155.59530653930656,
+            "min": 155.23481743288065,
+            "n": 3,
+            "p95": 156.0608868086358
+          },
+          "client_output_tps": {
+            "max": 0.3862646845352233,
+            "median": 0.3850034076802746,
+            "min": 0.3840742535366772,
+            "n": 3,
+            "p95": 0.3861385568497284
+          },
+          "client_request_wall_s": {
+            "max": 33.84762159996899,
+            "median": 33.76593489997322,
+            "min": 33.65567840001313,
+            "n": 3,
+            "p95": 33.83945292996941
+          },
+          "completion_tokens": {
+            "max": 13,
+            "median": 13,
+            "min": 13,
+            "n": 3,
+            "p95": 13.0
+          },
+          "first_output_s": {
+            "max": 28.178746499994304,
+            "median": 28.109165799978655,
+            "min": 28.002841900044587,
+            "n": 3,
+            "p95": 28.171788429992738
+          },
+          "first_visible_s": {
+            "max": 28.178746499994304,
+            "median": 28.109165799978655,
+            "min": 28.002841900044587,
+            "n": 3,
+            "p95": 28.171788429992738
+          },
+          "output_chars": {
+            "max": 36,
+            "median": 36,
+            "min": 36,
+            "n": 3,
+            "p95": 36.0
+          },
+          "prompt_tokens": {
+            "max": 4371,
+            "median": 4371,
+            "min": 4371,
+            "n": 3,
+            "p95": 4371.0
+          },
+          "reasoning_chars": {
+            "max": 0,
+            "median": 0,
+            "min": 0,
+            "n": 3,
+            "p95": 0.0
+          }
+        },
+        "successful_requests": 3,
+        "token_count_sources": {
+          "backend_usage": 3
+        },
+        "unattempted_requests": 0,
+        "warmup_client_wall_s": [
+          33.749744799977634
+        ]
+      },
+      "long-input-8k": {
+        "empty_visible_responses": 0,
+        "errors": {},
+        "finish_reasons": {
+          "stop": 3
+        },
+        "input_text_chars": 22388,
+        "length_target": {
+          "below": 0,
+          "met": 3,
+          "metric": "prompt_tokens",
+          "min_tokens": 8192,
+          "unknown": 0
+        },
+        "measured_requests": 3,
+        "metrics": {
+          "backend_decode_tps": {
+            "max": 1.8856079954420502,
+            "median": 1.8855522028181173,
+            "min": 1.8805541443362916,
+            "n": 3,
+            "p95": 1.885602416179657
+          },
+          "backend_load_s": {
+            "max": null,
+            "median": null,
+            "min": null,
+            "n": 0,
+            "p95": null
+          },
+          "backend_prefill_tps": {
+            "max": 159.57794598634476,
+            "median": 158.7277815806372,
+            "min": 157.9697080952087,
+            "n": 3,
+            "p95": 159.492929545774
+          },
+          "client_output_tps": {
+            "max": 0.21185812078074068,
+            "median": 0.21072560419741015,
+            "min": 0.20988626329593085,
+            "n": 3,
+            "p95": 0.21174486912240761
+          },
+          "client_request_wall_s": {
+            "max": 61.93830789998174,
+            "median": 61.69160150003154,
+            "min": 61.36182059999555,
+            "n": 3,
+            "p95": 61.913637259986714
+          },
+          "completion_tokens": {
+            "max": 13,
+            "median": 13,
+            "min": 13,
+            "n": 3,
+            "p95": 13.0
+          },
+          "first_output_s": {
+            "max": 55.043669699982274,
+            "median": 54.778327099978924,
+            "min": 54.46693479997339,
+            "n": 3,
+            "p95": 55.01713543998194
+          },
+          "first_visible_s": {
+            "max": 55.043669699982274,
+            "median": 54.778327099978924,
+            "min": 54.46693479997339,
+            "n": 3,
+            "p95": 55.01713543998194
+          },
+          "output_chars": {
+            "max": 36,
+            "median": 36,
+            "min": 36,
+            "n": 3,
+            "p95": 36.0
+          },
+          "prompt_tokens": {
+            "max": 8691,
+            "median": 8691,
+            "min": 8691,
+            "n": 3,
+            "p95": 8691.0
+          },
+          "reasoning_chars": {
+            "max": 0,
+            "median": 0,
+            "min": 0,
+            "n": 3,
+            "p95": 0.0
+          }
+        },
+        "planned_requests": 3,
+        "prompt_sha256": "e9b238b6b63d23933dc60aba1489f2a4e94a6908067dfacc525045cea0d89061",
+        "qualifying_metrics": {
+          "backend_decode_tps": {
+            "max": 1.8856079954420502,
+            "median": 1.8855522028181173,
+            "min": 1.8805541443362916,
+            "n": 3,
+            "p95": 1.885602416179657
+          },
+          "backend_load_s": {
+            "max": null,
+            "median": null,
+            "min": null,
+            "n": 0,
+            "p95": null
+          },
+          "backend_prefill_tps": {
+            "max": 159.57794598634476,
+            "median": 158.7277815806372,
+            "min": 157.9697080952087,
+            "n": 3,
+            "p95": 159.492929545774
+          },
+          "client_output_tps": {
+            "max": 0.21185812078074068,
+            "median": 0.21072560419741015,
+            "min": 0.20988626329593085,
+            "n": 3,
+            "p95": 0.21174486912240761
+          },
+          "client_request_wall_s": {
+            "max": 61.93830789998174,
+            "median": 61.69160150003154,
+            "min": 61.36182059999555,
+            "n": 3,
+            "p95": 61.913637259986714
+          },
+          "completion_tokens": {
+            "max": 13,
+            "median": 13,
+            "min": 13,
+            "n": 3,
+            "p95": 13.0
+          },
+          "first_output_s": {
+            "max": 55.043669699982274,
+            "median": 54.778327099978924,
+            "min": 54.46693479997339,
+            "n": 3,
+            "p95": 55.01713543998194
+          },
+          "first_visible_s": {
+            "max": 55.043669699982274,
+            "median": 54.778327099978924,
+            "min": 54.46693479997339,
+            "n": 3,
+            "p95": 55.01713543998194
+          },
+          "output_chars": {
+            "max": 36,
+            "median": 36,
+            "min": 36,
+            "n": 3,
+            "p95": 36.0
+          },
+          "prompt_tokens": {
+            "max": 8691,
+            "median": 8691,
+            "min": 8691,
+            "n": 3,
+            "p95": 8691.0
+          },
+          "reasoning_chars": {
+            "max": 0,
+            "median": 0,
+            "min": 0,
+            "n": 3,
+            "p95": 0.0
+          }
+        },
+        "successful_requests": 3,
+        "token_count_sources": {
+          "backend_usage": 3
+        },
+        "unattempted_requests": 0,
+        "warmup_client_wall_s": [
+          63.34548210003413
+        ]
+      },
+      "short-input": {
+        "empty_visible_responses": 0,
+        "errors": {},
+        "finish_reasons": {
+          "stop": 3
+        },
+        "input_text_chars": 82,
+        "measured_requests": 3,
+        "metrics": {
+          "backend_decode_tps": {
+            "max": 3.9652800082477824,
+            "median": 3.949483473386406,
+            "min": 3.938098344817266,
+            "n": 3,
+            "p95": 3.9637003547616447
+          },
+          "backend_load_s": {
+            "max": null,
+            "median": null,
+            "min": null,
+            "n": 0,
+            "p95": null
+          },
+          "backend_prefill_tps": {
+            "max": 23.429563979785446,
+            "median": 23.263599052264635,
+            "min": 22.973503373600565,
+            "n": 3,
+            "p95": 23.412967487033363
+          },
+          "client_output_tps": {
+            "max": 0.9121105200564078,
+            "median": 0.9039843834985966,
+            "min": 0.8951796812058194,
+            "n": 3,
+            "p95": 0.9112979064006267
+          },
+          "client_request_wall_s": {
+            "max": 3.3512825000216253,
+            "median": 3.31864139996469,
+            "min": 3.289075100037735,
+            "n": 3,
+            "p95": 3.3480183900159317
+          },
+          "completion_tokens": {
+            "max": 3,
+            "median": 3,
+            "min": 3,
+            "n": 3,
+            "p95": 3.0
+          },
+          "first_output_s": {
+            "max": 2.5889576000045054,
+            "median": 2.558935000037309,
+            "min": 2.532569999981206,
+            "n": 3,
+            "p95": 2.5859553400077857
+          },
+          "first_visible_s": {
+            "max": 2.5889576000045054,
+            "median": 2.558935000037309,
+            "min": 2.532569999981206,
+            "n": 3,
+            "p95": 2.5859553400077857
+          },
+          "output_chars": {
+            "max": 4,
+            "median": 4,
+            "min": 4,
+            "n": 3,
+            "p95": 4.0
+          },
+          "prompt_tokens": {
+            "max": 59,
+            "median": 59,
+            "min": 59,
+            "n": 3,
+            "p95": 59.0
+          },
+          "reasoning_chars": {
+            "max": 0,
+            "median": 0,
+            "min": 0,
+            "n": 3,
+            "p95": 0.0
+          }
+        },
+        "planned_requests": 3,
+        "prompt_sha256": "d83c3655e797a780604681ab8264352f407c40f018e579a5cf8c0bf02c13eedc",
+        "successful_requests": 3,
+        "token_count_sources": {
+          "backend_usage": 3
+        },
+        "unattempted_requests": 0,
+        "warmup_client_wall_s": [
+          3.557114500028547
+        ]
+      },
+      "sustained-output": {
+        "empty_visible_responses": 0,
+        "errors": {},
+        "finish_reasons": {
+          "stop": 3
+        },
+        "input_text_chars": 335,
+        "length_target": {
+          "below": 0,
+          "met": 3,
+          "metric": "completion_tokens",
+          "min_tokens": 256,
+          "unknown": 0
+        },
+        "measured_requests": 3,
+        "metrics": {
+          "backend_decode_tps": {
+            "max": 2.538154089801184,
+            "median": 2.517001088835412,
+            "min": 2.515390865342144,
+            "n": 3,
+            "p95": 2.5360387897046066
+          },
+          "backend_load_s": {
+            "max": null,
+            "median": null,
+            "min": null,
+            "n": 0,
+            "p95": null
+          },
+          "backend_prefill_tps": {
+            "max": 38.434701225670736,
+            "median": 35.99328669543408,
+            "min": 35.28190056687466,
+            "n": 3,
+            "p95": 38.19055977264707
+          },
+          "client_output_tps": {
+            "max": 2.515945900819453,
+            "median": 2.4940624057014276,
+            "min": 2.4930655849441625,
+            "n": 3,
+            "p95": 2.5137575513076507
+          },
+          "client_request_wall_s": {
+            "max": 304.04334509995533,
+            "median": 303.9218258000328,
+            "min": 301.27833820000524,
+            "n": 3,
+            "p95": 304.0311931699631
+          },
+          "completion_tokens": {
+            "max": 758,
+            "median": 758,
+            "min": 758,
+            "n": 3,
+            "p95": 758.0
+          },
+          "first_output_s": {
+            "max": 2.769482199975755,
+            "median": 2.698123599984683,
+            "min": 2.6359060000395402,
+            "n": 3,
+            "p95": 2.7623463399766477
+          },
+          "first_visible_s": {
+            "max": 2.769482199975755,
+            "median": 2.698123599984683,
+            "min": 2.6359060000395402,
+            "n": 3,
+            "p95": 2.7623463399766477
+          },
+          "output_chars": {
+            "max": 4317,
+            "median": 4317,
+            "min": 4317,
+            "n": 3,
+            "p95": 4317.0
+          },
+          "prompt_tokens": {
+            "max": 97,
+            "median": 97,
+            "min": 97,
+            "n": 3,
+            "p95": 97.0
+          },
+          "reasoning_chars": {
+            "max": 0,
+            "median": 0,
+            "min": 0,
+            "n": 3,
+            "p95": 0.0
+          }
+        },
+        "planned_requests": 3,
+        "prompt_sha256": "d3cf337bcaed30c16e2db7b27e2abec1014706b19838a9929436230b0efc5a82",
+        "qualifying_metrics": {
+          "backend_decode_tps": {
+            "max": 2.538154089801184,
+            "median": 2.517001088835412,
+            "min": 2.515390865342144,
+            "n": 3,
+            "p95": 2.5360387897046066
+          },
+          "backend_load_s": {
+            "max": null,
+            "median": null,
+            "min": null,
+            "n": 0,
+            "p95": null
+          },
+          "backend_prefill_tps": {
+            "max": 38.434701225670736,
+            "median": 35.99328669543408,
+            "min": 35.28190056687466,
+            "n": 3,
+            "p95": 38.19055977264707
+          },
+          "client_output_tps": {
+            "max": 2.515945900819453,
+            "median": 2.4940624057014276,
+            "min": 2.4930655849441625,
+            "n": 3,
+            "p95": 2.5137575513076507
+          },
+          "client_request_wall_s": {
+            "max": 304.04334509995533,
+            "median": 303.9218258000328,
+            "min": 301.27833820000524,
+            "n": 3,
+            "p95": 304.0311931699631
+          },
+          "completion_tokens": {
+            "max": 758,
+            "median": 758,
+            "min": 758,
+            "n": 3,
+            "p95": 758.0
+          },
+          "first_output_s": {
+            "max": 2.769482199975755,
+            "median": 2.698123599984683,
+            "min": 2.6359060000395402,
+            "n": 3,
+            "p95": 2.7623463399766477
+          },
+          "first_visible_s": {
+            "max": 2.769482199975755,
+            "median": 2.698123599984683,
+            "min": 2.6359060000395402,
+            "n": 3,
+            "p95": 2.7623463399766477
+          },
+          "output_chars": {
+            "max": 4317,
+            "median": 4317,
+            "min": 4317,
+            "n": 3,
+            "p95": 4317.0
+          },
+          "prompt_tokens": {
+            "max": 97,
+            "median": 97,
+            "min": 97,
+            "n": 3,
+            "p95": 97.0
+          },
+          "reasoning_chars": {
+            "max": 0,
+            "median": 0,
+            "min": 0,
+            "n": 3,
+            "p95": 0.0
+          }
+        },
+        "successful_requests": 3,
+        "token_count_sources": {
+          "backend_usage": 3
+        },
+        "unattempted_requests": 0,
+        "warmup_client_wall_s": [
+          296.30078159994446
+        ]
+      }
+    }
+  },
+  {
+    "attempt_id": "f1ca508498314339b9dd18a7e1c1ff6c",
+    "benchmark": "matched-offload-v1",
+    "controls": {
+      "artifact_sha256": "5bdcb9b7a23e8829881ed4cedd95b318a8e61979e927846b93e99d3d200f2b1b",
+      "code_revision": "d1fb06ce39eb9cd82b22f2b906df0bd0b0680c30",
+      "config": {
+        "backend_version": "1579b02545274244eb159d204218d8dfab37baf0",
+        "cache_condition": "warm process, repeated prompt, cache_prompt=false requested",
+        "chat_template_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+        "concurrency": 1,
+        "context_tokens": 16384,
+        "gpu_budget_gib": 22,
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "lane": "offload",
+        "load_timeout_s": 1800,
+        "max_output_tokens": 1024,
+        "model_id": "llama33-70b",
+        "platform": "llama.cpp",
+        "protocol": "openai",
+        "ram_budget_gib": 46,
+        "reasoning_mode": "model default; OpenAI-protocol harnesses may return reasoning inline in content",
+        "repeats": 3,
+        "request_options": {
+          "cache_prompt": false
+        },
+        "request_usage": true,
+        "sampling": "greedy",
+        "save_outputs": false,
+        "schema_version": 1,
+        "seed": 20261005,
+        "served_model": "llm-eval-llama33-70b",
+        "speculative_decoding": "disabled",
+        "telemetry_interval_s": 1.0,
+        "temperature": 0.0,
+        "timeout_s": 900,
+        "tokenizer_revision": "bartowski/Llama-3.3-70B-Instruct-GGUF@b6c5c9f176f3279204034e1d16d393105e95cb88 (tokenizer embedded in locked GGUF)",
+        "warmups": 1
+      },
+      "hardware_profile_sha256": "c3107e2d0ea738fba43f65a877fbfb653e743d5df7fbc5c1cda3a03d8706377e",
+      "harness_version": "0.3.0",
+      "physical_host_id": "raider",
+      "server_mode": "managed",
+      "suite_sha256": "374daca07b0bb79b81c4d059bba931c8941b7ce8f1d43de0b5229f41fb666d58"
+    },
+    "hardware_attestation": {
+      "ac_connected": true,
+      "bios": "E1824IMS.318",
+      "gpu_tgp_power_limit": "nvidia-smi power.limit N/A; default 95 W, max 175 W",
+      "model_path": "[local path omitted]",
+      "model_ssd_filesystem": "Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS, NTFS C:, 196 GiB free when this config was written",
+      "msi_power_fan_profile": "not observed in this run (Best Performance was user-reported on 2026-11-08)",
+      "mux_hybrid_setting": "not observed in this run (MSHybrid was observed on 2026-11-08)",
+      "nvidia_driver": "610.74",
+      "os_build": "10.0.26300.10253",
+      "other_workloads": "Model-offloading run of 2026-12-17 (context 4096, sampling greedy, platforms ollama, koboldcpp, llama.cpp, ik_llama.cpp, lmstudio), LM Studio served by a headless daemon the harness starts. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running.",
+      "process_environment": "offload.py run started llm-eval run with the CUDA Toolkit 13.3 bin\\x64 and bin directories first on PATH and CUDA_PATH and CUDA_PATH_V13_3 set to the toolkit (offload.py run_env), as in a session started after the toolkit install; the workers and the servers they start inherit that environment. llama-server loads the CUDA runtime from bin\\x64.",
+      "ram_configured_mhz": [
+        6400,
+        6400
+      ],
+      "windows_power_plan": "Balanced"
+    },
+    "job_id": "offload-model-offloading-1-3544c0ce4c82",
+    "launch": {
+      "gpu_layers": 32,
+      "model_file": "Llama-3.3-70B-Instruct-Q4_K_M.gguf",
+      "threads": 16
+    },
+    "managed_backend_start_to_ready_s": 17.28100000001723,
+    "memory": {
+      "host_paging": "unknown",
+      "host_paging_source": null,
+      "sample_scope": "host",
+      "sampled_swap_activity": "unknown",
+      "telemetry": {
+        "backend_pid_supplied": true,
+        "backend_tree_rss_gib_peak": 45.711910247802734,
+        "gpu_used_mib_peak": 19858.0,
+        "interval_s": 1.0,
+        "limitations": "Sampled peaks can miss transients; GPU/system counters include other applications; RSS may double count shared pages; WSL excludes Windows host usage.",
+        "samples": 1198,
+        "swap_used_gib_peak": 0.0855560302734375,
+        "system_used_gib_peak": 60.946197509765625
+      },
+      "windows_host_used_gib_peak_attested": null
+    },
+    "observed_placement": {
+      "gpu_model_buffer_mib": 16083.73,
+      "host_model_buffer_mib": 24459.38,
+      "layers_offloaded": 32,
+      "layers_total": 81,
+      "model_loads": 1
+    },
+    "os_id": "windows-11-native",
+    "placement_notes": "Matched placement pair: 20 and 32 of 81 layers requested on the GPU, per hardware configuration (arch llama, 39.6 GiB weights), 16 CPU threads, context 16384, sampling greedy, cache_prompt false. llama-server is started by the harness with --jinja (the chat template of the GGUF); its CUDA 13.3 runtime DLLs come from the CUDA Toolkit bin\\x64 directory, which offload.py puts first on PATH. Actual placement is in the backend log of each attempt.",
+    "schema_version": 1,
+    "status": "completed",
+    "synthetic": false,
+    "thermal": {
+      "first": {
+        "power_w": {
+          "max": 90.73,
+          "median": 55.305,
+          "min": 7.18,
+          "n": 56,
+          "p95": 88.48750000000001
+        },
+        "sm_clock_mhz": {
+          "max": 2010.0,
+          "median": 918.5,
+          "min": 180.0,
+          "n": 56,
+          "p95": 1747.0
+        },
+        "temperature_c": {
+          "max": 54.0,
+          "median": 46.0,
+          "min": 37.0,
+          "n": 56,
+          "p95": 50.25
+        }
+      },
+      "gpu_index": "0",
+      "last": {
+        "power_w": {
+          "max": 36.46,
+          "median": 32.14,
+          "min": 27.23,
+          "n": 55,
+          "p95": 35.838
+        },
+        "sm_clock_mhz": {
+          "max": 577.0,
+          "median": 532.0,
+          "min": 202.0,
+          "n": 55,
+          "p95": 572.1
+        },
+        "temperature_c": {
+          "max": 51.0,
+          "median": 46.0,
+          "min": 46.0,
+          "n": 55,
+          "p95": 49.599999999999994
+        }
+      },
+      "sample_span_s": 1336.25,
+      "window_s": 60
+    },
+    "worker_load_s": null,
+    "workloads": {
+      "long-input-4k": {
+        "empty_visible_responses": 0,
+        "errors": {},
+        "finish_reasons": {
+          "stop": 3
+        },
+        "input_text_chars": 11228,
+        "length_target": {
+          "below": 0,
+          "met": 3,
+          "metric": "prompt_tokens",
+          "min_tokens": 4096,
+          "unknown": 0
+        },
+        "measured_requests": 3,
+        "metrics": {
+          "backend_decode_tps": {
+            "max": 2.8023884972730606,
+            "median": 2.7978330997860086,
+            "min": 2.7605497061394835,
+            "n": 3,
+            "p95": 2.8019329575243552
+          },
+          "backend_load_s": {
+            "max": null,
+            "median": null,
+            "min": null,
+            "n": 0,
+            "p95": null
+          },
+          "backend_prefill_tps": {
+            "max": 185.53328510005574,
+            "median": 185.47694711649544,
+            "min": 185.10716120784053,
+            "n": 3,
+            "p95": 185.5276513016997
+          },
+          "client_output_tps": {
+            "max": 0.46066593789969484,
+            "median": 0.4604749844799737,
+            "min": 0.45875483330384487,
+            "n": 3,
+            "p95": 0.4606468425577227
+          },
+          "client_request_wall_s": {
+            "max": 28.33757610002067,
+            "median": 28.23171820002608,
+            "min": 28.2200157000334,
+            "n": 3,
+            "p95": 28.32699031002121
+          },
+          "completion_tokens": {
+            "max": 13,
+            "median": 13,
+            "min": 13,
+            "n": 3,
+            "p95": 13.0
+          },
+          "first_output_s": {
+            "max": 23.627605799993034,
+            "median": 23.59228849998908,
+            "min": 23.57274569995934,
+            "n": 3,
+            "p95": 23.624074069992638
+          },
+          "first_visible_s": {
+            "max": 23.627605799993034,
+            "median": 23.59228849998908,
+            "min": 23.57274569995934,
+            "n": 3,
+            "p95": 23.624074069992638
+          },
+          "output_chars": {
+            "max": 36,
+            "median": 36,
+            "min": 36,
+            "n": 3,
+            "p95": 36.0
+          },
+          "prompt_tokens": {
+            "max": 4371,
+            "median": 4371,
+            "min": 4371,
+            "n": 3,
+            "p95": 4371.0
+          },
+          "reasoning_chars": {
+            "max": 0,
+            "median": 0,
+            "min": 0,
+            "n": 3,
+            "p95": 0.0
+          }
+        },
+        "planned_requests": 3,
+        "prompt_sha256": "40087601f009c2836221750e5fb8f899938bb719f1d8b06bfdcbbc623a73ac7b",
+        "qualifying_metrics": {
+          "backend_decode_tps": {
+            "max": 2.8023884972730606,
+            "median": 2.7978330997860086,
+            "min": 2.7605497061394835,
+            "n": 3,
+            "p95": 2.8019329575243552
+          },
+          "backend_load_s": {
+            "max": null,
+            "median": null,
+            "min": null,
+            "n": 0,
+            "p95": null
+          },
+          "backend_prefill_tps": {
+            "max": 185.53328510005574,
+            "median": 185.47694711649544,
+            "min": 185.10716120784053,
+            "n": 3,
+            "p95": 185.5276513016997
+          },
+          "client_output_tps": {
+            "max": 0.46066593789969484,
+            "median": 0.4604749844799737,
+            "min": 0.45875483330384487,
+            "n": 3,
+            "p95": 0.4606468425577227
+          },
+          "client_request_wall_s": {
+            "max": 28.33757610002067,
+            "median": 28.23171820002608,
+            "min": 28.2200157000334,
+            "n": 3,
+            "p95": 28.32699031002121
+          },
+          "completion_tokens": {
+            "max": 13,
+            "median": 13,
+            "min": 13,
+            "n": 3,
+            "p95": 13.0
+          },
+          "first_output_s": {
+            "max": 23.627605799993034,
+            "median": 23.59228849998908,
+            "min": 23.57274569995934,
+            "n": 3,
+            "p95": 23.624074069992638
+          },
+          "first_visible_s": {
+            "max": 23.627605799993034,
+            "median": 23.59228849998908,
+            "min": 23.57274569995934,
+            "n": 3,
+            "p95": 23.624074069992638
+          },
+          "output_chars": {
+            "max": 36,
+            "median": 36,
+            "min": 36,
+            "n": 3,
+            "p95": 36.0
+          },
+          "prompt_tokens": {
+            "max": 4371,
+            "median": 4371,
+            "min": 4371,
+            "n": 3,
+            "p95": 4371.0
+          },
+          "reasoning_chars": {
+            "max": 0,
+            "median": 0,
+            "min": 0,
+            "n": 3,
+            "p95": 0.0
+          }
+        },
+        "successful_requests": 3,
+        "token_count_sources": {
+          "backend_usage": 3
+        },
+        "unattempted_requests": 0,
+        "warmup_client_wall_s": [
+          28.201370599970687
+        ]
+      },
+      "long-input-8k": {
+        "empty_visible_responses": 0,
+        "errors": {},
+        "finish_reasons": {
+          "stop": 3
+        },
+        "input_text_chars": 22388,
+        "length_target": {
+          "below": 0,
+          "met": 3,
+          "metric": "prompt_tokens",
+          "min_tokens": 8192,
+          "unknown": 0
+        },
+        "measured_requests": 3,
+        "metrics": {
+          "backend_decode_tps": {
+            "max": 2.383386403403916,
+            "median": 2.3728724460591337,
+            "min": 2.357743719061415,
+            "n": 3,
+            "p95": 2.3823350076694374
+          },
+          "backend_load_s": {
+            "max": null,
+            "median": null,
+            "min": null,
+            "n": 0,
+            "p95": null
+          },
+          "backend_prefill_tps": {
+            "max": 188.65003997987301,
+            "median": 188.49874812409476,
+            "min": 187.83849589496918,
+            "n": 3,
+            "p95": 188.6349107942952
+          },
+          "client_output_tps": {
+            "max": 0.2520675315751266,
+            "median": 0.25203837538632257,
+            "min": 0.25093918720030933,
+            "n": 3,
+            "p95": 0.25206461595624624
+          },
+          "client_request_wall_s": {
+            "max": 51.80538020003587,
+            "median": 51.57944689999567,
+            "min": 51.57348080002703,
+            "n": 3,
+            "p95": 51.78278687003185
+          },
+          "completion_tokens": {
+            "max": 13,
+            "median": 13,
+            "min": 13,
+            "n": 3,
+            "p95": 13.0
+          },
+          "first_output_s": {
+            "max": 46.29105659999186,
+            "median": 46.124154999968596,
+            "min": 46.09426370001165,
+            "n": 3,
+            "p95": 46.274366439989535
+          },
+          "first_visible_s": {
+            "max": 46.29105659999186,
+            "median": 46.124154999968596,
+            "min": 46.09426370001165,
+            "n": 3,
+            "p95": 46.274366439989535
+          },
+          "output_chars": {
+            "max": 36,
+            "median": 36,
+            "min": 36,
+            "n": 3,
+            "p95": 36.0
+          },
+          "prompt_tokens": {
+            "max": 8691,
+            "median": 8691,
+            "min": 8691,
+            "n": 3,
+            "p95": 8691.0
+          },
+          "reasoning_chars": {
+            "max": 0,
+            "median": 0,
+            "min": 0,
+            "n": 3,
+            "p95": 0.0
+          }
+        },
+        "planned_requests": 3,
+        "prompt_sha256": "e9b238b6b63d23933dc60aba1489f2a4e94a6908067dfacc525045cea0d89061",
+        "qualifying_metrics": {
+          "backend_decode_tps": {
+            "max": 2.383386403403916,
+            "median": 2.3728724460591337,
+            "min": 2.357743719061415,
+            "n": 3,
+            "p95": 2.3823350076694374
+          },
+          "backend_load_s": {
+            "max": null,
+            "median": null,
+            "min": null,
+            "n": 0,
+            "p95": null
+          },
+          "backend_prefill_tps": {
+            "max": 188.65003997987301,
+            "median": 188.49874812409476,
+            "min": 187.83849589496918,
+            "n": 3,
+            "p95": 188.6349107942952
+          },
+          "client_output_tps": {
+            "max": 0.2520675315751266,
+            "median": 0.25203837538632257,
+            "min": 0.25093918720030933,
+            "n": 3,
+            "p95": 0.25206461595624624
+          },
+          "client_request_wall_s": {
+            "max": 51.80538020003587,
+            "median": 51.57944689999567,
+            "min": 51.57348080002703,
+            "n": 3,
+            "p95": 51.78278687003185
+          },
+          "completion_tokens": {
+            "max": 13,
+            "median": 13,
+            "min": 13,
+            "n": 3,
+            "p95": 13.0
+          },
+          "first_output_s": {
+            "max": 46.29105659999186,
+            "median": 46.124154999968596,
+            "min": 46.09426370001165,
+            "n": 3,
+            "p95": 46.274366439989535
+          },
+          "first_visible_s": {
+            "max": 46.29105659999186,
+            "median": 46.124154999968596,
+            "min": 46.09426370001165,
+            "n": 3,
+            "p95": 46.274366439989535
+          },
+          "output_chars": {
+            "max": 36,
+            "median": 36,
+            "min": 36,
+            "n": 3,
+            "p95": 36.0
+          },
+          "prompt_tokens": {
+            "max": 8691,
+            "median": 8691,
+            "min": 8691,
+            "n": 3,
+            "p95": 8691.0
+          },
+          "reasoning_chars": {
+            "max": 0,
+            "median": 0,
+            "min": 0,
+            "n": 3,
+            "p95": 0.0
+          }
+        },
+        "successful_requests": 3,
+        "token_count_sources": {
+          "backend_usage": 3
+        },
+        "unattempted_requests": 0,
+        "warmup_client_wall_s": [
+          51.58024550002301
+        ]
+      },
+      "short-input": {
+        "empty_visible_responses": 0,
+        "errors": {},
+        "finish_reasons": {
+          "stop": 3
+        },
+        "input_text_chars": 82,
+        "measured_requests": 3,
+        "metrics": {
+          "backend_decode_tps": {
+            "max": 4.685435479991629,
+            "median": 4.66488986195036,
+            "min": 4.653558110531312,
+            "n": 3,
+            "p95": 4.683380918187502
+          },
+          "backend_load_s": {
+            "max": null,
+            "median": null,
+            "min": null,
+            "n": 0,
+            "p95": null
+          },
+          "backend_prefill_tps": {
+            "max": 28.41214171205787,
+            "median": 28.37653058917854,
+            "min": 28.279648335383207,
+            "n": 3,
+            "p95": 28.408580599769937
+          },
+          "client_output_tps": {
+            "max": 1.0981901314172657,
+            "median": 1.0964796460948354,
+            "min": 1.0921273092868782,
+            "n": 3,
+            "p95": 1.0980190828850227
+          },
+          "client_request_wall_s": {
+            "max": 2.7469324999838136,
+            "median": 2.736028900020756,
+            "min": 2.7317673999932595,
+            "n": 3,
+            "p95": 2.745842139987508
+          },
+          "completion_tokens": {
+            "max": 3,
+            "median": 3,
+            "min": 3,
+            "n": 3,
+            "p95": 3.0
+          },
+          "first_output_s": {
+            "max": 2.1018748999922536,
+            "median": 2.0954499000217766,
+            "min": 2.088160799990874,
+            "n": 3,
+            "p95": 2.101232399995206
+          },
+          "first_visible_s": {
+            "max": 2.1018748999922536,
+            "median": 2.0954499000217766,
+            "min": 2.088160799990874,
+            "n": 3,
+            "p95": 2.101232399995206
+          },
+          "output_chars": {
+            "max": 4,
+            "median": 4,
+            "min": 4,
+            "n": 3,
+            "p95": 4.0
+          },
+          "prompt_tokens": {
+            "max": 59,
+            "median": 59,
+            "min": 59,
+            "n": 3,
+            "p95": 59.0
+          },
+          "reasoning_chars": {
+            "max": 0,
+            "median": 0,
+            "min": 0,
+            "n": 3,
+            "p95": 0.0
+          }
+        },
+        "planned_requests": 3,
+        "prompt_sha256": "d83c3655e797a780604681ab8264352f407c40f018e579a5cf8c0bf02c13eedc",
+        "successful_requests": 3,
+        "token_count_sources": {
+          "backend_usage": 3
+        },
+        "unattempted_requests": 0,
+        "warmup_client_wall_s": [
+          2.9989245000178926
+        ]
+      },
+      "sustained-output": {
+        "empty_visible_responses": 0,
+        "errors": {},
+        "finish_reasons": {
+          "stop": 3
+        },
+        "input_text_chars": 335,
+        "length_target": {
+          "below": 0,
+          "met": 3,
+          "metric": "completion_tokens",
+          "min_tokens": 256,
+          "unknown": 0
+        },
+        "measured_requests": 3,
+        "metrics": {
+          "backend_decode_tps": {
+            "max": 3.037775094261066,
+            "median": 2.979130767361997,
+            "min": 2.970381693571728,
+            "n": 3,
+            "p95": 3.031910661571159
+          },
+          "backend_load_s": {
+            "max": null,
+            "median": null,
+            "min": null,
+            "n": 0,
+            "p95": null
+          },
+          "backend_prefill_tps": {
+            "max": 45.45722943341547,
+            "median": 45.180814083744735,
+            "min": 44.34166118490975,
+            "n": 3,
+            "p95": 45.429587898448396
+          },
+          "client_output_tps": {
+            "max": 3.010885535061756,
+            "median": 2.953606363306748,
+            "min": 2.9445698254160195,
+            "n": 3,
+            "p95": 3.005157617886255
+          },
+          "client_request_wall_s": {
+            "max": 254.3665269999765,
+            "median": 253.58829440001864,
+            "min": 248.764023500029,
+            "n": 3,
+            "p95": 254.2887037399807
+          },
+          "completion_tokens": {
+            "max": 749,
+            "median": 749,
+            "min": 749,
+            "n": 3,
+            "p95": 749.0
+          },
+          "first_output_s": {
+            "max": 2.210120400006417,
+            "median": 2.201578399981372,
+            "min": 2.1719902000040747,
+            "n": 3,
+            "p95": 2.2092662000039125
+          },
+          "first_visible_s": {
+            "max": 2.210120400006417,
+            "median": 2.201578399981372,
+            "min": 2.1719902000040747,
+            "n": 3,
+            "p95": 2.2092662000039125
+          },
+          "output_chars": {
+            "max": 4358,
+            "median": 4358,
+            "min": 4358,
+            "n": 3,
+            "p95": 4358.0
+          },
+          "prompt_tokens": {
+            "max": 97,
+            "median": 97,
+            "min": 97,
+            "n": 3,
+            "p95": 97.0
+          },
+          "reasoning_chars": {
+            "max": 0,
+            "median": 0,
+            "min": 0,
+            "n": 3,
+            "p95": 0.0
+          }
+        },
+        "planned_requests": 3,
+        "prompt_sha256": "d3cf337bcaed30c16e2db7b27e2abec1014706b19838a9929436230b0efc5a82",
+        "qualifying_metrics": {
+          "backend_decode_tps": {
+            "max": 3.037775094261066,
+            "median": 2.979130767361997,
+            "min": 2.970381693571728,
+            "n": 3,
+            "p95": 3.031910661571159
+          },
+          "backend_load_s": {
+            "max": null,
+            "median": null,
+            "min": null,
+            "n": 0,
+            "p95": null
+          },
+          "backend_prefill_tps": {
+            "max": 45.45722943341547,
+            "median": 45.180814083744735,
+            "min": 44.34166118490975,
+            "n": 3,
+            "p95": 45.429587898448396
+          },
+          "client_output_tps": {
+            "max": 3.010885535061756,
+            "median": 2.953606363306748,
+            "min": 2.9445698254160195,
+            "n": 3,
+            "p95": 3.005157617886255
+          },
+          "client_request_wall_s": {
+            "max": 254.3665269999765,
+            "median": 253.58829440001864,
+            "min": 248.764023500029,
+            "n": 3,
+            "p95": 254.2887037399807
+          },
+          "completion_tokens": {
+            "max": 749,
+            "median": 749,
+            "min": 749,
+            "n": 3,
+            "p95": 749.0
+          },
+          "first_output_s": {
+            "max": 2.210120400006417,
+            "median": 2.201578399981372,
+            "min": 2.1719902000040747,
+            "n": 3,
+            "p95": 2.2092662000039125
+          },
+          "first_visible_s": {
+            "max": 2.210120400006417,
+            "median": 2.201578399981372,
+            "min": 2.1719902000040747,
+            "n": 3,
+            "p95": 2.2092662000039125
+          },
+          "output_chars": {
+            "max": 4358,
+            "median": 4358,
+            "min": 4358,
+            "n": 3,
+            "p95": 4358.0
+          },
+          "prompt_tokens": {
+            "max": 97,
+            "median": 97,
+            "min": 97,
+            "n": 3,
+            "p95": 97.0
+          },
+          "reasoning_chars": {
+            "max": 0,
+            "median": 0,
+            "min": 0,
+            "n": 3,
+            "p95": 0.0
+          }
+        },
+        "successful_requests": 3,
+        "token_count_sources": {
+          "backend_usage": 3
+        },
+        "unattempted_requests": 0,
+        "warmup_client_wall_s": [
+          248.456617799995
+        ]
+      }
+    }
+  }
+]
