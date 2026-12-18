@@ -4,6 +4,54 @@
     {
       "artifact_sha256": [],
       "candidate_comparison_sha256": null,
+      "case": "ik_llama.cpp-gemma4-31b-swa-compress",
+      "code_revision": "d1fb06ce39eb9cd82b22f2b906df0bd0b0680c30",
+      "cohort_digests": [],
+      "config_sha256": "e01e5c6798b24af1bd7db6369ec820dbade2f9f911cb545f5529ee658e54c251",
+      "job_id": "summarization-summarization-1-724a66bd867d",
+      "model": "gemma4-31b-swa-compress",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "summarization/campaign-20261217T024926Z-69f50dd7-summarization-summarization-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "failed",
+      "suite_sha256": {
+        "all": [
+          "382f44a15dd7f392390c176458d2b2f9e0fa93a8cded91f1a515b6e121d0ec11"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ik_llama.cpp-gemma4-31b-swa-compress-json",
+      "code_revision": "d1fb06ce39eb9cd82b22f2b906df0bd0b0680c30",
+      "cohort_digests": [],
+      "config_sha256": "79d0cbdc743b074107045f5e3c57dbe932b7b32f83277f76973fcd25887a9b7e",
+      "job_id": "summarization-summarization-1-0ea8a47d9e8c",
+      "model": "gemma4-31b-swa-compress-json",
+      "observed_output_tokens": [
+        105,
+        132
+      ],
+      "observed_prompt_tokens": [
+        255,
+        293
+      ],
+      "report": "summarization/campaign-20261217T024926Z-69f50dd7-summarization-summarization-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "382f44a15dd7f392390c176458d2b2f9e0fa93a8cded91f1a515b6e121d0ec11"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
       "case": "ik_llama.cpp-muse-glimmer-30b",
       "code_revision": "cdd61c91dfe7829712558c2c9a192a188a224a91",
       "cohort_digests": [],

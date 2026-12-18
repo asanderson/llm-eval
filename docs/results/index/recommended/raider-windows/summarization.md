@@ -2,9 +2,9 @@
 
 [Setup evidence](../README.md) · [Results index](../../README.md)
 
-**One recent run** · 2026-12-15 · nemotron3-33b-json on ik_llama.cpp. 4 tasks × 3 measured attempts. 12/12 measured requests completed. 1/4 proxy passes, 4 awaiting human review.
+**One recent run** · 2026-12-17 · gemma4-31b-swa-compress-json on ik_llama.cpp. 4 tasks × 3 measured attempts. 12/12 measured requests completed. 0/4 proxy passes, 4 awaiting human review.
 
-[Report](../../../summarization/campaign-20261215T161401Z-1d28133f-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261215T161401Z-1d28133f-summarization-summarization-1/resolved-config.json) · [CSV](../../../summarization/campaign-20261215T161401Z-1d28133f-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261215T161401Z-1d28133f-summarization-summarization-1/raw/measurements.jsonl.gz)
+[Report](../../../summarization/campaign-20261217T024926Z-69f50dd7-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261217T024926Z-69f50dd7-summarization-summarization-1/resolved-config.json) · [CSV](../../../summarization/campaign-20261217T024926Z-69f50dd7-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261217T024926Z-69f50dd7-summarization-summarization-1/raw/measurements.jsonl.gz)
 
 ## Reproduce a run
 
@@ -12,13 +12,25 @@ Choose a dated report in the table. The manifest pins the code revision. Config 
 
 [Read the reproduction recipe](../../../../REPRODUCE.md) · [Download the comparison manifest](summarization.json).
 
-For the newest listed job (ik_llama.cpp-muse-glimmer-30b) run this from the repository root.
+For the newest listed job (ik_llama.cpp-gemma4-31b-swa-compress) run this from the repository root.
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261217T024926Z-69f50dd7-summarization-summarization-1 --job summarization-summarization-1-724a66bd867d
+```
+
+<details><summary>Copy the input command for another job</summary>
+
+2026-12-17 · gemma4-31b-swa-compress-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261217T024926Z-69f50dd7-summarization-summarization-1 --job summarization-summarization-1-0ea8a47d9e8c
+```
+
+2026-12-15 · muse-glimmer-30b · ik_llama.cpp
 
 ```sh
 llm-eval result-inputs --input docs/results/summarization/campaign-20261215T162950Z-d33fb3ca-summarization-summarization-1 --job summarization-summarization-1-14b570531b01
 ```
-
-<details><summary>Copy the input command for another job</summary>
 
 2026-12-15 · muse-glimmer-30b · llama.cpp
 
@@ -676,6 +688,8 @@ One row per published job, newest first. A completed request can still fail its 
 
 | Date | Model / runtime | Mode and status | Actual workload | Completed | Task quality | Median wall s | First visible text s | Backend decode tok/s | Evidence |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
+| 2026-12-17 | gemma4-31b-swa-compress · ik_llama.cpp | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261217T024926Z-69f50dd7-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261217T024926Z-69f50dd7-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261217T024926Z-69f50dd7-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261217T024926Z-69f50dd7-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261217T024926Z-69f50dd7-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-17 | gemma4-31b-swa-compress-json · ik_llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 0/4 proxy passes, 4 awaiting human review | 4.45 | 0.278 | 29 | [Report](../../../summarization/campaign-20261217T024926Z-69f50dd7-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261217T024926Z-69f50dd7-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261217T024926Z-69f50dd7-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261217T024926Z-69f50dd7-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261217T024926Z-69f50dd7-summarization-summarization-1/raw/measurements.jsonl.gz) |
 | 2026-12-15 | muse-glimmer-30b · ik_llama.cpp | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261215T162950Z-d33fb3ca-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261215T162950Z-d33fb3ca-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261215T162950Z-d33fb3ca-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261215T162950Z-d33fb3ca-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261215T162950Z-d33fb3ca-summarization-summarization-1/raw/measurements.jsonl.gz) |
 | 2026-12-15 | muse-glimmer-30b · llama.cpp | evaluate · failed (3 failed warmups) | 4 tasks × 3 measured attempts | 6/12 | 1/4 proxy passes, 4 awaiting human review | 18 | 15.1 | 38.4 | [Report](../../../summarization/campaign-20261215T161843Z-01090fc6-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261215T161843Z-01090fc6-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261215T161843Z-01090fc6-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261215T161843Z-01090fc6-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261215T161843Z-01090fc6-summarization-summarization-1/raw/measurements.jsonl.gz) |
 | 2026-12-15 | nemotron3-33b · ik_llama.cpp | evaluate · failed (1 failed warmup) | 4 tasks × 3 measured attempts | 9/12 | 1/4 proxy passes, 4 awaiting human review | 1.16 | 0.104 | 116 | [Report](../../../summarization/campaign-20261215T161401Z-1d28133f-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261215T161401Z-1d28133f-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261215T161401Z-1d28133f-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261215T161401Z-1d28133f-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261215T161401Z-1d28133f-summarization-summarization-1/raw/measurements.jsonl.gz) |
