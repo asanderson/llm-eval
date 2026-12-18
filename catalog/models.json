@@ -717,16 +717,16 @@
       "sources": [
         "https://huggingface.co/meta-models/Muse-Glimmer-30B"
       ],
-      "source_revision": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+      "source_revision": "1b461a261934254dc8f8a1cdce71687c72498b50",
       "artifact_revision": null,
       "artifact_status": "selection_and_hashing_required",
       "hardware_validation": "not_measured",
-      "checked_on": "2026-11-24",
+      "checked_on": "2026-12-18",
       "max_context_for_initial_plan": 32768,
       "default_context_tokens": 8192,
       "upstream_metadata": {
         "id": "meta-models/Muse-Glimmer-30B",
-        "sha": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+        "sha": "1b461a261934254dc8f8a1cdce71687c72498b50",
         "gated": false,
         "safetensors": {
           "parameters": {
@@ -1104,16 +1104,16 @@
         "https://huggingface.co/Qwen/Qwen4-35B-A3B",
         "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF"
       ],
-      "source_revision": "c06f0c19d9411aba77f8d5948f69ae825c7161cb",
+      "source_revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
       "artifact_revision": null,
       "artifact_status": "selection_and_hashing_required",
       "hardware_validation": "not_measured",
-      "checked_on": "2026-12-03",
+      "checked_on": "2026-12-18",
       "max_context_for_initial_plan": 32768,
       "default_context_tokens": 8192,
       "upstream_metadata": {
         "id": "Qwen/Qwen4-35B-A3B",
-        "sha": "c06f0c19d9411aba77f8d5948f69ae825c7161cb",
+        "sha": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
         "gated": false,
         "safetensors": {
           "parameters": {
@@ -1410,7 +1410,7 @@
       "task_family": "general",
       "license": "Mistral 5 Ecosystem Open-Weight License (a modified MIT license: Model-as-a-Service operators and licensees with more than 1 billion US dollars of yearly revenue need a separate commercial license, except for internal testing and benchmarking)",
       "license_class": "model_specific",
-      "rationale": "LiveBench 2026-12-16 overall 64.55 (rank 21/33). Mixture-of-experts model (512 experts, 10 routed and one shared per token; 95.2B parameters, 6.7B active, by its model card) with a sparse-attention indexer, image input, a built-in multi-token-prediction head and a 1M-token context; jointly pretrained by Mistral AI and NVIDIA. The checkpoint is in Mistral's consolidated format, so Hugging Face shows no safetensors parameter count; the ggml-org GGUF header counts 98.49B tensors with the vision encoder and the multi-token-prediction layers. The ggml-org MXFP4 GGUF keeps the original MXFP4 expert weights (other weights Q8_0): 59.90 GB plus a 3.38 GB BF16 projector, about 5.0 bits per parameter, hence the planning bits; an IQ2_M file is 37.04 GB. Conditional until a pinned engine loads it: llama.cpp gained support on 2026-12-17 (pull request 35028, the multi-token-prediction head in 35052), after the pinned revision of 2026-12-04. Speculative decoding must stay off. Text-only evaluation here.",
+      "rationale": "LiveBench 2026-12-16 overall 64.55 (rank 21/33). Mixture-of-experts model (512 experts, 10 routed and one shared per token; 95.2B parameters, 6.7B active, by its model card) with a sparse-attention indexer, image input, a built-in multi-token-prediction head and a 1M-token context; jointly pretrained by Mistral AI and NVIDIA. The checkpoint is in Mistral's consolidated format, so Hugging Face shows no safetensors parameter count; the ggml-org GGUF header counts 98.49B tensors with the vision encoder and the multi-token-prediction layers. The ggml-org MXFP4 GGUF keeps the original MXFP4 expert weights (other weights Q8_0): 59.90 GB plus a 3.38 GB BF16 projector, about 5.0 bits per parameter, hence the planning bits; an IQ2_M file is 37.04 GB. Conditional until a pinned engine loads it: llama.cpp gained support on 2026-12-17 (pull request 35028, the multi-token-prediction head in 35052), after the pinned revision of 2026-12-16 (7b923e60). Speculative decoding must stay off. Text-only evaluation here.",
       "sources": [
         "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
         "https://huggingface.co/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
@@ -1506,16 +1506,16 @@
       "sources": [
         "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
       ],
-      "source_revision": "7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6",
+      "source_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
       "artifact_revision": null,
       "artifact_status": "selection_and_hashing_required",
       "hardware_validation": "not_measured",
-      "checked_on": "2026-11-24",
+      "checked_on": "2026-12-18",
       "max_context_for_initial_plan": 32768,
       "default_context_tokens": 8192,
       "upstream_metadata": {
         "id": "thinkingmachines/Inkling-2-Mini",
-        "sha": "7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6",
+        "sha": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
         "gated": false,
         "safetensors": {
           "parameters": {
