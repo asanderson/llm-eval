@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "experiment_id": "model-offloading",
+  "experiment_run_id": "offload-model-offloading-1",
+  "publication_id": "campaign-20261218T154358Z-8ab4c3f7-offload-model-offloading-1",
+  "campaign_id": "offload-greedy-qwen35-35b-moe-nospec",
+  "created_utc": "2026-12-18T15:43:58.507358+00:00",
+  "code_revision": "d1fb06ce39eb9cd82b22f2b906df0bd0b0680c30",
+  "status": "complete",
+  "synthetic": false,
+  "coverage": [
+    {
+      "job_id": "offload-model-offloading-1-dccf5345b081",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    }
+  ],
+  "raw_records": 672,
+  "removed_fields": [
+    "absolute_path_values",
+    "artifact_lock",
+    "artifact_root",
+    "backend_pid",
+    "endpoint",
+    "host",
+    "offload_dir",
+    "python"
+  ],
+  "files": {
+    "diagrams/results/model-offloading/campaign-20261218T154358Z-8ab4c3f7-offload-model-offloading-1/latency.png": "5993183c2715544fcee1207464e87d169e1c9c22ee6701e47155db09dbde006b",
+    "docs/results/model-offloading/campaign-20261218T154358Z-8ab4c3f7-offload-model-offloading-1/benchmark-summary.csv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/results/model-offloading/campaign-20261218T154358Z-8ab4c3f7-offload-model-offloading-1/benchmark-summary.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "docs/results/model-offloading/campaign-20261218T154358Z-8ab4c3f7-offload-model-offloading-1/raw/measurements.jsonl.gz": "068a2ea83d50176754fa5dfac51a4de4da8edd6f08dd30c5687b4394e4018981",
+    "docs/results/model-offloading/campaign-20261218T154358Z-8ab4c3f7-offload-model-offloading-1/README.md": "79609fa2ebb5644b98fa33a3bf6b31e7327bedbe5aebdf2574a70a9726c7d240",
+    "docs/results/model-offloading/campaign-20261218T154358Z-8ab4c3f7-offload-model-offloading-1/resolved-config.json": "97031e5a9e8415dda5a420a1b29580c89e547a341a224c98b21784ff588f2d96",
+    "docs/results/model-offloading/campaign-20261218T154358Z-8ab4c3f7-offload-model-offloading-1/summary.csv": "43f87f290a74e4a035d3f00b87ee0c0383634db46cf8d55cbfdea283baaefec4",
+    "docs/results/model-offloading/campaign-20261218T154358Z-8ab4c3f7-offload-model-offloading-1/summary.json": "ed7b33caf2e72d35da026f5db061c9f537674d8d61f3365e4556d6afe8a326e9"
+  },
+  "report_fingerprint": "f4b62bf267319aad0be534c1bbd2aeadbcdaa90db9e242ea20d25037d410054d"
+}
