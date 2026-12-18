@@ -2,10 +2,11 @@
 
 [Results index](../README.md) · [Executive summary](../../README.md)
 
-10 published result(s). Generated from the published bundles by `llm-eval index-results`; do not edit by hand. Ranges are the lowest and highest category medians of a job. Quality and decision counts are passes over applicable checks.
+11 published result(s). Generated from the published bundles by `llm-eval index-results`; do not edit by hand. Ranges are the lowest and highest category medians of a job. Quality and decision counts are passes over applicable checks.
 
 | Date | Experiment | Hardware | Harness | Model | Case | Output cap | Status | Requests | Errors | Median wall s | Output tok/s | Quality | Decisions | Report |
 |---|---|---|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|
+| [2026-12-18](../date/2026-12-18.md) | [hardware-fit](../experiment/hardware-fit.md) | [raider-windows](../hardware/raider-windows.md) | [lmstudio](../harness/lmstudio.md) | [qwen38-27b-ud-q4_k_xl](../model/qwen38-27b-ud-q4_k_xl.md) | qwen38-27b-ud-q4_k_xl-lmstudio | 2048 | succeeded | 27 | 0 | 1.37–1.92 | 34.3–34.9 | 24/27 | – | [report](../../hardware-fit/campaign-20261218T170743Z-e63d9d1e-fit-hardware-fit-1/README.md) |
 | [2026-12-11](../date/2026-12-11.md) | [hardware-fit](../experiment/hardware-fit.md) | [raider-windows](../hardware/raider-windows.md) | [ik_llama.cpp](../harness/ik_llama.cpp.md) | [qwen38-27b-ud-q4_k_xl](../model/qwen38-27b-ud-q4_k_xl.md) | qwen38-27b-ud-q4_k_xl-ik_llama.cpp | 2048 | succeeded | 27 | 0 | 1.37–1.93 | 34.2–34.7 | 24/27 | – | [report](../../hardware-fit/campaign-20261211T194430Z-f0437e90-fit-hardware-fit-1/README.md) |
 | [2026-12-11](../date/2026-12-11.md) | [hardware-fit](../experiment/hardware-fit.md) | [raider-windows](../hardware/raider-windows.md) | [koboldcpp](../harness/koboldcpp.md) | [qwen38-27b-ud-q4_k_xl](../model/qwen38-27b-ud-q4_k_xl.md) | qwen38-27b-ud-q4_k_xl-koboldcpp | 2048 | succeeded | 27 | 0 | 2.38–3.13 | 31.5–32.8 | 24/27 | – | [report](../../hardware-fit/campaign-20261211T194430Z-f0437e90-fit-hardware-fit-1/README.md) |
 | [2026-12-11](../date/2026-12-11.md) | [hardware-fit](../experiment/hardware-fit.md) | [raider-windows](../hardware/raider-windows.md) | [llama.cpp](../harness/llama.cpp.md) | [qwen38-27b-ud-q4_k_xl](../model/qwen38-27b-ud-q4_k_xl.md) | qwen38-27b-ud-q4_k_xl-llama.cpp | 2048 | succeeded | 27 | 0 | 1.35–1.89 | 34.8–35.4 | 24/27 | – | [report](../../hardware-fit/campaign-20261211T194430Z-f0437e90-fit-hardware-fit-1/README.md) |

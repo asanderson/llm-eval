@@ -1,0 +1,36 @@
+{
+  "by_runtime": [
+    {
+      "assessed_predicted_fits": 0,
+      "attempts": 1,
+      "backend_version": "0.4.30+2",
+      "false_fits": 0,
+      "headroom_error_pairs": 0,
+      "headroom_pairs_excluded": 0,
+      "matched_predictions": 1,
+      "mean_absolute_headroom_error_mib": null,
+      "mean_headroom_error_mib": null,
+      "platform": "lmstudio"
+    }
+  ],
+  "jobs": [
+    {
+      "configured_context_tokens": 8192,
+      "failure_stage": null,
+      "fit_class": "telemetry_consistent",
+      "headroom_mib": 5428.0,
+      "host_model_buffer_mib": null,
+      "input_table_mib": 682.03125,
+      "job": "fit-hardware-fit-1-cb4ffca406cb",
+      "measured_requests": 27,
+      "prompt_counted_requests": 27,
+      "prompt_tokens_max": 88,
+      "prompt_tokens_min": 66,
+      "reason": null,
+      "rise_basis": "weights",
+      "rise_basis_mib": 16745.737213134766,
+      "synthetic": false,
+      "weight_mib": 16745.737213134766
+    }
+  ]
+}

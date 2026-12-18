@@ -1,0 +1,350 @@
+{
+  "experiment": {
+    "experiment_run_id": "summarization-summarization-1",
+    "experiment_id": "summarization",
+    "version": 1,
+    "mode": "evaluate",
+    "job_ids": [
+      "summarization-summarization-1-86a1c629318f",
+      "summarization-summarization-1-b79e5bd85761"
+    ],
+    "campaign_id": "summarization-raider-windows-koboldcpp-nemotron3-33b-20261218t164053z",
+    "code_revision": "26c4f2b3459801cdd3f26d063d9f2f572e8de18e"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "summarization-summarization-1-86a1c629318f",
+      "experiment_run_id": "summarization-summarization-1",
+      "experiment_id": "summarization",
+      "experiment_version": 1,
+      "mode": "evaluate",
+      "case_id": "koboldcpp-nemotron3-33b",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native",
+        "attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 50.4 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 264 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: KoboldCpp 1.126.1 on 127.0.0.1:5001, started for this model and experiment by the content driver and stopped after its campaign, serving one model. Other model servers listening at the start: 127.0.0.1:11434 (ollama.exe)."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "repeats": 3,
+        "warmups": 1,
+        "max_output_tokens": 768,
+        "seed": 7,
+        "temperature": 0,
+        "sampling": "greedy",
+        "save_outputs": true,
+        "identity": {
+          "harness": "koboldcpp",
+          "model": "nemotron3-33b"
+        },
+        "config": {
+          "platform": "koboldcpp",
+          "protocol": "openai",
+          "model_id": "nemotron3-33b",
+          "served_model": "llm-eval-nemotron3-33b",
+          "model_revision": "huggingface.co/lmstudio-community/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-GGUF revision 49a5b1ae335e30e775d4eb03f822b52a63ea4271",
+          "model_sha256": "e3efd3f173538eef6a422cfb20f273413348adfd75e14b846acf36943894ef43",
+          "template_sha256": "376b3989278a9fae419c43ea1cfeb6120a42b65466f5ff008fd4ab03279213df",
+          "backend_version": "koboldcpp 1.126.1",
+          "quantization": "Q4_K_M",
+          "context_tokens": 16384,
+          "timeout_s": 1800,
+          "placement_notes": "KoboldCpp 1.126.1 (release build for Windows, CUDA), started for this model and experiment and stopped after its campaign: koboldcpp.exe --model Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q4_K_M.gguf --host 127.0.0.1 --port 5001 --contextsize 16384 --gpulayers 999 --threads 16 --usecublas --skiplauncher; its log: offloaded 53/53 layers to GPU, model buffer 23140.97 MiB, cache 97.50 MiB, compute 293.33 MiB on the GPU. The GGUF file is the one the LM Studio arm loaded in its greedy rerun of 2026-12-10 (sha256 e3efd3f17353, campaign-20261210T163417Z-51df458c). Chat format: KoboldCpp ran without --jinja and formatted the requests with the entry \"ChatML (Generic)\" of its AutoGuess adapter list, not with the GGUF template; template_sha256 is the SHA-256 of that entry as canonical JSON. Thinking left at the model default: a probe on this server before the run showed reasoning with no option (254 reasoning characters, 72 completion tokens, finish reason stop) and reasoning_effort none did not stop it (50 reasoning characters, 23 completion tokens, finish reason stop), so its reasoning counts against the output cap. Sampling greedy: temperature 0 plus KoboldCpp's penalty fields at their neutral values (llm_eval.adapters.GREEDY_PENALTIES), sent with every request.",
+          "speculative_decoding": "disabled",
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 50.4 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 264 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: KoboldCpp 1.126.1 on 127.0.0.1:5001, started for this model and experiment by the content driver and stopped after its campaign, serving one model. Other model servers listening at the start: 127.0.0.1:11434 (ollama.exe)."
+        },
+        "synthetic": false
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "7e6fa84f88f27e6507f28d0179da4fc93b5bd4166b3c001f7a1fb216a2b2159f",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "382f44a15dd7f392390c176458d2b2f9e0fa93a8cded91f1a515b6e121d0ec11"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "d146a61ecfa8f3fb7850e38bd5b0f13dc28b0d00454630b1801bb6e0c4578801"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "502d5c935447129f4197888991fe743d9bc3a9a512098b3ecb1ac685627f012f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "6090596ada8b3e34a3c78e4a8536c95c0146ce1c5c1ff7bef756c3da6f2f0a7b"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f6ef5c7587c41693858524f6dea7f01672bcb72e3accb02d57eb744a81ded325"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "summarization-summarization-1-b79e5bd85761",
+      "experiment_run_id": "summarization-summarization-1",
+      "experiment_id": "summarization",
+      "experiment_version": 1,
+      "mode": "evaluate",
+      "case_id": "koboldcpp-nemotron3-33b-json",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native",
+        "attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 50.4 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 264 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: KoboldCpp 1.126.1 on 127.0.0.1:5001, started for this model and experiment by the content driver and stopped after its campaign, serving one model. Other model servers listening at the start: 127.0.0.1:11434 (ollama.exe)."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "repeats": 3,
+        "warmups": 1,
+        "max_output_tokens": 768,
+        "seed": 7,
+        "temperature": 0,
+        "sampling": "greedy",
+        "save_outputs": true,
+        "identity": {
+          "harness": "koboldcpp",
+          "model": "nemotron3-33b-json"
+        },
+        "config": {
+          "platform": "koboldcpp",
+          "protocol": "openai",
+          "model_id": "nemotron3-33b-json",
+          "served_model": "llm-eval-nemotron3-33b",
+          "model_revision": "huggingface.co/lmstudio-community/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-GGUF revision 49a5b1ae335e30e775d4eb03f822b52a63ea4271",
+          "model_sha256": "e3efd3f173538eef6a422cfb20f273413348adfd75e14b846acf36943894ef43",
+          "template_sha256": "376b3989278a9fae419c43ea1cfeb6120a42b65466f5ff008fd4ab03279213df",
+          "backend_version": "koboldcpp 1.126.1",
+          "quantization": "Q4_K_M",
+          "context_tokens": 16384,
+          "timeout_s": 1800,
+          "placement_notes": "KoboldCpp 1.126.1 (release build for Windows, CUDA), started for this model and experiment and stopped after its campaign: koboldcpp.exe --model Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q4_K_M.gguf --host 127.0.0.1 --port 5001 --contextsize 16384 --gpulayers 999 --threads 16 --usecublas --skiplauncher; its log: offloaded 53/53 layers to GPU, model buffer 23140.97 MiB, cache 97.50 MiB, compute 293.33 MiB on the GPU. The GGUF file is the one the LM Studio arm loaded in its greedy rerun of 2026-12-10 (sha256 e3efd3f17353, campaign-20261210T163417Z-51df458c). Chat format: KoboldCpp ran without --jinja and formatted the requests with the entry \"ChatML (Generic)\" of its AutoGuess adapter list, not with the GGUF template; template_sha256 is the SHA-256 of that entry as canonical JSON. Thinking left at the model default: a probe on this server before the run showed reasoning with no option (254 reasoning characters, 72 completion tokens, finish reason stop) and reasoning_effort none did not stop it (50 reasoning characters, 23 completion tokens, finish reason stop), so its reasoning counts against the output cap. Request option response_format json_schema with the schema {\"type\": \"object\"} is a second controlled setting of this case, the request the other arms sent. In a check before the run KoboldCpp answered a prompt that asks for an explanation first with a JSON object under it. Sampling greedy: temperature 0 plus KoboldCpp's penalty fields at their neutral values (llm_eval.adapters.GREEDY_PENALTIES), sent with every request.",
+          "speculative_decoding": "disabled",
+          "request_options": {
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "name": "answer",
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 50.4 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 264 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: KoboldCpp 1.126.1 on 127.0.0.1:5001, started for this model and experiment by the content driver and stopped after its campaign, serving one model. Other model servers listening at the start: 127.0.0.1:11434 (ollama.exe)."
+        },
+        "synthetic": false
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "16a03ecbb6001c7f55219bfe666c2baff91d35ac65527285c56e004a25585070",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "382f44a15dd7f392390c176458d2b2f9e0fa93a8cded91f1a515b6e121d0ec11"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "d146a61ecfa8f3fb7850e38bd5b0f13dc28b0d00454630b1801bb6e0c4578801"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "502d5c935447129f4197888991fe743d9bc3a9a512098b3ecb1ac685627f012f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "6090596ada8b3e34a3c78e4a8536c95c0146ce1c5c1ff7bef756c3da6f2f0a7b"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f6ef5c7587c41693858524f6dea7f01672bcb72e3accb02d57eb744a81ded325"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "bbd43d69d76fd6793add481a1a538c7ae1637976803c45e4b4684d58ac39506e",
+    "72a0e5f10b5ea47b63e3c92c1162c6c08bec3b14f33a124e0c674e9d24d6ef7d",
+    "fe7338a3e034392cddc18267c2d14b1fc2e72fce232a0d05422dde98e5b199ca",
+    "c966fe4ffb92a288baaf7ed62b0428d6dc1a88d03292d3654ee8baee509d26f5",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "0b0f6ccf5db757ed0d491814d346df95ba179ee1d7c14aa8bd85c9d5947d873f",
+    "382f44a15dd7f392390c176458d2b2f9e0fa93a8cded91f1a515b6e121d0ec11",
+    "d146a61ecfa8f3fb7850e38bd5b0f13dc28b0d00454630b1801bb6e0c4578801",
+    "502d5c935447129f4197888991fe743d9bc3a9a512098b3ecb1ac685627f012f",
+    "6090596ada8b3e34a3c78e4a8536c95c0146ce1c5c1ff7bef756c3da6f2f0a7b",
+    "f6ef5c7587c41693858524f6dea7f01672bcb72e3accb02d57eb744a81ded325"
+  ]
+}

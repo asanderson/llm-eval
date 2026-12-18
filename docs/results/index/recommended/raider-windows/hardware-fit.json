@@ -3,6 +3,41 @@
   "jobs": [
     {
       "artifact_sha256": [
+        "963f92d6d13480f7ba26138bed111d5fc7b0a118b96d894c98f2fe13b41475ca"
+      ],
+      "candidate_comparison_sha256": "a2755dd7880814bc5497d0b875a0f2ae3a34e8c30c5aef1baa9fb473e7b425ad",
+      "case": "qwen38-27b-ud-q4_k_xl-lmstudio",
+      "code_revision": "26c4f2b3459801cdd3f26d063d9f2f572e8de18e",
+      "cohort_digests": [],
+      "config_sha256": "f9a08a56b4c59b42d3b84eef2d45156d992ba8fd64e85df7f93374c9efbad3d1",
+      "job_id": "fit-hardware-fit-1-cb4ffca406cb",
+      "model": "qwen38-27b-ud-q4_k_xl",
+      "observed_output_tokens": [
+        42,
+        111
+      ],
+      "observed_prompt_tokens": [
+        66,
+        88
+      ],
+      "report": "hardware-fit/campaign-20261218T170743Z-e63d9d1e-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
         "1e71052b06cab859970e7229c0724b95d21c724d7e7849d16ebfe4d29184ed6e"
       ],
       "candidate_comparison_sha256": "c2ac9b136129727fc205c4777a1e3f7dc2e4bfcd4afd2853407b19db6993a481",

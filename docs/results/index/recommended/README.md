@@ -4,16 +4,16 @@
 
 | Experiment | Hardware | Published jobs | Matched groups | Evidence |
 |---|---|---:|---:|---|
+| [visual-analysis](../experiment/visual-analysis.md) | [raider-windows](../hardware/raider-windows.md) | 73 | 0 | [Results and reproduction](raider-windows/visual-analysis.md) |
+| [summarization](../experiment/summarization.md) | [raider-windows](../hardware/raider-windows.md) | 128 | 0 | [Results and reproduction](raider-windows/summarization.md) |
+| [categorization](../experiment/categorization.md) | [raider-windows](../hardware/raider-windows.md) | 280 | 0 | [Results and reproduction](raider-windows/categorization.md) |
+| [hardware-fit](../experiment/hardware-fit.md) | [raider-windows](../hardware/raider-windows.md) | 33 | 0 | [Results and reproduction](raider-windows/hardware-fit.md) |
 | [model-offloading](../experiment/model-offloading.md) | [raider-windows](../hardware/raider-windows.md) | 193 | 0 | [Results and reproduction](raider-windows/model-offloading.md) |
 | [model-offloading](../experiment/model-offloading.md) | [raider-windows-20-layers](../hardware/raider-windows-20-layers.md) | 1 | 0 | [Results and reproduction](raider-windows-20-layers/model-offloading.md) |
 | [model-offloading](../experiment/model-offloading.md) | [raider-windows-32-layers](../hardware/raider-windows-32-layers.md) | 1 | 0 | [Results and reproduction](raider-windows-32-layers/model-offloading.md) |
-| [visual-analysis](../experiment/visual-analysis.md) | [raider-windows](../hardware/raider-windows.md) | 59 | 0 | [Results and reproduction](raider-windows/visual-analysis.md) |
-| [summarization](../experiment/summarization.md) | [raider-windows](../hardware/raider-windows.md) | 111 | 0 | [Results and reproduction](raider-windows/summarization.md) |
-| [categorization](../experiment/categorization.md) | [raider-windows](../hardware/raider-windows.md) | 246 | 0 | [Results and reproduction](raider-windows/categorization.md) |
 | [legal-models](../experiment/legal-models.md) | [raider-windows](../hardware/raider-windows.md) | 109 | 0 | [Results and reproduction](raider-windows/legal-models.md) |
 | [decision-models](../experiment/decision-models.md) | [raider-windows](../hardware/raider-windows.md) | 34 | 3 | [Results and reproduction](raider-windows/decision-models.md) |
 | [embedding-models](../experiment/embedding-models.md) | [raider-windows](../hardware/raider-windows.md) | 147 | 0 | [Results and reproduction](raider-windows/embedding-models.md) |
-| [hardware-fit](../experiment/hardware-fit.md) | [raider-windows](../hardware/raider-windows.md) | 32 | 0 | [Results and reproduction](raider-windows/hardware-fit.md) |
 | [transcription](../experiment/transcription.md) | [raider-windows](../hardware/raider-windows.md) | 5 | 0 | [Results and reproduction](raider-windows/transcription.md) |
 | [hardware-fit](../experiment/hardware-fit.md) | [raider-wsl](../hardware/raider-wsl.md) | 13 | 2 | [Results and reproduction](raider-wsl/hardware-fit.md) |
 | [decision-models](../experiment/decision-models.md) | [raider-wsl](../hardware/raider-wsl.md) | 22 | 3 | [Results and reproduction](raider-wsl/decision-models.md) |
