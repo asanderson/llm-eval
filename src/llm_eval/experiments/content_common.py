@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 import time
 
-from llm_eval.adapters import SAMPLING_MODES, HTTPAdapter, endpoint_parts, sampling_fields
+from llm_eval.adapters import SAMPLING_MODES, HTTPAdapter, drafts_off, endpoint_parts, sampling_fields
 from llm_eval.common import digest, finite_number, sha256_file, write_json
 from llm_eval.core.contracts import fields, identifier, integer, no_credentials
 from llm_eval.telemetry import Sampler, host_snapshot
@@ -22,7 +22,7 @@ CASE_FIELDS = {'identity', 'suite', 'config', 'repeats', 'warmups', 'max_output_
 CONFIG_REQUIRED = {'platform', 'protocol', 'endpoint', 'model_id', 'served_model',
                    'model_revision', 'model_sha256', 'template_sha256', 'backend_version',
                    'quantization', 'context_tokens', 'timeout_s', 'placement_notes'}
-CONFIG_FIELDS = CONFIG_REQUIRED | {'backend_pid', 'api_key_env', 'request_options',
+CONFIG_FIELDS = CONFIG_REQUIRED | {'backend_pid', 'api_key_env', 'request_options', 'speculative_decoding',
                                   'hardware_profile', 'os_id', 'hardware_attestation',
                                   'ram_budget_gib', 'gpu_budget_gib'}
 CONTROLLED = {'model', 'messages', 'stream', 'options', 'seed', 'temperature', 'max_tokens',
@@ -94,6 +94,7 @@ def validate_settings(case, mode, *, allowed_fields=(), required_fields=()):
     for key in ('ram_budget_gib', 'gpu_budget_gib'):
         if key in config:
             finite_number(config[key], key, 0)
+    drafts_off(config)      # refuses a setting that only reads like `disabled`
     extra = config.get('request_options', {})
     if not isinstance(extra, dict) or CONTROLLED.intersection(extra):
         raise ValueError('request_options cannot override benchmark-controlled fields')

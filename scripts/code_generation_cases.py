@@ -54,6 +54,7 @@ def case(matrix, harness, model, case_id, suite, models_dir, locks_dir, pins):
         'template_sha256': pinned.get('template_sha256', 'REPLACE_WITH_ACTUAL_CHAT_TEMPLATE_SHA256'),
         'backend_version': pinned.get('backend_version', 'REPLACE_WITH_EXACT_BACKEND_VERSION'),
         'quantization': model['quantization'], 'context_tokens': settings['context_tokens'], 'timeout_s': settings['timeout_s'],
+        'speculative_decoding': 'disabled',
         'placement_notes': f'Managed launch, {where}: {field} {value}, {threads} threads, context {settings["context_tokens"]} tokens'}
     if harness['protocol'] == 'ollama' and 'think' in model:      # Ollama alone takes a reasoning switch with the request;
         config['request_options'] = {'think': model['think']}      # without one every harness runs the model's own default

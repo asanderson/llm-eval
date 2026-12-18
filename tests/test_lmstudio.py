@@ -89,7 +89,7 @@ class SupervisorTests(unittest.TestCase):
                                         'ls --json', 'load llm-eval/abc123/model.gguf', 'server start'])
             load = next(c for c in fake.calls if c[0] == 'load')
             self.assertEqual(load[1:], ['llm-eval/abc123/model.gguf', '--identifier', 'eval-model', '--context-length', '8192',
-                                        '--gpu', '0.5', '--parallel', '1', '--exact', '--yes'])
+                                        '--gpu', '0.5', '--parallel', '1', '--exact', '--yes', '--no-speculative-draft-mtp'])
             self.assertIn('--symbolic-link', next(c for c in fake.calls if c[0] == 'import'))
             self.assertEqual(fake.calls[-1], ['server', 'start', '--port', '1234', '--bind', '127.0.0.1'])
             state = read_json(Path(tmp) / 'state.json')
@@ -206,6 +206,17 @@ class SupervisorTests(unittest.TestCase):
                 lmstudio.gpu_offload(value)
 
 
+    def test_a_load_has_no_drafts_unless_the_caller_keeps_them(self):
+        for extra, expected in (([], ['--no-speculative-draft-mtp']), (['--keep-drafts'], []),
+                                (['--keep-drafts', '--speculative-draft-mtp'], ['--speculative-draft-mtp']),
+                                (['--flash-attention'], ['--no-speculative-draft-mtp', '--flash-attention'])):
+            with self.subTest(extra=extra), tempfile.TemporaryDirectory() as tmp:
+                fake = FakeLms()
+                self.assertEqual(self.run_serve(tmp, fake, self.args(tmp) + extra), 'held')
+                load = next(c for c in fake.calls if c[0] == 'load')
+                self.assertEqual(load[load.index('--yes') + 1:], expected)
+
+
 class LaunchAndSetupTests(unittest.TestCase):
     def test_launch_uses_supervisor_with_locked_hash_and_cleanup(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -233,6 +244,43 @@ class LaunchAndSetupTests(unittest.TestCase):
             c['launch'] = {'model_file': 'model.gguf', 'gpu_offload': '20'}
             with self.assertRaisesRegex(ValueError, 'gpu_offload'):
                 launch_spec(c, state, tmp)
+
+    def test_launch_keeps_the_drafts_lm_studio_starts_by_itself_only_when_the_run_records_them(self):
+        """LM Studio loads some GGUF files that have an MTP head with speculative decoding on unless told otherwise."""
+        keep = '--keep-drafts'
+        with tempfile.TemporaryDirectory() as tmp:
+            c = read_json(ROOT / 'configs/runs/lmstudio.example.json')
+            (Path(tmp) / 'model.gguf').write_bytes(b'fixture')
+            c.update(artifact_root=tmp, served_model='eval-model')
+            state = {'plan': {'platform': 'lmstudio', 'os_id': c['os_id'], 'prefix': tmp, 'recipe': {'version': PINNED}},
+                     'python': 'python', 'executable': '/opt/lms'}
+
+            def argv(setting, extra=()):
+                c['launch'] = {'model_file': 'model.gguf', 'gpu_offload': 'max', 'extra_args': list(extra)}
+                c.pop('speculative_decoding', None)
+                if setting is not None:
+                    c['speculative_decoding'] = setting
+                return launch_spec(c, state, tmp)['argv']
+
+            for setting in ('disabled', None):      # a config that records no setting gets none switched on
+                self.assertNotIn(keep, argv(setting))
+            self.assertEqual(argv('draft-mtp, LM Studio default').count(keep), 1)
+            tuned = ['--speculative-draft-mtp', '--speculative-draft-max-tokens', '3']
+            self.assertEqual(argv('draft-mtp, up to 3 draft tokens', tuned)[-4:], [keep, *tuned])
+            with self.assertRaisesRegex(ValueError, 'speculative_decoding must be'):
+                argv('off')
+            for extra in (tuned, ['--speculative-draft-simple'], ['--speculative-draft-model=llm-eval/x/y.gguf']):
+                with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, 'speculative_decoding'):
+                    argv('disabled', extra)
+            with self.assertRaisesRegex(ValueError, 'controlled'):      # the supervisor's own option, not one of `lms load`
+                argv('disabled', [keep])
+        # and the supervisor reads no shortened form of its options: `--keep` goes to `lms load`, which refuses it
+        args, rest = lmstudio.parser().parse_known_args(self.serve_args() + ['--keep'])
+        self.assertEqual((args.keep_drafts, rest), (False, ['--keep']))
+
+    def serve_args(self):
+        return ['serve', '--lms', 'lms', '--model-file', 'm.gguf', '--artifact-id', 'a', '--identifier', 'i', '--port', '1', '--context-length', '1',
+                '--state', 's.json']
 
     def test_install_plan_declares_operator_installed_app_and_no_build_tools(self):
         for os_id in OS_IDS:

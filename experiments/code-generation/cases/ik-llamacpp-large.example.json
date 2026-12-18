@@ -26,6 +26,7 @@
       "quantization": "UD-Q4_K_XL",
       "context_tokens": 8192,
       "timeout_s": 900,
+      "speculative_decoding": "disabled",
       "placement_notes": "Managed launch, every layer requested on the GPU: gpu_layers 999, 16 threads, context 8192 tokens"
     },
     "placement": {

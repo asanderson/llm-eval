@@ -860,7 +860,7 @@ class Model(BaseHTTPRequestHandler):
     """A loopback server that answers each task with its reference solution: as an OpenAI-compatible stream, or in
     Ollama's own protocol on /api/chat, where a request without messages asks only for the model to be loaded."""
     protocol_version = 'HTTP/1.1'
-    replies, seen, fail, refuse_load = {}, [], False, False
+    replies, seen, options, fail, refuse_load = {}, [], [], False, False
 
     def log_message(self, *args):
         pass
@@ -879,6 +879,7 @@ class Model(BaseHTTPRequestHandler):
         ollama = self.path == '/api/chat'
         load = ollama and not payload['messages']
         self.seen.append('load' if load else 'chat')
+        self.options.append(payload.get('options'))
         if self.fail or (load and self.refuse_load):
             return self.reply(500, b'{"error": "model requires more system memory than is available"}', 'application/json')
         if load:
@@ -900,7 +901,7 @@ class GenerateTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.dir = Path(self.tmp.name)
-        self.handler = type('PerTestModel', (Model,), {'seen': [], 'replies': {
+        self.handler = type('PerTestModel', (Model,), {'seen': [], 'options': [], 'replies': {
             f'def {task["entry_point"]}(': fixture_response(task) for task in load_suite(SUITE)['tasks']}})
         self.server = ThreadingHTTPServer(('127.0.0.1', 0), self.handler)
         thread = threading.Thread(target=self.server.serve_forever, daemon=True)
@@ -1004,6 +1005,16 @@ class GenerateTests(unittest.TestCase):
         self.assertEqual((result['status'], result['placement']['lane']), ('succeeded', 'disk'))
         self.assertEqual((self.handler.seen[:2], self.handler.seen.count('load'), len(self.rows())), (['load', 'chat'], 1, 6))
         self.assertTrue(all(row['status'] == 'ok' and row['completion_tokens'] == 40 for row in self.rows()))
+        # Ollama loads the model again when a load option differs, and that load would fall into the measured run
+        for setting in (None, 'disabled'):
+            with self.subTest(setting=setting):
+                shutil.rmtree(self.out)
+                self.handler.options.clear()
+                case['config'].update({'speculative_decoding': setting} if setting else {})
+                self.assertEqual(self.run_case(case, used=(1000.0, 21000.0), log='')['status'], 'succeeded')
+                load, *chats = [{k: sent.get(k) for k in ('num_ctx', 'draft_num_predict')} for sent in self.handler.options]
+                self.assertEqual(load, {'num_ctx': 4096, 'draft_num_predict': 0 if setting else None})
+                self.assertEqual(chats, [load] * 6)
         shutil.rmtree(self.out)
         self.handler.refuse_load = True      # Ollama loads on request: a refusal is a load failure, found before the suite runs
         refused = self.run_case(case, used=(1000.0, 21000.0), log='')
@@ -1259,6 +1270,7 @@ class ExampleTests(unittest.TestCase):
         aliases = read_json(EXPERIMENT / 'experiment.json')['cases']
         self.assertEqual(len(aliases), 27)
         self.assertEqual((aliases['fixture'], aliases['grade']), ('cases/fixture.json', 'cases/grade.example.json'))
+        self.assertEqual({data['parameters']['config']['speculative_decoding'] for data in files.values() if 'parameters' in data}, {'disabled'})
 
     def test_every_os_example_plans_every_tier_on_every_harness(self):
         from llm_eval.orchestration.planner import compile_campaign

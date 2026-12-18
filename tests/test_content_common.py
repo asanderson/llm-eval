@@ -160,6 +160,23 @@ class ContentExecutionTests(unittest.TestCase):
                 if error:
                     self.assertFalse(row['quality_pass'])
 
+    def test_a_recorded_speculation_setting_reaches_the_server_and_the_measurement_identity(self):
+        self.real_config()
+        self.case.update(warmups=0, repeats=1)
+        for value in ('', '  ', None, False, 0, 'off', 'Disabled'):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'speculative_decoding'):
+                validate_settings(dict(self.case, config=dict(self.case['config'], speculative_decoding=value)), 'evaluate')
+        identities = []
+        for setting in (None, 'disabled', 'draft-mtp, package default'):
+            if setting is not None:
+                self.case['config']['speculative_decoding'] = setting
+            with patch('llm_eval.experiments.content_common.HTTPAdapter') as adapter:
+                adapter.return_value.generate.return_value = {'text': 'correct', 'prompt_tokens': 10, 'completion_tokens': 1}
+                self.assertEqual(self.execute()['status'], 'succeeded')
+            self.assertEqual(adapter.call_args[0][0].get('speculative_decoding'), setting)
+            identities.append(read_json(self.root / 'attempt/metadata.json')['measurement_sha256'])
+        self.assertEqual(len(set(identities)), 3)
+
     def test_greedy_sampling_sends_the_platform_penalties_and_changes_the_measurement_identity(self):
         self.real_config()
         self.case.update(warmups=0, repeats=1, sampling='greedy')

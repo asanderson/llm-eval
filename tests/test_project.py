@@ -93,6 +93,14 @@ class ProjectTests(unittest.TestCase):
                 validate_config(c, ROOT, True)
         validate_config(config("accelerate", sampling="engine"), ROOT, True)      # the default sends nothing, so a worker takes it
 
+    def test_a_run_config_cannot_spell_speculation_off_another_way(self):
+        c = read_json(ROOT / "configs/runs/ollama.example.json")
+        for value in ("disabled", "draft-mtp, package default"):
+            validate_config(dict(c, speculative_decoding=value), ROOT, True)
+        for value in ("off", "Disabled", None, False):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "speculative_decoding must be"):
+                validate_config(dict(c, speculative_decoding=value), ROOT, True)
+
     def test_greedy_penalties_reach_the_adapter_and_engine_keeps_the_fingerprint(self):
         response = {"text": "3973", "prompt_tokens": 4, "completion_tokens": 2, "elapsed_s": .1,
                     "first_output_s": .01, "first_visible_s": .01, "backend_decode_tps": None}

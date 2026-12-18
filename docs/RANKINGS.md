@@ -4,7 +4,7 @@
 
 Choose a hardware profile below to see which combinations to try first. Each model and server gets one place per table. The model ID preserves settings such as `-json` for reproduction. Small pilots, repeated prompts and differences in server settings limit how far these results generalize.
 
-Read each table from left to right after the server name. Higher quality wins, then the next score, then lower time. Arrows (↓) mark lower-is-better columns. The best-quality count includes every eligible pair matching the leading quality scores before timing and name break ties. Exact ties on small tests give limited evidence about new inputs. [What to test next](EXPERIMENT_REVIEW.md) · [Selection rules](RESULTS.md#how-the-top-five-are-selected) · [Test data](TEST_DATA.md) · [Reproduce a run](REPRODUCE.md)
+Read each table from left to right after the server name. Higher quality wins, then the next score, then lower time. Arrows (↓) mark lower-is-better columns. The best-quality count includes every eligible pair matching the leading quality scores before timing and name break ties. Exact ties on small tests give limited evidence about new inputs. Some older times are shorter because the server used speculative decoding: Qwen3.5 and Qwen 3.8 on LM Studio, and Gemma 4 26B and E4B on Ollama ([correction](results/README.md#correction-runs-that-used-speculative-decoding-2026-12-17)). [What to test next](EXPERIMENT_REVIEW.md) · [Selection rules](RESULTS.md#how-the-top-five-are-selected) · [Test data](TEST_DATA.md) · [Reproduce a run](REPRODUCE.md)
 
 | Experiment | Tested environments |
 |---|---|
