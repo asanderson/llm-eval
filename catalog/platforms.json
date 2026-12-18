@@ -194,6 +194,7 @@
         "deepseek-r1-70b",
         "glm45-air",
         "mistral-small31",
+        "mistral5-nano-95b",
         "phi4-reasoning-plus",
         "inkling2-mini-26b"
       ]
