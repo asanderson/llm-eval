@@ -680,7 +680,7 @@ class LocalInputsTest(Base):
         self.assertEqual((local.evidence.repo, local.evidence.revision), (REPO, 'caa4253c8a3aa93b5c7ec234e681d4f120a20240'))
         self.assertEqual(EVIDENCE['latest_release'], '2026-12-16')
         self.assertEqual(len({r['meaning'] for r in EVIDENCE['recommendations']}), 1)
-        self.assertEqual(len(EVIDENCE['recommendations']), 7)
+        self.assertEqual(len(EVIDENCE['recommendations']), 8)
         # The recorded GitHub blobs map to the same bytes on livebench.ai/v1/.
         self.assertEqual(sorted({r.site_path for r in local.evidence.recommendations}),
                          ['v1/table_2025_04_25.csv', 'v1/table_2025_05_30.csv'])
@@ -1457,7 +1457,8 @@ class ParsingTest(Base):
                 mean = sum(values) / len(values)
             self.assertLessEqual(abs(mean - rec['overall']), md.OVERALL_TOL, rec['leaderboard_model_id'])
             overalls.append((rec['overall'], len(values)))
-        self.assertEqual(overalls, [(47.52, 6), (55.51, 6), (60.53, 7), (45.92, 6), (56.64, 6), (50.23, 7), (46.5, 7)])
+        self.assertEqual(overalls, [(47.52, 6), (55.51, 6), (60.53, 7), (45.92, 6), (56.64, 6), (50.23, 7), (46.5, 7),
+                                    (64.55, 7)])
         tightest = EVIDENCE['recommendations'][0]
         mean = sum(tightest['category_scores'].values()) / 6
         self.assertAlmostEqual(mean, 47.515028, places=6)

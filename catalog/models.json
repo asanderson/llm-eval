@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-12-03",
+  "checked_on": "2026-12-18",
   "scope": "Prioritized hypotheses, not measured performance or guaranteed compatibility",
   "size_note": "Planning bits include rough quant overhead; raw bounds exclude KV, activations, staging, duplicated tensors and loader peaks. Exact locked artifact size decides >VRAM eligibility.",
   "provider_gaps": {
@@ -1392,6 +1392,60 @@
         },
         "source_table": "https://github.com/LiveBench/new-livebench/blob/caa4253c8a3aa93b5c7ec234e681d4f120a20240/public/table_2025_04_25.csv",
         "source_sha256": "251eb7461da69232733b80d1e63f00a9db5b921d90c966d139ce0e2851c762d9",
+        "meaning": "Published source-model reference; not a local, quantized, or cross-release-comparable score."
+      }
+    },
+    {
+      "id": "mistral5-nano-95b",
+      "provider": "Mistral AI",
+      "rank": null,
+      "recommendation_group": "livebench-expansion",
+      "upstream_repo": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "parameters_b": 95.2,
+      "active_parameters_b": 6.7,
+      "target_precision": "MXFP4 (native or GGUF preservation)",
+      "planning_bits": 5.0,
+      "status": "conditional",
+      "lane": "offload",
+      "task_family": "general",
+      "license": "Mistral 5 Ecosystem Open-Weight License (a modified MIT license: Model-as-a-Service operators and licensees with more than 1 billion US dollars of yearly revenue need a separate commercial license, except for temporary internal testing or benchmarking that does not make the model available to third parties)",
+      "license_class": "model_specific",
+      "rationale": "LiveBench 2026-12-16 overall 64.55 (rank 21/33). Mixture-of-experts model (512 routed experts, 10 per token, plus a shared expert; 95.2B parameters, 6.7B active, by its model card) with linear-attention and indexed sparse-attention layers, image input, a built-in multi-token-prediction head and a 1M-token context; pretrained from scratch by Mistral AI jointly with NVIDIA. The checkpoint is in Mistral's consolidated format, so Hugging Face shows no safetensors parameter count; the ggml-org GGUF header counts 98.49B parameters, the 95.2B plus the 3.3B multi-token-prediction layer (the vision encoder is in the separate projector file). The ggml-org MXFP4 GGUF keeps the original MXFP4 expert weights and the other weights in BF16: 59.90 GB plus a 3.38 GB BF16 projector, about 5.0 bits per parameter of the 95.2B, hence the planning bits; its IQ2_M file (routed experts requantized, other weights Q8_0) is 37.04 GB. Conditional until a pinned engine loads it: llama.cpp gained support on 2026-12-17 (pull request 35028, the multi-token-prediction head in 35052), after the pinned revision of 2026-12-16 (7b923e60). Speculative decoding must stay off. Text-only evaluation here.",
+      "sources": [
+        "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+        "https://huggingface.co/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+        "https://livebench.ai/data/20261216/table.csv"
+      ],
+      "source_revision": "734979ee6f2e51b194a223139ce58b00f7a6dde2",
+      "artifact_revision": null,
+      "artifact_status": "selection_and_hashing_required",
+      "hardware_validation": "not_measured",
+      "checked_on": "2026-12-18",
+      "max_context_for_initial_plan": 32768,
+      "default_context_tokens": 4096,
+      "planning_weight_gib": 55.41,
+      "upstream_metadata": {
+        "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+        "sha": "734979ee6f2e51b194a223139ce58b00f7a6dde2",
+        "gated": false,
+        "safetensors": null
+      },
+      "livebench_reference": {
+        "model_id": "mistral5-nano-95b",
+        "leaderboard_model_id": "mistral-5-nano",
+        "release": "2026-12-16",
+        "overall": 64.55,
+        "category_scores": {
+          "Long Agentic": 39.5,
+          "Reasoning": 90.1,
+          "Coding": 61.5,
+          "Browser": 58.0,
+          "Data Analysis": 78.6,
+          "Research": 68.4,
+          "Design": 76.4
+        },
+        "source_table": "https://livebench.ai/data/20261216/table.csv",
+        "source_sha256": "461c54a241035f93e99b5026994d92b06fae825664b9802a89ab2a2a2be4441b",
         "meaning": "Published source-model reference; not a local, quantized, or cross-release-comparable score."
       }
     },

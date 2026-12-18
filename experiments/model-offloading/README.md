@@ -20,7 +20,7 @@ Eleven platforms: **[llama.cpp][llama-cpp], [ik_llama.cpp][ik-llama], [KTransfor
 
 Three environments: **[native Ubuntu 26.04][ubuntu-download]**, **[native Windows 11 Pro][windows-download]**, and **[Windows 11 Pro][windows-download] + [WSL2][wsl-install] + [Ubuntu 26.04][ubuntu-download]**. Native Windows means no WSL, Linux container, or compatibility layer. WSL measurements remain a separate environment even though their user space is Ubuntu.
 
-The [model catalog](../../catalog/models.json) has **36 entries**: the original 24 selections/reference exclusions, five [LiveBench-informed additions](../../docs/LIVEBENCH.md#additional-providers-and-models) from DeepSeek, Z.AI, Mistral AI, and Microsoft, two Nemotron 3.5 Super VL entries from the LiveBench discovery, Muse Glimmer 30B and Inkling 2 Mini from the [candidate review](../../docs/MODEL_CANDIDATES.md), and Qwen4 35B-A3B and two MedGemma 2 models from the review of new publisher repositories of 2026-12-03. It deliberately does not invent three qualifying releases for every provider. Downloadable weights do not automatically have an OSI-style software license; model-specific terms are recorded in the [model recommendations](../../docs/MODELS.md). Browse the [complete model link directory](#model-links) below.
+The [model catalog](../../catalog/models.json) has **37 entries**: the original 24 selections/reference exclusions, five [LiveBench-informed additions](../../docs/LIVEBENCH.md#additional-providers-and-models) from DeepSeek, Z.AI, Mistral AI, and Microsoft, two Nemotron 3.5 Super VL entries from the LiveBench discovery, Muse Glimmer 30B and Inkling 2 Mini from the [candidate review](../../docs/MODEL_CANDIDATES.md), Qwen4 35B-A3B and two MedGemma 2 models from the review of new publisher repositories of 2026-12-03, and Mistral 5 Nano Preview from the LiveBench discovery of 2026-12-16. It deliberately does not invent three qualifying releases for every provider. Downloadable weights do not automatically have an OSI-style software license; model-specific terms are recorded in the [model recommendations](../../docs/MODELS.md). Browse the [complete model link directory](#model-links) below.
 
 ## Downloads and setup references
 
@@ -225,7 +225,7 @@ Official publisher repositories for all catalog entries are listed below. These 
 | Kimi (Moonshot) | [Kimi-Linear-48B-A3B-Instruct][model-kimi-linear-48b]; [Kimi-Dev-72B][model-kimi-dev-72b]; [Kimi-VL-A3B-Thinking-2506][model-kimi-vl-16b] (conditional) |
 | DeepSeek | [R1-Distill-Qwen-32B][model-deepseek-r1-32b]; [R1-Distill-Llama-70B][model-deepseek-r1-70b] |
 | Z.AI | [GLM-4.5-Air][model-glm45-air] (conditional) |
-| Mistral AI | [Mistral-Small-3.1-24B-Instruct-2503][model-mistral-small31] (BF16 capacity test) |
+| Mistral AI | [Mistral-Small-3.1-24B-Instruct-2503][model-mistral-small31] (BF16 capacity test); [NemoChonk-Nano-95B-A7B-Preview][model-mistral5-nano-95b] (conditional) |
 | Microsoft | [Phi-4-reasoning-plus][model-phi4-reasoning-plus] (BF16 capacity test) |
 | Thinking Machines Lab | [Inkling-2-Mini][model-inkling2-mini-26b] |
 | Qwen | [Qwen3.8-27B][model-qwen38-27b]; [Qwen3.5-35B-A3B][model-qwen35-35b-moe]; [Qwen3.5-122B-A10B][model-qwen35-122b-moe] (conditional); [Qwen4-35B-A3B][model-qwen4-35b-moe] (conditional) |
@@ -319,5 +319,6 @@ The project's existing [MIT license](../../LICENSE) is preserved. Backend and mo
 [model-deepseek-r1-70b]: https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B
 [model-glm45-air]: https://huggingface.co/zai-org/GLM-4.5-Air
 [model-mistral-small31]: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503
+[model-mistral5-nano-95b]: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview
 [model-phi4-reasoning-plus]: https://huggingface.co/microsoft/Phi-4-reasoning-plus
 [model-inkling2-mini-26b]: https://huggingface.co/thinkingmachines/Inkling-2-Mini
