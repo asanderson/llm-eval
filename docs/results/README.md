@@ -1324,10 +1324,10 @@ These notes describe the dated campaigns below. Later reruns, different protocol
 MSI Raider 18 HX AI A2XWJG, Intel Core Ultra 9 285HX, NVIDIA RTX 5090 Laptop (24,463 MiB, driver 610.74), 63.4 GiB RAM, Phison 2 TB NVMe (NTFS), Windows 11 Pro 10.0.26300, AC power, MSI Center "Best Performance", MUX in MSHybrid mode. VMware, the consumer Ollama tray app and Teams were closed before the measured runs, with one exception: the Ollama tray app was running idle, with no model loaded, during the Gemma 4 26B A4B campaign of 2026-11-11, and a Claude Code session with background agents was reading source files on the host during that campaign. The sections from 2026-12-02 on state their own conditions, and the attestations of those runs list the other programs that were running.
 
 <!-- offload-greedy-windows-2026-12-18-bullet:start -->
-- **Model offloading of thirteen models on five platforms with greedy sampling, Windows, 2026-12-17 and 2026-12-18** ([tables and notes](#model-offloading-of-thirteen-models-on-five-platforms-with-greedy-sampling-windows-2026-12-17-and-2026-12-18)). Thirteen models too large for the GPU ran on Ollama, KoboldCpp, llama.cpp, ik_llama.cpp and LM Studio, the first offloading runs on llama.cpp and ik_llama.cpp. All 65 jobs succeeded, two of them after Ollama failed its first loads. With the chat adapters KoboldCpp chose, seven models answered without reasoning, so its times for them are not comparable. ik_llama.cpp left Muse Glimmer 30B's reasoning in its replies, and put most of Inkling 2 Mini on the GPU and decoded it about four times as fast. Available host memory fell to 17 MiB during llama.cpp's job of gpt-oss-120b. With drafts off LM Studio decodes Qwen3.5 35B A3B at 29 instead of 51 tokens per second, within the others' range. In the matched pair, 32 instead of 20 of Llama 3.3 70B's layers on the GPU raised decoding by 18 % and prefill by 19 %.
+- **Model offloading of thirteen models on five platforms with greedy sampling, Windows, 2026-12-17 and 2026-12-18** ([tables and notes](#model-offloading-of-thirteen-models-on-five-platforms-with-greedy-sampling-windows-2026-12-17-and-2026-12-18)). Thirteen models too large for the GPU ran on Ollama, KoboldCpp, llama.cpp, ik_llama.cpp and LM Studio, the first offloading runs on llama.cpp and ik_llama.cpp. All 65 jobs succeeded, two of them after Ollama failed its first loads. With the chat adapters KoboldCpp chose, seven models answered wholly or mostly without reasoning, so its times for them are not comparable. ik_llama.cpp left Muse Glimmer 30B's reasoning in its replies, and put most of Inkling 2 Mini on the GPU and decoded it about four times as fast. Available host memory reached 0 MiB during one of Ollama's failed loads of gpt-oss-120b and 17 MiB during llama.cpp's job of it. With drafts off LM Studio decodes Qwen3.5 35B A3B at 29 instead of 51 tokens per second, within the others' range. In the matched pair, 32 instead of 20 of Llama 3.3 70B's layers on the GPU raised sustained decoding by 18 % and long-input prefill by 19 %.
 <!-- offload-greedy-windows-2026-12-18-bullet:end -->
 <!-- speculative-decoding-2026-12-17-bullet:start -->
-- **Correction: some runs used speculative decoding, 2026-12-17** ([tables and notes](#correction-runs-that-used-speculative-decoding-2026-12-17)). LM Studio turned it on by itself in every run of Qwen 3.8 27B, Qwen3.5 35B A3B and Qwen3.5 122B A10B on Windows and in WSL2, although the records of the offloading and hardware-fit runs say `disabled`. In those runs it leads the other platforms on these models. With drafts off it decodes Qwen 3.8 27B UD-Q4_K_XL at 36 instead of 70 output tokens per second and, in the offloading runs of 2026-12-18, Qwen3.5 35B A3B at 29 instead of 51, no faster than the others; the Q8_0 file of Qwen 3.8 27B has not been measured with drafts off yet. Three packages of the Ollama library, Qwen 3.8 27B, Gemma 4 26B and Inkling 2 Mini, drafted in the content runs of 2026-12-10. Where a run records `disabled`, the harness now turns drafts off on both servers.
+- **Correction: some runs used speculative decoding, 2026-12-17** ([tables and notes](#correction-runs-that-used-speculative-decoding-2026-12-17)). LM Studio turned it on by itself in every run of Qwen 3.8 27B, Qwen3.5 35B A3B and Qwen3.5 122B A10B on Windows and in WSL2 until 2026-12-17, although the records of the offloading and hardware-fit runs say `disabled`. In those runs it leads the other platforms on these models. With drafts off it decodes Qwen 3.8 27B UD-Q4_K_XL at 36 instead of 70 output tokens per second and, in the drafts-off repeat of 2026-12-18, Qwen3.5 35B A3B at 29 instead of 51, within the others' range; the Q8_0 file of Qwen 3.8 27B has not been measured with drafts off yet. Three packages of the Ollama library, Qwen 3.8 27B, Gemma 4 26B and Inkling 2 Mini, drafted in the content runs of 2026-12-10. Where a run records `disabled`, the harness now turns drafts off on both servers.
 <!-- speculative-decoding-2026-12-17-bullet:end -->
 <!-- ik-llamacpp-followup-2026-12-17-bullet:start -->
 - **Two ik_llama.cpp findings followed up, Windows, 2026-12-17** ([table and notes](#gemma-4-31b-with-a-smaller-cache-and-the-cause-of-granite-visions-dots-on-ik_llamacpp-windows-2026-12-17)). With `--swa-compress` Gemma 4 31B fits on the card on ik_llama.cpp `40d4ad0` and decodes 29 tokens per second instead of 6, with the same task scores: three campaigns and four reports under labels of their own, beside the runs of 2026-12-15. Granite Vision's dots come from an error in that server's code for Granite models, [reported upstream](https://github.com/ikawrakow/ik_llama.cpp/issues/3202), so its recorded 0 of 5 tasks there says nothing about the model.
@@ -1456,7 +1456,7 @@ Synthetic fixture run only. No conclusions.
 
 ### Model offloading of thirteen models on five platforms with greedy sampling, Windows, 2026-12-17 and 2026-12-18
 
-From 2026-12-17 12:51 UTC to 2026-12-18 15:27 UTC, thirteen catalogued models that do not fit in the 24 GiB of the GPU ran the [model-offloading experiment](../../experiments/model-offloading/README.md) on `raider-windows`, in one campaign per model with a job on each of five platforms of native Windows: Ollama 0.40.21, KoboldCpp 1.126.1, llama.cpp `1579b02`, ik_llama.cpp `40d4ad0` and LM Studio 0.4.30+2. After Llama 3.3 70B, a fourteenth campaign ran the experiment's matched placement pair on llama.cpp. The 26 jobs on llama.cpp and ik_llama.cpp are the first offloading runs published for those platforms. Every manifest of the fourteen campaigns records code revision `d1fb06c`. The run was paused on 2026-12-17 at the operator's request; the Qwen3.5 35B A3B campaign that was then in progress was cancelled and is not published, and the model ran again from the start.
+From 2026-12-17 12:51 UTC to 2026-12-18 15:27 UTC, thirteen catalogued models that do not fit in the 24 GiB of the GPU ran the [model-offloading experiment](../../experiments/model-offloading/README.md) on `raider-windows`, in one campaign per model with a job on each of five platforms of native Windows: Ollama 0.40.21, KoboldCpp 1.126.1, llama.cpp `1579b02`, ik_llama.cpp `40d4ad0` and LM Studio 0.4.30+2. After Llama 3.3 70B, a fourteenth campaign ran the experiment's matched placement pair on llama.cpp. The 26 jobs on llama.cpp and ik_llama.cpp, with the matched pair's two on llama.cpp, are the first offloading runs published for those platforms. Every manifest of the fourteen campaigns records code revision `d1fb06c`. The run was paused on 2026-12-17 at the operator's request; the Qwen3.5 35B A3B campaign that was then in progress was cancelled and is not published, and the model ran again from the start.
 
 These jobs form a new cohort beside the offloading runs of 2026-11-08 to 2026-12-05, which stay as published. Those ran on Ollama, LM Studio and KoboldCpp with each engine's own sampler settings at temperature 0. These ran with greedy sampling: temperature 0 and the neutral value of every penalty field the platform takes, sent with each request. The layer split is the one of the published runs, so the two cohorts place the same share of each model on the GPU.
 
@@ -1474,13 +1474,13 @@ These jobs form a new cohort beside the offloading runs of 2026-11-08 to 2026-12
 - [Inkling 2 Mini](model-offloading/campaign-20261218T070702Z-bcd806b0-offload-model-offloading-1/README.md) (`inkling2-mini-26b`, Thinking Machines Lab) at Q8_0: one SHA256-locked GGUF of 27,820,099,648 bytes (25.91 GiB) from `bartowski/thinkingmachines_Inkling-2-Mini-GGUF` at revision `ad66863f`.
 - [Kimi-Dev 72B](model-offloading/campaign-20261218T080306Z-be021faf-offload-model-offloading-1/README.md) (`kimi-dev-72b`, Moonshot AI) at Q4_K_M: one SHA256-locked GGUF of 47,415,715,424 bytes (44.16 GiB) from `mradermacher/Kimi-Dev-72B-GGUF` at revision `a1c3c37e`.
 
-The file of `ggml-org/medgemma-2-26B-A4B-it-GGUF` was replaced upstream on 2026-12-07 by one 96 bytes smaller with the same chat template; these runs used the pinned revision.
+For MedGemma 2 26B A4B the catalog now pins a newer revision of the repository's file, `81e8c820`, which is 96 bytes smaller; these runs used the earlier revision `45b0d6b0`, the file of the published runs of 2026-12-04.
 
-**Settings.** Each job requested at most 20 layers, and at most 18 GiB of weights, on the GPU: the rule of the published runs, which the driver checked against them before each campaign. Ollama, KoboldCpp, llama.cpp and ik_llama.cpp got that layer count and 16 CPU threads. LM Studio got the same share as a GPU ratio and kept its default thread count. The context was 4,096 tokens and the output cap 2,048. Each of the nine tasks of the three smoke categories had one warm-up and three measured requests, so a job has 27 measured requests and 27 checks. A request had 900 seconds, Kimi-Dev 72B's 1,800. The jobs record `speculative_decoding: disabled`. From Qwen4 35B A3B on, the driver loaded each file with a multi-token-prediction head in LM Studio with `--no-speculative-draft-mtp`: Qwen4 35B A3B, Qwen3.5 122B A10B and GLM-4.5 Air, for which LM Studio's server log shows no drafts. The Qwen3.5 35B A3B campaign ran before the driver did that, and LM Studio drafted with that file's head (see [the correction of 2026-12-17](#correction-runs-that-used-speculative-decoding-2026-12-17)); its LM Studio job was repeated with drafts off on 2026-12-18 (below).
+**Settings.** Each job requested at most 20 layers, and at most 18 GiB of weights, on the GPU: the rule of the published runs, which the driver checked against them before each campaign. Ollama, KoboldCpp, llama.cpp and ik_llama.cpp got that layer count and 16 CPU threads. LM Studio got the same share as a GPU ratio, the layer count divided by the driver's count of the model's layers, and kept its default thread count. For Inkling 2 Mini the driver counted 25 layers where the engines count 49, so its ratio of 0.680 is 17 of 25. The context was 4,096 tokens and the output cap 2,048. Each of the nine tasks of the three smoke categories had one warm-up and three measured requests, so a job has 27 measured requests and 27 checks. A request had 900 seconds, Kimi-Dev 72B's 1,800. The jobs record `speculative_decoding: disabled`. From Qwen4 35B A3B on, the driver loaded each file with a multi-token-prediction head in LM Studio with `--no-speculative-draft-mtp`: Qwen4 35B A3B, Qwen3.5 122B A10B and GLM-4.5 Air, for which LM Studio's server log shows no drafts. The Qwen3.5 35B A3B campaign ran before the driver did that, and LM Studio drafted with that file's head (see [the correction of 2026-12-17](#correction-runs-that-used-speculative-decoding-2026-12-17)); its LM Studio job was repeated with drafts off on 2026-12-18 (below).
 
-**Conditions.** The attestation of each campaign lists the programs running at its start; no virtual machine ran, and the consumer Ollama tray app was idle with no model loaded. During most campaigns a Claude Code session was working on the host, at times with background agents that read and wrote files. During the Kimi-Dev 72B campaign, while KoboldCpp and llama.cpp ran, one of them listed the files of a local folder tree for up to two minutes; the three measured times of each task run in that window differ by at most 2.2 %, within the spread of the rest of the campaign (up to 3.7 %).
+**Conditions.** The attestation of each campaign lists the programs running at its start; no virtual machine ran, and the consumer Ollama tray app was idle with no model loaded. During most campaigns a Claude Code session was working on the host, at times with background agents that read and wrote files. During the Kimi-Dev 72B campaign, while KoboldCpp and llama.cpp ran, one of them listed the files of a local folder tree for up to two minutes; the three measured times of each task run in that window differ by at most 2.1 %, within the spread of the rest of the campaign (up to 3.7 %).
 
-**Campaigns.** The host's paging counters were sampled every 2 seconds while each campaign ran, for the whole host.
+**Campaigns.** The host's paging counters were sampled every 2 seconds while each campaign ran, for the whole host. The rows of Gemma 4 26B A4B and gpt-oss-120b add up the first pass and the later passes that retried Ollama's job (below): 50.8 and 14.5 minutes for Gemma 4 26B A4B, 32.2, 11.9 and 9.4 minutes for gpt-oss-120b. The second pass of gpt-oss-120b holds 42 of the campaign's 53 page-writing samples, its highest rate and its lowest available memory.
 
 | Model | Campaign | Minutes | Paging samples | Samples with page writes | Most pages written per second | Lowest available host memory, MiB |
 |---|---|---:|---:|---:|---:|---:|
@@ -1490,15 +1490,15 @@ The file of `ggml-org/medgemma-2-26B-A4B-it-GGUF` was replaced upstream on 2026-
 | Laguna XS 2.1 | `campaign-20261217T191601Z-09b4bed2` | 54 | 1,617 | 0 | – | 13,292 |
 | Qwen4 35B A3B | `campaign-20261217T202308Z-360f62df` | 17 | 513 | 0 | – | 22,303 |
 | MedGemma 2 26B A4B | `campaign-20261217T204940Z-7fe67806` | 20 | 583 | 0 | – | 22,140 |
-| Gemma 4 26B A4B | `campaign-20261217T212505Z-7644a2fb` | 51 | 1,516 | 4 | 104,418 | 639 |
-| gpt-oss-120b | `campaign-20261217T223654Z-2663e7a8` | 32 | 953 | 11 | 2,719 | 17 |
+| Gemma 4 26B A4B | `campaign-20261217T212505Z-7644a2fb` | 65 | 1,939 | 4 | 104,418 | 639 |
+| gpt-oss-120b | `campaign-20261217T223654Z-2663e7a8` | 54 | 1,570 | 53 | 234,827 | 0 |
 | Muse Glimmer 30B | `campaign-20261217T231855Z-e4084bbe` | 97 | 2,894 | 0 | – | 23,948 |
 | Qwen3.5 122B A10B | `campaign-20261218T015635Z-ffa4c7dd` | 138 | 4,124 | 7 | 4,883 | 1,089 |
 | GLM-4.5 Air | `campaign-20261218T043239Z-5f9b8737` | 145 | 4,317 | 2 | 1,087 | 1,214 |
 | Inkling 2 Mini | `campaign-20261218T070702Z-bcd806b0` | 40 | 1,194 | 0 | – | 26,165 |
 | Kimi-Dev 72B | `campaign-20261218T080306Z-be021faf` | 444 | 13,254 | 4 | 2,798 | 5,515 |
 
-**Placement.** Layer counts are those of each engine's log and include the output layer. LM Studio logs no placement, so its rows give the GPU ratio it was asked for. The GPU peak and the lowest available host memory are the job's extremes in the harness's telemetry, sampled every second for the whole host.
+**Placement.** Layer counts are those of each engine's log and include the output layer. LM Studio logs no placement, so its rows give the GPU ratio it was asked for. The cache is the sum of the KV caches the engine created on the GPU; eight of the models have two, for example a full and a sliding-window cache. For four models Ollama, KoboldCpp and llama.cpp also keep a recurrent-state buffer on the GPU, which the table leaves out: 27.22 MiB for Qwen3.5 35B A3B and Qwen4 35B A3B, 45.55 MiB for Qwen3.5 122B A10B and 1.22 MiB for Inkling 2 Mini. The GPU peak and the lowest available host memory are the job's extremes in the harness's telemetry, sampled every second for the whole host.
 
 | Model | Platform | Layers on the GPU | GPU buffers in MiB: model, cache, compute | Sampled GPU peak, MiB | Lowest available host memory, GiB |
 |---|---|---|---|---:|---:|
@@ -1508,43 +1508,43 @@ The file of `ggml-org/medgemma-2-26B-A4B-it-GGUF` was replaced upstream on 2026-
 | Llama 3.3 70B | ik_llama.cpp | 20 of 81 | 10,025; 320; 1,104 | 12,826 | 17.3 |
 | Llama 3.3 70B | LM Studio | ratio 0.247 | not reported | 12,215 | 6.8 |
 | Qwen3.5 35B A3B | Ollama | 20 of 42 | 15,885; 40; 336 | 18,883 | 26.4 |
-| Qwen3.5 35B A3B | KoboldCpp | 20 of 42 | 15,885; 42; 501 | 18,359 | 29.0 |
+| Qwen3.5 35B A3B | KoboldCpp | 20 of 42 | 15,885; 43; 501 | 18,359 | 29.0 |
 | Qwen3.5 35B A3B | llama.cpp | 20 of 42 | 15,885; 40; 336 | 17,817 | 13.6 |
 | Qwen3.5 35B A3B | ik_llama.cpp | 20 of 42 | 16,226; 69; 1,004 | 18,893 | 28.7 |
 | Qwen3.5 35B A3B | LM Studio, drafting | ratio 0.476 | not reported | 18,870 | 11.5 |
-| Gemma 4 31B | Ollama | 20 of 61 | 10,873; 360; 243 | 13,112 | 24.2 |
-| Gemma 4 31B | KoboldCpp | 20 of 61 | 10,873; 390; 554 | 13,399 | 26.1 |
-| Gemma 4 31B | llama.cpp | 20 of 61 | 10,873; 360; 243 | 13,089 | 14.9 |
+| Gemma 4 31B | Ollama | 20 of 61 | 10,873; 488; 243 | 13,112 | 24.2 |
+| Gemma 4 31B | KoboldCpp | 20 of 61 | 10,873; 526; 554 | 13,399 | 26.1 |
+| Gemma 4 31B | llama.cpp | 20 of 61 | 10,873; 488; 243 | 13,089 | 14.9 |
 | Gemma 4 31B | ik_llama.cpp | 20 of 61 | 9,931; 1,152; 1,972 | 14,701 | 23.6 |
 | Gemma 4 31B | LM Studio | ratio 0.328 | not reported | 13,088 | 14.6 |
-| Laguna XS 2.1 | Ollama | 20 of 41 | 16,506; 60; 349 | 18,767 | 29.0 |
-| Laguna XS 2.1 | KoboldCpp | 20 of 41 | 16,506; 68; 353 | 18,792 | 30.8 |
-| Laguna XS 2.1 | llama.cpp | 20 of 41 | 16,506; 60; 349 | 18,525 | 13.3 |
+| Laguna XS 2.1 | Ollama | 20 of 41 | 16,506; 124; 349 | 18,767 | 29.0 |
+| Laguna XS 2.1 | KoboldCpp | 20 of 41 | 16,506; 136; 353 | 18,792 | 30.8 |
+| Laguna XS 2.1 | llama.cpp | 20 of 41 | 16,506; 124; 349 | 18,525 | 13.3 |
 | Laguna XS 2.1 | ik_llama.cpp | 20 of 41 | 17,149; 320; 408 | 19,491 | 30.3 |
 | Laguna XS 2.1 | LM Studio | ratio 0.488 | not reported | 18,446 | 13.1 |
-| Qwen4 35B A3B | Ollama | 20 of 42 | 9,603; 10; 397 | 11,536 | 33.9 |
-| Qwen4 35B A3B | KoboldCpp | 20 of 42 | 9,603; 11; 520 | 11,967 | 35.4 |
-| Qwen4 35B A3B | llama.cpp | 20 of 42 | 9,603; 10; 397 | 11,591 | 26.7 |
+| Qwen4 35B A3B | Ollama | 20 of 42 | 9,603; 50; 397 | 11,536 | 33.9 |
+| Qwen4 35B A3B | KoboldCpp | 20 of 42 | 9,603; 53; 520 | 11,967 | 35.4 |
+| Qwen4 35B A3B | llama.cpp | 20 of 42 | 9,603; 50; 397 | 11,591 | 26.7 |
 | Qwen4 35B A3B | ik_llama.cpp | 20 of 42 | 9,560; 78; 1,004 | 12,250 | 21.7 |
 | Qwen4 35B A3B | LM Studio | ratio 0.476 | not reported | 11,448 | 26.8 |
-| MedGemma 2 26B A4B | Ollama | 20 of 31 | 16,500; 180; 581 | 18,832 | 37.0 |
-| MedGemma 2 26B A4B | KoboldCpp | 20 of 31 | 16,500; 195; 581 | 19,052 | 37.8 |
-| MedGemma 2 26B A4B | llama.cpp | 20 of 31 | 16,500; 180; 581 | 18,843 | 22.1 |
+| MedGemma 2 26B A4B | Ollama | 20 of 31 | 16,500; 244; 581 | 18,832 | 37.0 |
+| MedGemma 2 26B A4B | KoboldCpp | 20 of 31 | 16,500; 263; 581 | 19,052 | 37.8 |
+| MedGemma 2 26B A4B | llama.cpp | 20 of 31 | 16,500; 244; 581 | 18,843 | 22.1 |
 | MedGemma 2 26B A4B | ik_llama.cpp | 20 of 31 | 16,578; 576; 1,266 | 19,954 | 37.7 |
 | MedGemma 2 26B A4B | LM Studio | ratio 0.645 | not reported | 18,790 | 21.6 |
-| Gemma 4 26B A4B | Ollama | 11 of 31 | 16,998; 96; 1,024 | 19,661 | 18.1 |
-| Gemma 4 26B A4B | KoboldCpp | 11 of 31 | 16,998; 104; 1,025 | 20,020 | 15.9 |
-| Gemma 4 26B A4B | llama.cpp | 11 of 31 | 16,998; 96; 1,024 | 19,896 | 4.2 |
-| Gemma 4 26B A4B | ik_llama.cpp | 11 of 31 | 17,143; 320; 1,936 | 21,197 | 17.1 |
+| Gemma 4 26B A4B | Ollama | 11 of 31 | 16,998; 128; 1,024 | 19,661 | 18.1 |
+| Gemma 4 26B A4B | KoboldCpp | 11 of 31 | 16,998; 138; 1,025 | 20,020 | 15.9 |
+| Gemma 4 26B A4B | llama.cpp | 11 of 31 | 16,998; 128; 1,024 | 19,896 | 4.2 |
+| Gemma 4 26B A4B | ik_llama.cpp | 11 of 31 | 17,143; 320; 1,937 | 21,197 | 17.1 |
 | Gemma 4 26B A4B | LM Studio | ratio 0.355 | not reported | 19,668 | 0.9 |
-| gpt-oss-120b | Ollama | 11 of 37 | 17,049; 8; 621 | 19,175 | 11.1 |
-| gpt-oss-120b | KoboldCpp | 11 of 37 | 17,049; 9; 636 | 19,485 | 7.2 |
-| gpt-oss-120b | llama.cpp | 11 of 37 | 17,049; 8; 621 | 19,243 | 0.0 |
+| gpt-oss-120b | Ollama | 11 of 37 | 17,049; 48; 621 | 19,175 | 11.1 |
+| gpt-oss-120b | KoboldCpp | 11 of 37 | 17,049; 51; 636 | 19,485 | 7.2 |
+| gpt-oss-120b | llama.cpp | 11 of 37 | 17,049; 48; 621 | 19,243 | 0.0 |
 | gpt-oss-120b | ik_llama.cpp | 11 of 37 | 18,109; 88; 991 | 20,775 | 10.2 |
 | gpt-oss-120b | LM Studio | ratio 0.297 | not reported | 19,157 | 0.8 |
-| Muse Glimmer 30B | Ollama | 20 of 53 | 10,681; 35; 265 | 12,450 | 34.0 |
-| Muse Glimmer 30B | KoboldCpp | 20 of 53 | 10,681; 37; 447 | 12,604 | 34.3 |
-| Muse Glimmer 30B | llama.cpp | 20 of 53 | 10,681; 35; 265 | 12,473 | 24.7 |
+| Muse Glimmer 30B | Ollama | 20 of 53 | 10,681; 55; 265 | 12,450 | 34.0 |
+| Muse Glimmer 30B | KoboldCpp | 20 of 53 | 10,681; 58; 447 | 12,604 | 34.3 |
+| Muse Glimmer 30B | llama.cpp | 20 of 53 | 10,681; 55; 265 | 12,473 | 24.7 |
 | Muse Glimmer 30B | ik_llama.cpp | 20 of 53 | 9,809; 80; 1,770 | 13,162 | 34.1 |
 | Muse Glimmer 30B | LM Studio | ratio 0.377 | not reported | 12,480 | 23.4 |
 | Qwen3.5 122B A10B | Ollama | 17 of 50 | 15,924; 32; 566 | 18,071 | 17.1 |
@@ -1557,9 +1557,9 @@ The file of `ggml-org/medgemma-2-26B-A4B-it-GGUF` was replaced upstream on 2026-
 | GLM-4.5 Air | llama.cpp | 18 of 48 | 16,512; 256; 522 | 18,851 | 4.7 |
 | GLM-4.5 Air | ik_llama.cpp | 18 of 48 | 17,115; 272; 711 | 19,692 | 21.9 |
 | GLM-4.5 Air | LM Studio | ratio 0.375 | not reported | 18,812 | 1.2 |
-| Inkling 2 Mini | Ollama | 17 of 49 | 469; 78; 13,650 | 15,752 | 25.8 |
-| Inkling 2 Mini | KoboldCpp | 17 of 49 | 469; 84; 13,026 | 15,417 | 26.3 |
-| Inkling 2 Mini | llama.cpp | 17 of 49 | 469; 78; 13,650 | 15,851 | 25.9 |
+| Inkling 2 Mini | Ollama | 17 of 49 | 469; 126; 13,650 | 15,752 | 25.8 |
+| Inkling 2 Mini | KoboldCpp | 17 of 49 | 469; 136; 13,026 | 15,417 | 26.3 |
+| Inkling 2 Mini | llama.cpp | 17 of 49 | 469; 126; 13,650 | 15,851 | 25.9 |
 | Inkling 2 Mini | ik_llama.cpp | 17 of 49 | 18,143; 627; 867 | 21,172 | 43.6 |
 | Inkling 2 Mini | LM Studio | ratio 0.680 | not reported | 2,926 | 25.6 |
 | Kimi-Dev 72B | Ollama | 20 of 81 | 11,630; 304; 383 | 13,767 | 16.4 |
@@ -1569,9 +1569,9 @@ The file of `ggml-org/medgemma-2-26B-A4B-it-GGUF` was replaced upstream on 2026-
 | Kimi-Dev 72B | LM Studio | ratio 0.247 | not reported | 13,489 | 5.4 |
 
 - **Inkling 2 Mini.** Ollama, KoboldCpp and llama.cpp report 17 of 49 layers on the GPU, but their logs put only 469 MiB of the model's weights there, beside a compute buffer of 13,026 to 13,650 MiB. ik_llama.cpp put 18,143 MiB of weights on the GPU for the same 17 layers and decoded about four times as fast (below). LM Studio's job peaked at 2,926 MiB of GPU memory in all, so little of the model was on the GPU there either. Why the engines differ for this architecture is not established.
-- **ik_llama.cpp** reserved a larger compute buffer than llama.cpp for every model but Inkling 2 Mini (408 to 1,972 MiB against 243 to 1,024 MiB), and for the same layer count its model buffer differs from llama.cpp's by up to 1,060 MiB.
+- **ik_llama.cpp** reserved a larger compute buffer than llama.cpp for every model but Inkling 2 Mini (408 to 1,972 MiB against 243 to 1,024 MiB), and, Inkling 2 Mini aside, its model buffer differs from llama.cpp's for the same layer count by up to 1,060 MiB.
 
-**Replies and speed.** All 65 jobs succeeded, each with 27 of 27 measured replies. The checks are the smoke tasks' exact-match checks. Backend decode speed is the engine's own figure; LM Studio and KoboldCpp report none. Client decode speed is the tokens after the first divided by the time after the first output, the same formula for every platform, as a median over the replies of 16 tokens or more; a dash means no reply was that long. "Same text as llama.cpp" counts the measured requests whose visible reply is byte for byte the reply llama.cpp gave to the same request.
+**Replies and speed.** All 65 jobs succeeded, each with 27 of 27 measured replies. The checks are the smoke tasks' exact-match and JSON-equality checks. Backend decode speed is the engine's own figure; LM Studio and KoboldCpp report none. Client decode speed is the tokens after the first divided by the time after the first output, the same formula for every platform, as a median over the replies of 16 tokens or more; a dash means no reply was that long. "Same text as llama.cpp" counts the measured requests whose visible reply is byte for byte the reply llama.cpp gave to the same request.
 
 | Model | Platform | Checks | Median wall s | Decode tok/s, backend | Decode tok/s, client | Median completion tokens | Same text as llama.cpp |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -1641,15 +1641,15 @@ The file of `ggml-org/medgemma-2-26B-A4B-it-GGUF` was replaced upstream on 2026-
 | Kimi-Dev 72B | ik_llama.cpp | 0/27 | 109.45 | 2.02 | 2.01 | 220 | 3/27 |
 | Kimi-Dev 72B | LM Studio | 0/27 | 117.22 | – | 1.88 | 220 | 3/27 |
 
-- **KoboldCpp** chose a chat adapter by its own AutoGuess rule for twelve of the models; the driver predicted each one from the model's chat template and checked it in the log. With the adapters it chose for Qwen3.5 35B A3B and 122B A10B, Gemma 4 31B and 26B A4B, MedGemma 2 26B A4B, gpt-oss-120b and Muse Glimmer 30B, the models answered without a reasoning phase: median replies of 2 to 8 tokens, against 67 to 401 tokens on the other platforms. Its times for these models are therefore not comparable with the others'. For Laguna XS 2.1 no adapter matched and KoboldCpp fell back to the model's Jinja template (its log: "heuristics failed to identify chat completions format. Jinja will be used"); it passed 3 of 27 checks there, against 18 to 21 elsewhere.
+- **KoboldCpp** chose a chat adapter by its own AutoGuess rule for twelve of the models; the driver predicted each one from the model's chat template and checked it in the log. With the adapters it chose, Gemma 4 31B and 26B A4B, MedGemma 2 26B A4B, gpt-oss-120b and Muse Glimmer 30B answered without a reasoning phase, and Qwen3.5 35B A3B and 122B A10B reasoned in only 3 and 6 of their 27 replies: median replies of 2 to 8 tokens, against 67 to 401 tokens on the other platforms. Its times for these models are therefore not comparable with the others'. For Laguna XS 2.1 no adapter matched and KoboldCpp fell back to the model's Jinja template (its log: "heuristics failed to identify chat completions format. Jinja will be used"); it passed 3 of 27 checks there, against 18 to 21 elsewhere.
 - **Muse Glimmer 30B on ik_llama.cpp** passed none of the 27 checks. ik_llama.cpp left the model's reasoning in the visible reply: none of its replies carries a separate reasoning field, and the median reply is 504 characters long. llama.cpp separated the reasoning from the same model's replies (median visible reply of 2 characters) and passed 24 of 27.
-- **GLM-4.5 Air** passed 6 to 9 of 27 checks on every platform. Every platform separated its reasoning from all 27 replies, but the answer after the reasoning is mostly a sentence rather than the bare word or letter the checks ask for: the median visible reply is 146 characters on Ollama, llama.cpp and LM Studio, which passed 6 checks, and 19 on KoboldCpp and ik_llama.cpp, which passed 9. On Ollama and llama.cpp 3 of the 27 measured replies reached the 2,048-token cap.
+- **GLM-4.5 Air** passed 6 to 9 of 27 checks on every platform. Every platform separated its reasoning from all 27 replies, but the answer after the reasoning is mostly a sentence rather than the bare answer the checks ask for: the median visible reply is 146 characters on Ollama, llama.cpp and LM Studio, which passed 6 checks, and 19 on KoboldCpp and ik_llama.cpp, which passed 9. On Ollama and llama.cpp 3 of the 27 measured replies reached the 2,048-token cap.
 - **Kimi-Dev 72B** passed no check on any platform. To prompts such as "Reply with one letter" it wrote explanations of 106 to 923 tokens, and no reply reached the cap. At about 2 tokens per second its campaign took 444 minutes.
 - **Qwen3.5 122B A10B** reached the cap in 3 to 6 of the 27 measured replies on Ollama, llama.cpp and ik_llama.cpp; Qwen3.5 35B A3B in 3 on llama.cpp, ik_llama.cpp and LM Studio.
 
-**Ollama's first loads.** Ollama, the first platform of each campaign, failed to load Gemma 4 26B A4B once and gpt-oss-120b twice, each time with `CUDA error: shared object initialization failed` in its backend log. Both jobs were retried in their own campaigns between 01:01 and 01:38 UTC on 2026-12-18, after the Muse Glimmer 30B campaign, and then succeeded; the manifests record 2 and 3 attempts. Ollama loaded the other eleven models at the first attempt.
+**Ollama's first loads.** Ollama, the first platform of each campaign, failed to load Gemma 4 26B A4B once and gpt-oss-120b twice, each time with `CUDA error: shared object initialization failed` in its backend log. Both jobs were retried in their own campaigns from 00:57 to 01:39 UTC on 2026-12-18, after the Muse Glimmer 30B campaign. Gemma 4 26B A4B's job then succeeded; gpt-oss-120b's failed once more, with the same error (01:13 to 01:25 UTC), and succeeded at the third attempt (01:30 to 01:39 UTC). The manifests record 2 and 3 attempts. Ollama loaded the other eleven models at the first attempt.
 
-**Host memory.** Four campaigns came close to the 63.4 GiB of host memory. During the llama.cpp job of Gemma 4 26B A4B, whose BF16 file is 47.04 GiB, one 2-second sample recorded 104,418 pages written to disk per second and another 12,682. During the llama.cpp job of gpt-oss-120b, available memory fell to 17 MiB and two samples recorded page writes. Of the other 20 page-writing samples of these four campaigns, 12 fell in LM Studio's jobs or loads of gpt-oss-120b, Qwen3.5 122B A10B and GLM-4.5 Air, 3 in llama.cpp's job of Qwen3.5 122B A10B, 3 in Ollama's failed loads and 2 in KoboldCpp's load of gpt-oss-120b. In eleven of the thirteen campaigns llama.cpp and LM Studio left the least host memory available; these runs do not establish why. The speeds of these jobs are measured as they ran, with the host under that pressure.
+**Host memory.** Four of the thirteen model campaigns came close to the 63.4 GiB of host memory. The worst moment was Ollama's second, failed load of gpt-oss-120b, from 01:18 to 01:21 UTC on 2026-12-18: 42 samples recorded page writes, up to 234,827 pages per second, and available memory reached 0 MiB. During the llama.cpp job of Gemma 4 26B A4B, whose BF16 file is 47.04 GiB, one 2-second sample recorded 104,418 pages written to disk per second and another 12,682. During the llama.cpp job of gpt-oss-120b, available memory fell to 17 MiB and two samples recorded page writes. Of the other 20 page-writing samples of these four campaigns, 12 fell in LM Studio's jobs or loads of gpt-oss-120b, Qwen3.5 122B A10B and GLM-4.5 Air, 3 in llama.cpp's job of Qwen3.5 122B A10B, 2 in Ollama's failed first load of Gemma 4 26B A4B, 1 in Ollama's reload of gpt-oss-120b after its failed first load, and 2 in KoboldCpp's load of gpt-oss-120b. In eleven of the thirteen campaigns llama.cpp and LM Studio left the least host memory available; these runs do not establish why. The speeds of these jobs are measured as they ran, with the host under that pressure.
 
 **Matched placement pair.** The experiment's [matched pair](../../experiments/model-offloading/README.md) ran Llama 3.3 70B at Q4_K_M on llama.cpp twice in one campaign ([report](model-offloading/campaign-20261217T133209Z-7f6c597a-offload-model-offloading-1/README.md)), with 20 and with 32 of its 81 layers on the GPU, 16 CPU threads, a context of 16,384 tokens, an output cap of 1,024, greedy sampling, and one warm-up and three measured requests per task. Its four tasks have no checks. The medians of the three measured requests:
 
@@ -1660,7 +1660,7 @@ The file of `ggml-org/medgemma-2-26B-A4B-it-GGUF` was replaced upstream on 2026-
 | long-input-8k | 8,691 | 158.7 | 188.5 | 1.89 | 2.37 | 61.69 | 51.58 |
 | sustained-output | 97 | 36.0 | 45.2 | 2.52 | 2.98 | 303.92 | 253.59 |
 
-The rates are llama.cpp's own. The input tasks end after 3 to 13 tokens, so their decode rates rest on few tokens; the sustained task wrote 758 and 749 tokens. The 12 more layers put 5,756 MiB more weights on the GPU (16,084 MiB against 10,328) and the cache grew from 1,216 to 1,984 MiB. They raised the sustained decode rate by 18 % and the prefill rate of the 8,192-token input by 19 %. The GPU peaked at 13,341 and 19,858 MiB. Host memory available fell to 1.7 and 2.5 GiB, and two samples of the 20-layer job recorded page writes, at most 6,042 pages per second.
+The rates are llama.cpp's own. The input tasks end after 3 to 13 tokens, so their decode rates rest on few tokens; the sustained task wrote 758 and 749 tokens. The 12 more layers put 5,756 MiB more weights on the GPU (16,084 MiB against 10,328) and the cache grew from 1,216 to 1,984 MiB. They raised the sustained decode rate by 18 % and the prefill rate of the long-input-8k task (8,691 prompt tokens) by 19 %; across the four tasks the gains were 18 to 26 % in decoding and 19 to 26 % in prefill. The GPU peaked at 13,341 and 19,858 MiB. Host memory available fell to 1.7 and 2.5 GiB, and two samples of the 20-layer job recorded page writes, at most 6,042 pages per second.
 
 **Qwen3.5 35B A3B on LM Studio, with and without drafts.** In the campaign of 2026-12-17 LM Studio loaded the file without `--no-speculative-draft-mtp`. Its server log shows one MTP draft context and a draft acceptance after each of the 36 requests, warm-ups included, of 74 to 89 % of the draft tokens. The job decoded 50.87 tokens per second against 28.88 to 31.66 on Ollama, llama.cpp and ik_llama.cpp. On 2026-12-18 from 15:43 to 15:57 UTC the LM Studio job ran again in a campaign of its own ([report](model-offloading/campaign-20261218T154358Z-8ab4c3f7-offload-model-offloading-1/README.md)), on the same code revision and from the same file, downloaded again and checked against the same SHA-256. LM Studio loaded it with `--no-speculative-draft-mtp`, and its server log shows no draft context and no drafts.
 
@@ -1716,7 +1716,7 @@ In WSL2 the guest's own LM Studio logs show the same for its three runs of these
 - **Speed.** Where these notes show LM Studio ahead on the three Qwen models, they compare a setting as well as a platform. For Qwen 3.8 27B UD-Q4_K_XL with every layer on the GPU the check accounts for the whole lead. The [greedy offloading runs of 2026-12-17 and 2026-12-18](#model-offloading-of-thirteen-models-on-five-platforms-with-greedy-sampling-windows-2026-12-17-and-2026-12-18) measured both Qwen3.5 models on LM Studio with drafts off: 29.03 tokens per second for Qwen3.5 35B A3B and 13.21 for Qwen3.5 122B A10B, against 28.88 to 31.66 and 13.23 to 14.42 on Ollama, llama.cpp and ik_llama.cpp. The Q8_0 offloading runs of Qwen 3.8 27B have not been measured with drafts off.
 - **Checks.** The checks these jobs pass were earned by drafted replies. They stand as measured, but they are not a controlled comparison with the other platforms.
 - **Memory.** The head and the draft context only added to the memory in use, so LM Studio's `in_vram` verdicts of 2026-11-23 and 2026-12-11 stand. The head is 335 MiB in Qwen 3.8 27B UD-Q4_K_XL and 2,558 MiB in Qwen3.5 122B A10B.
-- **Rankings.** The [top five](../RANKINGS.md) still contain such runs: Qwen 3.8 on LM Studio in hardware fit in WSL2, Qwen3.5 on LM Studio in model offloading in WSL2 (on Windows the runs of 2026-12-17 and 2026-12-18 now fill the top five), and Gemma 4 on Ollama in categorization, transcription and visual analysis. Quality ranks first there and time breaks ties.
+- **Rankings.** The [top five](../RANKINGS.md) still contain such runs: Qwen 3.8 on LM Studio in hardware fit in WSL2, Qwen3.5 on LM Studio in model offloading in WSL2 (on Windows the Inkling 2 Mini jobs of 2026-12-18 now fill the top five), and Gemma 4 on Ollama in categorization, transcription and visual analysis. Quality ranks first there and time breaks ties.
 
 **What changed.** When a run records speculation as `disabled`, the managed launcher loads the model in LM Studio with `--no-speculative-draft-mtp`, the harness sends Ollama `draft_num_predict: 0`, and a request fails if LM Studio or llama-server reports draft tokens in its reply. On LM Studio the launcher also keeps drafts off when a run records nothing. Other spellings of off are refused. Categorization, summarization, visual analysis and code generation can now record the setting, and their example cases do. Transcription, the legal experiments and the decision models cannot yet. The platform notes describe [LM Studio](../PLATFORMS.md#lm-studio) and [Ollama](../PLATFORMS.md#ollama). The option and the refusal were checked against LM Studio 0.4.30+2, and `draft_num_predict: 0` against Ollama 0.40.21 with a package that uses the model's MTP head; a package with a separate draft model was not tried.
 
