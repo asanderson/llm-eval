@@ -1,0 +1,200 @@
+[
+  {
+    "benchmark": "original-visual-smoke-v1",
+    "expected_fields": 14,
+    "field_accuracy": 1.0,
+    "first_request_status": {
+      "ok": 5
+    },
+    "format_valid_rate": 1.0,
+    "job_id": "visualanalysis-visual-analysis-1-d1686175bf7f",
+    "macro_category_task_accuracy": 1.0,
+    "measured_requests": 10,
+    "missing_tasks": 0,
+    "per_category": [
+      {
+        "category": "chart",
+        "expected_fields": 4,
+        "field_accuracy": 1.0,
+        "first_request_status": {
+          "ok": 1
+        },
+        "format_valid_rate": 1.0,
+        "task_accuracy": 1.0,
+        "unique_tasks": 1
+      },
+      {
+        "category": "counting",
+        "expected_fields": 2,
+        "field_accuracy": 1.0,
+        "first_request_status": {
+          "ok": 1
+        },
+        "format_valid_rate": 1.0,
+        "task_accuracy": 1.0,
+        "unique_tasks": 1
+      },
+      {
+        "category": "ocr",
+        "expected_fields": 2,
+        "field_accuracy": 1.0,
+        "first_request_status": {
+          "ok": 1
+        },
+        "format_valid_rate": 1.0,
+        "task_accuracy": 1.0,
+        "unique_tasks": 1
+      },
+      {
+        "category": "sequence",
+        "expected_fields": 4,
+        "field_accuracy": 1.0,
+        "first_request_status": {
+          "ok": 1
+        },
+        "format_valid_rate": 1.0,
+        "task_accuracy": 1.0,
+        "unique_tasks": 1
+      },
+      {
+        "category": "spatial",
+        "expected_fields": 2,
+        "field_accuracy": 1.0,
+        "first_request_status": {
+          "ok": 1
+        },
+        "format_valid_rate": 1.0,
+        "task_accuracy": 1.0,
+        "unique_tasks": 1
+      }
+    ],
+    "planned_measured_requests": 10,
+    "request_status": {
+      "ok": 10
+    },
+    "synthetic": false,
+    "task_accuracy": 1.0,
+    "timing_all_measured_repetitions": {
+      "elapsed_s": {
+        "p50": 0.7233712500019465,
+        "p95": 1.1916217549762222,
+        "requests": 10
+      },
+      "first_output_s": {
+        "p50": 0.1285564499848988,
+        "p95": 0.14820666499144863,
+        "requests": 10
+      },
+      "first_visible_s": {
+        "p50": 0.1285564499848988,
+        "p95": 0.14820666499144863,
+        "requests": 10
+      },
+      "output_tokens_per_wall_second": {
+        "p50": 33.18471376831032,
+        "p95": 34.990828500477946,
+        "requests": 10
+      }
+    },
+    "unique_tasks": 5
+  },
+  {
+    "benchmark": "original-visual-smoke-v1",
+    "expected_fields": 14,
+    "field_accuracy": 0.42857142857142855,
+    "first_request_status": {
+      "ok": 5
+    },
+    "format_valid_rate": 0.4,
+    "job_id": "visualanalysis-visual-analysis-1-dc561203263f",
+    "macro_category_task_accuracy": 0.4,
+    "measured_requests": 10,
+    "missing_tasks": 0,
+    "per_category": [
+      {
+        "category": "chart",
+        "expected_fields": 4,
+        "field_accuracy": 1.0,
+        "first_request_status": {
+          "ok": 1
+        },
+        "format_valid_rate": 1.0,
+        "task_accuracy": 1.0,
+        "unique_tasks": 1
+      },
+      {
+        "category": "counting",
+        "expected_fields": 2,
+        "field_accuracy": 1.0,
+        "first_request_status": {
+          "ok": 1
+        },
+        "format_valid_rate": 1.0,
+        "task_accuracy": 1.0,
+        "unique_tasks": 1
+      },
+      {
+        "category": "ocr",
+        "expected_fields": 2,
+        "field_accuracy": 0.0,
+        "first_request_status": {
+          "ok": 1
+        },
+        "format_valid_rate": 0.0,
+        "task_accuracy": 0.0,
+        "unique_tasks": 1
+      },
+      {
+        "category": "sequence",
+        "expected_fields": 4,
+        "field_accuracy": 0.0,
+        "first_request_status": {
+          "ok": 1
+        },
+        "format_valid_rate": 0.0,
+        "task_accuracy": 0.0,
+        "unique_tasks": 1
+      },
+      {
+        "category": "spatial",
+        "expected_fields": 2,
+        "field_accuracy": 0.0,
+        "first_request_status": {
+          "ok": 1
+        },
+        "format_valid_rate": 0.0,
+        "task_accuracy": 0.0,
+        "unique_tasks": 1
+      }
+    ],
+    "planned_measured_requests": 10,
+    "request_status": {
+      "ok": 10
+    },
+    "synthetic": false,
+    "task_accuracy": 0.4,
+    "timing_all_measured_repetitions": {
+      "elapsed_s": {
+        "p50": 0.6787766499910504,
+        "p95": 1.3268257300107507,
+        "requests": 10
+      },
+      "first_output_s": {
+        "p50": 0.11775974999181926,
+        "p95": 0.15021952998940832,
+        "requests": 10
+      },
+      "first_visible_s": {
+        "p50": 0.11775974999181926,
+        "p95": 0.15021952998940832,
+        "requests": 10
+      },
+      "output_tokens_per_wall_second": {
+        "p50": 33.911891176442595,
+        "p95": 35.523376235233606,
+        "requests": 10
+      }
+    },
+    "unique_tasks": 5
+  }
+]

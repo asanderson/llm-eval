@@ -29,29 +29,29 @@ Read each table from left to right after the server name. Higher quality wins, t
 
 [All runs and settings](results/index/recommended/raider-windows/categorization.md)
 
-multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) · single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap). Each column averages the workloads equally. Linked scores follow the same order. **Best quality · 31 of 41 eligible pairs.**
+multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) · single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap). Each column averages the workloads equally. Linked scores follow the same order. **Best quality · 32 of 44 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | Macro-F1 | Exact accuracy | Mean of medians (s) ↓ | Scores by workload |
 |---:|---|---|---:|---:|---:|---|
 | 1 | nemotron-3.5-lightning-latest | llama.cpp | 100.00% | 100.00% | 0.1288 | [Multi 100.00%](results/categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-2/README.md "Job categorization-categorization-2-b2c6afbed10e") · [Single 100.00%](results/categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-1/README.md "Job categorization-categorization-1-b2c6afbed10e") |
-| 2 | gemma4-26b-json | Ollama | 100.00% | 100.00% | 0.1434 | [Multi 100.00%](results/categorization/campaign-20261210T223520Z-7a97a0d7-categorization-categorization-2/README.md "Job categorization-categorization-2-5b408805473e") · [Single 100.00%](results/categorization/campaign-20261210T223520Z-7a97a0d7-categorization-categorization-1/README.md "Job categorization-categorization-1-5b408805473e") |
-| 3 | dr-tulu2-4b | LM Studio | 100.00% | 100.00% | 0.1639 | [Multi 100.00%](results/categorization/campaign-20261210T193233Z-ac4dd7af-categorization-categorization-2/README.md "Job categorization-categorization-2-4dd2a098296e") · [Single 100.00%](results/categorization/campaign-20261210T193233Z-ac4dd7af-categorization-categorization-1/README.md "Job categorization-categorization-1-4dd2a098296e") |
-| 4 | nemotron-3.5-lightning-latest | Ollama | 100.00% | 100.00% | 0.1652 | [Multi 100.00%](results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md "Job categorization-categorization-2-600260516dde") · [Single 100.00%](results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md "Job categorization-categorization-1-600260516dde") |
-| 5 | dr-tulu2-4b | Ollama | 100.00% | 100.00% | 0.1672 | [Multi 100.00%](results/categorization/campaign-20261210T193100Z-37ab7bb5-categorization-categorization-2/README.md "Job categorization-categorization-2-85e3ed5edc20") · [Single 100.00%](results/categorization/campaign-20261210T193100Z-37ab7bb5-categorization-categorization-1/README.md "Job categorization-categorization-1-85e3ed5edc20") |
+| 2 | dr-tulu2-4b | LM Studio | 100.00% | 100.00% | 0.1639 | [Multi 100.00%](results/categorization/campaign-20261210T193233Z-ac4dd7af-categorization-categorization-2/README.md "Job categorization-categorization-2-4dd2a098296e") · [Single 100.00%](results/categorization/campaign-20261210T193233Z-ac4dd7af-categorization-categorization-1/README.md "Job categorization-categorization-1-4dd2a098296e") |
+| 3 | nemotron-3.5-lightning-latest | Ollama | 100.00% | 100.00% | 0.1652 | [Multi 100.00%](results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md "Job categorization-categorization-2-600260516dde") · [Single 100.00%](results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-1/README.md "Job categorization-categorization-1-600260516dde") |
+| 4 | dr-tulu2-4b | Ollama | 100.00% | 100.00% | 0.1672 | [Multi 100.00%](results/categorization/campaign-20261210T193100Z-37ab7bb5-categorization-categorization-2/README.md "Job categorization-categorization-2-85e3ed5edc20") · [Single 100.00%](results/categorization/campaign-20261210T193100Z-37ab7bb5-categorization-categorization-1/README.md "Job categorization-categorization-1-85e3ed5edc20") |
+| 5 | llama3.1-8b-json | llama.cpp | 100.00% | 100.00% | 0.1687 | [Multi 100.00%](results/categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-2/README.md "Job categorization-categorization-2-ac2066cedf11") · [Single 100.00%](results/categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-1/README.md "Job categorization-categorization-1-ac2066cedf11") |
 
 <details><summary>Top five by workload and settings</summary>
 
-multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) **Best quality · 34 of 42 eligible pairs.**
+multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) **Best quality · 36 of 45 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | Macro-F1 | Exact accuracy | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
 | 1 | nemotron-3.5-lightning-latest | llama.cpp | 100.00% | 100.00% | 0.1447 | [2026-12-15](results/categorization/campaign-20261215T160713Z-c9d67684-categorization-categorization-2/README.md "Job categorization-categorization-2-b2c6afbed10e") |
-| 2 | gemma4-26b | Ollama | 100.00% | 100.00% | 0.1516 | [2026-12-10](results/categorization/campaign-20261210T223520Z-7a97a0d7-categorization-categorization-2/README.md "Job categorization-categorization-2-cc203a9dd47f") |
-| 3 | nemotron-3.5-lightning-latest | Ollama | 100.00% | 100.00% | 0.1818 | [2026-12-03](results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md "Job categorization-categorization-2-600260516dde") |
-| 4 | medgemma2-e4b-json | Ollama | 100.00% | 100.00% | 0.1847 | [2026-12-10](results/categorization/campaign-20261210T195112Z-b8a94d70-categorization-categorization-2/README.md "Job categorization-categorization-2-0308a53c2b2e") |
-| 5 | gemma4-26b | LM Studio | 100.00% | 100.00% | 0.1933 | [2026-12-10](results/categorization/campaign-20261210T223746Z-6ec393ef-categorization-categorization-2/README.md "Job categorization-categorization-2-9cb574ea2ca4") |
+| 2 | nemotron-3.5-lightning-latest | Ollama | 100.00% | 100.00% | 0.1818 | [2026-12-03](results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md "Job categorization-categorization-2-600260516dde") |
+| 3 | medgemma2-e4b-json | Ollama | 100.00% | 100.00% | 0.1847 | [2026-12-10](results/categorization/campaign-20261210T195112Z-b8a94d70-categorization-categorization-2/README.md "Job categorization-categorization-2-0308a53c2b2e") |
+| 4 | gemma4-26b | LM Studio | 100.00% | 100.00% | 0.1933 | [2026-12-10](results/categorization/campaign-20261210T223746Z-6ec393ef-categorization-categorization-2/README.md "Job categorization-categorization-2-9cb574ea2ca4") |
+| 5 | wemm-ecom-9b-json | LM Studio | 100.00% | 100.00% | 0.1936 | [2026-12-10](results/categorization/campaign-20261210T194151Z-f66565cc-categorization-categorization-2/README.md "Job categorization-categorization-2-f18760e327e7") |
 
-single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap) **Best quality · 37 of 46 eligible pairs.**
+single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap) **Best quality · 40 of 51 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | Macro-F1 | Exact accuracy | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
@@ -363,7 +363,7 @@ Phrase and citation checks are proxies. A human still needs to check factual acc
 
 [All runs and settings](results/index/recommended/raider-windows/summarization.md)
 
-evaluate (4 tasks · 12 requests · 16384 context tokens · 768 output cap) **Best quality · 1 of 45 eligible pairs.**
+evaluate (4 tasks · 12 requests · 16384 context tokens · 768 output cap) **Best quality · 1 of 49 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | Proxy passes | Key fact recall | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
@@ -405,12 +405,12 @@ transcribe (9 clips · 227 reference words) **Best quality · 1 of 5 eligible pa
 
 [All runs and settings](results/index/recommended/raider-windows/visual-analysis.md)
 
-evaluate (5 tasks · 10 requests · 8192 context tokens · 256 output cap) **Best quality · 25 of 33 eligible pairs.**
+evaluate (5 tasks · 10 requests · 8192 context tokens · 256 output cap) **Best quality · 28 of 38 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | Exact accuracy | Field accuracy | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
-| 1 | gemma4-26b | Ollama | 100.00% | 100.00% | 0.151 | [2026-12-10](results/visual-analysis/campaign-20261210T223648Z-ea0c8425-visualanalysis-visual-analysis-1/README.md "Job visualanalysis-visual-analysis-1-cc203a9dd47f") |
-| 2 | medgemma2-e4b | LM Studio | 100.00% | 100.00% | 0.1873 | [2026-12-10](results/visual-analysis/campaign-20261210T195713Z-ad1fbdcf-visualanalysis-visual-analysis-1/README.md "Job visualanalysis-visual-analysis-1-7c49f82efa7a") |
-| 3 | medgemma2-e4b-json | Ollama | 100.00% | 100.00% | 0.1995 | [2026-12-10](results/visual-analysis/campaign-20261210T195318Z-d9df32b1-visualanalysis-visual-analysis-1/README.md "Job visualanalysis-visual-analysis-1-0308a53c2b2e") |
+| 1 | medgemma2-e4b | LM Studio | 100.00% | 100.00% | 0.1873 | [2026-12-10](results/visual-analysis/campaign-20261210T195713Z-ad1fbdcf-visualanalysis-visual-analysis-1/README.md "Job visualanalysis-visual-analysis-1-7c49f82efa7a") |
+| 2 | medgemma2-e4b-json | Ollama | 100.00% | 100.00% | 0.1995 | [2026-12-10](results/visual-analysis/campaign-20261210T195318Z-d9df32b1-visualanalysis-visual-analysis-1/README.md "Job visualanalysis-visual-analysis-1-0308a53c2b2e") |
+| 3 | gemma4-26b | Ollama | 100.00% | 100.00% | 0.2158 | [2026-12-18](results/visual-analysis/campaign-20261218T174318Z-4b68c174-visualanalysis-visual-analysis-1/README.md "Job visualanalysis-visual-analysis-1-cc203a9dd47f") |
 | 4 | gemma4-26b | LM Studio | 100.00% | 100.00% | 0.2172 | [2026-12-10](results/visual-analysis/campaign-20261210T224021Z-461d7981-visualanalysis-visual-analysis-1/README.md "Job visualanalysis-visual-analysis-1-9cb574ea2ca4") |
 | 5 | medgemma2-26b-json | Ollama | 100.00% | 100.00% | 0.2212 | [2026-12-10](results/visual-analysis/campaign-20261210T215625Z-22352523-visualanalysis-visual-analysis-1/README.md "Job visualanalysis-visual-analysis-1-9b0d68940710") |

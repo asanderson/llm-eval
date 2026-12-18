@@ -2,10 +2,11 @@
 
 [Results index](../README.md) · [Executive summary](../../README.md)
 
-45 published result(s). Generated from the published bundles by `llm-eval index-results`; do not edit by hand. Ranges are the lowest and highest category medians of a job. Quality and decision counts are passes over applicable checks.
+46 published result(s). Generated from the published bundles by `llm-eval index-results`; do not edit by hand. Ranges are the lowest and highest category medians of a job. Quality and decision counts are passes over applicable checks.
 
 | Date | Experiment | Hardware | Harness | Model | Case | Output cap | Status | Requests | Errors | Median wall s | Output tok/s | Quality | Decisions | Report |
 |---|---|---|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|
+| [2026-12-18](../date/2026-12-18.md) | [hardware-fit](../experiment/hardware-fit.md) | [raider-windows](../hardware/raider-windows.md) | [lmstudio](../harness/lmstudio.md) | [qwen38-27b-ud-q4_k_xl](../model/qwen38-27b-ud-q4_k_xl.md) | qwen38-27b-ud-q4_k_xl-lmstudio | 2048 | succeeded | 27 | 0 | 1.37–1.92 | 34.3–34.9 | 24/27 | – | [report](../../hardware-fit/campaign-20261218T170743Z-e63d9d1e-fit-hardware-fit-1/README.md) |
 | [2026-12-11](../date/2026-12-11.md) | [hardware-fit](../experiment/hardware-fit.md) | [raider-windows](../hardware/raider-windows.md) | [ik_llama.cpp](../harness/ik_llama.cpp.md) | [medgemma2-e4b-q8_0](../model/medgemma2-e4b-q8_0.md) | medgemma2-e4b-q8_0-ik_llama.cpp | 2048 | succeeded | 27 | 0 | 2.23–2.75 | 80.8–81.4 | 18/27 | – | [report](../../hardware-fit/campaign-20261211T195837Z-ebff8304-fit-hardware-fit-1/README.md) |
 | [2026-12-11](../date/2026-12-11.md) | [hardware-fit](../experiment/hardware-fit.md) | [raider-windows](../hardware/raider-windows.md) | [koboldcpp](../harness/koboldcpp.md) | [medgemma2-e4b-q8_0](../model/medgemma2-e4b-q8_0.md) | medgemma2-e4b-q8_0-koboldcpp | 2048 | succeeded | 27 | 0 | 0.607–1.53 | 18.7–82.4 | 6/27 | – | [report](../../hardware-fit/campaign-20261211T195837Z-ebff8304-fit-hardware-fit-1/README.md) |
 | [2026-12-11](../date/2026-12-11.md) | [hardware-fit](../experiment/hardware-fit.md) | [raider-windows](../hardware/raider-windows.md) | [llama.cpp](../harness/llama.cpp.md) | [medgemma2-e4b-q8_0](../model/medgemma2-e4b-q8_0.md) | medgemma2-e4b-q8_0-llama.cpp | 2048 | succeeded | 27 | 0 | 1.69–2.05 | 112 | 18/27 | – | [report](../../hardware-fit/campaign-20261211T195837Z-ebff8304-fit-hardware-fit-1/README.md) |

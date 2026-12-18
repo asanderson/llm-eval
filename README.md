@@ -8,9 +8,9 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 
 <!-- overview-status:start -->
 
-**Latest published results (2026-12-18 UTC).** The archive contains 1032 jobs across 9 experiments in 501 reports. [Latest report](docs/results/model-offloading/campaign-20261218T154358Z-8ab4c3f7-offload-model-offloading-1/README.md)
+**Latest published results (2026-12-18 UTC).** The archive contains 1098 jobs across 9 experiments in 538 reports. [Latest report](docs/results/visual-analysis/campaign-20261218T175052Z-c50760b0-visualanalysis-visual-analysis-1/README.md)
 
-**Raider coverage** · [Native Windows (936 jobs)](#runs-raider-windows) · [WSL2 (93 jobs)](#runs-raider-wsl) · [Native Ubuntu (1 synthetic fixture)](#runs-raider-ubuntu)
+**Raider coverage** · [Native Windows (1002 jobs)](#runs-raider-windows) · [WSL2 (93 jobs)](#runs-raider-wsl) · [Native Ubuntu (1 synthetic fixture)](#runs-raider-ubuntu)
 
 <!-- overview-status:end -->
 
@@ -47,16 +47,16 @@ Choose an experiment to read its protocol. Select a count under **Published jobs
 
 | Experiment | Summary | Published jobs | Rankings |
 |---|---|---|---|
-| [Categorization](experiments/categorization/README.md) | Does the model assign the right labels? Exact accuracy checks the entire label set. Macro-F1 gives each class equal weight. | [246 runs](docs/results/index/experiment/categorization.md) | [Top 5](docs/RANKINGS.md#categorization) |
+| [Categorization](experiments/categorization/README.md) | Does the model assign the right labels? Exact accuracy checks the entire label set. Macro-F1 gives each class equal weight. | [280 runs](docs/results/index/experiment/categorization.md) | [Top 5](docs/RANKINGS.md#categorization) |
 | [Code generation](experiments/code-generation/README.md) | Does the program pass its hidden tests? Models in each size tier write Python functions for static checks and testing in isolated containers. | No published jobs | [Top 5](docs/RANKINGS.md#code-generation) |
 | [Decision models](experiments/decision-models/README.md) | Which model should handle a request? Decision runs score the router’s choice. Live runs also assess the final answer, latency and cost. | [1 fixture, 56 runs](docs/results/index/experiment/decision-models.md) | [Top 5](docs/RANKINGS.md#decision-models) |
 | [Embedding models](experiments/embedding-models/README.md) | Does a search return relevant passages near the top? The test scores the first ten results and measures query embedding time and indexing speed. | [147 runs](docs/results/index/experiment/embedding-models.md) | [Top 5](docs/RANKINGS.md#embedding-models) |
-| [Hardware fit](experiments/hardware-fit/README.md) | Can the model stay in GPU memory? The test checks placement, free GPU memory and answer quality at each input length tested. | [3 projections, 42 runs](docs/results/index/experiment/hardware-fit.md) | [Top 5](docs/RANKINGS.md#hardware-fit) |
+| [Hardware fit](experiments/hardware-fit/README.md) | Can the model stay in GPU memory? The test checks placement, free GPU memory and answer quality at each input length tested. | [3 projections, 43 runs](docs/results/index/experiment/hardware-fit.md) | [Top 5](docs/RANKINGS.md#hardware-fit) |
 | [Legal models](experiments/legal-models/README.md) | Can the model draft a supported memo from fictional case files? Automated checks flag critical errors and citation problems for human review. | [2 fixtures, 74 measured runs, 37 rescores](docs/results/index/experiment/legal-models.md) | [Top 5](docs/RANKINGS.md#legal-models) |
 | [Model offloading](experiments/model-offloading/README.md) | How well do models larger than GPU memory run? Compare answer quality, speed and memory use as the server splits weights between GPU and system RAM. | [249 runs](docs/results/index/experiment/model-offloading.md) | [Top 5](docs/RANKINGS.md#model-offloading) |
-| [Summarization](experiments/summarization/README.md) | Does the summary preserve key facts? Checks cover key phrases, citation IDs and length. Human review catches errors these checks can miss. | [111 runs](docs/results/index/experiment/summarization.md) | [Top 5](docs/RANKINGS.md#summarization) |
+| [Summarization](experiments/summarization/README.md) | Does the summary preserve key facts? Checks cover key phrases, citation IDs and length. Human review catches errors these checks can miss. | [128 runs](docs/results/index/experiment/summarization.md) | [Top 5](docs/RANKINGS.md#summarization) |
 | [Transcription](experiments/transcription/README.md) | How accurately and quickly does the model transcribe speech? Compare word error rate and processing time relative to the recording length. | [5 runs](docs/results/index/experiment/transcription.md) | [Top 5](docs/RANKINGS.md#transcription) |
-| [Visual analysis](experiments/visual-analysis/README.md) | Can the model read images and follow a sequence of frames? The test scores complete answers, individual fields and response format separately. | [59 runs](docs/results/index/experiment/visual-analysis.md) | [Top 5](docs/RANKINGS.md#visual-analysis) |
+| [Visual analysis](experiments/visual-analysis/README.md) | Can the model read images and follow a sequence of frames? The test scores complete answers, individual fields and response format separately. | [73 runs](docs/results/index/experiment/visual-analysis.md) | [Top 5](docs/RANKINGS.md#visual-analysis) |
 
 <!-- experiment-guide:end -->
 
@@ -74,16 +74,16 @@ Choose an experiment for its **top five**, or a cell for the settings and report
 
 | Experiment | <a id="runs-raider-ubuntu"></a>[raider-ubuntu](docs/results/index/hardware/raider-ubuntu.md) | <a id="runs-raider-windows"></a>[raider-windows](docs/results/index/hardware/raider-windows.md) | <a id="runs-raider-windows-20-layers"></a>[raider-windows-20-layers](docs/results/index/hardware/raider-windows-20-layers.md) | <a id="runs-raider-windows-32-layers"></a>[raider-windows-32-layers](docs/results/index/hardware/raider-windows-32-layers.md) | <a id="runs-raider-wsl"></a>[raider-wsl](docs/results/index/hardware/raider-wsl.md) |
 |---|---|---|---|---|---|
-| [Categorization](docs/RANKINGS.md#categorization) | — | <a id="runs-raider-windows-categorization"></a>[165/246](docs/results/index/recommended/raider-windows/categorization.md) | — | — | — |
+| [Categorization](docs/RANKINGS.md#categorization) | — | <a id="runs-raider-windows-categorization"></a>[189/280](docs/results/index/recommended/raider-windows/categorization.md) | — | — | — |
 | [Code generation](docs/RANKINGS.md#code-generation) | — | — | — | — | — |
 | [Decision models](docs/RANKINGS.md#decision-models) | <a id="runs-raider-ubuntu-decision-models"></a>[1 fixture](docs/results/index/recommended/raider-ubuntu/decision-models.md) | <a id="runs-raider-windows-decision-models"></a>[34/34](docs/results/index/recommended/raider-windows/decision-models.md) | — | — | <a id="runs-raider-wsl-decision-models"></a>[22/22](docs/results/index/recommended/raider-wsl/decision-models.md) |
 | [Embedding models](docs/RANKINGS.md#embedding-models) | — | <a id="runs-raider-windows-embedding-models"></a>[146/147](docs/results/index/recommended/raider-windows/embedding-models.md) | — | — | — |
-| [Hardware fit](docs/RANKINGS.md#hardware-fit) | — | <a id="runs-raider-windows-hardware-fit"></a>[27/31 · 1 projection](docs/results/index/recommended/raider-windows/hardware-fit.md) | — | — | <a id="runs-raider-wsl-hardware-fit"></a>[10/11 · 2 projections](docs/results/index/recommended/raider-wsl/hardware-fit.md) |
+| [Hardware fit](docs/RANKINGS.md#hardware-fit) | — | <a id="runs-raider-windows-hardware-fit"></a>[28/32 · 1 projection](docs/results/index/recommended/raider-windows/hardware-fit.md) | — | — | <a id="runs-raider-wsl-hardware-fit"></a>[10/11 · 2 projections](docs/results/index/recommended/raider-wsl/hardware-fit.md) |
 | [Legal models](docs/RANKINGS.md#legal-models) | — | <a id="runs-raider-windows-legal-models"></a>[72/72 · 1 fixture · 36 rescores](docs/results/index/recommended/raider-windows/legal-models.md) | — | — | <a id="runs-raider-wsl-legal-models"></a>[2/2 · 1 fixture · 1 rescore](docs/results/index/recommended/raider-wsl/legal-models.md) |
 | [Model offloading](docs/RANKINGS.md#model-offloading) | — | <a id="runs-raider-windows-model-offloading"></a>[186/193](docs/results/index/recommended/raider-windows/model-offloading.md) | <a id="runs-raider-windows-20-layers-model-offloading"></a>[1/1](docs/results/index/recommended/raider-windows-20-layers/model-offloading.md) | <a id="runs-raider-windows-32-layers-model-offloading"></a>[1/1](docs/results/index/recommended/raider-windows-32-layers/model-offloading.md) | <a id="runs-raider-wsl-model-offloading"></a>[52/54](docs/results/index/recommended/raider-wsl/model-offloading.md) |
-| [Summarization](docs/RANKINGS.md#summarization) | — | <a id="runs-raider-windows-summarization"></a>[64/111](docs/results/index/recommended/raider-windows/summarization.md) | — | — | — |
+| [Summarization](docs/RANKINGS.md#summarization) | — | <a id="runs-raider-windows-summarization"></a>[75/128](docs/results/index/recommended/raider-windows/summarization.md) | — | — | — |
 | [Transcription](docs/RANKINGS.md#transcription) | — | <a id="runs-raider-windows-transcription"></a>[5/5](docs/results/index/recommended/raider-windows/transcription.md) | — | — | — |
-| [Visual analysis](docs/RANKINGS.md#visual-analysis) | — | <a id="runs-raider-windows-visual-analysis"></a>[59/59](docs/results/index/recommended/raider-windows/visual-analysis.md) | — | — | — |
+| [Visual analysis](docs/RANKINGS.md#visual-analysis) | — | <a id="runs-raider-windows-visual-analysis"></a>[73/73](docs/results/index/recommended/raider-windows/visual-analysis.md) | — | — | — |
 
 **Human review is pending** in 111 published legal jobs on fictional matters. See the [review denominators](docs/results/index/recommended/raider-windows/legal-models.md#legal-evaluation).
 
