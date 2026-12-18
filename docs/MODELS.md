@@ -125,7 +125,7 @@ Record the origin of every model added to the catalog or measured under a new id
 | `llama33-70b` | Llama 3.3 Community License | `6f6073b423013f6a7d4d9f39144961bfbfbc386b` |
 | `llama31-70b` | Llama 3.1 Community License | `1605565b47bb9346c5515c34102e054115b4f98b` |
 | `llama3-70b` | Llama 3 Community License | `50fd307e57011801c7833c87efa1984ddf2db42f` |
-| `muse-glimmer-30b` | Apache-2.0 (LICENSE and USAGE_POLICY.md in the repository) | `1297fd7dfeac4598948a5d15886968435c81c2b7` |
+| `muse-glimmer-30b` | Apache-2.0 (LICENSE and USAGE_POLICY.md in the repository) | `1b461a261934254dc8f8a1cdce71687c72498b50` |
 | `laguna-xs21` | OpenMDW-1.1 | `c5f36269bbdbd3f27fddc9a9f9dbae0cf2cf57db` |
 | `laguna-xs2` | Apache-2.0 | `a397bde04501591d0ac3d74a5d9d0a4ec298ffb8` |
 | `laguna-s21` | OpenMDW-1.1 | `0f573140834b11cfac0c2af97a101a7a69a13e22` |
@@ -135,9 +135,9 @@ Record the origin of every model added to the catalog or measured under a new id
 | `qwen38-27b` | Apache-2.0 | `37561816e66b5b9153b1b64c10968c18c1e6f4a0` |
 | `qwen35-35b-moe` | Apache-2.0 | `2508b2437e382c605eb0fc52b83f5545960f6b4a` |
 | `qwen35-122b-moe` | Apache-2.0 | `dc4d348443bc740c68e2d77492492c11606384d5` |
-| `qwen4-35b-moe` | Apache-2.0 | `c06f0c19d9411aba77f8d5948f69ae825c7161cb` |
+| `qwen4-35b-moe` | Apache-2.0 | `c93e56b88723044caa5fb44d752795e41f7a0cc8` |
 | `qwen38-flash-next-strata` | Apache-2.0 (verify quantization artifact terms) | `de4b8e4d43b917e7706784d8bb445c9af86a3540` |
-| `inkling2-mini-26b` | Apache-2.0 (no LICENSE file at the revision; the card links the publisher's Model Acceptable Use Policy) | `7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6` |
+| `inkling2-mini-26b` | Apache-2.0 (no LICENSE file at the revision; the card links the publisher's Model Acceptable Use Policy) | `5703cc202c340ac1bfcaa761345d5fd4cfc1d21c` |
 
 Repository IDs and metadata revisions were resolved through the official publishers' public Hugging Face API. They identify source-model snapshots, **not a chosen community GGUF**. Quantized artifact paths/revisions remain unfilled in `catalog/models.json`; the artifact selected for each measured model is pinned separately, in `catalog/model-artifacts.json` ([Artifact pins](#artifact-pins)). Do not manufacture filenames or assume a precision exists on every backend.
 

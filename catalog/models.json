@@ -717,16 +717,16 @@
       "sources": [
         "https://huggingface.co/meta-models/Muse-Glimmer-30B"
       ],
-      "source_revision": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+      "source_revision": "1b461a261934254dc8f8a1cdce71687c72498b50",
       "artifact_revision": null,
       "artifact_status": "selection_and_hashing_required",
       "hardware_validation": "not_measured",
-      "checked_on": "2026-11-24",
+      "checked_on": "2026-12-18",
       "max_context_for_initial_plan": 32768,
       "default_context_tokens": 8192,
       "upstream_metadata": {
         "id": "meta-models/Muse-Glimmer-30B",
-        "sha": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+        "sha": "1b461a261934254dc8f8a1cdce71687c72498b50",
         "gated": false,
         "safetensors": {
           "parameters": {
@@ -1104,16 +1104,16 @@
         "https://huggingface.co/Qwen/Qwen4-35B-A3B",
         "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF"
       ],
-      "source_revision": "c06f0c19d9411aba77f8d5948f69ae825c7161cb",
+      "source_revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
       "artifact_revision": null,
       "artifact_status": "selection_and_hashing_required",
       "hardware_validation": "not_measured",
-      "checked_on": "2026-12-03",
+      "checked_on": "2026-12-18",
       "max_context_for_initial_plan": 32768,
       "default_context_tokens": 8192,
       "upstream_metadata": {
         "id": "Qwen/Qwen4-35B-A3B",
-        "sha": "c06f0c19d9411aba77f8d5948f69ae825c7161cb",
+        "sha": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
         "gated": false,
         "safetensors": {
           "parameters": {
@@ -1470,16 +1470,16 @@
       "sources": [
         "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
       ],
-      "source_revision": "7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6",
+      "source_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
       "artifact_revision": null,
       "artifact_status": "selection_and_hashing_required",
       "hardware_validation": "not_measured",
-      "checked_on": "2026-11-24",
+      "checked_on": "2026-12-18",
       "max_context_for_initial_plan": 32768,
       "default_context_tokens": 8192,
       "upstream_metadata": {
         "id": "thinkingmachines/Inkling-2-Mini",
-        "sha": "7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6",
+        "sha": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
         "gated": false,
         "safetensors": {
           "parameters": {

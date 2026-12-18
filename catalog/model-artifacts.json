@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-11-23",
+  "checked_on": "2026-12-18",
   "scope": "Quantized artifact each measured catalog model loads in the next run. A revision is a full commit of the artifact repository; files are the selected quantization. Updated by the nightly model pin check through a pull request; see docs/MODELS.md.",
   "new_models_since": "2026-11-22",
   "artifacts": [
@@ -97,13 +97,13 @@
       "model_id": "medgemma2-26b-moe",
       "base_model": "google/medgemma-2-26B-A4B-it",
       "source_repo": "ggml-org/medgemma-2-26B-A4B-it-GGUF",
-      "source_revision": "45b0d6b03715c0b5616e54c66ea91f3aa46830ee",
+      "source_revision": "81e8c820099d82ce84cdc907dcc9618f9749e976",
       "precision": "Q8_0",
       "files": [
         {
           "path": "medgemma-2-26B-A4B-it-Q8_0.gguf",
-          "bytes": 26859860928,
-          "sha256": "c48c963ed86303fabae18e60bd815ab2b8b2587fa8c66dddfb3a431f58278098"
+          "bytes": 26859860832,
+          "sha256": "277c033e71556639ad7bdb1d46af070a8b4c3b68bb2c0c130801b712b251b213"
         }
       ]
     },
@@ -256,7 +256,7 @@
       "model_id": "qwen4-35b-moe",
       "base_model": "Qwen/Qwen4-35B-A3B",
       "source_repo": "bartowski/Qwen4-35B-A3B-GGUF",
-      "source_revision": "33a60f7aedffa60a622991c2356900ca24506920",
+      "source_revision": "beca70cfdea28322e3ed11e224848936fb0ccfc6",
       "precision": "Q4_K_M",
       "files": [
         {
