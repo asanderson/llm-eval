@@ -8,16 +8,16 @@ Read each table from left to right after the server name. Higher quality wins, t
 
 | Experiment | Tested environments |
 |---|---|
-| [Categorization](#categorization) | [raider-windows](#categorization-raider-windows-windows-11-native) |
+| [Categorization](#categorization) | [raider-windows](#categorization-raider-windows-windows-11-native) · [raider-wsl](#categorization-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
 | [Code generation](#code-generation) | No published jobs |
 | [Decision models](#decision-models) | [raider-ubuntu](#decision-models-raider-ubuntu-ubuntu-26.04-native) · [raider-windows](#decision-models-raider-windows-windows-11-native) · [raider-wsl](#decision-models-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
 | [Embedding models](#embedding-models) | [raider-windows](#embedding-models-raider-windows-windows-11-native) |
 | [Hardware fit](#hardware-fit) | [raider-windows](#hardware-fit-raider-windows-windows-11-native) · [raider-wsl](#hardware-fit-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
 | [Legal models](#legal-models) | [raider-windows](#legal-models-raider-windows-windows-11-native) · [raider-wsl](#legal-models-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
 | [Model offloading](#model-offloading) | [raider-windows](#model-offloading-raider-windows-windows-11-native) · [raider-windows-20-layers](#model-offloading-raider-windows-20-layers-windows-11-native) · [raider-windows-32-layers](#model-offloading-raider-windows-32-layers-windows-11-native) · [raider-wsl](#model-offloading-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
-| [Summarization](#summarization) | [raider-windows](#summarization-raider-windows-windows-11-native) |
+| [Summarization](#summarization) | [raider-windows](#summarization-raider-windows-windows-11-native) · [raider-wsl](#summarization-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
 | [Transcription](#transcription) | [raider-windows](#transcription-raider-windows-windows-11-native) |
-| [Visual analysis](#visual-analysis) | [raider-windows](#visual-analysis-raider-windows-windows-11-native) |
+| [Visual analysis](#visual-analysis) | [raider-windows](#visual-analysis-raider-windows-windows-11-native) · [raider-wsl](#visual-analysis-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
 
 ## Categorization
 
@@ -60,6 +60,46 @@ single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap) *
 | 3 | dr-tulu2-4b | Ollama | 100.00% | 100.00% | 0.1246 | [2026-12-10](results/categorization/campaign-20261210T193100Z-37ab7bb5-categorization-categorization-1/README.md "Job categorization-categorization-1-85e3ed5edc20") |
 | 4 | llama3.1-8b | llama.cpp | 100.00% | 100.00% | 0.1267 | [2026-12-15](results/categorization/campaign-20261215T160420Z-5d030408-categorization-categorization-1/README.md "Job categorization-categorization-1-b4e56b13145d") |
 | 5 | llama3.1-8b | ik_llama.cpp | 100.00% | 100.00% | 0.1276 | [2026-12-15](results/categorization/campaign-20261215T160540Z-3f71b63f-categorization-categorization-1/README.md "Job categorization-categorization-1-3e6d7f3b9207") |
+
+</details>
+
+<a id="categorization-raider-wsl-windows-11-wsl2-ubuntu-26.04"></a>
+
+### raider-wsl · windows-11-wsl2-ubuntu-26.04
+
+[All runs and settings](results/index/recommended/raider-wsl/categorization.md)
+
+multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) · single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap). Each column averages the workloads equally. Linked scores follow the same order. **Best quality · 11 of 16 eligible pairs.**
+
+| Rank | Model as tested | Server or runtime | Macro-F1 | Exact accuracy | Mean of medians (s) ↓ | Scores by workload |
+|---:|---|---|---:|---:|---:|---|
+| 1 | nemotron-3.5-lightning-latest | llama.cpp | 100.00% | 100.00% | 0.1211 | [Multi 100.00%](results/categorization/campaign-20261218T222415Z-cc4c0f4b-categorization-categorization-2/README.md "Job categorization-categorization-2-2bc489417784") · [Single 100.00%](results/categorization/campaign-20261218T222415Z-cc4c0f4b-categorization-categorization-1/README.md "Job categorization-categorization-1-2bc489417784") |
+| 2 | nemotron-3.5-lightning-latest-json | LM Studio | 100.00% | 100.00% | 0.1333 | [Multi 100.00%](results/categorization/campaign-20261219T010036Z-f6e38bee-categorization-categorization-2/README.md "Job categorization-categorization-2-d1a140474ff5") · [Single 100.00%](results/categorization/campaign-20261219T010036Z-f6e38bee-categorization-categorization-1/README.md "Job categorization-categorization-1-d1a140474ff5") |
+| 3 | llama3.1-8b-json | llama.cpp | 100.00% | 100.00% | 0.1626 | [Multi 100.00%](results/categorization/campaign-20261218T221930Z-ae86685a-categorization-categorization-2/README.md "Job categorization-categorization-2-347f340931c0") · [Single 100.00%](results/categorization/campaign-20261218T221930Z-ae86685a-categorization-categorization-1/README.md "Job categorization-categorization-1-347f340931c0") |
+| 4 | llama3.1-8b-json | ik_llama.cpp | 100.00% | 100.00% | 0.1677 | [Multi 100.00%](results/categorization/campaign-20261218T222147Z-5deddab2-categorization-categorization-2/README.md "Job categorization-categorization-2-54e0f3b8e366") · [Single 100.00%](results/categorization/campaign-20261218T222147Z-5deddab2-categorization-categorization-1/README.md "Job categorization-categorization-1-54e0f3b8e366") |
+| 5 | llama3.1-8b-json | LM Studio | 100.00% | 100.00% | 0.1685 | [Multi 100.00%](results/categorization/campaign-20261219T005116Z-4d4b0065-categorization-categorization-2/README.md "Job categorization-categorization-2-dd253c032439") · [Single 100.00%](results/categorization/campaign-20261219T005116Z-4d4b0065-categorization-categorization-1/README.md "Job categorization-categorization-1-dd253c032439") |
+
+<details><summary>Top five by workload and settings</summary>
+
+multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) **Best quality · 13 of 16 eligible pairs.**
+
+| Rank | Model as tested | Server or runtime | Macro-F1 | Exact accuracy | Median seconds ↓ | Report |
+|---:|---|---|---:|---:|---:|---|
+| 1 | nemotron-3.5-lightning-latest-json | llama.cpp | 100.00% | 100.00% | 0.1386 | [2026-12-18](results/categorization/campaign-20261218T222415Z-cc4c0f4b-categorization-categorization-2/README.md "Job categorization-categorization-2-6c30db5f4700") |
+| 2 | nemotron-3.5-lightning-latest-json | LM Studio | 100.00% | 100.00% | 0.1523 | [2026-12-19](results/categorization/campaign-20261219T010036Z-f6e38bee-categorization-categorization-2/README.md "Job categorization-categorization-2-d1a140474ff5") |
+| 3 | llama3.1-8b-json | llama.cpp | 100.00% | 100.00% | 0.2053 | [2026-12-18](results/categorization/campaign-20261218T221930Z-ae86685a-categorization-categorization-2/README.md "Job categorization-categorization-2-347f340931c0") |
+| 4 | llama3.1-8b-json | ik_llama.cpp | 100.00% | 100.00% | 0.2104 | [2026-12-18](results/categorization/campaign-20261218T222147Z-5deddab2-categorization-categorization-2/README.md "Job categorization-categorization-2-54e0f3b8e366") |
+| 5 | llama3.1-8b-json | LM Studio | 100.00% | 100.00% | 0.2116 | [2026-12-19](results/categorization/campaign-20261219T005116Z-4d4b0065-categorization-categorization-2/README.md "Job categorization-categorization-2-dd253c032439") |
+
+single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap) **Best quality · 15 of 20 eligible pairs.**
+
+| Rank | Model as tested | Server or runtime | Macro-F1 | Exact accuracy | Median seconds ↓ | Report |
+|---:|---|---|---:|---:|---:|---|
+| 1 | nemotron-3.5-lightning-latest | llama.cpp | 100.00% | 100.00% | 0.1031 | [2026-12-18](results/categorization/campaign-20261218T222415Z-cc4c0f4b-categorization-categorization-1/README.md "Job categorization-categorization-1-2bc489417784") |
+| 2 | nemotron-3.5-lightning-latest | LM Studio | 100.00% | 100.00% | 0.114 | [2026-12-19](results/categorization/campaign-20261219T010036Z-f6e38bee-categorization-categorization-1/README.md "Job categorization-categorization-1-ed59a8c30508") |
+| 3 | llama3.1-8b | Ollama | 100.00% | 100.00% | 0.118 | [2026-12-18](results/categorization/campaign-20261218T203535Z-88403e0c-categorization-categorization-1/README.md "Job categorization-categorization-1-4c8a87d7946b") |
+| 4 | llama3.1-8b | llama.cpp | 100.00% | 100.00% | 0.1198 | [2026-12-18](results/categorization/campaign-20261218T221930Z-ae86685a-categorization-categorization-1/README.md "Job categorization-categorization-1-96134358ca54") |
+| 5 | llama3.1-8b | ik_llama.cpp | 100.00% | 100.00% | 0.1234 | [2026-12-18](results/categorization/campaign-20261218T222147Z-5deddab2-categorization-categorization-1/README.md "Job categorization-categorization-1-6a0ea99fb72c") |
 
 </details>
 
@@ -257,15 +297,15 @@ measured (9 tasks · 27 requests · 8192 context tokens · 2048 output cap) **Be
 
 [All runs and settings](results/index/recommended/raider-wsl/hardware-fit.md)
 
-measured (9 tasks · 27 requests · 8192 context tokens · 2048 output cap) **Best quality · 2 of 8 eligible pairs.**
+measured (9 tasks · 27 requests · 8192 context tokens · 2048 output cap) **Best quality · 5 of 24 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | Checks passed | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---|
-| 1 | inkling2-mini-26b-iq4_nl | LM Studio | 100.00% | 1.75 | [2026-11-24](results/hardware-fit/campaign-20261124T232244Z-86c68e03-fit-hardware-fit-1/README.md "Job fit-hardware-fit-1-971aedbccee6") |
-| 2 | inkling2-mini-26b-iq4_nl | KoboldCpp | 100.00% | 6.64 | [2026-11-24](results/hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1/README.md "Job fit-hardware-fit-1-681665f3272a") |
-| 3 | qwen38-27b-ud-q4_k_xl | LM Studio | 88.89% | 0.8864 | [2026-11-23](results/hardware-fit/campaign-20261123T120632Z-53d7833d-fit-hardware-fit-1/README.md "Job fit-hardware-fit-1-4b1c74ff0cbf") |
-| 4 | qwen38-27b-ud-q4_k_xl | Ollama | 88.89% | 1.97 | [2026-11-24](results/hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/README.md "Job fit-hardware-fit-1-aca7cd52ca80") |
-| 5 | qwen38-27b-ud-q4_k_xl | KoboldCpp | 88.89% | 3.044 | [2026-11-24](results/hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1/README.md "Job fit-hardware-fit-1-1479e5e031a5") |
+| 1 | inkling2-mini-26b-iq4_nl | llama.cpp | 100.00% | 0.8843 | [2026-12-19](results/hardware-fit/campaign-20261219T001710Z-58757d0d-fit-hardware-fit-1/README.md "Job fit-hardware-fit-1-51736f1166e4") |
+| 2 | inkling2-mini-26b-iq4_nl | Ollama | 100.00% | 0.8963 | [2026-12-19](results/hardware-fit/campaign-20261219T001710Z-58757d0d-fit-hardware-fit-1/README.md "Job fit-hardware-fit-1-9aa57a544a52") |
+| 3 | inkling2-mini-26b-iq4_nl | LM Studio | 100.00% | 0.9549 | [2026-12-19](results/hardware-fit/campaign-20261219T001710Z-58757d0d-fit-hardware-fit-1/README.md "Job fit-hardware-fit-1-971aedbccee6") |
+| 4 | inkling2-mini-26b-iq4_nl | ik_llama.cpp | 100.00% | 1.071 | [2026-12-19](results/hardware-fit/campaign-20261219T001710Z-58757d0d-fit-hardware-fit-1/README.md "Job fit-hardware-fit-1-318acd781fd5") |
+| 5 | inkling2-mini-26b-iq4_nl | KoboldCpp | 100.00% | 2.263 | [2026-12-19](results/hardware-fit/campaign-20261219T001710Z-58757d0d-fit-hardware-fit-1/README.md "Job fit-hardware-fit-1-681665f3272a") |
 
 ## Legal models
 
@@ -373,6 +413,22 @@ evaluate (4 tasks · 12 requests · 16384 context tokens · 768 output cap) **Be
 | 4 | dr-tulu2-4b-json | LM Studio | 25.00% | 81.82% | 0.821 | [2026-12-10](results/summarization/campaign-20261210T193327Z-67609e57-summarization-summarization-1/README.md "Job summarization-summarization-1-3cc9fd497ad8") |
 | 5 | nemotron3-33b-json | Ollama | 25.00% | 81.82% | 1.389 | [2026-12-03](results/summarization/campaign-20261203T035809Z-5e044a3c-summarization-summarization-1/README.md "Job summarization-summarization-1-c4e0892e297b") |
 
+<a id="summarization-raider-wsl-windows-11-wsl2-ubuntu-26.04"></a>
+
+### raider-wsl · windows-11-wsl2-ubuntu-26.04
+
+[All runs and settings](results/index/recommended/raider-wsl/summarization.md)
+
+evaluate (4 tasks · 12 requests · 16384 context tokens · 768 output cap) **Best quality · 2 of 21 eligible pairs.**
+
+| Rank | Model as tested | Server or runtime | Proxy passes | Key fact recall | Median seconds ↓ | Report |
+|---:|---|---|---:|---:|---:|---|
+| 1 | nemotron3-33b-json | Ollama | 25.00% | 81.82% | 6.912 | [2026-12-18](results/summarization/campaign-20261218T213953Z-b5306645-summarization-summarization-1/README.md "Job summarization-summarization-1-dcadbd47ced5") |
+| 2 | muse-glimmer-30b | Ollama | 25.00% | 81.82% | 9.334 | [2026-12-18](results/summarization/campaign-20261218T204848Z-82117b91-summarization-summarization-1/README.md "Job summarization-summarization-1-877d6746fbe8") |
+| 3 | nemotron3-33b-json | llama.cpp | 25.00% | 77.27% | 0.6467 | [2026-12-18](results/summarization/campaign-20261218T223013Z-372f2263-summarization-summarization-1/README.md "Job summarization-summarization-1-928c8e43c82c") |
+| 4 | nemotron3-33b-json | LM Studio | 25.00% | 77.27% | 0.6793 | [2026-12-19](results/summarization/campaign-20261219T011632Z-f89e8464-summarization-summarization-1/README.md "Job summarization-summarization-1-8a7dd9ded893") |
+| 5 | nemotron3-33b-json | ik_llama.cpp | 25.00% | 77.27% | 1.271 | [2026-12-18](results/summarization/campaign-20261218T223331Z-5e4457e5-summarization-summarization-1/README.md "Job summarization-summarization-1-9e7f9f19c2a6") |
+
 ## Transcription
 
 [Experiment guide](../experiments/transcription/README.md) · [All rankings](#top-5-model-and-server-combinations-by-experiment)
@@ -414,3 +470,19 @@ evaluate (5 tasks · 10 requests · 8192 context tokens · 256 output cap) **Bes
 | 3 | gemma4-26b | Ollama | 100.00% | 100.00% | 0.2158 | [2026-12-18](results/visual-analysis/campaign-20261218T174318Z-4b68c174-visualanalysis-visual-analysis-1/README.md "Job visualanalysis-visual-analysis-1-cc203a9dd47f") |
 | 4 | gemma4-26b | LM Studio | 100.00% | 100.00% | 0.2172 | [2026-12-10](results/visual-analysis/campaign-20261210T224021Z-461d7981-visualanalysis-visual-analysis-1/README.md "Job visualanalysis-visual-analysis-1-9cb574ea2ca4") |
 | 5 | medgemma2-26b-json | Ollama | 100.00% | 100.00% | 0.2212 | [2026-12-10](results/visual-analysis/campaign-20261210T215625Z-22352523-visualanalysis-visual-analysis-1/README.md "Job visualanalysis-visual-analysis-1-9b0d68940710") |
+
+<a id="visual-analysis-raider-wsl-windows-11-wsl2-ubuntu-26.04"></a>
+
+### raider-wsl · windows-11-wsl2-ubuntu-26.04
+
+[All runs and settings](results/index/recommended/raider-wsl/visual-analysis.md)
+
+evaluate (5 tasks · 10 requests · 8192 context tokens · 256 output cap) **Best quality · 14 of 22 eligible pairs.**
+
+| Rank | Model as tested | Server or runtime | Exact accuracy | Field accuracy | Median seconds ↓ | Report |
+|---:|---|---|---:|---:|---:|---|
+| 1 | gemma3-12b-json | Ollama | 100.00% | 100.00% | 0.4063 | [2026-12-18](results/visual-analysis/campaign-20261218T203935Z-0254cdc4-visualanalysis-visual-analysis-1/README.md "Job visualanalysis-visual-analysis-1-93542168211d") |
+| 2 | gemma3-12b-json | ik_llama.cpp | 100.00% | 100.00% | 0.5295 | [2026-12-18](results/visual-analysis/campaign-20261218T230004Z-ea077309-visualanalysis-visual-analysis-1/README.md "Job visualanalysis-visual-analysis-1-e3c63b5d9e42") |
+| 3 | gemma3-12b-json | llama.cpp | 100.00% | 100.00% | 0.5299 | [2026-12-18](results/visual-analysis/campaign-20261218T225859Z-639c49cc-visualanalysis-visual-analysis-1/README.md "Job visualanalysis-visual-analysis-1-9c29e7c584d8") |
+| 4 | gemma3-12b-json | LM Studio | 100.00% | 100.00% | 0.5558 | [2026-12-19](results/visual-analysis/campaign-20261219T011909Z-57c7c101-visualanalysis-visual-analysis-1/README.md "Job visualanalysis-visual-analysis-1-33c312afa300") |
+| 5 | gemma3-12b-json | KoboldCpp | 100.00% | 100.00% | 0.5652 | [2026-12-19](results/visual-analysis/campaign-20261219T000815Z-452b358c-visualanalysis-visual-analysis-1/README.md "Job visualanalysis-visual-analysis-1-56bb7aca6506") |

@@ -1,0 +1,966 @@
+{
+  "experiment": {
+    "experiment_run_id": "fit-hardware-fit-1",
+    "experiment_id": "hardware-fit",
+    "version": 1,
+    "mode": "measured",
+    "job_ids": [
+      "fit-hardware-fit-1-82d35f1d737c",
+      "fit-hardware-fit-1-2672aee4239f",
+      "fit-hardware-fit-1-52d9f78aefcf",
+      "fit-hardware-fit-1-24831d216f41",
+      "fit-hardware-fit-1-54cda96c277e"
+    ],
+    "campaign_id": "fit8k-wsl-muse-glimmer-30b-kquant-q4km",
+    "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "fit-hardware-fit-1-82d35f1d737c",
+      "experiment_run_id": "fit-hardware-fit-1",
+      "experiment_id": "hardware-fit",
+      "experiment_version": 1,
+      "mode": "measured",
+      "case_id": "muse-glimmer-30b-kquant-17gb-q4_k_m-ollama",
+      "hardware_config_id": "raider-wsl",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-wsl2-ubuntu-26.04"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "ollama",
+          "model": "muse-glimmer-30b-kquant-17gb-q4_k_m"
+        },
+        "config": {
+          "schema_version": 1,
+          "model_id": "muse-glimmer-30b",
+          "os_id": "windows-11-wsl2-ubuntu-26.04",
+          "lane": "control",
+          "context_tokens": 8192,
+          "max_output_tokens": 2048,
+          "repeats": 3,
+          "warmups": 1,
+          "temperature": 0.0,
+          "seed": 20261005,
+          "concurrency": 1,
+          "timeout_s": 900,
+          "load_timeout_s": 1800,
+          "telemetry_interval_s": 1.0,
+          "ram_budget_gib": 46,
+          "gpu_budget_gib": 22,
+          "suite": "[local path omitted]",
+          "backend_version": "0.40.21",
+          "tokenizer_revision": "meta-models/Muse-Glimmer-30B-GGUF@b44f1072cf75e918a1b82a3a17b45c4389b076e7 (tokenizer embedded in locked GGUF)",
+          "chat_template_sha256": "cfc67e5f349f37690dfd31ed1f18bc4442a9dd32fe39a648f993cb4eb3cae678",
+          "placement_notes": "Requested every layer on the GPU (launch.gpu_layers 999), context 8192, sampling greedy, 16 CPU threads. Ollama imports the GGUF with `ollama create` into its private model store on the guest disk (a copy, removed after the campaign). On Linux, Ollama 0.40.21 maps the model file into memory (mmap) unless its scheduler turns mmap off, which the backend log records; on native Windows with CUDA it turns mmap off by default and reads the CPU share of the model into private host buffers, so host memory use and load times differ between the two systems. Actual placement is in the backend log and the hardware-fit verdict.",
+          "hardware_attestation": {
+            "ram_configured_mhz": [
+              6400,
+              6400
+            ],
+            "msi_power_fan_profile": "not observed in this run (Best Performance was user-reported on 2026-11-08)",
+            "mux_hybrid_setting": "not observed in this run (MSHybrid was observed on 2026-11-08)",
+            "gpu_tgp_power_limit": "nvidia-smi power.limit N/A; default 95 W, max 175 W",
+            "carried_from_windows_attestation": "ram_configured_mhz and gpu_tgp_power_limit are the operator attestations of the native Windows runs of 2026-11-08 on the same machine; not read again for the WSL runs",
+            "model_path": "[local path omitted]",
+            "bios": "E1824IMS.318",
+            "os_build": "10.0.26300.10253 (Windows host; guest kernel 6.18.33.2-microsoft-standard-WSL2)",
+            "nvidia_driver": "610.74",
+            "ac_connected": true,
+            "model_ssd_filesystem": "ext4 on the WSL virtual disk of the guest, on the Windows C: NVMe volume (Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS); C: had 394 GiB free when this config was written",
+            "wsl_version": "2.7.12.0, kernel 6.18.33.2-microsoft-standard-WSL2",
+            "wsl_memory_cap": "guest MemTotal 51.0 GiB at the start of this run; swap 0 MiB (see wsl_config)",
+            "wsl_config": ".wslconfig [wsl2] memory=52GB, processors=24, swap=0",
+            "other_workloads": "Hardware-fit run of 2026-12-18 in the WSL2 guest (context 8192, sampling greedy, platforms ollama, koboldcpp, llama.cpp, ik_llama.cpp, lmstudio). The LM Studio desktop app (Linux AppImage) is open in the guest under WSLg. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. The model file lies on the guest's ext4 disk (the WSL virtual disk on the Windows C: volume); Ollama loads its import copy from its private model store on the guest disk; KoboldCpp, llama.cpp and ik_llama.cpp load it by path; LM Studio loads it through a hard link in its models folder. The driver drops the guest's page cache right before the campaign, which runs in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; the LM Studio app runs outside that scope; a sampler on the Windows host records its paging for the whole campaign.",
+            "process_environment": "fit.py started llm-eval run in the WSL2 guest with the WSL GPU library directory (nvidia-smi and the driver libraries of the Windows host driver) and the CUDA Toolkit 13.3 bin directory first on PATH and CUDA_HOME and CUDA_PATH set to the toolkit (run_env of the host module); the workers and the servers they start inherit that environment."
+          },
+          "save_outputs": false,
+          "cache_condition": "warm_process_repeated_prompt; prefix-cache policy must be recorded",
+          "speculative_decoding": "disabled",
+          "reasoning_mode": "model default; OpenAI-protocol harnesses may return reasoning inline in content",
+          "platform": "ollama",
+          "protocol": "ollama",
+          "served_model": "llm-eval-muse-glimmer-30b-kquant-q4km:matrix",
+          "request_usage": true,
+          "request_options": {
+            "keep_alive": "30m"
+          },
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "launch": {
+            "model_file": "Muse-Glimmer-30B-KQuant-17GB-Q4_K_M.gguf",
+            "threads": 16,
+            "gpu_layers": 999
+          },
+          "sampling": "greedy"
+        },
+        "server_mode": "managed",
+        "categories": [
+          "reasoning",
+          "coding",
+          "math"
+        ],
+        "fit": {
+          "min_gpu_weight_fraction": 0.8,
+          "require_layer_evidence": false
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "06df1714ad1fc9ca54e03f5ffda832855a766487db9ebe8db34c4ec6200088f3",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "26892545cadcda503b23da4ec13e63820ea43f8c605b9a9e2e248d6049800bd2"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "d70d3d332dfef01dc5505949b26a74aa84497524cbe883a0c2cd439501eeba12"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "fit-hardware-fit-1-2672aee4239f",
+      "experiment_run_id": "fit-hardware-fit-1",
+      "experiment_id": "hardware-fit",
+      "experiment_version": 1,
+      "mode": "measured",
+      "case_id": "muse-glimmer-30b-kquant-17gb-q4_k_m-koboldcpp",
+      "hardware_config_id": "raider-wsl",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-wsl2-ubuntu-26.04"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "koboldcpp",
+          "model": "muse-glimmer-30b-kquant-17gb-q4_k_m"
+        },
+        "config": {
+          "schema_version": 1,
+          "model_id": "muse-glimmer-30b",
+          "os_id": "windows-11-wsl2-ubuntu-26.04",
+          "lane": "control",
+          "context_tokens": 8192,
+          "max_output_tokens": 2048,
+          "repeats": 3,
+          "warmups": 1,
+          "temperature": 0.0,
+          "seed": 20261005,
+          "concurrency": 1,
+          "timeout_s": 900,
+          "load_timeout_s": 1800,
+          "telemetry_interval_s": 1.0,
+          "ram_budget_gib": 46,
+          "gpu_budget_gib": 22,
+          "suite": "[local path omitted]",
+          "backend_version": "1.126.2",
+          "tokenizer_revision": "meta-models/Muse-Glimmer-30B-GGUF@b44f1072cf75e918a1b82a3a17b45c4389b076e7 (tokenizer embedded in locked GGUF)",
+          "chat_template_sha256": "e18b9feabc98d8096c8513794eb63f97f6116df6363e33802de54f1b15306d41",
+          "placement_notes": "Requested every layer on the GPU (launch.gpu_layers 999), context 8192, sampling greedy, 16 CPU threads. KoboldCpp 1.126.2 runs as its Linux binary (koboldcpp-linux-x64); the Windows runs used 1.126.1, whose Linux binary is no longer published. Actual placement is in the backend log and the hardware-fit verdict. KoboldCpp ran without --jinja and formatted chat requests with its built-in adapter \"Muse Glimmer\" (AutoGuess), not with the GGUF template; chat_template_sha256 is the sha256 of that adapter entry as canonical JSON. The adapter was determined before the run with the AutoGuess rule; the backend log names the one applied.",
+          "hardware_attestation": {
+            "ram_configured_mhz": [
+              6400,
+              6400
+            ],
+            "msi_power_fan_profile": "not observed in this run (Best Performance was user-reported on 2026-11-08)",
+            "mux_hybrid_setting": "not observed in this run (MSHybrid was observed on 2026-11-08)",
+            "gpu_tgp_power_limit": "nvidia-smi power.limit N/A; default 95 W, max 175 W",
+            "carried_from_windows_attestation": "ram_configured_mhz and gpu_tgp_power_limit are the operator attestations of the native Windows runs of 2026-11-08 on the same machine; not read again for the WSL runs",
+            "model_path": "[local path omitted]",
+            "bios": "E1824IMS.318",
+            "os_build": "10.0.26300.10253 (Windows host; guest kernel 6.18.33.2-microsoft-standard-WSL2)",
+            "nvidia_driver": "610.74",
+            "ac_connected": true,
+            "model_ssd_filesystem": "ext4 on the WSL virtual disk of the guest, on the Windows C: NVMe volume (Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS); C: had 394 GiB free when this config was written",
+            "wsl_version": "2.7.12.0, kernel 6.18.33.2-microsoft-standard-WSL2",
+            "wsl_memory_cap": "guest MemTotal 51.0 GiB at the start of this run; swap 0 MiB (see wsl_config)",
+            "wsl_config": ".wslconfig [wsl2] memory=52GB, processors=24, swap=0",
+            "other_workloads": "Hardware-fit run of 2026-12-18 in the WSL2 guest (context 8192, sampling greedy, platforms ollama, koboldcpp, llama.cpp, ik_llama.cpp, lmstudio). The LM Studio desktop app (Linux AppImage) is open in the guest under WSLg. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. The model file lies on the guest's ext4 disk (the WSL virtual disk on the Windows C: volume); Ollama loads its import copy from its private model store on the guest disk; KoboldCpp, llama.cpp and ik_llama.cpp load it by path; LM Studio loads it through a hard link in its models folder. The driver drops the guest's page cache right before the campaign, which runs in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; the LM Studio app runs outside that scope; a sampler on the Windows host records its paging for the whole campaign.",
+            "process_environment": "fit.py started llm-eval run in the WSL2 guest with the WSL GPU library directory (nvidia-smi and the driver libraries of the Windows host driver) and the CUDA Toolkit 13.3 bin directory first on PATH and CUDA_HOME and CUDA_PATH set to the toolkit (run_env of the host module); the workers and the servers they start inherit that environment."
+          },
+          "save_outputs": false,
+          "cache_condition": "warm_process_repeated_prompt; prefix-cache policy must be recorded",
+          "speculative_decoding": "disabled",
+          "reasoning_mode": "model default; OpenAI-protocol harnesses may return reasoning inline in content",
+          "platform": "koboldcpp",
+          "protocol": "openai",
+          "served_model": "koboldcpp",
+          "request_usage": true,
+          "request_options": {},
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "launch": {
+            "model_file": "Muse-Glimmer-30B-KQuant-17GB-Q4_K_M.gguf",
+            "threads": 16,
+            "gpu_layers": 999
+          },
+          "sampling": "greedy"
+        },
+        "server_mode": "managed",
+        "categories": [
+          "reasoning",
+          "coding",
+          "math"
+        ],
+        "fit": {
+          "min_gpu_weight_fraction": 0.8,
+          "require_layer_evidence": false
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "d30d17bb2f3decb271910cd62168f0b3664b8a8592ce9c12b22501c1c9bc88b2",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "26892545cadcda503b23da4ec13e63820ea43f8c605b9a9e2e248d6049800bd2"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "d70d3d332dfef01dc5505949b26a74aa84497524cbe883a0c2cd439501eeba12"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "fit-hardware-fit-1-52d9f78aefcf",
+      "experiment_run_id": "fit-hardware-fit-1",
+      "experiment_id": "hardware-fit",
+      "experiment_version": 1,
+      "mode": "measured",
+      "case_id": "muse-glimmer-30b-kquant-17gb-q4_k_m-llama.cpp",
+      "hardware_config_id": "raider-wsl",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-wsl2-ubuntu-26.04"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "llama.cpp",
+          "model": "muse-glimmer-30b-kquant-17gb-q4_k_m"
+        },
+        "config": {
+          "schema_version": 1,
+          "model_id": "muse-glimmer-30b",
+          "os_id": "windows-11-wsl2-ubuntu-26.04",
+          "lane": "control",
+          "context_tokens": 8192,
+          "max_output_tokens": 2048,
+          "repeats": 3,
+          "warmups": 1,
+          "temperature": 0.0,
+          "seed": 20261005,
+          "concurrency": 1,
+          "timeout_s": 900,
+          "load_timeout_s": 1800,
+          "telemetry_interval_s": 1.0,
+          "ram_budget_gib": 46,
+          "gpu_budget_gib": 22,
+          "suite": "[local path omitted]",
+          "backend_version": "1579b02545274244eb159d204218d8dfab37baf0",
+          "tokenizer_revision": "meta-models/Muse-Glimmer-30B-GGUF@b44f1072cf75e918a1b82a3a17b45c4389b076e7 (tokenizer embedded in locked GGUF)",
+          "chat_template_sha256": "cfc67e5f349f37690dfd31ed1f18bc4442a9dd32fe39a648f993cb4eb3cae678",
+          "placement_notes": "Requested every layer on the GPU (launch.gpu_layers 999), context 8192, sampling greedy, 16 CPU threads. llama-server is started by the harness with --jinja (the chat template of the GGUF); its CUDA 13.3 runtime libraries (libcudart.so.13, libcublas.so.13) come from the CUDA Toolkit 13.3 installed in the guest; fit.py run puts the toolkit bin directory and the WSL GPU library directory first on PATH. Actual placement is in the backend log and the hardware-fit verdict.",
+          "hardware_attestation": {
+            "ram_configured_mhz": [
+              6400,
+              6400
+            ],
+            "msi_power_fan_profile": "not observed in this run (Best Performance was user-reported on 2026-11-08)",
+            "mux_hybrid_setting": "not observed in this run (MSHybrid was observed on 2026-11-08)",
+            "gpu_tgp_power_limit": "nvidia-smi power.limit N/A; default 95 W, max 175 W",
+            "carried_from_windows_attestation": "ram_configured_mhz and gpu_tgp_power_limit are the operator attestations of the native Windows runs of 2026-11-08 on the same machine; not read again for the WSL runs",
+            "model_path": "[local path omitted]",
+            "bios": "E1824IMS.318",
+            "os_build": "10.0.26300.10253 (Windows host; guest kernel 6.18.33.2-microsoft-standard-WSL2)",
+            "nvidia_driver": "610.74",
+            "ac_connected": true,
+            "model_ssd_filesystem": "ext4 on the WSL virtual disk of the guest, on the Windows C: NVMe volume (Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS); C: had 394 GiB free when this config was written",
+            "wsl_version": "2.7.12.0, kernel 6.18.33.2-microsoft-standard-WSL2",
+            "wsl_memory_cap": "guest MemTotal 51.0 GiB at the start of this run; swap 0 MiB (see wsl_config)",
+            "wsl_config": ".wslconfig [wsl2] memory=52GB, processors=24, swap=0",
+            "other_workloads": "Hardware-fit run of 2026-12-18 in the WSL2 guest (context 8192, sampling greedy, platforms ollama, koboldcpp, llama.cpp, ik_llama.cpp, lmstudio). The LM Studio desktop app (Linux AppImage) is open in the guest under WSLg. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. The model file lies on the guest's ext4 disk (the WSL virtual disk on the Windows C: volume); Ollama loads its import copy from its private model store on the guest disk; KoboldCpp, llama.cpp and ik_llama.cpp load it by path; LM Studio loads it through a hard link in its models folder. The driver drops the guest's page cache right before the campaign, which runs in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; the LM Studio app runs outside that scope; a sampler on the Windows host records its paging for the whole campaign.",
+            "process_environment": "fit.py started llm-eval run in the WSL2 guest with the WSL GPU library directory (nvidia-smi and the driver libraries of the Windows host driver) and the CUDA Toolkit 13.3 bin directory first on PATH and CUDA_HOME and CUDA_PATH set to the toolkit (run_env of the host module); the workers and the servers they start inherit that environment. llama-server loads the CUDA 13.3 runtime libraries (libcudart.so.13, libcublas.so.13) of the toolkit installed in the guest.",
+            "backend_build_note": "Built in the WSL2 guest from source at this commit by setup (scripts/setup.py: cmake with GGML_CUDA on, Release, the plan's CUDA architectures and no CPU options, so the project's default CPU settings apply; for llama.cpp that is a native build for this machine's processor) with GCC and the CUDA 13.3 toolkit installed in the guest; the Windows runs used an MSVC build of the same commit."
+          },
+          "save_outputs": false,
+          "cache_condition": "warm_process_repeated_prompt; prefix-cache policy must be recorded",
+          "speculative_decoding": "disabled",
+          "reasoning_mode": "model default; OpenAI-protocol harnesses may return reasoning inline in content",
+          "platform": "llama.cpp",
+          "protocol": "openai",
+          "served_model": "llm-eval-muse-glimmer-30b-kquant-q4km",
+          "request_usage": true,
+          "request_options": {},
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "launch": {
+            "model_file": "Muse-Glimmer-30B-KQuant-17GB-Q4_K_M.gguf",
+            "threads": 16,
+            "gpu_layers": 999
+          },
+          "sampling": "greedy"
+        },
+        "server_mode": "managed",
+        "categories": [
+          "reasoning",
+          "coding",
+          "math"
+        ],
+        "fit": {
+          "min_gpu_weight_fraction": 0.8,
+          "require_layer_evidence": false
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "ac491b8a610caee1dc419a4af83a8dc757088399b3f8486b692a49df576279d1",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "26892545cadcda503b23da4ec13e63820ea43f8c605b9a9e2e248d6049800bd2"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "d70d3d332dfef01dc5505949b26a74aa84497524cbe883a0c2cd439501eeba12"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "fit-hardware-fit-1-24831d216f41",
+      "experiment_run_id": "fit-hardware-fit-1",
+      "experiment_id": "hardware-fit",
+      "experiment_version": 1,
+      "mode": "measured",
+      "case_id": "muse-glimmer-30b-kquant-17gb-q4_k_m-ik_llama.cpp",
+      "hardware_config_id": "raider-wsl",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-wsl2-ubuntu-26.04"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "ik_llama.cpp",
+          "model": "muse-glimmer-30b-kquant-17gb-q4_k_m"
+        },
+        "config": {
+          "schema_version": 1,
+          "model_id": "muse-glimmer-30b",
+          "os_id": "windows-11-wsl2-ubuntu-26.04",
+          "lane": "control",
+          "context_tokens": 8192,
+          "max_output_tokens": 2048,
+          "repeats": 3,
+          "warmups": 1,
+          "temperature": 0.0,
+          "seed": 20261005,
+          "concurrency": 1,
+          "timeout_s": 900,
+          "load_timeout_s": 1800,
+          "telemetry_interval_s": 1.0,
+          "ram_budget_gib": 46,
+          "gpu_budget_gib": 22,
+          "suite": "[local path omitted]",
+          "backend_version": "40d4ad0bf0febae50bf9893b9ea82cbe8799402d",
+          "tokenizer_revision": "meta-models/Muse-Glimmer-30B-GGUF@b44f1072cf75e918a1b82a3a17b45c4389b076e7 (tokenizer embedded in locked GGUF)",
+          "chat_template_sha256": "cfc67e5f349f37690dfd31ed1f18bc4442a9dd32fe39a648f993cb4eb3cae678",
+          "placement_notes": "Requested every layer on the GPU (launch.gpu_layers 999), context 8192, sampling greedy, 16 CPU threads. llama-server is started by the harness with --jinja (the chat template of the GGUF); its CUDA 13.3 runtime libraries (libcudart.so.13, libcublas.so.13) come from the CUDA Toolkit 13.3 installed in the guest; fit.py run puts the toolkit bin directory and the WSL GPU library directory first on PATH. Actual placement is in the backend log and the hardware-fit verdict.",
+          "hardware_attestation": {
+            "ram_configured_mhz": [
+              6400,
+              6400
+            ],
+            "msi_power_fan_profile": "not observed in this run (Best Performance was user-reported on 2026-11-08)",
+            "mux_hybrid_setting": "not observed in this run (MSHybrid was observed on 2026-11-08)",
+            "gpu_tgp_power_limit": "nvidia-smi power.limit N/A; default 95 W, max 175 W",
+            "carried_from_windows_attestation": "ram_configured_mhz and gpu_tgp_power_limit are the operator attestations of the native Windows runs of 2026-11-08 on the same machine; not read again for the WSL runs",
+            "model_path": "[local path omitted]",
+            "bios": "E1824IMS.318",
+            "os_build": "10.0.26300.10253 (Windows host; guest kernel 6.18.33.2-microsoft-standard-WSL2)",
+            "nvidia_driver": "610.74",
+            "ac_connected": true,
+            "model_ssd_filesystem": "ext4 on the WSL virtual disk of the guest, on the Windows C: NVMe volume (Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS); C: had 394 GiB free when this config was written",
+            "wsl_version": "2.7.12.0, kernel 6.18.33.2-microsoft-standard-WSL2",
+            "wsl_memory_cap": "guest MemTotal 51.0 GiB at the start of this run; swap 0 MiB (see wsl_config)",
+            "wsl_config": ".wslconfig [wsl2] memory=52GB, processors=24, swap=0",
+            "other_workloads": "Hardware-fit run of 2026-12-18 in the WSL2 guest (context 8192, sampling greedy, platforms ollama, koboldcpp, llama.cpp, ik_llama.cpp, lmstudio). The LM Studio desktop app (Linux AppImage) is open in the guest under WSLg. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. The model file lies on the guest's ext4 disk (the WSL virtual disk on the Windows C: volume); Ollama loads its import copy from its private model store on the guest disk; KoboldCpp, llama.cpp and ik_llama.cpp load it by path; LM Studio loads it through a hard link in its models folder. The driver drops the guest's page cache right before the campaign, which runs in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; the LM Studio app runs outside that scope; a sampler on the Windows host records its paging for the whole campaign.",
+            "process_environment": "fit.py started llm-eval run in the WSL2 guest with the WSL GPU library directory (nvidia-smi and the driver libraries of the Windows host driver) and the CUDA Toolkit 13.3 bin directory first on PATH and CUDA_HOME and CUDA_PATH set to the toolkit (run_env of the host module); the workers and the servers they start inherit that environment. llama-server loads the CUDA 13.3 runtime libraries (libcudart.so.13, libcublas.so.13) of the toolkit installed in the guest.",
+            "backend_build_note": "Built in the WSL2 guest from source at this commit by setup (scripts/setup.py: cmake with GGML_CUDA on, Release, the plan's CUDA architectures and no CPU options, so the project's default CPU settings apply; for llama.cpp that is a native build for this machine's processor) with GCC and the CUDA 13.3 toolkit installed in the guest; the Windows runs used an MSVC build of the same commit."
+          },
+          "save_outputs": false,
+          "cache_condition": "warm_process_repeated_prompt; prefix-cache policy must be recorded",
+          "speculative_decoding": "disabled",
+          "reasoning_mode": "model default; OpenAI-protocol harnesses may return reasoning inline in content",
+          "platform": "ik_llama.cpp",
+          "protocol": "openai",
+          "served_model": "llm-eval-muse-glimmer-30b-kquant-q4km",
+          "request_usage": true,
+          "request_options": {},
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "launch": {
+            "model_file": "Muse-Glimmer-30B-KQuant-17GB-Q4_K_M.gguf",
+            "threads": 16,
+            "gpu_layers": 999
+          },
+          "sampling": "greedy"
+        },
+        "server_mode": "managed",
+        "categories": [
+          "reasoning",
+          "coding",
+          "math"
+        ],
+        "fit": {
+          "min_gpu_weight_fraction": 0.8,
+          "require_layer_evidence": false
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "4e702984d108271d380ac7d9522ec79c31a7454182b8907b00aa87bd9ae039d6",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "26892545cadcda503b23da4ec13e63820ea43f8c605b9a9e2e248d6049800bd2"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "d70d3d332dfef01dc5505949b26a74aa84497524cbe883a0c2cd439501eeba12"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "fit-hardware-fit-1-54cda96c277e",
+      "experiment_run_id": "fit-hardware-fit-1",
+      "experiment_id": "hardware-fit",
+      "experiment_version": 1,
+      "mode": "measured",
+      "case_id": "muse-glimmer-30b-kquant-17gb-q4_k_m-lmstudio",
+      "hardware_config_id": "raider-wsl",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-wsl2-ubuntu-26.04"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "identity": {
+          "harness": "lmstudio",
+          "model": "muse-glimmer-30b-kquant-17gb-q4_k_m"
+        },
+        "config": {
+          "schema_version": 1,
+          "model_id": "muse-glimmer-30b",
+          "os_id": "windows-11-wsl2-ubuntu-26.04",
+          "lane": "control",
+          "context_tokens": 8192,
+          "max_output_tokens": 2048,
+          "repeats": 3,
+          "warmups": 1,
+          "temperature": 0.0,
+          "seed": 20261005,
+          "concurrency": 1,
+          "timeout_s": 900,
+          "load_timeout_s": 1800,
+          "telemetry_interval_s": 1.0,
+          "ram_budget_gib": 46,
+          "gpu_budget_gib": 22,
+          "suite": "[local path omitted]",
+          "backend_version": "0.4.30+2",
+          "tokenizer_revision": "meta-models/Muse-Glimmer-30B-GGUF@b44f1072cf75e918a1b82a3a17b45c4389b076e7 (tokenizer embedded in locked GGUF)",
+          "chat_template_sha256": "cfc67e5f349f37690dfd31ed1f18bc4442a9dd32fe39a648f993cb4eb3cae678",
+          "placement_notes": "Requested every layer on the GPU (launch.gpu_offload max), context 8192, sampling greedy, LM Studio thread count at the app default. LM Studio 0.4.30+2 runs from its Linux AppImage (LM-Studio-0.4.30-2-x64.AppImage, SHA-256 308d74790d3b441e8a3029e96c6993f44309da3cc354b3f0e46ee9c10a2f4944 as observed; the vendor publishes no checksum), which the operator started in the guest under WSLg before the campaign; the app runs outside the memory scope of the campaign. The harness imports the GGUF into LM Studio by hard link (the file is on the guest disk). LM Studio writes no placement lines, so its fit verdict rests on the VRAM counter. Actual placement is in the backend log and the hardware-fit verdict.",
+          "hardware_attestation": {
+            "ram_configured_mhz": [
+              6400,
+              6400
+            ],
+            "msi_power_fan_profile": "not observed in this run (Best Performance was user-reported on 2026-11-08)",
+            "mux_hybrid_setting": "not observed in this run (MSHybrid was observed on 2026-11-08)",
+            "gpu_tgp_power_limit": "nvidia-smi power.limit N/A; default 95 W, max 175 W",
+            "carried_from_windows_attestation": "ram_configured_mhz and gpu_tgp_power_limit are the operator attestations of the native Windows runs of 2026-11-08 on the same machine; not read again for the WSL runs",
+            "model_path": "[local path omitted]",
+            "bios": "E1824IMS.318",
+            "os_build": "10.0.26300.10253 (Windows host; guest kernel 6.18.33.2-microsoft-standard-WSL2)",
+            "nvidia_driver": "610.74",
+            "ac_connected": true,
+            "model_ssd_filesystem": "ext4 on the WSL virtual disk of the guest, on the Windows C: NVMe volume (Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS); C: had 394 GiB free when this config was written",
+            "wsl_version": "2.7.12.0, kernel 6.18.33.2-microsoft-standard-WSL2",
+            "wsl_memory_cap": "guest MemTotal 51.0 GiB at the start of this run; swap 0 MiB (see wsl_config)",
+            "wsl_config": ".wslconfig [wsl2] memory=52GB, processors=24, swap=0",
+            "other_workloads": "Hardware-fit run of 2026-12-18 in the WSL2 guest (context 8192, sampling greedy, platforms ollama, koboldcpp, llama.cpp, ik_llama.cpp, lmstudio). The LM Studio desktop app (Linux AppImage) is open in the guest under WSLg. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. The model file lies on the guest's ext4 disk (the WSL virtual disk on the Windows C: volume); Ollama loads its import copy from its private model store on the guest disk; KoboldCpp, llama.cpp and ik_llama.cpp load it by path; LM Studio loads it through a hard link in its models folder. The driver drops the guest's page cache right before the campaign, which runs in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; the LM Studio app runs outside that scope; a sampler on the Windows host records its paging for the whole campaign.",
+            "process_environment": "fit.py started llm-eval run in the WSL2 guest with the WSL GPU library directory (nvidia-smi and the driver libraries of the Windows host driver) and the CUDA Toolkit 13.3 bin directory first on PATH and CUDA_HOME and CUDA_PATH set to the toolkit (run_env of the host module); the workers and the servers they start inherit that environment. The exception is the LM Studio app that serves the model: the operator started it in the guest under WSLg before the campaign, and it keeps the environment it started with."
+          },
+          "save_outputs": false,
+          "cache_condition": "warm_process_repeated_prompt; prefix-cache policy must be recorded",
+          "speculative_decoding": "disabled",
+          "reasoning_mode": "model default; OpenAI-protocol harnesses may return reasoning inline in content",
+          "platform": "lmstudio",
+          "protocol": "openai",
+          "served_model": "llm-eval-muse-glimmer-30b-kquant-q4km",
+          "request_usage": true,
+          "request_options": {},
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "launch": {
+            "model_file": "Muse-Glimmer-30B-KQuant-17GB-Q4_K_M.gguf",
+            "import_mode": "hard-link",
+            "gpu_offload": "max"
+          },
+          "sampling": "greedy"
+        },
+        "server_mode": "managed",
+        "categories": [
+          "reasoning",
+          "coding",
+          "math"
+        ],
+        "fit": {
+          "min_gpu_weight_fraction": 0.8,
+          "require_layer_evidence": false
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "25f61f05b2dbf7c56d6146ed3bc3b7d32a44b60a4c8ef5b42d22b2559f68bf36",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "26892545cadcda503b23da4ec13e63820ea43f8c605b9a9e2e248d6049800bd2"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "d70d3d332dfef01dc5505949b26a74aa84497524cbe883a0c2cd439501eeba12"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "94f4f729db626affbba35f5e9af30dd7d5783bd10403ef081e4ae29c8cbe9c20",
+    "cfafc16469a842bbb45f547b323ab49f5e2ae828a989fe4073b98682a69c14fa",
+    "fc052abf37226d236f6c3646f2d57cebdfa6b17dd23a20700b7a4bf33533e94c",
+    "79c95907e853361aef1e20a62b0afb48980cb65b0d490aab64f60bc4949d7ebf",
+    "18515463ceabc1c23851262f945dd57ef65fa4710572d5e0290909d2beb07bdb",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "715f9d51891e5faff000dc7a4963d06f8526a54940a6d728c1c69a91c501934f",
+    "beb18f9f93e18af4c777b9845908338e57ec24be40ba11c681ebf17f06c82033",
+    "2b27be30e7a66d3a3d55006cf9a8ac4a85e05d50bda3d033b7be5eaddcde60ea",
+    "162c2215dc76e2faf7268cc0e26a82f077479ac11c7b72dcc07acb8186e39146",
+    "16bd401affd8f22a87c2c58fa4e48ee1075e5973642b661b15aa466d21773053",
+    "8045858d3478838cba489d655fd0422c9c18cb9979e0c9a713dd649b96e25651",
+    "26b99918ff0c018715eea44542ada36d26e4eabb4dc3d61201eda450278a4dcc",
+    "12c518d41936d910ee0e7cf2a6a633080585345ed93f685ac392fe98afcd8d1e",
+    "26892545cadcda503b23da4ec13e63820ea43f8c605b9a9e2e248d6049800bd2",
+    "d70d3d332dfef01dc5505949b26a74aa84497524cbe883a0c2cd439501eeba12"
+  ]
+}

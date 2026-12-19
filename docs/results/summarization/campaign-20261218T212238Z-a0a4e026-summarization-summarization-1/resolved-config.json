@@ -1,0 +1,344 @@
+{
+  "experiment": {
+    "experiment_run_id": "summarization-summarization-1",
+    "experiment_id": "summarization",
+    "version": 1,
+    "mode": "evaluate",
+    "job_ids": [
+      "summarization-summarization-1-a974d0749c90",
+      "summarization-summarization-1-94cfc5610806"
+    ],
+    "campaign_id": "summarization-raider-wsl-wsl-sum-nemotron-3.5-lightning-latest-20261218-162139",
+    "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "summarization-summarization-1-a974d0749c90",
+      "experiment_run_id": "summarization-summarization-1",
+      "experiment_id": "summarization",
+      "experiment_version": 1,
+      "mode": "evaluate",
+      "case_id": "ollama-nemotron-3.5-lightning-latest",
+      "hardware_config_id": "raider-wsl",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-wsl2-ubuntu-26.04",
+        "attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 23.8 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 395 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. The LM Studio desktop app (Linux AppImage) is open in the guest under WSLg. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. Measured in the WSL2 guest (Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, WSL 2.7.12.0): MemTotal 51.0 GiB, swap 0 MiB; .wslconfig [wsl2] memory=52GB, processors=24, swap=0. The model files lie on the guest's ext4 disk (the WSL virtual disk on the Windows C: volume). The campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB. The driver drops the guest's page cache once before each model load (never while requests run) and waits until the Windows host shows 14336 MiB available and no page-outs; a sampler on the Windows host records its paging during each campaign. Server: a separate Ollama 0.40.21 on 127.0.0.1:11435 started for these runs with OLLAMA_NUM_PARALLEL=1, OLLAMA_MAX_LOADED_MODELS=1, OLLAMA_NO_CLOUD=1 and OLLAMA_NOPRUNE=1, reading a model store of its own for these runs, on the guest's disk. It runs in the WSL2 guest as its Linux build, inside the memory scope of the campaign."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "repeats": 3,
+        "warmups": 1,
+        "seed": 7,
+        "temperature": 0,
+        "max_output_tokens": 768,
+        "save_outputs": true,
+        "synthetic": false,
+        "identity": {
+          "harness": "ollama",
+          "model": "nemotron-3.5-lightning-latest"
+        },
+        "config": {
+          "platform": "ollama",
+          "protocol": "ollama",
+          "model_id": "nemotron-3.5-lightning-latest",
+          "served_model": "nemotron-3.5-lightning:latest",
+          "model_revision": "ollama.com/library/nemotron-3.5-lightning:latest manifest sha256:e7a64ff15fb174c42b4f463e5c888c4f2c7b9cabf9e8d65a1c0874405426c1b2",
+          "model_sha256": "5c19f6282f4fc51cb114cb6c876d70ca2fc3b9cf0fbd0a018d9908f4fe1f63b3",
+          "template_sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+          "backend_version": "ollama 0.40.21",
+          "quantization": "Q4_K_M",
+          "context_tokens": 16384,
+          "timeout_s": 1800,
+          "speculative_decoding": "disabled",
+          "placement_notes": "Preload at num_ctx 16384 (load 20.7 s): /api/ps 22.0 GiB resident, 21.5 GiB (98%) in VRAM; 54/54 layers on the GPU; CUDA0 weights 20759.56 MiB, CPU 231.00 MiB; KV cache 96.00 MiB (16384 cells, 6 layers); flash attention enabled. The job's first unmeasured warmup request loads the model again with the same context. The Ollama library tag nemotron-3.5-lightning:latest now serves another build (manifest sha256:e6905fffe2e2); the build the native Windows run measured (manifest sha256:e7a64ff15fb1, model layer 5c19f6282f4f) was fetched from the registry by its digest, every blob checked against its SHA-256, and stored under the tag. Template: Ollama renders this model with its built-in renderer 'nemotron-3.5-nano' and parser 'nemotron-3.5-nano' (template_source renderer_parser); template_sha256 is the hash of the template string /api/show reports ('{{ .Prompt }}'), which does not identify the renderer's behavior. Request option think=false is a controlled setting that turns thinking off.  Speculative decoding: the run records it as disabled, so every request, the preload included, sends draft_num_predict 0; the preload's llama-server command has no speculative-decoding option. Capabilities completion,tools,thinking; 32.9B parameters; parameters from the model file (temperature/top_k/top_p) are overridden by the harness's temperature and seed. Ollama 0.40.21 runs as its Linux build in the WSL2 guest and reads the model from its private store on the guest disk; the preload's llama-server start shows memory mapping on. On native Windows with CUDA, Ollama turns memory mapping off by default and reads the CPU share of the model into private host buffers, so host memory use and load times can differ between the two systems. The native Windows run of this case is campaign summarization-raider-windows-run7 (ollama 0.40.19; this run: ollama 0.40.21).",
+          "request_options": {
+            "think": false
+          },
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-wsl2-ubuntu-26.04",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 23.8 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 395 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. The LM Studio desktop app (Linux AppImage) is open in the guest under WSLg. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. Measured in the WSL2 guest (Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, WSL 2.7.12.0): MemTotal 51.0 GiB, swap 0 MiB; .wslconfig [wsl2] memory=52GB, processors=24, swap=0. The model files lie on the guest's ext4 disk (the WSL virtual disk on the Windows C: volume). The campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB. The driver drops the guest's page cache once before each model load (never while requests run) and waits until the Windows host shows 14336 MiB available and no page-outs; a sampler on the Windows host records its paging during each campaign. Server: a separate Ollama 0.40.21 on 127.0.0.1:11435 started for these runs with OLLAMA_NUM_PARALLEL=1, OLLAMA_MAX_LOADED_MODELS=1, OLLAMA_NO_CLOUD=1 and OLLAMA_NOPRUNE=1, reading a model store of its own for these runs, on the guest's disk. It runs in the WSL2 guest as its Linux build, inside the memory scope of the campaign."
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "8492d5b4a4855b316feacd29b284300d7285efeb5077577ee3e16b499d3a06b3",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "382f44a15dd7f392390c176458d2b2f9e0fa93a8cded91f1a515b6e121d0ec11"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "d146a61ecfa8f3fb7850e38bd5b0f13dc28b0d00454630b1801bb6e0c4578801"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "502d5c935447129f4197888991fe743d9bc3a9a512098b3ecb1ac685627f012f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "6090596ada8b3e34a3c78e4a8536c95c0146ce1c5c1ff7bef756c3da6f2f0a7b"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f6ef5c7587c41693858524f6dea7f01672bcb72e3accb02d57eb744a81ded325"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "summarization-summarization-1-94cfc5610806",
+      "experiment_run_id": "summarization-summarization-1",
+      "experiment_id": "summarization",
+      "experiment_version": 1,
+      "mode": "evaluate",
+      "case_id": "ollama-nemotron-3.5-lightning-latest-json",
+      "hardware_config_id": "raider-wsl",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-wsl2-ubuntu-26.04",
+        "attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 23.8 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 395 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. The LM Studio desktop app (Linux AppImage) is open in the guest under WSLg. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. Measured in the WSL2 guest (Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, WSL 2.7.12.0): MemTotal 51.0 GiB, swap 0 MiB; .wslconfig [wsl2] memory=52GB, processors=24, swap=0. The model files lie on the guest's ext4 disk (the WSL virtual disk on the Windows C: volume). The campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB. The driver drops the guest's page cache once before each model load (never while requests run) and waits until the Windows host shows 14336 MiB available and no page-outs; a sampler on the Windows host records its paging during each campaign. Server: a separate Ollama 0.40.21 on 127.0.0.1:11435 started for these runs with OLLAMA_NUM_PARALLEL=1, OLLAMA_MAX_LOADED_MODELS=1, OLLAMA_NO_CLOUD=1 and OLLAMA_NOPRUNE=1, reading a model store of its own for these runs, on the guest's disk. It runs in the WSL2 guest as its Linux build, inside the memory scope of the campaign."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "repeats": 3,
+        "warmups": 1,
+        "seed": 7,
+        "temperature": 0,
+        "max_output_tokens": 768,
+        "save_outputs": true,
+        "synthetic": false,
+        "identity": {
+          "harness": "ollama",
+          "model": "nemotron-3.5-lightning-latest-json"
+        },
+        "config": {
+          "platform": "ollama",
+          "protocol": "ollama",
+          "model_id": "nemotron-3.5-lightning-latest",
+          "served_model": "nemotron-3.5-lightning:latest",
+          "model_revision": "ollama.com/library/nemotron-3.5-lightning:latest manifest sha256:e7a64ff15fb174c42b4f463e5c888c4f2c7b9cabf9e8d65a1c0874405426c1b2",
+          "model_sha256": "5c19f6282f4fc51cb114cb6c876d70ca2fc3b9cf0fbd0a018d9908f4fe1f63b3",
+          "template_sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+          "backend_version": "ollama 0.40.21",
+          "quantization": "Q4_K_M",
+          "context_tokens": 16384,
+          "timeout_s": 1800,
+          "speculative_decoding": "disabled",
+          "placement_notes": "Preload at num_ctx 16384 (load 20.7 s): /api/ps 22.0 GiB resident, 21.5 GiB (98%) in VRAM; 54/54 layers on the GPU; CUDA0 weights 20759.56 MiB, CPU 231.00 MiB; KV cache 96.00 MiB (16384 cells, 6 layers); flash attention enabled. The job's first unmeasured warmup request loads the model again with the same context. The Ollama library tag nemotron-3.5-lightning:latest now serves another build (manifest sha256:e6905fffe2e2); the build the native Windows run measured (manifest sha256:e7a64ff15fb1, model layer 5c19f6282f4f) was fetched from the registry by its digest, every blob checked against its SHA-256, and stored under the tag. Template: Ollama renders this model with its built-in renderer 'nemotron-3.5-nano' and parser 'nemotron-3.5-nano' (template_source renderer_parser); template_sha256 is the hash of the template string /api/show reports ('{{ .Prompt }}'), which does not identify the renderer's behavior. Request option think=false is a controlled setting that turns thinking off.  Request option format=json (Ollama structured output, constrains decoding to valid JSON) is a second controlled setting of this case: the same model without it may wrap its answers in Markdown fences, which the strict output contract rejects. Speculative decoding: the run records it as disabled, so every request, the preload included, sends draft_num_predict 0; the preload's llama-server command has no speculative-decoding option. Capabilities completion,tools,thinking; 32.9B parameters; parameters from the model file (temperature/top_k/top_p) are overridden by the harness's temperature and seed. Ollama 0.40.21 runs as its Linux build in the WSL2 guest and reads the model from its private store on the guest disk; the preload's llama-server start shows memory mapping on. On native Windows with CUDA, Ollama turns memory mapping off by default and reads the CPU share of the model into private host buffers, so host memory use and load times can differ between the two systems. The native Windows run of this case is campaign summarization-raider-windows-run7 (ollama 0.40.19; this run: ollama 0.40.21).",
+          "request_options": {
+            "think": false,
+            "format": "json"
+          },
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-wsl2-ubuntu-26.04",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 23.8 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 395 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. The LM Studio desktop app (Linux AppImage) is open in the guest under WSLg. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. Measured in the WSL2 guest (Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, WSL 2.7.12.0): MemTotal 51.0 GiB, swap 0 MiB; .wslconfig [wsl2] memory=52GB, processors=24, swap=0. The model files lie on the guest's ext4 disk (the WSL virtual disk on the Windows C: volume). The campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB. The driver drops the guest's page cache once before each model load (never while requests run) and waits until the Windows host shows 14336 MiB available and no page-outs; a sampler on the Windows host records its paging during each campaign. Server: a separate Ollama 0.40.21 on 127.0.0.1:11435 started for these runs with OLLAMA_NUM_PARALLEL=1, OLLAMA_MAX_LOADED_MODELS=1, OLLAMA_NO_CLOUD=1 and OLLAMA_NOPRUNE=1, reading a model store of its own for these runs, on the guest's disk. It runs in the WSL2 guest as its Linux build, inside the memory scope of the campaign."
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "d2c5def75348f5d048eb80e627fd3790df24a4729f5914a4d7e4c4eb45ee8254",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "382f44a15dd7f392390c176458d2b2f9e0fa93a8cded91f1a515b6e121d0ec11"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "d146a61ecfa8f3fb7850e38bd5b0f13dc28b0d00454630b1801bb6e0c4578801"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "502d5c935447129f4197888991fe743d9bc3a9a512098b3ecb1ac685627f012f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "6090596ada8b3e34a3c78e4a8536c95c0146ce1c5c1ff7bef756c3da6f2f0a7b"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f6ef5c7587c41693858524f6dea7f01672bcb72e3accb02d57eb744a81ded325"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "3b8d97961d269d730a17664ccea9a785df224922ea8b17d162f12ddda1e8e04f",
+    "fdc9b2cd171c87dc3814f8c5543b054257f3f794dbc6f2a96b32220b27260a54",
+    "fe7338a3e034392cddc18267c2d14b1fc2e72fce232a0d05422dde98e5b199ca",
+    "309c7e544170475f1f080cae8a4e8efcd50e2fec5c431a0b295ef5ede14fa0f1",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "114c81fb31d4e148cfc778581dc1d64f8c52a1d1951d43d790f28256815cb273",
+    "382f44a15dd7f392390c176458d2b2f9e0fa93a8cded91f1a515b6e121d0ec11",
+    "d146a61ecfa8f3fb7850e38bd5b0f13dc28b0d00454630b1801bb6e0c4578801",
+    "502d5c935447129f4197888991fe743d9bc3a9a512098b3ecb1ac685627f012f",
+    "6090596ada8b3e34a3c78e4a8536c95c0146ce1c5c1ff7bef756c3da6f2f0a7b",
+    "f6ef5c7587c41693858524f6dea7f01672bcb72e3accb02d57eb744a81ded325"
+  ]
+}

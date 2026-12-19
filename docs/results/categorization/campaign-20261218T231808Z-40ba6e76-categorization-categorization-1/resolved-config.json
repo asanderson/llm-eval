@@ -1,0 +1,440 @@
+{
+  "experiment": {
+    "experiment_run_id": "categorization-categorization-1",
+    "experiment_id": "categorization",
+    "version": 1,
+    "mode": "single-label",
+    "job_ids": [
+      "categorization-categorization-1-4cdd0b094b8d",
+      "categorization-categorization-1-0916187a843d"
+    ],
+    "campaign_id": "categorization-raider-wsl-koboldcpp-nemotron-3.5-lightning-latest-20261218t231651z",
+    "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "categorization-categorization-1-4cdd0b094b8d",
+      "experiment_run_id": "categorization-categorization-1",
+      "experiment_id": "categorization",
+      "experiment_version": 1,
+      "mode": "single-label",
+      "case_id": "koboldcpp-nemotron-3.5-lightning-latest",
+      "hardware_config_id": "raider-wsl",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-wsl2-ubuntu-26.04",
+        "attestation": "Windows host: Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 21.8 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 394 GiB free. WSL2 guest: Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, WSL 2.7.12.0, .wslconfig [wsl2] memory=52GB, processors=24, swap=0; guest memory 51.0 GiB, swap 0 MiB; model file system: ext4 on the WSL virtual disk of the guest, on the Windows C: NVMe volume (Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS); C: had 394 GiB free when this config was written. MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid). The guest's page cache was dropped before the server started; the server and the campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; a sampler on the Windows host recorded its paging from the server start to the end of the campaign. Measured run in the WSL2 guest. The LM Studio desktop app (Linux AppImage) is open in the guest under WSLg. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. Server: KoboldCpp 1.126.2 on 127.0.0.1:5001 in the WSL2 guest, started for this model and experiment by the content driver and stopped after its campaign, serving one model. Other model servers listening in the WSL2 guest at the start: none."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "repeats": 3,
+        "warmups": 1,
+        "max_output_tokens": 128,
+        "seed": 1,
+        "temperature": 0,
+        "sampling": "greedy",
+        "save_outputs": true,
+        "identity": {
+          "harness": "koboldcpp",
+          "model": "nemotron-3.5-lightning-latest"
+        },
+        "config": {
+          "platform": "koboldcpp",
+          "protocol": "openai",
+          "model_id": "nemotron-3.5-lightning-latest",
+          "served_model": "llm-eval-nemotron-3.5-lightning-latest",
+          "model_revision": "huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF revision 39f6d19f353a632a901f79b35e2c1d27ac16a6f1",
+          "model_sha256": "66a1746c559969e0d737d660e698b85bea8ee382ceadf4c1238be91c946ae38d",
+          "template_sha256": "376b3989278a9fae419c43ea1cfeb6120a42b65466f5ff008fd4ab03279213df",
+          "backend_version": "koboldcpp 1.126.2",
+          "quantization": "Q4_K_M",
+          "context_tokens": 8192,
+          "timeout_s": 600,
+          "placement_notes": "KoboldCpp 1.126.2 (release build for Linux), started for this model and experiment and stopped after its campaign: koboldcpp-linux-x64 --model NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q4_K_M.gguf --host 127.0.0.1 --port 5001 --contextsize 8192 --gpulayers 999 --threads 16 --usecublas --skiplauncher; its log: offloaded 53/53 layers to GPU, model buffer 23140.97 MiB, cache 49.50 MiB, compute 285.30 MiB on the GPU. KoboldCpp 1.126.2 runs as its Linux binary (koboldcpp-linux-x64); the Windows runs used 1.126.1, whose Linux binary is no longer published. The server ran in the WSL2 guest and read the file from the guest's ext4 disk (the WSL virtual disk on the Windows C: volume). The guest's page cache was dropped before the server started; the server and the campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; a sampler on the Windows host recorded its paging from the server start to the end of the campaign. The GGUF file is the one the LM Studio arm loaded in its greedy rerun of 2026-12-10 (sha256 66a1746c5599, campaign-20261210T145736Z-b9fefe06). Chat format: KoboldCpp ran without --jinja and formatted the requests with the entry \"ChatML (Generic)\" of its AutoGuess adapter list, not with the GGUF template; template_sha256 is the SHA-256 of that entry as canonical JSON. The AutoGuess rule of the installed binary, applied before the start to the list bundled in it, picks the same entry. No thinking switch sent: a probe on this server before the run returned no separate reasoning and no reasoning marker in the reply with no option (0 reasoning characters, 8 completion tokens, finish reason stop). Sampling greedy: temperature 0 plus KoboldCpp's penalty fields at their neutral values (llm_eval.adapters.GREEDY_PENALTIES), sent with every request.",
+          "speculative_decoding": "disabled",
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-wsl2-ubuntu-26.04",
+          "hardware_attestation": "Windows host: Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 21.8 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 394 GiB free. WSL2 guest: Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, WSL 2.7.12.0, .wslconfig [wsl2] memory=52GB, processors=24, swap=0; guest memory 51.0 GiB, swap 0 MiB; model file system: ext4 on the WSL virtual disk of the guest, on the Windows C: NVMe volume (Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS); C: had 394 GiB free when this config was written. MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid). The guest's page cache was dropped before the server started; the server and the campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; a sampler on the Windows host recorded its paging from the server start to the end of the campaign. Measured run in the WSL2 guest. The LM Studio desktop app (Linux AppImage) is open in the guest under WSLg. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. Server: KoboldCpp 1.126.2 on 127.0.0.1:5001 in the WSL2 guest, started for this model and experiment by the content driver and stopped after its campaign, serving one model. Other model servers listening in the WSL2 guest at the start: none."
+        },
+        "synthetic": false
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "67667b8f530493c9a4700d0bf6bd011dd4f2508d4cb2d8d9f9610cbec7f62a0a",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "98841cf615703194cd51f4aea0b29824ca92f68a37f1e67ca3a466ffceaebc20"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "86b967043fc24b487d1404d4cc7c9e6ab12a29187c9aac2302216df63ffa3697"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "021bcf140581d9a83f62c8ce1d439893caf44b0a925ee4f2e99d50629ca9754f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "900f311a692d18a5c717075ab444050d123f2eca801fd082a0ee9f9f4aa6ec52"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "aa6e09bf27d117caf59530a5803d8b9d2ec6505b0dace0c08c8d1966b7620ba4"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "98e6e7a82ead4fb62580c17c1162cd919f4ad5badbbdde64d06239f4ed3a0698"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "86cc539b0eb8fa063bd9eeb11d961f610ad252451d106039f3c41ccfa91622a8"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "63c6245fa128ea1bb7f8fb30c08c1108fde1d3041fdc5074e862e52dbadbb40f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "dc25696d279ec2c6a67a31f15e62bb8716ae70a880d2c0e839522db062e147a1"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "34b51faebb49f65c005ececc3272da9156b14760751da45bcd590ea086afc4fd"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "d2aa67ad340fb5085417164d4c81c6a78c14cf447654d33e794f46ff8b93efec"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "88547bf9d05a59ad64601b387ff2b8d82c30268efd097fec602edbae3846c3fc"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "eeaa12c99ebd6b3cad926bb8f7b4002c4718718cea34afb84af1a180d41d834a"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "9659566e84d0a9cfe5b45002e8495f0e7e8fe4774be2141f55ce65f36bd343f1"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "categorization-categorization-1-0916187a843d",
+      "experiment_run_id": "categorization-categorization-1",
+      "experiment_id": "categorization",
+      "experiment_version": 1,
+      "mode": "single-label",
+      "case_id": "koboldcpp-nemotron-3.5-lightning-latest-json",
+      "hardware_config_id": "raider-wsl",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-wsl2-ubuntu-26.04",
+        "attestation": "Windows host: Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 21.8 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 394 GiB free. WSL2 guest: Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, WSL 2.7.12.0, .wslconfig [wsl2] memory=52GB, processors=24, swap=0; guest memory 51.0 GiB, swap 0 MiB; model file system: ext4 on the WSL virtual disk of the guest, on the Windows C: NVMe volume (Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS); C: had 394 GiB free when this config was written. MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid). The guest's page cache was dropped before the server started; the server and the campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; a sampler on the Windows host recorded its paging from the server start to the end of the campaign. Measured run in the WSL2 guest. The LM Studio desktop app (Linux AppImage) is open in the guest under WSLg. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. Server: KoboldCpp 1.126.2 on 127.0.0.1:5001 in the WSL2 guest, started for this model and experiment by the content driver and stopped after its campaign, serving one model. Other model servers listening in the WSL2 guest at the start: none."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "repeats": 3,
+        "warmups": 1,
+        "max_output_tokens": 128,
+        "seed": 1,
+        "temperature": 0,
+        "sampling": "greedy",
+        "save_outputs": true,
+        "identity": {
+          "harness": "koboldcpp",
+          "model": "nemotron-3.5-lightning-latest-json"
+        },
+        "config": {
+          "platform": "koboldcpp",
+          "protocol": "openai",
+          "model_id": "nemotron-3.5-lightning-latest-json",
+          "served_model": "llm-eval-nemotron-3.5-lightning-latest",
+          "model_revision": "huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF revision 39f6d19f353a632a901f79b35e2c1d27ac16a6f1",
+          "model_sha256": "66a1746c559969e0d737d660e698b85bea8ee382ceadf4c1238be91c946ae38d",
+          "template_sha256": "376b3989278a9fae419c43ea1cfeb6120a42b65466f5ff008fd4ab03279213df",
+          "backend_version": "koboldcpp 1.126.2",
+          "quantization": "Q4_K_M",
+          "context_tokens": 8192,
+          "timeout_s": 600,
+          "placement_notes": "KoboldCpp 1.126.2 (release build for Linux), started for this model and experiment and stopped after its campaign: koboldcpp-linux-x64 --model NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q4_K_M.gguf --host 127.0.0.1 --port 5001 --contextsize 8192 --gpulayers 999 --threads 16 --usecublas --skiplauncher; its log: offloaded 53/53 layers to GPU, model buffer 23140.97 MiB, cache 49.50 MiB, compute 285.30 MiB on the GPU. KoboldCpp 1.126.2 runs as its Linux binary (koboldcpp-linux-x64); the Windows runs used 1.126.1, whose Linux binary is no longer published. The server ran in the WSL2 guest and read the file from the guest's ext4 disk (the WSL virtual disk on the Windows C: volume). The guest's page cache was dropped before the server started; the server and the campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; a sampler on the Windows host recorded its paging from the server start to the end of the campaign. The GGUF file is the one the LM Studio arm loaded in its greedy rerun of 2026-12-10 (sha256 66a1746c5599, campaign-20261210T145736Z-b9fefe06). Chat format: KoboldCpp ran without --jinja and formatted the requests with the entry \"ChatML (Generic)\" of its AutoGuess adapter list, not with the GGUF template; template_sha256 is the SHA-256 of that entry as canonical JSON. The AutoGuess rule of the installed binary, applied before the start to the list bundled in it, picks the same entry. No thinking switch sent: a probe on this server before the run returned no separate reasoning and no reasoning marker in the reply with no option (0 reasoning characters, 8 completion tokens, finish reason stop). Request option response_format json_schema with the schema {\"type\": \"object\"} is a second controlled setting of this case, the request the other arms sent. In a check before the run KoboldCpp answered with a JSON object under it and with a JSON object without it. Sampling greedy: temperature 0 plus KoboldCpp's penalty fields at their neutral values (llm_eval.adapters.GREEDY_PENALTIES), sent with every request.",
+          "speculative_decoding": "disabled",
+          "request_options": {
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "name": "answer",
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-wsl2-ubuntu-26.04",
+          "hardware_attestation": "Windows host: Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 21.8 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 394 GiB free. WSL2 guest: Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, WSL 2.7.12.0, .wslconfig [wsl2] memory=52GB, processors=24, swap=0; guest memory 51.0 GiB, swap 0 MiB; model file system: ext4 on the WSL virtual disk of the guest, on the Windows C: NVMe volume (Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS); C: had 394 GiB free when this config was written. MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid). The guest's page cache was dropped before the server started; the server and the campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; a sampler on the Windows host recorded its paging from the server start to the end of the campaign. Measured run in the WSL2 guest. The LM Studio desktop app (Linux AppImage) is open in the guest under WSLg. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. Server: KoboldCpp 1.126.2 on 127.0.0.1:5001 in the WSL2 guest, started for this model and experiment by the content driver and stopped after its campaign, serving one model. Other model servers listening in the WSL2 guest at the start: none."
+        },
+        "synthetic": false
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "6dae65bbd6a1106a02cf886397a2da25c640bc3ab5226ac5f20319faccd155cb",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "98841cf615703194cd51f4aea0b29824ca92f68a37f1e67ca3a466ffceaebc20"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "86b967043fc24b487d1404d4cc7c9e6ab12a29187c9aac2302216df63ffa3697"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "021bcf140581d9a83f62c8ce1d439893caf44b0a925ee4f2e99d50629ca9754f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "900f311a692d18a5c717075ab444050d123f2eca801fd082a0ee9f9f4aa6ec52"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "aa6e09bf27d117caf59530a5803d8b9d2ec6505b0dace0c08c8d1966b7620ba4"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "98e6e7a82ead4fb62580c17c1162cd919f4ad5badbbdde64d06239f4ed3a0698"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "86cc539b0eb8fa063bd9eeb11d961f610ad252451d106039f3c41ccfa91622a8"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "63c6245fa128ea1bb7f8fb30c08c1108fde1d3041fdc5074e862e52dbadbb40f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "dc25696d279ec2c6a67a31f15e62bb8716ae70a880d2c0e839522db062e147a1"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "34b51faebb49f65c005ececc3272da9156b14760751da45bcd590ea086afc4fd"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "d2aa67ad340fb5085417164d4c81c6a78c14cf447654d33e794f46ff8b93efec"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "88547bf9d05a59ad64601b387ff2b8d82c30268efd097fec602edbae3846c3fc"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "eeaa12c99ebd6b3cad926bb8f7b4002c4718718cea34afb84af1a180d41d834a"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "9659566e84d0a9cfe5b45002e8495f0e7e8fe4774be2141f55ce65f36bd343f1"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "ec6be155fe1b48f2e049d0540e26ec9b995e131dda4b058ad89cc91ff30cc85e",
+    "a91c0dbc7c6f93aba1e3a0ed51f0759169e2be065f004298e53dd5097f37fe1c",
+    "27b29e2cfaabcbae1b7ad6e1737d7ea350d7bbb5275825b0c42d62bf540e6690",
+    "3311eb65adcb3c2a42c5c8b9827931f6397a696eb97502ee86ec921aa6cea4e8",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "28023a7014d79a386e7e175d91b28667cb10fb0c75b54bdb02b6e2329e165084",
+    "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985",
+    "98841cf615703194cd51f4aea0b29824ca92f68a37f1e67ca3a466ffceaebc20",
+    "86b967043fc24b487d1404d4cc7c9e6ab12a29187c9aac2302216df63ffa3697",
+    "021bcf140581d9a83f62c8ce1d439893caf44b0a925ee4f2e99d50629ca9754f",
+    "900f311a692d18a5c717075ab444050d123f2eca801fd082a0ee9f9f4aa6ec52",
+    "aa6e09bf27d117caf59530a5803d8b9d2ec6505b0dace0c08c8d1966b7620ba4",
+    "98e6e7a82ead4fb62580c17c1162cd919f4ad5badbbdde64d06239f4ed3a0698",
+    "86cc539b0eb8fa063bd9eeb11d961f610ad252451d106039f3c41ccfa91622a8",
+    "63c6245fa128ea1bb7f8fb30c08c1108fde1d3041fdc5074e862e52dbadbb40f",
+    "dc25696d279ec2c6a67a31f15e62bb8716ae70a880d2c0e839522db062e147a1",
+    "34b51faebb49f65c005ececc3272da9156b14760751da45bcd590ea086afc4fd",
+    "d2aa67ad340fb5085417164d4c81c6a78c14cf447654d33e794f46ff8b93efec",
+    "88547bf9d05a59ad64601b387ff2b8d82c30268efd097fec602edbae3846c3fc",
+    "eeaa12c99ebd6b3cad926bb8f7b4002c4718718cea34afb84af1a180d41d834a",
+    "9659566e84d0a9cfe5b45002e8495f0e7e8fe4774be2141f55ce65f36bd343f1"
+  ]
+}
