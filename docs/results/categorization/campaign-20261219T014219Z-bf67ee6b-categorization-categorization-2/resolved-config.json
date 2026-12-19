@@ -1,0 +1,444 @@
+{
+  "experiment": {
+    "experiment_run_id": "categorization-categorization-2",
+    "experiment_id": "categorization",
+    "version": 1,
+    "mode": "multi-label",
+    "job_ids": [
+      "categorization-categorization-2-cfffedcae3c8",
+      "categorization-categorization-2-920b09d658dc"
+    ],
+    "campaign_id": "categorization-raider-wsl-ik_llama.cpp-gemma4-31b-swa-compress-20261219t013926z",
+    "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "categorization-categorization-2-cfffedcae3c8",
+      "experiment_run_id": "categorization-categorization-2",
+      "experiment_id": "categorization",
+      "experiment_version": 1,
+      "mode": "multi-label",
+      "case_id": "ik_llama.cpp-gemma4-31b-swa-compress",
+      "hardware_config_id": "raider-wsl",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-wsl2-ubuntu-26.04",
+        "attestation": "Windows host: Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 28.7 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 394 GiB free. WSL2 guest: Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, WSL 2.7.12.0, .wslconfig [wsl2] memory=52GB, processors=24, swap=0; guest memory 51.0 GiB, swap 0 MiB; model file system: ext4 on the WSL virtual disk of the guest, on the Windows C: NVMe volume (Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS); C: had 394 GiB free when this config was written. MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid). The guest's page cache was dropped before the server started; the server and the campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; a sampler on the Windows host recorded its paging from the server start to the end of the campaign. Measured run in the WSL2 guest. The LM Studio desktop app (Linux AppImage) is open in the guest under WSLg. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. Server: llama-server of ik_llama.cpp 40d4ad0bf0fe on 127.0.0.1:8131 in the WSL2 guest, started for this model and experiment by the step 6 content driver and stopped after its campaign, serving one model. Other model servers listening in the WSL2 guest at the start: none."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "repeats": 3,
+        "warmups": 1,
+        "max_output_tokens": 128,
+        "seed": 1,
+        "temperature": 0,
+        "sampling": "greedy",
+        "save_outputs": true,
+        "identity": {
+          "harness": "ik_llama.cpp",
+          "model": "gemma4-31b-swa-compress"
+        },
+        "config": {
+          "platform": "ik_llama.cpp",
+          "protocol": "openai",
+          "model_id": "gemma4-31b-swa-compress",
+          "served_model": "llm-eval-gemma4-31b",
+          "model_revision": "huggingface.co/lmstudio-community/gemma-4-31B-it-GGUF revision 67a72ce462184ca84e9531dfe657ee73b4ecc89d",
+          "model_sha256": "8f3479643461601703f717931e399cc440dbd5ada598c025d6296c8165d94be9",
+          "template_sha256": "6a1015c47ccfcfa67c3b772385bccee357a4d37c3cda37bd202e9047f391ab82",
+          "backend_version": "ik_llama.cpp 40d4ad0bf0febae50bf9893b9ea82cbe8799402d",
+          "quantization": "Q4_K_M",
+          "context_tokens": 8192,
+          "timeout_s": 600,
+          "placement_notes": "llama-server of ik_llama.cpp loaded the file alone, context 8192, one parallel slot, every layer requested on the GPU (-ngl 999); batch sizes, flash attention, KV cache types and every other option but --swa-compress at the build's defaults. One option differs from the default-cache runs of this model on this server in the WSL2 guest: --swa-compress, which sizes the cache of the sliding-window layers to the window instead of the whole context, so that the model fits on the card, as in the Windows variant of 2026-12-17. The server log shows: architecture gemma4, n_ctx 8192, n_batch 2048, n_ubatch 512, flash attention 1, fused_moe 1, fused_up_gate 1, 61/61 layers offloaded to the GPU (NVIDIA GeForce RTX 5090 Laptop GPU, compute capability 12.0), model buffers of 17806.36 MiB on the GPU and 1102.5 MiB on the host. nvidia-smi showed 149 MiB of GPU memory in use before the load and 20616 MiB after it. The server ran in the WSL2 guest and read the file from the guest's ext4 disk (the WSL virtual disk on the Windows C: volume). The guest's page cache was dropped before the server started; the server and the campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; a sampler on the Windows host recorded its paging from the server start to the end of the campaign. The GGUF file is the one the LM Studio arm loaded in its greedy rerun of 2026-12-10 (sha256 8f3479643461, campaign-20261210T145229Z-16f8c88f). The Ollama arm ran the Ollama library's own file of gemma4:31b; this is a different GGUF file of the same weights. Template: the chat template in the GGUF header (tokenizer.chat_template), which llama-server renders itself (--jinja); template_sha256 is the SHA-256 of the GGUF template's own bytes. Before the run, the chat template the server's /props returned was compared with the GGUF template and was byte-identical to it (sha256 6a1015c47ccf). Request option reasoning_effort none is a controlled setting that turns thinking off: a probe on this server before the run showed reasoning with no option (470 reasoning characters, 128 completion tokens, finish reason length) and an answer-sized reply with it (0 reasoning characters, 12 completion tokens, finish reason stop). The LM Studio arm sent reasoning_effort none. The Ollama arm sent think=false. Sampling greedy: temperature 0 plus repeat_penalty 1.0, presence_penalty 0, frequency_penalty 0, dry_multiplier 0 and xtc_probability 0 (llm_eval.adapters.GREEDY_PENALTIES), sent with every request so that no penalty, DRY or XTC setting from the GGUF's general.sampling metadata or a server default applies. Speculative decoding off (speculative_decoding disabled): llama-server was started without a draft model or any draft option, and the harness fails a request whose reply counts draft tokens. llama-server of ik_llama.cpp 40d4ad0bf0fe (build 1 (commit 40d4ad0), built with cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0 for x86_64-linux-gnu), started as: llama-server -m gemma-4-31B-it-Q4_K_M.gguf --host 127.0.0.1 --port 8131 -c 8192 -ngl 999 -t 16 --parallel 1 --alias llm-eval-gemma4-31b --jinja --swa-compress. CUDA runtime: toolkit 13.3.1 (cudart 13.3.29, cuBLAS 13.6.0.2) from its lib64 directory in the guest. The process loaded libcublas.so.13.6.0.2 from CUDA Toolkit 13.3 lib64 in the guest, libcublasLt.so.13.6.0.2 from CUDA Toolkit 13.3 lib64 in the guest, libcudart.so.13.3.29 from CUDA Toolkit 13.3 lib64 in the guest. Environment: CUDA_HOME and CUDA_PATH set to the CUDA 13.3 toolkit installed in the guest, the WSL GPU library directory and the toolkit bin first on PATH, LD_LIBRARY_PATH not set by the driver; no inherited LLAMA_*, MTMD_* or GGML_* variable, which llama-server, its multimodal library and ggml read as settings (llm_eval.launch.backend_env and llamaserver.server_env; removed at this start: none was set); no llama.cpp config.ini present. Built in the WSL2 guest from source at this commit by setup (scripts/setup.py: cmake with GGML_CUDA on, Release, the plan's CUDA architectures and no CPU options, so the project's default CPU settings apply; for llama.cpp that is a native build for this machine's processor) with GCC and the CUDA 13.3 toolkit installed in the guest; the Windows runs used an MSVC build of the same commit.",
+          "speculative_decoding": "disabled",
+          "request_options": {
+            "reasoning_effort": "none"
+          },
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-wsl2-ubuntu-26.04",
+          "hardware_attestation": "Windows host: Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 28.7 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 394 GiB free. WSL2 guest: Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, WSL 2.7.12.0, .wslconfig [wsl2] memory=52GB, processors=24, swap=0; guest memory 51.0 GiB, swap 0 MiB; model file system: ext4 on the WSL virtual disk of the guest, on the Windows C: NVMe volume (Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS); C: had 394 GiB free when this config was written. MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid). The guest's page cache was dropped before the server started; the server and the campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; a sampler on the Windows host recorded its paging from the server start to the end of the campaign. Measured run in the WSL2 guest. The LM Studio desktop app (Linux AppImage) is open in the guest under WSLg. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. Server: llama-server of ik_llama.cpp 40d4ad0bf0fe on 127.0.0.1:8131 in the WSL2 guest, started for this model and experiment by the step 6 content driver and stopped after its campaign, serving one model. Other model servers listening in the WSL2 guest at the start: none."
+        },
+        "synthetic": false
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "f744fe2fc4ee6a6b402bd3d11f5cc66dafc5efdf350f96fb2300b9ba0d4a8113",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "98841cf615703194cd51f4aea0b29824ca92f68a37f1e67ca3a466ffceaebc20"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "86b967043fc24b487d1404d4cc7c9e6ab12a29187c9aac2302216df63ffa3697"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "021bcf140581d9a83f62c8ce1d439893caf44b0a925ee4f2e99d50629ca9754f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "900f311a692d18a5c717075ab444050d123f2eca801fd082a0ee9f9f4aa6ec52"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "aa6e09bf27d117caf59530a5803d8b9d2ec6505b0dace0c08c8d1966b7620ba4"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "98e6e7a82ead4fb62580c17c1162cd919f4ad5badbbdde64d06239f4ed3a0698"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "86cc539b0eb8fa063bd9eeb11d961f610ad252451d106039f3c41ccfa91622a8"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "63c6245fa128ea1bb7f8fb30c08c1108fde1d3041fdc5074e862e52dbadbb40f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "dc25696d279ec2c6a67a31f15e62bb8716ae70a880d2c0e839522db062e147a1"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "34b51faebb49f65c005ececc3272da9156b14760751da45bcd590ea086afc4fd"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "d2aa67ad340fb5085417164d4c81c6a78c14cf447654d33e794f46ff8b93efec"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "88547bf9d05a59ad64601b387ff2b8d82c30268efd097fec602edbae3846c3fc"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "eeaa12c99ebd6b3cad926bb8f7b4002c4718718cea34afb84af1a180d41d834a"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "9659566e84d0a9cfe5b45002e8495f0e7e8fe4774be2141f55ce65f36bd343f1"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "categorization-categorization-2-920b09d658dc",
+      "experiment_run_id": "categorization-categorization-2",
+      "experiment_id": "categorization",
+      "experiment_version": 1,
+      "mode": "multi-label",
+      "case_id": "ik_llama.cpp-gemma4-31b-swa-compress-json",
+      "hardware_config_id": "raider-wsl",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-wsl2-ubuntu-26.04",
+        "attestation": "Windows host: Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 28.7 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 394 GiB free. WSL2 guest: Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, WSL 2.7.12.0, .wslconfig [wsl2] memory=52GB, processors=24, swap=0; guest memory 51.0 GiB, swap 0 MiB; model file system: ext4 on the WSL virtual disk of the guest, on the Windows C: NVMe volume (Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS); C: had 394 GiB free when this config was written. MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid). The guest's page cache was dropped before the server started; the server and the campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; a sampler on the Windows host recorded its paging from the server start to the end of the campaign. Measured run in the WSL2 guest. The LM Studio desktop app (Linux AppImage) is open in the guest under WSLg. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. Server: llama-server of ik_llama.cpp 40d4ad0bf0fe on 127.0.0.1:8131 in the WSL2 guest, started for this model and experiment by the step 6 content driver and stopped after its campaign, serving one model. Other model servers listening in the WSL2 guest at the start: none."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "repeats": 3,
+        "warmups": 1,
+        "max_output_tokens": 128,
+        "seed": 1,
+        "temperature": 0,
+        "sampling": "greedy",
+        "save_outputs": true,
+        "identity": {
+          "harness": "ik_llama.cpp",
+          "model": "gemma4-31b-swa-compress-json"
+        },
+        "config": {
+          "platform": "ik_llama.cpp",
+          "protocol": "openai",
+          "model_id": "gemma4-31b-swa-compress-json",
+          "served_model": "llm-eval-gemma4-31b",
+          "model_revision": "huggingface.co/lmstudio-community/gemma-4-31B-it-GGUF revision 67a72ce462184ca84e9531dfe657ee73b4ecc89d",
+          "model_sha256": "8f3479643461601703f717931e399cc440dbd5ada598c025d6296c8165d94be9",
+          "template_sha256": "6a1015c47ccfcfa67c3b772385bccee357a4d37c3cda37bd202e9047f391ab82",
+          "backend_version": "ik_llama.cpp 40d4ad0bf0febae50bf9893b9ea82cbe8799402d",
+          "quantization": "Q4_K_M",
+          "context_tokens": 8192,
+          "timeout_s": 600,
+          "placement_notes": "llama-server of ik_llama.cpp loaded the file alone, context 8192, one parallel slot, every layer requested on the GPU (-ngl 999); batch sizes, flash attention, KV cache types and every other option but --swa-compress at the build's defaults. One option differs from the default-cache runs of this model on this server in the WSL2 guest: --swa-compress, which sizes the cache of the sliding-window layers to the window instead of the whole context, so that the model fits on the card, as in the Windows variant of 2026-12-17. The server log shows: architecture gemma4, n_ctx 8192, n_batch 2048, n_ubatch 512, flash attention 1, fused_moe 1, fused_up_gate 1, 61/61 layers offloaded to the GPU (NVIDIA GeForce RTX 5090 Laptop GPU, compute capability 12.0), model buffers of 17806.36 MiB on the GPU and 1102.5 MiB on the host. nvidia-smi showed 149 MiB of GPU memory in use before the load and 20616 MiB after it. The server ran in the WSL2 guest and read the file from the guest's ext4 disk (the WSL virtual disk on the Windows C: volume). The guest's page cache was dropped before the server started; the server and the campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; a sampler on the Windows host recorded its paging from the server start to the end of the campaign. The GGUF file is the one the LM Studio arm loaded in its greedy rerun of 2026-12-10 (sha256 8f3479643461, campaign-20261210T145229Z-16f8c88f). The Ollama arm ran the Ollama library's own file of gemma4:31b; this is a different GGUF file of the same weights. Template: the chat template in the GGUF header (tokenizer.chat_template), which llama-server renders itself (--jinja); template_sha256 is the SHA-256 of the GGUF template's own bytes. Before the run, the chat template the server's /props returned was compared with the GGUF template and was byte-identical to it (sha256 6a1015c47ccf). Request option reasoning_effort none is a controlled setting that turns thinking off: a probe on this server before the run showed reasoning with no option (470 reasoning characters, 128 completion tokens, finish reason length) and an answer-sized reply with it (0 reasoning characters, 12 completion tokens, finish reason stop). The LM Studio arm sent reasoning_effort none. The Ollama arm sent think=false. Request option response_format json_schema with the schema {\"type\": \"object\"} is a second controlled setting of this case, the request the LM Studio arm sent: llama-server turns it into a grammar that constrains decoding to a JSON object (it treats response_format json_object the same way), the closest match to Ollama's format=json. Sampling greedy: temperature 0 plus repeat_penalty 1.0, presence_penalty 0, frequency_penalty 0, dry_multiplier 0 and xtc_probability 0 (llm_eval.adapters.GREEDY_PENALTIES), sent with every request so that no penalty, DRY or XTC setting from the GGUF's general.sampling metadata or a server default applies. Speculative decoding off (speculative_decoding disabled): llama-server was started without a draft model or any draft option, and the harness fails a request whose reply counts draft tokens. llama-server of ik_llama.cpp 40d4ad0bf0fe (build 1 (commit 40d4ad0), built with cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0 for x86_64-linux-gnu), started as: llama-server -m gemma-4-31B-it-Q4_K_M.gguf --host 127.0.0.1 --port 8131 -c 8192 -ngl 999 -t 16 --parallel 1 --alias llm-eval-gemma4-31b --jinja --swa-compress. CUDA runtime: toolkit 13.3.1 (cudart 13.3.29, cuBLAS 13.6.0.2) from its lib64 directory in the guest. The process loaded libcublas.so.13.6.0.2 from CUDA Toolkit 13.3 lib64 in the guest, libcublasLt.so.13.6.0.2 from CUDA Toolkit 13.3 lib64 in the guest, libcudart.so.13.3.29 from CUDA Toolkit 13.3 lib64 in the guest. Environment: CUDA_HOME and CUDA_PATH set to the CUDA 13.3 toolkit installed in the guest, the WSL GPU library directory and the toolkit bin first on PATH, LD_LIBRARY_PATH not set by the driver; no inherited LLAMA_*, MTMD_* or GGML_* variable, which llama-server, its multimodal library and ggml read as settings (llm_eval.launch.backend_env and llamaserver.server_env; removed at this start: none was set); no llama.cpp config.ini present. Built in the WSL2 guest from source at this commit by setup (scripts/setup.py: cmake with GGML_CUDA on, Release, the plan's CUDA architectures and no CPU options, so the project's default CPU settings apply; for llama.cpp that is a native build for this machine's processor) with GCC and the CUDA 13.3 toolkit installed in the guest; the Windows runs used an MSVC build of the same commit.",
+          "speculative_decoding": "disabled",
+          "request_options": {
+            "reasoning_effort": "none",
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "name": "answer",
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-wsl2-ubuntu-26.04",
+          "hardware_attestation": "Windows host: Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 28.7 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 394 GiB free. WSL2 guest: Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, WSL 2.7.12.0, .wslconfig [wsl2] memory=52GB, processors=24, swap=0; guest memory 51.0 GiB, swap 0 MiB; model file system: ext4 on the WSL virtual disk of the guest, on the Windows C: NVMe volume (Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS); C: had 394 GiB free when this config was written. MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid). The guest's page cache was dropped before the server started; the server and the campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; a sampler on the Windows host recorded its paging from the server start to the end of the campaign. Measured run in the WSL2 guest. The LM Studio desktop app (Linux AppImage) is open in the guest under WSLg. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. Server: llama-server of ik_llama.cpp 40d4ad0bf0fe on 127.0.0.1:8131 in the WSL2 guest, started for this model and experiment by the step 6 content driver and stopped after its campaign, serving one model. Other model servers listening in the WSL2 guest at the start: none."
+        },
+        "synthetic": false
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "51b5bf4731ff09bd4a7cfa6174d8c367a5d2ab4ab447cbe83c0099191884fdd6",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "98841cf615703194cd51f4aea0b29824ca92f68a37f1e67ca3a466ffceaebc20"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "86b967043fc24b487d1404d4cc7c9e6ab12a29187c9aac2302216df63ffa3697"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "021bcf140581d9a83f62c8ce1d439893caf44b0a925ee4f2e99d50629ca9754f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "900f311a692d18a5c717075ab444050d123f2eca801fd082a0ee9f9f4aa6ec52"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "aa6e09bf27d117caf59530a5803d8b9d2ec6505b0dace0c08c8d1966b7620ba4"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "98e6e7a82ead4fb62580c17c1162cd919f4ad5badbbdde64d06239f4ed3a0698"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "86cc539b0eb8fa063bd9eeb11d961f610ad252451d106039f3c41ccfa91622a8"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "63c6245fa128ea1bb7f8fb30c08c1108fde1d3041fdc5074e862e52dbadbb40f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "dc25696d279ec2c6a67a31f15e62bb8716ae70a880d2c0e839522db062e147a1"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "34b51faebb49f65c005ececc3272da9156b14760751da45bcd590ea086afc4fd"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "d2aa67ad340fb5085417164d4c81c6a78c14cf447654d33e794f46ff8b93efec"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "88547bf9d05a59ad64601b387ff2b8d82c30268efd097fec602edbae3846c3fc"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "eeaa12c99ebd6b3cad926bb8f7b4002c4718718cea34afb84af1a180d41d834a"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "9659566e84d0a9cfe5b45002e8495f0e7e8fe4774be2141f55ce65f36bd343f1"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "a97dbb8775a0a2b35af2e63d4bb90bd0aa18e558fe132cfbf8b2e41efb643b40",
+    "068ccce51dd2d5ffddf51be586fa257ccbc158324b729823a584073aad72f493",
+    "27b29e2cfaabcbae1b7ad6e1737d7ea350d7bbb5275825b0c42d62bf540e6690",
+    "47527c4cb0c8a4b4a29b0027e0ae45b8c3fe14c02d0c31a11add7fa72d10dae1",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "34c94a8bc38bba33c30169dac31efbd8f15cf854df5c021199733323b442d676",
+    "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985",
+    "98841cf615703194cd51f4aea0b29824ca92f68a37f1e67ca3a466ffceaebc20",
+    "86b967043fc24b487d1404d4cc7c9e6ab12a29187c9aac2302216df63ffa3697",
+    "021bcf140581d9a83f62c8ce1d439893caf44b0a925ee4f2e99d50629ca9754f",
+    "900f311a692d18a5c717075ab444050d123f2eca801fd082a0ee9f9f4aa6ec52",
+    "aa6e09bf27d117caf59530a5803d8b9d2ec6505b0dace0c08c8d1966b7620ba4",
+    "98e6e7a82ead4fb62580c17c1162cd919f4ad5badbbdde64d06239f4ed3a0698",
+    "86cc539b0eb8fa063bd9eeb11d961f610ad252451d106039f3c41ccfa91622a8",
+    "63c6245fa128ea1bb7f8fb30c08c1108fde1d3041fdc5074e862e52dbadbb40f",
+    "dc25696d279ec2c6a67a31f15e62bb8716ae70a880d2c0e839522db062e147a1",
+    "34b51faebb49f65c005ececc3272da9156b14760751da45bcd590ea086afc4fd",
+    "d2aa67ad340fb5085417164d4c81c6a78c14cf447654d33e794f46ff8b93efec",
+    "88547bf9d05a59ad64601b387ff2b8d82c30268efd097fec602edbae3846c3fc",
+    "eeaa12c99ebd6b3cad926bb8f7b4002c4718718cea34afb84af1a180d41d834a",
+    "9659566e84d0a9cfe5b45002e8495f0e7e8fe4774be2141f55ce65f36bd343f1"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "experiment_id": "hardware-fit",
+  "experiment_run_id": "fit-hardware-fit-1",
+  "publication_id": "campaign-20261219T012754Z-6069109e-fit-hardware-fit-1",
+  "campaign_id": "fit8k-wsl-qwen38-27b-ud-q4kxl",
+  "created_utc": "2026-12-19T01:27:54.626644+00:00",
+  "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+  "status": "complete",
+  "synthetic": false,
+  "coverage": [
+    {
+      "job_id": "fit-hardware-fit-1-aca7cd52ca80",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "fit-hardware-fit-1-1479e5e031a5",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "fit-hardware-fit-1-5ea333ad532f",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "fit-hardware-fit-1-79dc22135c9a",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "fit-hardware-fit-1-4b1c74ff0cbf",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    }
+  ],
+  "raw_records": 1296,
+  "removed_fields": [
+    "absolute_path_values",
+    "artifact_lock",
+    "artifact_root",
+    "backend_pid",
+    "endpoint",
+    "host",
+    "lock_root",
+    "offload_dir",
+    "python"
+  ],
+  "files": {
+    "diagrams/results/hardware-fit/campaign-20261219T012754Z-6069109e-fit-hardware-fit-1/latency.png": "24cafa609a9af87071fe2202c330e50b9a099126fc15fab92331f6a82e4dae76",
+    "docs/results/hardware-fit/campaign-20261219T012754Z-6069109e-fit-hardware-fit-1/README.md": "590eda133e98c08910036af3b6c7111a9dc8138b9e9d94ee517dbd7f4deab9af",
+    "docs/results/hardware-fit/campaign-20261219T012754Z-6069109e-fit-hardware-fit-1/benchmark-summary.csv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/results/hardware-fit/campaign-20261219T012754Z-6069109e-fit-hardware-fit-1/benchmark-summary.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "docs/results/hardware-fit/campaign-20261219T012754Z-6069109e-fit-hardware-fit-1/hardware-fit-summary.json": "23c41f0d405659480e4be4ab24c56e46063e3ebbecaa4c45bee55e8374e8651d",
+    "docs/results/hardware-fit/campaign-20261219T012754Z-6069109e-fit-hardware-fit-1/raw/measurements.jsonl.gz": "997d857757c20486ade1eb80134920062317cacc2372ce36def0770491b2172e",
+    "docs/results/hardware-fit/campaign-20261219T012754Z-6069109e-fit-hardware-fit-1/resolved-config.json": "aee25bfc7024430f8c54808b0e28402600c8f40a6d10321b04ca9922f4db1ee9",
+    "docs/results/hardware-fit/campaign-20261219T012754Z-6069109e-fit-hardware-fit-1/summary.csv": "a2d75774db8c2b8708c75b7e839aea69a8ca15e028c1c54143842778e65f2e9b",
+    "docs/results/hardware-fit/campaign-20261219T012754Z-6069109e-fit-hardware-fit-1/summary.json": "79dcf25caa3691dd5ea4e01f37e699f5a6e85687510315a849e8ae08af1e7e81"
+  },
+  "report_fingerprint": "4a10fbd9ad3ee4ff3e795913fcead1d743593bd13dc2aa6457b8dae011f95aa0"
+}

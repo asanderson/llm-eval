@@ -1,0 +1,23 @@
+{
+  "by_runtime": [],
+  "jobs": [
+    {
+      "configured_context_tokens": 8192,
+      "failure_stage": null,
+      "fit_class": "projected",
+      "headroom_mib": null,
+      "host_model_buffer_mib": null,
+      "input_table_mib": null,
+      "job": "fit-hardware-fit-1-350a43aad20a",
+      "measured_requests": null,
+      "prompt_counted_requests": null,
+      "prompt_tokens_max": null,
+      "prompt_tokens_min": null,
+      "reason": null,
+      "rise_basis": null,
+      "rise_basis_mib": null,
+      "synthetic": false,
+      "weight_mib": null
+    }
+  ]
+}

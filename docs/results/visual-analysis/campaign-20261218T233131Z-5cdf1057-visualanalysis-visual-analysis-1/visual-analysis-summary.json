@@ -1,0 +1,103 @@
+[
+  {
+    "benchmark": "original-visual-smoke-v1",
+    "expected_fields": 14,
+    "field_accuracy": 0.14285714285714285,
+    "first_request_status": {
+      "error": 1,
+      "ok": 4
+    },
+    "format_valid_rate": 0.2,
+    "job_id": "visualanalysis-visual-analysis-1-3d09aaf966f5",
+    "macro_category_task_accuracy": 0.2,
+    "measured_requests": 10,
+    "missing_tasks": 0,
+    "per_category": [
+      {
+        "category": "chart",
+        "expected_fields": 4,
+        "field_accuracy": 0.0,
+        "first_request_status": {
+          "ok": 1
+        },
+        "format_valid_rate": 0.0,
+        "task_accuracy": 0.0,
+        "unique_tasks": 1
+      },
+      {
+        "category": "counting",
+        "expected_fields": 2,
+        "field_accuracy": 0.0,
+        "first_request_status": {
+          "ok": 1
+        },
+        "format_valid_rate": 0.0,
+        "task_accuracy": 0.0,
+        "unique_tasks": 1
+      },
+      {
+        "category": "ocr",
+        "expected_fields": 2,
+        "field_accuracy": 1.0,
+        "first_request_status": {
+          "ok": 1
+        },
+        "format_valid_rate": 1.0,
+        "task_accuracy": 1.0,
+        "unique_tasks": 1
+      },
+      {
+        "category": "sequence",
+        "expected_fields": 4,
+        "field_accuracy": 0.0,
+        "first_request_status": {
+          "error": 1
+        },
+        "format_valid_rate": 0.0,
+        "task_accuracy": 0.0,
+        "unique_tasks": 1
+      },
+      {
+        "category": "spatial",
+        "expected_fields": 2,
+        "field_accuracy": 0.0,
+        "first_request_status": {
+          "ok": 1
+        },
+        "format_valid_rate": 0.0,
+        "task_accuracy": 0.0,
+        "unique_tasks": 1
+      }
+    ],
+    "planned_measured_requests": 10,
+    "request_status": {
+      "error": 2,
+      "ok": 8
+    },
+    "synthetic": false,
+    "task_accuracy": 0.2,
+    "timing_all_measured_repetitions": {
+      "elapsed_s": {
+        "p50": 0.5343451305006965,
+        "p95": 1.8433098430999053,
+        "requests": 8
+      },
+      "first_output_s": {
+        "p50": 0.5235589199992319,
+        "p95": 0.5242300754494863,
+        "requests": 8
+      },
+      "first_visible_s": {
+        "p50": 0.5238607514993419,
+        "p95": 1.660166183399633,
+        "requests": 8
+      },
+      "output_tokens_per_wall_second": {
+        "p50": 64.44781677889068,
+        "p95": 103.56563745183253,
+        "requests": 8
+      }
+    },
+    "unique_tasks": 5
+  }
+]
