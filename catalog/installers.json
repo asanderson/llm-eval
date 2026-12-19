@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-12-18",
+  "checked_on": "2026-12-19",
   "qualification": "Recipe pins, not verified laptop installations. Transitive Python dependencies are captured with pip freeze after installation; not a fully hashed dependency lock.",
   "harness_packages": [
     "psutil==7.2.2"
@@ -22,7 +22,7 @@
     "ik_llama.cpp": {
       "kind": "cmake",
       "repository": "https://github.com/ikawrakow/ik_llama.cpp.git",
-      "revision": "91c0fc1397ad572b83b0e64a5a3e361e4ab398e5"
+      "revision": "af9a0650198e64e204e55b944a4f024d29e3ada7"
     },
     "ktransformers": {
       "kind": "pip",
@@ -35,18 +35,18 @@
     },
     "ollama": {
       "kind": "archive",
-      "version": "0.40.23",
+      "version": "0.40.24",
       "assets": {
         "linux": {
-          "url": "https://github.com/ollama/ollama/releases/download/v0.40.23/ollama-linux-amd64.tar.zst",
-          "sha256": "fbf188459b018a528cfac8b6b0c084bf090999a4d68e7508d74cc714b30b5963",
-          "bytes": 1761554062,
+          "url": "https://github.com/ollama/ollama/releases/download/v0.40.24/ollama-linux-amd64.tar.zst",
+          "sha256": "0c19ca9dd31b1c942442ddbe2eb901a9961ee55d127e3d0828f34cb4beef2245",
+          "bytes": 1727167319,
           "filename": "ollama-linux-amd64.tar.zst"
         },
         "windows": {
-          "url": "https://github.com/ollama/ollama/releases/download/v0.40.23/ollama-windows-amd64.zip",
-          "sha256": "c43626a8ce01eb4c7b87cc2feca472871ce4acf040c8a3ddccde176e02af8358",
-          "bytes": 1819531063,
+          "url": "https://github.com/ollama/ollama/releases/download/v0.40.24/ollama-windows-amd64.zip",
+          "sha256": "facd06d85ff7375a14e8f32a0b32295357a8325500090b7768ab3d3b05dbda7d",
+          "bytes": 1784363396,
           "filename": "ollama-windows-amd64.zip"
         }
       }
@@ -99,13 +99,13 @@
     "sglang": {
       "kind": "pip",
       "packages": [
-        "sglang==1.0.0"
+        "sglang==1.0.1"
       ]
     },
     "strata": {
       "kind": "strata",
       "repository": "https://github.com/Niko1221/Strata.git",
-      "revision": "4f07a6b1821ddb9f367ed113d68341d7761b1ceb"
+      "revision": "eb6613fa60b2cf8ce565bd240950988ff67baf22"
     },
     "lmstudio": {
       "kind": "lmstudio",
