@@ -3,6 +3,2106 @@
   "jobs": [
     {
       "artifact_sha256": [
+        "63f92b5ab4762e2a517f5f49f5c33f7b7e25711bd126735ec0d558660eece68e"
+      ],
+      "candidate_comparison_sha256": "3f2755ddd256bb1b37e59e8e7e1cdbc07d357ea8b3dab5ad08cd003da6ad0b21",
+      "case": "kimi-dev-72b-ik_llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "6a88e6919573423c1bacd048c25c607619c633ddc396e563a6b9c69b62e73d8a",
+      "job_id": "offload-model-offloading-1-e019c1cd88de",
+      "model": "kimi-dev-72b",
+      "observed_output_tokens": [
+        112,
+        543
+      ],
+      "observed_prompt_tokens": [
+        43,
+        65
+      ],
+      "report": "model-offloading/campaign-20261219T224604Z-fe034875-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "63f92b5ab4762e2a517f5f49f5c33f7b7e25711bd126735ec0d558660eece68e"
+      ],
+      "candidate_comparison_sha256": "e75312b4d70e8eac19dbff5e90556b3acdc6fe6240388204dc63afd105d141bd",
+      "case": "kimi-dev-72b-koboldcpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "7951edd82cedac48e0e19d5e6a8414824962a81b840753cb541a274cf7fa8e94",
+      "job_id": "offload-model-offloading-1-2357915b8f64",
+      "model": "kimi-dev-72b",
+      "observed_output_tokens": [
+        106,
+        842
+      ],
+      "observed_prompt_tokens": [
+        22,
+        44
+      ],
+      "report": "model-offloading/campaign-20261219T224604Z-fe034875-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "63f92b5ab4762e2a517f5f49f5c33f7b7e25711bd126735ec0d558660eece68e"
+      ],
+      "candidate_comparison_sha256": "f938bed043c2020b4b9a09710f3edef8b1d774f3cb250d307464dc55b8e07f0d",
+      "case": "kimi-dev-72b-llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "2f180839ed5bac5cac28a65ae62b9f35bf082dae4b1b64ccb735a14c936ebb54",
+      "job_id": "offload-model-offloading-1-45fd18c75ef1",
+      "model": "kimi-dev-72b",
+      "observed_output_tokens": [
+        100,
+        513
+      ],
+      "observed_prompt_tokens": [
+        43,
+        65
+      ],
+      "report": "model-offloading/campaign-20261219T224604Z-fe034875-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "63f92b5ab4762e2a517f5f49f5c33f7b7e25711bd126735ec0d558660eece68e"
+      ],
+      "candidate_comparison_sha256": "6d86ec6c30539dcbffebac59d2b0bada412b37eebebd92ffc864af223eccd106",
+      "case": "kimi-dev-72b-lmstudio",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "f3c129be4dbadbaf8f57afc7db35d8c8adf8acdf94a8f71c6fbd89321eb2b927",
+      "job_id": "offload-model-offloading-1-e5b59b4414ba",
+      "model": "kimi-dev-72b",
+      "observed_output_tokens": [
+        100,
+        600
+      ],
+      "observed_prompt_tokens": [
+        43,
+        65
+      ],
+      "report": "model-offloading/campaign-20261219T224604Z-fe034875-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "63f92b5ab4762e2a517f5f49f5c33f7b7e25711bd126735ec0d558660eece68e"
+      ],
+      "candidate_comparison_sha256": "278a44be789809d4a47467e11f2710232bb74bd43b6a0fd4b874cf4a45f606e5",
+      "case": "kimi-dev-72b-ollama",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "8a2130a657f477a4186a0a6ac0b1e561e46ed58195ae3ada47de3a6b8b428af2",
+      "job_id": "offload-model-offloading-1-83cefbf471c1",
+      "model": "kimi-dev-72b",
+      "observed_output_tokens": [
+        100,
+        513
+      ],
+      "observed_prompt_tokens": [
+        43,
+        65
+      ],
+      "report": "model-offloading/campaign-20261219T224604Z-fe034875-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "5b0e1e7472567283b05b952590b6655376c1a6d84148820d457aacba5b7c4a78"
+      ],
+      "candidate_comparison_sha256": "78d79d04b01a863211cfae7e06f9add03480b73c2a3e077f8c7bbcf41983e98c",
+      "case": "inkling2-mini-26b-ik_llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "33eb77164da721588487b652500aca43b60e16f83ad1a0ba74edabaf91a3075a",
+      "job_id": "offload-model-offloading-1-dbc077b19b91",
+      "model": "inkling2-mini-26b",
+      "observed_output_tokens": [
+        38,
+        249
+      ],
+      "observed_prompt_tokens": [
+        27,
+        56
+      ],
+      "report": "model-offloading/campaign-20261219T213058Z-2de59fb1-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "5b0e1e7472567283b05b952590b6655376c1a6d84148820d457aacba5b7c4a78"
+      ],
+      "candidate_comparison_sha256": "5939b8fc64d73e5d90ce19565102cf8158c62a6bd0f561a8f86eda27147eb28a",
+      "case": "inkling2-mini-26b-koboldcpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "94e4d8bef9962c0ce58860839c38494db29dcbb598190e47442574cf9a007d9a",
+      "job_id": "offload-model-offloading-1-59dd589541af",
+      "model": "inkling2-mini-26b",
+      "observed_output_tokens": [
+        52,
+        158
+      ],
+      "observed_prompt_tokens": [
+        15,
+        44
+      ],
+      "report": "model-offloading/campaign-20261219T213058Z-2de59fb1-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "5b0e1e7472567283b05b952590b6655376c1a6d84148820d457aacba5b7c4a78"
+      ],
+      "candidate_comparison_sha256": "2f000e00608545326f21e8e61fc28a5b0a0d6b0b79ee4b05cf48f21bca7bffec",
+      "case": "inkling2-mini-26b-llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "fa918367dc16c55d703035973a56507c2b4a6d2830e240225cf1c1cef471563e",
+      "job_id": "offload-model-offloading-1-f98bddc03e44",
+      "model": "inkling2-mini-26b",
+      "observed_output_tokens": [
+        38,
+        218
+      ],
+      "observed_prompt_tokens": [
+        27,
+        56
+      ],
+      "report": "model-offloading/campaign-20261219T213058Z-2de59fb1-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "5b0e1e7472567283b05b952590b6655376c1a6d84148820d457aacba5b7c4a78"
+      ],
+      "candidate_comparison_sha256": "992666b0fb3d8f1cf8f340e923953448a19f5d0827eb97b5968139b528d415b3",
+      "case": "inkling2-mini-26b-lmstudio",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "d1a806052c72bf448311aae0cc4d444dc61e05140821b56424b181de71220f86",
+      "job_id": "offload-model-offloading-1-e21a32147575",
+      "model": "inkling2-mini-26b",
+      "observed_output_tokens": [
+        38,
+        241
+      ],
+      "observed_prompt_tokens": [
+        27,
+        56
+      ],
+      "report": "model-offloading/campaign-20261219T213058Z-2de59fb1-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "5b0e1e7472567283b05b952590b6655376c1a6d84148820d457aacba5b7c4a78"
+      ],
+      "candidate_comparison_sha256": "df2ab1cf04ef912c6981655893f9547aff22199004b4a3ab878fecaaa62e6607",
+      "case": "inkling2-mini-26b-ollama",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "83b26623b9c33cce9b2f1c75d898424efc60d9eacec24e9984c2df7cd484d0ad",
+      "job_id": "offload-model-offloading-1-cde494e86b4d",
+      "model": "inkling2-mini-26b",
+      "observed_output_tokens": [
+        38,
+        162
+      ],
+      "observed_prompt_tokens": [
+        27,
+        56
+      ],
+      "report": "model-offloading/campaign-20261219T213058Z-2de59fb1-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "ee308c80f04ffad3a0b9a19d125e467efbb8c0178069c824b50ca48ecc96979d"
+      ],
+      "candidate_comparison_sha256": "f8e9d1872285083d6a2fb4f9fc0655968f7e3b62fd34aa1310f7676309d92523",
+      "case": "glm45-air-ik_llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "aecbc153a36c6111a5ea6fb0adfdda3d12032cb9b6de5be67736cdcabacb0006",
+      "job_id": "offload-model-offloading-1-578397653deb",
+      "model": "glm45-air",
+      "observed_output_tokens": [
+        91,
+        795
+      ],
+      "observed_prompt_tokens": [
+        17,
+        41
+      ],
+      "report": "model-offloading/campaign-20261219T191038Z-767248a8-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "ee308c80f04ffad3a0b9a19d125e467efbb8c0178069c824b50ca48ecc96979d"
+      ],
+      "candidate_comparison_sha256": "c1fa8775bf6e9301babf0534b48fee3f360e0ab8d59c0777aeb1e55e77d4eb0b",
+      "case": "glm45-air-koboldcpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "beaed597e6e71a32559837f5d64522f818b675e30b6f7fd288c1717d957b6be0",
+      "job_id": "offload-model-offloading-1-6ad75b2de411",
+      "model": "glm45-air",
+      "observed_output_tokens": [
+        93,
+        1205
+      ],
+      "observed_prompt_tokens": [
+        20,
+        44
+      ],
+      "report": "model-offloading/campaign-20261219T191038Z-767248a8-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "ee308c80f04ffad3a0b9a19d125e467efbb8c0178069c824b50ca48ecc96979d"
+      ],
+      "candidate_comparison_sha256": "9f39afdadd361a176c9b9d6edd6361754d56225550697bd96a1196960df64dd8",
+      "case": "glm45-air-llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "c2cf095e9dac22557bb62fe47283128c6bc2f6be886393dc6285e119ad5e5181",
+      "job_id": "offload-model-offloading-1-8261298f48d0",
+      "model": "glm45-air",
+      "observed_output_tokens": [
+        85,
+        948
+      ],
+      "observed_prompt_tokens": [
+        17,
+        41
+      ],
+      "report": "model-offloading/campaign-20261219T191038Z-767248a8-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "ee308c80f04ffad3a0b9a19d125e467efbb8c0178069c824b50ca48ecc96979d"
+      ],
+      "candidate_comparison_sha256": "645e89e881673f3948817bc58d95f0e2d7c4a09b742d4fe9d7330f8eb5612bf5",
+      "case": "glm45-air-lmstudio",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "32f7938af6db099544d3d0bc48c99c9aebd440410303f8f43b2db464449b7084",
+      "job_id": "offload-model-offloading-1-167c79ebd965",
+      "model": "glm45-air",
+      "observed_output_tokens": [
+        85,
+        1044
+      ],
+      "observed_prompt_tokens": [
+        17,
+        41
+      ],
+      "report": "model-offloading/campaign-20261219T191038Z-767248a8-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "ee308c80f04ffad3a0b9a19d125e467efbb8c0178069c824b50ca48ecc96979d"
+      ],
+      "candidate_comparison_sha256": "84158af1033dd07793dac1273ce5bcc8820fad7c0b46a232629d9d2debb6699e",
+      "case": "glm45-air-ollama",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "eb34c9eb5542fb8a528adfd77189e9c4cb5cdc78bdf2d96f41179170f7f35dda",
+      "job_id": "offload-model-offloading-1-601de0b2fb1f",
+      "model": "glm45-air",
+      "observed_output_tokens": [
+        95,
+        1281
+      ],
+      "observed_prompt_tokens": [
+        17,
+        41
+      ],
+      "report": "model-offloading/campaign-20261219T191038Z-767248a8-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "3cd7c02f79758726cf5f64dd7ec20c768b86648709d7c88e6c0c24642ac80723"
+      ],
+      "candidate_comparison_sha256": "ef349f06fc05b816ba06b167e6f7da5d0d281ec905e69d053f696a6c146c3cff",
+      "case": "qwen35-122b-moe-ik_llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "97f94672c728522e6127925008d944b42eaf3b86c83b6007b275eaaaca1ac05d",
+      "job_id": "offload-model-offloading-1-e54e8a0ec32e",
+      "model": "qwen35-122b-moe",
+      "observed_output_tokens": [
+        232,
+        2048
+      ],
+      "observed_prompt_tokens": [
+        24,
+        46
+      ],
+      "report": "model-offloading/campaign-20261219T162115Z-ecc42f04-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "3cd7c02f79758726cf5f64dd7ec20c768b86648709d7c88e6c0c24642ac80723"
+      ],
+      "candidate_comparison_sha256": "d895c26fb6fae92078d9fa7eccfc423f85039701f484cb9ab61fdbfeb7dc1e5a",
+      "case": "qwen35-122b-moe-koboldcpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "505b5e2dde4db29b516ef40b76720c232f3a0ad98a13de3e6fb7ee5f5377de8d",
+      "job_id": "offload-model-offloading-1-8be41c600c2d",
+      "model": "qwen35-122b-moe",
+      "observed_output_tokens": [
+        6,
+        1788
+      ],
+      "observed_prompt_tokens": [
+        22,
+        44
+      ],
+      "report": "model-offloading/campaign-20261219T162115Z-ecc42f04-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "3cd7c02f79758726cf5f64dd7ec20c768b86648709d7c88e6c0c24642ac80723"
+      ],
+      "candidate_comparison_sha256": "9c6f753ef514ff48a8dd7d27bfbe4dfebd71b05d8cd66f44bb9998673861fc03",
+      "case": "qwen35-122b-moe-llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "347721323bf484527fbd4aef5b94ccb53f956465e47a03b46cab58f04e93183e",
+      "job_id": "offload-model-offloading-1-2f6f08217ac6",
+      "model": "qwen35-122b-moe",
+      "observed_output_tokens": [
+        232,
+        879
+      ],
+      "observed_prompt_tokens": [
+        24,
+        46
+      ],
+      "report": "model-offloading/campaign-20261219T162115Z-ecc42f04-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "3cd7c02f79758726cf5f64dd7ec20c768b86648709d7c88e6c0c24642ac80723"
+      ],
+      "candidate_comparison_sha256": "96c43fc9e7d6e237ad6392e703ffa43dfbb64d76acda2761cc5427795cc49d2b",
+      "case": "qwen35-122b-moe-lmstudio",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "f604e3e83b40180d66da9b127125aa5e07518ca5ac0ce143785289876acbf7ef",
+      "job_id": "offload-model-offloading-1-35b35c73d628",
+      "model": "qwen35-122b-moe",
+      "observed_output_tokens": [
+        233,
+        2048
+      ],
+      "observed_prompt_tokens": [
+        24,
+        46
+      ],
+      "report": "model-offloading/campaign-20261219T162115Z-ecc42f04-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "3cd7c02f79758726cf5f64dd7ec20c768b86648709d7c88e6c0c24642ac80723"
+      ],
+      "candidate_comparison_sha256": "9acdca0a6f85b6f639e546e129990c30ea9a51109b45cf8e04eef7b77e117b7d",
+      "case": "qwen35-122b-moe-ollama",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "533bd4e0a867e9c60babccfdbe29c2004962b1f5eee1e1515eecb82b6aa08fe8",
+      "job_id": "offload-model-offloading-1-7134f91a0be9",
+      "model": "qwen35-122b-moe",
+      "observed_output_tokens": [
+        232,
+        2048
+      ],
+      "observed_prompt_tokens": [
+        24,
+        46
+      ],
+      "report": "model-offloading/campaign-20261219T162115Z-ecc42f04-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "021e816016425adba1974c2ce20cdb1e41ae52f85407900adeba15d6e4f24d1a"
+      ],
+      "candidate_comparison_sha256": "0f16d74608dde9b8bcccaf22a54308b7c3b517a9e0b23c15dc076f23bb34c8d3",
+      "case": "muse-glimmer-30b-ik_llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "a8b913f680547416e2c91e7ed7c7d6790f904abf0764c362c3d6684582f1ec56",
+      "job_id": "offload-model-offloading-1-f502941d4375",
+      "model": "muse-glimmer-30b",
+      "observed_output_tokens": [
+        64,
+        237
+      ],
+      "observed_prompt_tokens": [
+        68,
+        91
+      ],
+      "report": "model-offloading/campaign-20261219T142122Z-a62b539f-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "021e816016425adba1974c2ce20cdb1e41ae52f85407900adeba15d6e4f24d1a"
+      ],
+      "candidate_comparison_sha256": "b5a3988b36202b45b860851dc29477c78ebe3d22d6fe2d562a49caee82525ab4",
+      "case": "muse-glimmer-30b-koboldcpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "8fb3af6af0e968512e732936b943257b7cbb36d2505c29eaec54b7877855893e",
+      "job_id": "offload-model-offloading-1-f687759b066c",
+      "model": "muse-glimmer-30b",
+      "observed_output_tokens": [
+        2,
+        21
+      ],
+      "observed_prompt_tokens": [
+        22,
+        45
+      ],
+      "report": "model-offloading/campaign-20261219T142122Z-a62b539f-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "021e816016425adba1974c2ce20cdb1e41ae52f85407900adeba15d6e4f24d1a"
+      ],
+      "candidate_comparison_sha256": "44c95ebfc43539d13d634551db380ba52c05fb19f10ea260729d157d32dfab28",
+      "case": "muse-glimmer-30b-llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "123c57574296677a41f14abcece885d610b99a9d45b455b4084cb4ae3da4cc5d",
+      "job_id": "offload-model-offloading-1-539613220276",
+      "model": "muse-glimmer-30b",
+      "observed_output_tokens": [
+        63,
+        235
+      ],
+      "observed_prompt_tokens": [
+        68,
+        91
+      ],
+      "report": "model-offloading/campaign-20261219T142122Z-a62b539f-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "021e816016425adba1974c2ce20cdb1e41ae52f85407900adeba15d6e4f24d1a"
+      ],
+      "candidate_comparison_sha256": "8de642c95bc8cc9796b05ae93ff17b4b1883e78b6763c61299d0bcc2ef1bb1a7",
+      "case": "muse-glimmer-30b-lmstudio",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "b94bda3a347fe743b057dc321380056bb0860dd7a61d7e77543dc364058a7641",
+      "job_id": "offload-model-offloading-1-b769d12a45ae",
+      "model": "muse-glimmer-30b",
+      "observed_output_tokens": [
+        63,
+        226
+      ],
+      "observed_prompt_tokens": [
+        68,
+        91
+      ],
+      "report": "model-offloading/campaign-20261219T142122Z-a62b539f-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "021e816016425adba1974c2ce20cdb1e41ae52f85407900adeba15d6e4f24d1a"
+      ],
+      "candidate_comparison_sha256": "d74a7aa9cf93ab76342d81ef0d12e37c34515ad2e8cf99d2d38a429c29782506",
+      "case": "muse-glimmer-30b-ollama",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "6cf8a786452f0faa08a6c1705a84ee73254f6e45ad48fe3f512a0e3e216a7a3a",
+      "job_id": "offload-model-offloading-1-f143e118e967",
+      "model": "muse-glimmer-30b",
+      "observed_output_tokens": [
+        63,
+        235
+      ],
+      "observed_prompt_tokens": [
+        68,
+        91
+      ],
+      "report": "model-offloading/campaign-20261219T142122Z-a62b539f-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "9b2eb9acc23d59b439120c6ef0186fc3d47a2cfe333709226436c30884732eff"
+      ],
+      "candidate_comparison_sha256": "22fc767ce36310028437a33540e36879e79c11d3f7c8230efddd696b8ed0aad0",
+      "case": "gpt-oss-120b-ik_llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "914c00945cdd26bce82a3dcd1bff8a67d3db5d9ee92139c210e3caf71fc8c34a",
+      "job_id": "offload-model-offloading-1-44c14bd67f1c",
+      "model": "gpt-oss-120b",
+      "observed_output_tokens": [
+        40,
+        126
+      ],
+      "observed_prompt_tokens": [
+        79,
+        103
+      ],
+      "report": "model-offloading/campaign-20261219T134440Z-4e9ff677-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "9b2eb9acc23d59b439120c6ef0186fc3d47a2cfe333709226436c30884732eff"
+      ],
+      "candidate_comparison_sha256": "051c02d7c79938b58a28ca8f58667774d97785140bdc655b35778300ae19b017",
+      "case": "gpt-oss-120b-koboldcpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "abe8393fc9681ec2ce71d81daf843eda9c23e2bf47d57baa4dc3baac1410971a",
+      "job_id": "offload-model-offloading-1-0fb1aaa7ef24",
+      "model": "gpt-oss-120b",
+      "observed_output_tokens": [
+        2,
+        11
+      ],
+      "observed_prompt_tokens": [
+        33,
+        57
+      ],
+      "report": "model-offloading/campaign-20261219T134440Z-4e9ff677-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "9b2eb9acc23d59b439120c6ef0186fc3d47a2cfe333709226436c30884732eff"
+      ],
+      "candidate_comparison_sha256": "12e3d4942c35c2a56f4b0b2cf14daa8a25bbb1a915e47e5d312c98ddb77389ae",
+      "case": "gpt-oss-120b-llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "6be43c11103e835be9ab3a72ba989ae5e35005d71f07bd23a17542574cbfdfca",
+      "job_id": "offload-model-offloading-1-98bef62ef9f0",
+      "model": "gpt-oss-120b",
+      "observed_output_tokens": [
+        40,
+        144
+      ],
+      "observed_prompt_tokens": [
+        79,
+        103
+      ],
+      "report": "model-offloading/campaign-20261219T134440Z-4e9ff677-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "9b2eb9acc23d59b439120c6ef0186fc3d47a2cfe333709226436c30884732eff"
+      ],
+      "candidate_comparison_sha256": "7952678438f6cba55d3966ce48b3e9eabd18f39d97f02420d365365ee312d56a",
+      "case": "gpt-oss-120b-lmstudio",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "e4ceff048f8fa54b2afe2a55cdb9451fad9c5c643009295a85a8930f40e64b48",
+      "job_id": "offload-model-offloading-1-e58f2d2d9ebc",
+      "model": "gpt-oss-120b",
+      "observed_output_tokens": [
+        40,
+        122
+      ],
+      "observed_prompt_tokens": [
+        79,
+        103
+      ],
+      "report": "model-offloading/campaign-20261219T134440Z-4e9ff677-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "9b2eb9acc23d59b439120c6ef0186fc3d47a2cfe333709226436c30884732eff"
+      ],
+      "candidate_comparison_sha256": "a7c36ff02e0d474ab9283bb36a9434f07a495f8e188da9d67054c960eaa194f1",
+      "case": "gpt-oss-120b-ollama",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "b9cc31d65703990e96892761d4dd82311657935bf23700e780aa50039fd2d269",
+      "job_id": "offload-model-offloading-1-aefb4d0e0c7a",
+      "model": "gpt-oss-120b",
+      "observed_output_tokens": [
+        40,
+        154
+      ],
+      "observed_prompt_tokens": [
+        79,
+        103
+      ],
+      "report": "model-offloading/campaign-20261219T134440Z-4e9ff677-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "5637b5d24941a7d06efa245e879a37280c32d76f0275d1e657447f2e1389f1e8"
+      ],
+      "candidate_comparison_sha256": "eac03dd911196728fb5b8dc0f02eef410065966118bb952a5ab34e09358cf447",
+      "case": "gemma4-26b-moe-ik_llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "90c2c12257fee266876e0b80e12f7f577d313f8aeff9290d5e8e1fe4a1c249f2",
+      "job_id": "offload-model-offloading-1-3bc304bdca68",
+      "model": "gemma4-26b-moe",
+      "observed_output_tokens": [
+        140,
+        405
+      ],
+      "observed_prompt_tokens": [
+        30,
+        53
+      ],
+      "report": "model-offloading/campaign-20261219T123549Z-3f5054c1-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "5637b5d24941a7d06efa245e879a37280c32d76f0275d1e657447f2e1389f1e8"
+      ],
+      "candidate_comparison_sha256": "691e816b5a4fd02e50130ba22f174842157115cb9a4dfd66f374cae2a83f5aba",
+      "case": "gemma4-26b-moe-koboldcpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "c50207112a5ebaf805816d7d004e9106e6207d3df8ae3e83a36bc4a84067bca2",
+      "job_id": "offload-model-offloading-1-44b1e0ca0edb",
+      "model": "gemma4-26b-moe",
+      "observed_output_tokens": [
+        2,
+        12
+      ],
+      "observed_prompt_tokens": [
+        27,
+        50
+      ],
+      "report": "model-offloading/campaign-20261219T123549Z-3f5054c1-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "5637b5d24941a7d06efa245e879a37280c32d76f0275d1e657447f2e1389f1e8"
+      ],
+      "candidate_comparison_sha256": "428727a31b26a4e4eddd20e0ff4ffa4bd42233f2a403d9ecddc739fab588dfe8",
+      "case": "gemma4-26b-moe-llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "2384580494ce0deed646fab93452a1fbbc575f28c2fa3ea66d42be591874e373",
+      "job_id": "offload-model-offloading-1-232f2eb60e0c",
+      "model": "gemma4-26b-moe",
+      "observed_output_tokens": [
+        140,
+        400
+      ],
+      "observed_prompt_tokens": [
+        30,
+        53
+      ],
+      "report": "model-offloading/campaign-20261219T123549Z-3f5054c1-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "5637b5d24941a7d06efa245e879a37280c32d76f0275d1e657447f2e1389f1e8"
+      ],
+      "candidate_comparison_sha256": "eca77021c900101eb3f47af739a3da07ecb6bcc32d82714f3003d33afe685be3",
+      "case": "gemma4-26b-moe-lmstudio",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "c740d0023a04288f395638ebd62666a3fdd3b7dd539c31ce15f1d0a3a5d1f088",
+      "job_id": "offload-model-offloading-1-d6bed139f905",
+      "model": "gemma4-26b-moe",
+      "observed_output_tokens": [
+        140,
+        400
+      ],
+      "observed_prompt_tokens": [
+        30,
+        53
+      ],
+      "report": "model-offloading/campaign-20261219T123549Z-3f5054c1-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "5637b5d24941a7d06efa245e879a37280c32d76f0275d1e657447f2e1389f1e8"
+      ],
+      "candidate_comparison_sha256": "925baeadf7641b03b1c5c826a35b726ec7eb30593d34d224c1b56a991f2b5bb3",
+      "case": "gemma4-26b-moe-ollama",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "2f7deee1b8ed2805c645fc233862c48c63a43ff1350d8bd8539b5bff1bc92383",
+      "job_id": "offload-model-offloading-1-a5de5a44d6b9",
+      "model": "gemma4-26b-moe",
+      "observed_output_tokens": [
+        140,
+        400
+      ],
+      "observed_prompt_tokens": [
+        30,
+        53
+      ],
+      "report": "model-offloading/campaign-20261219T123549Z-3f5054c1-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "8596c5eee8372b35e3ee414cb27dfa514a8e72b267c7890e7b5e41d62b44215e"
+      ],
+      "candidate_comparison_sha256": "3829cc79f6948c121d41f28a18c6bc191a823df9e20ad8135258271da6f942f7",
+      "case": "medgemma2-26b-moe-ik_llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "c63a3ef58783f15b9072eea5d757dfa551e7b9cd161308f2738786e1356a4062",
+      "job_id": "offload-model-offloading-1-8655edd37c33",
+      "model": "medgemma2-26b-moe",
+      "observed_output_tokens": [
+        91,
+        303
+      ],
+      "observed_prompt_tokens": [
+        30,
+        53
+      ],
+      "report": "model-offloading/campaign-20261219T120154Z-10b6e8af-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "8596c5eee8372b35e3ee414cb27dfa514a8e72b267c7890e7b5e41d62b44215e"
+      ],
+      "candidate_comparison_sha256": "ab4e61683a305cf076d310be613226a9d802365707906802594d0c338367f9b5",
+      "case": "medgemma2-26b-moe-koboldcpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "69410343d28b2b4474eabba32ec4f4fc78c299e0392d3ac96b1c764b0d4e9f19",
+      "job_id": "offload-model-offloading-1-2cc465f1a5bb",
+      "model": "medgemma2-26b-moe",
+      "observed_output_tokens": [
+        2,
+        12
+      ],
+      "observed_prompt_tokens": [
+        27,
+        50
+      ],
+      "report": "model-offloading/campaign-20261219T120154Z-10b6e8af-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "8596c5eee8372b35e3ee414cb27dfa514a8e72b267c7890e7b5e41d62b44215e"
+      ],
+      "candidate_comparison_sha256": "1b7e28939617713e9bdf21f621605c45bb3da5caf26b48e3c987e4037df7b93d",
+      "case": "medgemma2-26b-moe-llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "476a3eec7c0db0280c7e9064da19f4c966357518379976a9e15f26540ca4dd76",
+      "job_id": "offload-model-offloading-1-6dcf884dc14c",
+      "model": "medgemma2-26b-moe",
+      "observed_output_tokens": [
+        91,
+        309
+      ],
+      "observed_prompt_tokens": [
+        30,
+        53
+      ],
+      "report": "model-offloading/campaign-20261219T120154Z-10b6e8af-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "8596c5eee8372b35e3ee414cb27dfa514a8e72b267c7890e7b5e41d62b44215e"
+      ],
+      "candidate_comparison_sha256": "56b5fdc6a92603ff86a2ff19dc9088c1749c42e7b6200c911ccddfaf8b2267ef",
+      "case": "medgemma2-26b-moe-lmstudio",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "04f6db2db988da5548fe842da855d96dcda100d0d0f16b3d9d06688e7b284bad",
+      "job_id": "offload-model-offloading-1-ae721d4b975b",
+      "model": "medgemma2-26b-moe",
+      "observed_output_tokens": [
+        91,
+        303
+      ],
+      "observed_prompt_tokens": [
+        30,
+        53
+      ],
+      "report": "model-offloading/campaign-20261219T120154Z-10b6e8af-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "8596c5eee8372b35e3ee414cb27dfa514a8e72b267c7890e7b5e41d62b44215e"
+      ],
+      "candidate_comparison_sha256": "ddf297b90215dca13eeac87300135bec4e7afc9062bcdfbf33c905f4c463c4cf",
+      "case": "medgemma2-26b-moe-ollama",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "1e4e0d3fce942c272977b820bc0e54bc02fa87ff79864560d2b707b73d91331b",
+      "job_id": "offload-model-offloading-1-cbf9a17eff12",
+      "model": "medgemma2-26b-moe",
+      "observed_output_tokens": [
+        137,
+        258
+      ],
+      "observed_prompt_tokens": [
+        30,
+        53
+      ],
+      "report": "model-offloading/campaign-20261219T120154Z-10b6e8af-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "4c616c0876d677c1897cdfde7a8a5c05a106cc290ab1ba9939336340d5ccc8f6"
+      ],
+      "candidate_comparison_sha256": "f4bae616799327b5506673b2aedf2cd01973b0a9ac20923a7ea246b1eef85ac3",
+      "case": "qwen4-35b-moe-ik_llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "945c159b75f0bcc00df1c576106d5e001c38932c1cff175e837de1db5ad34e87",
+      "job_id": "offload-model-offloading-1-cc0b541470a1",
+      "model": "qwen4-35b-moe",
+      "observed_output_tokens": [
+        4,
+        158
+      ],
+      "observed_prompt_tokens": [
+        36,
+        58
+      ],
+      "report": "model-offloading/campaign-20261219T060946Z-4607edfb-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "4c616c0876d677c1897cdfde7a8a5c05a106cc290ab1ba9939336340d5ccc8f6"
+      ],
+      "candidate_comparison_sha256": "6858b2121518ccc62ab5fd897ba04ebd8339b14b352a92e34da2b9c74b7565e1",
+      "case": "qwen4-35b-moe-koboldcpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "905f849c68dd4ed704a2bd5282143cb96adc19fdfd3ddff8802c75d68d945c3a",
+      "job_id": "offload-model-offloading-1-b59dd6c70956",
+      "model": "qwen4-35b-moe",
+      "observed_output_tokens": [
+        6,
+        186
+      ],
+      "observed_prompt_tokens": [
+        22,
+        44
+      ],
+      "report": "model-offloading/campaign-20261219T060946Z-4607edfb-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "4c616c0876d677c1897cdfde7a8a5c05a106cc290ab1ba9939336340d5ccc8f6"
+      ],
+      "candidate_comparison_sha256": "880c41808f64f780844f06058e7d34e607810061612f4fc60bff42ff01c27b94",
+      "case": "qwen4-35b-moe-llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "7003f02748941cdb0f92278945f74c331654e088651141c1256a6632896b5811",
+      "job_id": "offload-model-offloading-1-225405a743da",
+      "model": "qwen4-35b-moe",
+      "observed_output_tokens": [
+        8,
+        173
+      ],
+      "observed_prompt_tokens": [
+        36,
+        58
+      ],
+      "report": "model-offloading/campaign-20261219T060946Z-4607edfb-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "4c616c0876d677c1897cdfde7a8a5c05a106cc290ab1ba9939336340d5ccc8f6"
+      ],
+      "candidate_comparison_sha256": "5d5aded369f3a0badb4190b0bd0b97961df2bfa34853462e77d1c90aa6bb54d9",
+      "case": "qwen4-35b-moe-lmstudio",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "d9c11a22bdaaa930dbf7e91a2cc435d0b2f05cf500c2ff20a8d9a2e6f9defa7b",
+      "job_id": "offload-model-offloading-1-082a94cb0408",
+      "model": "qwen4-35b-moe",
+      "observed_output_tokens": [
+        20,
+        159
+      ],
+      "observed_prompt_tokens": [
+        36,
+        58
+      ],
+      "report": "model-offloading/campaign-20261219T060946Z-4607edfb-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "4c616c0876d677c1897cdfde7a8a5c05a106cc290ab1ba9939336340d5ccc8f6"
+      ],
+      "candidate_comparison_sha256": "fd2d6681ec60b74c6f0080ae81bd07f62f9f13a85e70fe32c896afff0bc90fae",
+      "case": "qwen4-35b-moe-ollama",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "d10804f8392069bbd0d970860aa7527e75c95c71553a664c54d43e7e4301d37f",
+      "job_id": "offload-model-offloading-1-cdf31fb21bdd",
+      "model": "qwen4-35b-moe",
+      "observed_output_tokens": [
+        8,
+        159
+      ],
+      "observed_prompt_tokens": [
+        36,
+        58
+      ],
+      "report": "model-offloading/campaign-20261219T060946Z-4607edfb-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "e2fcc3401d23cae4fa7c86c8d5cb05ef52eaedabef26c12b85d7c5ad9cc3a529"
+      ],
+      "candidate_comparison_sha256": "56268e5bfd5cd49104f0bba11f4b0fc8829baece29b5c8b9090b7e23f2b2561f",
+      "case": "laguna-xs21-ik_llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "5a1e069d939bb78ebb22531f6f67835c6aa064dc728ee5cd6e8735674f4e1f1d",
+      "job_id": "offload-model-offloading-1-e37788266bcf",
+      "model": "laguna-xs21",
+      "observed_output_tokens": [
+        231,
+        1669
+      ],
+      "observed_prompt_tokens": [
+        56,
+        77
+      ],
+      "report": "model-offloading/campaign-20261219T050002Z-cec86d12-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "e2fcc3401d23cae4fa7c86c8d5cb05ef52eaedabef26c12b85d7c5ad9cc3a529"
+      ],
+      "candidate_comparison_sha256": "efd7b8ca3be7646b599f41e92747d63b5a9c076109bd30aa0b9a143f57596e42",
+      "case": "laguna-xs21-koboldcpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "4b85c04c39a6f1a217c7d1f1095d23250676abf5b03e88610f59794b95154532",
+      "job_id": "offload-model-offloading-1-29fef6a4c03e",
+      "model": "laguna-xs21",
+      "observed_output_tokens": [
+        2,
+        189
+      ],
+      "observed_prompt_tokens": [
+        57,
+        78
+      ],
+      "report": "model-offloading/campaign-20261219T050002Z-cec86d12-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "e2fcc3401d23cae4fa7c86c8d5cb05ef52eaedabef26c12b85d7c5ad9cc3a529"
+      ],
+      "candidate_comparison_sha256": "d8f296d561b1d664f2657faf7db7967ba5231b6e67f69ce5ea72b26e713d1264",
+      "case": "laguna-xs21-llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "8438fa6b982551bc69d95063e1ce2efdddd6f7983033c601615b2b4f5a7d1b0e",
+      "job_id": "offload-model-offloading-1-1decced4e821",
+      "model": "laguna-xs21",
+      "observed_output_tokens": [
+        202,
+        1275
+      ],
+      "observed_prompt_tokens": [
+        56,
+        77
+      ],
+      "report": "model-offloading/campaign-20261219T050002Z-cec86d12-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "e2fcc3401d23cae4fa7c86c8d5cb05ef52eaedabef26c12b85d7c5ad9cc3a529"
+      ],
+      "candidate_comparison_sha256": "8403b34651f29c001cfcc4a9497eec19d70b154f805c5b62dcd90b375168e120",
+      "case": "laguna-xs21-lmstudio",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "5dc869f630bab844c2d6ec2732288f8f8f644b04cc0ae3579337f5ff408dc72e",
+      "job_id": "offload-model-offloading-1-763cbda33c3c",
+      "model": "laguna-xs21",
+      "observed_output_tokens": [
+        280,
+        1183
+      ],
+      "observed_prompt_tokens": [
+        56,
+        77
+      ],
+      "report": "model-offloading/campaign-20261219T050002Z-cec86d12-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "e2fcc3401d23cae4fa7c86c8d5cb05ef52eaedabef26c12b85d7c5ad9cc3a529"
+      ],
+      "candidate_comparison_sha256": "1fe532b150fa98373b946036e966c4f91b54606ae7b1e7071efbcdc9b0b557d3",
+      "case": "laguna-xs21-ollama",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "702cc125c25b2d4c8b332b3da13414260e8723121f0c8ec11a41e7509dc27d3f",
+      "job_id": "offload-model-offloading-1-e08cf58f281b",
+      "model": "laguna-xs21",
+      "observed_output_tokens": [
+        260,
+        1291
+      ],
+      "observed_prompt_tokens": [
+        64,
+        85
+      ],
+      "report": "model-offloading/campaign-20261219T050002Z-cec86d12-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "03bf7b4a0973fdb85409f7d72108d1f066ecb52fb2378baeee7411693b727e60"
+      ],
+      "candidate_comparison_sha256": "c6deece8c01fd5876de5acb2ea01ffae1c0a3540eceb12b4f3a629558cf80cc7",
+      "case": "qwen35-35b-moe-ik_llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "e1a3a9b3408ecab44c621332e13a0f2a2b46f30a4c6097cdc12422fafebb828f",
+      "job_id": "offload-model-offloading-1-496b1aedff7f",
+      "model": "qwen35-35b-moe",
+      "observed_output_tokens": [
+        238,
+        2048
+      ],
+      "observed_prompt_tokens": [
+        24,
+        46
+      ],
+      "report": "model-offloading/campaign-20261219T035243Z-801ebdd9-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "03bf7b4a0973fdb85409f7d72108d1f066ecb52fb2378baeee7411693b727e60"
+      ],
+      "candidate_comparison_sha256": "b6528a94eccba241fbc08ede4fc19a2ae71c3909e47d815ce5ae41189bb4d188",
+      "case": "qwen35-35b-moe-koboldcpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "3764e44ac47bfc9002da4543457a306c5a03e8573cdc1abd3b12b46a2fbb8460",
+      "job_id": "offload-model-offloading-1-2c78be84112a",
+      "model": "qwen35-35b-moe",
+      "observed_output_tokens": [
+        6,
+        2048
+      ],
+      "observed_prompt_tokens": [
+        22,
+        44
+      ],
+      "report": "model-offloading/campaign-20261219T035243Z-801ebdd9-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "03bf7b4a0973fdb85409f7d72108d1f066ecb52fb2378baeee7411693b727e60"
+      ],
+      "candidate_comparison_sha256": "552f40538f6c3cdffbba0585fdbd8867be1fb9b94b6617a4e9372f9f320f60f5",
+      "case": "qwen35-35b-moe-llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "b6dac2175851f64876adaeaa59f0e96bf9700c27142b94819f2c92ef3b955084",
+      "job_id": "offload-model-offloading-1-dcde86363a6d",
+      "model": "qwen35-35b-moe",
+      "observed_output_tokens": [
+        233,
+        2048
+      ],
+      "observed_prompt_tokens": [
+        24,
+        46
+      ],
+      "report": "model-offloading/campaign-20261219T035243Z-801ebdd9-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "03bf7b4a0973fdb85409f7d72108d1f066ecb52fb2378baeee7411693b727e60"
+      ],
+      "candidate_comparison_sha256": "7ce3a80f85fcfea300314c17191613141acd6f8fb373db873ca94ede2a3750ba",
+      "case": "qwen35-35b-moe-lmstudio",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "9aac953a3268d49f2a2d9b28eb956d7b82d3c9bc033c28561b94d9c494ee4f2c",
+      "job_id": "offload-model-offloading-1-2c1d7fe5267e",
+      "model": "qwen35-35b-moe",
+      "observed_output_tokens": [
+        233,
+        483
+      ],
+      "observed_prompt_tokens": [
+        24,
+        46
+      ],
+      "report": "model-offloading/campaign-20261219T035243Z-801ebdd9-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "03bf7b4a0973fdb85409f7d72108d1f066ecb52fb2378baeee7411693b727e60"
+      ],
+      "candidate_comparison_sha256": "0681f8b9596f8dc23a7a8a0c9fddc86105e4792c9a3976db5ad82ddf28bedcb9",
+      "case": "qwen35-35b-moe-ollama",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "9064cc9f3d3a2ea8861366e1ccfc4fbdaf9ed957178eb372e2ad647c84b1359e",
+      "job_id": "offload-model-offloading-1-117277261757",
+      "model": "qwen35-35b-moe",
+      "observed_output_tokens": [
+        233,
+        2048
+      ],
+      "observed_prompt_tokens": [
+        24,
+        46
+      ],
+      "report": "model-offloading/campaign-20261219T035243Z-801ebdd9-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "5bdcb9b7a23e8829881ed4cedd95b318a8e61979e927846b93e99d3d200f2b1b"
+      ],
+      "candidate_comparison_sha256": "af0cc733e5767db8a7e863d1484f8b5702933e8e61544f0d137a3edbd3df306d",
+      "case": "llama33-70b-ik_llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "9b4bb2b2a6085e63036a0639b847df6ccb0259e36e8c5fe61ad18dcc8ca7a6e0",
+      "job_id": "offload-model-offloading-1-4673553fb81c",
+      "model": "llama33-70b",
+      "observed_output_tokens": [
+        2,
+        120
+      ],
+      "observed_prompt_tokens": [
+        47,
+        71
+      ],
+      "report": "model-offloading/campaign-20261219T020805Z-316c0204-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "5bdcb9b7a23e8829881ed4cedd95b318a8e61979e927846b93e99d3d200f2b1b"
+      ],
+      "candidate_comparison_sha256": "8ade8d785e870a34a3cb751e18de622b4b4d26c7cb54f0e0f387a5cb1b99cb75",
+      "case": "llama33-70b-koboldcpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "cd5036ed06e13b2b03feacbccdcc08c3af52ad934a268e0dd3a38c81ee8f568e",
+      "job_id": "offload-model-offloading-1-10b30d53fd20",
+      "model": "llama33-70b",
+      "observed_output_tokens": [
+        2,
+        149
+      ],
+      "observed_prompt_tokens": [
+        22,
+        46
+      ],
+      "report": "model-offloading/campaign-20261219T020805Z-316c0204-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "5bdcb9b7a23e8829881ed4cedd95b318a8e61979e927846b93e99d3d200f2b1b"
+      ],
+      "candidate_comparison_sha256": "71ef6466f8b102ebe83b73284253a802cca7d1b632d524e4295240c841f31ac3",
+      "case": "llama33-70b-llama.cpp",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "21172dd9f6d982e4c02d83012855f548f5068a061a679cf7e6738fe6c293121b",
+      "job_id": "offload-model-offloading-1-dadfd722f535",
+      "model": "llama33-70b",
+      "observed_output_tokens": [
+        2,
+        120
+      ],
+      "observed_prompt_tokens": [
+        47,
+        71
+      ],
+      "report": "model-offloading/campaign-20261219T020805Z-316c0204-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "5bdcb9b7a23e8829881ed4cedd95b318a8e61979e927846b93e99d3d200f2b1b"
+      ],
+      "candidate_comparison_sha256": "2d396d50fc095c836313614fd767ce20fd46fe2279dd7e0775dc41549439c851",
+      "case": "llama33-70b-lmstudio",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "3bbd422893e7593f8698cff36bafcdb0b855f5fb52c7a4410574339130ef657b",
+      "job_id": "offload-model-offloading-1-c705435db276",
+      "model": "llama33-70b",
+      "observed_output_tokens": [
+        2,
+        120
+      ],
+      "observed_prompt_tokens": [
+        47,
+        71
+      ],
+      "report": "model-offloading/campaign-20261219T020805Z-316c0204-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "5bdcb9b7a23e8829881ed4cedd95b318a8e61979e927846b93e99d3d200f2b1b"
+      ],
+      "candidate_comparison_sha256": "89f00d47c6e8965a4c2cc275a030acb6b7b645e522ebef4bd6d4e68be7dd0d50",
+      "case": "llama33-70b-ollama",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "dc18c9216a881094c7ffeefa4b5241ca538cab591e7d68eb8321a4eab2c977c6",
+      "job_id": "offload-model-offloading-1-bd49a015ccb1",
+      "model": "llama33-70b",
+      "observed_output_tokens": [
+        2,
+        120
+      ],
+      "observed_prompt_tokens": [
+        47,
+        71
+      ],
+      "report": "model-offloading/campaign-20261219T020805Z-316c0204-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
         "5637b5d24941a7d06efa245e879a37280c32d76f0275d1e657447f2e1389f1e8"
       ],
       "candidate_comparison_sha256": "e515fccdf6ab5fc6c875052dc4e7069e37cbe29e23b00e42c501850fe8b6eb9d",
