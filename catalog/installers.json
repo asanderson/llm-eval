@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-12-19",
+  "checked_on": "2026-12-20",
   "qualification": "Recipe pins, not verified laptop installations. Transitive Python dependencies are captured with pip freeze after installation; not a fully hashed dependency lock.",
   "harness_packages": [
     "psutil==7.2.2"
@@ -22,7 +22,7 @@
     "ik_llama.cpp": {
       "kind": "cmake",
       "repository": "https://github.com/ikawrakow/ik_llama.cpp.git",
-      "revision": "af9a0650198e64e204e55b944a4f024d29e3ada7"
+      "revision": "bd8c4cde42e7974922c4a43ea3d5232f36090b60"
     },
     "ktransformers": {
       "kind": "pip",
@@ -35,18 +35,18 @@
     },
     "ollama": {
       "kind": "archive",
-      "version": "0.40.24",
+      "version": "0.40.25",
       "assets": {
         "linux": {
-          "url": "https://github.com/ollama/ollama/releases/download/v0.40.24/ollama-linux-amd64.tar.zst",
-          "sha256": "0c19ca9dd31b1c942442ddbe2eb901a9961ee55d127e3d0828f34cb4beef2245",
-          "bytes": 1727167319,
+          "url": "https://github.com/ollama/ollama/releases/download/v0.40.25/ollama-linux-amd64.tar.zst",
+          "sha256": "48dae470e2cf4a5d42d36dcf8a9364facef4bd277bf2a7a5e7518a9991d4ef99",
+          "bytes": 1756992961,
           "filename": "ollama-linux-amd64.tar.zst"
         },
         "windows": {
-          "url": "https://github.com/ollama/ollama/releases/download/v0.40.24/ollama-windows-amd64.zip",
-          "sha256": "facd06d85ff7375a14e8f32a0b32295357a8325500090b7768ab3d3b05dbda7d",
-          "bytes": 1784363396,
+          "url": "https://github.com/ollama/ollama/releases/download/v0.40.25/ollama-windows-amd64.zip",
+          "sha256": "200af8fb0c11526e1f35fff6302edd18908e571da77d30a228eeed49a73b0ec1",
+          "bytes": 1808745969,
           "filename": "ollama-windows-amd64.zip"
         }
       }
@@ -105,12 +105,12 @@
     "strata": {
       "kind": "strata",
       "repository": "https://github.com/Niko1221/Strata.git",
-      "revision": "eb6613fa60b2cf8ce565bd240950988ff67baf22"
+      "revision": "1503ce9f3b2b175c7b1feb74c1f2dd5cf58656e2"
     },
     "lmstudio": {
       "kind": "lmstudio",
-      "version": "0.4.31+1",
-      "release_date": "2026-12-10",
+      "version": "0.4.32+3",
+      "release_date": "2026-12-19",
       "installation": "operator-installed; setup verifies the lms CLI and launch verifies the running app/daemon version",
       "cli_paths": {
         "linux": "~/.lmstudio/bin/lms",
@@ -119,15 +119,15 @@
       "winget_id": "ElementLabs.LMStudio",
       "assets": {
         "windows": {
-          "url": "https://installers.lmstudio.ai/win32/x64/0.4.31-1/LM-Studio-0.4.31-1-x64.exe",
-          "sha256": "89b684c3b09154598345b79af3460b91f298a7d3dcb29c149c7e65500df087e4",
-          "filename": "LM-Studio-0.4.31-1-x64.exe",
-          "sha256_source": "https://github.com/microsoft/winget-pkgs/blob/master/manifests/e/ElementLabs/LMStudio/0.4.31%2B1/ElementLabs.LMStudio.installer.yaml"
+          "url": "https://installers.lmstudio.ai/win32/x64/0.4.32-3/LM-Studio-0.4.32-3-x64.exe",
+          "sha256": "5c6a1f4f3e0eb59f00665c698f6d981c7048a304c0c2940a93c2d8dbbcdfc05a",
+          "filename": "LM-Studio-0.4.32-3-x64.exe",
+          "sha256_source": "https://github.com/microsoft/winget-pkgs/blob/master/manifests/e/ElementLabs/LMStudio/0.4.32%2B3/ElementLabs.LMStudio.installer.yaml"
         },
         "linux": {
-          "url": "https://installers.lmstudio.ai/linux/x64/0.4.31-1/LM-Studio-0.4.31-1-x64.AppImage",
+          "url": "https://installers.lmstudio.ai/linux/x64/0.4.32-3/LM-Studio-0.4.32-3-x64.AppImage",
           "sha256": null,
-          "filename": "LM-Studio-0.4.31-1-x64.AppImage",
+          "filename": "LM-Studio-0.4.32-3-x64.AppImage",
           "sha256_source": "vendor publishes no checksum; record the observed hash in placement_notes"
         }
       },
