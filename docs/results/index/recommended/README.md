@@ -4,6 +4,9 @@
 
 | Experiment | Hardware | Published jobs | Matched groups | Evidence |
 |---|---|---:|---:|---|
+| [model-offloading](../experiment/model-offloading.md) | [raider-wsl](../hardware/raider-wsl.md) | 114 | 0 | [Results and reproduction](raider-wsl/model-offloading.md) |
+| [model-offloading](../experiment/model-offloading.md) | [raider-wsl-20-layers](../hardware/raider-wsl-20-layers.md) | 1 | 0 | [Results and reproduction](raider-wsl-20-layers/model-offloading.md) |
+| [model-offloading](../experiment/model-offloading.md) | [raider-wsl-32-layers](../hardware/raider-wsl-32-layers.md) | 1 | 0 | [Results and reproduction](raider-wsl-32-layers/model-offloading.md) |
 | [visual-analysis](../experiment/visual-analysis.md) | [raider-wsl](../hardware/raider-wsl.md) | 29 | 0 | [Results and reproduction](raider-wsl/visual-analysis.md) |
 | [summarization](../experiment/summarization.md) | [raider-wsl](../hardware/raider-wsl.md) | 47 | 0 | [Results and reproduction](raider-wsl/summarization.md) |
 | [categorization](../experiment/categorization.md) | [raider-wsl](../hardware/raider-wsl.md) | 94 | 0 | [Results and reproduction](raider-wsl/categorization.md) |
@@ -20,6 +23,5 @@
 | [embedding-models](../experiment/embedding-models.md) | [raider-windows](../hardware/raider-windows.md) | 147 | 0 | [Results and reproduction](raider-windows/embedding-models.md) |
 | [transcription](../experiment/transcription.md) | [raider-windows](../hardware/raider-windows.md) | 5 | 0 | [Results and reproduction](raider-windows/transcription.md) |
 | [decision-models](../experiment/decision-models.md) | [raider-wsl](../hardware/raider-wsl.md) | 22 | 3 | [Results and reproduction](raider-wsl/decision-models.md) |
-| [model-offloading](../experiment/model-offloading.md) | [raider-wsl](../hardware/raider-wsl.md) | 54 | 0 | [Results and reproduction](raider-wsl/model-offloading.md) |
 | [legal-models](../experiment/legal-models.md) | [raider-wsl](../hardware/raider-wsl.md) | 4 | 0 | [Results and reproduction](raider-wsl/legal-models.md) |
 | [decision-models](../experiment/decision-models.md) | [raider-ubuntu](../hardware/raider-ubuntu.md) | 1 | 0 | [Results and reproduction](raider-ubuntu/decision-models.md) |

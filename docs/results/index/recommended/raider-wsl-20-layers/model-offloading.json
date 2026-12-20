@@ -1,0 +1,36 @@
+{
+  "comparison_unit": "model package within a single publication, workload and named runtime",
+  "jobs": [
+    {
+      "artifact_sha256": [
+        "5bdcb9b7a23e8829881ed4cedd95b318a8e61979e927846b93e99d3d200f2b1b"
+      ],
+      "candidate_comparison_sha256": null,
+      "case": "llama33-70b-q4km",
+      "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+      "cohort_digests": [],
+      "config_sha256": "35bdbf54aaf9a649f0fae3d0329764201afb589e9fc727836db3fb2d13802a92",
+      "job_id": "offload-model-offloading-1-4b41db8d179c",
+      "model": "llama33-70b",
+      "observed_output_tokens": [
+        3,
+        811
+      ],
+      "observed_prompt_tokens": [
+        59,
+        8691
+      ],
+      "report": "model-offloading/campaign-20261219T024430Z-e69a8a7e-offload-model-offloading-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "smoke": [
+          "374daca07b0bb79b81c4d059bba931c8941b7ce8f1d43de0b5229f41fb666d58"
+        ]
+      }
+    }
+  ],
+  "matched_groups": {},
+  "schema_version": 1
+}
