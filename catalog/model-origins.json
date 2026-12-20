@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-12-18",
+  "checked_on": "2026-12-20",
   "rule": "A US model is one whose weights come only from organizations headquartered in the United States: the developer that released it and the developer of every base model. A base model is one whose weights it started from (as in fine-tuning, pruning or merging), an encoder or other network it contains, or a base model of any of these. Any other model used in training it, such as one that produced training data or labels or taught it in distillation, does not count, wherever its developer is. A quantization or format conversion by a third party does not change a model's origin. A model without an entry, or an organization without a country, is not a US model.",
   "organizations": {
     "Alibaba (Qwen)": {"country": "CN", "headquarters": "Hangzhou, Zhejiang", "source": "https://en.wikipedia.org/wiki/Alibaba_Group"},
@@ -66,6 +66,7 @@
     "llama3.1-8b-json": {"developer": "Meta", "bases": ["Meta"], "source": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct"},
     "gemma4-31b-json": {"developer": "Google", "bases": ["Google"], "source": "https://huggingface.co/google/gemma-4-31B-it"},
     "muse-glimmer-30b": {"developer": "Meta", "bases": ["Meta"], "source": "https://huggingface.co/meta-models/Muse-Glimmer-30B", "note": "Its vision encoder is Meta's Perception Encoder and Meta trained its optional DFlash drafter, by Meta's technical report. Muse Spark, which it was distilled from, is a teacher, not a base"},
+    "muse-glimmer15-30b": {"developer": "Meta", "bases": ["Meta"], "source": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B", "note": "Built on the Muse Glimmer 1.0 architecture by Meta Superintelligence Labs, with Meta's Perception Encoder as its vision encoder, by its model card"},
     "laguna-xs21": {"developer": "Poolside", "source": "https://huggingface.co/poolside/Laguna-XS-2.1"},
     "laguna-xs2": {"developer": "Poolside", "source": "https://huggingface.co/poolside/Laguna-XS.2"},
     "laguna-s21": {"developer": "Poolside", "bases": ["Poolside"], "source": "https://huggingface.co/poolside/Laguna-S-2.1", "note": "Post-trained from Poolside's Laguna S 2.1-base"},

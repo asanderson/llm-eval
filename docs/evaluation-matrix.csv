@@ -626,6 +626,39 @@ muse-glimmer-30b,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,condi
 muse-glimmer-30b,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q8_0
 muse-glimmer-30b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q8_0
 muse-glimmer-30b,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,ik_llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,ik_llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,ik_llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,ktransformers,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,ktransformers,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q8_0
+muse-glimmer15-30b,ktransformers,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,ollama,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,ollama,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,ollama,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,koboldcpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,koboldcpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,koboldcpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,accelerate,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,accelerate,windows-11-native,requires_validation,conditional,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,accelerate,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,airllm,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,airllm,windows-11-native,requires_validation,unverified,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,airllm,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,vllm,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,vllm,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q8_0
+muse-glimmer15-30b,vllm,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,strata,ubuntu-26.04-native,blocked,conditional,architecture_unsupported,not_measured,GGUF Q8_0
+muse-glimmer15-30b,strata,windows-11-native,blocked,supported,architecture_unsupported,not_measured,GGUF Q8_0
+muse-glimmer15-30b,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architecture_unsupported,not_measured,GGUF Q8_0
+muse-glimmer15-30b,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q8_0
+muse-glimmer15-30b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q8_0
+muse-glimmer15-30b,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
 laguna-xs21,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0 or FP8
 laguna-xs21,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0 or FP8
 laguna-xs21,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0 or FP8

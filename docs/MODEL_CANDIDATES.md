@@ -10,6 +10,8 @@ Nothing here was measured when the review was written; the note below says what 
 
 **Since the review (2026-12-03).** Qwen4 35B-A3B (`qwen4-35b-moe`), MedGemma 2 26B-A4B (`medgemma2-26b-moe`) and MedGemma 2 E4B (`medgemma2-e4b`) are in the [catalog](MODELS.md). They were reviewed with the other new repositories that the [nightly model pin check](MODELS.md#nightly-model-pin-check) listed or was about to list. The others are recorded with the reason in [`catalog/model-discovery.json`](../catalog/model-discovery.json).
 
+**Since the review (2026-12-20).** Muse Glimmer 1.5 30B, Meta's successor to Muse Glimmer 30B (published 2026-12-10 under `meta-models`, Apache 2.0), is in the [catalog](MODELS.md) as `muse-glimmer15-30b`. The nightly [model pin check](MODELS.md#nightly-model-pin-check) had listed its eight repositories as new; the seven precision builds and drafters are recorded as rejected in [`catalog/model-discovery.json`](../catalog/model-discovery.json). Like 1.0, it counts as its 27.9B language model (27.61 GiB at Q8_0). Ollama 0.40.25, the pinned version, adds `muse-glimmer-1.5:30b`, whose model layer is the publisher's INT4 Q4_K GGUF file (15.69 GB) with a 1.66 GB projector and a 1.88 GB DFlash-2 drafter. LM Studio's catalog lists it as `meta/muse-glimmer-1.5`.
+
 **Measured on 2026-11-24, in WSL2.**
 
 - *Hardware fit* ([results](results/README.md#hardware-fit-of-muse-glimmer-30b-and-inkling-2-mini-in-wsl2-of-2026-11-24)). Both models stay inside VRAM at 4 bits. Inkling 2 Mini at IQ4_NL passes 27 of 27 smoke checks on LM Studio 0.4.28+2 and on KoboldCpp 1.125.1; Ollama 0.40.17 cannot load it. Muse Glimmer 30B at KQuant Q4_K_M passes 24 of 27 on Ollama and LM Studio and 18 of 27 on KoboldCpp.
@@ -42,6 +44,7 @@ Models whose weights fit in 24 GiB of VRAM with room for the KV cache.
 |---|---|---|---:|---:|---:|---|---|
 | Inkling 2 Mini | Thinking Machines Lab | yes | 26.4B (5.4B active) | 15.1 GiB | 26.1 GiB | Apache 2.0 | [Hugging Face](https://huggingface.co/thinkingmachines/Inkling-2-Mini) (GGUF from unsloth, ggml-org, lmstudio-community and bartowski) · Ollama `inkling-2-mini` · LM Studio |
 | Muse Glimmer 30B | Meta | yes | 29.8B | 17.0 GiB | 29.5 GiB | Apache 2.0 | [Hugging Face](https://huggingface.co/meta-models/Muse-Glimmer-30B) (GGUF in `meta-models/Muse-Glimmer-30B-GGUF`) · Ollama `muse-glimmer:30b` · LM Studio |
+| Muse Glimmer 1.5 30B (catalogued) | Meta | yes | 29.8B | 17.0 GiB | 29.5 GiB | Apache 2.0 | [Hugging Face](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) (GGUF in `meta-models/Muse-Glimmer-1.5-30B-GGUF`) · Ollama `muse-glimmer-1.5:30b` · LM Studio |
 | Nemotron 3 Nano 30B (catalogued) | NVIDIA | yes | 31.6B (3B active) | 18.0 GiB | 31.2 GiB | NVIDIA Nemotron Open Model License | [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16) · LM Studio |
 | gpt-oss-20b (catalogued control) | OpenAI | yes | 20.9B | 11.9 GiB | 20.7 GiB | Apache 2.0 | [Hugging Face](https://huggingface.co/openai/gpt-oss-20b) · LM Studio |
 | Gemma 4 26B A4B and 31B (catalogued) | Google | yes | 25.8B and 31.3B | 14.7 and 17.8 GiB | 25.5 and 30.9 GiB | Apache 2.0 | [Hugging Face](https://huggingface.co/google/gemma-4-26B-A4B-it) · LM Studio |
