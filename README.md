@@ -20,7 +20,7 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 
 | README section | Related guides |
 |---|---|
-| [Overview](#overview) | [How to compare setups](docs/METHODOLOGY.md) · [Hardware configurations](docs/HARDWARE.md) · [Model catalog](docs/MODELS.md) · [Server compatibility](docs/PLATFORMS.md) |
+| [Overview](#overview) | [How to compare setups](docs/METHODOLOGY.md) · [Hardware configurations](docs/HARDWARE.md) · [NVIDIA GPU research](docs/research/nvidia/README.md) · [Model catalog](docs/MODELS.md) · [Server compatibility](docs/PLATFORMS.md) |
 | [Experiment summaries](#experiments) | [Test data and scoring](docs/TEST_DATA.md) · [Visual guide](docs/VISUAL_GUIDE.md) · [Add an experiment](docs/NEW_EXPERIMENT.md) |
 | [Measured results](#measured-results) | [Top five by experiment and hardware](docs/RANKINGS.md) · [Settings and evidence](docs/results/index/recommended/README.md) · [Results index](docs/results/index/README.md) |
 | [Start here](#start-here) | [Run an experiment](docs/RUN_AN_EXPERIMENT.md) · [Check readiness](docs/READINESS.md) · [Run or resume a campaign](docs/CAMPAIGNS.md) · [Reproduce a run](docs/REPRODUCE.md) |
