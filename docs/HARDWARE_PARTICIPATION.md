@@ -2,6 +2,8 @@
 
 The published Windows and WSL2 measurements come from one MSI Raider. An independent physical machine adds evidence that rerunning the same laptop cannot supply. For an existing supported profile, follow the [contributor guide](../CONTRIBUTING.md). For a new hardware family, start with a profile proposal and one reference measurement. A port becomes a measured target after the harness identifies the correct host, records meaningful memory telemetry, and completes a real run. The current [OS profiles](../configs/os/), [hardware inventory](HARDWARE.md) and [NVIDIA host check](../src/llm_eval/runner.py) show the starting point.
 
+Choosing a Mac for a reference run? Use the [Apple GPU research report](research/apple/README.md) to estimate how much unified memory the model and its attention cache will need. The survey includes third-party measurements. A new Mac still needs to qualify for the harness.
+
 ## Where a concrete request belongs
 
 These communities have public technical discussions relevant to the suggested first experiment. The links are examples of audience and method. Check each community's current posting rules and use its prescribed benchmark when contributing to an existing scoreboard.

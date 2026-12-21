@@ -25,7 +25,7 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 | [Measured results](#measured-results) | [Top five by experiment and hardware](docs/RANKINGS.md) · [Settings and evidence](docs/results/index/recommended/README.md) · [Results index](docs/results/index/README.md) |
 | [Start here](#start-here) | [Run an experiment](docs/RUN_AN_EXPERIMENT.md) · [Check readiness](docs/READINESS.md) · [Run or resume a campaign](docs/CAMPAIGNS.md) · [Reproduce a run](docs/REPRODUCE.md) |
 | [Experiment results](#experiment-results) | [Report archive](docs/results/README.md) · [Generate and publish reports](docs/RESULTS.md) · [Contribute hardware results](docs/HARDWARE_PARTICIPATION.md) |
-| [Documentation](#documentation) | [Validation](docs/VALIDATION.md) · [Security](docs/SECURITY.md) · [Workflows](docs/WORKFLOWS.md) · [Documentation roadmap](docs/DOCUMENTATION_REVIEW.md) |
+| [Documentation](#documentation) | [Validation](docs/VALIDATION.md) · [Security](docs/SECURITY.md) · [Workflows](docs/WORKFLOWS.md) · [Documentation roadmap](docs/DOCUMENTATION_REVIEW.md) · [Apple GPU research](docs/research/apple/README.md) |
 
 <details><summary>Individual experiments, models, servers and operating systems</summary>
 
