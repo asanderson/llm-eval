@@ -1,0 +1,2454 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apple vs NVIDIA · Local LLMs · December 2026</title>
+<style>
+:root{--ink:#122b37;--slate:#4c6370;--teal:#00665e;--mint:#daf1e7;--stroke:#d6e0e3;--canvas:#f3f6f6;--navy:#0a2733;--amber:#915203}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--canvas);font-variant-numeric:tabular-nums}
+main,.hero{max-width:1210px;margin:auto;padding:0 30px}
+header{background:var(--navy);color:white}
+.hero{padding-top:32px;padding-bottom:30px}
+.eyebrow,.kicker{font-size:11px;letter-spacing:1.6px;font-weight:750;text-transform:uppercase}
+.eyebrow{color:#9ce7ce;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mark{display:inline-block;transform:skew(-22deg);height:15px;width:7px;background:#aff18e;box-shadow:10px 0 #58cda6,20px 0 #297f76;margin:0 20px 0 4px}
+.eyebrow span:last-child{margin-left:auto;color:#d0e2e6}
+h1{font-size:clamp(28px,5vw,48px);letter-spacing:-1.65px;line-height:1.13;margin:18px 0 10px;font-weight:690}
+h2{font-size:22px;letter-spacing:-.45px;margin:0 0 8px}
+p{margin:0 0 10px}
+.lead{color:#c8dce2;max-width:800px;font-size:16px;margin:0}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 27px}
+.picks article,.panel,details{background:white;border:1px solid var(--stroke);border-radius:12px}
+.picks article{padding:18px;line-height:1.4}
+.kicker{color:var(--teal);letter-spacing:1.1px}
+.picks strong{display:block;font-size:18px;letter-spacing:-.4px;margin:6px 0}
+.picks p,.sub,.foot,details p{font-size:14px;color:var(--slate);margin:0}
+.tabs{display:flex;gap:20px;overflow:auto;border-bottom:1px solid #c8d5d9;margin-bottom:17px}
+button,select,input{font:inherit;color:var(--ink);cursor:pointer}
+button{background:transparent;border:0;padding:9px 3px;font-weight:650}
+button:hover,a:hover{color:var(--teal)}
+.tabs button{border-bottom:3px solid transparent;white-space:nowrap;color:#516976}
+.tabs button[aria-pressed=true]{color:var(--teal);border-color:var(--teal)}
+a{color:#00605b;text-decoration:underline;text-decoration-color:#99c9bf;text-underline-offset:3px}
+select,input[type=search],input[type=number]{border:1px solid #bbced2;min-width:0;width:100%;font-size:14px;background:white;border-radius:6px;padding:8px 10px;height:39px}
+input{cursor:text}
+input[type=checkbox]{cursor:pointer;accent-color:var(--teal);width:16px;height:16px}
+button:focus-visible,select:focus,input:focus,summary:focus{outline:3px solid #18aa91;outline-offset:2px}
+.panel{padding:20px;margin-bottom:15px}
+label{color:#465b66;display:flex;font-size:12px;font-weight:650;flex-direction:column;gap:5px}
+.inputs,.filter{display:grid;align-items:end;gap:14px}
+.inputs{grid-template-columns:1.75fr 1.25fr 1.05fr .86fr 1fr .95fr}
+.math{display:flex;align-items:center;gap:16px;margin-top:17px;padding:14px 0 10px;border-top:1px solid var(--stroke);flex-wrap:wrap}
+.math span{font-size:13px;color:var(--slate)}
+.math b{color:var(--ink);font-size:18px;display:block}
+.math span.total b{color:var(--teal);font-size:23px}
+.calcNote{font-size:13px;color:var(--slate);flex:1;min-width:220px;max-width:455px;margin-left:auto}
+.filter{grid-template-columns:1.25fr 1fr 1fr auto auto;margin:16px 0 11px}
+.check{flex-direction:row;align-items:center;gap:5px;font-size:13px;height:39px}
+.count{font-size:13px;color:var(--slate);margin-bottom:9px}
+#reset{font-size:13px;color:var(--teal)}
+.frame{border:1px solid var(--stroke);border-radius:12px;overflow:auto;background:white;margin-bottom:12px;max-height:660px}
+table{border-spacing:0;width:100%;font-size:14px}
+td,th{padding:11px 13px;vertical-align:middle;text-align:right;white-space:nowrap}
+th{background:#e5eeee;color:#344f59;position:sticky;top:0;text-transform:uppercase;font-size:11px;letter-spacing:.55px;z-index:1}
+td{border-top:1px solid #e1e9eb}
+td:first-child,th:first-child{text-align:left}
+td:first-child{font-weight:650;white-space:normal;min-width:198px;max-width:300px}
+td small{font-weight:400;color:var(--slate);display:block;font-size:12px;margin-top:2px}
+tr:hover td{background:#f6faf9}
+tr.baseline td{background:#f0f8fb}
+.tag{display:inline-block;background:var(--mint);color:var(--teal);font-size:12px;padding:4px 9px;border-radius:6px;font-weight:680}
+.tight{background:#fff0d8;color:var(--amber)}
+.short{background:#eef1f3;color:#50606a}
+.bar{height:7px;display:flex;background:#dee7eb;border-radius:5px;overflow:hidden;margin:6px 0 3px;min-width:116px}
+.bar i{display:block;background:#187564}
+.bar i+ i{background:#d8973a}
+.bar i+ i+i{background:#7c96ae}
+.bar.neutral i{background:#a1b2bc}
+.key{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.benchrow{display:grid;grid-template-columns:220px 1fr 70px;gap:14px;align-items:center;font-size:14px;padding:7px 0}
+.benchrow b:last-child{text-align:right}
+.benchrow .bar{height:13px;margin:0}
+.benchrow .bar i{background:#178172}
+.benchrow.ref .bar i{background:#466e9a}
+.benchrow.ref b{color:#2d587e}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair .panel{font-size:14px}
+.pair h2{font-size:18px}
+.pair p:last-child{margin-bottom:0}
+details{padding:15px 19px;margin:13px 0}
+summary{font-weight:650;cursor:pointer}
+details p{margin:11px 0 0}
+.foot{line-height:1.55}
+footer{padding:12px 0 40px;font-size:12px;color:var(--slate)}
+[hidden]{display:none!important}
+.line{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.line select{max-width:220px}
+.empty{text-align:center!important;font-weight:400!important;padding:25px}
+#warnings{color:#835115}
+.num{white-space:nowrap}
+#evidence{margin-top:20px}
+#evidence a{margin-right:10px}
+@media(max-width:900px){.inputs{grid-template-columns:repeat(3,1fr)}
+.picks{gap:8px}
+.picks article{padding:12px}
+.picks strong{font-size:16px}
+.filter{grid-template-columns:1fr 1fr 1fr}
+.check{grid-column:1/3}
+.filter #reset{justify-self:end}
+.pair{grid-template-columns:1fr;gap:0}
+.calcNote{max-width:none;min-width:100%}
+.tabs{gap:12px}
+.tabs button{font-size:14px}
+}
+@media(max-width:680px){main,.hero{padding-left:14px;padding-right:14px}
+.hero{padding-top:22px;padding-bottom:21px}
+.picks{grid-template-columns:1fr;margin:12px 0}
+.picks article{padding:12px 15px}
+.picks strong{margin:3px 0}
+.picks p,.sub,.foot,details p{font-size:13px}
+.eyebrow{font-size:10px;letter-spacing:.75px}
+.eyebrow span:last-child{margin-left:0}
+.lead{font-size:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:0 5px}
+.panel{padding:13px}
+.inputs,.filter{grid-template-columns:1fr 1fr;gap:8px}
+.filter label:first-child{grid-column:1/-1}
+.check{grid-column:1}
+.math{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.calcNote{grid-column:1/-1}
+.math b,.math span.total b{font-size:17px}
+.benchrow{grid-template-columns:minmax(110px,1.3fr) 1fr 46px;gap:9px;font-size:12px}
+.benchrow .bar{min-width:0}
+.line{display:block}
+.line select{margin-bottom:10px}
+table,tbody,tr,td{display:block;width:100%}
+thead{display:none}
+tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--stroke);padding:8px 0}
+td,td:first-child{border:0;min-width:0;max-width:none;text-align:left;white-space:normal;padding:5px 11px}
+td:first-child{grid-column:1/-1;font-size:16px}
+td:not(:first-child):before{content:attr(data-label);display:block;color:var(--slate);font-size:10px;letter-spacing:.45px;text-transform:uppercase}
+.frame{max-height:72vh}
+.bar{min-width:0}
+h2{font-size:19px}
+.key{width:7px;height:7px}
+}
+@media print{header,body,.hero,.eyebrow,.lead,.eyebrow span:last-child{color:#132b36;background:white}
+.tabs,.filter,#reset{display:none}
+.frame{overflow:visible;max-height:none}
+main,.hero{max-width:none;padding:0}
+td,th{font-size:10px;padding:5px}
+tr,.panel,.picks{break-inside:avoid}
+th{position:static}
+*{print-color-adjust:exact}
+}
+.inputs label,.filter label{min-width:0}
+.filter #reset{white-space:nowrap}
+td a{overflow-wrap:anywhere}
+#chart .benchrow .bar{min-width:0}
+.read{max-height:none}
+.read td:last-child{text-align:left;white-space:normal;min-width:100px}
+.read th:last-child{text-align:left}
+#ranking .read td:last-child{width:49%}
+#ranking .read td:first-child{width:33%}
+#ranking .read td:last-child small{font-size:13px}
+.tabs{gap:19px}
+.bar.apple i,.benchrow.apple .bar i{background:#485f98}
+.benchrow.nv .bar i{background:#137163}
+.benchrow.ref .bar i{background:#bd6a15}
+.line select{max-width:320px}
+.benchrow{grid-template-columns:260px 1fr 70px}
+.flex{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:13px 0}
+.flex label{display:flex;flex-direction:row;align-items:center}
+.flex select{min-width:140px}
+.foot{margin-bottom:14px}
+.read td small{white-space:normal;max-width:550px}
+.read th{position:static}
+#chart{margin-top:18px}
+.picks article{border-top:3px solid #138c7d}
+.picks article:first-child{border-top-color:#506aa8}
+@media(max-width:680px){#ranking .read td:last-child{grid-column:1/-1;width:100%}
+#ranking .read td:first-child{width:100%;grid-column:1/2;font-size:14px}
+#ranking .read td:nth-child(2){text-align:right}
+#ranking .read td:last-child:before{display:none}
+.benchrow{grid-template-columns:minmax(122px,1.5fr) minmax(36px,1fr) 50px}
+.tabs{gap:4px}
+.tabs button:first-child{grid-column:1/-1}
+.tabs button{background:#e5eeee;border-radius:5px}
+.flex{gap:6px}
+.flex label{flex:1;flex-direction:column;align-items:flex-start}
+#chart{max-width:100%}
+.flex select{min-width:105px}
+.read td small{width:100%}
+}
+</style></head><body>
+<header><div class="hero"><div class="eyebrow"><i class="mark"></i>Local inference &nbsp; / &nbsp; Hardware guide<span>United States &nbsp; / &nbsp; 20 Dec 2026</span></div><h1>Apple vs NVIDIA for local LLMs</h1><p class="lead">Start with the model and the number of users. Compare whole computers, then check memory limits, observed speed and the cost of individual cards.</p></div></header>
+<main><div class="picks">
+<article><div class="kicker">Best addition &nbsp; / &nbsp; $5,099</div><strong>Mac Studio M5 Max · 128 GB</strong><p>For large single-user models and a second software platform. Includes 512 GB storage. Confirm delivery.</p></article>
+<article><div class="kicker">CUDA desktop &nbsp; / &nbsp; $6,950</div><strong>DGX Spark · 128 GB</strong><p>For a compact Linux development system with a 4 TB drive. Check Arm support for the inference server.</p></article>
+<article><div class="kicker">Fast multi-user serving &nbsp; / &nbsp; $22,999</div><strong>RTX PRO 6000 Max-Q · 96 GB</strong><p>For multiple active sessions with resident weights. The price covers an ABS tower with 128 GB of separate host RAM.</p></article></div>
+<nav class="tabs" aria-label="Report sections"><button data-tab="ranking" aria-pressed="true">System rankings</button><button data-tab="fit" aria-pressed="false">Model fit</button><button data-tab="size" aria-pressed="false">Parameter limits</button><button data-tab="gear" aria-pressed="false">Specs &amp; prices</button><button data-tab="speed" aria-pressed="false">Measured speed</button></nav>
+<section id="ranking">
+<div class="panel"><h2>Which system adds the most to a 24 GB Raider?</h2>
+<p class="sub">These seven picks target a single researcher running Llama 3.3 70B at Q8 or GPT-OSS-120B in MXFP4 at 8K context. First screen for memory, then weigh response speed, system cost, software coverage and stock. These rankings reflect the intended workload. See Measured speed for benchmark results. Each system includes its host.</p></div>
+<div class="frame read"><table>
+<thead>
+<tr><th>Rank and configuration</th><th>US system</th><th>Reason to buy</th></tr></thead>
+<tbody>
+<tr>
+<td data-label="Rank and configuration">1 &nbsp; <a href="https://www.apple.com/mac-studio/specs/" target="_blank" rel="noopener noreferrer">Mac Studio M5 Max · 40c</a><small>128 GB · Unified</small></td>
+<td data-label="US system"><a href="https://www.bhphotovideo.com/c/buy/mac-studio/ci/52937" target="_blank" rel="noopener noreferrer">$5,099</a><small>Backorder</small></td>
+<td data-label="Reason to buy"><b>Best addition to the Raider</b><small>Room for 70B at Q8 and GPT-OSS-120B. Budget for more storage.</small></td></tr>
+<tr>
+<td data-label="Rank and configuration">2 &nbsp; <a href="https://support.apple.com/en-us/122211" target="_blank" rel="noopener noreferrer">Mac Studio M3 Ultra · 60c</a><small>96 GB · Unified</small></td>
+<td data-label="US system"><a href="https://www.bhphotovideo.com/c/buy/mac-studio/ci/52937/pn/2" target="_blank" rel="noopener noreferrer">$4,599</a><small>In stock</small></td>
+<td data-label="Reason to buy"><b>Best in-stock buy under $5,000</b><small>Fits both target models at moderate context. Less room for concurrent users.</small></td></tr>
+<tr>
+<td data-label="Rank and configuration">3 &nbsp; <a href="https://www.apple.com/mac-studio/specs/" target="_blank" rel="noopener noreferrer">Mac Studio M5 Ultra · 80c</a><small>256 GB · Unified</small></td>
+<td data-label="US system"><a href="https://www.bhphotovideo.com/c/buy/mac-studio/ci/52937/pn/2" target="_blank" rel="noopener noreferrer">$10,799</a><small>Coming soon</small></td>
+<td data-label="Reason to buy"><b>Best for models above 128 GB</b><small>The 80-core model has measured results. The 64-core version costs $1,300 less.</small></td></tr>
+<tr>
+<td data-label="Rank and configuration">4 &nbsp; <a href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/" target="_blank" rel="noopener noreferrer">DGX Spark</a><small>128 GB · Unified</small></td>
+<td data-label="US system"><a href="https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/?superchip=GB10" target="_blank" rel="noopener noreferrer">$6,950</a><small>Orderable</small></td>
+<td data-label="Reason to buy"><b>Best compact CUDA system</b><small>Linux on Arm with a 4 TB SSD. Confirm support for each server build.</small></td></tr>
+<tr>
+<td data-label="Rank and configuration">5 &nbsp; <a href="https://support.apple.com/en-us/122211" target="_blank" rel="noopener noreferrer">Mac Studio M3 Ultra · 60c</a><small>256 GB · Unified</small></td>
+<td data-label="US system"><a href="https://www.bhphotovideo.com/c/buy/mac-studio/ci/52937/pn/2" target="_blank" rel="noopener noreferrer">$8,499</a><small>In stock</small></td>
+<td data-label="Reason to buy"><b>Best in-stock 256 GB option</b><small>More memory than the 128 GB Max, with an older GPU.</small></td></tr>
+<tr>
+<td data-label="Rank and configuration">6 &nbsp; <a href="https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/" target="_blank" rel="noopener noreferrer">ABS Ryzen 9 · RTX PRO 6000 Max-Q</a><small>96 GB · GDDR7 ECC</small></td>
+<td data-label="US system"><a href="https://www.newegg.com/AI-Workstation/EventSaleStore/ID-2711" target="_blank" rel="noopener noreferrer">$22,999</a><small>Orderable</small></td>
+<td data-label="Reason to buy"><b>Best for concurrent CUDA inference</b><small>96 GB ECC VRAM and 128 GB host RAM. Strong performance at a high price.</small></td></tr>
+<tr>
+<td data-label="Rank and configuration">7 &nbsp; <a href="https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/overview.html" target="_blank" rel="noopener noreferrer">EdgeMesa X-005US</a><small>128 GB · Unified</small></td>
+<td data-label="US system"><a href="https://us-store.msi.com/Edge-AI-PCs" target="_blank" rel="noopener noreferrer">$7,500</a><small>Orderable</small></td>
+<td data-label="Reason to buy"><b>Best for Windows on Arm</b><small>128 GB shared with Windows. Use it to test N1X compatibility.</small></td></tr></tbody></table></div>
+<div class="pair">
+<article class="panel"><h2>Same storage, similar price</h2><p>The <a href="https://www.apple.com/shop/buy-mac/mac-studio/m5-max-chip-18-core-cpu-40-core-gpu-128gb-memory-4tb-storage" target="_blank" rel="noopener noreferrer">128 GB M5 Max with 4 TB</a> lists at <a href="https://www.bhphotovideo.com/c/buy/mac/ci/52975/pn/2" target="_blank" rel="noopener noreferrer">$6,899</a>. A <a href="https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/?superchip=GB10" target="_blank" rel="noopener noreferrer">4 TB DGX Spark</a> is $6,950. The $1,851 saving on the entry 128 GB Mac shrinks to $51 with matching storage. The Mac offers 614 GB/s, compared with 273 GB/s on GB10.</p></article>
+<article class="panel"><h2>When to keep the Raider</h2><p>The <a href="https://github.com/asanderson/llm-eval/blob/main/docs/results/model-offloading/campaign-20261205T060248Z-9043a5de-offload-model-offloading-1/README.md" target="_blank" rel="noopener noreferrer">Windows experiment</a> already generated 26.7–27.0 tokens/s with GPT-OSS-120B using Ollama and CPU offload. Both LM Studio and Ollama passed 21 of 27 checks. Test answer quality at the same precision before paying for throughput.</p></article>
+<article class="panel"><h2>Lower budgets</h2><p>At $1,399 the 32 GB M6 mini is useful for Metal and MLX tests. At $2,699 the 64 GB M5 Pro mini can host a 70B Q4 model with moderate context. For $3,499 the 64 GB M5 Max Studio doubles the mini’s memory bandwidth. A 64 GB system leaves little room around 59 GiB of GPT-OSS weights.</p></article>
+<article class="panel"><h2>One stream or a room of users?</h2><p>In <a href="https://pricezen.com/us/en/articles/guides/mac-studio-m5-ultra-for-ai/" target="_blank" rel="noopener noreferrer">PriceZen’s eight-user Qwen3.8-27B test</a>, the 5090 generated 213 tokens/s in aggregate, the PRO 6000 delivered 186, the M5 Ultra 73.1 and DGX Spark 52.5. The desktop 5090 led this 27B test. The GPT-OSS-120B test needed CPU offload on that card.</p></article>
+<article class="panel"><h2>Apple’s two Ultra configurations</h2><p>Both M5 Ultra GPUs have 1.2 TB/s of memory bandwidth. The 64-core chip starts at 96 GB and reaches 256 GB. The 80-core chip also offers 512 GB. The speed measurements below use 80 cores. The <a href="https://www.apple.com/shop/product/g1cedll/a/Refurbished-Mac-Studio-Apple-M3-Ultra-chip-with-32%E2%80%91Core-CPU-and-80%E2%80%91Core-GPU" target="_blank" rel="noopener noreferrer">refurbished M3 Ultra 512 GB</a> has 819 GB/s and a 4 TB SSD. Confirm availability before relying on it.</p></article>
+<article class="panel"><h2>Software and scaling</h2><p>Compare identical GGUF files with llama.cpp on Metal and CUDA first. Then compare <a href="https://github.com/ml-explore/mlx-lm" target="_blank" rel="noopener noreferrer">MLX-LM</a> and optimized CUDA serving stacks separately. Multiple Macs support distributed workloads with compatible software. Multiple graphics cards require sharding. Neither combination delivers a single device’s memory latency across the whole cluster.</p></article></div>
+<p class="foot">The Mac offers include Apple configurations and B&amp;H stock examples. See <a href="https://www.apple.com/shop/buy-mac/mac-studio/m5-max-chip-18-core-cpu-40-core-gpu-128gb-memory-512gb-storage" target="_blank" rel="noopener noreferrer">Max 128 GB</a>, <a href="https://www.apple.com/shop/buy-mac/mac-studio/m5-ultra-chip-30-core-cpu-64-core-gpu-96gb-memory-1tb-storage" target="_blank" rel="noopener noreferrer">Ultra 96 GB</a>, <a href="https://www.apple.com/shop/buy-mac/mac-studio/m5-ultra-chip-30-core-cpu-64-core-gpu-256gb-memory-1tb-storage" target="_blank" rel="noopener noreferrer">Ultra 256 GB · 64 cores</a>, <a href="https://www.apple.com/shop/buy-mac/mac-studio/m5-ultra-chip-36-core-cpu-80-core-gpu-256gb-memory-1tb-storage" target="_blank" rel="noopener noreferrer">Ultra 256 GB · 80 cores</a> and <a href="https://www.apple.com/shop/buy-mac/mac-studio/m5-ultra-chip-36-core-cpu-80-core-gpu-512gb-memory-1tb-storage" target="_blank" rel="noopener noreferrer">Ultra 512 GB</a>. Apple did not show delivery dates in the listings checked. In this comparison, backorder means the retailer showed temporarily out of stock. The United States sales tax and shipping are excluded.</p></section>
+<noscript><style>.tabs,#listing,#fit,#speed,#gear,#size{display:none!important}
+.frame{max-height:none}
+</style><p class="panel">For interactive calculations open this file in a JavaScript-enabled browser. Estimates reserve 20% of shared or 15% of dedicated memory. The last column shows community Llama 2 7B Q4_0 generation in tokens/s. Measurements represent GPU classes. A dash means no value is supplied.</p><div class="frame read"><table>
+<thead>
+<tr><th>GPU or system</th><th>US price</th><th>Memory</th><th>GB/s</th><th>Power W</th><th>Q4 est.</th><th>Q8 est.</th><th>7B tok/s</th></tr></thead>
+<tbody>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/geforce/laptops/50-series/" target="_blank" rel="noopener noreferrer">Raider · RTX 5090 Laptop</a><small>64 GiB system RAM. GPU limit includes Dynamic Boost.</small></td>
+<td data-label="US price"><a href="https://www.msi.com/Laptop/Raider-18-HX-AI-A2XWX/Specification" target="_blank" rel="noopener noreferrer">Reference</a><small>Reference</small></td>
+<td data-label="Memory">24 GB<small>GDDR7</small></td>
+<td data-label="GB/s">896</td>
+<td data-label="Power W">175</td>
+<td data-label="Q4 est.">36.4B</td>
+<td data-label="Q8 est.">20.4B</td>
+<td data-label="7B tok/s">158.1</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/mac-mini/specs/" target="_blank" rel="noopener noreferrer">Mac mini M6 · 12c</a><small>12 GPU cores · 256 GB SSD</small></td>
+<td data-label="US price"><a href="https://www.apple.com/newsroom/2026/08/apple-unveils-a-more-powerful-mac-mini-featuring-the-all-new-m6-and-m5-pro/" target="_blank" rel="noopener noreferrer">$899</a><small>Base price</small></td>
+<td data-label="Memory">16 GB<small>Unified</small></td>
+<td data-label="GB/s">153</td>
+<td data-label="Power W">70*</td>
+<td data-label="Q4 est.">22.9B</td>
+<td data-label="Q8 est.">12.8B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/mac-mini/specs/" target="_blank" rel="noopener noreferrer">Mac mini M6 · 12c</a><small>12 GPU cores · 512 GB SSD</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/mac/ci/52975" target="_blank" rel="noopener noreferrer">$1,399</a><small>In stock</small></td>
+<td data-label="Memory">32 GB<small>Unified</small></td>
+<td data-label="GB/s">170</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">45.7B</td>
+<td data-label="Q8 est.">25.6B</td>
+<td data-label="7B tok/s">35.7</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/imac/specs/" target="_blank" rel="noopener noreferrer">iMac M6 · 10c</a><small>10 GPU cores · 256 GB SSD · Up to 170 GB/s</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/mac/ci/52975" target="_blank" rel="noopener noreferrer">$1,399</a><small>In stock</small></td>
+<td data-label="Memory">16 GB<small>Unified</small></td>
+<td data-label="GB/s">170</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">22.9B</td>
+<td data-label="Q8 est.">12.8B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/mac-mini/specs/" target="_blank" rel="noopener noreferrer">Mac mini M5 Pro · 16c</a><small>16 GPU cores · 512 GB SSD</small></td>
+<td data-label="US price"><a href="https://www.apple.com/newsroom/2026/08/apple-unveils-a-more-powerful-mac-mini-featuring-the-all-new-m6-and-m5-pro/" target="_blank" rel="noopener noreferrer">$1,699</a><small>Base price</small></td>
+<td data-label="Memory">24 GB<small>Unified</small></td>
+<td data-label="GB/s">307</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">34.3B</td>
+<td data-label="Q8 est.">19.2B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/mac-mini/specs/" target="_blank" rel="noopener noreferrer">Mac mini M5 Pro · 16c</a><small>16 GPU cores · 512 GB SSD</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/mac/ci/52975/pn/2" target="_blank" rel="noopener noreferrer">$2,699</a><small>In stock</small></td>
+<td data-label="Memory">64 GB<small>Unified</small></td>
+<td data-label="GB/s">307</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">91.4B</td>
+<td data-label="Q8 est.">51.2B</td>
+<td data-label="7B tok/s">67.6</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/mac-mini/specs/" target="_blank" rel="noopener noreferrer">Mac mini M5 Pro · 20c</a><small>20 GPU cores · 512 GB SSD</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/mac/ci/52975" target="_blank" rel="noopener noreferrer">$2,899</a><small>In stock</small></td>
+<td data-label="Memory">64 GB<small>Unified</small></td>
+<td data-label="GB/s">307</td>
+<td data-label="Power W">145*</td>
+<td data-label="Q4 est.">91.4B</td>
+<td data-label="Q8 est.">51.2B</td>
+<td data-label="7B tok/s">66.3</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://support.apple.com/en-us/122211" target="_blank" rel="noopener noreferrer">Mac Studio M4 Max · 32c</a><small>32 GPU cores · 512 GB SSD</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/mac-studio/ci/52937" target="_blank" rel="noopener noreferrer">$1,999</a><small>In stock</small></td>
+<td data-label="Memory">36 GB<small>Unified</small></td>
+<td data-label="GB/s">410</td>
+<td data-label="Power W">145*</td>
+<td data-label="Q4 est.">51.4B</td>
+<td data-label="Q8 est.">28.8B</td>
+<td data-label="7B tok/s">70.0</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://support.apple.com/en-us/122211" target="_blank" rel="noopener noreferrer">Mac Studio M4 Max · 40c</a><small>40 GPU cores · 1 TB SSD</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/mac-studio/ci/52937/pn/2" target="_blank" rel="noopener noreferrer">$3,299</a><small>In stock</small></td>
+<td data-label="Memory">64 GB<small>Unified</small></td>
+<td data-label="GB/s">546</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">91.4B</td>
+<td data-label="Q8 est.">51.2B</td>
+<td data-label="7B tok/s">83.1</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/mac-studio/specs/" target="_blank" rel="noopener noreferrer">Mac Studio M5 Max · 32c</a><small>32 GPU cores · 512 GB SSD</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/mac/ci/52975" target="_blank" rel="noopener noreferrer">$2,299</a><small>In stock</small></td>
+<td data-label="Memory">36 GB<small>Unified</small></td>
+<td data-label="GB/s">460</td>
+<td data-label="Power W">200*</td>
+<td data-label="Q4 est.">51.4B</td>
+<td data-label="Q8 est.">28.8B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/mac-studio/specs/" target="_blank" rel="noopener noreferrer">Mac Studio M5 Max · 40c</a><small>40 GPU cores · 1 TB SSD</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/mac/ci/52975" target="_blank" rel="noopener noreferrer">$3,399</a><small>In stock</small></td>
+<td data-label="Memory">48 GB<small>Unified</small></td>
+<td data-label="GB/s">614</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">68.6B</td>
+<td data-label="Q8 est.">38.4B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/mac-studio/specs/" target="_blank" rel="noopener noreferrer">Mac Studio M5 Max · 40c</a><small>40 GPU cores · 512 GB SSD</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/mac/ci/52975" target="_blank" rel="noopener noreferrer">$3,499</a><small>In stock</small></td>
+<td data-label="Memory">64 GB<small>Unified</small></td>
+<td data-label="GB/s">614</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">91.4B</td>
+<td data-label="Q8 est.">51.2B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/mac-studio/specs/" target="_blank" rel="noopener noreferrer">Mac Studio M5 Max · 40c</a><small>40 GPU cores · 512 GB SSD · Apple configurable</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/mac-studio/ci/52937" target="_blank" rel="noopener noreferrer">$5,099</a><small>Backorder</small></td>
+<td data-label="Memory">128 GB<small>Unified</small></td>
+<td data-label="GB/s">614</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">182.9B</td>
+<td data-label="Q8 est.">102.4B</td>
+<td data-label="7B tok/s">119.9</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/mac-studio/specs/" target="_blank" rel="noopener noreferrer">Mac Studio M5 Max · 40c</a><small>40 GPU cores · 4 TB SSD · Apple configurable</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/mac/ci/52975/pn/2" target="_blank" rel="noopener noreferrer">$6,899</a><small>Backorder</small></td>
+<td data-label="Memory">128 GB<small>Unified</small></td>
+<td data-label="GB/s">614</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">182.9B</td>
+<td data-label="Q8 est.">102.4B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://support.apple.com/en-us/122211" target="_blank" rel="noopener noreferrer">Mac Studio M3 Ultra · 60c</a><small>60 GPU cores · 1 TB SSD</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/mac-studio/ci/52937/pn/2" target="_blank" rel="noopener noreferrer">$4,599</a><small>In stock</small></td>
+<td data-label="Memory">96 GB<small>Unified</small></td>
+<td data-label="GB/s">819</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">137.1B</td>
+<td data-label="Q8 est.">76.8B</td>
+<td data-label="7B tok/s">88.4</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://support.apple.com/en-us/122211" target="_blank" rel="noopener noreferrer">Mac Studio M3 Ultra · 60c</a><small>60 GPU cores · 1 TB SSD</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/mac-studio/ci/52937/pn/2" target="_blank" rel="noopener noreferrer">$8,499</a><small>In stock</small></td>
+<td data-label="Memory">256 GB<small>Unified</small></td>
+<td data-label="GB/s">819</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">365.7B</td>
+<td data-label="Q8 est.">204.8B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://support.apple.com/en-us/122211" target="_blank" rel="noopener noreferrer">Mac Studio M3 Ultra · 80c</a><small>80 GPU cores · 4 TB SSD · Apple refurbished</small></td>
+<td data-label="US price"><a href="https://www.apple.com/shop/product/g1cedll/a/Refurbished-Mac-Studio-Apple-M3-Ultra-chip-with-32%E2%80%91Core-CPU-and-80%E2%80%91Core-GPU" target="_blank" rel="noopener noreferrer">$15,719</a><small>Refurb · limited</small></td>
+<td data-label="Memory">512 GB<small>Unified</small></td>
+<td data-label="GB/s">819</td>
+<td data-label="Power W">270*</td>
+<td data-label="Q4 est.">731.4B</td>
+<td data-label="Q8 est.">409.6B</td>
+<td data-label="7B tok/s">92.1</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/mac-studio/specs/" target="_blank" rel="noopener noreferrer">Mac Studio M5 Ultra · 64c</a><small>64 GPU cores · 1 TB SSD · Apple configurable</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/mac-studio/ci/52937" target="_blank" rel="noopener noreferrer">$5,499</a><small>Preorder</small></td>
+<td data-label="Memory">96 GB<small>Unified</small></td>
+<td data-label="GB/s">1200</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">137.1B</td>
+<td data-label="Q8 est.">76.8B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/mac-studio/specs/" target="_blank" rel="noopener noreferrer">Mac Studio M5 Ultra · 80c</a><small>80 GPU cores · 1 TB SSD · Apple configurable</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/mac-studio/ci/52937" target="_blank" rel="noopener noreferrer">$6,799</a><small>Coming soon</small></td>
+<td data-label="Memory">96 GB<small>Unified</small></td>
+<td data-label="GB/s">1200</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">137.1B</td>
+<td data-label="Q8 est.">76.8B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/mac-studio/specs/" target="_blank" rel="noopener noreferrer">Mac Studio M5 Ultra · 64c</a><small>64 GPU cores · 1 TB SSD · Apple configurable</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/mac-studio/ci/52937" target="_blank" rel="noopener noreferrer">$9,499</a><small>Backorder</small></td>
+<td data-label="Memory">256 GB<small>Unified</small></td>
+<td data-label="GB/s">1200</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">365.7B</td>
+<td data-label="Q8 est.">204.8B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/mac-studio/specs/" target="_blank" rel="noopener noreferrer">Mac Studio M5 Ultra · 80c</a><small>80 GPU cores · 1 TB SSD · Apple configurable</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/mac-studio/ci/52937/pn/2" target="_blank" rel="noopener noreferrer">$10,799</a><small>Coming soon</small></td>
+<td data-label="Memory">256 GB<small>Unified</small></td>
+<td data-label="GB/s">1200</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">365.7B</td>
+<td data-label="Q8 est.">204.8B</td>
+<td data-label="7B tok/s">179.1</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/mac-studio/specs/" target="_blank" rel="noopener noreferrer">Mac Studio M5 Ultra · 80c</a><small>80 GPU cores · 1 TB SSD · Apple configurable</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/mac-studio/ci/52937/pn/2" target="_blank" rel="noopener noreferrer">$22,299</a><small>Coming soon</small></td>
+<td data-label="Memory">512 GB<small>Unified</small></td>
+<td data-label="GB/s">1200</td>
+<td data-label="Power W">385*</td>
+<td data-label="Q4 est.">731.4B</td>
+<td data-label="Q8 est.">409.6B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/macbook-neo/specs/" target="_blank" rel="noopener noreferrer">MacBook Neo A18 Pro · 5c</a><small>5 GPU cores · 256 GB SSD</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/13-inch-macbook-neo/ci/63216" target="_blank" rel="noopener noreferrer">$699</a><small>In stock</small></td>
+<td data-label="Memory">8 GB<small>Unified</small></td>
+<td data-label="GB/s">60</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">11.4B</td>
+<td data-label="Q8 est.">6.4B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/macbook-air/specs/" target="_blank" rel="noopener noreferrer">MacBook Air 13″ M5 · 10c</a><small>10 GPU cores · 512 GB SSD</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/product/1957237-REG/apple_mba_m5_28_13_macbook_air_m5.html" target="_blank" rel="noopener noreferrer">$1,549</a><small>In stock</small></td>
+<td data-label="Memory">32 GB<small>Unified</small></td>
+<td data-label="GB/s">153</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">45.7B</td>
+<td data-label="Q8 est.">25.6B</td>
+<td data-label="7B tok/s">31.9</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/macbook-pro/liquid-retina-xdr-display/specs/" target="_blank" rel="noopener noreferrer">MacBook Pro 14″ M6 · 12c</a><small>12 GPU cores · 1 TB SSD</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/product/2010247-REG/apple_mhwv4ll_a_14_inch_macbook_pro_apple.html/accessories/96166" target="_blank" rel="noopener noreferrer">$2,199</a><small>In stock</small></td>
+<td data-label="Memory">32 GB<small>Unified</small></td>
+<td data-label="GB/s">170</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">45.7B</td>
+<td data-label="Q8 est.">25.6B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/macbook-pro/liquid-retina-xdr-display/specs/" target="_blank" rel="noopener noreferrer">MacBook Pro 14″ M5 Pro · 16c</a><small>16 GPU cores · 1 TB SSD</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/product/1957033-REG/apple_mbp_m5p_04_14_macbook_pro_m5.html" target="_blank" rel="noopener noreferrer">$2,899</a><small>In stock</small></td>
+<td data-label="Memory">48 GB<small>Unified</small></td>
+<td data-label="GB/s">307</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">68.6B</td>
+<td data-label="Q8 est.">38.4B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/macbook-pro/liquid-retina-xdr-display/specs/" target="_blank" rel="noopener noreferrer">MacBook Pro 14″ M5 Pro · 20c</a><small>20 GPU cores · 1 TB SSD</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/product/1957138-REG/apple_mbp_m5p_32_14_macbook_pro_m5.html" target="_blank" rel="noopener noreferrer">$3,699</a><small>In stock</small></td>
+<td data-label="Memory">64 GB<small>Unified</small></td>
+<td data-label="GB/s">307</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">91.4B</td>
+<td data-label="Q8 est.">51.2B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/macbook-pro/liquid-retina-xdr-display/specs/" target="_blank" rel="noopener noreferrer">MacBook Pro 16″ M5 Max · 40c</a><small>40 GPU cores · 2 TB SSD</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/product/1957091-REG/apple_mbp_m5p_149_16_macbook_pro_m5.html" target="_blank" rel="noopener noreferrer">$5,339</a><small>In stock</small></td>
+<td data-label="Memory">64 GB<small>Unified</small></td>
+<td data-label="GB/s">614</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">91.4B</td>
+<td data-label="Q8 est.">51.2B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.apple.com/macbook-pro/liquid-retina-xdr-display/specs/" target="_blank" rel="noopener noreferrer">MacBook Pro 16″ M5 Max · 40c</a><small>40 GPU cores · 2 TB SSD</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/product/1957098-REG/apple_mbp_m5p_155_16_macbook_pro_m5.html/overview" target="_blank" rel="noopener noreferrer">$6,999</a><small>In stock</small></td>
+<td data-label="Memory">128 GB<small>Unified</small></td>
+<td data-label="GB/s">614</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">182.9B</td>
+<td data-label="Q8 est.">102.4B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/geforce/graphics-cards/compare/" target="_blank" rel="noopener noreferrer">Legion Tower 5i · RTX 5070 Ti</a><small>32 GB DDR5 · 2 TB · complete PC</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/product/1875951-REG/lenovo_90ya0016us_legion_t5_desktop_computer.html" target="_blank" rel="noopener noreferrer">$2,799</a><small>In stock</small></td>
+<td data-label="Memory">16 GB<small>GDDR7</small></td>
+<td data-label="GB/s">896</td>
+<td data-label="Power W">300</td>
+<td data-label="Q4 est.">24.3B</td>
+<td data-label="Q8 est.">13.6B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/geforce/graphics-cards/compare/" target="_blank" rel="noopener noreferrer">Skytech Blaze 5 · RTX 5090</a><small>32 GB DDR5 · 2 TB · complete PC</small></td>
+<td data-label="US price"><a href="https://www.newegg.com/skytech-gaming-desktop-pcs-geforce-rtx-5090-amd-ryzen-7-9800x3d-32gb-ddr5-2tb-nvme-ssd-st-blaze5-3304-b-al-black/p/3D5-000Z-00454" target="_blank" rel="noopener noreferrer">$8,000</a><small>Orderable</small></td>
+<td data-label="Memory">32 GB<small>GDDR7</small></td>
+<td data-label="GB/s">1792</td>
+<td data-label="Power W">575</td>
+<td data-label="Q4 est.">48.6B</td>
+<td data-label="Q8 est.">27.2B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/" target="_blank" rel="noopener noreferrer">ABS Xeon · RTX PRO 5000 · 72 GB</a><small>128 GB ECC · 6 TB · complete PC</small></td>
+<td data-label="US price"><a href="https://www.newegg.com/p/N82E16889850010" target="_blank" rel="noopener noreferrer">$22,999</a><small>Documents required</small></td>
+<td data-label="Memory">72 GB<small>GDDR7 ECC</small></td>
+<td data-label="GB/s">1344</td>
+<td data-label="Power W">300</td>
+<td data-label="Q4 est.">109.3B</td>
+<td data-label="Q8 est.">61.2B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/" target="_blank" rel="noopener noreferrer">ABS Ryzen 9 · RTX PRO 6000 Max-Q</a><small>128 GB ECC · 4 TB · complete PC</small></td>
+<td data-label="US price"><a href="https://www.newegg.com/AI-Workstation/EventSaleStore/ID-2711" target="_blank" rel="noopener noreferrer">$22,999</a><small>Orderable</small></td>
+<td data-label="Memory">96 GB<small>GDDR7 ECC</small></td>
+<td data-label="GB/s">1792</td>
+<td data-label="Power W">300</td>
+<td data-label="Q4 est.">145.7B</td>
+<td data-label="Q8 est.">81.6B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/" target="_blank" rel="noopener noreferrer">ABS Ryzen 9 · RTX PRO 6000 Workstation</a><small>128 GB ECC · 4 TB · complete PC</small></td>
+<td data-label="US price"><a href="https://www.newegg.com/p/N82E16889850018" target="_blank" rel="noopener noreferrer">$23,999</a><small>Documents required</small></td>
+<td data-label="Memory">96 GB<small>GDDR7 ECC</small></td>
+<td data-label="GB/s">1792</td>
+<td data-label="Power W">600</td>
+<td data-label="Q4 est.">145.7B</td>
+<td data-label="Q8 est.">81.6B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/overview.html" target="_blank" rel="noopener noreferrer">EdgeMesa X-006US</a><small>RTX Spark N1X · Windows 11 Pro · Arm system.</small></td>
+<td data-label="US price"><a href="https://us-store.msi.com/Edge-AI-PCs" target="_blank" rel="noopener noreferrer">$4,400</a><small>Orderable</small></td>
+<td data-label="Memory">64 GB<small>Unified</small></td>
+<td data-label="GB/s">300</td>
+<td data-label="Power W">140</td>
+<td data-label="Q4 est.">91.4B</td>
+<td data-label="Q8 est.">51.2B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/overview.html" target="_blank" rel="noopener noreferrer">EdgeMesa X-005US</a><small>RTX Spark N1X · Windows 11 Pro · Arm system.</small></td>
+<td data-label="US price"><a href="https://us-store.msi.com/Edge-AI-PCs" target="_blank" rel="noopener noreferrer">$7,500</a><small>Orderable</small></td>
+<td data-label="Memory">128 GB<small>Unified</small></td>
+<td data-label="GB/s">300</td>
+<td data-label="Power W">140</td>
+<td data-label="Q4 est.">182.9B</td>
+<td data-label="Q8 est.">102.4B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/" target="_blank" rel="noopener noreferrer">EdgeXpert 014US</a><small>GB10 · OEM DGX Spark platform · Arm system.</small></td>
+<td data-label="US price"><a href="https://us-store.msi.com/Edge-AI-PCs" target="_blank" rel="noopener noreferrer">$5,799</a><small>Orderable</small></td>
+<td data-label="Memory">64 GB<small>Unified</small></td>
+<td data-label="GB/s">273</td>
+<td data-label="Power W">140</td>
+<td data-label="Q4 est.">91.4B</td>
+<td data-label="Q8 est.">51.2B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/" target="_blank" rel="noopener noreferrer">DGX Spark</a><small>GB10 · DGX OS, 4 TB SSD · Arm system.</small></td>
+<td data-label="US price"><a href="https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/?superchip=GB10" target="_blank" rel="noopener noreferrer">$6,950</a><small>Orderable</small></td>
+<td data-label="Memory">128 GB<small>Unified</small></td>
+<td data-label="GB/s">273</td>
+<td data-label="Power W">140</td>
+<td data-label="Q4 est.">182.9B</td>
+<td data-label="Q8 est.">102.4B</td>
+<td data-label="7B tok/s">56.7</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/products/workstations/dgx-station/" target="_blank" rel="noopener noreferrer">DGX Station · GB300</a><small>Plus 496 GB CPU RAM at 396 GB/s. Exxact tower.</small></td>
+<td data-label="US price"><a href="https://www.exxactcorp.com/Exxact-VWS-158270643-E158270643" target="_blank" rel="noopener noreferrer">$103,290</a><small>Starts at</small></td>
+<td data-label="Memory">252 GB<small>HBM3e</small></td>
+<td data-label="GB/s">7100</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">382.5B</td>
+<td data-label="Q8 est.">214.2B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/geforce/graphics-cards/compare/" target="_blank" rel="noopener noreferrer">RTX 5050</a><small>Card only. Launch MSRP $249.</small></td>
+<td data-label="US price"><a href="https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking" target="_blank" rel="noopener noreferrer">$419</a><small>Tracked price</small></td>
+<td data-label="Memory">8 GB<small>GDDR6</small></td>
+<td data-label="GB/s">320</td>
+<td data-label="Power W">130</td>
+<td data-label="Q4 est.">12.1B</td>
+<td data-label="Q8 est.">6.8B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/geforce/graphics-cards/compare/" target="_blank" rel="noopener noreferrer">RTX 5060</a><small>Card only. Launch MSRP $299.</small></td>
+<td data-label="US price"><a href="https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking" target="_blank" rel="noopener noreferrer">$461</a><small>Tracked price</small></td>
+<td data-label="Memory">8 GB<small>GDDR7</small></td>
+<td data-label="GB/s">448</td>
+<td data-label="Power W">145</td>
+<td data-label="Q4 est.">12.1B</td>
+<td data-label="Q8 est.">6.8B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/geforce/graphics-cards/compare/" target="_blank" rel="noopener noreferrer">RTX 5060 Ti · 8 GB</a><small>Card only. Launch MSRP $379.</small></td>
+<td data-label="US price"><a href="https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking" target="_blank" rel="noopener noreferrer">$509</a><small>Tracked price</small></td>
+<td data-label="Memory">8 GB<small>GDDR7</small></td>
+<td data-label="GB/s">448</td>
+<td data-label="Power W">180</td>
+<td data-label="Q4 est.">12.1B</td>
+<td data-label="Q8 est.">6.8B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/geforce/graphics-cards/compare/" target="_blank" rel="noopener noreferrer">RTX 5060 Ti · 16 GB</a><small>Card only. Launch MSRP $429.</small></td>
+<td data-label="US price"><a href="https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking" target="_blank" rel="noopener noreferrer">$799</a><small>Tracked price</small></td>
+<td data-label="Memory">16 GB<small>GDDR7</small></td>
+<td data-label="GB/s">448</td>
+<td data-label="Power W">180</td>
+<td data-label="Q4 est.">24.3B</td>
+<td data-label="Q8 est.">13.6B</td>
+<td data-label="7B tok/s">93.5</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/geforce/graphics-cards/compare/" target="_blank" rel="noopener noreferrer">RTX 5070</a><small>Card only. Launch MSRP $549.</small></td>
+<td data-label="US price"><a href="https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking" target="_blank" rel="noopener noreferrer">$899</a><small>Tracked price</small></td>
+<td data-label="Memory">12 GB<small>GDDR7</small></td>
+<td data-label="GB/s">672</td>
+<td data-label="Power W">250</td>
+<td data-label="Q4 est.">18.2B</td>
+<td data-label="Q8 est.">10.2B</td>
+<td data-label="7B tok/s">128.2</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/geforce/graphics-cards/compare/" target="_blank" rel="noopener noreferrer">RTX 5070 Ti</a><small>Card only. Launch MSRP $749.</small></td>
+<td data-label="US price"><a href="https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking" target="_blank" rel="noopener noreferrer">$1,399</a><small>Tight supply</small></td>
+<td data-label="Memory">16 GB<small>GDDR7</small></td>
+<td data-label="GB/s">896</td>
+<td data-label="Power W">300</td>
+<td data-label="Q4 est.">24.3B</td>
+<td data-label="Q8 est.">13.6B</td>
+<td data-label="7B tok/s">182.4</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/geforce/graphics-cards/compare/" target="_blank" rel="noopener noreferrer">RTX 5080</a><small>Card only. Launch MSRP $999.</small></td>
+<td data-label="US price"><a href="https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking" target="_blank" rel="noopener noreferrer">$2,099</a><small>Tight supply</small></td>
+<td data-label="Memory">16 GB<small>GDDR7</small></td>
+<td data-label="GB/s">960</td>
+<td data-label="Power W">360</td>
+<td data-label="Q4 est.">24.3B</td>
+<td data-label="Q8 est.">13.6B</td>
+<td data-label="7B tok/s">184.7</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/geforce/graphics-cards/compare/" target="_blank" rel="noopener noreferrer">RTX 5090</a><small>Card only. Launch MSRP $1,999.</small></td>
+<td data-label="US price"><a href="https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking" target="_blank" rel="noopener noreferrer">$6,995</a><small>Tight supply</small></td>
+<td data-label="Memory">32 GB<small>GDDR7</small></td>
+<td data-label="GB/s">1792</td>
+<td data-label="Power W">575</td>
+<td data-label="Q4 est.">48.6B</td>
+<td data-label="Q8 est.">27.2B</td>
+<td data-label="7B tok/s">300.4</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/" target="_blank" rel="noopener noreferrer">RTX PRO 2000</a><small>Blackwell card. B&H listing.</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/server-graphics-cards/ci/53619" target="_blank" rel="noopener noreferrer">$1,699</a><small>In stock</small></td>
+<td data-label="Memory">16 GB<small>GDDR7 ECC</small></td>
+<td data-label="GB/s">288</td>
+<td data-label="Power W">70</td>
+<td data-label="Q4 est.">24.3B</td>
+<td data-label="Q8 est.">13.6B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/" target="_blank" rel="noopener noreferrer">RTX PRO 4000 SFF</a><small>Blackwell card. B&H listing.</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/server-graphics-cards/ci/53619" target="_blank" rel="noopener noreferrer">$3,249</a><small>In stock</small></td>
+<td data-label="Memory">24 GB<small>GDDR7 ECC</small></td>
+<td data-label="GB/s">432</td>
+<td data-label="Power W">70</td>
+<td data-label="Q4 est.">36.4B</td>
+<td data-label="Q8 est.">20.4B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/" target="_blank" rel="noopener noreferrer">RTX PRO 4000</a><small>Blackwell card. B&H listing.</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/server-graphics-cards/ci/53619" target="_blank" rel="noopener noreferrer">$3,399</a><small>In stock</small></td>
+<td data-label="Memory">24 GB<small>GDDR7 ECC</small></td>
+<td data-label="GB/s">672</td>
+<td data-label="Power W">145</td>
+<td data-label="Q4 est.">36.4B</td>
+<td data-label="Q8 est.">20.4B</td>
+<td data-label="7B tok/s">136.4</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/" target="_blank" rel="noopener noreferrer">RTX PRO 4500</a><small>Blackwell card. B&H listing.</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/server-graphics-cards/ci/53619" target="_blank" rel="noopener noreferrer">$5,000</a><small>In stock</small></td>
+<td data-label="Memory">32 GB<small>GDDR7 ECC</small></td>
+<td data-label="GB/s">896</td>
+<td data-label="Power W">200</td>
+<td data-label="Q4 est.">48.6B</td>
+<td data-label="Q8 est.">27.2B</td>
+<td data-label="7B tok/s">168.9</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/" target="_blank" rel="noopener noreferrer">RTX PRO 5000 · 48 GB</a><small>Blackwell card. B&H listing.</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/server-graphics-cards/ci/53619" target="_blank" rel="noopener noreferrer">$9,500</a><small>In stock</small></td>
+<td data-label="Memory">48 GB<small>GDDR7 ECC</small></td>
+<td data-label="GB/s">1344</td>
+<td data-label="Power W">300</td>
+<td data-label="Q4 est.">72.9B</td>
+<td data-label="Q8 est.">40.8B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/" target="_blank" rel="noopener noreferrer">RTX PRO 5000 · 72 GB</a><small>Blackwell card. B&H listing.</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/server-graphics-cards/ci/53619" target="_blank" rel="noopener noreferrer">$11,000</a><small>In stock</small></td>
+<td data-label="Memory">72 GB<small>GDDR7 ECC</small></td>
+<td data-label="GB/s">1344</td>
+<td data-label="Power W">300</td>
+<td data-label="Q4 est.">109.3B</td>
+<td data-label="Q8 est.">61.2B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/" target="_blank" rel="noopener noreferrer">RTX PRO 5500</a><small>Blackwell card. Excluded from purchase picks.</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/rtx-5500/ci/64848" target="_blank" rel="noopener noreferrer">Pending</a><small>Coming soon</small></td>
+<td data-label="Memory">84 GB<small>GDDR7 ECC</small></td>
+<td data-label="GB/s">1398</td>
+<td data-label="Power W">600</td>
+<td data-label="Q4 est.">127.5B</td>
+<td data-label="Q8 est.">71.4B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/" target="_blank" rel="noopener noreferrer">RTX PRO 6000 Max-Q</a><small>Blackwell card. Promotional price.</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/server-graphics-cards/ci/53619" target="_blank" rel="noopener noreferrer">$16,300</a><small>In stock</small></td>
+<td data-label="Memory">96 GB<small>GDDR7 ECC</small></td>
+<td data-label="GB/s">1792</td>
+<td data-label="Power W">300</td>
+<td data-label="Q4 est.">145.7B</td>
+<td data-label="Q8 est.">81.6B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/" target="_blank" rel="noopener noreferrer">RTX PRO 6000 Workstation</a><small>Blackwell card. B&H listing.</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/server-graphics-cards/ci/53619" target="_blank" rel="noopener noreferrer">$20,000</a><small>In stock</small></td>
+<td data-label="Memory">96 GB<small>GDDR7 ECC</small></td>
+<td data-label="GB/s">1792</td>
+<td data-label="Power W">600</td>
+<td data-label="Q4 est.">145.7B</td>
+<td data-label="Q8 est.">81.6B</td>
+<td data-label="7B tok/s">281.1</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.pny.com/professional/software-solutions/blackwell-architecture" target="_blank" rel="noopener noreferrer">RTX 6000 Ada</a><small>Previous generation card. Confirm delivery.</small></td>
+<td data-label="US price"><a href="https://www.cdw.com/product/pny-nvidia-rtx-6000-ada-graphic-card-48-gb-gddr6/7275196?attrb=7275196%7Cbottom-algonomy" target="_blank" rel="noopener noreferrer">$8,669</a><small>Listed</small></td>
+<td data-label="Memory">48 GB<small>GDDR6 ECC</small></td>
+<td data-label="GB/s">960</td>
+<td data-label="Power W">300</td>
+<td data-label="Q4 est.">72.9B</td>
+<td data-label="Q8 est.">40.8B</td>
+<td data-label="7B tok/s">179.5</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/geforce/laptops/50-series/" target="_blank" rel="noopener noreferrer">RTX 5050 Laptop</a><small>Acer Nitro V 16 AI · full laptop.</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/acer-laptops-best-acer-laptops/ci/12972" target="_blank" rel="noopener noreferrer">$1,400</a><small>In stock</small></td>
+<td data-label="Memory">8 GB<small>GDDR7</small></td>
+<td data-label="GB/s">384</td>
+<td data-label="Power W">35–100</td>
+<td data-label="Q4 est.">12.1B</td>
+<td data-label="Q8 est.">6.8B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/geforce/laptops/50-series/" target="_blank" rel="noopener noreferrer">RTX 5060 Laptop</a><small>Lenovo Legion 5i kit · full laptop.</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/nvidia-geforce-rtx-50-series-laptops/ci/60436/pn/2" target="_blank" rel="noopener noreferrer">$1,760</a><small>In stock</small></td>
+<td data-label="Memory">8 GB<small>GDDR7</small></td>
+<td data-label="GB/s">384</td>
+<td data-label="Power W">45–100</td>
+<td data-label="Q4 est.">12.1B</td>
+<td data-label="Q8 est.">6.8B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/geforce/laptops/50-series/" target="_blank" rel="noopener noreferrer">RTX 5070 · 8 GB Laptop</a><small>ASUS TUF Gaming F16 · full laptop.</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/nvidia-geforce-rtx-50-series-laptops/ci/60436" target="_blank" rel="noopener noreferrer">$2,400</a><small>In stock</small></td>
+<td data-label="Memory">8 GB<small>GDDR7</small></td>
+<td data-label="GB/s">384</td>
+<td data-label="Power W">50–100</td>
+<td data-label="Q4 est.">12.1B</td>
+<td data-label="Q8 est.">6.8B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/geforce/laptops/50-series/" target="_blank" rel="noopener noreferrer">RTX 5070 · 12 GB Laptop</a><small>Lenovo Legion 5i · full laptop.</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/nvidia-geforce-rtx-50-series-laptops/ci/60436" target="_blank" rel="noopener noreferrer">$1,799</a><small>In stock</small></td>
+<td data-label="Memory">12 GB<small>GDDR7</small></td>
+<td data-label="GB/s">384</td>
+<td data-label="Power W">50–100</td>
+<td data-label="Q4 est.">18.2B</td>
+<td data-label="Q8 est.">10.2B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/geforce/laptops/50-series/" target="_blank" rel="noopener noreferrer">RTX 5070 Ti Laptop</a><small>Acer Predator Helios Neo 16 AI · full laptop.</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/acer-laptops-best-acer-laptops/ci/12972" target="_blank" rel="noopener noreferrer">$2,250</a><small>In stock</small></td>
+<td data-label="Memory">12 GB<small>GDDR7</small></td>
+<td data-label="GB/s">672</td>
+<td data-label="Power W">60–115</td>
+<td data-label="Q4 est.">18.2B</td>
+<td data-label="Q8 est.">10.2B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/geforce/laptops/50-series/" target="_blank" rel="noopener noreferrer">RTX 5080 Laptop</a><small>Gigabyte AORUS MASTER 16 · full laptop.</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/nvidia-geforce-rtx-50-series-laptops/ci/60436/pn/2" target="_blank" rel="noopener noreferrer">$3,400</a><small>In stock</small></td>
+<td data-label="Memory">16 GB<small>GDDR7</small></td>
+<td data-label="GB/s">896</td>
+<td data-label="Power W">80–150</td>
+<td data-label="Q4 est.">24.3B</td>
+<td data-label="Q8 est.">13.6B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/geforce/laptops/50-series/" target="_blank" rel="noopener noreferrer">RTX 5090 Laptop</a><small>Acer Predator Helios 18 AI · 32 GB DDR5, 1 TB SSD.</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/nvidia-geforce-rtx-50-series-laptops/ci/60436/pn/2" target="_blank" rel="noopener noreferrer">$4,500</a><small>In stock</small></td>
+<td data-label="Memory">24 GB<small>GDDR7</small></td>
+<td data-label="GB/s">896</td>
+<td data-label="Power W">95–150</td>
+<td data-label="Q4 est.">36.4B</td>
+<td data-label="Q8 est.">20.4B</td>
+<td data-label="7B tok/s">158.1</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/products/workstations/professional-laptops/compare/" target="_blank" rel="noopener noreferrer">RTX PRO 5000 Laptop</a><small>HP ZBook Fury 18 G1i · full laptop.</small></td>
+<td data-label="US price"><a href="https://www.bhphotovideo.com/c/buy/windows-11-intel-cpu/ci/61219/pn/3" target="_blank" rel="noopener noreferrer">$9,651</a><small>Special order</small></td>
+<td data-label="Memory">24 GB<small>GDDR7 ECC</small></td>
+<td data-label="GB/s">896</td>
+<td data-label="Power W">95–175</td>
+<td data-label="Q4 est.">36.4B</td>
+<td data-label="Q8 est.">20.4B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/" target="_blank" rel="noopener noreferrer">Jetson Orin Nano Super</a><small>Arm developer kit for embedded deployment.</small></td>
+<td data-label="US price"><a href="https://marketplace.nvidia.com/en-us/enterprise/robotics-edge/?limit=30" target="_blank" rel="noopener noreferrer">$399</a><small>Orderable</small></td>
+<td data-label="Memory">8 GB<small>Unified</small></td>
+<td data-label="GB/s">102</td>
+<td data-label="Power W">7–25</td>
+<td data-label="Q4 est.">11.4B</td>
+<td data-label="Q8 est.">6.4B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/" target="_blank" rel="noopener noreferrer">Jetson AGX Orin</a><small>Arm developer kit for embedded deployment.</small></td>
+<td data-label="US price"><a href="https://marketplace.nvidia.com/en-us/enterprise/robotics-edge/?limit=30" target="_blank" rel="noopener noreferrer">$3,499</a><small>Orderable</small></td>
+<td data-label="Memory">64 GB<small>Unified</small></td>
+<td data-label="GB/s">204.8</td>
+<td data-label="Power W">15–60</td>
+<td data-label="Q4 est.">91.4B</td>
+<td data-label="Q8 est.">51.2B</td>
+<td data-label="7B tok/s">35.9</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/" target="_blank" rel="noopener noreferrer">Jetson AGX Thor</a><small>Arm developer kit for embedded deployment.</small></td>
+<td data-label="US price"><a href="https://marketplace.nvidia.com/en-us/enterprise/robotics-edge/?limit=30" target="_blank" rel="noopener noreferrer">$5,499</a><small>Orderable</small></td>
+<td data-label="Memory">128 GB<small>Unified</small></td>
+<td data-label="GB/s">273</td>
+<td data-label="Power W">40–130</td>
+<td data-label="Q4 est.">182.9B</td>
+<td data-label="Q8 est.">102.4B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/data-center/l4/" target="_blank" rel="noopener noreferrer">L4</a><small>One PCIe card. Verify airflow, server support and ship date.</small></td>
+<td data-label="US price"><a href="https://www.cdw.com/product/pny-nvidia-l4-graphic-card-24-gb-low-profile/7549280?attrb=top-carousel" target="_blank" rel="noopener noreferrer">$3,584</a><small>Listed</small></td>
+<td data-label="Memory">24 GB<small>GDDR6</small></td>
+<td data-label="GB/s">300</td>
+<td data-label="Power W">72</td>
+<td data-label="Q4 est.">36.4B</td>
+<td data-label="Q8 est.">20.4B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/data-center/l40s/" target="_blank" rel="noopener noreferrer">L40S</a><small>One PCIe card. Verify airflow, server support and ship date.</small></td>
+<td data-label="US price"><a href="https://www.cdw.com/product/pny-nvidia-quadro-l40s-graphic-card-48-gb-gddr6/7582191" target="_blank" rel="noopener noreferrer">$10,498</a><small>Listed</small></td>
+<td data-label="Memory">48 GB<small>GDDR6 ECC</small></td>
+<td data-label="GB/s">864</td>
+<td data-label="Power W">350</td>
+<td data-label="Q4 est.">72.9B</td>
+<td data-label="Q8 est.">40.8B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/data-center/rtx-pro-4500-blackwell-server-edition/" target="_blank" rel="noopener noreferrer">RTX PRO 4500 Server</a><small>One PCIe card. Verify airflow, server support and ship date.</small></td>
+<td data-label="US price"><a href="https://www.connection.com/product/nvidia-nvidia-rtx-pro-4500-blackwell-server-edition-pcie-5.0-x16-graphics-card-32gb-gddr7/900-2g147-0000-000-01/42264749" target="_blank" rel="noopener noreferrer">$5,488</a><small>Sold out</small></td>
+<td data-label="Memory">32 GB<small>GDDR7</small></td>
+<td data-label="GB/s">800</td>
+<td data-label="Power W">165</td>
+<td data-label="Q4 est.">48.6B</td>
+<td data-label="Q8 est.">27.2B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/" target="_blank" rel="noopener noreferrer">RTX PRO 6000 Server</a><small>One PCIe card. Verify airflow, server support and ship date.</small></td>
+<td data-label="US price"><a href="https://www.cdw.com/product/nvidia-rtx-pro-6000-blackwell-server-edition-graphics-card-rtx-pro-60/8426124" target="_blank" rel="noopener noreferrer">$17,159</a><small>Listed</small></td>
+<td data-label="Memory">96 GB<small>GDDR7 ECC</small></td>
+<td data-label="GB/s">1597</td>
+<td data-label="Power W">600</td>
+<td data-label="Q4 est.">145.7B</td>
+<td data-label="Q8 est.">81.6B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/data-center/h100/" target="_blank" rel="noopener noreferrer">H100 NVL</a><small>One PCIe card. Verify airflow, server support and ship date.</small></td>
+<td data-label="US price"><a href="https://oxon.co/nvidia-h100-nvl-94gb" target="_blank" rel="noopener noreferrer">$32,383</a><small>In stock</small></td>
+<td data-label="Memory">94 GB<small>HBM3</small></td>
+<td data-label="GB/s">3900</td>
+<td data-label="Power W">350–400</td>
+<td data-label="Q4 est.">142.7B</td>
+<td data-label="Q8 est.">79.9B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/data-center/h200/" target="_blank" rel="noopener noreferrer">H200 NVL</a><small>One PCIe card. Verify airflow, server support and ship date.</small></td>
+<td data-label="US price"><a href="https://www.cdw.com/product/pny-nvidia-h200-graphic-card-141-gb-hbm3e-full-height/8418524" target="_blank" rel="noopener noreferrer">$33,732</a><small>Listed</small></td>
+<td data-label="Memory">141 GB<small>HBM3e</small></td>
+<td data-label="GB/s">4800</td>
+<td data-label="Power W">600</td>
+<td data-label="Q4 est.">214.0B</td>
+<td data-label="Q8 est.">119.8B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/components" target="_blank" rel="noopener noreferrer">HGX B200</a><small>8 GPUs · 1.44 TB HBM. Supermicro.</small></td>
+<td data-label="US price"><a href="https://store.supermicro.com/us_en/systems/gpu.html?stock=in_stock&amp;system_applications=1766" target="_blank" rel="noopener noreferrer">$455,927</a><small>Starts at</small></td>
+<td data-label="Memory">180 GB<small>HBM3e</small></td>
+<td data-label="GB/s">8000</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">273.2B</td>
+<td data-label="Q8 est.">153.0B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://resources.nvidia.com/en-us-blackwell-architecture/blackwell-ultra-datasheet?lx=AJq6FY" target="_blank" rel="noopener noreferrer">HGX B300</a><small>8 GPUs · ~2.16 TB HBM. Supermicro.</small></td>
+<td data-label="US price"><a href="https://store.supermicro.com/us_en/systems/gpu.html?stock=in_stock&amp;system_applications=1766" target="_blank" rel="noopener noreferrer">$567,160</a><small>Long lead</small></td>
+<td data-label="Memory">270 GB<small>HBM3e</small></td>
+<td data-label="GB/s">7700</td>
+<td data-label="Power W">1100</td>
+<td data-label="Q4 est.">409.8B</td>
+<td data-label="Q8 est.">229.5B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/data-center/hgx/" target="_blank" rel="noopener noreferrer">HGX Rubin NVL8</a><small>8 GPUs · NVIDIA quotes 2 TB and 130 TB/s per system. GPU figure is peak.</small></td>
+<td data-label="US price"><a href="https://www.supermicro.com/en/products/gpu/models" target="_blank" rel="noopener noreferrer">Quote</a><small>OEM inquiry</small></td>
+<td data-label="Memory">288 GB<small>HBM4</small></td>
+<td data-label="GB/s">22000</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">437.1B</td>
+<td data-label="Q8 est.">244.8B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/data-center/gb200-nvl72/" target="_blank" rel="noopener noreferrer">GB200 NVL72</a><small>72 GPUs · 13.4 TB HBM + 17 TB CPU.</small></td>
+<td data-label="US price"><a href="https://www.nvidia.com/en-us/data-center/gb200-nvl72/" target="_blank" rel="noopener noreferrer">Quote</a><small>Quote</small></td>
+<td data-label="Memory">186 GB<small>HBM3e</small></td>
+<td data-label="GB/s">8000</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">282.3B</td>
+<td data-label="Q8 est.">158.1B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://resources.nvidia.com/en-us-blackwell-architecture/blackwell-ultra-datasheet?lx=AJq6FY" target="_blank" rel="noopener noreferrer">GB300 NVL72</a><small>72 GPUs · ~20 TB HBM + 17 TB CPU.</small></td>
+<td data-label="US price"><a href="https://www.nvidia.com/en-us/data-center/gb300-nvl72/" target="_blank" rel="noopener noreferrer">Quote</a><small>Quote</small></td>
+<td data-label="Memory">279 GB<small>HBM3e</small></td>
+<td data-label="GB/s">8000</td>
+<td data-label="Power W">1400</td>
+<td data-label="Q4 est.">423.5B</td>
+<td data-label="Q8 est.">237.2B</td>
+<td data-label="7B tok/s">—</td></tr>
+<tr>
+<td data-label="GPU or system"><a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/" target="_blank" rel="noopener noreferrer">Vera Rubin NVL72</a><small>72 GPUs · 20.7 TB HBM + up to 54 TB CPU.</small></td>
+<td data-label="US price"><a href="https://ir.supermicro.com/news/news-details/2026/Supermicro-Now-Shipping-NVIDIA-Vera-Rubin-NVL72-Racks/default.aspx" target="_blank" rel="noopener noreferrer">Quote</a><small>Shipping · quote</small></td>
+<td data-label="Memory">288 GB<small>HBM4</small></td>
+<td data-label="GB/s">19200</td>
+<td data-label="Power W">—</td>
+<td data-label="Q4 est.">437.1B</td>
+<td data-label="Q8 est.">244.8B</td>
+<td data-label="7B tok/s">—</td></tr></tbody></table></div></noscript>
+<section id="fit" class="panel"><div class="inputs">
+<label>Model<select id="model"><option value="8">Qwen3 8B</option><option value="14">Qwen3 14B</option><option value="32">Qwen3 32B</option><option value="70" selected>Llama 3.3 70B</option><option value="120">GPT-OSS 120B</option></select></label>
+<label>Weight format<select id="quant"><option>Q4_K_M</option><option>Q6_K</option><option>Q8_0</option></select></label>
+<label>Context / user<select id="ctx"><option value="2048" >2,048</option><option value="4096" >4,096</option><option value="8192" selected>8,192</option><option value="16384" >16,384</option><option value="32768" >32,768</option><option value="65536" >65,536</option><option value="131072" >131,072</option></select></label>
+<label>Parallel users<select id="users"><option>1</option><option>2</option><option>4</option><option>8</option><option>16</option></select></label>
+<label>KV precision<select id="cache"><option value="2">FP16</option><option value="1.0625">Q8_0</option></select></label>
+<label>Buffers · GiB<input id="buf" type="number" value="2" step="0.5" min="0" max="256"></label></div>
+<div class="math" id="math" aria-live="polite"></div><p id="warnings" class="sub"></p></section>
+<section id="size" class="panel" hidden><h2>Approximate ceilings for resident weights</h2><p class="sub">“c” denotes Apple GPU cores. Each column estimates billions of total parameters after reserving 15% of dedicated memory or 20% of shared memory. The rough cost per billion parameters is 0.56 GiB for Q4, 1 GiB for Q8 and 1.86 GiB for BF16. A given file, context or runtime can move the limit either way. Use Model fit for specific workloads.</p></section>
+<section id="gear" class="panel" hidden><h2>US purchase examples</h2><p class="sub">Select a product name for specifications and its price for the seller or price tracker. Individual card prices exclude the host. Laptop and desktop system prices include the computer. Server and rack prices cover the stated system, with specifications per GPU.</p></section>
+<section id="listing"><div class="flex"><label>Brand<select id="brand"><option value="">Both vendors</option><option>Apple</option><option>NVIDIA</option></select></label><label>Purchase type<select id="basis"><option value="">All types</option><option value="system">Whole computers</option><option value="card">Cards only</option><option value="kit">Developer kits</option><option value="enterprise">Servers &amp; racks</option></select></label></div><div class="filter">
+<label>Search<input id="search" type="search" placeholder="GPU or system name"></label>
+<label>Family<select id="group"><option value="">All families</option></select></label>
+<label>Order by<select id="order"><option value="group">Product family</option><option value="cost">Lowest price</option><option value="mem">Most memory</option><option value="bw">Most bandwidth</option></select></label>
+<label class="check" id="onlywrap"><input type="checkbox" id="only">Fits or tight</label>
+<button id="reset">Reset filters</button></div><div class="count" id="count" aria-live="polite"></div><div class="frame" tabindex="0" aria-label="Comparison results"><table><thead id="cols"></thead><tbody id="rows"></tbody></table></div><p id="legend" class="foot"></p></section>
+<section id="speed" hidden><div class="panel"><div class="line"><h2 id="benchTitle">GPT-OSS-120B</h2><select id="metric" aria-label="Workload and metric"><option value="oss">120B · generation</option><option value="ossp">120B · prompt processing</option><option value="team">27B · 8 users combined</option><option value="one">27B · 1 user</option><option value="tg">7B · generation</option><option value="pp">7B · prompt processing</option></select></div><p class="sub"><span class="key" style="background:#485f98"></span>Apple &nbsp; <span class="key" style="background:#137163"></span>NVIDIA &nbsp; • &nbsp; tokens/s, higher is faster</p><div id="chart"></div><p class="foot" id="benchfoot"></p></div><div class="pair" id="cases"></div></section>
+<details open><summary>How to read the results</summary>
+<p><b>Model fit</b> uses the weight file, a per-user attention cache and the buffer allowance above. The estimate treats marketed GB as approximate GiB of device capacity. It converts decimal GGUF file sizes to GiB. The table deducts an additional 15% from unified memory for the operating system and other CPU use. Within 10% of that budget, fit is marked tight. Actual allocations, display use, ECC, memory fragmentation and prefill workspace vary.</p>
+<p><b>Placement</b> refers to one GPU, or one shared memory pool on integrated systems. “Over budget” means the workload exceeds this estimate. With CPU offload or multiple GPUs, a larger model may still run. The Raider has 24 GiB of VRAM plus 64 GiB of host RAM. The GB300 desktop has 252 GB of fast HBM and 496 GB of slower coherent CPU memory. Neither offers the combined capacity at full GPU bandwidth.</p>
+<p><b>Speed</b> depends on memory traffic, compute, batching and software. Bandwidth is especially relevant when generating one token at a time on a dense model. Mixture-of-experts models store all experts but use a subset per token. GPT-OSS-120B activates roughly 5.1B parameters per token.</p>
+<p><b>Price and power</b> are rounded US examples before sales tax and shipping. GeForce desktop prices use the December 14 Tom’s Hardware survey. Mac, tower and featured NVIDIA listings were checked December 20. Other NVIDIA listings carry forward the December 18 survey. “c” after an Apple chip denotes GPU cores. The “Reference” row assumes the project’s existing Raider, with no new purchase. Stock changes. “Listed” has no confirmed ship date. Asterisks mark Apple’s whole-computer maximum for a representative configuration. Its SSD may differ. Unstarred values are NVIDIA card, GPU or module ratings. These are different power measurements. GeForce laptop ranges exclude OEM Dynamic Boost except in the Raider row. A dash means no value is given.</p></details>
+<details><summary>Assumptions, source links and buying checks</summary><div id="evidence"></div></details>
+<footer>Research snapshot • December 20, 2026 &nbsp; / &nbsp; Local inference only • No live price feed • Estimates exclude training and fine-tuning</footer>
+</main>
+<script>const data=[
+  {
+    "group": "Baseline",
+    "name": "Raider · RTX 5090 Laptop",
+    "m": 24,
+    "bw": 896,
+    "w": 175,
+    "price": 0,
+    "type": "GDDR7",
+    "spec": "lap",
+    "store": "raider",
+    "availability": "Reference",
+    "note": "64 GiB system RAM. GPU limit includes Dynamic Boost.",
+    "pp": 7642,
+    "tg": 158.14,
+    "vendor": "NVIDIA",
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac desktop",
+    "name": "Mac mini M6 · 12c",
+    "m": 16,
+    "bw": 153,
+    "price": 899,
+    "w": "70*",
+    "type": "Unified",
+    "spec": "mini",
+    "store": "miniNews",
+    "availability": "Base price",
+    "note": "12 GPU cores · 256 GB SSD",
+    "uni": true,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac desktop",
+    "name": "Mac mini M6 · 12c",
+    "m": 32,
+    "bw": 170,
+    "price": 1399,
+    "w": "—",
+    "type": "Unified",
+    "spec": "mini",
+    "store": "ma",
+    "availability": "In stock",
+    "note": "12 GPU cores · 512 GB SSD",
+    "uni": true,
+    "pp": 989,
+    "tg": 35.74,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac desktop",
+    "name": "iMac M6 · 10c",
+    "m": 16,
+    "bw": 170,
+    "price": 1399,
+    "w": "—",
+    "type": "Unified",
+    "spec": "imac",
+    "store": "ma",
+    "availability": "In stock",
+    "note": "10 GPU cores · 256 GB SSD · Up to 170 GB/s",
+    "uni": true,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac desktop",
+    "name": "Mac mini M5 Pro · 16c",
+    "m": 24,
+    "bw": 307,
+    "price": 1699,
+    "w": "—",
+    "type": "Unified",
+    "spec": "mini",
+    "store": "miniNews",
+    "availability": "Base price",
+    "note": "16 GPU cores · 512 GB SSD",
+    "uni": true,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac desktop",
+    "name": "Mac mini M5 Pro · 16c",
+    "m": 64,
+    "bw": 307,
+    "price": 2699,
+    "w": "—",
+    "type": "Unified",
+    "spec": "mini",
+    "store": "mb",
+    "availability": "In stock",
+    "note": "16 GPU cores · 512 GB SSD",
+    "uni": true,
+    "pp": 1340,
+    "tg": 67.59,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac desktop",
+    "name": "Mac mini M5 Pro · 20c",
+    "m": 64,
+    "bw": 307,
+    "price": 2899,
+    "w": "145*",
+    "type": "Unified",
+    "spec": "mini",
+    "store": "ma",
+    "availability": "In stock",
+    "note": "20 GPU cores · 512 GB SSD",
+    "uni": true,
+    "pp": 1621,
+    "tg": 66.33,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac desktop",
+    "name": "Mac Studio M4 Max · 32c",
+    "m": 36,
+    "bw": 410,
+    "price": 1999,
+    "w": "145*",
+    "type": "Unified",
+    "spec": "old",
+    "store": "st0",
+    "availability": "In stock",
+    "note": "32 GPU cores · 512 GB SSD",
+    "uni": true,
+    "pp": 714,
+    "tg": 69.95,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac desktop",
+    "name": "Mac Studio M4 Max · 40c",
+    "m": 64,
+    "bw": 546,
+    "price": 3299,
+    "w": "—",
+    "type": "Unified",
+    "spec": "old",
+    "store": "st1",
+    "availability": "In stock",
+    "note": "40 GPU cores · 1 TB SSD",
+    "uni": true,
+    "pp": 886,
+    "tg": 83.06,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac desktop",
+    "name": "Mac Studio M5 Max · 32c",
+    "m": 36,
+    "bw": 460,
+    "price": 2299,
+    "w": "200*",
+    "type": "Unified",
+    "spec": "studio",
+    "store": "ma",
+    "availability": "In stock",
+    "note": "32 GPU cores · 512 GB SSD",
+    "uni": true,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac desktop",
+    "name": "Mac Studio M5 Max · 40c",
+    "m": 48,
+    "bw": 614,
+    "price": 3399,
+    "w": "—",
+    "type": "Unified",
+    "spec": "studio",
+    "store": "ma",
+    "availability": "In stock",
+    "note": "40 GPU cores · 1 TB SSD",
+    "uni": true,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac desktop",
+    "name": "Mac Studio M5 Max · 40c",
+    "m": 64,
+    "bw": 614,
+    "price": 3499,
+    "w": "—",
+    "type": "Unified",
+    "spec": "studio",
+    "store": "ma",
+    "availability": "In stock",
+    "note": "40 GPU cores · 512 GB SSD",
+    "uni": true,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac desktop",
+    "name": "Mac Studio M5 Max · 40c",
+    "m": 128,
+    "bw": 614,
+    "price": 5099,
+    "w": "—",
+    "type": "Unified",
+    "spec": "studio",
+    "store": "st0",
+    "availability": "Backorder",
+    "note": "40 GPU cores · 512 GB SSD · Apple configurable",
+    "uni": true,
+    "pp": 3220,
+    "tg": 119.92,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac desktop",
+    "name": "Mac Studio M5 Max · 40c",
+    "m": 128,
+    "bw": 614,
+    "price": 6899,
+    "w": "—",
+    "type": "Unified",
+    "spec": "studio",
+    "store": "mb",
+    "availability": "Backorder",
+    "note": "40 GPU cores · 4 TB SSD · Apple configurable",
+    "uni": true,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac desktop",
+    "name": "Mac Studio M3 Ultra · 60c",
+    "m": 96,
+    "bw": 819,
+    "price": 4599,
+    "w": "—",
+    "type": "Unified",
+    "spec": "old",
+    "store": "st1",
+    "availability": "In stock",
+    "note": "60 GPU cores · 1 TB SSD",
+    "uni": true,
+    "pp": 1073,
+    "tg": 88.4,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac desktop",
+    "name": "Mac Studio M3 Ultra · 60c",
+    "m": 256,
+    "bw": 819,
+    "price": 8499,
+    "w": "—",
+    "type": "Unified",
+    "spec": "old",
+    "store": "st1",
+    "availability": "In stock",
+    "note": "60 GPU cores · 1 TB SSD",
+    "uni": true,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac desktop",
+    "name": "Mac Studio M3 Ultra · 80c",
+    "m": 512,
+    "bw": 819,
+    "price": 15719,
+    "w": "270*",
+    "type": "Unified",
+    "spec": "old",
+    "store": "refurb",
+    "availability": "Refurb · limited",
+    "note": "80 GPU cores · 4 TB SSD · Apple refurbished",
+    "uni": true,
+    "pp": 1471,
+    "tg": 92.14,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac desktop",
+    "name": "Mac Studio M5 Ultra · 64c",
+    "m": 96,
+    "bw": 1200,
+    "price": 5499,
+    "w": "—",
+    "type": "Unified",
+    "spec": "studio",
+    "store": "st0",
+    "availability": "Preorder",
+    "note": "64 GPU cores · 1 TB SSD · Apple configurable",
+    "uni": true,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac desktop",
+    "name": "Mac Studio M5 Ultra · 80c",
+    "m": 96,
+    "bw": 1200,
+    "price": 6799,
+    "w": "—",
+    "type": "Unified",
+    "spec": "studio",
+    "store": "st0",
+    "availability": "Coming soon",
+    "note": "80 GPU cores · 1 TB SSD · Apple configurable",
+    "uni": true,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac desktop",
+    "name": "Mac Studio M5 Ultra · 64c",
+    "m": 256,
+    "bw": 1200,
+    "price": 9499,
+    "w": "—",
+    "type": "Unified",
+    "spec": "studio",
+    "store": "st0",
+    "availability": "Backorder",
+    "note": "64 GPU cores · 1 TB SSD · Apple configurable",
+    "uni": true,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac desktop",
+    "name": "Mac Studio M5 Ultra · 80c",
+    "m": 256,
+    "bw": 1200,
+    "price": 10799,
+    "w": "—",
+    "type": "Unified",
+    "spec": "studio",
+    "store": "st1",
+    "availability": "Coming soon",
+    "note": "80 GPU cores · 1 TB SSD · Apple configurable",
+    "uni": true,
+    "pp": 4945,
+    "tg": 179.1,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac desktop",
+    "name": "Mac Studio M5 Ultra · 80c",
+    "m": 512,
+    "bw": 1200,
+    "price": 22299,
+    "w": "385*",
+    "type": "Unified",
+    "spec": "studio",
+    "store": "st1",
+    "availability": "Coming soon",
+    "note": "80 GPU cores · 1 TB SSD · Apple configurable",
+    "uni": true,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac laptop",
+    "name": "MacBook Neo A18 Pro · 5c",
+    "m": 8,
+    "bw": 60,
+    "price": 699,
+    "w": "—",
+    "type": "Unified",
+    "spec": "neo",
+    "store": "neob",
+    "availability": "In stock",
+    "note": "5 GPU cores · 256 GB SSD",
+    "uni": true,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac laptop",
+    "name": "MacBook Air 13″ M5 · 10c",
+    "m": 32,
+    "bw": 153,
+    "price": 1549,
+    "w": "—",
+    "type": "Unified",
+    "spec": "air",
+    "store": "lpMac0",
+    "availability": "In stock",
+    "note": "10 GPU cores · 512 GB SSD",
+    "uni": true,
+    "pp": 723,
+    "tg": 31.88,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac laptop",
+    "name": "MacBook Pro 14″ M6 · 12c",
+    "m": 32,
+    "bw": 170,
+    "price": 2199,
+    "w": "—",
+    "type": "Unified",
+    "spec": "mbp",
+    "store": "lpMac1",
+    "availability": "In stock",
+    "note": "12 GPU cores · 1 TB SSD",
+    "uni": true,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac laptop",
+    "name": "MacBook Pro 14″ M5 Pro · 16c",
+    "m": 48,
+    "bw": 307,
+    "price": 2899,
+    "w": "—",
+    "type": "Unified",
+    "spec": "mbp",
+    "store": "lpMac2",
+    "availability": "In stock",
+    "note": "16 GPU cores · 1 TB SSD",
+    "uni": true,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac laptop",
+    "name": "MacBook Pro 14″ M5 Pro · 20c",
+    "m": 64,
+    "bw": 307,
+    "price": 3699,
+    "w": "—",
+    "type": "Unified",
+    "spec": "mbp",
+    "store": "lpMac3",
+    "availability": "In stock",
+    "note": "20 GPU cores · 1 TB SSD",
+    "uni": true,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac laptop",
+    "name": "MacBook Pro 16″ M5 Max · 40c",
+    "m": 64,
+    "bw": 614,
+    "price": 5339,
+    "w": "—",
+    "type": "Unified",
+    "spec": "mbp",
+    "store": "lpMac4",
+    "availability": "In stock",
+    "note": "40 GPU cores · 2 TB SSD",
+    "uni": true,
+    "basis": "system"
+  },
+  {
+    "vendor": "Apple",
+    "group": "Mac laptop",
+    "name": "MacBook Pro 16″ M5 Max · 40c",
+    "m": 128,
+    "bw": 614,
+    "price": 6999,
+    "w": "—",
+    "type": "Unified",
+    "spec": "mbp",
+    "store": "lpMac5",
+    "availability": "In stock",
+    "note": "40 GPU cores · 2 TB SSD",
+    "uni": true,
+    "basis": "system"
+  },
+  {
+    "group": "NVIDIA tower",
+    "name": "Legion Tower 5i · RTX 5070 Ti",
+    "m": 16,
+    "bw": 896,
+    "w": 300,
+    "price": 2799,
+    "type": "GDDR7",
+    "spec": "gf",
+    "store": "pc0",
+    "availability": "In stock",
+    "note": "32 GB DDR5 · 2 TB · complete PC",
+    "vendor": "NVIDIA",
+    "basis": "system"
+  },
+  {
+    "group": "NVIDIA tower",
+    "name": "Skytech Blaze 5 · RTX 5090",
+    "m": 32,
+    "bw": 1792,
+    "w": 575,
+    "price": 8000,
+    "type": "GDDR7",
+    "spec": "gf",
+    "store": "pc1",
+    "availability": "Orderable",
+    "note": "32 GB DDR5 · 2 TB · complete PC",
+    "vendor": "NVIDIA",
+    "basis": "system"
+  },
+  {
+    "group": "NVIDIA tower",
+    "name": "ABS Xeon · RTX PRO 5000 · 72 GB",
+    "m": 72,
+    "bw": 1344,
+    "w": 300,
+    "price": 22999,
+    "type": "GDDR7 ECC",
+    "spec": "bw",
+    "store": "pc2",
+    "availability": "Documents required",
+    "note": "128 GB ECC · 6 TB · complete PC",
+    "vendor": "NVIDIA",
+    "basis": "system"
+  },
+  {
+    "group": "NVIDIA tower",
+    "name": "ABS Ryzen 9 · RTX PRO 6000 Max-Q",
+    "m": 96,
+    "bw": 1792,
+    "w": 300,
+    "price": 22999,
+    "type": "GDDR7 ECC",
+    "spec": "bw",
+    "store": "maxQ",
+    "availability": "Orderable",
+    "note": "128 GB ECC · 4 TB · complete PC",
+    "vendor": "NVIDIA",
+    "basis": "system"
+  },
+  {
+    "group": "NVIDIA tower",
+    "name": "ABS Ryzen 9 · RTX PRO 6000 Workstation",
+    "m": 96,
+    "bw": 1792,
+    "w": 600,
+    "price": 23999,
+    "type": "GDDR7 ECC",
+    "spec": "bw",
+    "store": "prof0",
+    "availability": "Documents required",
+    "note": "128 GB ECC · 4 TB · complete PC",
+    "vendor": "NVIDIA",
+    "basis": "system"
+  },
+  {
+    "group": "AI desktop",
+    "name": "EdgeMesa X-006US",
+    "m": 64,
+    "bw": 300,
+    "w": 140,
+    "price": 4400,
+    "type": "Unified",
+    "spec": "n1",
+    "store": "msi",
+    "availability": "Orderable",
+    "note": "RTX Spark N1X · Windows 11 Pro · Arm system.",
+    "uni": true,
+    "vendor": "NVIDIA",
+    "basis": "system"
+  },
+  {
+    "group": "AI desktop",
+    "name": "EdgeMesa X-005US",
+    "m": 128,
+    "bw": 300,
+    "w": 140,
+    "price": 7500,
+    "type": "Unified",
+    "spec": "n1",
+    "store": "msi",
+    "availability": "Orderable",
+    "note": "RTX Spark N1X · Windows 11 Pro · Arm system.",
+    "uni": true,
+    "vendor": "NVIDIA",
+    "basis": "system"
+  },
+  {
+    "group": "AI desktop",
+    "name": "EdgeXpert 014US",
+    "m": 64,
+    "bw": 273,
+    "w": 140,
+    "price": 5799,
+    "type": "Unified",
+    "spec": "dgx",
+    "store": "msi",
+    "availability": "Orderable",
+    "note": "GB10 · OEM DGX Spark platform · Arm system.",
+    "uni": true,
+    "vendor": "NVIDIA",
+    "basis": "system"
+  },
+  {
+    "group": "AI desktop",
+    "name": "DGX Spark",
+    "m": 128,
+    "bw": 273,
+    "w": 140,
+    "price": 6950,
+    "type": "Unified",
+    "spec": "dgx",
+    "store": "ndgx",
+    "availability": "Orderable",
+    "note": "GB10 · DGX OS, 4 TB SSD · Arm system.",
+    "uni": true,
+    "pp": 3661,
+    "tg": 56.74,
+    "vendor": "NVIDIA",
+    "basis": "system"
+  },
+  {
+    "group": "AI desktop",
+    "name": "DGX Station · GB300",
+    "m": 252,
+    "bw": 7100,
+    "w": "—",
+    "price": 103290,
+    "type": "HBM3e",
+    "spec": "station",
+    "store": "exx",
+    "availability": "Starts at",
+    "note": "Plus 496 GB CPU RAM at 396 GB/s. Exxact tower.",
+    "cpu": 496,
+    "vendor": "NVIDIA",
+    "basis": "system"
+  },
+  {
+    "group": "GeForce card",
+    "name": "RTX 5050",
+    "m": 8,
+    "bw": 320,
+    "w": 130,
+    "price": 419,
+    "type": "GDDR6",
+    "spec": "gf",
+    "store": "tom",
+    "availability": "Tracked price",
+    "note": "Card only. Launch MSRP $249.",
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "GeForce card",
+    "name": "RTX 5060",
+    "m": 8,
+    "bw": 448,
+    "w": 145,
+    "price": 461,
+    "type": "GDDR7",
+    "spec": "gf",
+    "store": "tom",
+    "availability": "Tracked price",
+    "note": "Card only. Launch MSRP $299.",
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "GeForce card",
+    "name": "RTX 5060 Ti · 8 GB",
+    "m": 8,
+    "bw": 448,
+    "w": 180,
+    "price": 509,
+    "type": "GDDR7",
+    "spec": "gf",
+    "store": "tom",
+    "availability": "Tracked price",
+    "note": "Card only. Launch MSRP $379.",
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "GeForce card",
+    "name": "RTX 5060 Ti · 16 GB",
+    "m": 16,
+    "bw": 448,
+    "w": 180,
+    "price": 799,
+    "type": "GDDR7",
+    "spec": "gf",
+    "store": "tom",
+    "availability": "Tracked price",
+    "note": "Card only. Launch MSRP $429.",
+    "pp": 4196,
+    "tg": 93.46,
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "GeForce card",
+    "name": "RTX 5070",
+    "m": 12,
+    "bw": 672,
+    "w": 250,
+    "price": 899,
+    "type": "GDDR7",
+    "spec": "gf",
+    "store": "tom",
+    "availability": "Tracked price",
+    "note": "Card only. Launch MSRP $549.",
+    "pp": 5783,
+    "tg": 128.21,
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "GeForce card",
+    "name": "RTX 5070 Ti",
+    "m": 16,
+    "bw": 896,
+    "w": 300,
+    "price": 1399,
+    "type": "GDDR7",
+    "spec": "gf",
+    "store": "tom",
+    "availability": "Tight supply",
+    "note": "Card only. Launch MSRP $749.",
+    "pp": 8420,
+    "tg": 182.43,
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "GeForce card",
+    "name": "RTX 5080",
+    "m": 16,
+    "bw": 960,
+    "w": 360,
+    "price": 2099,
+    "type": "GDDR7",
+    "spec": "gf",
+    "store": "tom",
+    "availability": "Tight supply",
+    "note": "Card only. Launch MSRP $999.",
+    "pp": 9488,
+    "tg": 184.68,
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "GeForce card",
+    "name": "RTX 5090",
+    "m": 32,
+    "bw": 1792,
+    "w": 575,
+    "price": 6995,
+    "type": "GDDR7",
+    "spec": "gf",
+    "store": "tom",
+    "availability": "Tight supply",
+    "note": "Card only. Launch MSRP $1,999.",
+    "pp": 14970,
+    "tg": 300.4,
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "Workstation card",
+    "name": "RTX PRO 2000",
+    "m": 16,
+    "bw": 288,
+    "w": 70,
+    "price": 1699,
+    "type": "GDDR7 ECC",
+    "spec": "bw",
+    "store": "bh",
+    "availability": "In stock",
+    "note": "Blackwell card. B&H listing.",
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "Workstation card",
+    "name": "RTX PRO 4000 SFF",
+    "m": 24,
+    "bw": 432,
+    "w": 70,
+    "price": 3249,
+    "type": "GDDR7 ECC",
+    "spec": "bw",
+    "store": "bh",
+    "availability": "In stock",
+    "note": "Blackwell card. B&H listing.",
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "Workstation card",
+    "name": "RTX PRO 4000",
+    "m": 24,
+    "bw": 672,
+    "w": 145,
+    "price": 3399,
+    "type": "GDDR7 ECC",
+    "spec": "bw",
+    "store": "bh",
+    "availability": "In stock",
+    "note": "Blackwell card. B&H listing.",
+    "pp": 5674,
+    "tg": 136.38,
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "Workstation card",
+    "name": "RTX PRO 4500",
+    "m": 32,
+    "bw": 896,
+    "w": 200,
+    "price": 5000,
+    "type": "GDDR7 ECC",
+    "spec": "bw",
+    "store": "bh",
+    "availability": "In stock",
+    "note": "Blackwell card. B&H listing.",
+    "pp": 7252,
+    "tg": 168.9,
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "Workstation card",
+    "name": "RTX PRO 5000 · 48 GB",
+    "m": 48,
+    "bw": 1344,
+    "w": 300,
+    "price": 9500,
+    "type": "GDDR7 ECC",
+    "spec": "bw",
+    "store": "bh",
+    "availability": "In stock",
+    "note": "Blackwell card. B&H listing.",
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "Workstation card",
+    "name": "RTX PRO 5000 · 72 GB",
+    "m": 72,
+    "bw": 1344,
+    "w": 300,
+    "price": 11000,
+    "type": "GDDR7 ECC",
+    "spec": "bw",
+    "store": "bh",
+    "availability": "In stock",
+    "note": "Blackwell card. B&H listing.",
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "Workstation card",
+    "name": "RTX PRO 5500",
+    "m": 84,
+    "bw": 1398,
+    "w": 600,
+    "price": null,
+    "type": "GDDR7 ECC",
+    "spec": "bw",
+    "store": "soon",
+    "availability": "Coming soon",
+    "note": "Blackwell card. Excluded from purchase picks.",
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "Workstation card",
+    "name": "RTX PRO 6000 Max-Q",
+    "m": 96,
+    "bw": 1792,
+    "w": 300,
+    "price": 16300,
+    "type": "GDDR7 ECC",
+    "spec": "bw",
+    "store": "bh",
+    "availability": "In stock",
+    "note": "Blackwell card. Promotional price.",
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "Workstation card",
+    "name": "RTX PRO 6000 Workstation",
+    "m": 96,
+    "bw": 1792,
+    "w": 600,
+    "price": 20000,
+    "type": "GDDR7 ECC",
+    "spec": "bw",
+    "store": "bh",
+    "availability": "In stock",
+    "note": "Blackwell card. B&H listing.",
+    "pp": 16619,
+    "tg": 281.11,
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "Workstation card",
+    "name": "RTX 6000 Ada",
+    "m": 48,
+    "bw": 960,
+    "w": 300,
+    "price": 8669,
+    "type": "GDDR6 ECC",
+    "spec": "pny",
+    "store": "ada",
+    "availability": "Listed",
+    "note": "Previous generation card. Confirm delivery.",
+    "pp": 10577,
+    "tg": 179.47,
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "Laptop",
+    "name": "RTX 5050 Laptop",
+    "m": 8,
+    "bw": 384,
+    "w": "35–100",
+    "price": 1400,
+    "type": "GDDR7",
+    "spec": "lap",
+    "store": "acer",
+    "availability": "In stock",
+    "note": "Acer Nitro V 16 AI · full laptop.",
+    "vendor": "NVIDIA",
+    "basis": "system"
+  },
+  {
+    "group": "Laptop",
+    "name": "RTX 5060 Laptop",
+    "m": 8,
+    "bw": 384,
+    "w": "45–100",
+    "price": 1760,
+    "type": "GDDR7",
+    "spec": "lap",
+    "store": "lap2",
+    "availability": "In stock",
+    "note": "Lenovo Legion 5i kit · full laptop.",
+    "vendor": "NVIDIA",
+    "basis": "system"
+  },
+  {
+    "group": "Laptop",
+    "name": "RTX 5070 · 8 GB Laptop",
+    "m": 8,
+    "bw": 384,
+    "w": "50–100",
+    "price": 2400,
+    "type": "GDDR7",
+    "spec": "lap",
+    "store": "lap1",
+    "availability": "In stock",
+    "note": "ASUS TUF Gaming F16 · full laptop.",
+    "vendor": "NVIDIA",
+    "basis": "system"
+  },
+  {
+    "group": "Laptop",
+    "name": "RTX 5070 · 12 GB Laptop",
+    "m": 12,
+    "bw": 384,
+    "w": "50–100",
+    "price": 1799,
+    "type": "GDDR7",
+    "spec": "lap",
+    "store": "lap1",
+    "availability": "In stock",
+    "note": "Lenovo Legion 5i · full laptop.",
+    "vendor": "NVIDIA",
+    "basis": "system"
+  },
+  {
+    "group": "Laptop",
+    "name": "RTX 5070 Ti Laptop",
+    "m": 12,
+    "bw": 672,
+    "w": "60–115",
+    "price": 2250,
+    "type": "GDDR7",
+    "spec": "lap",
+    "store": "acer",
+    "availability": "In stock",
+    "note": "Acer Predator Helios Neo 16 AI · full laptop.",
+    "vendor": "NVIDIA",
+    "basis": "system"
+  },
+  {
+    "group": "Laptop",
+    "name": "RTX 5080 Laptop",
+    "m": 16,
+    "bw": 896,
+    "w": "80–150",
+    "price": 3400,
+    "type": "GDDR7",
+    "spec": "lap",
+    "store": "lap2",
+    "availability": "In stock",
+    "note": "Gigabyte AORUS MASTER 16 · full laptop.",
+    "vendor": "NVIDIA",
+    "basis": "system"
+  },
+  {
+    "group": "Laptop",
+    "name": "RTX 5090 Laptop",
+    "m": 24,
+    "bw": 896,
+    "w": "95–150",
+    "price": 4500,
+    "type": "GDDR7",
+    "spec": "lap",
+    "store": "lap2",
+    "availability": "In stock",
+    "note": "Acer Predator Helios 18 AI · 32 GB DDR5, 1 TB SSD.",
+    "pp": 7642,
+    "tg": 158.14,
+    "vendor": "NVIDIA",
+    "basis": "system"
+  },
+  {
+    "group": "Laptop",
+    "name": "RTX PRO 5000 Laptop",
+    "m": 24,
+    "bw": 896,
+    "w": "95–175",
+    "price": 9651,
+    "type": "GDDR7 ECC",
+    "spec": "pl",
+    "store": "hp",
+    "availability": "Special order",
+    "note": "HP ZBook Fury 18 G1i · full laptop.",
+    "vendor": "NVIDIA",
+    "basis": "system"
+  },
+  {
+    "group": "Jetson",
+    "name": "Jetson Orin Nano Super",
+    "m": 8,
+    "bw": 102,
+    "w": "7–25",
+    "price": 399,
+    "type": "Unified",
+    "spec": "nano",
+    "store": "jet",
+    "availability": "Orderable",
+    "note": "Arm developer kit for embedded deployment.",
+    "uni": true,
+    "vendor": "NVIDIA",
+    "basis": "kit"
+  },
+  {
+    "group": "Jetson",
+    "name": "Jetson AGX Orin",
+    "m": 64,
+    "bw": 204.8,
+    "w": "15–60",
+    "price": 3499,
+    "type": "Unified",
+    "spec": "orin",
+    "store": "jet",
+    "availability": "Orderable",
+    "note": "Arm developer kit for embedded deployment.",
+    "uni": true,
+    "pp": 1792,
+    "tg": 35.88,
+    "vendor": "NVIDIA",
+    "basis": "kit"
+  },
+  {
+    "group": "Jetson",
+    "name": "Jetson AGX Thor",
+    "m": 128,
+    "bw": 273,
+    "w": "40–130",
+    "price": 5499,
+    "type": "Unified",
+    "spec": "thor",
+    "store": "jet",
+    "availability": "Orderable",
+    "note": "Arm developer kit for embedded deployment.",
+    "uni": true,
+    "vendor": "NVIDIA",
+    "basis": "kit"
+  },
+  {
+    "group": "Server card",
+    "name": "L4",
+    "m": 24,
+    "bw": 300,
+    "w": 72,
+    "price": 3584,
+    "type": "GDDR6",
+    "spec": "l4",
+    "store": "cl4",
+    "availability": "Listed",
+    "note": "One PCIe card. Verify airflow, server support and ship date.",
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "Server card",
+    "name": "L40S",
+    "m": 48,
+    "bw": 864,
+    "w": 350,
+    "price": 10498,
+    "type": "GDDR6 ECC",
+    "spec": "l40",
+    "store": "cl40",
+    "availability": "Listed",
+    "note": "One PCIe card. Verify airflow, server support and ship date.",
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "Server card",
+    "name": "RTX PRO 4500 Server",
+    "m": 32,
+    "bw": 800,
+    "w": 165,
+    "price": 5488,
+    "type": "GDDR7",
+    "spec": "s45",
+    "store": "c45",
+    "availability": "Sold out",
+    "note": "One PCIe card. Verify airflow, server support and ship date.",
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "Server card",
+    "name": "RTX PRO 6000 Server",
+    "m": 96,
+    "bw": 1597,
+    "w": 600,
+    "price": 17159,
+    "type": "GDDR7 ECC",
+    "spec": "srv",
+    "store": "csrv",
+    "availability": "Listed",
+    "note": "One PCIe card. Verify airflow, server support and ship date.",
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "Server card",
+    "name": "H100 NVL",
+    "m": 94,
+    "bw": 3900,
+    "w": "350–400",
+    "price": 32383,
+    "type": "HBM3",
+    "spec": "h1",
+    "store": "ch1",
+    "availability": "In stock",
+    "note": "One PCIe card. Verify airflow, server support and ship date.",
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "Server card",
+    "name": "H200 NVL",
+    "m": 141,
+    "bw": 4800,
+    "w": 600,
+    "price": 33732,
+    "type": "HBM3e",
+    "spec": "h2",
+    "store": "ch2",
+    "availability": "Listed",
+    "note": "One PCIe card. Verify airflow, server support and ship date.",
+    "vendor": "NVIDIA",
+    "basis": "card"
+  },
+  {
+    "group": "Server / rack",
+    "name": "HGX B200",
+    "m": 180,
+    "bw": 8000,
+    "w": "—",
+    "price": 455927,
+    "type": "HBM3e",
+    "spec": "hg",
+    "store": "sm",
+    "availability": "Starts at",
+    "note": "8 GPUs · 1.44 TB HBM. Supermicro.",
+    "vendor": "NVIDIA",
+    "basis": "enterprise"
+  },
+  {
+    "group": "Server / rack",
+    "name": "HGX B300",
+    "m": 270,
+    "bw": 7700,
+    "w": 1100,
+    "price": 567160,
+    "type": "HBM3e",
+    "spec": "b3",
+    "store": "sm",
+    "availability": "Long lead",
+    "note": "8 GPUs · ~2.16 TB HBM. Supermicro.",
+    "vendor": "NVIDIA",
+    "basis": "enterprise"
+  },
+  {
+    "group": "Server / rack",
+    "name": "HGX Rubin NVL8",
+    "m": 288,
+    "bw": 22000,
+    "w": "—",
+    "price": null,
+    "type": "HBM4",
+    "spec": "r8",
+    "store": "hsm",
+    "availability": "OEM inquiry",
+    "note": "8 GPUs · NVIDIA quotes 2 TB and 130 TB/s per system. GPU figure is peak.",
+    "vendor": "NVIDIA",
+    "basis": "enterprise"
+  },
+  {
+    "group": "Server / rack",
+    "name": "GB200 NVL72",
+    "m": 186,
+    "bw": 8000,
+    "w": "—",
+    "price": null,
+    "type": "HBM3e",
+    "spec": "g2",
+    "store": "g2",
+    "availability": "Quote",
+    "note": "72 GPUs · 13.4 TB HBM + 17 TB CPU.",
+    "vendor": "NVIDIA",
+    "basis": "enterprise"
+  },
+  {
+    "group": "Server / rack",
+    "name": "GB300 NVL72",
+    "m": 279,
+    "bw": 8000,
+    "w": 1400,
+    "price": null,
+    "type": "HBM3e",
+    "spec": "b3",
+    "store": "g3",
+    "availability": "Quote",
+    "note": "72 GPUs · ~20 TB HBM + 17 TB CPU.",
+    "vendor": "NVIDIA",
+    "basis": "enterprise"
+  },
+  {
+    "group": "Server / rack",
+    "name": "Vera Rubin NVL72",
+    "m": 288,
+    "bw": 19200,
+    "w": "—",
+    "price": null,
+    "type": "HBM4",
+    "spec": "rub",
+    "store": "sru",
+    "availability": "Shipping · quote",
+    "note": "72 GPUs · 20.7 TB HBM + up to 54 TB CPU.",
+    "vendor": "NVIDIA",
+    "basis": "enterprise"
+  }
+],url={
+  "gf": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+  "lap": "https://www.nvidia.com/en-us/geforce/laptops/50-series/",
+  "lp": "https://www.nvidia.com/en-us/geforce/laptops/compare/",
+  "pl": "https://www.nvidia.com/en-us/products/workstations/professional-laptops/compare/",
+  "raider": "https://www.msi.com/Laptop/Raider-18-HX-AI-A2XWX/Specification",
+  "tom": "https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking",
+  "newg": "https://www.newegg.com/p/pl?N=100007709+4131+601469153+4814",
+  "fe": "https://marketplace.nvidia.com/en-us/consumer/graphics-cards/nvidia-geforce-rtx-5090/",
+  "bw": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/",
+  "pny": "https://www.pny.com/professional/software-solutions/blackwell-architecture",
+  "bh": "https://www.bhphotovideo.com/c/buy/server-graphics-cards/ci/53619",
+  "soon": "https://www.bhphotovideo.com/c/buy/rtx-5500/ci/64848",
+  "lap1": "https://www.bhphotovideo.com/c/buy/nvidia-geforce-rtx-50-series-laptops/ci/60436",
+  "lap2": "https://www.bhphotovideo.com/c/buy/nvidia-geforce-rtx-50-series-laptops/ci/60436/pn/2",
+  "acer": "https://www.bhphotovideo.com/c/buy/acer-laptops-best-acer-laptops/ci/12972",
+  "ada": "https://www.cdw.com/product/pny-nvidia-rtx-6000-ada-graphic-card-48-gb-gddr6/7275196?attrb=7275196%7Cbottom-algonomy",
+  "msi": "https://us-store.msi.com/Edge-AI-PCs",
+  "dgx": "https://www.nvidia.com/en-us/products/workstations/dgx-spark/",
+  "ndgx": "https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/?superchip=GB10",
+  "rtx": "https://www.nvidia.com/en-us/products/rtx-spark/specifications/",
+  "uma": "https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/uma/",
+  "n1": "https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/overview.html",
+  "station": "https://www.nvidia.com/en-us/products/workstations/dgx-station/",
+  "exx": "https://www.exxactcorp.com/Exxact-VWS-158270643-E158270643",
+  "dell": "https://www.dell.com/en-us/shop/cty/spd/dellpromaxwithgb300fct6263?search_redirect=gb300",
+  "jet": "https://marketplace.nvidia.com/en-us/enterprise/robotics-edge/?limit=30",
+  "nano": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/",
+  "orin": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/",
+  "thor": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/",
+  "thtest": "https://developer.nvidia.com/embedded/jetson-benchmarks/",
+  "l4": "https://www.nvidia.com/en-us/data-center/l4/",
+  "l40": "https://www.nvidia.com/en-us/data-center/l40s/",
+  "srv": "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/",
+  "s45": "https://www.nvidia.com/en-us/data-center/rtx-pro-4500-blackwell-server-edition/",
+  "c45": "https://www.connection.com/product/nvidia-nvidia-rtx-pro-4500-blackwell-server-edition-pcie-5.0-x16-graphics-card-32gb-gddr7/900-2g147-0000-000-01/42264749",
+  "h1": "https://www.nvidia.com/en-us/data-center/h100/",
+  "h2": "https://www.nvidia.com/en-us/data-center/h200/",
+  "cl4": "https://www.cdw.com/product/pny-nvidia-l4-graphic-card-24-gb-low-profile/7549280?attrb=top-carousel",
+  "cl40": "https://www.cdw.com/product/pny-nvidia-quadro-l40s-graphic-card-48-gb-gddr6/7582191",
+  "csrv": "https://www.cdw.com/product/nvidia-rtx-pro-6000-blackwell-server-edition-graphics-card-rtx-pro-60/8426124",
+  "ch1": "https://oxon.co/nvidia-h100-nvl-94gb",
+  "ch2": "https://www.cdw.com/product/pny-nvidia-h200-graphic-card-141-gb-hbm3e-full-height/8418524",
+  "hg": "https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/components",
+  "b3": "https://resources.nvidia.com/en-us-blackwell-architecture/blackwell-ultra-datasheet?lx=AJq6FY",
+  "sm": "https://store.supermicro.com/us_en/systems/gpu.html?stock=in_stock&system_applications=1766",
+  "rub": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/",
+  "sru": "https://ir.supermicro.com/news/news-details/2026/Supermicro-Now-Shipping-NVIDIA-Vera-Rubin-NVL72-Racks/default.aspx",
+  "r8": "https://www.nvidia.com/en-us/data-center/hgx/",
+  "hsm": "https://www.supermicro.com/en/products/gpu/models",
+  "g2": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
+  "g3": "https://www.nvidia.com/en-us/data-center/gb300-nvl72/",
+  "ml": "https://developer.nvidia.com/ai-hardware-benchmarks",
+  "cuda": "https://github.com/ggml-org/llama.cpp/discussions/15013",
+  "gbbench": "https://github.com/ggml-org/llama.cpp/blob/master/benches/dgx-spark/dgx-spark.md",
+  "multi": "https://github.com/ggml-org/llama.cpp/blob/master/docs/multi-gpu.md",
+  "comp": "https://www.computerbase.de/artikel/pc-systeme/msi-edgemesa-n-ai-nvidia-rtx-spark-test.100328/seite-2",
+  "puget": "https://www.pugetsystems.com/labs/articles/local-ai-head-to-head-performance/",
+  "own": "https://github.com/asanderson/llm-eval/blob/main/docs/results/model-offloading/campaign-20261205T060248Z-9043a5de-offload-model-offloading-1/README.md",
+  "kv": "https://huggingface.co/blog/kv-cache-quantization",
+  "llamafile": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/blob/main/README.md",
+  "llama": "https://huggingface.co/unsloth/Llama-3.3-70B-Instruct/blob/main/config.json",
+  "oss": "https://huggingface.co/openai/gpt-oss-120b/blob/main/config.json",
+  "oa": "https://openai.com/index/introducing-gpt-oss/",
+  "q8": "https://huggingface.co/Qwen/Qwen3-8B/blob/main/config.json",
+  "q8f": "https://huggingface.co/bartowski/Qwen_Qwen3-8B-GGUF",
+  "q14": "https://huggingface.co/Qwen/Qwen3-14B/blob/main/config.json",
+  "q14f": "https://huggingface.co/bartowski/Qwen_Qwen3-14B-GGUF",
+  "q32": "https://huggingface.co/Qwen/Qwen3-32B/blob/main/config.json",
+  "q32f": "https://huggingface.co/bartowski/Qwen_Qwen3-32B-GGUF",
+  "hp": "https://www.bhphotovideo.com/c/buy/windows-11-intel-cpu/ci/61219/pn/3",
+  "studio": "https://www.apple.com/mac-studio/specs/",
+  "mini": "https://www.apple.com/mac-mini/specs/",
+  "mbp": "https://www.apple.com/macbook-pro/liquid-retina-xdr-display/specs/",
+  "air": "https://www.apple.com/macbook-air/specs/",
+  "neo": "https://www.apple.com/macbook-neo/specs/",
+  "imac": "https://www.apple.com/imac/specs/",
+  "neob": "https://www.bhphotovideo.com/c/buy/13-inch-macbook-neo/ci/63216",
+  "st0": "https://www.bhphotovideo.com/c/buy/mac-studio/ci/52937",
+  "st1": "https://www.bhphotovideo.com/c/buy/mac-studio/ci/52937/pn/2",
+  "old": "https://support.apple.com/en-us/122211",
+  "refurb": "https://www.apple.com/shop/product/g1cedll/a/Refurbished-Mac-Studio-Apple-M3-Ultra-chip-with-32%E2%80%91Core-CPU-and-80%E2%80%91Core-GPU",
+  "ma": "https://www.bhphotovideo.com/c/buy/mac/ci/52975",
+  "mb": "https://www.bhphotovideo.com/c/buy/mac/ci/52975/pn/2",
+  "m6": "https://www.apple.com/newsroom/2026/08/apple-unveils-a-more-powerful-mac-mini-featuring-the-all-new-m6-and-m5-pro/",
+  "apower": "https://support.apple.com/en-us/102027",
+  "minipower": "https://support.apple.com/en-us/103253",
+  "paired": "https://tbreak.com/mac-studio-m5-max-review-local-ai/",
+  "dday": "https://www.dday.it/redazione/58798/mac-studio-m5-ultra-recensione-ciao-nvidia-ci-sono-anchio",
+  "met": "https://github.com/ggml-org/llama.cpp/discussions/4167",
+  "pz": "https://pricezen.com/us/en/articles/guides/mac-studio-m5-ultra-for-ai/",
+  "tweak": "https://tweakers.net/reviews/15458/welke-hardware-is-het-snelst-voor-lokale-ai-apple-nvidia-en-amd-getest.html",
+  "omlx": "https://omlx.ai/benchmarks/performance/r8zj8266",
+  "mlx": "https://github.com/ml-explore/mlx-lm",
+  "maxQ": "https://www.newegg.com/AI-Workstation/EventSaleStore/ID-2711",
+  "iNews": "https://www.apple.com/newsroom/2026/10/apple-unveils-new-imac-with-m6/",
+  "miniNews": "https://www.apple.com/newsroom/2026/08/apple-unveils-a-more-powerful-mac-mini-featuring-the-all-new-m6-and-m5-pro/",
+  "lpMac0": "https://www.bhphotovideo.com/c/product/1957237-REG/apple_mba_m5_28_13_macbook_air_m5.html",
+  "lpMac1": "https://www.bhphotovideo.com/c/product/2010247-REG/apple_mhwv4ll_a_14_inch_macbook_pro_apple.html/accessories/96166",
+  "lpMac2": "https://www.bhphotovideo.com/c/product/1957033-REG/apple_mbp_m5p_04_14_macbook_pro_m5.html",
+  "lpMac3": "https://www.bhphotovideo.com/c/product/1957138-REG/apple_mbp_m5p_32_14_macbook_pro_m5.html",
+  "lpMac4": "https://www.bhphotovideo.com/c/product/1957091-REG/apple_mbp_m5p_149_16_macbook_pro_m5.html",
+  "lpMac5": "https://www.bhphotovideo.com/c/product/1957098-REG/apple_mbp_m5p_155_16_macbook_pro_m5.html/overview",
+  "buy0": "https://www.apple.com/shop/buy-mac/mac-studio/m5-max-chip-18-core-cpu-40-core-gpu-128gb-memory-512gb-storage",
+  "buy1": "https://www.apple.com/shop/buy-mac/mac-studio/m5-ultra-chip-30-core-cpu-64-core-gpu-96gb-memory-1tb-storage",
+  "buy2": "https://www.apple.com/shop/buy-mac/mac-studio/m5-ultra-chip-30-core-cpu-64-core-gpu-256gb-memory-1tb-storage",
+  "buy3": "https://www.apple.com/shop/buy-mac/mac-studio/m5-ultra-chip-36-core-cpu-80-core-gpu-512gb-memory-1tb-storage",
+  "buy4": "https://www.apple.com/shop/buy-mac/mac-studio/m5-ultra-chip-36-core-cpu-80-core-gpu-256gb-memory-1tb-storage",
+  "pc0": "https://www.bhphotovideo.com/c/product/1875951-REG/lenovo_90ya0016us_legion_t5_desktop_computer.html",
+  "pc1": "https://www.newegg.com/skytech-gaming-desktop-pcs-geforce-rtx-5090-amd-ryzen-7-9800x3d-32gb-ddr5-2tb-nvme-ssd-st-blaze5-3304-b-al-black/p/3D5-000Z-00454",
+  "pc2": "https://www.newegg.com/p/N82E16889850010",
+  "pc3": "https://www.newegg.com/abs-zaurion-aqua-xeon-w9-3575x-rtx-pro-6000-ubuntu-ai-workstation/p/N82E16859991051",
+  "pc4": "https://www.newegg.com/abs-zaurion-duo-aqua-xeon-w9-3575x-rtx-pro-6000mq-ubuntu-ai-workstation/p/N82E16859991052",
+  "prof0": "https://www.newegg.com/p/N82E16889850018",
+  "prof1": "https://www.newegg.com/p/N82E16889850017",
+  "buy5": "https://www.apple.com/shop/buy-mac/mac-studio/m5-max-chip-18-core-cpu-40-core-gpu-128gb-memory-4tb-storage",
+  "buy6": "https://www.apple.com/shop/buy-mac/mac-studio/m5-ultra-chip-36-core-cpu-80-core-gpu-96gb-memory-1tb-storage"
+};
+(function run(){
+const $=id=>document.getElementById(id), v=id=>$(id).value, number=x=>x.toLocaleString("en-US"),f=x=>x.toFixed(1),a=(k,t)=>`<a rel="noopener noreferrer" target="_blank" href="${url[k]}">${t}</a>`,sw=(color,t)=>`<i class="key" style="background:${color}"></i>${t}`,price=r=>r.price===0?"Reference":r.price?"$"+number(r.price):r.availability==="Coming soon"?"Pending":"Ask OEM"
+const models={8:[36,5.03,6.73,8.71],14:[40,9,12.12,15.70],32:[64,19.76,26.88,34.82],70:[80,42.52,57.89,74.98],120:[36,59.02]}
+let tab="ranking"
+for(let group of new Set(data.map(r=>r.group)))$('group').add(new Option(group,group))
+function draw(){
+const model=+v("model"),oss=model===120,params=models[model],ctx=+v("ctx"),tokens=ctx*+v("users"),bytes=+v("cache"),q=$('quant').selectedIndex,buf=Math.min(256,Math.max(0,+v('buf')||0))
+const weights=oss?params[1]:params[q+1]/1.073741824,kv=tokens*2*params[0]*8*(oss?64:128)*bytes/2**30,total=weights+kv+buf
+$('math').innerHTML=[[sw('#187564',"Weights"),weights],[sw('#d8973a',"KV cache"),kv],[sw('#7c96ae',"Buffers"),buf],['Total estimate',total]].map(([l,t],i)=>`<span class="${i===3?'total':''}">${l}<b>${f(t)} GiB</b></span>`).join("")+`<div class="calcNote">One copy of the weights plus ${v("users")} independent ${number(ctx)}-token cache${v('users')==1?'':'s'}. ${oss?"Full cache provisioned as a conservative bound. Windowed attention can reduce it.":"The context includes the prompt and generated tokens."}</div>`
+$('warnings').textContent=[ctx>40960&&model<=32?"Extended Qwen3 context needs compatible scaling and runtime settings.":"",bytes<2?"Quantized KV requires backend support.":"",buf<1?"Allow extra space for runtime work and display use.":""].filter(Boolean).join(" ")
+let labels=tab==="fit"?["Product","Price · USD","Memory","Model share of budget","Margin","Fit"]:tab==="size"?["Product","Price · USD","Memory","Q4 · B","Q8 · B","BF16 · B"]:["Product / price basis","US price","Memory","GB/s","Power · W","Availability"]
+$('cols').innerHTML="<tr>"+labels.map(l=>`<th scope="col">${l}</th>`).join('')+"</tr>"
+let entries=data.map(r=>({...r,cap:r.m*(r.uni ? .85 : 1)})).filter(r=>(!v('brand')||r.vendor===v('brand'))&&(!v('basis')||r.basis===v('basis'))&&(!v('group')||r.group===v('group'))&&[r.name,r.group,r.type,r.note].join(" ").toLowerCase().includes(v("search").trim().toLowerCase())&&(!(tab==="fit"&&$('only').checked)||r.cap>=total))
+if(v("order")==="cost")entries.sort((a,b)=>(a.price??1e10)-(b.price??1e10))
+else if(v("order")==="mem")entries.sort((a,b)=>b.m-a.m)
+else if(v("order")==="bw")entries.sort((a,b)=>b.bw-a.bw)
+$('count').textContent=`${entries.length} of ${data.length} configurations · ${tab==='fit'?'One device per row. Fit excludes offload and sharding.':tab==='size'?'Billions of parameters per device. Context controls apply only to Model fit.':'Linked retail examples. Server and rack specifications are per GPU.'}`
+$('rows').innerHTML=entries.map(r=>{
+const diff=r.cap-total,asset=r.group==="AI desktop"?"Whole system":r.group==="Server / rack"?"System · per GPU":r.group,desc=tab==="gear"?r.note:asset+(r.vendor==='Apple'?' · '+r.note.split(' · ')[1]:''),tag=diff<0?"Over budget":diff<r.cap*.1?"Tight":"Fits",status=diff<0?"short":diff<r.cap*.1?"tight":"",cap=r.m*(r.uni ? .80 : .85)
+let cells=[a(r.spec,r.name)+`<small>${desc}</small>`,a(r.store,price(r))+`<small>${tab==="gear"?asset:r.availability}</small>`,`${number(r.m)} GB<small>${r.type}</small>`]
+if(tab==="fit")cells.push(`<div class="bar ${diff<0?'neutral':''}">${[weights,kv,buf].map(z=>`<i style="width:${100*z/Math.max(total,r.cap)}%"></i>`).join("")}</div><small>${Math.round(100*total/r.cap)}% of ${f(r.cap)} GiB</small>`,`${diff>=0?'+':'−'}${f(Math.abs(diff))} GiB`,`<span class="tag ${status}">${tag}</span>`)
+else if(tab==="size")cells.push(...[.56,1,1.86].map(z=>f(cap/z)))
+else cells.push(number(r.bw),r.w,`<span class="tag ${['Long lead','Coming soon','Sold out','Tight supply','Backorder','Preorder','Documents required'].includes(r.availability)?'tight':''}">${r.availability}</span>`)
+return `<tr class="${r.group==='Baseline'?'baseline':''}">${cells.map((c,i)=>`<td data-label="${labels[i]}">${c}</td>`).join("")}</tr>`}).join("")||`<tr><td colspan="6" class="empty">No matches. Clear the filters or change the workload.</td></tr>`
+$('legend').innerHTML=tab==='fit'?'Margin is remaining space after weights, cache and buffers. Unified systems reserve another 15% for the OS. A tight fit leaves less than 10% of the budget free. For seller details, open Specs &amp; prices.':tab==='gear'?'Apple power values marked * are whole-system maxima for reference configurations. NVIDIA figures are device or module ratings. A dash indicates an unavailable figure. Product names and prices link to the sources.':'Treat these as planning estimates, especially for smaller devices. Exact file sizes and attention caches take precedence over generic averages.'
+}
+function drawChart(){
+const metric=v('metric'),is7=['tg','pp'].includes(metric),is120=['oss','ossp'].includes(metric)
+const tests=[['RTX PRO 6000 Max-Q',212,5909,186,64.1],['B200',199,3875,160,71.8],['H200 NVL',183,3135,128,65.2],['Mac Studio M5 Ultra · 80c',131,2915,73.1,39],['DGX Spark',56.9,1577,52.5,13.2],['RTX 5090 desktop',34.7,186,213,70.3]]
+const idx=['','oss','ossp','team','one'].indexOf(metric)
+let points=is7?data.filter(x=>x[metric]&&x.group!=='Laptop').map(r=>[r.group==='Baseline'?'RTX 5090 Laptop':r.name,r[metric],r.vendor==='Apple']):tests.map(r=>[r[0],r[idx],r[0].includes('Mac Studio')])
+points.sort((x,y)=>y[1]-x[1])
+$('benchTitle').textContent=is7?'Llama 2 7B · Q4_0':is120?'GPT-OSS-120B · 4K prompt':'Qwen3.8-27B · 1K prompts'
+$('chart').innerHTML=points.map(([n,t,ap])=>`<div class="benchrow ${ap?'apple':'nv'}"><b>${n}</b><div class="bar"><i style="width:${100*t/points[0][1]}%"></i></div><b>${number(+t.toFixed(1))}</b></div>`).join('')
+$('benchfoot').innerHTML=is7?`Separate ${a('cuda','CUDA')} and ${a('met','Metal')} community scoreboards. Llama 2 7B Q4_0, 512 input and 128 output tokens. Hosts, builds and attention settings vary. Apple entries represent chip classes, not tests of every listed system. The RTX 5090 Laptop entry is a class reference.`:`${a('pz','PriceZen')} · ${is120?'Identical file and llama.cpp build. RTX 5090 kept experts in host memory. The rest fit. Blackwell workstation used Max-Q.':'llama.cpp server, one or eight simultaneous requests. The eight-user number is total throughput, not individual speed.'} The Mac is the 80-core M5 Ultra with 256 GB. Results apply to these test configurations.`
+}
+function setTab(next){
+tab=next
+for(const t of ['ranking','fit','gear','size','speed'])$(t).hidden=t!==tab
+$('listing').hidden=tab==='speed'||tab==='ranking';$('onlywrap').hidden=tab!=='fit'
+document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tab===tab)))
+draw();document.querySelector('#listing .frame').scrollTop=0
+}
+$('model').onchange=()=>{let oss=v('model')==="120",e=$('quant');if(oss||e.disabled){e.innerHTML=(oss?['MXFP4']:['Q4_K_M','Q6_K','Q8_0']).map(i=>`<option>${i}</option>`).join('');e.disabled=oss}draw()}
+for(let id of ['quant','ctx','users','cache','only','group','order','brand','basis'])$(id).onchange=draw
+for(let id of ['buf','search'])$(id).oninput=draw
+$('buf').onchange=()=>{$('buf').value=Math.min(256,Math.max(0,+v("buf")||0));draw()}
+$('reset').onclick=()=>{$('only').checked=false;$('brand').value='';$('basis').value='';$('group').value='';$('search').value='';$('order').value='group';draw();document.querySelector('#listing .frame').scrollTop=0}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab))
+$('metric').onchange=drawChart
+$('cases').innerHTML=[
+["Same lab · same 128 GB capacity",`${a('comp','ComputerBase')} measured GPT-OSS-120B at 109.4 tokens/s on the M5 Max MacBook Pro and 63.4 on EdgeMesa. The EdgeMesa processed prompts faster at 2,064 vs 1,976 tokens/s. Both ran llama-bench B11370 with 2,048 prompt tokens and 128 generated tokens.`],
+["Measured power at the outlet",`${a('paired','Tbreak')} saw 106 W sustained on a 128 GB M5 Max Studio and 109–114 W on an ASUS GX10 with GB10. Its Ollama GPT-OSS-120B rates were 75.65 and 44.06 tokens/s. The GX10 ran older software. This comparison does not isolate silicon efficiency.`],
+["Why 256 GB changes the experiment",`${a('tweak','Tweakers')} ran the 120 GB IQ3_XXS edition of GLM 5.3 Flash on the 256 GB M5 Ultra at about 36 tokens/s. Its 128 GB systems needed the smaller IQ1_S file. The larger memory pool makes higher precision possible. Measure the actual quality difference.`],
+["Context changes the ranking",`${a('omlx','An oMLX submission')} on the 96 GB M3 Ultra shows 77.5 tokens/s at 4K and 59.8 at 32K for GPT-OSS-120B MXFP4-Q8. Compare those two points within that test. The software and weights differ from the main chart.`],
+
+["GPT-OSS-120B · 24 + 64 GiB",`The ${a('own','Raider Windows offload test')} reported 26.68–26.99 output tokens/s across three Ollama categories and 20.85–21.67 in LM Studio. Both passed 21 of 27 checks. This is application-level evidence from one campaign.`],
+["GPT-OSS-120B · 128 GB shared",`${a('gbbench','DGX Spark')} generated 58.72 tokens/s with no prior context and 42.76 with 32,768 prior tokens (tg32). ${a('comp','ComputerBase')} measured 63.4 tokens/s on EdgeMesa with a 96 GB GPU allocation (tg128). These tests differ from each other and the Raider campaign.`],
+["Long prompts · 32 vs 96 GB",`${a('puget','Puget Systems')} measured 285 and 281 tokens/s for one Qwen3.6-35B-A3B user on the desktop 5090 and PRO 6000. The 5090 needed a 32K context limit, below the default 262K. The larger card enabled the longer context.`],
+["Dense 70B at the edge",`${a('thtest','NVIDIA’s Jetson AGX Thor test')} ran Llama 3.3 70B at 4.7 tokens/s for one request and 12.6 tokens/s in total at concurrency eight. Input and output lengths were 2,048 and 128 tokens. Large memory does not guarantee interactive speed.`],
+["72-GPU racks · combined throughput",`${a('ml','MLPerf Inference v6.1 Interactive')} reports 240,274 tokens/s for GB200, 260,098 for GB300 and 652,750 for Vera Rubin (preview) on DeepSeek R1. These are whole-system rates under latency constraints. They cannot be compared with a single chat stream.`],
+["Multi-GPU alternative",`Three RTX 5060 Ti 16 GB cards would cost about $2,397 for 48 GB total and 540 W of GPU power at the survey prices. ${a('multi','llama.cpp can split layers')} across cards. Allow for PCIe layout, cooling, replicated buffers and uneven splits. No throughput assumption is made.`]
+].map(([t,p])=>`<article class="panel"><h2>${t}</h2><p>${p}</p></article>`).join('')
+$('evidence').innerHTML=`<p>Weight files come from linked GGUF tables. The estimated full attention cache in bytes is 2 × layers × KV heads × head dimension × bytes per element × tokens × users. FP16 uses 2 bytes, Q8_0 uses approximately 1.0625 including scale metadata. Each model here uses 8 KV heads. This assumes no prefix sharing. ${a("kv","Cache sizing")}</p>
+<p>${[8,14,32].map(k=>a("q"+k+"f","Qwen3 "+k+"B weights")+a("q"+k,"Config")).join(" ")} ${a('llamafile','Llama 3.3 70B weights')} ${a('llama','Config')} ${a('gbbench','GPT-OSS weight size')} ${a('oss','Config')} ${a('oa','Active experts')}</p>
+<p>The Qwen3 models use 36, 40 and 64 layers respectively, and Llama 3.3 uses 80. All four use a 128-wide head. GPT-OSS has 36 layers with a 64-wide head and alternating local and full attention. Its 59.02 GiB file uses MXFP4. An optimized cache can use less memory than this conservative full allocation.</p>
+<p>${a('gf','Desktop GeForce')} ${a('tom','GeForce prices')} ${a('fe','5090 Founders Edition')} ${a('newg','5090 in-stock example')} ${a('lap','Laptop memory')} ${a('lp','Laptop power')} ${a('pl','Pro laptops')} ${a('bw','RTX PRO')} ${a('pny','PNY bandwidth')} ${a('bh','Workstation prices')}</p>
+<p>${a('dgx','DGX Spark')} ${a('rtx','RTX Spark power')} ${a('n1','RTX Spark bandwidth')} ${a('uma','Windows memory allocation')} ${a('msi','MSI desktops')} ${a('station','DGX Station')} ${a('dell','Dell GB300 alternative')} ${a('jet','Jetson kits')} ${a('sm','HGX servers')} ${a('rub','Vera Rubin rack')}</p>
+<p>${a('apower','Mac Studio power')} ${a('minipower','Mac mini power')} ${a('paired','GPT-OSS wall power')} ${a('dday','Mac LLM testing')} ${a('pz','Cross-vendor benchmarks')} ${a('met','Metal scoreboard')} ${a('mlx','MLX-LM')}</p><p>For a purchase, verify the exact model file, context, simultaneous requests, operating system and server build. For Arm systems, confirm that the inference engine and extensions have compatible builds. Stock and prices are snapshots. Product links may change.</p>`
+drawChart();setTab("ranking")
+})();</script></body></html>

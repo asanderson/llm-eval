@@ -23,6 +23,7 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 | [Overview](#overview) | [How to compare setups](docs/METHODOLOGY.md) · [Hardware configurations](docs/HARDWARE.md) · [Model catalog](docs/MODELS.md) · [Server compatibility](docs/PLATFORMS.md) |
 | [Experiment summaries](#experiments) | [Test data and scoring](docs/TEST_DATA.md) · [Visual guide](docs/VISUAL_GUIDE.md) · [Add an experiment](docs/NEW_EXPERIMENT.md) |
 | [Measured results](#measured-results) | [Top five by experiment and hardware](docs/RANKINGS.md) · [Settings and evidence](docs/results/index/recommended/README.md) · [Results index](docs/results/index/README.md) |
+| [Hardware research](docs/research/) | [NVIDIA vs. Apple GPU research](docs/research/nvidia-vs-apple/README.md) · Model size, throughput, cost and availability |
 | [Start here](#start-here) | [Run an experiment](docs/RUN_AN_EXPERIMENT.md) · [Check readiness](docs/READINESS.md) · [Run or resume a campaign](docs/CAMPAIGNS.md) · [Reproduce a run](docs/REPRODUCE.md) |
 | [Experiment results](#experiment-results) | [Report archive](docs/results/README.md) · [Generate and publish reports](docs/RESULTS.md) · [Contribute hardware results](docs/HARDWARE_PARTICIPATION.md) |
 | [Documentation](#documentation) | [Validation](docs/VALIDATION.md) · [Security](docs/SECURITY.md) · [Workflows](docs/WORKFLOWS.md) · [Documentation roadmap](docs/DOCUMENTATION_REVIEW.md) |
