@@ -265,6 +265,8 @@ class RealCatalogTest(unittest.TestCase):
         for rel in up.LMSTUDIO_MENTIONS:
             text = (ROOT / rel).read_text(encoding='utf-8')
             self.assertTrue(any(form.format(PINNED_LMSTUDIO) in text for form in up.LMSTUDIO_PIN_FORMS), rel)
+            for form in up.LMSTUDIO_PIN_FORMS:      # a second place would be a dated note, which the next bump would rewrite
+                self.assertLessEqual(text.count(form.format(PINNED_LMSTUDIO)), 1, (rel, form))
 
 
 class BumpTest(unittest.TestCase):
