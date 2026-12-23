@@ -240,7 +240,7 @@ def launch_spec(config, state, workdir):
     protected={'--host','--port','--listen','--bind','--model','--model-path','--model_path','-m',
                '--served-model-name','--alias','--api-key','--api_key','--trust-remote-code','--config','--script',
                '--mcp-config','--before-load','--open','--websearch','--identifier','--context-length','--bind',
-               '--ttl','--lms','--state','--artifact-id','--expected-version','--import-mode','--keep-drafts','--engine',
+               '--ttl','--lms','--state','--artifact-id','--expected-version','--import-mode','--keep-drafts','--with-projector','--engine',
                # Set from launch options of the SGLang and vLLM recipes; a later duplicate would win and break the recorded
                # configuration (one request at a time, the GPU budget, the offload amount). The last one deletes the checkpoint.
                '--cpu-offload-gb','--max-running-requests','--mem-fraction-static','--delete-ckpt-after-loading'}

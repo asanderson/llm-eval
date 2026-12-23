@@ -134,9 +134,10 @@ def serve(args, load_args):
     listed = wait_until_listed(args.lms, key, wait)
     if listed is None:
         return fail(f'LM Studio did not list the imported model {key} within {wait} s; `lms ls --json` shows the models it has indexed')
-    if listed.get('vision') is True:
+    if listed.get('vision') is True and not args.with_projector:
         return fail(f'LM Studio lists {key} with image input: a vision projector (mmproj) lies beside the model file in its models folder. '
-                    'LM Studio would load it too, and the artifact lock does not cover it. Move the projector out of that folder')
+                    'LM Studio would load it too, and the artifact lock does not cover it. Move the projector out of that folder, '
+                    'or pass --with-projector to serve image tasks with it')
     argv = [args.lms, 'load', key, '--identifier', args.identifier, '--context-length', str(args.context_length),
             '--gpu', args.gpu, '--parallel', '1', '--exact', '--yes', *([] if args.keep_drafts else [NO_DRAFTS]), *load_args]
     code, out = run(argv, timeout=args.load_timeout)
@@ -194,6 +195,8 @@ def parser():
     s.add_argument('--load-timeout', type=int, default=900)
     s.add_argument('--expected-version')
     s.add_argument('--keep-drafts', action='store_true', help='leave the speculative decoding that LM Studio starts by itself as it is')
+    s.add_argument('--with-projector', action='store_true',
+                   help='serve image tasks: accept a vision projector (mmproj) that lies beside the model file; without this option it stops the launch')
     c = sub.add_parser('cleanup')
     c.add_argument('--lms', required=True)
     c.add_argument('--state', required=True)

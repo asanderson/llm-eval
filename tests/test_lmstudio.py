@@ -50,7 +50,8 @@ class FakeLms:
         elif argv[1] == 'ls':      # the shape LM Studio 0.4.28 answers: one entry per indexed model
             self.listings += 1
             models = [{'type': 'embedding', 'modelKey': 'text-embedding-nomic-embed-text-v1.5',
-                       'path': 'nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q4_K_M.gguf'}]
+                       'path': 'nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q4_K_M.gguf'},
+                      {'type': 'llm', 'modelKey': 'other', 'path': 'llm-eval/def456/model.gguf', 'vision': True}]      # another model's projector
             if self.imported and self.listed_after is not None and self.listings > self.listed_after:
                 models.append({'type': 'llm', 'modelKey': 'abc123', 'path': 'llm-eval/abc123/model.gguf',
                                'indexedModelIdentifier': 'llm-eval/abc123/model.gguf', 'vision': self.vision})
@@ -182,6 +183,12 @@ class SupervisorTests(unittest.TestCase):
                 self.assertEqual(fake.calls[-1], ['daemon', 'down'])
                 self.assertFalse((Path(tmp) / 'state.json').exists())
 
+    def test_a_server_for_image_tasks_loads_the_projector_when_it_is_asked_to(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = FakeLms(vision=True)
+            self.assertEqual(self.run_serve(tmp, fake, self.args(tmp) + ['--with-projector']), 'held')
+            self.assertNotIn('--with-projector', next(c for c in fake.calls if c[0] == 'load'))      # not an option of `lms load`
+
     def test_a_listing_without_the_image_flag_still_loads(self):
         for vision in (False, None):
             with self.subTest(vision=vision), tempfile.TemporaryDirectory() as tmp:
@@ -290,8 +297,9 @@ class LaunchAndSetupTests(unittest.TestCase):
             for extra in (tuned, ['--speculative-draft-simple'], ['--speculative-draft-model=llm-eval/x/y.gguf']):
                 with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, 'speculative_decoding'):
                     argv('disabled', extra)
-            with self.assertRaisesRegex(ValueError, 'controlled'):      # the supervisor's own option, not one of `lms load`
-                argv('disabled', [keep])
+            for option in (keep, '--with-projector'):      # the supervisor's own options, not ones of `lms load`
+                with self.subTest(option=option), self.assertRaisesRegex(ValueError, 'controlled'):
+                    argv('disabled', [option])
         # and the supervisor reads no shortened form of its options: `--keep` goes to `lms load`, which refuses it
         args, rest = lmstudio.parser().parse_known_args(self.serve_args() + ['--keep'])
         self.assertEqual((args.keep_drafts, rest), (False, ['--keep']))
