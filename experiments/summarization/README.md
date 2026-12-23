@@ -5,10 +5,11 @@
 Compare local models on summaries of frozen source text, transcripts or prepared
 visual evidence. The experiment uses the existing campaign planner, hardware
 binding, repeated requests, telemetry, report bundle and publication workflow.
-Ollama and the OpenAI-compatible chat endpoints of LM Studio, llama.cpp and
-ik_llama.cpp have been measured through the existing streaming adapter; ik_llama.cpp
-`40d4ad0` returns Muse Glimmer's reasoning as part of the answer, which the output
-contract rejects ([runs of 2026-12-15](../../docs/results/README.md#categorization-summarization-and-visual-analysis-on-llamacpp-and-ik_llamacpp-windows-2026-12-15)). CPU inference and CPU/GPU spillover are valid cases.
+Ollama and the OpenAI-compatible chat endpoints of LM Studio, KoboldCpp, llama.cpp
+and ik_llama.cpp have been measured through the existing streaming adapter;
+ik_llama.cpp `40d4ad0` returns Muse Glimmer 30B's reasoning as part of the answer,
+which the output contract rejects ([runs of 2026-12-15](../../docs/results/README.md#categorization-summarization-and-visual-analysis-on-llamacpp-and-ik_llamacpp-windows-2026-12-15)),
+and does not start with Muse Glimmer 1.5 30B. CPU inference and CPU/GPU spillover are valid cases.
 
 **This experiment measures automated proxies, not factual correctness.** It
 reports ROUGE-L, key-fact phrase coverage, citation identifier validity and word
