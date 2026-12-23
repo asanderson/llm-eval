@@ -460,19 +460,23 @@ class LaunchTests(unittest.TestCase):
             redirected = lambda: [p for p in llama_cpp_config_files() if not str(p).startswith('/etc/')]  # noqa: E731
             with patch.dict(os.environ, variables), patch('llm_eval.launch.llama_cpp_config_files', redirected):
                 bases = [system, user] if os.name == 'nt' else [Path('/etc'), user]
-                self.assertEqual(llama_cpp_config_files(), [base / 'llama.cpp' / 'config.ini' for base in bases])
-                self.assertIn('--jinja', launch_spec(c, state, tmp)['argv'])      # no such file: the start goes ahead
-                found = user / 'llama.cpp' / 'config.ini'
-                found.parent.mkdir(parents=True)
-                found.write_text('chat-template = chatml\n', encoding='utf-8')      # its content is not read: the file is refused
-                with self.assertRaises(ValueError) as refused:
-                    launch_spec(c, state, tmp)
-                self.assertIn(str(found), str(refused.exception))
-                ik, ik_state = self.config(tmp, 'ik_llama.cpp')      # ik_llama.cpp reads no such file
-                self.assertIn('--jinja', launch_spec(ik, ik_state, tmp)['argv'])
+                folders = ('llama.cpp', 'llama')      # the second since llama.cpp a6e8ceb47e12
+                self.assertEqual(llama_cpp_config_files(), [base / folder / 'config.ini' for base in bases for folder in folders])
+                ik, ik_state = self.config(tmp, 'ik_llama.cpp')
+                for folder in folders:
+                    with self.subTest(folder=folder):
+                        self.assertIn('--jinja', launch_spec(c, state, tmp)['argv'])      # no such file: the start goes ahead
+                        found = user / folder / 'config.ini'
+                        found.parent.mkdir(parents=True)
+                        found.write_text('chat-template = chatml\n', encoding='utf-8')      # its content is not read: the file is refused
+                        with self.assertRaises(ValueError) as refused:
+                            launch_spec(c, state, tmp)
+                        self.assertIn(str(found), str(refused.exception))
+                        self.assertIn('--jinja', launch_spec(ik, ik_state, tmp)['argv'])      # ik_llama.cpp reads no such file
+                        found.unlink()
                 if os.name != 'nt':      # without XDG_CONFIG_HOME, the user file is under HOME/.config
                     del os.environ['XDG_CONFIG_HOME']
-                    self.assertEqual(llama_cpp_config_files()[1], home / '.config' / 'llama.cpp' / 'config.ini')
+                    self.assertEqual(llama_cpp_config_files()[2:], [home / '.config' / folder / 'config.ini' for folder in folders])
 
     def test_ollama_imports_a_split_gguf_from_the_directory_of_its_parts(self):
         # `FROM <first part>` makes Ollama fail with "has 1 shards, expected N"; it needs the directory of all parts.

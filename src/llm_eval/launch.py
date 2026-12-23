@@ -71,8 +71,10 @@ def split_gguf_directory(model_file):
 def llama_cpp_config_files():
     """The config.ini files llama.cpp applies to every llama-server start, system-wide first, before its environment and
     command line: common_params_apply_system_config in common/arg.cpp and fs_get_config_directory in common/common.cpp,
-    checked at llama.cpp 1579b0254527. One can set any option, the chat template and the sampling defaults included, and
-    nothing turns them off. ik_llama.cpp reads no such file."""
+    checked at llama.cpp 1579b0254527, which reads the `llama.cpp` folders, and 4aec11771dac: since a6e8ceb47e12
+    (2026-12-21) it also reads the `llama` folders, and moves a user file from the old folder to the new one. One can set
+    any option, the chat template and the sampling defaults included, and nothing turns them off. ik_llama.cpp reads no
+    such file."""
     if os.name=='nt':
         bases=[os.environ.get('PROGRAMDATA'),os.environ.get('APPDATA')]
     else:
@@ -81,7 +83,7 @@ def llama_cpp_config_files():
             import pwd
             with contextlib.suppress(KeyError):home=pwd.getpwuid(os.getuid()).pw_dir
         bases=['/etc',os.environ.get('XDG_CONFIG_HOME') or (home and os.path.join(home,'.config'))]
-    return [Path(base,'llama.cpp','config.ini') for base in bases if base]
+    return [Path(base,folder,'config.ini') for base in bases if base for folder in ('llama.cpp','llama')]
 
 
 # Platforms whose server is llama.cpp's llama-server: llama.cpp and ik_llama.cpp, and Ollama 0.40.21, which starts a
