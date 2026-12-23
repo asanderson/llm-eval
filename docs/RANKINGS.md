@@ -145,15 +145,15 @@ decision (2 tasks · 6 requests) **Best quality · 30 of 30 eligible pairs.**
 
 [All runs and settings](results/index/recommended/raider-wsl/decision-models.md)
 
-decision (2 tasks · 6 requests) **Best quality · 10 of 10 eligible pairs.**
+decision (2 tasks · 6 requests) **Best quality · 30 of 30 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | Decision accuracy | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---|
-| 1 | llm-eval-d1:locked | Ollama | 100.00% | 0.0119 | [2026-11-24](results/decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md "Job routing-decision-models-1-b72471bb152f") |
-| 2 | llm-eval-d1-omni:locked | Ollama | 100.00% | 0.01305 | [2026-11-24](results/decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md "Job routing-decision-models-1-473146c3e729") |
-| 3 | llm-eval-tev1-0.8b:locked | Ollama | 100.00% | 0.01703 | [2026-11-24](results/decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md "Job routing-decision-models-1-49a41a2986fd") |
-| 4 | llm-eval-laya:locked | Ollama | 100.00% | 0.01793 | [2026-11-24](results/decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md "Job routing-decision-models-1-8f34219dcce9") |
-| 5 | llm-eval-tev1:locked | Ollama | 100.00% | 0.03114 | [2026-11-24](results/decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md "Job routing-decision-models-1-c6e41214da48") |
+| 1 | llm-eval-laya | llama.cpp | 100.00% | 0.004853 | [2026-12-23](results/decision-models/campaign-20261223T180613Z-f3f8f92d-routing-decision-models-1/README.md "Job routing-decision-models-1-959b75a21b92") |
+| 2 | llm-eval-tev1-0.8b | llama.cpp | 100.00% | 0.008002 | [2026-12-23](results/decision-models/campaign-20261223T174217Z-e16d7dc7-routing-decision-models-1/README.md "Job routing-decision-models-1-acf588ac5997") |
+| 3 | llm-eval-d1 | llama.cpp | 100.00% | 0.01004 | [2026-12-23](results/decision-models/campaign-20261223T180316Z-45390703-routing-decision-models-1/README.md "Job routing-decision-models-1-1873ac8b36f8") |
+| 4 | llm-eval-d1:locked | Ollama | 100.00% | 0.0119 | [2026-11-24](results/decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md "Job routing-decision-models-1-b72471bb152f") |
+| 5 | llm-eval-d1-omni:locked | Ollama | 100.00% | 0.01305 | [2026-11-24](results/decision-models/campaign-20261124T224634Z-f70bba1c-routing-decision-models-1/README.md "Job routing-decision-models-1-473146c3e729") |
 
 ## Embedding models
 
