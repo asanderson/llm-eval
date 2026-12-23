@@ -1,0 +1,350 @@
+{
+  "experiment": {
+    "experiment_run_id": "summarization-summarization-1",
+    "experiment_id": "summarization",
+    "version": 1,
+    "mode": "evaluate",
+    "job_ids": [
+      "summarization-summarization-1-274cc7bc658a",
+      "summarization-summarization-1-63cd9605812e"
+    ],
+    "campaign_id": "summarization-raider-wsl-lmstudio-sum-muse-glimmer-1.5-30b-20261223-151552",
+    "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "summarization-summarization-1-274cc7bc658a",
+      "experiment_run_id": "summarization-summarization-1",
+      "experiment_id": "summarization",
+      "experiment_version": 1,
+      "mode": "evaluate",
+      "case_id": "lmstudio-muse-glimmer-1.5-30b",
+      "hardware_config_id": "raider-wsl",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-wsl2-ubuntu-26.04",
+        "attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 29.3 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 148 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. The LM Studio desktop app (Linux AppImage) is open in the guest under WSLg. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. Measured in the WSL2 guest (Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, WSL 2.7.12.0): MemTotal 51.0 GiB, swap 0 MiB; .wslconfig [wsl2] memory=52GB, processors=24, swap=0. The model files lie on the guest's ext4 disk (the WSL virtual disk on the Windows C: volume). The campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB. The LM Studio app runs outside that scope. The driver drops the guest's page cache once before each model load (never while requests run) and waits until the Windows host shows 14336 MiB available and no page-outs; a sampler on the Windows host records its paging during each campaign. Server: LM Studio 0.4.30+2 (llama.cpp-linux-x86_64-nvidia-cuda-avx2@2.86.0 engine) on 127.0.0.1:1234, started by the repository supervisor (python -m llm_eval.lmstudio serve), which imported the file by hard link and loaded it alone in the desktop app that the operator opened in the WSL2 guest under WSLg."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "repeats": 3,
+        "warmups": 1,
+        "max_output_tokens": 768,
+        "seed": 7,
+        "temperature": 0,
+        "sampling": "greedy",
+        "save_outputs": true,
+        "synthetic": false,
+        "identity": {
+          "harness": "lmstudio",
+          "model": "muse-glimmer-1.5-30b"
+        },
+        "config": {
+          "platform": "lmstudio",
+          "protocol": "openai",
+          "model_id": "muse-glimmer-1.5-30b",
+          "served_model": "llm-eval-muse-glimmer-1.5-30b",
+          "model_revision": "huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF revision 916bf4e6737f6e99751310a7d4c569f21da516aa",
+          "model_sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+          "template_sha256": "ea996e9c9830d740c1527fbd51a3dd88ef2633bbfce9a6e969b2d617af5f5be3",
+          "backend_version": "lmstudio 0.4.30+2",
+          "quantization": "Q4_K_S",
+          "context_tokens": 16384,
+          "timeout_s": 1800,
+          "speculative_decoding": "disabled",
+          "placement_notes": "LM Studio 0.4.30+2 (llama.cpp-linux-x86_64-nvidia-cuda-avx2@2.86.0 engine) loaded the file alone through the repository supervisor with --gpu max and context 16384, one parallel slot; lms ps: {\"architecture\": \"muse-glimmer\", \"contextLength\": 16384, \"engine\": \"llama.cpp\", \"identifier\": \"llm-eval-muse-glimmer-1.5-30b\", \"parallel\": 1, \"path\": \"llm-eval/ded20b3bb3e9/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf\", \"quantization\": {\"bits\": 4, \"name\": \"Q4_K\"}, \"sizeBytes\": 15686273440, \"vision\": false}; nvidia-smi showed 1021 MiB of GPU memory in use before the load and 16028 MiB after it (LM Studio reports no layer split; with --gpu max it requests every layer on the GPU). The file is byte-identical to the model layer the Ollama arm ran. Template: the chat template in the GGUF header (tokenizer.chat_template), which LM Studio applies; template_sha256 is its SHA-256 (17034 characters). Thinking left at the model default: a probe before the run showed reasoning with no option (58 reasoning tokens, 264 reasoning characters, 74 completion tokens, finish reason stop) and reasoning_effort none did not stop it (58 reasoning tokens, 264 reasoning characters, 74 completion tokens, finish reason stop), so its reasoning counts against the output cap. The Ollama arm sent think=low. Sampling greedy: temperature 0 plus repeat_penalty 1.0, presence_penalty 0 and frequency_penalty 0, so that the repeat penalty of 1.1 that LM Studio 0.4.30+2 applies by default (its global default) does not apply. Speculative decoding: the run records it as disabled; the LM Studio supervisor passes --no-speculative-draft-mtp to `lms load`, and LM Studio's server log of this load shows no MTP draft context. LM Studio 0.4.30+2 runs from its Linux AppImage (LM-Studio-0.4.30-2-x64.AppImage, SHA-256 308d74790d3b441e8a3029e96c6993f44309da3cc354b3f0e46ee9c10a2f4944 as observed; the vendor publishes no checksum), which the operator opened in the guest under WSLg before the campaign; the app runs outside the memory scope of the campaign. The supervisor imported the GGUF into LM Studio by hard link (the file is on the guest disk).",
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-wsl2-ubuntu-26.04",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 29.3 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 148 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. The LM Studio desktop app (Linux AppImage) is open in the guest under WSLg. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. Measured in the WSL2 guest (Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, WSL 2.7.12.0): MemTotal 51.0 GiB, swap 0 MiB; .wslconfig [wsl2] memory=52GB, processors=24, swap=0. The model files lie on the guest's ext4 disk (the WSL virtual disk on the Windows C: volume). The campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB. The LM Studio app runs outside that scope. The driver drops the guest's page cache once before each model load (never while requests run) and waits until the Windows host shows 14336 MiB available and no page-outs; a sampler on the Windows host records its paging during each campaign. Server: LM Studio 0.4.30+2 (llama.cpp-linux-x86_64-nvidia-cuda-avx2@2.86.0 engine) on 127.0.0.1:1234, started by the repository supervisor (python -m llm_eval.lmstudio serve), which imported the file by hard link and loaded it alone in the desktop app that the operator opened in the WSL2 guest under WSLg."
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "5e2034e7fe50ee88aada67058f35dac47b559cc1f353977e549e48d6545dc0de",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "382f44a15dd7f392390c176458d2b2f9e0fa93a8cded91f1a515b6e121d0ec11"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "d146a61ecfa8f3fb7850e38bd5b0f13dc28b0d00454630b1801bb6e0c4578801"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "502d5c935447129f4197888991fe743d9bc3a9a512098b3ecb1ac685627f012f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "6090596ada8b3e34a3c78e4a8536c95c0146ce1c5c1ff7bef756c3da6f2f0a7b"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f6ef5c7587c41693858524f6dea7f01672bcb72e3accb02d57eb744a81ded325"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "summarization-summarization-1-63cd9605812e",
+      "experiment_run_id": "summarization-summarization-1",
+      "experiment_id": "summarization",
+      "experiment_version": 1,
+      "mode": "evaluate",
+      "case_id": "lmstudio-muse-glimmer-1.5-30b-json",
+      "hardware_config_id": "raider-wsl",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-wsl2-ubuntu-26.04",
+        "attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 29.3 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 148 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. The LM Studio desktop app (Linux AppImage) is open in the guest under WSLg. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. Measured in the WSL2 guest (Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, WSL 2.7.12.0): MemTotal 51.0 GiB, swap 0 MiB; .wslconfig [wsl2] memory=52GB, processors=24, swap=0. The model files lie on the guest's ext4 disk (the WSL virtual disk on the Windows C: volume). The campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB. The LM Studio app runs outside that scope. The driver drops the guest's page cache once before each model load (never while requests run) and waits until the Windows host shows 14336 MiB available and no page-outs; a sampler on the Windows host records its paging during each campaign. Server: LM Studio 0.4.30+2 (llama.cpp-linux-x86_64-nvidia-cuda-avx2@2.86.0 engine) on 127.0.0.1:1234, started by the repository supervisor (python -m llm_eval.lmstudio serve), which imported the file by hard link and loaded it alone in the desktop app that the operator opened in the WSL2 guest under WSLg."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "repeats": 3,
+        "warmups": 1,
+        "max_output_tokens": 768,
+        "seed": 7,
+        "temperature": 0,
+        "sampling": "greedy",
+        "save_outputs": true,
+        "synthetic": false,
+        "identity": {
+          "harness": "lmstudio",
+          "model": "muse-glimmer-1.5-30b-json"
+        },
+        "config": {
+          "platform": "lmstudio",
+          "protocol": "openai",
+          "model_id": "muse-glimmer-1.5-30b-json",
+          "served_model": "llm-eval-muse-glimmer-1.5-30b",
+          "model_revision": "huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF revision 916bf4e6737f6e99751310a7d4c569f21da516aa",
+          "model_sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+          "template_sha256": "ea996e9c9830d740c1527fbd51a3dd88ef2633bbfce9a6e969b2d617af5f5be3",
+          "backend_version": "lmstudio 0.4.30+2",
+          "quantization": "Q4_K_S",
+          "context_tokens": 16384,
+          "timeout_s": 1800,
+          "speculative_decoding": "disabled",
+          "placement_notes": "LM Studio 0.4.30+2 (llama.cpp-linux-x86_64-nvidia-cuda-avx2@2.86.0 engine) loaded the file alone through the repository supervisor with --gpu max and context 16384, one parallel slot; lms ps: {\"architecture\": \"muse-glimmer\", \"contextLength\": 16384, \"engine\": \"llama.cpp\", \"identifier\": \"llm-eval-muse-glimmer-1.5-30b\", \"parallel\": 1, \"path\": \"llm-eval/ded20b3bb3e9/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf\", \"quantization\": {\"bits\": 4, \"name\": \"Q4_K\"}, \"sizeBytes\": 15686273440, \"vision\": false}; nvidia-smi showed 1021 MiB of GPU memory in use before the load and 16028 MiB after it (LM Studio reports no layer split; with --gpu max it requests every layer on the GPU). The file is byte-identical to the model layer the Ollama arm ran. Template: the chat template in the GGUF header (tokenizer.chat_template), which LM Studio applies; template_sha256 is its SHA-256 (17034 characters). Thinking left at the model default: a probe before the run showed reasoning with no option (58 reasoning tokens, 264 reasoning characters, 74 completion tokens, finish reason stop) and reasoning_effort none did not stop it (58 reasoning tokens, 264 reasoning characters, 74 completion tokens, finish reason stop), so its reasoning counts against the output cap. The Ollama arm sent think=low. Request option response_format json_schema with the schema {\"type\": \"object\"} (LM Studio structured output, constrains decoding to a JSON object) is a second controlled setting of this case, the closest LM Studio match to Ollama's format=json: LM Studio rejects the type json_object. Sampling greedy: temperature 0 plus repeat_penalty 1.0, presence_penalty 0 and frequency_penalty 0, so that the repeat penalty of 1.1 that LM Studio 0.4.30+2 applies by default (its global default) does not apply. Speculative decoding: the run records it as disabled; the LM Studio supervisor passes --no-speculative-draft-mtp to `lms load`, and LM Studio's server log of this load shows no MTP draft context. LM Studio 0.4.30+2 runs from its Linux AppImage (LM-Studio-0.4.30-2-x64.AppImage, SHA-256 308d74790d3b441e8a3029e96c6993f44309da3cc354b3f0e46ee9c10a2f4944 as observed; the vendor publishes no checksum), which the operator opened in the guest under WSLg before the campaign; the app runs outside the memory scope of the campaign. The supervisor imported the GGUF into LM Studio by hard link (the file is on the guest disk).",
+          "request_options": {
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "name": "answer",
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-wsl2-ubuntu-26.04",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 29.3 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 148 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. The LM Studio desktop app (Linux AppImage) is open in the guest under WSLg. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. Measured in the WSL2 guest (Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, WSL 2.7.12.0): MemTotal 51.0 GiB, swap 0 MiB; .wslconfig [wsl2] memory=52GB, processors=24, swap=0. The model files lie on the guest's ext4 disk (the WSL virtual disk on the Windows C: volume). The campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB. The LM Studio app runs outside that scope. The driver drops the guest's page cache once before each model load (never while requests run) and waits until the Windows host shows 14336 MiB available and no page-outs; a sampler on the Windows host records its paging during each campaign. Server: LM Studio 0.4.30+2 (llama.cpp-linux-x86_64-nvidia-cuda-avx2@2.86.0 engine) on 127.0.0.1:1234, started by the repository supervisor (python -m llm_eval.lmstudio serve), which imported the file by hard link and loaded it alone in the desktop app that the operator opened in the WSL2 guest under WSLg."
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "06dc0e8c470c35025ba8641ae5e69f5677a08cd92282c3e8a025f757c545f50f",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "382f44a15dd7f392390c176458d2b2f9e0fa93a8cded91f1a515b6e121d0ec11"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "d146a61ecfa8f3fb7850e38bd5b0f13dc28b0d00454630b1801bb6e0c4578801"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "502d5c935447129f4197888991fe743d9bc3a9a512098b3ecb1ac685627f012f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "6090596ada8b3e34a3c78e4a8536c95c0146ce1c5c1ff7bef756c3da6f2f0a7b"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f6ef5c7587c41693858524f6dea7f01672bcb72e3accb02d57eb744a81ded325"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "5e019f98074e83c1d72d1a27d8e970bbc3ac47f180b41925de95cdd4ce871255",
+    "57f956e87bfbd787d51dacf34160b33cb502915f8542b42083a3d49b3a5f27c7",
+    "fe7338a3e034392cddc18267c2d14b1fc2e72fce232a0d05422dde98e5b199ca",
+    "ac5b394ae2a8c0214fd71e9e3b0815f14701e10d5ee0aea6156b22032ba349f7",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "60a273ba540be7f7b601dbe4ca201af2e10685a64b71d26f8d818de67540e434",
+    "382f44a15dd7f392390c176458d2b2f9e0fa93a8cded91f1a515b6e121d0ec11",
+    "d146a61ecfa8f3fb7850e38bd5b0f13dc28b0d00454630b1801bb6e0c4578801",
+    "502d5c935447129f4197888991fe743d9bc3a9a512098b3ecb1ac685627f012f",
+    "6090596ada8b3e34a3c78e4a8536c95c0146ce1c5c1ff7bef756c3da6f2f0a7b",
+    "f6ef5c7587c41693858524f6dea7f01672bcb72e3accb02d57eb744a81ded325"
+  ]
+}
