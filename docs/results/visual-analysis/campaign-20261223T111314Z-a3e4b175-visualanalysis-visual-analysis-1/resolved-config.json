@@ -1,0 +1,387 @@
+{
+  "experiment": {
+    "experiment_run_id": "visualanalysis-visual-analysis-1",
+    "experiment_id": "visual-analysis",
+    "version": 1,
+    "mode": "evaluate",
+    "job_ids": [
+      "visualanalysis-visual-analysis-1-1534a1a3804b",
+      "visualanalysis-visual-analysis-1-199efcf8b46a"
+    ],
+    "campaign_id": "visual-analysis-raider-windows-llama.cpp-mistral-small3.1-24b-20261223t111258z",
+    "code_revision": "5c8c68d22e132bf2867f1eca803b9f1db6061709"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "visualanalysis-visual-analysis-1-1534a1a3804b",
+      "experiment_run_id": "visualanalysis-visual-analysis-1",
+      "experiment_id": "visual-analysis",
+      "experiment_version": 1,
+      "mode": "evaluate",
+      "case_id": "llama.cpp-mistral-small3.1-24b",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native",
+        "attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 30.2 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 153 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: llama-server of llama.cpp 1579b0254527 on 127.0.0.1:8130, started for this model and experiment by the step 6 content driver and stopped after its campaign, serving one model and its projector. Other model servers listening at the start: 127.0.0.1:11434 (ollama.exe)."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "repeats": 2,
+        "warmups": 1,
+        "max_output_tokens": 256,
+        "seed": 1,
+        "temperature": 0,
+        "sampling": "greedy",
+        "save_outputs": true,
+        "identity": {
+          "harness": "llama.cpp",
+          "model": "mistral-small3.1-24b"
+        },
+        "config": {
+          "platform": "llama.cpp",
+          "protocol": "openai",
+          "model_id": "mistral-small3.1-24b",
+          "served_model": "llm-eval-mistral-small3.1-24b",
+          "model_revision": "huggingface.co/lmstudio-community/Mistral-Small-3.1-24B-Instruct-2503-GGUF revision 411ec9d61b0710288b836414aeeb1b42437cfdba",
+          "model_sha256": "bf5cb7a4a45574d5ba2c328360d0dc6601c57653b3b1d2544be203cbade48176",
+          "template_sha256": "391b7940a4191b7667b3cb61a00afa18edf9f07541a30a042d836226e0782e1e",
+          "backend_version": "llama.cpp 1579b02545274244eb159d204218d8dfab37baf0",
+          "quantization": "Q4_K_M",
+          "context_tokens": 8192,
+          "timeout_s": 600,
+          "placement_notes": "llama-server of llama.cpp loaded the file alone with its projector mmproj-Mistral-Small-3.1-24B-Instruct-2503-f16.gguf (--mmproj), context 8192, one parallel slot, every layer requested on the GPU (-ngl 999); batch sizes, flash attention, KV cache types, image token limits and every other option at the build's defaults. The server log shows: architecture llama, n_ctx 8192, n_batch 2048, n_ubatch 512, flash attention auto, 41/41 layers offloaded to the GPU (NVIDIA GeForce RTX 5090 Laptop GPU, compute capability None), model buffers of 13302.36 MiB on the GPU and 360.0 MiB on the host, projector type pixtral; --fit printed 4 line(s), the first: \"0.00.171.028 I cmn  common_fit_a: fitting params to device memory ...\". nvidia-smi showed 1157 MiB of GPU memory in use before the load and 17142 MiB after it. The GGUF file is the one the LM Studio arm loaded in its greedy run of 2026-12-10 (sha256 bf5cb7a4a455, campaign-20261210T211510Z-1e98aa72). The Ollama arm ran the Ollama library's own file of mistral-small3.1:24b; this is a different GGUF file of the same weights. Template: the chat template in the GGUF header (tokenizer.chat_template), which llama-server renders itself (--jinja); template_sha256 is the SHA-256 of the GGUF template's own bytes. Before the run, the chat template the server's /props returned was compared with the GGUF template and was byte-identical to it (sha256 391b7940a419). No thinking switch sent: a probe on this server before the run returned no separate reasoning and no reasoning marker in the reply with no option (0 reasoning characters, 8 completion tokens, finish reason stop). The LM Studio arm sent no thinking option. The Ollama arm sent no think option. Sampling greedy: temperature 0 plus repeat_penalty 1.0, presence_penalty 0, frequency_penalty 0, dry_multiplier 0 and xtc_probability 0 (llm_eval.adapters.GREEDY_PENALTIES), sent with every request so that no penalty, DRY or XTC setting from the GGUF's general.sampling metadata or a server default applies. Speculative decoding off (speculative_decoding disabled): llama-server was started without a draft model or any draft option, and the harness fails a request whose reply counts draft tokens. llama-server of llama.cpp 1579b0254527 (build 1 (commit 1579b02), built with MSVC 19.44.35230.0 for x64), started as: llama-server.exe -m Mistral-Small-3.1-24B-Instruct-2503-Q4_K_M.gguf --host 127.0.0.1 --port 8130 -c 8192 -ngl 999 -t 16 --parallel 1 --alias llm-eval-mistral-small3.1-24b --jinja -lv 4 --mmproj mmproj-Mistral-Small-3.1-24B-Instruct-2503-f16.gguf. CUDA runtime: toolkit 13.3.1 (cudart 13.3.29, cuBLAS 13.6.0.2) from its bin\\x64. The process loaded cublas64_13.dll from CUDA Toolkit v13.3 bin\\x64, cublasLt64_13.dll from CUDA Toolkit v13.3 bin\\x64. Environment: CUDA_PATH and CUDA_PATH_V13_3 set to the CUDA 13.3 toolkit, its bin\\x64 and bin first on PATH; no inherited LLAMA_*, MTMD_* or GGML_* variable, which llama-server, its multimodal library and ggml read as settings (llm_eval.launch.backend_env and llamaserver.server_env; removed at this start: none was set); no llama.cpp config.ini present.",
+          "speculative_decoding": "disabled",
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 30.2 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 153 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: llama-server of llama.cpp 1579b0254527 on 127.0.0.1:8130, started for this model and experiment by the step 6 content driver and stopped after its campaign, serving one model and its projector. Other model servers listening at the start: 127.0.0.1:11434 (ollama.exe)."
+        },
+        "synthetic": false,
+        "vision": {
+          "encoder": "separate",
+          "projector_sha256": "f5add93ad360ef6ccba571bba15e8b4bd4471f3577440a8b18785f8707d987ed",
+          "preprocessing_notes": "Images go to llama-server as base64 data URLs in image_url content parts; llama.cpp 1579b0254527 decodes and resizes them in its own multimodal library (tools/mtmd) for the projector file mmproj-Mistral-Small-3.1-24B-Instruct-2503-f16.gguf (projector type pixtral as the server log printed it). The harness sets no resize, crop, frame-limit or vision-token option, and the server runs with its default image token limits; a check request before the run with the suite's first image (384x256) took 136 prompt tokens more than the same request without it; sequences are sent as ordered frames with their timestamps in the prompt."
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "ca7f933a1cf1e09441535cab06188e26af3bf0a60307e81e69384624f7d31ab0",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "60be635e771355b0e022d58c13dcc5b52c17e1501581e8d77930b6fe3380f33b"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f1f2042209ef813c27a5d693e588b3e719406a13f942ad25baa2c6d1b13a12d3"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "6e48c160db554a9ca95b27a36e9b44f5f6d71a1c4ddc8f96877af68a00faa588"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "5df536b4f9cffdaec8675b8b254d10154c920eb04563dd4d0484ea1622754490"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f6c77474ff592c577954d12ac5a1ca83baf08f39fea663296a6c25c419ba6b50"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "9a1ed6c4003868d7acaf8a4ad110b95ef709df3c45b158333cca94500b0aa329"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "2ffeb1dd99a820a7cf170f91b9099344d5a5e55ef619b5e602807778a3bdbd00"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "visualanalysis-visual-analysis-1-199efcf8b46a",
+      "experiment_run_id": "visualanalysis-visual-analysis-1",
+      "experiment_id": "visual-analysis",
+      "experiment_version": 1,
+      "mode": "evaluate",
+      "case_id": "llama.cpp-mistral-small3.1-24b-json",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native",
+        "attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 30.2 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 153 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: llama-server of llama.cpp 1579b0254527 on 127.0.0.1:8130, started for this model and experiment by the step 6 content driver and stopped after its campaign, serving one model and its projector. Other model servers listening at the start: 127.0.0.1:11434 (ollama.exe)."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "repeats": 2,
+        "warmups": 1,
+        "max_output_tokens": 256,
+        "seed": 1,
+        "temperature": 0,
+        "sampling": "greedy",
+        "save_outputs": true,
+        "identity": {
+          "harness": "llama.cpp",
+          "model": "mistral-small3.1-24b-json"
+        },
+        "config": {
+          "platform": "llama.cpp",
+          "protocol": "openai",
+          "model_id": "mistral-small3.1-24b-json",
+          "served_model": "llm-eval-mistral-small3.1-24b",
+          "model_revision": "huggingface.co/lmstudio-community/Mistral-Small-3.1-24B-Instruct-2503-GGUF revision 411ec9d61b0710288b836414aeeb1b42437cfdba",
+          "model_sha256": "bf5cb7a4a45574d5ba2c328360d0dc6601c57653b3b1d2544be203cbade48176",
+          "template_sha256": "391b7940a4191b7667b3cb61a00afa18edf9f07541a30a042d836226e0782e1e",
+          "backend_version": "llama.cpp 1579b02545274244eb159d204218d8dfab37baf0",
+          "quantization": "Q4_K_M",
+          "context_tokens": 8192,
+          "timeout_s": 600,
+          "placement_notes": "llama-server of llama.cpp loaded the file alone with its projector mmproj-Mistral-Small-3.1-24B-Instruct-2503-f16.gguf (--mmproj), context 8192, one parallel slot, every layer requested on the GPU (-ngl 999); batch sizes, flash attention, KV cache types, image token limits and every other option at the build's defaults. The server log shows: architecture llama, n_ctx 8192, n_batch 2048, n_ubatch 512, flash attention auto, 41/41 layers offloaded to the GPU (NVIDIA GeForce RTX 5090 Laptop GPU, compute capability None), model buffers of 13302.36 MiB on the GPU and 360.0 MiB on the host, projector type pixtral; --fit printed 4 line(s), the first: \"0.00.171.028 I cmn  common_fit_a: fitting params to device memory ...\". nvidia-smi showed 1157 MiB of GPU memory in use before the load and 17142 MiB after it. The GGUF file is the one the LM Studio arm loaded in its greedy run of 2026-12-10 (sha256 bf5cb7a4a455, campaign-20261210T211510Z-1e98aa72). The Ollama arm ran the Ollama library's own file of mistral-small3.1:24b; this is a different GGUF file of the same weights. Template: the chat template in the GGUF header (tokenizer.chat_template), which llama-server renders itself (--jinja); template_sha256 is the SHA-256 of the GGUF template's own bytes. Before the run, the chat template the server's /props returned was compared with the GGUF template and was byte-identical to it (sha256 391b7940a419). No thinking switch sent: a probe on this server before the run returned no separate reasoning and no reasoning marker in the reply with no option (0 reasoning characters, 8 completion tokens, finish reason stop). The LM Studio arm sent no thinking option. The Ollama arm sent no think option. Request option response_format json_schema with the schema {\"type\": \"object\"} is a second controlled setting of this case, the request the LM Studio arm sent: llama-server turns it into a grammar that constrains decoding to a JSON object (it treats response_format json_object the same way), the closest match to Ollama's format=json. Sampling greedy: temperature 0 plus repeat_penalty 1.0, presence_penalty 0, frequency_penalty 0, dry_multiplier 0 and xtc_probability 0 (llm_eval.adapters.GREEDY_PENALTIES), sent with every request so that no penalty, DRY or XTC setting from the GGUF's general.sampling metadata or a server default applies. Speculative decoding off (speculative_decoding disabled): llama-server was started without a draft model or any draft option, and the harness fails a request whose reply counts draft tokens. llama-server of llama.cpp 1579b0254527 (build 1 (commit 1579b02), built with MSVC 19.44.35230.0 for x64), started as: llama-server.exe -m Mistral-Small-3.1-24B-Instruct-2503-Q4_K_M.gguf --host 127.0.0.1 --port 8130 -c 8192 -ngl 999 -t 16 --parallel 1 --alias llm-eval-mistral-small3.1-24b --jinja -lv 4 --mmproj mmproj-Mistral-Small-3.1-24B-Instruct-2503-f16.gguf. CUDA runtime: toolkit 13.3.1 (cudart 13.3.29, cuBLAS 13.6.0.2) from its bin\\x64. The process loaded cublas64_13.dll from CUDA Toolkit v13.3 bin\\x64, cublasLt64_13.dll from CUDA Toolkit v13.3 bin\\x64. Environment: CUDA_PATH and CUDA_PATH_V13_3 set to the CUDA 13.3 toolkit, its bin\\x64 and bin first on PATH; no inherited LLAMA_*, MTMD_* or GGML_* variable, which llama-server, its multimodal library and ggml read as settings (llm_eval.launch.backend_env and llamaserver.server_env; removed at this start: none was set); no llama.cpp config.ini present.",
+          "speculative_decoding": "disabled",
+          "request_options": {
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "name": "answer",
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 30.2 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 153 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: llama-server of llama.cpp 1579b0254527 on 127.0.0.1:8130, started for this model and experiment by the step 6 content driver and stopped after its campaign, serving one model and its projector. Other model servers listening at the start: 127.0.0.1:11434 (ollama.exe)."
+        },
+        "synthetic": false,
+        "vision": {
+          "encoder": "separate",
+          "projector_sha256": "f5add93ad360ef6ccba571bba15e8b4bd4471f3577440a8b18785f8707d987ed",
+          "preprocessing_notes": "Images go to llama-server as base64 data URLs in image_url content parts; llama.cpp 1579b0254527 decodes and resizes them in its own multimodal library (tools/mtmd) for the projector file mmproj-Mistral-Small-3.1-24B-Instruct-2503-f16.gguf (projector type pixtral as the server log printed it). The harness sets no resize, crop, frame-limit or vision-token option, and the server runs with its default image token limits; a check request before the run with the suite's first image (384x256) took 136 prompt tokens more than the same request without it; sequences are sent as ordered frames with their timestamps in the prompt."
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "46c3a521394c753a2b801d30bb4aaea3e938f892f38894a07b6c7f74212fb770",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "60be635e771355b0e022d58c13dcc5b52c17e1501581e8d77930b6fe3380f33b"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f1f2042209ef813c27a5d693e588b3e719406a13f942ad25baa2c6d1b13a12d3"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "6e48c160db554a9ca95b27a36e9b44f5f6d71a1c4ddc8f96877af68a00faa588"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "5df536b4f9cffdaec8675b8b254d10154c920eb04563dd4d0484ea1622754490"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f6c77474ff592c577954d12ac5a1ca83baf08f39fea663296a6c25c419ba6b50"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "9a1ed6c4003868d7acaf8a4ad110b95ef709df3c45b158333cca94500b0aa329"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "2ffeb1dd99a820a7cf170f91b9099344d5a5e55ef619b5e602807778a3bdbd00"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "d68193c1f5fb6dff9aa776bd1c16c8421b116f74afa44e719a725cdbdf7e489f",
+    "304a95b67875e2b79f3b7d118b629332e5d1aa0c7c9a9b91199ee67035e6f8d9",
+    "8086d9e784df6d48b7cde3f0ae092229fa49df23d19105f71359c08eca3c3b8b",
+    "f6b55adda873a10284275b22e2ba12cb63a28e47639ea1debec6686518d4e91e",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "0507630fec6a3f3835925c308fefe614ee907a68de0b97113760d91e6c390282",
+    "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a",
+    "60be635e771355b0e022d58c13dcc5b52c17e1501581e8d77930b6fe3380f33b",
+    "f1f2042209ef813c27a5d693e588b3e719406a13f942ad25baa2c6d1b13a12d3",
+    "6e48c160db554a9ca95b27a36e9b44f5f6d71a1c4ddc8f96877af68a00faa588",
+    "5df536b4f9cffdaec8675b8b254d10154c920eb04563dd4d0484ea1622754490",
+    "f6c77474ff592c577954d12ac5a1ca83baf08f39fea663296a6c25c419ba6b50",
+    "9a1ed6c4003868d7acaf8a4ad110b95ef709df3c45b158333cca94500b0aa329",
+    "2ffeb1dd99a820a7cf170f91b9099344d5a5e55ef619b5e602807778a3bdbd00"
+  ]
+}

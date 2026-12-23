@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "experiment_id": "visual-analysis",
+  "experiment_run_id": "visualanalysis-visual-analysis-1",
+  "publication_id": "campaign-20261223T113021Z-a3ebf182-visualanalysis-visual-analysis-1",
+  "campaign_id": "visual-analysis-raider-wsl-ik_llama.cpp-mistral-small3.1-24b-20261223t112937z",
+  "created_utc": "2026-12-23T11:30:21.596725+00:00",
+  "code_revision": "ecb2e87fbf014a39a1d39b2865b8f730b1d81d0b",
+  "status": "complete",
+  "synthetic": false,
+  "coverage": [
+    {
+      "job_id": "visualanalysis-visual-analysis-1-94b9f59fa55f",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "visualanalysis-visual-analysis-1-d8f2ea6dc6bb",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    }
+  ],
+  "raw_records": 61,
+  "removed_fields": [
+    "absolute_path_values",
+    "backend_pid",
+    "endpoint",
+    "host",
+    "lock_root",
+    "output",
+    "python"
+  ],
+  "files": {
+    "diagrams/results/visual-analysis/campaign-20261223T113021Z-a3ebf182-visualanalysis-visual-analysis-1/latency.png": "df129291d6b6f26b0d88940f6a734b6a96a169da38948281e277e62f9f3e77fc",
+    "docs/results/visual-analysis/campaign-20261223T113021Z-a3ebf182-visualanalysis-visual-analysis-1/README.md": "c8cebf80a0be2b9edc83b6efec1c63dbc108a5723a6e7cf3100010c53f927dc3",
+    "docs/results/visual-analysis/campaign-20261223T113021Z-a3ebf182-visualanalysis-visual-analysis-1/benchmark-summary.csv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/results/visual-analysis/campaign-20261223T113021Z-a3ebf182-visualanalysis-visual-analysis-1/benchmark-summary.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "docs/results/visual-analysis/campaign-20261223T113021Z-a3ebf182-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz": "f206590bd6c70075123f699302128a5fa44901a23e270bb47b7f8060194ea01d",
+    "docs/results/visual-analysis/campaign-20261223T113021Z-a3ebf182-visualanalysis-visual-analysis-1/resolved-config.json": "3e82548672d4e1beba2bcf3c2a1d00f3178d6d43fc491a826206e8334007afa4",
+    "docs/results/visual-analysis/campaign-20261223T113021Z-a3ebf182-visualanalysis-visual-analysis-1/summary.csv": "2a5591ca1316711fe7854b6a07921731464c58a57201516ec8ffaa64436c5bd0",
+    "docs/results/visual-analysis/campaign-20261223T113021Z-a3ebf182-visualanalysis-visual-analysis-1/summary.json": "0af312a2f707ab2e2955af1be9bc1f874b59381ee5909c3fd18130553b5571d9",
+    "docs/results/visual-analysis/campaign-20261223T113021Z-a3ebf182-visualanalysis-visual-analysis-1/visual-analysis-summary.json": "2408559167b55dca8c70cf035bf1897050c489bec73ee56cdcb97b2a0a2186fb"
+  },
+  "report_fingerprint": "f6aba401fffe61bdecf3684fb05f9e106770cb921c16000d6affacad4283927a"
+}
