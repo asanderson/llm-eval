@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-12-22",
+  "checked_on": "2026-12-23",
   "qualification": "Recipe pins, not verified laptop installations. Transitive Python dependencies are captured with pip freeze after installation; not a fully hashed dependency lock.",
   "harness_packages": [
     "psutil==7.2.2"
@@ -22,13 +22,13 @@
     "ik_llama.cpp": {
       "kind": "cmake",
       "repository": "https://github.com/ikawrakow/ik_llama.cpp.git",
-      "revision": "5eab00f0f0e27f42949e0cb656db7e2172d34de6"
+      "revision": "4b410dc16a0a1a2857d2744f7e29f3e4a2145273"
     },
     "ktransformers": {
       "kind": "pip",
       "packages": [
-        "kt-kernel==0.7.2",
-        "sglang-kt==0.7.2"
+        "kt-kernel==0.7.3",
+        "sglang-kt==0.7.3"
       ],
       "cpu_backend": "AVX2",
       "source": "https://github.com/kvcache-ai/ktransformers/blob/a5d7ad90479c9e8bdee491c16bfd563fa9d70262/doc/en/kt-kernel/AVX2-Tutorial.md"
@@ -105,7 +105,7 @@
     "strata": {
       "kind": "strata",
       "repository": "https://github.com/Niko1221/Strata.git",
-      "revision": "7c98495a367b22cd968bb46f0a474058dbaf377b"
+      "revision": "715c2c3b1d19d4b87b1a930e20a3286d25765d11"
     },
     "lmstudio": {
       "kind": "lmstudio",
