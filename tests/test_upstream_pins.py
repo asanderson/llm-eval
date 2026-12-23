@@ -322,7 +322,8 @@ class BumpTest(unittest.TestCase):
         for rel in up.LMSTUDIO_MENTIONS:
             doc = (root / rel).read_text(encoding='utf-8')
             self.assertIn(NEXT_LMSTUDIO, doc)
-            self.assertNotIn(PINNED_LMSTUDIO, doc)
+            for form in up.LMSTUDIO_PIN_FORMS:      # a dated run may name the old version
+                self.assertNotIn(form.format(PINNED_LMSTUDIO), doc)
         self.assertEqual(result['touched'], ['catalog/installers.json', *up.LMSTUDIO_MENTIONS])
         self.assertIn(('README.md', PINNED_LMSTUDIO), result['stale'])
         self.assertIn(('README.md', PLATFORMS['strata']['revision'][:12]), result['stale'])

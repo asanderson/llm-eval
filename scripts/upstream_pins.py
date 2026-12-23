@@ -536,7 +536,7 @@ def markdown_summary(result: dict, issue: bool = False) -> str:
     if result["manual"]:
         lines += ["", "### Needs a manual decision", ""] + [f"- **{r.name}**: pinned `{r.pinned}`, upstream `{r.latest}`: {r.detail}" for r in result["manual"]]
     if result["stale"] and not issue:
-        lines += ["", "### Still spells a replaced pin (refresh by hand, or a test will keep asserting the old one)", ""]
+        lines += ["", "### Still spells a replaced pin (refresh by hand, or a test will keep asserting the old one; the version of a dated run stays)", ""]
         lines += [f"- `{rel}`: still names `{old}`" for rel, old in result["stale"]]
     if result["failures"]:
         lines += ["", "### Resolver failures", ""] + [f"- **{r.name}**: {r.detail}" for r in result["failures"]]
