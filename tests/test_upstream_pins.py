@@ -263,10 +263,24 @@ class RealCatalogTest(unittest.TestCase):
         for asset in p['lmstudio']['assets'].values():
             self.assertIn(p['lmstudio']['version'].replace('+', '-'), asset['url'])
         for rel in up.LMSTUDIO_MENTIONS:
-            self.assertIn(PINNED_LMSTUDIO, (ROOT / rel).read_text(encoding='utf-8'), rel)
+            text = (ROOT / rel).read_text(encoding='utf-8')
+            self.assertTrue(any(form.format(PINNED_LMSTUDIO) in text for form in up.LMSTUDIO_PIN_FORMS), rel)
 
 
 class BumpTest(unittest.TestCase):
+    def test_a_bump_moves_the_pin_in_the_docs_and_keeps_dated_versions(self):
+        root, net = fixture_root(), FakeNet()
+        doc = root / 'docs/PLATFORMS.md'
+        dated = f'In a check on 2026-10-20 LM Studio {PINNED_LMSTUDIO} ignored the option.\n'
+        doc.write_text(doc.read_text(encoding='utf-8') + dated, encoding='utf-8')
+        result = up.run(net, root, apply=True, today='2026-10-28')
+        text = doc.read_text(encoding='utf-8')
+        self.assertIn(dated, text)
+        self.assertIn(f'LMStudio --version {NEXT_LMSTUDIO}`', text)
+        self.assertIn(f'pins app version `{NEXT_LMSTUDIO}`', text)
+        self.assertIn('docs/PLATFORMS.md', result['touched'])
+        self.assertIn(('docs/PLATFORMS.md', PINNED_LMSTUDIO), result['stale'])      # named in the PR for a reader to judge
+
     def test_full_bump_rewrites_catalog_and_docs_and_reports_the_rest(self):
         root, net = fixture_root(), FakeNet()
         result = up.run(net, root, apply=True, today='2026-10-28')

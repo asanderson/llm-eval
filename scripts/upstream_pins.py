@@ -69,8 +69,10 @@ REPORT_ONLY_SOURCES = ("livebench",)
 # that release goes missing the pin stays and a manual decision is raised, never
 # a silent switch to HEAD.
 HEAD_FOLLOWERS = ("ik_llama.cpp",)
-# Files outside the catalog that spell the LM Studio app version.
+# Files outside the catalog that spell the LM Studio app version, and the words in which they name the pin. Any other
+# mention in them is of the version that a run or a check of a certain day used, which no bump changes.
 LMSTUDIO_MENTIONS = ("docs/PLATFORMS.md", "docs/READINESS.md")
+LMSTUDIO_PIN_FORMS = ("LMStudio --version {}", "pins app version `{}`")
 
 
 def vtuple(version: str):
@@ -442,15 +444,18 @@ def bump_lmstudio(net: Net, recipe: dict, rows: list) -> bool:
         return False
 
 
-def rewrite_mentions(root: pathlib.Path, old: str, new: str, files=LMSTUDIO_MENTIONS) -> list:
+def rewrite_mentions(root: pathlib.Path, old: str, new: str, files=LMSTUDIO_MENTIONS, forms=LMSTUDIO_PIN_FORMS) -> list:
+    """Move the pin where `files` name it in one of `forms`; stale_mentions reports what still spells `old`."""
     changed = []
     for rel in files:
         path = root / rel
         if not path.is_file():
             continue
-        text = path.read_text(encoding="utf-8")
-        if old in text:
-            path.write_text(text.replace(old, new), encoding="utf-8")
+        text = moved = path.read_text(encoding="utf-8")
+        for form in forms:
+            moved = moved.replace(form.format(old), form.format(new))
+        if moved != text:
+            path.write_text(moved, encoding="utf-8")
             changed.append(rel)
     return changed
 
