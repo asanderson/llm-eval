@@ -1,0 +1,112 @@
+{
+  "comparison_unit": "model package within a single publication, workload and named runtime",
+  "jobs": [
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "lfm3-audio",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "50cded45d477877354d98d9c45eb1ae36321781b471f69c77ade9e333f33ce1c",
+      "job_id": "transcription-transcription-1-fc4a809496fa",
+      "model": "lfm3-audio-2b",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "transcription/campaign-20261224T022523Z-1a754d40-transcription-transcription-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama-api-audio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7b7bcfd1183dcf503419fd4490ed702299116eb4562204ecf932da7b386073e1"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "gemma4-e4b",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "76ef7ff0a5bc4dd59e63fca800e071c063c20e95a20899f548183de24c1bbbb3",
+      "job_id": "transcription-transcription-1-189655fbcf45",
+      "model": "gemma4-e4b",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "transcription/campaign-20261224T022347Z-966ab781-transcription-transcription-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama-api-audio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7b7bcfd1183dcf503419fd4490ed702299116eb4562204ecf932da7b386073e1"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "granite",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "40e66472abd37e63348345a7b1d5edc755d1602fd8047425956500d9eb14d71e",
+      "job_id": "transcription-transcription-1-83bc1a6a2e24",
+      "model": "granite-speech-5.0-2b-q8_0",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "transcription/campaign-20261224T022112Z-cc522e10-transcription-transcription-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama-audio-cli",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7b7bcfd1183dcf503419fd4490ed702299116eb4562204ecf932da7b386073e1"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "whisper-turbo",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "dc5dc52a9dc9d48156e7b99ee520095473e6afb4b02a0dfe811998526b8a5c2e",
+      "job_id": "transcription-transcription-1-e8c85df2cd43",
+      "model": "whisper-large-v3-turbo-float16",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "transcription/campaign-20261224T021600Z-f01afd1e-transcription-transcription-1/README.md",
+      "router_revision": null,
+      "runtime": "openai-whisper",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7b7bcfd1183dcf503419fd4490ed702299116eb4562204ecf932da7b386073e1"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "whisper",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "34452b5276e1e8ac1dbb4a20a8dcb85c9b92ebe45be9f72e7537c3fe0ab9cd4a",
+      "job_id": "transcription-transcription-1-b28c460f44dc",
+      "model": "whisper-large-v3-float16",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "transcription/campaign-20261224T020825Z-ed91db93-transcription-transcription-1/README.md",
+      "router_revision": null,
+      "runtime": "openai-whisper",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7b7bcfd1183dcf503419fd4490ed702299116eb4562204ecf932da7b386073e1"
+        ]
+      }
+    }
+  ],
+  "matched_groups": {},
+  "schema_version": 1
+}

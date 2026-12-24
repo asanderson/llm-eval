@@ -16,7 +16,7 @@ This review follows 359 published reports and 752 jobs through December 10, 2026
 | [Prepare a memo for review](review/SPECIALIZED.md#legal-models) | The best automated result on the Windows ranking is 6/16 on fictional matters. Review is pending. | Blind review of support, disposition, critical errors and editing time. |
 | [Run a model larger than VRAM](review/SYSTEMS.md#model-offloading) | Short smoke answers can hide paging, incomplete reasoning and large output length differences. | Paired placement trials with fixed-length diagnostics and a separate graded workload. |
 | [Summarize meetings](review/CONTENT.md#summarization) | A negated action can pass the phrase proxy on the four-document pilot. | Supported claims, omissions, corrections and reviewer effort on new meetings. |
-| [Transcribe calls](review/CONTENT.md#transcription) | The fewest errors came from a pipeline slower than real time. | Speaker-disjoint calls and word errors among pipelines able to keep up. |
+| [Transcribe calls](review/CONTENT.md#transcription) | On Windows the fewest errors came from a pipeline slower than real time (1.054). In WSL2 it ran [at 0.981 on 2026-12-24](results/README.md#transcription-of-five-models-in-wsl2-and-gemma-4-e4b-again-on-windows-without-drafts-2026-12-24). | Speaker-disjoint calls and word errors among pipelines able to keep up. |
 | [Read images and sequences](review/CONTENT.md#visual-analysis) | 20 of 25 eligible Windows pairs get all five tasks right. | New scenes, legibility changes, temporal counterexamples and separate format scoring. |
 
 ## Why the workload mix matters

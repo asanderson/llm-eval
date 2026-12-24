@@ -6,6 +6,8 @@
 
 | Model and runtime | Job status | Completed | Checks passed | Prompt tokens observed | Time until text appears (median s) | Placement evidence | Source |
 |---|---|---:|---:|---:|---:|---|---|
+| muse-glimmer15-30b-int4-q4_k · ik_llama.cpp | succeeded | 27/27 | 24/27 | 164–187 | 4.52 | 53 of 53 layers reported on GPU, 721 MiB of weights in host memory | [Report](../../../hardware-fit/campaign-20261224T020036Z-dd53c25b-fit-hardware-fit-1/README.md) |
+| muse-glimmer15-30b-int4-q4_k · KoboldCpp | succeeded | 27/27 | 24/27 | 22–45 | 0.524 | 53 of 53 layers reported on GPU, 721 MiB of weights in host memory | [Report](../../../hardware-fit/campaign-20261224T020036Z-dd53c25b-fit-hardware-fit-1/README.md) |
 | muse-glimmer15-30b-int4-q4_k · LM Studio | succeeded | 27/27 | 24/27 | 164–187 | 4.75 | fit inferred from device memory, layer count unknown | [Report](../../../hardware-fit/campaign-20261223T215353Z-430e9ee6-fit-hardware-fit-1/README.md) |
 | muse-glimmer15-30b-int4-q4_k · ik_llama.cpp | failed | not recorded | unscored | not recorded | not recorded | 53 of 53 layers reported on GPU | [Report](../../../hardware-fit/campaign-20261223T202910Z-2999c451-fit-hardware-fit-1/README.md) |
 | muse-glimmer15-30b-int4-q4_k · KoboldCpp | succeeded | 27/27 | 24/27 | 22–45 | 0.524 | 53 of 53 layers reported on GPU, 721 MiB of weights in host memory | [Report](../../../hardware-fit/campaign-20261223T202910Z-2999c451-fit-hardware-fit-1/README.md) |
@@ -55,6 +57,8 @@ Device-wide memory includes other processes. The reserve is the minimum free mem
 
 | Date / model / runtime | Prompt tokens observed | Context window requested (tokens) | Peak used / total (MiB) | Reserve (MiB) | Fit verdict |
 |---|---:|---:|---:|---:|---|
+| 2026-12-24 · muse-glimmer15-30b-int4-q4_k · ik_llama.cpp | 164–187 | 8192 | 16731 / 24463 | 2048 | in_vram |
+| 2026-12-24 · muse-glimmer15-30b-int4-q4_k · koboldcpp | 22–45 | 8192 | 16471 / 24463 | 2048 | in_vram |
 | 2026-12-23 · muse-glimmer15-30b-int4-q4_k · lmstudio | 164–187 | 8192 | 15955 / 24463 | 2048 | in_vram |
 | 2026-12-23 · muse-glimmer15-30b-int4-q4_k · ik_llama.cpp | not recorded | 8192 | 16341 / 24463 | 2048 | not_assessed |
 | 2026-12-23 · muse-glimmer15-30b-int4-q4_k · koboldcpp | 22–45 | 8192 | 16216 / 24463 | 2048 | in_vram |
@@ -142,13 +146,25 @@ Choose a dated report in the table. The manifest pins the code revision. Config 
 
 [Read the reproduction recipe](../../../../REPRODUCE.md) · [Download the comparison manifest](hardware-fit.json).
 
-For the newest listed job (muse-glimmer15-30b-int4-q4_k-lmstudio) run this from the repository root.
+For the newest listed job (muse-glimmer15-30b-int4-q4_k-ik_llama.cpp) run this from the repository root.
+
+```sh
+llm-eval result-inputs --input docs/results/hardware-fit/campaign-20261224T020036Z-dd53c25b-fit-hardware-fit-1 --job fit-hardware-fit-1-ca48cb2719df
+```
+
+<details><summary>Copy the input command for another job</summary>
+
+2026-12-24 · muse-glimmer15-30b-int4-q4_k · koboldcpp
+
+```sh
+llm-eval result-inputs --input docs/results/hardware-fit/campaign-20261224T020036Z-dd53c25b-fit-hardware-fit-1 --job fit-hardware-fit-1-1254c5f744c8
+```
+
+2026-12-23 · muse-glimmer15-30b-int4-q4_k · lmstudio
 
 ```sh
 llm-eval result-inputs --input docs/results/hardware-fit/campaign-20261223T215353Z-430e9ee6-fit-hardware-fit-1 --job fit-hardware-fit-1-5ad417066824
 ```
-
-<details><summary>Copy the input command for another job</summary>
 
 2026-12-23 · muse-glimmer15-30b-int4-q4_k · ik_llama.cpp
 
@@ -422,6 +438,8 @@ One row per published job, newest first. A completed request can still fail its 
 
 | Date | Model / runtime | Mode and status | Actual workload | Completed | Checks passed | Median wall s | First visible text s | Backend decode tok/s | Evidence |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
+| 2026-12-24 | muse-glimmer15-30b-int4-q4_k · ik_llama.cpp | measured · succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 4.54 | 4.52 | 40.8 | [Report](../../../hardware-fit/campaign-20261224T020036Z-dd53c25b-fit-hardware-fit-1/README.md) · [Config](../../../hardware-fit/campaign-20261224T020036Z-dd53c25b-fit-hardware-fit-1/resolved-config.json) · [Manifest](../../../hardware-fit/campaign-20261224T020036Z-dd53c25b-fit-hardware-fit-1/manifest.json) · [CSV](../../../hardware-fit/campaign-20261224T020036Z-dd53c25b-fit-hardware-fit-1/summary.csv) · [Raw](../../../hardware-fit/campaign-20261224T020036Z-dd53c25b-fit-hardware-fit-1/raw/measurements.jsonl.gz) |
+| 2026-12-24 | muse-glimmer15-30b-int4-q4_k · koboldcpp | measured · succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 0.524 | 0.524 | not recorded | [Report](../../../hardware-fit/campaign-20261224T020036Z-dd53c25b-fit-hardware-fit-1/README.md) · [Config](../../../hardware-fit/campaign-20261224T020036Z-dd53c25b-fit-hardware-fit-1/resolved-config.json) · [Manifest](../../../hardware-fit/campaign-20261224T020036Z-dd53c25b-fit-hardware-fit-1/manifest.json) · [CSV](../../../hardware-fit/campaign-20261224T020036Z-dd53c25b-fit-hardware-fit-1/summary.csv) · [Raw](../../../hardware-fit/campaign-20261224T020036Z-dd53c25b-fit-hardware-fit-1/raw/measurements.jsonl.gz) |
 | 2026-12-23 | muse-glimmer15-30b-int4-q4_k · lmstudio | measured · succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 4.78 | 4.75 | not recorded | [Report](../../../hardware-fit/campaign-20261223T215353Z-430e9ee6-fit-hardware-fit-1/README.md) · [Config](../../../hardware-fit/campaign-20261223T215353Z-430e9ee6-fit-hardware-fit-1/resolved-config.json) · [Manifest](../../../hardware-fit/campaign-20261223T215353Z-430e9ee6-fit-hardware-fit-1/manifest.json) · [CSV](../../../hardware-fit/campaign-20261223T215353Z-430e9ee6-fit-hardware-fit-1/summary.csv) · [Raw](../../../hardware-fit/campaign-20261223T215353Z-430e9ee6-fit-hardware-fit-1/raw/measurements.jsonl.gz) |
 | 2026-12-23 | muse-glimmer15-30b-int4-q4_k · ik_llama.cpp | measured · failed | not recorded | not recorded | unscored | not recorded | not recorded | not recorded | [Report](../../../hardware-fit/campaign-20261223T202910Z-2999c451-fit-hardware-fit-1/README.md) · [Config](../../../hardware-fit/campaign-20261223T202910Z-2999c451-fit-hardware-fit-1/resolved-config.json) · [Manifest](../../../hardware-fit/campaign-20261223T202910Z-2999c451-fit-hardware-fit-1/manifest.json) · [CSV](../../../hardware-fit/campaign-20261223T202910Z-2999c451-fit-hardware-fit-1/summary.csv) · [Raw](../../../hardware-fit/campaign-20261223T202910Z-2999c451-fit-hardware-fit-1/raw/measurements.jsonl.gz) |
 | 2026-12-23 | muse-glimmer15-30b-int4-q4_k · koboldcpp | measured · succeeded | 9 tasks × 3 measured attempts | 27/27 | 24/27 | 0.524 | 0.524 | not recorded | [Report](../../../hardware-fit/campaign-20261223T202910Z-2999c451-fit-hardware-fit-1/README.md) · [Config](../../../hardware-fit/campaign-20261223T202910Z-2999c451-fit-hardware-fit-1/resolved-config.json) · [Manifest](../../../hardware-fit/campaign-20261223T202910Z-2999c451-fit-hardware-fit-1/manifest.json) · [CSV](../../../hardware-fit/campaign-20261223T202910Z-2999c451-fit-hardware-fit-1/summary.csv) · [Raw](../../../hardware-fit/campaign-20261223T202910Z-2999c451-fit-hardware-fit-1/raw/measurements.jsonl.gz) |

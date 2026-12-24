@@ -17,7 +17,7 @@ Read each table from left to right after the server name. Higher quality wins, t
 | [Legal models](#legal-models) | [raider-windows](#legal-models-raider-windows-windows-11-native) · [raider-wsl](#legal-models-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
 | [Model offloading](#model-offloading) | [raider-windows](#model-offloading-raider-windows-windows-11-native) · [raider-windows-20-layers](#model-offloading-raider-windows-20-layers-windows-11-native) · [raider-windows-32-layers](#model-offloading-raider-windows-32-layers-windows-11-native) · [raider-wsl](#model-offloading-raider-wsl-windows-11-wsl2-ubuntu-26.04) · [raider-wsl-20-layers](#model-offloading-raider-wsl-20-layers-windows-11-wsl2-ubuntu-26.04) · [raider-wsl-32-layers](#model-offloading-raider-wsl-32-layers-windows-11-wsl2-ubuntu-26.04) |
 | [Summarization](#summarization) | [raider-windows](#summarization-raider-windows-windows-11-native) · [raider-wsl](#summarization-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
-| [Transcription](#transcription) | [raider-windows](#transcription-raider-windows-windows-11-native) |
+| [Transcription](#transcription) | [raider-windows](#transcription-raider-windows-windows-11-native) · [raider-wsl](#transcription-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
 | [Visual analysis](#visual-analysis) | [raider-windows](#visual-analysis-raider-windows-windows-11-native) · [raider-wsl](#visual-analysis-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
 
 ## Categorization
@@ -30,7 +30,7 @@ Read each table from left to right after the server name. Higher quality wins, t
 
 [All runs and settings](results/index/recommended/raider-windows/categorization.md)
 
-multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) · single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap). Each column averages the workloads equally. Linked scores follow the same order. **Best quality · 46 of 63 eligible pairs.**
+multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) · single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap). Each column averages the workloads equally. Linked scores follow the same order. **Best quality · 47 of 64 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | Macro-F1 | Exact accuracy | Mean of medians (s) ↓ | Scores by workload |
 |---:|---|---|---:|---:|---:|---|
@@ -42,7 +42,7 @@ multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) ·
 
 <details><summary>Top five by workload and settings</summary>
 
-multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) **Best quality · 52 of 66 eligible pairs.**
+multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) **Best quality · 53 of 67 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | Macro-F1 | Exact accuracy | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
@@ -52,7 +52,7 @@ multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) **
 | 4 | nemotron-3.5-lightning-latest | Ollama | 100.00% | 100.00% | 0.1818 | [2026-12-03](results/categorization/campaign-20261203T040124Z-6af8fcaf-categorization-categorization-2/README.md "Job categorization-categorization-2-600260516dde") |
 | 5 | medgemma2-e4b-json | Ollama | 100.00% | 100.00% | 0.1847 | [2026-12-10](results/categorization/campaign-20261210T195112Z-b8a94d70-categorization-categorization-2/README.md "Job categorization-categorization-2-0308a53c2b2e") |
 
-single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap) **Best quality · 58 of 74 eligible pairs.**
+single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap) **Best quality · 59 of 75 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | Macro-F1 | Exact accuracy | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
@@ -70,7 +70,7 @@ single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap) *
 
 [All runs and settings](results/index/recommended/raider-wsl/categorization.md)
 
-multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) · single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap). Each column averages the workloads equally. Linked scores follow the same order. **Best quality · 45 of 62 eligible pairs.**
+multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) · single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap). Each column averages the workloads equally. Linked scores follow the same order. **Best quality · 46 of 63 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | Macro-F1 | Exact accuracy | Mean of medians (s) ↓ | Scores by workload |
 |---:|---|---|---:|---:|---:|---|
@@ -82,7 +82,7 @@ multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) ·
 
 <details><summary>Top five by workload and settings</summary>
 
-multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) **Best quality · 50 of 65 eligible pairs.**
+multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) **Best quality · 51 of 66 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | Macro-F1 | Exact accuracy | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
@@ -92,7 +92,7 @@ multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) **
 | 4 | gemma4-26b | llama.cpp | 100.00% | 100.00% | 0.1729 | [2026-12-23](results/categorization/campaign-20261223T141749Z-f0d5021d-categorization-categorization-2/README.md "Job categorization-categorization-2-f2226e5d89f2") |
 | 5 | gemma4-26b | Ollama | 100.00% | 100.00% | 0.198 | [2026-12-23](results/categorization/campaign-20261223T142945Z-f81825fd-categorization-categorization-2/README.md "Job categorization-categorization-2-807833cbef73") |
 
-single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap) **Best quality · 57 of 73 eligible pairs.**
+single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap) **Best quality · 58 of 74 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | Macro-F1 | Exact accuracy | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
@@ -290,7 +290,7 @@ Only runs with an in-VRAM verdict qualify. Short prompts cannot establish the ma
 
 [All runs and settings](results/index/recommended/raider-windows/hardware-fit.md)
 
-measured (9 tasks · 27 requests · 8192 context tokens · 2048 output cap) **Best quality · 5 of 28 eligible pairs.**
+measured (9 tasks · 27 requests · 8192 context tokens · 2048 output cap) **Best quality · 5 of 29 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | Checks passed | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---|
@@ -306,7 +306,7 @@ measured (9 tasks · 27 requests · 8192 context tokens · 2048 output cap) **Be
 
 [All runs and settings](results/index/recommended/raider-wsl/hardware-fit.md)
 
-measured (9 tasks · 27 requests · 8192 context tokens · 2048 output cap) **Best quality · 5 of 28 eligible pairs.**
+measured (9 tasks · 27 requests · 8192 context tokens · 2048 output cap) **Best quality · 5 of 29 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | Checks passed | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---|
@@ -428,7 +428,7 @@ Phrase and citation checks are proxies. A human still needs to check factual acc
 
 [All runs and settings](results/index/recommended/raider-windows/summarization.md)
 
-evaluate (4 tasks · 12 requests · 16384 context tokens · 768 output cap) **Best quality · 2 of 76 eligible pairs.**
+evaluate (4 tasks · 12 requests · 16384 context tokens · 768 output cap) **Best quality · 2 of 77 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | Proxy passes | Key fact recall | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
@@ -444,7 +444,7 @@ evaluate (4 tasks · 12 requests · 16384 context tokens · 768 output cap) **Be
 
 [All runs and settings](results/index/recommended/raider-wsl/summarization.md)
 
-evaluate (4 tasks · 12 requests · 16384 context tokens · 768 output cap) **Best quality · 1 of 76 eligible pairs.**
+evaluate (4 tasks · 12 requests · 16384 context tokens · 768 output cap) **Best quality · 1 of 77 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | Proxy passes | Key fact recall | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
@@ -473,8 +473,24 @@ transcribe (9 clips · 227 reference words) **Best quality · 1 of 5 eligible pa
 | 1 | whisper-large-v3-float16 | openai-whisper | 4.41% | 1.054 | [2026-12-02](results/transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md "Job transcription-transcription-1-ed72236227f8") |
 | 2 | whisper-large-v3-turbo-float16 | openai-whisper | 5.29% | 0.6315 | [2026-12-03](results/transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md "Job transcription-transcription-1-47804539b139") |
 | 3 | granite-speech-5.0-2b-q8_0 | ollama-audio-cli | 5.73% | 0.0553 | [2026-12-02](results/transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md "Job transcription-transcription-1-74350ec7a244") |
-| 4 | gemma4-e4b | ollama-api-audio | 6.61% | 0.0396 | [2026-12-03](results/transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md "Job transcription-transcription-1-801cc6ae0a7a") |
+| 4 | gemma4-e4b | ollama-api-audio | 7.05% | 0.05442 | [2026-12-24](results/transcription/campaign-20261224T030137Z-70b9c1d7-transcription-transcription-1/README.md "Job transcription-transcription-1-801cc6ae0a7a") |
 | 5 | lfm3-audio-2b | ollama-api-audio | 33.48% | 0.03329 | [2026-12-03](results/transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md "Job transcription-transcription-1-1f3fa72fecd8") |
+
+<a id="transcription-raider-wsl-windows-11-wsl2-ubuntu-26.04"></a>
+
+### raider-wsl · windows-11-wsl2-ubuntu-26.04
+
+[All runs and settings](results/index/recommended/raider-wsl/transcription.md)
+
+transcribe (9 clips · 227 reference words) **Best quality · 1 of 5 eligible pairs.**
+
+| Rank | Model as tested | Server or runtime | Word error rate ↓ | RTF ↓ | Report |
+|---:|---|---|---:|---:|---|
+| 1 | whisper-large-v3-float16 | openai-whisper | 4.41% | 0.9809 | [2026-12-24](results/transcription/campaign-20261224T020825Z-ed91db93-transcription-transcription-1/README.md "Job transcription-transcription-1-b28c460f44dc") |
+| 2 | whisper-large-v3-turbo-float16 | openai-whisper | 5.29% | 0.5664 | [2026-12-24](results/transcription/campaign-20261224T021600Z-f01afd1e-transcription-transcription-1/README.md "Job transcription-transcription-1-e8c85df2cd43") |
+| 3 | granite-speech-5.0-2b-q8_0 | ollama-audio-cli | 5.73% | 0.03098 | [2026-12-24](results/transcription/campaign-20261224T022112Z-cc522e10-transcription-transcription-1/README.md "Job transcription-transcription-1-83bc1a6a2e24") |
+| 4 | gemma4-e4b | ollama-api-audio | 6.61% | 0.034 | [2026-12-24](results/transcription/campaign-20261224T022347Z-966ab781-transcription-transcription-1/README.md "Job transcription-transcription-1-189655fbcf45") |
+| 5 | lfm3-audio-2b | ollama-api-audio | 33.48% | 0.01975 | [2026-12-24](results/transcription/campaign-20261224T022523Z-1a754d40-transcription-transcription-1/README.md "Job transcription-transcription-1-fc4a809496fa") |
 
 ## Visual analysis
 
@@ -486,7 +502,7 @@ transcribe (9 clips · 227 reference words) **Best quality · 1 of 5 eligible pa
 
 [All runs and settings](results/index/recommended/raider-windows/visual-analysis.md)
 
-evaluate (5 tasks · 10 requests · 8192 context tokens · 256 output cap) **Best quality · 43 of 56 eligible pairs.**
+evaluate (5 tasks · 10 requests · 8192 context tokens · 256 output cap) **Best quality · 45 of 58 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | Exact accuracy | Field accuracy | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
@@ -502,7 +518,7 @@ evaluate (5 tasks · 10 requests · 8192 context tokens · 256 output cap) **Bes
 
 [All runs and settings](results/index/recommended/raider-wsl/visual-analysis.md)
 
-evaluate (5 tasks · 10 requests · 8192 context tokens · 256 output cap) **Best quality · 43 of 54 eligible pairs.**
+evaluate (5 tasks · 10 requests · 8192 context tokens · 256 output cap) **Best quality · 45 of 56 eligible pairs.**
 
 | Rank | Model as tested | Server or runtime | Exact accuracy | Field accuracy | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
