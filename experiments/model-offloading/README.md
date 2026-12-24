@@ -20,7 +20,7 @@ Eleven platforms: **[llama.cpp][llama-cpp], [ik_llama.cpp][ik-llama], [KTransfor
 
 Three environments: **[native Ubuntu 26.04][ubuntu-download]**, **[native Windows 11 Pro][windows-download]**, and **[Windows 11 Pro][windows-download] + [WSL2][wsl-install] + [Ubuntu 26.04][ubuntu-download]**. Native Windows means no WSL, Linux container, or compatibility layer. WSL measurements remain a separate environment even though their user space is Ubuntu.
 
-The [model catalog](../../catalog/models.json) has **38 entries**: the original 24 selections/reference exclusions, five [LiveBench-informed additions](../../docs/LIVEBENCH.md#additional-providers-and-models) from DeepSeek, Z.AI, Mistral AI, and Microsoft, two Nemotron 3.5 Super VL entries from the LiveBench discovery, Muse Glimmer 30B and Inkling 2 Mini from the [candidate review](../../docs/MODEL_CANDIDATES.md), Qwen4 35B-A3B and two MedGemma 2 models from the review of new publisher repositories of 2026-12-03, Mistral 5 Nano Preview from the LiveBench discovery of 2026-12-16, and Muse Glimmer 1.5 30B from the Ollama library on 2026-12-20. It deliberately does not invent three qualifying releases for every provider. Downloadable weights do not automatically have an OSI-style software license; model-specific terms are recorded in the [model recommendations](../../docs/MODELS.md). Browse the [complete model link directory](#model-links) below.
+The [model catalog](../../catalog/models.json) has **39 entries**: the original 24 selections/reference exclusions, five [LiveBench-informed additions](../../docs/LIVEBENCH.md#additional-providers-and-models) from DeepSeek, Z.AI, Mistral AI, and Microsoft, two Nemotron 3.5 Super VL entries from the LiveBench discovery, Muse Glimmer 30B and Inkling 2 Mini from the [candidate review](../../docs/MODEL_CANDIDATES.md), Qwen4 35B-A3B and two MedGemma 2 models from the review of new publisher repositories of 2026-12-03, Mistral 5 Nano Preview from the LiveBench discovery of 2026-12-16, Muse Glimmer 1.5 30B from the Ollama library on 2026-12-20, and Nemotron-Labs Cascade 3 30B from the nightly model pin check of 2026-12-24. It deliberately does not invent three qualifying releases for every provider. Downloadable weights do not automatically have an OSI-style software license; model-specific terms are recorded in the [model recommendations](../../docs/MODELS.md). Browse the [complete model link directory](#model-links) below.
 
 ## Downloads and setup references
 
@@ -216,7 +216,7 @@ Official publisher repositories for all catalog entries are listed below. These 
 
 | Provider | Model cards and source weights |
 |---|---|
-| NVIDIA | [NVIDIA-Nemotron-3-Nano-30B-A3B-BF16][model-nemotron-nano-30b]; [Llama-3_3-Nemotron-Super-49B-v1_5][model-nemotron-super-49b]; [NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4][model-nemotron-super-120b] (conditional); [NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16][model-nemotron-super-vl-120b] (conditional); [NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4][model-nemotron-super-vl-120b-nvfp4] (conditional) |
+| NVIDIA | [NVIDIA-Nemotron-3-Nano-30B-A3B-BF16][model-nemotron-nano-30b]; [Llama-3_3-Nemotron-Super-49B-v1_5][model-nemotron-super-49b]; [NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4][model-nemotron-super-120b] (conditional); [NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16][model-nemotron-super-vl-120b] (conditional); [NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4][model-nemotron-super-vl-120b-nvfp4] (conditional); [Nemotron-Labs-Cascade-3-30B-A3B][model-nemotron-cascade3-30b] |
 | OpenAI | [gpt-oss-120b][model-gpt-oss-120b] (conditional); [gpt-oss-safeguard-120b][model-gpt-oss-safeguard-120b] (conditional); [gpt-oss-20b][model-gpt-oss-20b] (in-VRAM control) |
 | xAI | [grok-1][model-grok-1] (excluded); [grok-2][model-grok-2] (excluded) |
 | Google | [gemma-4-31B-it][model-gemma4-31b]; [gemma-4-26B-A4B-it][model-gemma4-26b-moe]; [gemma-3-27b-it][model-gemma3-27b]; [medgemma-2-26B-A4B-it][model-medgemma2-26b-moe] (conditional); [medgemma-2-E4B-it][model-medgemma2-e4b] (in-VRAM control) |
@@ -284,6 +284,7 @@ The project's existing [MIT license](../../LICENSE) is preserved. Backend and mo
 [model-nemotron-super-120b]: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4
 [model-nemotron-super-vl-120b]: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16
 [model-nemotron-super-vl-120b-nvfp4]: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4
+[model-nemotron-cascade3-30b]: https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
 [model-gpt-oss-120b]: https://huggingface.co/openai/gpt-oss-120b
 [model-gpt-oss-safeguard-120b]: https://huggingface.co/openai/gpt-oss-safeguard-120b
 [model-gpt-oss-20b]: https://huggingface.co/openai/gpt-oss-20b

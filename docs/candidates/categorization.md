@@ -137,12 +137,12 @@ Every candidate the review rejected, with the reason. With the check's correctio
 
 ## Deferred
 
-Models without published weights. Each can be reviewed again once its weights appear.
+Models that had no published weights on 2026-12-08. Each can be reviewed again once its weights appear.
 
 | Model | Developer | What is missing |
 |---|---|---|
 | Viridian-1-8B-Preview | Sber AI (ai-forever) | Weights: the repository, created 2026-11-24, holds only a README and a logo. Only pretraining and midtraining checkpoints exist, in other repositories. |
-| GLM-5.4 | Z.ai | Weights: Ollama and LM Studio offer it from their clouds only, and its discovery record is deferred until 2027-01-15. At 744B parameters (Ollama page) it would be too large anyway. |
+| GLM-5.4 | Z.ai | Nothing any more: Z.ai published the weights on Hugging Face on 2026-12-23. At 754B parameters it is too large, and it is rejected in [`catalog/model-discovery.json`](../../catalog/model-discovery.json) since 2026-12-24. |
 
 ## Found by the check, not yet reviewed
 
@@ -152,6 +152,7 @@ The independent check found these models, which the review did not list. They ha
 |---|---|---|
 | Nemotron 3.5 Bolt 74B-A9B (NVIDIA, US) | Fits in VRAM. The official `NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf` is 22.02 GB, plus a 1.73 GB projector that text-only runs do not need. Ollama `nemotron-3.5-bolt:latest` is the same model (IQ2_XXS), and the Ollama 0.40.5 notes say it is tuned for a 24 GB NVIDIA GPU. It is derived from Nemotron 3.5 Super VL, under OpenMDW-1.1, ungated, with thinking on and off. KoboldCpp 1.124.2 added it. Created 2026-10-07, before the date bound, and not catalogued. | [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF), [Ollama](https://ollama.com/library/nemotron-3.5-bolt), [Ollama 0.40.5](https://github.com/ollama/ollama/releases/tag/v0.40.5), [KoboldCpp releases](https://github.com/LostRuins/koboldcpp/releases) |
 | Nemotron Cascade 2 30B-A3B (NVIDIA, US) | Post-trained from Nemotron 3 Nano 30B-A3B Base, under the NVIDIA Open Model License, with 31.58B parameters. Ollama `nemotron-cascade-2` is 24.27 GB at Q4_K_M, with the same renderer as `nemotron-3-nano`. Same family as Nemotron 3.5 Lightning, which scored 8/8 and 6/6. Not catalogued. | [Hugging Face](https://huggingface.co/nvidia/Nemotron-Cascade-2-30B-A3B), [Ollama](https://ollama.com/library/nemotron-cascade-2) |
+| Nemotron-Labs Cascade 3 30B-A3B (NVIDIA, US) | Added here on 2026-12-24, from the nightly model pin check: published on 2026-12-18, trained from the same base model as Cascade 2, under OpenMDW-1.1, ungated, with thinking on and off. Catalogued as `nemotron-cascade3-30b`. bartowski's Q4_K_S is 22.45 GB. | [Hugging Face](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B), [GGUF](https://huggingface.co/bartowski/Nemotron-Labs-Cascade-3-30B-A3B-GGUF) |
 | Nemotron 3.5 Bolt E4B and E2B (NVIDIA, US) | Small NVIDIA post-trains of Gemma 4 E4B (created 2026-10-05) and E2B (2026-11-18), under OpenMDW-1.1. Ollama `nemotron-3.5-bolt:e4b` is 7.9 GB (model layer 6.18 GB) and needs Ollama 0.40.10 or later. The review mentioned the Bolt family only in an open question. | [E4B](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16), [E2B](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16), [Ollama tags](https://ollama.com/library/nemotron-3.5-bolt/tags) |
 | Gemma 4 12B, E4B and E2B (Google, US) | Apache-2.0, not catalogued. Ollama `gemma4:12b` is 8.02 GB (Q4_K_M). It uses the Gemma 4 renderer, with which `think: false` and `reasoning_effort: none` worked for the 31B. Gemma 4 E4B was already measured in transcription. | [Ollama tags](https://ollama.com/library/gemma4/tags) |
 | Granite Vision 5.0 4B (IBM, US) | Built on Granite 4.1 3B (IBM) and Google's SigLIP2, under Apache-2.0. Its official GGUF repository was created 2026-12-01, inside the date bound, and its Q4_K_M file is 2.10 GB (architecture `granite`). Small and probably weak at this task, and not recorded. | [model](https://huggingface.co/ibm-granite/granite-vision-5.0-4b), [GGUF](https://huggingface.co/ibm-granite/granite-vision-5.0-4b-GGUF) |
