@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "experiment_id": "transcription",
+  "experiment_run_id": "transcription-transcription-1",
+  "publication_id": "campaign-20261224T021600Z-f01afd1e-transcription-transcription-1",
+  "campaign_id": "transcription-wsl-whisper-turbo",
+  "created_utc": "2026-12-24T02:16:00.904149+00:00",
+  "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+  "status": "complete",
+  "synthetic": false,
+  "coverage": [
+    {
+      "job_id": "transcription-transcription-1-e8c85df2cd43",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    }
+  ],
+  "raw_records": 447,
+  "removed_fields": [
+    "absolute_path_values",
+    "host",
+    "lock_root",
+    "output",
+    "python"
+  ],
+  "files": {
+    "diagrams/results/transcription/campaign-20261224T021600Z-f01afd1e-transcription-transcription-1/latency.png": "ae0428b42f57e1a8dca156bf3f60442eb230244e8898aacff0f21fe66bcf3247",
+    "docs/results/transcription/campaign-20261224T021600Z-f01afd1e-transcription-transcription-1/README.md": "7288230c92755fe7d8ecf08685c67c34dc503da8d61de0d0f4beedda5ec69108",
+    "docs/results/transcription/campaign-20261224T021600Z-f01afd1e-transcription-transcription-1/benchmark-summary.csv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/results/transcription/campaign-20261224T021600Z-f01afd1e-transcription-transcription-1/benchmark-summary.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "docs/results/transcription/campaign-20261224T021600Z-f01afd1e-transcription-transcription-1/raw/measurements.jsonl.gz": "8345512a5d35b767ada6e5e3326d4730c98a5845e04c6bc0f0e8456bef007900",
+    "docs/results/transcription/campaign-20261224T021600Z-f01afd1e-transcription-transcription-1/resolved-config.json": "3f7208026e094e98896ae2dd32bf6d03084f0160569c14bd01b9a4f76d21b43f",
+    "docs/results/transcription/campaign-20261224T021600Z-f01afd1e-transcription-transcription-1/summary.csv": "b6f99cc3458276c4fccad43af8e844f22ceb60a53ec10aa51d9b664c76f97604",
+    "docs/results/transcription/campaign-20261224T021600Z-f01afd1e-transcription-transcription-1/summary.json": "2c5122ced12408f87ef40b29a21de920cd312ae2537339562b44067e919ccec6",
+    "docs/results/transcription/campaign-20261224T021600Z-f01afd1e-transcription-transcription-1/transcription-summary.json": "e46aba53d6773ec74dcaf09f2f9f5331a37478ecd30a2bd7458d526536dd07dc"
+  },
+  "report_fingerprint": "795e68e8f071ce362b7be4c2a5a75780a0c8e32a08952c47265eacbef13710d3"
+}

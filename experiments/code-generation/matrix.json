@@ -22,6 +22,7 @@
   },
   "models": [
     {"id": "qwen25-coder-7b", "tier": "small", "quantization": "Q4_K_M", "source": "bartowski/Qwen2.5-Coder-7B-Instruct-GGUF", "primary": true},
+    {"id": "granite42-8b", "tier": "small", "quantization": "Q4_K_M", "source": "ibm-granite/granite-4.2-8b-GGUF"},
     {"id": "qwen35-9b", "tier": "small", "quantization": "Q4_K_M", "source": "bartowski/Qwen_Qwen3.5-9B-GGUF"},
     {"id": "qwen25-coder-14b", "tier": "medium", "quantization": "Q4_K_M", "source": "bartowski/Qwen2.5-Coder-14B-Instruct-GGUF", "primary": true},
     {"id": "phi4-14b", "tier": "medium", "quantization": "Q4_K_M", "source": "bartowski/phi-4-GGUF"},
