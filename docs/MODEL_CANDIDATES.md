@@ -149,6 +149,24 @@ Nothing in this table has been measured in this experiment. A score is that of t
 
 Left out, with the evidence and the reason, on [the review's page](candidates/code-generation.md#left-out): Gemma 4 31B, whose 4-bit files leave no room for its cache and whose newest LiveBench Coding score is the lowest of its release; the dense 32B models at Q4_K_M; Qwen3-Coder-30B-A3B and Devstral Small 2, whose only independent scores are of a lower class than those of the files in their tiers; the candidates that the review put before the owner and the owner did not choose (Nemotron Nano 9B V2 and Falcon-H1R-7B for `small`; Nemotron 3.5 Super VL 120B, Qwen3-Next-80B-A3B, GLM-4.6V and Qwen3-Coder-Next for `xlarge`); models of more than 250 billion parameters, of which a file just above the memory of the machine holds fewer than 3 bits per weight; the models of the list of 2026-12-07 without an independent score of their own in a leaderboard (Granite 4.2 30B, Rnj-1, Gemma 4 12B, gpt-oss-20b, Laguna XS 2.1 and S 2.1, Kimi-Dev-72B); files between 68 and 74 GiB, whose tier changes between a native OS and WSL2; and everything in [Too large for the Raider](#too-large-for-the-raider).
 
+## Tool use
+
+The [tool use experiment](../experiments/tool-use/README.md) measures 11 files on five servers, chosen by published evidence, independent sources first. The choice is provisional until the sources are read again on the measuring machine. Nothing in this table has been measured in this experiment. Evidence, sizes and known risks are on [the review's page](candidates/tool-use.md).
+
+| Tier | Model | Developer | GGUF file | US model |
+|---|---|---|---|---|
+| small | [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B), primary | Alibaba (Qwen) | bartowski Q4_K_M | no |
+| small | [Granite 4.2 8B](https://huggingface.co/ibm-granite/granite-4.2-8b) | IBM | publisher's Q4_K_M | yes |
+| medium | [gpt-oss-20b](https://huggingface.co/openai/gpt-oss-20b), primary | OpenAI | ggml-org MXFP4 | yes |
+| medium | [Gemma 4 12B](https://huggingface.co/google/gemma-4-12B-it) | Google | lmstudio-community Q4_K_M | yes |
+| medium | [Phi-4-reasoning-plus](https://huggingface.co/microsoft/Phi-4-reasoning-plus), negative control | Microsoft | bartowski Q4_K_M | yes |
+| large | [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B), primary | Alibaba (Qwen) | unsloth UD-Q4_K_XL | no |
+| large | [Gemma 4 26B-A4B](https://huggingface.co/google/gemma-4-26B-A4B-it) | Google | lmstudio-community Q4_K_M | yes |
+| large | [Qwen3.6-27B](https://huggingface.co/Qwen/Qwen3.6-27B) | Alibaba (Qwen) | bartowski Q4_K_M | no |
+| xlarge | [Qwen4 35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B), primary | Alibaba (Qwen) | bartowski Q4_K_M | no |
+| xlarge | [gpt-oss-120b](https://huggingface.co/openai/gpt-oss-120b) | OpenAI | ggml-org MXFP4 | yes |
+| xlarge | Qwen3.8-27B, as above | Alibaba (Qwen) | unsloth Q8_0 | no |
+
 ## Content experiments
 
 Reviews of 2026-12-08, the first for the four content experiments. Until then "every relevant model" was undefined for them: their runs used the models that were installed. Each review has its own page, which lists every model found with the decision and the reason. An independent check of each review confirmed most of its claims; its corrections are applied, and claims it could not confirm are marked unverified. Nothing in the "to measure" tables has been measured for these experiments, and every download needs approval. Many models appear in several experiments, so the download totals below overlap.

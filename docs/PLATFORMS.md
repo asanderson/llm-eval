@@ -189,3 +189,20 @@ The [code generation experiment](../experiments/code-generation/README.md) start
 - **Ollama imports by copying.** `ollama create` copies the weights into its store, so an Ollama job needs free disk space of the size of the model again, and the import of a large file takes minutes before the first request. Ollama loads a model on its first request, so the job asks for the load before the suite starts: the load is then no part of a measured request, as on the other harnesses, and a refusal ends the job with `load_failed` before any task is sent.
 - **Reasoning.** Ollama takes `think` with a request; the OpenAI-compatible endpoints of the other harnesses take no such field from these cases. The generated cases send it only for a model whose matrix entry sets `think`, and none does, so a model that thinks by default thinks on every harness, inside the output cap. Until 2026-12-09 the Ollama cases switched reasoning off, which no other harness did. KoboldCpp builds its own chat prompt, which has skipped a model's reasoning and changed scores in published runs. Compare a model across harnesses with that in mind.
 - **Files larger than memory.** What each harness does with a `2xlarge` file has not been measured here. llama.cpp maps the file and reads pages as it needs them; a harness that checks free memory before loading may refuse the file. A refusal, an out-of-memory error or a load that outlasts `load_timeout_s` is recorded as `load_failed` with the line the backend logged. A run that completes has `disk_streamed` when the system read more bytes from the drive during the run than the weights hold, and `disk_read_once` when it did not, which is what a file that fits in the installed memory can give.
+
+## Tool calling
+
+The [tool use experiment](../experiments/tool-use/README.md) starts its own server for every measured job, through the same managed launcher as code generation, on llama.cpp, ik_llama.cpp, Ollama, LM Studio and KoboldCpp. A case that names another platform is refused. The table follows the servers' documents and source as read on 2026-12-24; nothing in it has been measured here. The protocol checks of a run are the record of what a server did.
+
+| Lane | API | Port of the generated cases | How a tool call is made |
+|---|---|---|---|
+| llama.cpp, ik_llama.cpp | `/v1/chat/completions` | 8120, 8121 | `--jinja`, added by the launcher: the template of the GGUF file, and a parser derived from it |
+| Ollama | `/api/chat` | 11435 | a renderer and parser of Ollama's own for some model families, the template of the GGUF file through its llama-server for others |
+| LM Studio | `/v1/chat/completions` | 1234 | native tool use for some families, a default text format for the others |
+| KoboldCpp | `/v1/chat/completions` | 8122 | `--jinjatools`: the template of the model, for calls too |
+| KoboldCpp, universal mode | `/v1/chat/completions` | 8122 | without that flag, KoboldCpp's own procedure; measured for the primary models only |
+
+- **Ollama has no `tool_choice` and no `parallel_tool_calls`.** The checks that need them report `unsupported_by_design`, which is not a failure of the model.
+- **KoboldCpp's universal mode** generates twice to make a call and keeps all calls of a turn to one tool. Its scores and times are not comparable with those of the other lanes.
+- **Templates decide the result.** Different code can render the same GGUF file on different servers, so a difference between two lanes is not a difference of the model. A job records what llama.cpp, ik_llama.cpp and Ollama report about the template; LM Studio and KoboldCpp report nothing.
+- **Context.** Every case sets the context size. Ollama is told not to cut or shift the history, and a trial whose counted tokens exceed the budget is invalid.

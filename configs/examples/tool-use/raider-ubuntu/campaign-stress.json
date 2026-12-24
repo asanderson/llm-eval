@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "id": "tool-use-raider-ubuntu-stress",
+  "inventory": "inventory.json",
+  "phases": [
+    {
+      "id": "tools",
+      "experiments": [
+        {
+          "id": "tool-use",
+          "version": 1,
+          "mode": "evaluate",
+          "cases": [
+            "stress-small",
+            "stress-medium",
+            "stress-large",
+            "stress-xlarge"
+          ],
+          "hardware_configs": [
+            "raider-ubuntu"
+          ]
+        }
+      ]
+    }
+  ],
+  "execution": {
+    "max_parallel_jobs": 1,
+    "measurement_isolation": "physical-host"
+  },
+  "reporting": {
+    "on_experiment_end": true,
+    "include_outputs": false,
+    "publish": {
+      "mode": "none"
+    }
+  }
+}

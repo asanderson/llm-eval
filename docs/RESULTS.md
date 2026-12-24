@@ -55,6 +55,7 @@ The [top five by experiment and environment](RANKINGS.md) are starting points fo
 | Hardware fit and model offloading | Passing checks over all measured smoke requests, including repetitions. Fit also requires an in-VRAM verdict. These runs do not establish LiveBench accuracy. |
 | Legal models | Candidates for human review on fictional matters only. Use the measured generation arm with retrieved, eligible context (`lexical-eligible`), requiring a valid response on every matter in that arm. Match the suite, scorer, split, rubric, policy, retrieval and prompt template. Rank positive deterministic all-pass rates, then fewer critical errors. This uses the public cohort aggregates. Human review and workflow outcomes remain separate. |
 | Summarization | Proxy pass rate, then key fact recall. Check the source for omissions and unsupported claims. |
+| Tool use | Tasks that pass on their first measured trial out of all planned tasks, then tasks that pass on every repetition. Each test suite has a table of its own. Read the lane and placement verdicts with them: the protocol checks describe the server, not the model. |
 | Transcription | Lower corpus word error rate, then lower real-time factor. Require matching audio, references and normalization. |
 | Visual analysis | Exact task accuracy, then field accuracy. |
 

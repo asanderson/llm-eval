@@ -14,6 +14,7 @@ REGISTRY = {
     'financial-analysis': 'llm_eval.experiments.financial_analysis',
     'entity-recognition': 'llm_eval.experiments.entity_recognition',
     'code-generation': 'llm_eval.experiments.code_generation',
+    'tool-use': 'llm_eval.experiments.tool_use',
 }
 # The former id of a renamed experiment, mapped to its current id. Campaigns planned and bundles published before the
 # rename carry the former id; their plugin, reports and published results resolve through this map. A new campaign

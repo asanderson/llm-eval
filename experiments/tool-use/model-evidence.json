@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "note": "Why each model file is in the matrix. The figures were read through a summarising fetch tool, so they are provisional: step B1 of the runbook reads every page again on the measuring machine and records page_sha256. Vendor figures are not used.",
+  "models": {
+    "qwen35-9b-q4_k_m": [
+      {
+        "kind": "result",
+        "claim": "80.0% of 75 agent-mode attempts at four bits on llama.cpp",
+        "url": "https://arxiv.org/pdf/2610.11482",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      },
+      {
+        "kind": "result",
+        "claim": "40 and 44 of 48 on Ollama on two machines",
+        "url": "https://mischianti.org/ollama-benchmark-gtx-1050-ti-tesla-p100-dgx-spark-tool-calling/",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      },
+      {
+        "kind": "risk",
+        "claim": "Calls printed as text on Ollama 0.17.6 to 0.18",
+        "url": "https://github.com/ollama/ollama/issues/14745",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      }
+    ],
+    "granite42-8b-q4_k_m": [
+      {
+        "kind": "result",
+        "claim": "8 of 10 runs of an agentic refactor",
+        "url": "https://simonpcouch.com/blog/2026-09-02-local-agents-3/",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      },
+      {
+        "kind": "risk",
+        "claim": "One sample looped for 58.9 minutes",
+        "url": "https://simonpcouch.com/blog/2026-09-02-local-agents-3/",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      }
+    ],
+    "gpt-oss-20b-mxfp4": [
+      {
+        "kind": "result",
+        "claim": "48 of 48 agent answers and 25 of 30 rules on Ollama",
+        "url": "https://mischianti.org/ollama-benchmark-gtx-1050-ti-tesla-p100-dgx-spark-tool-calling/",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      },
+      {
+        "kind": "result",
+        "claim": "34 of 40 in LM Studio",
+        "url": "https://www.jdhodges.com/?p=11715",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      },
+      {
+        "kind": "risk",
+        "claim": "Reasoning cannot be switched off",
+        "url": "https://huggingface.co/openai/gpt-oss-20b",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      },
+      {
+        "kind": "risk",
+        "claim": "Harmony parser errors reported in LM Studio",
+        "url": "https://github.com/lmstudio-ai/lmstudio-js/issues/493",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      }
+    ],
+    "gemma4-12b-q4_k_m": [
+      {
+        "kind": "result",
+        "claim": "81.3% in the data-engineering study",
+        "url": "https://arxiv.org/pdf/2610.11482",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      },
+      {
+        "kind": "result",
+        "claim": "8 of 9 long chains, with the only invalid-argument calls of that test",
+        "url": "https://nerdleveltech.com/local-models-long-tool-chains-benchmark",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      },
+      {
+        "kind": "risk",
+        "claim": "Own call notation; older GGUF uploads keep an older chat template",
+        "url": "https://discuss.huggingface.co/t/gemma-4-bug-fixes-and-research-request/176979",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      }
+    ],
+    "phi4-reasoning-plus-q4_k_m": [
+      {
+        "kind": "none",
+        "claim": "Control: its card does not cover tool calling, so it is expected to fail the preflight",
+        "url": "https://huggingface.co/microsoft/Phi-4-reasoning-plus",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      }
+    ],
+    "qwen38-27b-ud-q4_k_xl": [
+      {
+        "kind": "result",
+        "claim": "152.6 of 176 on tool-eval-bench hard mode over five seeds, first of seven",
+        "url": "https://prismix.dev/news/15d73b667b99",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      },
+      {
+        "kind": "result",
+        "claim": "93.3% in the data-engineering study at medium effort",
+        "url": "https://arxiv.org/pdf/2610.11482",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      },
+      {
+        "kind": "result",
+        "claim": "21 of 30 vulnerability reproductions",
+        "url": "https://arxiv.org/pdf/2611.06257",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      },
+      {
+        "kind": "risk",
+        "claim": "Empty replies after very long reasoning traces at default effort, in the data-engineering study's pilots",
+        "url": "https://arxiv.org/pdf/2610.11482",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      }
+    ],
+    "gemma4-26b-moe-q4_k_m": [
+      {
+        "kind": "result",
+        "claim": "9 of 10 on an agentic refactor in April 2026",
+        "url": "https://simonpcouch.com/blog/2026-09-02-local-agents-3/",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      },
+      {
+        "kind": "result",
+        "claim": "20 of 33 coding-agent runs",
+        "url": "https://dev.to/kuroko1t/benchmarking-local-coding-llms-11-realistic-tasks-232-runs-and-the-bugs-my-bench-found-in-my-46pl",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      },
+      {
+        "kind": "risk",
+        "claim": "Stopped after the first call of a sequence in one test",
+        "url": "https://dev.to/carryologist/model-showdown-round-3-ditching-ollama-in-favor-of-llamacpp-5g8n",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      }
+    ],
+    "qwen36-27b-q4_k_m": [
+      {
+        "kind": "result",
+        "claim": "96.0% in the data-engineering study",
+        "url": "https://arxiv.org/pdf/2610.11482",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      },
+      {
+        "kind": "result",
+        "claim": "Agentic score 98.61, measured at Q6_K",
+        "url": "https://huggingface.co/datasets/witcheer/agentic-score-leaderboard",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      }
+    ],
+    "qwen4-35b-moe-q4_k_m": [
+      {
+        "kind": "result",
+        "claim": "9 of 9 on a 28-call chain, on another runtime and precision",
+        "url": "https://nerdleveltech.com/local-models-long-tool-chains-benchmark",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      },
+      {
+        "kind": "risk",
+        "claim": "Reports of loops and missing calls in December 2026",
+        "url": "https://news.ycombinator.com/item?id=50784644",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      }
+    ],
+    "gpt-oss-120b-mxfp4": [
+      {
+        "kind": "result",
+        "claim": "45 of 48 agent answers and 29 of 30 rules on Ollama",
+        "url": "https://mischianti.org/ollama-benchmark-gtx-1050-ti-tesla-p100-dgx-spark-tool-calling/",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      }
+    ],
+    "qwen38-27b-q8_0": [
+      {
+        "kind": "none",
+        "claim": "Pair of the large primary, to compare precision and placement within one model; no figure of its own",
+        "url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
+        "read_on": "2026-12-24",
+        "status": "provisional",
+        "page_sha256": null
+      }
+    ]
+  }
+}

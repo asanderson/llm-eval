@@ -18,6 +18,7 @@ Read each table from left to right after the server name. Higher quality wins, t
 | [Legal models](#legal-models) | [raider-windows](#legal-models-raider-windows-windows-11-native) · [raider-wsl](#legal-models-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
 | [Model offloading](#model-offloading) | [raider-windows](#model-offloading-raider-windows-windows-11-native) · [raider-windows-20-layers](#model-offloading-raider-windows-20-layers-windows-11-native) · [raider-windows-32-layers](#model-offloading-raider-windows-32-layers-windows-11-native) · [raider-wsl](#model-offloading-raider-wsl-windows-11-wsl2-ubuntu-26.04) · [raider-wsl-20-layers](#model-offloading-raider-wsl-20-layers-windows-11-wsl2-ubuntu-26.04) · [raider-wsl-32-layers](#model-offloading-raider-wsl-32-layers-windows-11-wsl2-ubuntu-26.04) |
 | [Summarization](#summarization) | [raider-windows](#summarization-raider-windows-windows-11-native) · [raider-wsl](#summarization-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
+| [Tool use](#tool-use) | No published jobs |
 | [Transcription](#transcription) | [raider-windows](#transcription-raider-windows-windows-11-native) · [raider-wsl](#transcription-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
 | [Visual analysis](#visual-analysis) | [raider-windows](#visual-analysis-raider-windows-windows-11-native) · [raider-wsl](#visual-analysis-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
 
@@ -462,6 +463,14 @@ evaluate (4 tasks · 12 requests · 16384 context tokens · 768 output cap) **Be
 | 3 | kimi-vl-a3b-thinking-2506-json | llama.cpp | 25.00% | 81.82% | 0.6234 | [2026-12-20](results/summarization/campaign-20261220T181514Z-a3761d41-summarization-summarization-1/README.md "Job summarization-summarization-1-a0e82d17d6b2") |
 | 4 | kimi-vl-a3b-thinking-2506-json | Ollama | 25.00% | 81.82% | 0.6524 | [2026-12-20](results/summarization/campaign-20261220T182606Z-f82ade81-summarization-summarization-1/README.md "Job summarization-summarization-1-549e7468d157") |
 | 5 | kimi-vl-a3b-thinking-2506-json | ik_llama.cpp | 25.00% | 81.82% | 0.692 | [2026-12-20](results/summarization/campaign-20261220T181959Z-1305418d-summarization-summarization-1/README.md "Job summarization-summarization-1-93f0b0688dfc") |
+
+## Tool use
+
+[Experiment guide](../experiments/tool-use/README.md) · [All rankings](#top-5-model-and-server-combinations-by-experiment)
+
+A lane whose server cannot send a tool call and accept its result is not ranked. Protocol checks describe the server, not the model, and are not ranked.
+
+No published jobs yet.
 
 ## Transcription
 

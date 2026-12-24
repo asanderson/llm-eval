@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "suite": "workloads/original-v1.json",
+  "stress_suite": "workloads/stress-v1.json",
+  "threads": 16,
+  "sampling": "greedy",
+  "protocol_models": ["qwen38-27b-ud-q4_k_xl", "gpt-oss-20b-mxfp4"],
+  "harnesses": [
+    {"id": "llamacpp", "platform": "llama.cpp", "protocol": "openai", "endpoint": "http://127.0.0.1:8120/v1/chat/completions"},
+    {"id": "ik-llamacpp", "platform": "ik_llama.cpp", "protocol": "openai", "endpoint": "http://127.0.0.1:8121/v1/chat/completions"},
+    {"id": "ollama", "platform": "ollama", "protocol": "ollama", "endpoint": "http://127.0.0.1:11435/api/chat"},
+    {"id": "lmstudio", "platform": "lmstudio", "protocol": "openai", "endpoint": "http://127.0.0.1:1234/v1/chat/completions"},
+    {"id": "koboldcpp", "platform": "koboldcpp", "protocol": "openai", "endpoint": "http://127.0.0.1:8122/v1/chat/completions", "extra_args": ["--jinjatools"]},
+    {"id": "koboldcpp-universal", "platform": "koboldcpp", "protocol": "openai", "endpoint": "http://127.0.0.1:8122/v1/chat/completions", "primaries_only": true, "identity_suffix": "universal"}
+  ],
+  "tiers": {
+    "small": {"repeats": 3, "warmups": 1, "max_output_tokens": 2048, "context_tokens": 8192, "stress_context_tokens": 16384, "timeout_s": 600},
+    "medium": {"repeats": 3, "warmups": 1, "max_output_tokens": 2048, "context_tokens": 8192, "stress_context_tokens": 16384, "timeout_s": 600},
+    "large": {"repeats": 3, "warmups": 1, "max_output_tokens": 2048, "context_tokens": 8192, "stress_context_tokens": 16384, "timeout_s": 600},
+    "xlarge": {"repeats": 3, "warmups": 1, "max_output_tokens": 2048, "context_tokens": 8192, "stress_context_tokens": 16384, "timeout_s": 1800, "load_timeout_s": 1800, "gpu_layers": 20, "gpu_offload": 0.4}
+  },
+  "models": [
+    {"id": "qwen35-9b", "tier": "small", "quantization": "Q4_K_M", "source": "bartowski/Qwen_Qwen3.5-9B-GGUF", "primary": true},
+    {"id": "granite42-8b", "tier": "small", "quantization": "Q4_K_M", "source": "ibm-granite/granite-4.2-8b-GGUF"},
+    {"id": "gpt-oss-20b", "tier": "medium", "quantization": "MXFP4", "source": "ggml-org/gpt-oss-20b-GGUF", "primary": true},
+    {"id": "gemma4-12b", "tier": "medium", "quantization": "Q4_K_M", "source": "lmstudio-community/gemma-4-12B-it-GGUF"},
+    {"id": "phi4-reasoning-plus", "tier": "medium", "quantization": "Q4_K_M", "source": "bartowski/microsoft_Phi-4-reasoning-plus-GGUF"},
+    {"id": "qwen38-27b", "tier": "large", "quantization": "UD-Q4_K_XL", "source": "unsloth/Qwen3.8-27B-GGUF", "primary": true},
+    {"id": "gemma4-26b-moe", "tier": "large", "quantization": "Q4_K_M", "source": "lmstudio-community/gemma-4-26B-A4B-it-GGUF"},
+    {"id": "qwen36-27b", "tier": "large", "quantization": "Q4_K_M", "source": "bartowski/Qwen_Qwen3.6-27B-GGUF"},
+    {"id": "qwen4-35b-moe", "tier": "xlarge", "quantization": "Q4_K_M", "source": "bartowski/Qwen4-35B-A3B-GGUF", "primary": true},
+    {"id": "gpt-oss-120b", "tier": "xlarge", "quantization": "MXFP4", "source": "ggml-org/gpt-oss-120b-GGUF"},
+    {"id": "qwen38-27b", "tier": "xlarge", "quantization": "Q8_0", "source": "unsloth/Qwen3.8-27B-GGUF", "artifact": "qwen38-27b"}
+  ]
+}

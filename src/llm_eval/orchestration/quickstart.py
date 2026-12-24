@@ -19,6 +19,7 @@ PRESETS = {
     'financial-analysis': 'campaigns/financial-analysis-smoke.json',
     'entity-recognition': 'campaigns/entity-recognition-smoke.json',
     'code-generation': 'campaigns/code-generation-smoke.json',
+    'tool-use': 'campaigns/tool-use-smoke.json',
 }
 
 
