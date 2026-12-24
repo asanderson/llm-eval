@@ -39,6 +39,27 @@ class ContentExecutionTests(unittest.TestCase):
                                'context_tokens': 4096, 'timeout_s': 30,
                                'placement_notes': '20 GPU layers; remaining layers CPU'}
 
+    def test_every_test_set_of_a_report_is_named_on_one_plain_line(self):
+        from llm_eval.experiments.content_common import suite_lines
+        first = {'id': 's', 'license': 'MIT', 'origin': 'A copy'}
+        second = {'id': 's', 'license': 'CC BY-NC 4.0\n\n## Terms', 'origin': 'From [the page](https://example.org/x) <b>'}
+        self.assertEqual(suite_lines([{'suite': first}, {'suite': first}, {'suite': second}, {'suite': None}, {}]),
+                         ['', 'Test set `s`, license CC BY-NC 4.0 ## Terms: From \\[the page\\](https://example.org/x) &lt;b&gt;',
+                          '', 'Test set `s`, license MIT: A copy'])
+        self.assertEqual(suite_lines([]), [])
+
+    def test_the_suite_record_is_metadata_and_no_part_of_the_fingerprint(self):
+        self.execute()
+        without = read_json(self.root / 'attempt/metadata.json')
+        self.assertNotIn('suite', without)      # the experiments that give no record write what they wrote before
+        record = {'id': 'original-v1', 'origin': 'Original test', 'license': 'CC0-1.0'}
+        job = {'experiment_id': 'test-content', 'mode': 'fixture', 'parameters': self.case, 'hardware_config_id': 'fixture-host'}
+        execute_tasks(job, self.root / 'attempt', self.root, self.tasks, benchmark='original-v1', messages=lambda task, case: [],
+                      score=lambda text, task: {'quality_pass': text == 'correct'}, fixture_response=lambda task: 'correct',
+                      suite_record=record)
+        recorded = read_json(self.root / 'attempt/metadata.json')
+        self.assertEqual((recorded['suite'], recorded['measurement_sha256']), (record, without['measurement_sha256']))
+
     def test_fixture_never_calls_backend_or_records_inference_speed(self):
         with patch('llm_eval.experiments.content_common.HTTPAdapter', side_effect=AssertionError('network')):
             result = self.execute()

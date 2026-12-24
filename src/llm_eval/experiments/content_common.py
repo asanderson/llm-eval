@@ -6,6 +6,7 @@ answers, fetches models, launches a server, or treats fixture execution as infer
 from __future__ import annotations
 
 from contextlib import nullcontext
+from html import escape
 import json
 from pathlib import Path
 import re
@@ -106,12 +107,24 @@ def validate_settings(case, mode, *, allowed_fields=(), required_fields=()):
         sampling_fields(sampling, config['platform'], case.get('temperature', 0), extra)
 
 
-def execute_tasks(job, output, root, tasks, *, benchmark, messages, score, fixture_response):
+def suite_lines(report):
+    """Markdown lines that name each test set in REPORT, rows with a `suite` record (id, license, origin). License and origin
+    are the operator's words: they stay on one line and make no heading, tag or link."""
+    def plain(value):
+        return escape(' '.join(str(value).split()), quote=False).replace('[', '\\[').replace(']', '\\]')
+    sources = sorted({tuple(row['suite'][key] for key in ('id', 'license', 'origin')) for row in report if row.get('suite')})
+    return [line for name, license_text, origin in sources
+            for line in ('', f'Test set `{name}`, license {plain(license_text)}: {plain(origin)}')]
+
+
+def execute_tasks(job, output, root, tasks, *, benchmark, messages, score, fixture_response, suite_record=None):
     """Write every attempt, including failures, plus a pre-request task denominator.
 
     score(None, task) supplies empty-result metrics for failed or absent tasks. A
     scorer may return status='invalid'; that status fails the execution attempt.
     Incorrect but well-formed answers are completed requests with failed quality.
+    `suite_record` (id, origin and license of the suite) goes into the metadata beside the suite's hash, because a
+    report drops the suite's path. It is no part of the measurement fingerprint, which the hash already covers.
     """
     case = job['parameters']
     # Plugin validation checks its additional fields before entering this runner.
@@ -140,6 +153,7 @@ def execute_tasks(job, output, root, tasks, *, benchmark, messages, score, fixtu
     metadata = {'experiment_id': job['experiment_id'], 'benchmark': benchmark, 'synthetic': synthetic,
                 'identity': case['identity'], 'config': config, 'measurement': measurement,
                 'experiment_settings': experiment_settings,
+                **({'suite': suite_record} if suite_record else {}),
                 'suite_sha256': suite_hash, 'measurement_sha256': fingerprint,
                 'distinct_tasks': len(tasks), 'measured_requests': len(tasks) * repeats,
                 'planned_tasks': planned, 'completed_measured_requests': 0, 'failed_requests': 0,

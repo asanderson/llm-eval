@@ -10,6 +10,7 @@ SUPPLEMENTS = {
     'categorization': None,
     'visual-analysis': None,
     'embedding-models': 'jobs',
+    'entity-recognition': None,
     'code-generation': 'jobs',
 }
 
@@ -57,6 +58,10 @@ def describe(experiment, row):
         rate = f'{speed:.3g} passages/s indexed' if number(speed) else 'indexing speed unavailable'
         return (f"nDCG@10 {percent(row.get('ndcg_at_10'))} on {count(row.get('planned_queries'))} queries, "
                 f"recall@10 {percent(row.get('recall_at_10'))}, {rate}")
+    if experiment == 'entity-recognition':
+        return (f"micro-F1 {percent(row.get('micro_f1'))} on {count(row.get('texts'))} texts, "
+                f"precision {percent(row.get('precision'))}, recall {percent(row.get('recall'))}, "
+                f"{count(row.get('invalid_replies'))} invalid")
     if experiment == 'code-generation':
         tests = (f"{count(row.get('tests_pass_tasks'))}/{count(row.get('distinct_tasks'))} tasks pass hidden tests"
                  if row.get('graded_tasks') else 'hidden tests not run')

@@ -19,6 +19,7 @@ METRICS = {
     'code-generation': ('Hidden tests passed', 'Static checks'),
     'decision-models': ('Decision accuracy', None),
     'embedding-models': ('nDCG@10', 'Recall@10'),
+    'entity-recognition': ('Micro-F1', 'Exact texts'),
     'hardware-fit': ('Checks passed', None),
     'legal-models': ('All checks passed', 'Critical errors ↓'),
     'model-offloading': ('Checks passed', None),
@@ -31,10 +32,13 @@ AGGREGATES = {
     'categorization': ('multi-label', 'single-label'),
     'embedding-models': ('embedding-original-v1', 'legal-summarization-test', 'scifact-test'),
 }
+# Each workload gets a table of its own, and no average: a tier of code generation, a test suite of the others.
+SEPARATE = ('code-generation', 'entity-recognition')
 LABELS = {'multi-label': 'Multi', 'single-label': 'Single', 'embedding-original-v1': 'Original',
           'legal-summarization-test': 'Legal', 'scifact-test': 'SciFact'}
 NOTES = {
     'decision-models': 'These short tests score router choices. They do not measure the final answer.',
+    'entity-recognition': 'Each test suite has a table of its own. A mention counts by its text and type, not by its position in the text.',
     'hardware-fit': 'Only runs with an in-VRAM verdict qualify. Short prompts cannot establish the maximum usable context.',
     'legal-models': '**Candidates for human review only.** These automated checks cover fictional matters. '
                     'Read the critical error rates before choosing a model to investigate.',
@@ -145,6 +149,9 @@ def measure(job, grades=None):
             words = row['corpus']['words']
             quality, timing = words.get('rate'), row['timing'].get('rtf')
             scope = f"{tasks} clips · {words['reference']} reference words"
+        elif exp == 'entity-recognition' and mode == 'extraction' and row.get('texts') == tasks:
+            workload = str(row.get('benchmark')).removeprefix('entity-recognition-')
+            quality, secondary = row.get('micro_f1'), row.get('exact_text_share')
         elif exp == 'code-generation' and mode == 'generate':
             tested = row      # the run tested its own programs, or a later grade job tested the programs of this attempt
             if not row.get('graded_tasks'):
@@ -321,7 +328,7 @@ def render(records):
                 sections.append('No recommendation. No eligible run passed all deterministic checks on any matter.')
             elif exp in AGGREGATES:
                 sections += workload_tables(exp, workloads)
-            elif exp == 'code-generation':
+            elif exp in SEPARATE:
                 for group in workloads:
                     sections += table(exp, [group]) + ['']
             else:
