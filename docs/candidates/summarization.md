@@ -102,7 +102,7 @@ Rows follow the order the review proposes: the three files already used by the l
 
 | Model | Developer | What is missing |
 |---|---|---|
-| GLM-5.4 | Z.ai | Published weights: Ollama and LM Studio list it as cloud only, and Z.ai has none on Hugging Face (searched 2026-12-08). Its deferral in [`catalog/model-discovery.json`](../../catalog/model-discovery.json) runs until 2027-01-15, and at about 750B it would be too large anyway |
+| GLM-5.4 | Z.ai | Nothing any more: Z.ai published the weights on Hugging Face on 2026-12-23. At 754B parameters it is too large, and it is rejected in [`catalog/model-discovery.json`](../../catalog/model-discovery.json) since 2026-12-24 |
 | Qwen3.8-Flash-Next (catalog `qwen38-flash-next-strata`, a Strata conversion) | Alibaba (Qwen) | A load probe of resident memory. The smallest GGUFs, unsloth UD-IQ1_S (66.38 GB, 61.82 GiB) and UD-Q2_0 (70.55 GB, 65.70 GiB), fit the budget as files, and their 28.80 GB third part is the same in every quant, which fits a lazily read n-gram table, so the resident need may be far less (unverified); KoboldCpp lists the model as supported since 1.120, and Ollama's `qwen3.8-flash-next:125b-a6b-q4_K_M` is 120.06 GB (119.15 GB without its projector) |
 
 ## Found by the check, not yet reviewed

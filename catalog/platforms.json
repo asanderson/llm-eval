@@ -166,6 +166,7 @@
         "nemotron-super-120b",
         "nemotron-super-vl-120b",
         "nemotron-super-vl-120b-nvfp4",
+        "nemotron-cascade3-30b",
         "gpt-oss-120b",
         "gpt-oss-safeguard-120b",
         "gpt-oss-20b",

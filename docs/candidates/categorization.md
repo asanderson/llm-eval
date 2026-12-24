@@ -142,7 +142,7 @@ Models without published weights. Each can be reviewed again once its weights ap
 | Model | Developer | What is missing |
 |---|---|---|
 | Viridian-1-8B-Preview | Sber AI (ai-forever) | Weights: the repository, created 2026-11-24, holds only a README and a logo. Only pretraining and midtraining checkpoints exist, in other repositories. |
-| GLM-5.4 | Z.ai | Weights: Ollama and LM Studio offer it from their clouds only, and its discovery record is deferred until 2027-01-15. At 744B parameters (Ollama page) it would be too large anyway. |
+| GLM-5.4 | Z.ai | Nothing any more: Z.ai published the weights on Hugging Face on 2026-12-23. At 754B parameters it is too large, and it is rejected in [`catalog/model-discovery.json`](../../catalog/model-discovery.json) since 2026-12-24. |
 
 ## Found by the check, not yet reviewed
 

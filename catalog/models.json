@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-12-20",
+  "checked_on": "2026-12-24",
   "scope": "Prioritized hypotheses, not measured performance or guaranteed compatibility",
   "size_note": "Planning bits include rough quant overhead; raw bounds exclude KV, activations, staging, duplicated tensors and loader peaks. Exact locked artifact size decides >VRAM eligibility.",
   "provider_gaps": {
@@ -209,6 +209,47 @@
         }
       },
       "planning_weight_gib": 62.86
+    },
+    {
+      "id": "nemotron-cascade3-30b",
+      "provider": "NVIDIA",
+      "rank": 6,
+      "upstream_repo": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "parameters_b": 30,
+      "active_parameters_b": 3,
+      "target_precision": "GGUF Q8_0",
+      "planning_bits": 8.5,
+      "status": "candidate",
+      "lane": "offload",
+      "task_family": "general",
+      "license": "OpenMDW-1.1 (Open Model, Data and Weights License 1.1); no LICENSE file in the repository at the recorded revision, terms linked from the model card",
+      "license_class": "model_specific",
+      "rationale": "Nemotron-Labs Cascade 3, published on 2026-12-18: NVIDIA's coding-agent model, post-trained from the base model of nemotron-nano-30b with the same hybrid Mamba-2, attention and mixture-of-experts architecture (31.6B parameters, about 3B active; 1M-token context; text only). The GGUF architecture is nemotron_h_moe, as for nemotron-nano-30b, which ran on Ollama, LM Studio and KoboldCpp, so the pinned engines are expected to load it; none has been tried. It thinks before it answers unless its template is told not to. Q8_0 (bartowski, 33.59 GB) exceeds VRAM and is the offloading candidate. Of the 4-bit files, Q4_K_M (24.73 GB) leaves no room for the cache in VRAM; Q4_K_S (22.45 GB) is the hardware-fit candidate. The benchmark scores of its card are the publisher's own. Found by the nightly model pin check, not by LiveBench discovery.",
+      "sources": [
+        "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+        "https://huggingface.co/bartowski/Nemotron-Labs-Cascade-3-30B-A3B-GGUF",
+        "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/"
+      ],
+      "source_revision": "382ac0c782af4bf77e1648df08cbfd219b99dcf1",
+      "artifact_revision": null,
+      "artifact_status": "selection_and_hashing_required",
+      "hardware_validation": "not_measured",
+      "checked_on": "2026-12-24",
+      "max_context_for_initial_plan": 32768,
+      "default_context_tokens": 8192,
+      "upstream_metadata": {
+        "id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+        "sha": "382ac0c782af4bf77e1648df08cbfd219b99dcf1",
+        "gated": false,
+        "safetensors": {
+          "parameters": {
+            "F32": 2944,
+            "BF16": 31577937344
+          },
+          "total": 31577937344
+        }
+      },
+      "planning_weight_gib": 29.69
     },
     {
       "id": "gpt-oss-120b",

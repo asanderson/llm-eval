@@ -164,6 +164,39 @@ nemotron-super-vl-120b-nvfp4,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_vali
 nemotron-super-vl-120b-nvfp4,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,NVFP4 or separately tracked GGUF Q4
 nemotron-super-vl-120b-nvfp4,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,NVFP4 or separately tracked GGUF Q4
 nemotron-super-vl-120b-nvfp4,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,NVFP4 or separately tracked GGUF Q4
+nemotron-cascade3-30b,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,ik_llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,ik_llama.cpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,ik_llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,ktransformers,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,ktransformers,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,ktransformers,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,ollama,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,ollama,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,ollama,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,koboldcpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,koboldcpp,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,koboldcpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,accelerate,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,accelerate,windows-11-native,requires_validation,conditional,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,accelerate,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,airllm,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,airllm,windows-11-native,requires_validation,unverified,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,airllm,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,vllm,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,vllm,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,vllm,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,strata,ubuntu-26.04-native,blocked,conditional,architecture_unsupported,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,strata,windows-11-native,blocked,supported,architecture_unsupported,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,strata,windows-11-wsl2-ubuntu-26.04,blocked,conditional,architecture_unsupported,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,lmstudio,ubuntu-26.04-native,requires_validation,supported,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,lmstudio,windows-11-native,requires_validation,supported,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,lmstudio,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,sglang,ubuntu-26.04-native,requires_validation,conditional,,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,sglang,windows-11-native,blocked,unsupported,os_unsupported,not_measured,GGUF Q8_0
+nemotron-cascade3-30b,sglang,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,GGUF Q8_0
 gpt-oss-120b,llama.cpp,ubuntu-26.04-native,requires_validation,supported,,not_measured,MXFP4 (native or GGUF preservation)
 gpt-oss-120b,llama.cpp,windows-11-native,requires_validation,supported,,not_measured,MXFP4 (native or GGUF preservation)
 gpt-oss-120b,llama.cpp,windows-11-wsl2-ubuntu-26.04,requires_validation,conditional,,not_measured,MXFP4 (native or GGUF preservation)

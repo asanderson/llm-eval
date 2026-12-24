@@ -128,14 +128,14 @@ Eighteen rows. Most have no image input or projector, no pinned engine for their
 | SenseNova U1 (8B) | SenseTime | No verified image-to-text chat file for a pinned engine: the published GGUFs are tagged text-to-image |
 | d1, d1-omni, d3, clef, clef-flash, pplx-decider, pplx-decider-flash, autotrust-jev | Liquid AI, vLLM Semantic Router, Cloudflare, Perplexity, AutoTrust | Decision models: they return choices, probabilities and ratings, not free-form JSON. The [decision models experiment](../../experiments/decision-models/README.md) measures them |
 | EmbeddingGemma 2 | Google | Embedding model: it generates no text |
-| Text-only catalog models: `nemotron-nano-30b`, `nemotron-super-49b`, `nemotron-super-120b`, `gpt-oss-120b`, `gpt-oss-safeguard-120b`, `gpt-oss-20b`, `grok-1`, `grok-2`, `llama33-70b`, `llama31-70b`, `llama3-70b`, `laguna-xs21`, `laguna-xs2`, `laguna-s21`, `kimi-linear-48b`, `kimi-dev-72b`, `deepseek-r1-32b`, `deepseek-r1-70b`, `glm45-air`, `phi4-reasoning-plus` | NVIDIA, OpenAI, xAI, Meta, Poolside, Moonshot AI, DeepSeek, Z.ai, Microsoft | No image input; `grok-1` and `grok-2` are also too large |
+| Text-only catalog models: `nemotron-nano-30b`, `nemotron-super-49b`, `nemotron-super-120b`, `nemotron-cascade3-30b`, `gpt-oss-120b`, `gpt-oss-safeguard-120b`, `gpt-oss-20b`, `grok-1`, `grok-2`, `llama33-70b`, `llama31-70b`, `llama3-70b`, `laguna-xs21`, `laguna-xs2`, `laguna-s21`, `kimi-linear-48b`, `kimi-dev-72b`, `deepseek-r1-32b`, `deepseek-r1-70b`, `glm45-air`, `phi4-reasoning-plus` | NVIDIA, OpenAI, xAI, Meta, Poolside, Moonshot AI, DeepSeek, Z.ai, Microsoft | No image input; `grok-1` and `grok-2` are also too large |
 | GLM-5.3-Flash, DeepSeek V4.1 Flash, MiniMax M3 and M3.1 Flash, Tencent HY4, Kimi K2.6, K2.7 Code, K3 and K3.1 Pro, Mistral Large 3 and 4, Muse Spark Open, Inkling 2 Small, Llama 4 Maverick, MiMo-V2.6 Flash and Pro | Z.ai, DeepSeek, MiniMax, Tencent, Moonshot AI, Mistral AI, Meta, Thinking Machines Lab, Xiaomi | Too large: the smallest published GGUF exceeds the 87.4 GiB of VRAM and RAM (Llama 4 Maverick: UD-TQ1_0, 105.71 GB). GLM-5.3-Flash at UD-IQ1_S (86.69 GiB) would leave 0.7 GiB, which is impractical |
 
 ## Deferred
 
 | Model | Developer | Parameters | What is missing |
 |---|---|---|---|
-| GLM-5.4 | Z.ai | about 750B | Published weights: Ollama and LM Studio serve it from their clouds only. It is deferred in [`catalog/model-discovery.json`](../../catalog/model-discovery.json) and [listed again after 2027-01-15](../MODEL_CANDIDATES.md#announced-weights-not-published-yet); at about 750B it would be too large for the Raider once published |
+| GLM-5.4 | Z.ai | 754B | Nothing any more: Z.ai published the weights on Hugging Face on 2026-12-23. At 754B parameters it is too large, and it is rejected in [`catalog/model-discovery.json`](../../catalog/model-discovery.json) since 2026-12-24 |
 
 Sico-GUI (Microsoft), deferred there until its weights were published, is rejected there since 2026-12-17, as in this review, with the [agent models](#not-relevant).
 
