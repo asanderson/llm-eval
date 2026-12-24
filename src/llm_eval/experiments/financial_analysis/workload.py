@@ -27,7 +27,8 @@ INSTRUCTION = (
     'without currency symbols, units, percent signs or thousands separators: write 12.5 for 12.5 %, and give an '
     'amount in the unit the excerpt uses unless the question asks for another. Give a calculated number with at least '
     'three significant digits. It is true or false when the question asks yes or no. It is a string when the answer '
-    'is text from the excerpt, and a list of strings, one for each item, when there are several. '
+    'is text from the excerpt, and a list of strings, one for each item as the excerpt writes it, when there are '
+    'several. '
     'It is null when the excerpt does not contain the information needed. Return nothing outside the JSON object.')
 
 

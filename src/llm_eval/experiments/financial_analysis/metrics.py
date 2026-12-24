@@ -1,8 +1,8 @@
 """Answer accuracy on distinct questions; timing on every measured repetition."""
 from collections import Counter, defaultdict
-from html import escape
 import math
 
+from llm_eval.experiments.content_common import suite_lines
 from llm_eval.report import quantile
 
 TIMING_KEYS = ('elapsed_s', 'first_output_s', 'first_visible_s', 'output_tokens_per_wall_second',
@@ -115,9 +115,9 @@ def report_supplement(records):
              'Invalid replies, errors and missing questions stay in the denominator. Timing uses every successful '
              'measured repetition and excludes fixtures.', '',
              '[Scores by category and answer type, answer kinds and timing](financial-analysis-summary.json)', '',
-             '| Job | Questions | Accuracy | Numbers | Yes or no | Text: exact / F1 | Unanswerable declined | '
+             '| Job | Test set | Questions | Accuracy | Numbers | Yes or no | Text: exact / F1 | Unanswerable declined | '
              'Invalid / error / missing |',
-             '|---|---:|---:|---:|---:|---:|---:|---:|']
+             '|---|---|---:|---:|---:|---:|---:|---:|---:|']
     for row in report:
         types = row['by_answer_type']
 
@@ -128,10 +128,8 @@ def report_supplement(records):
         text = f"{typed('span')} / {share(row['span_f1_mean'])}" if row['span_questions'] else '-'
         declined = (f"{row['unanswerable_declined']}/{row['unanswerable_questions']}"
                     if row['unanswerable_questions'] else '-')
-        lines.append(f"| {row['job_id']} | {row['questions']} | {share(row['accuracy'])} | {typed('number')} | "
+        name = (row['benchmark'] or '-').removeprefix('financial-analysis-')
+        lines.append(f"| {row['job_id']} | {name} | {row['questions']} | {share(row['accuracy'])} | {typed('number')} | "
                      f"{typed('boolean')} | {text} | {declined} | "
                      f"{row['invalid_answers']} / {row['errors']} / {row['missing_questions']} |")
-    for name, suite in sorted({row['suite']['id']: row['suite'] for row in report if row['suite']}.items()):
-        origin = escape(' '.join(suite['origin'].split()), quote=False)
-        lines += ['', f"Test set `{name}`, license {escape(suite['license'], quote=False)}: {origin}"]
-    return report, '\n'.join(lines) + '\n'
+    return report, '\n'.join(lines + suite_lines(report)) + '\n'

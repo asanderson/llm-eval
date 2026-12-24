@@ -14,10 +14,11 @@ ZERO_TOLERANCE = 0.005
 MAX_ALIGNED_SPANS = 7
 THOUSANDS = re.compile(r'(?<=\d),(?=\d{3}(?:\D|$))')
 # What stands beside a number without changing it: a currency sign before it (also US$ and the like), a percent sign after it.
-CURRENCY = re.compile(r'(?:(?:\b[a-z]{1,2})?\$|[€£¥])(?=\s*[-−–(]?\s*\.?\d)')
-PERCENT = re.compile(r'(?<=\d)\s*(?:%|percent\b)')
+CURRENCY = re.compile(r'(?:(?:\b[a-z]{1,2})?\$|[€£¥])(?=\s*[-(]?\s*\.?\d)')
+PERCENT = re.compile(r'(?<=\d)\s*(?:%|per\s?cent\b)')
 NUMBER = re.compile(r'(\W*?)(\d+(?:\.\d+)?|\.\d+)(\W*)')
 EDGES = re.compile(r'^[\W_]+|[\W_]+$')
+PLAIN = str.maketrans('‘’“”‐‑–—−', "''\"\"-----")      # typographic quotes, dashes and the minus sign
 
 
 def _pairs(items):
@@ -84,11 +85,11 @@ def span_tokens(text):
     """Lowercase tokens without surrounding punctuation or articles; numbers in one canonical form, without currency and
     percent signs. A number keeps its sign, and one in parentheses is negative, as in accounts: (2,088) is -2088."""
     tokens = []
-    for token in PERCENT.sub('', CURRENCY.sub('', THOUSANDS.sub('', str(text).lower()))).split():
+    for token in PERCENT.sub('', CURRENCY.sub('', THOUSANDS.sub('', str(text).lower().translate(PLAIN)))).split():
         number = NUMBER.fullmatch(token)
         if number:
             before, digits, after = number.groups()
-            negative = any(sign in before for sign in '-−–') or ('(' in before and ')' in after)
+            negative = '-' in before or ('(' in before and ')' in after)
             tokens.append(str((-float(digits) if negative else float(digits)) + 0.0))      # + 0.0: no "-0.0"
             continue
         token = EDGES.sub('', token)
@@ -113,10 +114,19 @@ def _bag_f1(predicted, gold):
     return 2 * precision * recall / (precision + recall)
 
 
+def _readings(gold):
+    """The gold spans as printed, and without their parentheses: a table prints a loss as (2,088), and a question such as
+    "How much was the loss?" already names the direction, so 2088 answers it as well as -2088."""
+    return [_spans(gold), _spans([item.replace('(', ' ').replace(')', ' ') for item in gold])]
+
+
 def span_f1(value, gold):
     """Token F1 of predicted against gold spans, each span paired with at most one other so that the sum is largest
-    (exhaustively up to seven spans, greedily beyond), divided by the larger number of spans."""
-    predicted, expected = _spans(value), _spans(gold)
+    (exhaustively up to seven spans, greedily beyond), divided by the larger number of spans. The better reading counts."""
+    return max(_aligned_f1(_spans(value), expected) for expected in _readings(gold))
+
+
+def _aligned_f1(predicted, expected):
     size = max(len(predicted), len(expected))
     predicted += [[]] * (size - len(predicted))
     expected += [[]] * (size - len(expected))
@@ -134,7 +144,8 @@ def span_f1(value, gold):
 
 def span_matches(value, gold):
     """True when the predicted spans, normalized, are the same set as the gold spans."""
-    return {' '.join(tokens) for tokens in _spans(value)} == {' '.join(tokens) for tokens in _spans(gold)}
+    predicted = {' '.join(tokens) for tokens in _spans(value)}
+    return any(predicted == {' '.join(tokens) for tokens in expected} for expected in _readings(gold))
 
 
 def check_gold(answer):

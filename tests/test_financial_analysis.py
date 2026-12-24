@@ -45,11 +45,15 @@ class AnswerTests(unittest.TestCase):
         self.assertAlmostEqual(span_f1(['Cloud subscriptions'], gold), 0.5)
         self.assertAlmostEqual(span_f1('Cloud subscriptions and support', gold), 1 / 3)
         self.assertTrue(span_matches(2025, ['2025']))
-        for reply, answer, same in ((-0.6, '-0.6', True), (0.6, '-0.6', False), (-2088, '(2,088)', True), ('$ (2,088)', '(2,088)', True), (2088, '(2,088)', False),
+        for reply, answer, same in ((-0.6, '-0.6', True), (0.6, '-0.6', False), (-2088, '(2,088)', True), ('$ (2,088)', '(2,088)', True), (2088, '(2,088)', True),
+                                    (2088, '-2,088', False), ([19, 41], '(19)', False), ('Annual Report 2019', 'Annual Report (2019)', True),
+                                    (6.14, '6.14 per cent', True), ('2018–2019', '2018-2019', True), ('the Company’s cash', "Company's cash", True),
                                     (0.1, '$.10', True), (10, '$.10', False), (1234, '€1,234', True), ('US$1,234', '1,234', True), ('5.3 percent', '5.3%', True),
                                     ('−5', '-5', True), ('(5.3%)', -5.3, True), (0, '-0', True), ('2018-2019', '2018', False)):
             with self.subTest(reply=reply, answer=answer):
                 self.assertEqual(span_matches(reply, [str(answer)]), same)
+        self.assertTrue(span_matches([19, 41], ['(19)', '(41)']))      # shares forfeited, printed as in accounts
+        self.assertEqual([span_f1(reply, ['(2,088)']) for reply in (2088, -2088, 2089)], [1.0, 1.0, 0.0])
         self.assertEqual((span_matches('$1.5 million', ['$1.5 million'] * 2), span_f1('$1.5 million', ['$1.5 million'] * 2)), (True, 1.0))
         eight = [f'item {n}' for n in range(8)]
         self.assertAlmostEqual(span_f1(eight, eight[::-1]), 1.0)
@@ -241,7 +245,7 @@ class MetricTests(unittest.TestCase):
         report = qa_report(records)[0]
         self.assertEqual((report['questions'], report['missing_questions'], report['accuracy']), (2, 1, 0.5))
         _, markdown = report_supplement(records)
-        self.assertIn('| j | 2 | 0.5 | 1/2 | - | - | - | 0 / 0 / 1 |', markdown)
+        self.assertIn('| j | - | 2 | 0.5 | 1/2 | - | - | - | 0 / 0 / 1 |', markdown)
         self.assertIn('(financial-analysis-summary.json)', markdown)
         self.assertEqual(report_supplement([]), (None, ''))
 
@@ -384,6 +388,7 @@ class PrepareTests(unittest.TestCase):
                  ('', 1.11971, 'what is the percentage difference?', [1.11971, 111.971], False),      # nothing published
                  ('', 94.0, 'what is the total?', [94.0], False),
                  ('42%', -0.38213, 'what is the percentage change?', [-0.38213, 42.0], True),
+                 ('.9%', 0.00927, 'what percentage is it?', [0.00927, 0.9, 0.927], False),      # no digit before the point
                  ('$ 94', 94.0, 'what is the total?', [94.0], False)]
         for published, executed, question, values, disagrees in cases:
             with self.subTest(published=published, executed=executed):
@@ -395,7 +400,8 @@ class PrepareTests(unittest.TestCase):
         from llm_eval.experiments.financial_analysis.prepare import tatqa_answer
         def answer(*values):
             return tatqa_answer({'answer': list(values), 'answer_type': 'span', 'scale': ''})
-        for text, values in (('$1.9 million', [1.9, 1900000.0]), ('€1.3 billion', [1.3, 1300000000.0]), ('$ (2,088) thousand', [-2088.0, -2088000.0]),
+        for text, values in (('$1.9 million', [1.9, 1900000.0]), ('€1.3 billion', [1.3, 1300000000.0]), ('$ (2,088) thousand', [-2088.0, -2088000.0, 2088.0, 2088000.0]),
+                             ('£59.1m', [59.1, 59100000.0]), ('£(8.1m)', [-8.1, -8100000.0, 8.1, 8100000.0]), ('RMB77 million', [77.0, 77000000.0]),
                              ('US$ 12 Million', [12.0, 12000000.0])):
             with self.subTest(text=text):
                 self.assertEqual(answer(text), {'type': 'number', 'values': values})

@@ -1,6 +1,6 @@
 # Financial analysis experiment: design
 
-Date: 2026-12-05. Status: proposed, for review. Implementation plan: [2026-12-05-financial-analysis.md](../plans/2026-12-05-financial-analysis.md).
+Date: 2026-12-05. Status: proposed, for review. Implementation plan: [2026-12-05-financial-analysis.md](../plans/2026-12-05-financial-analysis.md). **Built on 2026-12-24** with changes that this page does not show: one output cap of 2,048 tokens for all example cases, a prompt that asks for three significant digits, exact percentages for FinQA, single TAT-QA amounts as numbers, signs in text answers, a table in the top five for each suite. The guide of the experiment says what holds.
 
 Nothing in this document is a published measurement. No model has answered a question of this experiment yet. The fixture figures below come from canned replies, as described under [Evidence](#evidence).
 

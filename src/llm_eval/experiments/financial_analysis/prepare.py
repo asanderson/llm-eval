@@ -23,11 +23,11 @@ from .answers import check_gold, kind
 from .workload import ITEM_ID, MAX_QUESTION_CHARS, MAX_QUESTIONS, _document, load_suite
 
 UNSAFE = re.compile(r'[^A-Za-z0-9._:-]')
-NUMBER = re.compile(r'-?\d+(?:\.\d+)?')
+NUMBER = re.compile(r'-?(?:\d+(?:\.\d+)?|\.\d+)')
 OPERATION = re.compile(r'[a-z_]+\(')
-SCALES = {'': None, 'thousand': 1e3, 'million': 1e6, 'billion': 1e9, 'percent': 0.01}
-# One amount with its unit word, such as "$1.9 million" or "(€1.3 billion)".
-AMOUNT = re.compile(r'(\(?)\s*([-−–]?)\s*(?:(?:[a-z]{0,2}\$|[€£¥])\s*)?(\(?)\s*([-−–]?)\s*(\d+(?:\.\d+)?|\.\d+)\s*\)?\s*(thousand|million|billion)\s*\)?',
+SCALES = {'': None, 'thousand': 1e3, 'million': 1e6, 'mn': 1e6, 'm': 1e6, 'billion': 1e9, 'bn': 1e9, 'percent': 0.01}
+# One amount with its unit word, such as "$1.9 million", "£(8.1m)" or "RMB77 million".
+AMOUNT = re.compile(r'(\(?)\s*([-−–]?)\s*(?:(?:[a-z]{0,2}\$|[€£¥]|[a-z]{3})\s*)?(\(?)\s*([-−–]?)\s*(\d+(?:\.\d+)?|\.\d+)\s*\)?\s*(thousand|million|billion|mn|bn|m)\s*\)?',
                     re.IGNORECASE)
 
 
@@ -133,8 +133,9 @@ def tatqa_answer(question):
         amount = AMOUNT.fullmatch(spans[0].replace(',', '').strip()) if len(spans) == 1 else None
         if amount:      # the prompt asks for a number without its unit, so the text "$1.9 million" cannot be the answer
             opened, minus, inner, sign, figure, unit = amount.groups()
-            figure = -float(figure) if opened or minus or inner or sign else float(figure)
-            return {'type': 'number', 'values': _distinct([figure, figure * SCALES[unit.lower()]])}
+            figure, scale = -float(figure) if opened or minus or inner or sign else float(figure), SCALES[unit.lower()]
+            both = (-figure, -figure * scale) if opened or inner else ()      # a loss printed in parentheses: see answers._readings
+            return {'type': 'number', 'values': _distinct([figure, figure * scale, *both])}
         return {'type': 'span', 'values': spans}
     if answer_type in ('arithmetic', 'count'):
         number = _number(value[0] if isinstance(value, list) and len(value) == 1 else value)
@@ -225,8 +226,9 @@ def main(argv=None):
     source.add_argument('--tatqa', type=Path, help="TAT-QA's tatqa_dataset_test_gold.json")
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--id', required=True)
-    parser.add_argument('--origin', required=True, help='Where the copy came from: URL, commit or release, date')
-    parser.add_argument('--license', required=True, help="The source's licence, as its owners state it")
+    parser.add_argument('--origin', required=True, help='Where the copy came from: URL, commit or release, date. '
+                                                                     'Published in the report: no local path, no private name')
+    parser.add_argument('--license', required=True, help="The source's licence, as its owners state it; published too")
     args = parser.parse_args(argv)
     path = args.finqa or args.tatqa
     records = json.loads(path.read_text(encoding='utf-8'))
