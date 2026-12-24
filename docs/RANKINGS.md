@@ -16,7 +16,7 @@ Read each table from left to right after the server name. Higher quality wins, t
 | [Legal models](#legal-models) | [raider-windows](#legal-models-raider-windows-windows-11-native) · [raider-wsl](#legal-models-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
 | [Model offloading](#model-offloading) | [raider-windows](#model-offloading-raider-windows-windows-11-native) · [raider-windows-20-layers](#model-offloading-raider-windows-20-layers-windows-11-native) · [raider-windows-32-layers](#model-offloading-raider-windows-32-layers-windows-11-native) · [raider-wsl](#model-offloading-raider-wsl-windows-11-wsl2-ubuntu-26.04) · [raider-wsl-20-layers](#model-offloading-raider-wsl-20-layers-windows-11-wsl2-ubuntu-26.04) · [raider-wsl-32-layers](#model-offloading-raider-wsl-32-layers-windows-11-wsl2-ubuntu-26.04) |
 | [Summarization](#summarization) | [raider-windows](#summarization-raider-windows-windows-11-native) · [raider-wsl](#summarization-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
-| [Transcription](#transcription) | [raider-windows](#transcription-raider-windows-windows-11-native) |
+| [Transcription](#transcription) | [raider-windows](#transcription-raider-windows-windows-11-native) · [raider-wsl](#transcription-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
 | [Visual analysis](#visual-analysis) | [raider-windows](#visual-analysis-raider-windows-windows-11-native) · [raider-wsl](#visual-analysis-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
 
 ## Categorization
@@ -464,8 +464,24 @@ transcribe (9 clips · 227 reference words) **Best quality · 1 of 5 eligible pa
 | 1 | whisper-large-v3-float16 | openai-whisper | 4.41% | 1.054 | [2026-12-02](results/transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md "Job transcription-transcription-1-ed72236227f8") |
 | 2 | whisper-large-v3-turbo-float16 | openai-whisper | 5.29% | 0.6315 | [2026-12-03](results/transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md "Job transcription-transcription-1-47804539b139") |
 | 3 | granite-speech-5.0-2b-q8_0 | ollama-audio-cli | 5.73% | 0.0553 | [2026-12-02](results/transcription/campaign-20261202T204512Z-a96d9e35-transcription-transcription-1/README.md "Job transcription-transcription-1-74350ec7a244") |
-| 4 | gemma4-e4b | ollama-api-audio | 6.61% | 0.0396 | [2026-12-03](results/transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md "Job transcription-transcription-1-801cc6ae0a7a") |
+| 4 | gemma4-e4b | ollama-api-audio | 7.05% | 0.05442 | [2026-12-24](results/transcription/campaign-20261224T030137Z-70b9c1d7-transcription-transcription-1/README.md "Job transcription-transcription-1-801cc6ae0a7a") |
 | 5 | lfm3-audio-2b | ollama-api-audio | 33.48% | 0.03329 | [2026-12-03](results/transcription/campaign-20261203T104113Z-92ba8913-transcription-transcription-1/README.md "Job transcription-transcription-1-1f3fa72fecd8") |
+
+<a id="transcription-raider-wsl-windows-11-wsl2-ubuntu-26.04"></a>
+
+### raider-wsl · windows-11-wsl2-ubuntu-26.04
+
+[All runs and settings](results/index/recommended/raider-wsl/transcription.md)
+
+transcribe (9 clips · 227 reference words) **Best quality · 1 of 5 eligible pairs.**
+
+| Rank | Model as tested | Server or runtime | Word error rate ↓ | RTF ↓ | Report |
+|---:|---|---|---:|---:|---|
+| 1 | whisper-large-v3-float16 | openai-whisper | 4.41% | 0.9809 | [2026-12-24](results/transcription/campaign-20261224T020825Z-ed91db93-transcription-transcription-1/README.md "Job transcription-transcription-1-b28c460f44dc") |
+| 2 | whisper-large-v3-turbo-float16 | openai-whisper | 5.29% | 0.5664 | [2026-12-24](results/transcription/campaign-20261224T021600Z-f01afd1e-transcription-transcription-1/README.md "Job transcription-transcription-1-e8c85df2cd43") |
+| 3 | granite-speech-5.0-2b-q8_0 | ollama-audio-cli | 5.73% | 0.03098 | [2026-12-24](results/transcription/campaign-20261224T022112Z-cc522e10-transcription-transcription-1/README.md "Job transcription-transcription-1-83bc1a6a2e24") |
+| 4 | gemma4-e4b | ollama-api-audio | 6.61% | 0.034 | [2026-12-24](results/transcription/campaign-20261224T022347Z-966ab781-transcription-transcription-1/README.md "Job transcription-transcription-1-189655fbcf45") |
+| 5 | lfm3-audio-2b | ollama-api-audio | 33.48% | 0.01975 | [2026-12-24](results/transcription/campaign-20261224T022523Z-1a754d40-transcription-transcription-1/README.md "Job transcription-transcription-1-fc4a809496fa") |
 
 ## Visual analysis
 

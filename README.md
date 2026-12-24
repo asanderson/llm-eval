@@ -8,9 +8,9 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 
 <!-- overview-status:start -->
 
-**Latest published results (2026-12-23 UTC).** The archive contains 2187 jobs across 9 experiments in 1083 reports. [Latest report](docs/results/hardware-fit/campaign-20261223T220454Z-616e7afe-fit-hardware-fit-1/README.md)
+**Latest published results (2026-12-24 UTC).** The archive contains 2193 jobs across 9 experiments in 1089 reports. [Latest report](docs/results/transcription/campaign-20261224T030137Z-70b9c1d7-transcription-transcription-1/README.md)
 
-**Raider coverage** · [Native Windows (1289 jobs)](#runs-raider-windows) · [WSL2 (893 jobs)](#runs-raider-wsl) · [Native Ubuntu (1 synthetic fixture)](#runs-raider-ubuntu)
+**Raider coverage** · [Native Windows (1290 jobs)](#runs-raider-windows) · [WSL2 (898 jobs)](#runs-raider-wsl) · [Native Ubuntu (1 synthetic fixture)](#runs-raider-ubuntu)
 
 <!-- overview-status:end -->
 
@@ -56,7 +56,7 @@ Choose an experiment to read its protocol. Select a count under **Published jobs
 | [Legal models](experiments/legal-models/README.md) | Can the model draft a supported memo from fictional case files? Automated checks flag critical errors and citation problems for human review. | [2 fixtures, 74 measured runs, 37 rescores](docs/results/index/experiment/legal-models.md) | [Top 5](docs/RANKINGS.md#legal-models) |
 | [Model offloading](experiments/model-offloading/README.md) | How well do models larger than GPU memory run? Compare answer quality, speed and memory use as the server splits weights between GPU and system RAM. | [311 runs](docs/results/index/experiment/model-offloading.md) | [Top 5](docs/RANKINGS.md#model-offloading) |
 | [Summarization](experiments/summarization/README.md) | Does the summary preserve key facts? Checks cover key phrases, citation IDs and length. Human review catches errors these checks can miss. | [389 runs](docs/results/index/experiment/summarization.md) | [Top 5](docs/RANKINGS.md#summarization) |
-| [Transcription](experiments/transcription/README.md) | How accurately and quickly does the model transcribe speech? Compare word error rate and processing time relative to the recording length. | [5 runs](docs/results/index/experiment/transcription.md) | [Top 5](docs/RANKINGS.md#transcription) |
+| [Transcription](experiments/transcription/README.md) | How accurately and quickly does the model transcribe speech? Compare word error rate and processing time relative to the recording length. | [11 runs](docs/results/index/experiment/transcription.md) | [Top 5](docs/RANKINGS.md#transcription) |
 | [Visual analysis](experiments/visual-analysis/README.md) | Can the model read images and follow a sequence of frames? The test scores complete answers, individual fields and response format separately. | [210 runs](docs/results/index/experiment/visual-analysis.md) | [Top 5](docs/RANKINGS.md#visual-analysis) |
 
 <!-- experiment-guide:end -->
@@ -83,7 +83,7 @@ Choose an experiment for its **top five**, or a cell for the settings and report
 | [Legal models](docs/RANKINGS.md#legal-models) | — | <a id="runs-raider-windows-legal-models"></a>[72/72 · 1 fixture · 36 rescores](docs/results/index/recommended/raider-windows/legal-models.md) | — | — | <a id="runs-raider-wsl-legal-models"></a>[2/2 · 1 fixture · 1 rescore](docs/results/index/recommended/raider-wsl/legal-models.md) | — | — |
 | [Model offloading](docs/RANKINGS.md#model-offloading) | — | <a id="runs-raider-windows-model-offloading"></a>[186/193](docs/results/index/recommended/raider-windows/model-offloading.md) | <a id="runs-raider-windows-20-layers-model-offloading"></a>[1/1](docs/results/index/recommended/raider-windows-20-layers/model-offloading.md) | <a id="runs-raider-windows-32-layers-model-offloading"></a>[1/1](docs/results/index/recommended/raider-windows-32-layers/model-offloading.md) | <a id="runs-raider-wsl-model-offloading"></a>[112/114](docs/results/index/recommended/raider-wsl/model-offloading.md) | <a id="runs-raider-wsl-20-layers-model-offloading"></a>[1/1](docs/results/index/recommended/raider-wsl-20-layers/model-offloading.md) | <a id="runs-raider-wsl-32-layers-model-offloading"></a>[1/1](docs/results/index/recommended/raider-wsl-32-layers/model-offloading.md) |
 | [Summarization](docs/RANKINGS.md#summarization) | — | <a id="runs-raider-windows-summarization"></a>[116/204](docs/results/index/recommended/raider-windows/summarization.md) | — | — | <a id="runs-raider-wsl-summarization"></a>[104/185](docs/results/index/recommended/raider-wsl/summarization.md) | — | — |
-| [Transcription](docs/RANKINGS.md#transcription) | — | <a id="runs-raider-windows-transcription"></a>[5/5](docs/results/index/recommended/raider-windows/transcription.md) | — | — | — | — | — |
+| [Transcription](docs/RANKINGS.md#transcription) | — | <a id="runs-raider-windows-transcription"></a>[6/6](docs/results/index/recommended/raider-windows/transcription.md) | — | — | <a id="runs-raider-wsl-transcription"></a>[5/5](docs/results/index/recommended/raider-wsl/transcription.md) | — | — |
 | [Visual analysis](docs/RANKINGS.md#visual-analysis) | — | <a id="runs-raider-windows-visual-analysis"></a>[113/113](docs/results/index/recommended/raider-windows/visual-analysis.md) | — | — | <a id="runs-raider-wsl-visual-analysis"></a>[96/97](docs/results/index/recommended/raider-wsl/visual-analysis.md) | — | — |
 
 **Human review is pending** in 111 published legal jobs on fictional matters. See the [review denominators](docs/results/index/recommended/raider-windows/legal-models.md#legal-evaluation).
