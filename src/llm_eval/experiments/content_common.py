@@ -106,12 +106,14 @@ def validate_settings(case, mode, *, allowed_fields=(), required_fields=()):
         sampling_fields(sampling, config['platform'], case.get('temperature', 0), extra)
 
 
-def execute_tasks(job, output, root, tasks, *, benchmark, messages, score, fixture_response):
+def execute_tasks(job, output, root, tasks, *, benchmark, messages, score, fixture_response, suite_record=None):
     """Write every attempt, including failures, plus a pre-request task denominator.
 
     score(None, task) supplies empty-result metrics for failed or absent tasks. A
     scorer may return status='invalid'; that status fails the execution attempt.
     Incorrect but well-formed answers are completed requests with failed quality.
+    `suite_record` (id, origin and license of the suite) goes into the metadata beside the suite's hash, because a
+    report drops the suite's path. It is no part of the measurement fingerprint, which the hash already covers.
     """
     case = job['parameters']
     # Plugin validation checks its additional fields before entering this runner.
@@ -140,6 +142,7 @@ def execute_tasks(job, output, root, tasks, *, benchmark, messages, score, fixtu
     metadata = {'experiment_id': job['experiment_id'], 'benchmark': benchmark, 'synthetic': synthetic,
                 'identity': case['identity'], 'config': config, 'measurement': measurement,
                 'experiment_settings': experiment_settings,
+                **({'suite': suite_record} if suite_record else {}),
                 'suite_sha256': suite_hash, 'measurement_sha256': fingerprint,
                 'distinct_tasks': len(tasks), 'measured_requests': len(tasks) * repeats,
                 'planned_tasks': planned, 'completed_measured_requests': 0, 'failed_requests': 0,
