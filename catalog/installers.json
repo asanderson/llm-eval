@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-12-23",
+  "checked_on": "2026-12-24",
   "qualification": "Recipe pins, not verified laptop installations. Transitive Python dependencies are captured with pip freeze after installation; not a fully hashed dependency lock.",
   "harness_packages": [
     "psutil==7.2.2"
@@ -22,7 +22,7 @@
     "ik_llama.cpp": {
       "kind": "cmake",
       "repository": "https://github.com/ikawrakow/ik_llama.cpp.git",
-      "revision": "4b410dc16a0a1a2857d2744f7e29f3e4a2145273"
+      "revision": "9f8375bbf0276d96d078ad16c652fe5508960db1"
     },
     "ktransformers": {
       "kind": "pip",
@@ -53,18 +53,18 @@
     },
     "koboldcpp": {
       "kind": "executable",
-      "version": "1.127",
+      "version": "1.127.1",
       "assets": {
         "linux": {
-          "url": "https://github.com/LostRuins/koboldcpp/releases/download/v1.127/koboldcpp-linux-x64",
-          "sha256": "050cb11b6027db58c26e7f1f3c3ca08e8a1af77ce1c27a8c6c01dd41e3b4cd8e",
-          "bytes": 701212320,
+          "url": "https://github.com/LostRuins/koboldcpp/releases/download/v1.127.1/koboldcpp-linux-x64",
+          "sha256": "807e11312c58221bdd318ae90edf78476c791f0e95d7703759bae403adf0bf08",
+          "bytes": 702121640,
           "filename": "koboldcpp-linux-x64"
         },
         "windows": {
-          "url": "https://github.com/LostRuins/koboldcpp/releases/download/v1.127/koboldcpp.exe",
-          "sha256": "c401dfbc9b304e7485a36dc69fd857751276ba9957bfaddecb3e1509cd63b64d",
-          "bytes": 692367120,
+          "url": "https://github.com/LostRuins/koboldcpp/releases/download/v1.127.1/koboldcpp.exe",
+          "sha256": "afd5779f375cc2f8dc2b45506d16006596baf66e6e801fa7519e617fc9c61a5e",
+          "bytes": 693114647,
           "filename": "koboldcpp.exe"
         }
       }
@@ -105,7 +105,7 @@
     "strata": {
       "kind": "strata",
       "repository": "https://github.com/Niko1221/Strata.git",
-      "revision": "715c2c3b1d19d4b87b1a930e20a3286d25765d11"
+      "revision": "b931c30634583e5db46bb8ef95433b13d588c249"
     },
     "lmstudio": {
       "kind": "lmstudio",
