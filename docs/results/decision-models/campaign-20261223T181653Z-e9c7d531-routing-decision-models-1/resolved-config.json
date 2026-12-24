@@ -1,0 +1,150 @@
+{
+  "experiment": {
+    "experiment_run_id": "routing-decision-models-1",
+    "experiment_id": "decision-models",
+    "version": 1,
+    "mode": "decision",
+    "job_ids": [
+      "routing-decision-models-1-35c3f304d2fc"
+    ],
+    "campaign_id": "decision-wsl-ollama-0.40.21-kev-4b-q8-0",
+    "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "routing-decision-models-1-35c3f304d2fc",
+      "experiment_run_id": "routing-decision-models-1",
+      "experiment_id": "decision-models",
+      "experiment_version": 1,
+      "mode": "decision",
+      "case_id": "ollama-kev-4b-q8-0",
+      "hardware_config_id": "raider-wsl",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-wsl2-ubuntu-26.04"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "router": {
+          "kind": "systemone",
+          "platform": "ollama",
+          "model": "llm-eval-kev-4b-q8-0:locked",
+          "model_revision": "46203beabf65d133ff2291c5482f37c9ce210175d162b2d49fc3c5f2ae3a83f8",
+          "instructions": "Choose the category that best describes the user request.",
+          "criteria": {
+            "coding": "Writing or debugging software",
+            "math": "Mathematical reasoning",
+            "general": "Other requests"
+          },
+          "timeout_s": 300,
+          "backend_version": "ollama 0.40.21",
+          "placement_notes": "Ollama 0.40.21 in the WSL2 guest served the tag under the alias llm-eval-kev-4b-q8-0:locked (a manifest copy) through its /v1/systemone endpoint, as the native Windows run did. The Ollama library tag kev:4b-q8_0 still served the build the native Windows run measured: its manifest (sha256:46203beabf65) and model layer (281ac6591253) were checked against that run before use. One parallel slot and one loaded model (OLLAMA_NUM_PARALLEL=1, OLLAMA_MAX_LOADED_MODELS=1); context and placement are Ollama's own choice. The server log shows no speculative decoding.",
+          "hardware_attestation": "Windows host: Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 40.9 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 149 GiB free. WSL2 guest: Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, WSL 2.7.12.0, .wslconfig [wsl2] memory=52GB, processors=24, swap=0; guest memory 51.0 GiB, swap 0 MiB; model file system: ext4 on the WSL virtual disk of the guest, on the Windows C: NVMe volume (Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS); C: had 149 GiB free when this config was written. MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid). Every process of the run started in one memory scope (MemoryHigh=32G); before the model load the guest page cache was dropped and the Windows host showed enough available memory and no page-outs; a sampler on the Windows host recorded its paging during the campaign. Measured run in the WSL2 guest. LM Studio is not running in the guest. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. Server: a private Ollama 0.40.21 on 127.0.0.1:11435 in the guest, started for these runs."
+        },
+        "repeats": 3,
+        "warmups": 1,
+        "save_outputs": false
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "4025623bd42cbe7db1b522366fb0dedbe4166c6c2dc3f72e7fa945da0ed8032b",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "819cafec81eb9ba56db56b4a1c360fae55d5caf49fa0e1f14668b2952f4eb797"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "ab1b5230060166e2c582a9c8665aa18d7b9e617b0eba0c0cdc6bba5eea9fecce",
+    "4297fdb8a9e8a07c9c9f5a6079509c6476c2be79186ddd2aeab3456979f0e6ac",
+    "bbfa89f2eccc6cb0f021dd2e6a4c945bebf3533e7446a5bb184ca35de98f986d",
+    "031fa8ff46e7f46c0023332a02e9d03aec6965c24f09785918b39ca1c0b380ea",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "819cafec81eb9ba56db56b4a1c360fae55d5caf49fa0e1f14668b2952f4eb797"
+  ]
+}

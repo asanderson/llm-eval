@@ -8,9 +8,9 @@ The reference machine is an MSI Raider 18 HX AI with an NVIDIA RTX 5090 Laptop G
 
 <!-- overview-status:start -->
 
-**Latest published results (2026-12-23 UTC).** The archive contains 2080 jobs across 9 experiments in 1021 reports. [Latest report](docs/results/summarization/campaign-20261223T170327Z-dfc7aa22-summarization-summarization-1/README.md)
+**Latest published results (2026-12-23 UTC).** The archive contains 2100 jobs across 9 experiments in 1041 reports. [Latest report](docs/results/decision-models/campaign-20261223T182100Z-23857f0b-routing-decision-models-1/README.md)
 
-**Raider coverage** · [Native Windows (1244 jobs)](#runs-raider-windows) · [WSL2 (831 jobs)](#runs-raider-wsl) · [Native Ubuntu (1 synthetic fixture)](#runs-raider-ubuntu)
+**Raider coverage** · [Native Windows (1244 jobs)](#runs-raider-windows) · [WSL2 (851 jobs)](#runs-raider-wsl) · [Native Ubuntu (1 synthetic fixture)](#runs-raider-ubuntu)
 
 <!-- overview-status:end -->
 
@@ -50,7 +50,7 @@ Choose an experiment to read its protocol. Select a count under **Published jobs
 |---|---|---|---|
 | [Categorization](experiments/categorization/README.md) | Does the model assign the right labels? Exact accuracy checks the entire label set. Macro-F1 gives each class equal weight. | [810 runs](docs/results/index/experiment/categorization.md) | [Top 5](docs/RANKINGS.md#categorization) |
 | [Code generation](experiments/code-generation/README.md) | Does the program pass its hidden tests? Models in each size tier write Python functions for static checks and testing in isolated containers. | No published jobs | [Top 5](docs/RANKINGS.md#code-generation) |
-| [Decision models](experiments/decision-models/README.md) | Which model should handle a request? Decision runs score the router’s choice. Live runs also assess the final answer, latency and cost. | [1 fixture, 56 runs](docs/results/index/experiment/decision-models.md) | [Top 5](docs/RANKINGS.md#decision-models) |
+| [Decision models](experiments/decision-models/README.md) | Which model should handle a request? Decision runs score the router’s choice. Live runs also assess the final answer, latency and cost. | [1 fixture, 76 runs](docs/results/index/experiment/decision-models.md) | [Top 5](docs/RANKINGS.md#decision-models) |
 | [Embedding models](experiments/embedding-models/README.md) | Does a search return relevant passages near the top? The test scores the first ten results and measures query embedding time and indexing speed. | [147 runs](docs/results/index/experiment/embedding-models.md) | [Top 5](docs/RANKINGS.md#embedding-models) |
 | [Hardware fit](experiments/hardware-fit/README.md) | Can the model stay in GPU memory? The test checks placement, free GPU memory and answer quality at each input length tested. | [4 projections, 68 runs](docs/results/index/experiment/hardware-fit.md) | [Top 5](docs/RANKINGS.md#hardware-fit) |
 | [Legal models](experiments/legal-models/README.md) | Can the model draft a supported memo from fictional case files? Automated checks flag critical errors and citation problems for human review. | [2 fixtures, 74 measured runs, 37 rescores](docs/results/index/experiment/legal-models.md) | [Top 5](docs/RANKINGS.md#legal-models) |
@@ -77,7 +77,7 @@ Choose an experiment for its **top five**, or a cell for the settings and report
 |---|---|---|---|---|---|---|---|
 | [Categorization](docs/RANKINGS.md#categorization) | — | <a id="runs-raider-windows-categorization"></a>[254/424](docs/results/index/recommended/raider-windows/categorization.md) | — | — | <a id="runs-raider-wsl-categorization"></a>[224/386](docs/results/index/recommended/raider-wsl/categorization.md) | — | — |
 | [Code generation](docs/RANKINGS.md#code-generation) | — | — | — | — | — | — | — |
-| [Decision models](docs/RANKINGS.md#decision-models) | <a id="runs-raider-ubuntu-decision-models"></a>[1 fixture](docs/results/index/recommended/raider-ubuntu/decision-models.md) | <a id="runs-raider-windows-decision-models"></a>[34/34](docs/results/index/recommended/raider-windows/decision-models.md) | — | — | <a id="runs-raider-wsl-decision-models"></a>[22/22](docs/results/index/recommended/raider-wsl/decision-models.md) | — | — |
+| [Decision models](docs/RANKINGS.md#decision-models) | <a id="runs-raider-ubuntu-decision-models"></a>[1 fixture](docs/results/index/recommended/raider-ubuntu/decision-models.md) | <a id="runs-raider-windows-decision-models"></a>[34/34](docs/results/index/recommended/raider-windows/decision-models.md) | — | — | <a id="runs-raider-wsl-decision-models"></a>[42/42](docs/results/index/recommended/raider-wsl/decision-models.md) | — | — |
 | [Embedding models](docs/RANKINGS.md#embedding-models) | — | <a id="runs-raider-windows-embedding-models"></a>[146/147](docs/results/index/recommended/raider-windows/embedding-models.md) | — | — | — | — | — |
 | [Hardware fit](docs/RANKINGS.md#hardware-fit) | — | <a id="runs-raider-windows-hardware-fit"></a>[28/32 · 1 projection](docs/results/index/recommended/raider-windows/hardware-fit.md) | — | — | <a id="runs-raider-wsl-hardware-fit"></a>[34/36 · 3 projections](docs/results/index/recommended/raider-wsl/hardware-fit.md) | — | — |
 | [Legal models](docs/RANKINGS.md#legal-models) | — | <a id="runs-raider-windows-legal-models"></a>[72/72 · 1 fixture · 36 rescores](docs/results/index/recommended/raider-windows/legal-models.md) | — | — | <a id="runs-raider-wsl-legal-models"></a>[2/2 · 1 fixture · 1 rescore](docs/results/index/recommended/raider-wsl/legal-models.md) | — | — |

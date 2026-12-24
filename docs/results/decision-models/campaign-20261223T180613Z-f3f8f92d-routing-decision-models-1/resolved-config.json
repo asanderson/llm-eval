@@ -1,0 +1,151 @@
+{
+  "experiment": {
+    "experiment_run_id": "routing-decision-models-1",
+    "experiment_id": "decision-models",
+    "version": 1,
+    "mode": "decision",
+    "job_ids": [
+      "routing-decision-models-1-959b75a21b92"
+    ],
+    "campaign_id": "decision-wsl-llama-cpp-1579b02-laya",
+    "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "routing-decision-models-1-959b75a21b92",
+      "experiment_run_id": "routing-decision-models-1",
+      "experiment_id": "decision-models",
+      "experiment_version": 1,
+      "mode": "decision",
+      "case_id": "llama-cpp-laya",
+      "hardware_config_id": "raider-wsl",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-wsl2-ubuntu-26.04"
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "router": {
+          "kind": "systemone",
+          "platform": "llama.cpp",
+          "model": "llm-eval-laya",
+          "model_revision": "f78e1d7cba4fda48446fe66552c421d36119f927ff5e8b177a3bd3fbeb236427",
+          "instructions": "Choose the category that best describes the user request.",
+          "criteria": {
+            "coding": "Writing or debugging software",
+            "math": "Mathematical reasoning",
+            "general": "Other requests"
+          },
+          "timeout_s": 300,
+          "context_tokens": 4096,
+          "backend_version": "llama.cpp 1579b02545274244eb159d204218d8dfab37baf0",
+          "placement_notes": "llama-server of llama.cpp served the model layer of the Ollama library tag laya alone (the GGUF blob, sha256 f78e1d7cba4f; the tag's manifest is the one the 2026-12-05 Ollama run recorded, 1f196b378202; its other layers are not served), context 4096, one parallel slot, every layer requested on the GPU (-ngl 999), llama-server's default batch sizes. The server log shows: decision type laya, architecture modern-bert, n_ctx 4096, n_batch 512, n_ubatch 512, flash attention auto, 31/31 layers offloaded to the GPU (NVIDIA GeForce RTX 5090 Laptop GPU, compute capability None). llama-server of llama.cpp 1579b0254527 (build 1 (commit 1579b02), built with GNU 15.2.0 for Linux x86_64), started as: llama-server -m sha256-f78e1d7cba4fda48446fe66552c421d36119f927ff5e8b177a3bd3fbeb236427 --host 127.0.0.1 --port 8130 -c 4096 -ngl 999 -t 16 --parallel 1 --alias llm-eval-laya --jinja -lv 4. CUDA runtime: toolkit 13.3.1 (cudart 13.3.29, cuBLAS 13.6.0.2) from its lib64 directory in the guest. The process loaded libcublas.so.13.6.0.2 from CUDA Toolkit 13.3 lib64 in the guest, libcublasLt.so.13.6.0.2 from CUDA Toolkit 13.3 lib64 in the guest, libcudart.so.13.3.29 from CUDA Toolkit 13.3 lib64 in the guest. Environment: CUDA_HOME and CUDA_PATH set to the CUDA 13.3 toolkit installed in the guest, the WSL GPU library directory and the toolkit bin first on PATH, LD_LIBRARY_PATH not set by the driver; no inherited LLAMA_*, MTMD_* or GGML_* variable, which llama-server, its multimodal library and ggml read as settings (llm_eval.launch.backend_env and llamaserver.server_env; removed at this start: none was set); no llama.cpp config.ini present. Built in the WSL2 guest from source at this commit by setup (scripts/setup.py: cmake with GGML_CUDA on, Release, the plan's CUDA architectures and no CPU options, so the project's default CPU settings apply; for llama.cpp that is a native build for this machine's processor) with GCC and the CUDA 13.3 toolkit installed in the guest; the Windows runs used an MSVC build of the same commit.",
+          "hardware_attestation": "Windows host: Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 44.5 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 149 GiB free. WSL2 guest: Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, WSL 2.7.12.0, .wslconfig [wsl2] memory=52GB, processors=24, swap=0; guest memory 51.0 GiB, swap 0 MiB; model file system: ext4 on the WSL virtual disk of the guest, on the Windows C: NVMe volume (Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS); C: had 149 GiB free when this config was written. MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid). Every process of the run started in one memory scope (MemoryHigh=32G); before the model load the guest page cache was dropped and the Windows host showed enough available memory and no page-outs; a sampler on the Windows host recorded its paging during the campaign. Measured run in the WSL2 guest. LM Studio is not running in the guest. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. Server: llama-server of llama.cpp 1579b0254527 on 127.0.0.1:8130, started for this model by the step 6 decision driver and stopped after its campaign, serving one decision model."
+        },
+        "repeats": 3,
+        "warmups": 1,
+        "save_outputs": false
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "1687c4b98ed2731c80b770fbf627c692d5e3af8f9e6d4ccca2e48985833d9177",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "819cafec81eb9ba56db56b4a1c360fae55d5caf49fa0e1f14668b2952f4eb797"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "c8ddca72ad50e70b424d55ed2f02df0f39585073aa0efd7fe0751ee62a597c2e",
+    "4297fdb8a9e8a07c9c9f5a6079509c6476c2be79186ddd2aeab3456979f0e6ac",
+    "bbfa89f2eccc6cb0f021dd2e6a4c945bebf3533e7446a5bb184ca35de98f986d",
+    "4d23b342ce191c38241626c29214274a03b18b416c04bcca41c28d95a48f9c52",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "819cafec81eb9ba56db56b4a1c360fae55d5caf49fa0e1f14668b2952f4eb797"
+  ]
+}
