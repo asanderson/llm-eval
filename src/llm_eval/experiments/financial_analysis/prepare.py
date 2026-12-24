@@ -18,6 +18,7 @@ import re
 import sys
 
 from llm_eval.core.contracts import identifier
+from llm_eval.experiments.content_common import sample_rows
 
 from .answers import check_gold, kind
 from .workload import ITEM_ID, MAX_QUESTION_CHARS, MAX_QUESTIONS, _document, load_suite
@@ -229,13 +230,21 @@ def main(argv=None):
     parser.add_argument('--origin', required=True, help='Where the copy came from: URL, commit or release, date. '
                                                                      'Published in the report: no local path, no private name')
     parser.add_argument('--license', required=True, help="The source's licence, as its owners state it; published too")
+    parser.add_argument('--sample', type=int, help='Keep only this many questions, chosen by a hash of the seed and the id')
+    parser.add_argument('--seed', type=int, default=1, help='Seed of --sample; default 1')
     args = parser.parse_args(argv)
     path = args.finqa or args.tatqa
     records = json.loads(path.read_text(encoding='utf-8'))
     if not isinstance(records, list):
         parser.error('The source file must hold a JSON list')
     documents, questions, skipped = (from_finqa if args.finqa else from_tatqa)(records)
-    suite_path, suite = write_suite(args.output, args.id, args.origin, args.license, documents, questions)
+    origin = args.origin
+    if args.sample is not None:
+        origin += f' A sample of {args.sample} of {len(questions)} questions, seed {args.seed}.'
+        questions = sample_rows(questions, args.sample, args.seed)
+        used = {question['document'] for question in questions}
+        documents = [document for document in documents if document['id'] in used]
+    suite_path, suite = write_suite(args.output, args.id, origin, args.license, documents, questions)
     types = {}
     for task in suite['tasks']:
         types[task['answer']['type']] = types.get(task['answer']['type'], 0) + 1

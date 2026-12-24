@@ -107,6 +107,15 @@ def validate_settings(case, mode, *, allowed_fields=(), required_fields=()):
         sampling_fields(sampling, config['platform'], case.get('temperature', 0), extra)
 
 
+def sample_rows(rows, count, seed):
+    """COUNT of the suite ROWS, in their order. The hash of SEED and a row's id decides, so that the choice is the same on every
+    system and Python version, and does not depend on the order of the source."""
+    if not 1 <= count <= len(rows):
+        raise ValueError(f'A sample needs 1 to {len(rows)} items, not {count}')
+    keep = {row['id'] for row in sorted(rows, key=lambda row: digest(f"{seed}:{row['id']}".encode('utf-8')))[:count]}
+    return [row for row in rows if row['id'] in keep]
+
+
 def suite_lines(report):
     """Markdown lines that name each test set in REPORT, rows with a `suite` record (id, license, origin). License and origin
     are the operator's words: they stay on one line and make no heading, tag or link."""

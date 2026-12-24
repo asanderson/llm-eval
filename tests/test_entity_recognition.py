@@ -380,6 +380,12 @@ class PrepareTests(unittest.TestCase):
             self.assertNotIn('Ana', printed.getvalue())
             suite = load_suite(base / 'suite/tiny-test.json')
             self.assertEqual([task['id'] for task in suite['tasks']], ['tiny-test-1', 'tiny-test-2'])
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(main(['--bio', str(base / 'source/test.txt'), '--output', str(base / 'suite'), '--id', 'tiny-sample',
+                                       '--origin', 'Test copy.', '--license', 'MIT', '--sample', '1']), 0)
+            suite = load_suite(base / 'suite/tiny-sample.json')
+            self.assertEqual((len(suite['tasks']), suite['types']), (1, ['loc', 'per']))      # the types of the whole source
+            self.assertEqual(suite['origin'], 'Test copy. A sample of 1 of 2 texts, seed 1.')
 
     def test_unknown_tags_stop_the_helper_and_skips_are_counted_by_reason(self):
         from llm_eval.experiments.entity_recognition.prepare import build
