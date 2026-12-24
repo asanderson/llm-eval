@@ -189,7 +189,7 @@ Recorded 2026-11-22 on the MSI Raider under native Windows 11, for the `hardware
 
 ### What was not verified
 
-- Any run under native Ubuntu, and a measured run on llama.cpp or ik_llama.cpp in WSL2. On native Windows both were measured on 2026-12-11, with five models each and the verdict `in_vram` in all ten jobs ([results](results/README.md#hardware-fit-of-five-models-on-five-platforms-windows-2026-12-11)). KoboldCpp, Ollama and LM Studio in WSL2 are covered by the runs of 2026-11-23 below.
+- Any run under native Ubuntu. llama.cpp and ik_llama.cpp were measured on native Windows on 2026-12-11, with five models each and the verdict `in_vram` in all ten jobs ([results](results/README.md#hardware-fit-of-five-models-on-five-platforms-windows-2026-12-11)), and in WSL2 on 2026-12-19, with the same five models ([results](results/README.md#categorization-summarization-visual-analysis-and-hardware-fit-in-wsl2-on-five-platforms-2026-12-18-and-2026-12-19)). KoboldCpp, Ollama and LM Studio in WSL2 are covered by the runs of 2026-11-23 below.
 - A real run that leaves VRAM. The refusal before a launch, the failed verdicts and their reasons are covered by tests with patched readings only.
 - A host with more than one GPU. That the card of `launch.gpu` is the one read is covered by tests with scripted readings only.
 - A backend that loads the model more than once in one job. The rule that judges every load is covered by a fixture log only; every measured run whose backend log has placement lines loaded the model once, and the LM Studio run's log has none.
