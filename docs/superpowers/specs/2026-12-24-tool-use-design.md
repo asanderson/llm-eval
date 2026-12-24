@@ -90,7 +90,7 @@ Part B is a runbook in the plan. In short: repeat the evidence lookup, get each 
 
 ## Decisions needed from the owner
 
-Part A ships the recommended choice for each; another answer changes a later run or a small part of the code.
+**Approved on 2026-12-24:** the owner approved the recommended choice for all sixteen. Part A ships each of them. The approval settles the choices and does not start Part B ([plan](../plans/2026-12-24-tool-use.md)). Decision 1 approves no download yet: after step B1, step B2 lists each file with its name, source and size for approval.
 
 1. **Downloads.** Four files are not in code generation's list: gpt-oss-20b, both Gemma 4 files and Qwen3.6-27B, about 51 to 53 GB by the listings read on 2026-12-24. Recommended: approve them after the lookup of step B1 has settled names, sources and sizes.
 2. **A malformed call is a scored failure**, not an invalid row. Recommended: yes (decision 1).
