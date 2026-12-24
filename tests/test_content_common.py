@@ -39,6 +39,15 @@ class ContentExecutionTests(unittest.TestCase):
                                'context_tokens': 4096, 'timeout_s': 30,
                                'placement_notes': '20 GPU layers; remaining layers CPU'}
 
+    def test_every_test_set_of_a_report_is_named_on_one_plain_line(self):
+        from llm_eval.experiments.content_common import suite_lines
+        first = {'id': 's', 'license': 'MIT', 'origin': 'A copy'}
+        second = {'id': 's', 'license': 'CC BY-NC 4.0\n\n## Terms', 'origin': 'From [the page](https://example.org/x) <b>'}
+        self.assertEqual(suite_lines([{'suite': first}, {'suite': first}, {'suite': second}, {'suite': None}, {}]),
+                         ['', 'Test set `s`, license CC BY-NC 4.0 ## Terms: From \\[the page\\](https://example.org/x) &lt;b&gt;',
+                          '', 'Test set `s`, license MIT: A copy'])
+        self.assertEqual(suite_lines([]), [])
+
     def test_the_suite_record_is_metadata_and_no_part_of_the_fingerprint(self):
         self.execute()
         without = read_json(self.root / 'attempt/metadata.json')

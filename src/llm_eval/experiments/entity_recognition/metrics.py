@@ -1,8 +1,8 @@
 """Strict entity-level scores on distinct texts; timing on every measured repetition."""
 from collections import Counter, defaultdict
-from html import escape
 import math
 
+from llm_eval.experiments.content_common import suite_lines
 from llm_eval.report import quantile
 
 TIMING_KEYS = ('elapsed_s', 'first_output_s', 'first_visible_s', 'output_tokens_per_wall_second',
@@ -131,16 +131,14 @@ def report_supplement(records):
              'false negatives. Macro-F1 averages the declared types that have gold or predicted mentions. Timing uses '
              'every successful measured repetition and excludes fixtures.', '',
              '[Scores by type, exact texts by category, counts and timing](entity-recognition-summary.json)', '',
-             '| Job | Texts | Micro-F1 | Precision | Recall | Macro-F1 | Text-only F1 | Exact texts | '
+             '| Job | Test set | Texts | Micro-F1 | Precision | Recall | Macro-F1 | Text-only F1 | Exact texts | '
              'Unsupported / unknown type | Invalid / error / missing |',
-             '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
+             '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
     for row in report:
-        lines.append(f"| {row['job_id']} | {row['texts']} | {share(row['micro_f1'])} | {share(row['precision'])} | "
+        name = (row['benchmark'] or '-').removeprefix('entity-recognition-')
+        lines.append(f"| {row['job_id']} | {name} | {row['texts']} | {share(row['micro_f1'])} | {share(row['precision'])} | "
                      f"{share(row['recall'])} | {share(row['macro_f1'])} | {share(row['text_only_f1'])} | "
                      f"{row['exact_texts']}/{row['texts']} | "
                      f"{row['unsupported_mentions']} / {row['unknown_type_mentions']} | "
                      f"{row['invalid_replies']} / {row['errors']} / {row['missing_texts']} |")
-    for name, suite in sorted({row['suite']['id']: row['suite'] for row in report if row['suite']}.items()):
-        origin = escape(' '.join(suite['origin'].split()), quote=False)
-        lines += ['', f"Test set `{name}`, license {escape(suite['license'], quote=False)}: {origin}"]
-    return report, '\n'.join(lines) + '\n'
+    return report, '\n'.join(lines + suite_lines(report)) + '\n'
