@@ -39,6 +39,18 @@ class ContentExecutionTests(unittest.TestCase):
                                'context_tokens': 4096, 'timeout_s': 30,
                                'placement_notes': '20 GPU layers; remaining layers CPU'}
 
+    def test_a_sample_depends_on_seed_and_ids_only_and_keeps_the_order(self):
+        from llm_eval.experiments.content_common import sample_rows
+        rows = [{'id': f'r-{n}'} for n in range(50)]
+        first = sample_rows(rows, 5, 1)
+        self.assertEqual([row['id'] for row in first], ['r-9', 'r-12', 'r-39', 'r-40', 'r-42'])      # fixed: another choice would be another suite
+        self.assertEqual(sorted(sample_rows(rows[::-1], 5, 1), key=rows.index), first)
+        self.assertNotEqual(sample_rows(rows, 5, 2), first)
+        self.assertEqual(sample_rows(rows, 50, 1), rows)
+        for count in (0, 51, -1):
+            with self.subTest(count=count), self.assertRaises(ValueError):
+                sample_rows(rows, count, 1)
+
     def test_every_test_set_of_a_report_is_named_on_one_plain_line(self):
         from llm_eval.experiments.content_common import suite_lines
         first = {'id': 's', 'license': 'MIT', 'origin': 'A copy'}

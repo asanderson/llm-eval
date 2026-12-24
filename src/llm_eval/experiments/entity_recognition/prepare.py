@@ -22,6 +22,7 @@ import re
 import sys
 
 from llm_eval.core.contracts import identifier
+from llm_eval.experiments.content_common import sample_rows
 
 from .workload import MAX_TEXT_CHARS, MAX_TEXTS, _item_id, check_entities, check_types, load_suite
 
@@ -175,6 +176,8 @@ def main(argv=None):
     parser.add_argument('--origin', required=True, help='Where the copy came from: URL, commit or release, date. '
                                                                      'Published in the report: no local path, no private name')
     parser.add_argument('--license', required=True, help="The source's licence, as its owners state it; published too")
+    parser.add_argument('--sample', type=int, help='Keep only this many texts, chosen by a hash of the seed and the id')
+    parser.add_argument('--seed', type=int, default=1, help='Seed of --sample; default 1')
     args = parser.parse_args(argv)
     names = json.loads(args.types.read_text(encoding='utf-8')) if args.types else {}
     if not isinstance(names, dict):
@@ -187,7 +190,11 @@ def main(argv=None):
         with args.finer_ord.open(encoding='utf-8', newline='') as handle:
             sentences = read_finer_ord(csv.DictReader(handle))
     rows, types, skipped = build(sentences, args.category or args.id, names)
-    path, suite = write_suite(args.output, args.id, args.origin, args.license, rows, types)
+    origin = args.origin
+    if args.sample is not None:      # the entity types stay those of the whole source
+        origin += f' A sample of {args.sample} of {len(rows)} texts, seed {args.seed}.'
+        rows = sample_rows(rows, args.sample, args.seed)
+    path, suite = write_suite(args.output, args.id, origin, args.license, rows, types)
     mentions = sum(len(task['gold']) for task in suite['tasks'])
     unused = sorted(set(names) - {tag.partition('-')[2] for _, _, tags in sentences for tag in tags})
     print(json.dumps({'suite': str(path), 'texts': len(suite['tasks']), 'mentions': mentions, 'types': suite['types'],

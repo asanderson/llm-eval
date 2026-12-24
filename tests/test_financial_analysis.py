@@ -439,6 +439,13 @@ class PrepareTests(unittest.TestCase):
             self.assertNotIn('1,200', printed.getvalue())
             suite = load_suite(base / 'suite/tatqa-test.json')
             self.assertEqual(len(suite['tasks']), 4)
+            source.write_text(json.dumps(FINQA), encoding='utf-8')
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(main(['--finqa', str(source), '--output', str(base / 'suite'), '--id', 'finqa-sample',
+                                       '--origin', 'Test copy.', '--license', 'MIT', '--sample', '1', '--seed', '7']), 0)
+            suite = load_suite(base / 'suite/finqa-sample.json')
+            self.assertEqual((len(suite['tasks']), suite['documents']), (1, 1))      # only the excerpt that the sample uses
+            self.assertEqual(suite['origin'], 'Test copy. A sample of 1 of 2 questions, seed 7.')
 
 
 class ExampleTests(unittest.TestCase):
