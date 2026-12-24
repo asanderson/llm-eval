@@ -2,7 +2,7 @@
 
 [Experiment review](../EXPERIMENT_REVIEW.md) · [Published rankings](../RANKINGS.md)
 
-These four experiments have measured rankings only on `raider-windows` at revision `be26a3e`. Start there. Repeat each comparison separately on `raider-wsl` and native Ubuntu where the same artifacts and servers run. Record the OS of both client and inference process. A WSL client calling Windows Ollama measures that route.
+These four experiments have measured rankings only on `raider-windows` at revision `be26a3e`. Start there. (Since 2026-12-24 the [rankings](../RANKINGS.md) also hold tables of `raider-wsl` for all four.) Repeat each comparison separately on `raider-wsl` and native Ubuntu where the same artifacts and servers run. Record the OS of both client and inference process. A WSL client calling Windows Ollama measures that route.
 
 The counts below use the [ranking selector](../../src/llm_eval/reporting/rankings.py). To reproduce the counts before the five-place cutoff, apply `cohorts` to each experiment's Windows jobs, intersect model IDs and servers across workloads, require consistent model keys and count distinct model key and server pairs. Count a pair as perfect if a single eligible variant scores 100% across its workloads.
 
