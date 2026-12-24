@@ -243,6 +243,7 @@ class FileListingTests(unittest.TestCase):
 
     def test_a_quantization_selects_its_own_weight_files_only(self):
         listing = dict.fromkeys(['M-Q4_K_M.gguf', 'M-UD-Q4_K_M.gguf', 'M-IQ4_XS.gguf', 'M-Q4_K_L.gguf', 'mmproj-M-Q4_K_M.gguf', 'M-Q4_K_M.txt',
+                                 'mtp-M-Q4_K_M.gguf', 'drafts/dflash-M-Q4_K_M.gguf',
                                  'm.q8_0.gguf', 'Q5_K_M/M-Q5_K_M-00001-of-00002.gguf', 'Q5_K_M/M-Q5_K_M-00002-of-00002.gguf'], (1, 'b' * 64))
         select = self.tool.weight_files
         self.assertEqual(sorted(select(listing, 'Q4_K_M')), ['M-Q4_K_M.gguf'])

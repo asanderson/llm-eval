@@ -376,13 +376,16 @@ def _milliseconds(date):
     return datetime.datetime.strptime(date, '%Y-%m-%d').replace(tzinfo=datetime.timezone.utc).timestamp() * 1000
 
 
+BESIDE = re.compile(r'mmproj|(?:^|/)(?:mtp|dflash)-', re.IGNORECASE)      # a file that lies beside the weights: a projector or a drafter
+
+
 def weight_files(listing, quantization):
     """The weight files of one quantization in a file listing {path: (bytes, sha256)}: one .gguf file, or every part
     of a split one. The quantization must stand as a word of its own: Q4_K_M selects neither UD-Q4_K_M nor IQ4_XS,
-    and a projector file is no weight file."""
+    and neither a projector nor a drafter file (`mtp-`, `dflash-`) is a weight file."""
     word = re.compile(r'(?<![A-Za-z0-9])(?<!UD-)' + re.escape(quantization) + r'(?![A-Za-z0-9_])', re.IGNORECASE)
     return {path: found for path, found in listing.items()
-            if path.lower().endswith('.gguf') and 'mmproj' not in path.lower() and word.search(path)}
+            if path.lower().endswith('.gguf') and not BESIDE.search(path) and word.search(path)}
 
 
 def describe(label, model, revision, listing, bounds_by_system, tier_of):
