@@ -243,6 +243,7 @@ class FileListingTests(unittest.TestCase):
 
     def test_a_quantization_selects_its_own_weight_files_only(self):
         listing = dict.fromkeys(['M-Q4_K_M.gguf', 'M-UD-Q4_K_M.gguf', 'M-IQ4_XS.gguf', 'M-Q4_K_L.gguf', 'mmproj-M-Q4_K_M.gguf', 'M-Q4_K_M.txt',
+                                 'mtp-M-Q4_K_M.gguf', 'drafts/dflash-M-Q4_K_M.gguf', 'dspark-M-Q4_K_M.gguf',
                                  'm.q8_0.gguf', 'Q5_K_M/M-Q5_K_M-00001-of-00002.gguf', 'Q5_K_M/M-Q5_K_M-00002-of-00002.gguf'], (1, 'b' * 64))
         select = self.tool.weight_files
         self.assertEqual(sorted(select(listing, 'Q4_K_M')), ['M-Q4_K_M.gguf'])
@@ -251,6 +252,10 @@ class FileListingTests(unittest.TestCase):
         self.assertEqual(sorted(select(listing, 'Q8_0')), ['m.q8_0.gguf'])      # the case of a file name does not matter
         self.assertEqual(len(select(listing, 'Q5_K_M')), 2)
         self.assertEqual(select(listing, 'Q4_K'), {})
+        # Only the name of a file marks a drafter. A folder of that name, or a model that has the layer built in, stays in
+        # sight, so that a repository with several candidates ends as "several files match" and never loses one silently.
+        kept = ['MTP-Q4_K_M/M-Q4_K_M.gguf', 'M-MTP-Q4_K_M.gguf', 'mtp/M-Q4_K_M.gguf']
+        self.assertEqual(sorted(select(dict.fromkeys(kept, (1, 'b' * 64)), 'Q4_K_M')), sorted(kept))
 
     def test_files_reports_the_listing_the_tier_and_what_must_be_checked(self):
         matrix = {'models': [

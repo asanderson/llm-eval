@@ -11,19 +11,19 @@
     "synthetic": false,
     "identity": {
       "harness": "ollama",
-      "model": "qwen4-35b-moe-q4_k_m"
+      "model": "mistral5-nano-95b-mxfp4"
     },
     "config": {
       "platform": "ollama",
       "protocol": "ollama",
       "endpoint": "http://127.0.0.1:11435/api/chat",
-      "model_id": "qwen4-35b-moe",
-      "served_model": "qwen4-35b-moe-q4_k_m",
+      "model_id": "mistral5-nano-95b",
+      "served_model": "mistral5-nano-95b-mxfp4",
       "model_revision": "REPLACE_WITH_EXACT_MODEL_REVISION",
       "model_sha256": "REPLACE_WITH_LOCKED_WEIGHT_SHA256",
       "template_sha256": "REPLACE_WITH_ACTUAL_CHAT_TEMPLATE_SHA256",
       "backend_version": "REPLACE_WITH_EXACT_BACKEND_VERSION",
-      "quantization": "Q4_K_M",
+      "quantization": "MXFP4",
       "context_tokens": 8192,
       "timeout_s": 3600,
       "speculative_decoding": "disabled",
@@ -31,8 +31,8 @@
     },
     "placement": {
       "tier": "xlarge",
-      "artifact_root": "../../../models/qwen4-35b-moe-q4_k_m",
-      "artifact_lock": "../../../artifacts/qwen4-35b-moe-q4_k_m.lock.json",
+      "artifact_root": "../../../models/mistral5-nano-95b-mxfp4",
+      "artifact_lock": "../../../artifacts/mistral5-nano-95b-mxfp4.lock.json",
       "launch": {
         "model_file": "REPLACE_WITH_WEIGHT_FILE_NAME.gguf",
         "threads": 16,

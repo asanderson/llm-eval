@@ -250,7 +250,7 @@ def identity(directory, key):
         report, rows = livebench2(directory, key)
         release = report['release']
         return {'name': f'LiveBench 2.0, release {release["date"]}', 'release': release['id'], 'url': release['table'],
-                'sha256': release['table_sha256'], 'rows': len(rows)}
+                'sha256': release['table_sha256'], 'rows': release.get('scored_rows', len(rows))}      # `rows` of the report leaves a few out
     kind = SOURCES[key]['kind']
     found = {'url': SOURCES[key]['url'], 'sha256': sha256(local(directory, key)),
              'rows': len(aider(directory, key)) if kind == 'aider' else len(_rows(directory, key))}
@@ -323,7 +323,7 @@ def rank(directory, only=None, match=None, top=0, since='2025-01-01', max_size=N
         try:
             if LIVEBENCH2_KEY.fullmatch(key):
                 report, rows = livebench2(directory, key)
-                print(f'\n== {key}: release {report["release"]["id"]}, {len(rows)} rows; open-weight rows only')
+                print(f'\n== {key}: release {report["release"]["id"]}, {report["release"].get("scored_rows", len(rows))} rows; open-weight rows only')
                 print('place | model | Coding | overall | decision | catalog id | repository | Q4_K_M GiB by parameter count')
                 listed = [(row['id'], row) for row in sorted(report['rows'], key=lambda row: -row['categories']['Coding'])
                           if row.get('reason') not in ('not_open_weight', 'livebench_closed')]
@@ -376,13 +376,17 @@ def _milliseconds(date):
     return datetime.datetime.strptime(date, '%Y-%m-%d').replace(tzinfo=datetime.timezone.utc).timestamp() * 1000
 
 
+# A file that lies beside the weights: a projector, or a drafter by the start of its own name (not of its folder's).
+BESIDE = re.compile(r'mmproj|(?:^|/)(?:mtp|dflash|dspark)[-_][^/]*$', re.IGNORECASE)
+
+
 def weight_files(listing, quantization):
     """The weight files of one quantization in a file listing {path: (bytes, sha256)}: one .gguf file, or every part
     of a split one. The quantization must stand as a word of its own: Q4_K_M selects neither UD-Q4_K_M nor IQ4_XS,
-    and a projector file is no weight file."""
+    and neither a projector nor a drafter file (`mtp-`, `dflash-`, `dspark-`) is a weight file."""
     word = re.compile(r'(?<![A-Za-z0-9])(?<!UD-)' + re.escape(quantization) + r'(?![A-Za-z0-9_])', re.IGNORECASE)
     return {path: found for path, found in listing.items()
-            if path.lower().endswith('.gguf') and 'mmproj' not in path.lower() and word.search(path)}
+            if path.lower().endswith('.gguf') and not BESIDE.search(path) and word.search(path)}
 
 
 def describe(label, model, revision, listing, bounds_by_system, tier_of):
