@@ -145,6 +145,20 @@
         }
       ]
     },
+    "granite42-8b": {
+      "scores": [],
+      "pages": [
+        {
+          "name": "Artificial Analysis, page of Granite 4.2 8B",
+          "url": "https://artificialanalysis.ai/models/granite-4-2-8b",
+          "read_on": "2026-12-23",
+          "values": {
+            "scicode": 31.5
+          },
+          "sha256": "ae96902ff03dd6260d08d1db187de671f98b34c512ffbe2e415c4fd96be0aaa8"
+        }
+      ]
+    },
     "qwen35-9b": {
       "scores": [],
       "pages": [
