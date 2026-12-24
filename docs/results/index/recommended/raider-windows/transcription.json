@@ -5,6 +5,27 @@
       "artifact_sha256": [],
       "candidate_comparison_sha256": null,
       "case": "gemma4-e4b",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "d6331b5461a73436e1f8096b06def7ce2fc5a13fe918b1fb1f877ac99d52e2b9",
+      "job_id": "transcription-transcription-1-801cc6ae0a7a",
+      "model": "gemma4-e4b",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "transcription/campaign-20261224T030137Z-70b9c1d7-transcription-transcription-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama-api-audio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7b7bcfd1183dcf503419fd4490ed702299116eb4562204ecf932da7b386073e1"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "gemma4-e4b",
       "code_revision": "2e83eb4ca978d47ffefcb2851166adcaa498f252",
       "cohort_digests": [],
       "config_sha256": "a125e6a6424ac3858c4067ad678c154aee55aaee4db0137f13a5f4391fe1e80f",

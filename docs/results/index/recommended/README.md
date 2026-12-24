@@ -4,6 +4,8 @@
 
 | Experiment | Hardware | Published jobs | Matched groups | Evidence |
 |---|---|---:|---:|---|
+| [transcription](../experiment/transcription.md) | [raider-windows](../hardware/raider-windows.md) | 6 | 0 | [Results and reproduction](raider-windows/transcription.md) |
+| [transcription](../experiment/transcription.md) | [raider-wsl](../hardware/raider-wsl.md) | 5 | 0 | [Results and reproduction](raider-wsl/transcription.md) |
 | [hardware-fit](../experiment/hardware-fit.md) | [raider-windows](../hardware/raider-windows.md) | 40 | 0 | [Results and reproduction](raider-windows/hardware-fit.md) |
 | [hardware-fit](../experiment/hardware-fit.md) | [raider-wsl](../hardware/raider-wsl.md) | 45 | 2 | [Results and reproduction](raider-wsl/hardware-fit.md) |
 | [visual-analysis](../experiment/visual-analysis.md) | [raider-wsl](../hardware/raider-wsl.md) | 97 | 0 | [Results and reproduction](raider-wsl/visual-analysis.md) |
@@ -22,6 +24,5 @@
 | [legal-models](../experiment/legal-models.md) | [raider-windows](../hardware/raider-windows.md) | 109 | 0 | [Results and reproduction](raider-windows/legal-models.md) |
 | [decision-models](../experiment/decision-models.md) | [raider-windows](../hardware/raider-windows.md) | 34 | 3 | [Results and reproduction](raider-windows/decision-models.md) |
 | [embedding-models](../experiment/embedding-models.md) | [raider-windows](../hardware/raider-windows.md) | 147 | 0 | [Results and reproduction](raider-windows/embedding-models.md) |
-| [transcription](../experiment/transcription.md) | [raider-windows](../hardware/raider-windows.md) | 5 | 0 | [Results and reproduction](raider-windows/transcription.md) |
 | [legal-models](../experiment/legal-models.md) | [raider-wsl](../hardware/raider-wsl.md) | 4 | 0 | [Results and reproduction](raider-wsl/legal-models.md) |
 | [decision-models](../experiment/decision-models.md) | [raider-ubuntu](../hardware/raider-ubuntu.md) | 1 | 0 | [Results and reproduction](raider-ubuntu/decision-models.md) |
