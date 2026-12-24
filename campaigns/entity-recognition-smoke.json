@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "entity-recognition-smoke",
+  "inventory": "../configs/targets/local.example.json",
+  "phases": [
+    {
+      "id": "extract",
+      "experiments": [
+        {
+          "id": "entity-recognition",
+          "version": 1,
+          "mode": "extraction",
+          "cases": [
+            "fixture"
+          ],
+          "hardware_configs": [
+            "raider-ubuntu"
+          ]
+        }
+      ]
+    }
+  ],
+  "reporting": {
+    "on_experiment_end": true,
+    "include_outputs": false,
+    "publish": {
+      "mode": "none"
+    }
+  }
+}

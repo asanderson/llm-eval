@@ -1,0 +1,16 @@
+{
+  "id": "entity-recognition",
+  "version": 1,
+  "modes": [
+    "extraction"
+  ],
+  "cases": {
+    "fixture": "cases/fixture.json",
+    "ollama-gemma4-31b": "cases/ollama-gemma4-31b.example.json",
+    "ollama-llama3.1-8b": "cases/ollama-llama3.1-8b.example.json",
+    "ollama-gpt-oss-20b": "cases/ollama-gpt-oss-20b.example.json",
+    "ollama-nemotron3-33b": "cases/ollama-nemotron3-33b.example.json",
+    "ollama-muse-glimmer-30b": "cases/ollama-muse-glimmer-30b.example.json",
+    "lmstudio-gemma4-31b": "cases/lmstudio-gemma4-31b.example.json"
+  }
+}

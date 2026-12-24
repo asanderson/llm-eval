@@ -16,6 +16,7 @@ on:
           - visual-analysis
           - transcription
           - embedding-models
+          - entity-recognition
           - code-generation
 permissions:
   contents: read

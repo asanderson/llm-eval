@@ -50,6 +50,7 @@ The [top five by experiment and environment](RANKINGS.md) are starting points fo
 | Code generation | Hidden tests passed per planned task, then static pass rate. Compare generation jobs with a grade status for every task within each size tier and placement verdict. A status can include `not_run`. Check [execution coverage](review/SPECIALIZED.md#code-generation) before interpreting a grade. |
 | Decision models | Correct SystemOne router decisions over all labeled requests in decision mode. |
 | Embedding models | nDCG@10, then Recall@10 on the same judged query sets. |
+| Entity recognition | Micro-F1 over all mentions, then the share of texts whose mentions are all right. Each test suite has a table of its own. |
 | Hardware fit and model offloading | Passing checks over all measured smoke requests, including repetitions. Fit also requires an in-VRAM verdict. These runs do not establish LiveBench accuracy. |
 | Legal models | Candidates for human review on fictional matters only. Use the measured generation arm with retrieved, eligible context (`lexical-eligible`), requiring a valid response on every matter in that arm. Match the suite, scorer, split, rubric, policy, retrieval and prompt template. Rank positive deterministic all-pass rates, then fewer critical errors. This uses the public cohort aggregates. Human review and workflow outcomes remain separate. |
 | Summarization | Proxy pass rate, then key fact recall. Check the source for omissions and unsupported claims. |

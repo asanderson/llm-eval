@@ -144,6 +144,9 @@ EXPERIMENTS = {
     'embedding-models': (
         'Embedding models', 'Does a search return relevant passages near the top?',
         'The test scores the first ten results and measures query embedding time and indexing speed.'),
+    'entity-recognition': (
+        'Entity recognition', 'Does the model find every named entity and give it the right type?',
+        'A mention counts only when its text and its type are right. Micro-F1 pools the mentions of all texts.'),
     'hardware-fit': (
         'Hardware fit', 'Can the model stay in GPU memory?',
         'The test checks placement, free GPU memory and answer quality at each input length tested.'),

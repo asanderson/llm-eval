@@ -136,6 +136,21 @@ class RankingTest(unittest.TestCase):
             self.assertIsNone(rankings.measure({**run, 'legal_rows': [{**row, **patch}]}))
         self.assertIsNone(rankings.measure({**run, 'class': 'score-only'}))
 
+    def test_each_entity_suite_gets_its_own_table_and_needs_every_text(self):
+        def entities(model, suite, f1, texts=5, exact=.5):
+            row = dict(benchmark='entity-recognition-' + suite, texts=texts, micro_f1=f1, exact_text_share=exact)
+            seen = {**job()['observation'], 'suites': {suite: ['sha']}}
+            return job(model, experiment='entity-recognition', mode='extraction', ranked=False, task_scores=[row], observation=seen)
+        runs = [entities('a', 'original-v1', .9), entities('b', 'original-v1', .9, exact=.6), entities('a', 'crossner-ai-test', .4)]
+        self.assertEqual({next(iter(g.values())).workload: ordered(list(r.job for r in g.values())) for g in rankings.cohorts(runs)},
+                         {'original-v1': [('b', .9), ('a', .9)], 'crossner-ai-test': [('a', .4)]})
+        page = rankings.render(runs).split('## Entity recognition')[1].split('## Hardware fit')[0]
+        self.assertEqual(page.count('| Rank |'), 2)      # a model that has run only one suite still ranks there
+        for change in ({'texts': 4}, {'micro_f1': None}, {'exact_text_share': None}, {'synthetic': True}):
+            with self.subTest(change=change):
+                run = entities('a', 'original-v1', .9)
+                self.assertEqual(list(rankings.cohorts([{**run, 'task_scores': [{**run['task_scores'][0], **change}]}])), [])
+
     def test_code_needs_hidden_tests_and_fit_needs_vram_evidence(self):
         row = dict(graded_tasks=5, distinct_tasks=5, tier='medium', placement_verdict='in_vram',
                    pass_at_1=.6, static_pass_rate=1)

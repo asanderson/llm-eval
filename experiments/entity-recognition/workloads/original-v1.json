@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "original-v1",
+  "origin": "Original fictional sentences authored for the llm-eval entity-recognition contract. People, companies and products are invented and places are real; some invented people and companies in the ambiguous texts carry real place names. Fixture responses are canned software fixtures, five of them deliberately wrong, not model output.",
+  "license": "CC0-1.0",
+  "entity_types": [
+    {
+      "id": "person",
+      "description": "The name of a person, with any given names and family names written with it."
+    },
+    {
+      "id": "organization",
+      "description": "The name of a company, bank, school, agency, club or other organization."
+    },
+    {
+      "id": "location",
+      "description": "The name of a city, region, country or other place."
+    },
+    {
+      "id": "product",
+      "description": "The name of a product or model that is sold, such as a device or a drink."
+    }
+  ],
+  "texts": {
+    "file": "original-v1/texts.jsonl",
+    "sha256": "82681f5b4097223032b12f22408b82a35c05ff0fd14b58a4da6c366990164e1a"
+  }
+}

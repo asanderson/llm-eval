@@ -11,6 +11,7 @@ REGISTRY = {
     'hardware-fit': 'llm_eval.experiments.hardware_fit',
     'transcription': 'llm_eval.experiments.transcription',
     'embedding-models': 'llm_eval.experiments.embedding_models',
+    'entity-recognition': 'llm_eval.experiments.entity_recognition',
     'code-generation': 'llm_eval.experiments.code_generation',
 }
 # The former id of a renamed experiment, mapped to its current id. Campaigns planned and bundles published before the
