@@ -1,0 +1,17 @@
+{
+  "id": "original-tools-stress",
+  "parameters": {
+    "suite": "../workloads/stress-v1.json",
+    "repeats": 1,
+    "warmups": 0,
+    "seed": 7,
+    "temperature": 0,
+    "max_output_tokens": 1024,
+    "save_outputs": false,
+    "synthetic": true,
+    "identity": {
+      "harness": "fixture",
+      "model": "original-tools-stress-v1"
+    }
+  }
+}

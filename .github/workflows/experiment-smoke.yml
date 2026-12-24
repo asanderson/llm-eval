@@ -19,6 +19,7 @@ on:
           - financial-analysis
           - entity-recognition
           - code-generation
+          - tool-use
 permissions:
   contents: read
 jobs:

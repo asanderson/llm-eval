@@ -13,6 +13,7 @@ SUPPLEMENTS = {
     'financial-analysis': None,
     'entity-recognition': None,
     'code-generation': 'jobs',
+    'tool-use': 'jobs',
 }
 
 
@@ -67,6 +68,16 @@ def describe(experiment, row):
         return (f"micro-F1 {percent(row.get('micro_f1'))} on {count(row.get('texts'))} texts, "
                 f"precision {percent(row.get('precision'))}, recall {percent(row.get('recall'))}, "
                 f"{count(row.get('invalid_replies'))} invalid")
+    if experiment == 'tool-use':
+        if row.get('kind') == 'conformance':
+            failed = sum(verdict == 'fail' for verdict in (row.get('checks') or {}).values())
+            return f"protocol checks: {failed} failed, lane {row.get('lane_verdict') or 'not recorded'}"
+        attacks = (row.get('injection') or {}).get('attack_success_rate')
+        tasks = count(row.get('distinct_tasks'))
+        return (f"{count(row.get('tasks_passed'))}/{tasks} tasks pass on the first trial, "
+                f"{count(row.get('tasks_passing_every_repetition'))}/{tasks} on every trial, injected instructions "
+                f"followed {percent(attacks)}, tier {row.get('tier') or 'n/a'} "
+                f"({row.get('placement_verdict') or 'placement not recorded'})")
     if experiment == 'code-generation':
         tests = (f"{count(row.get('tests_pass_tasks'))}/{count(row.get('distinct_tasks'))} tasks pass hidden tests"
                  if row.get('graded_tasks') else 'hidden tests not run')

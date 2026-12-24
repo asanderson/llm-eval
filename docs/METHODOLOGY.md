@@ -24,6 +24,7 @@ Time qualifying configurations across independent sessions with alternating run 
 | Financial analysis | Questions answered per minute and p95 request time at the output cap |
 | Entity recognition | Texts per minute and p95 request time at the output cap |
 | Code generation | Tasks that pass their hidden tests per minute of generation and p95 time to first text, within one tier and placement verdict |
+| Tool use | Tasks that pass per minute of trial time and p95 time of a trial, within one tier, placement verdict and lane verdict |
 
 ### Next measurements on the Raider
 

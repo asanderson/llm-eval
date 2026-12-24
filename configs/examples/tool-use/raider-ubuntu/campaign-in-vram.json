@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "tool-use-raider-ubuntu-in-vram",
+  "inventory": "inventory.json",
+  "phases": [
+    {
+      "id": "tools",
+      "experiments": [
+        {
+          "id": "tool-use",
+          "version": 1,
+          "mode": "evaluate",
+          "cases": [
+            "llamacpp-small",
+            "ik-llamacpp-small",
+            "ollama-small",
+            "lmstudio-small",
+            "koboldcpp-small",
+            "koboldcpp-universal-small",
+            "llamacpp-medium",
+            "ik-llamacpp-medium",
+            "ollama-medium",
+            "lmstudio-medium",
+            "koboldcpp-medium",
+            "koboldcpp-universal-medium",
+            "llamacpp-large",
+            "ik-llamacpp-large",
+            "ollama-large",
+            "lmstudio-large",
+            "koboldcpp-large",
+            "koboldcpp-universal-large"
+          ],
+          "hardware_configs": [
+            "raider-ubuntu"
+          ]
+        }
+      ]
+    }
+  ],
+  "execution": {
+    "max_parallel_jobs": 1,
+    "measurement_isolation": "physical-host"
+  },
+  "reporting": {
+    "on_experiment_end": true,
+    "include_outputs": false,
+    "publish": {
+      "mode": "none"
+    }
+  }
+}

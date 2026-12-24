@@ -41,3 +41,11 @@ The late `grade` mode reads an attempt directory that someone hands to it. It ac
 The static checks are not a security boundary. A list of forbidden names is easy to evade; it records whether a model followed the prompt. The boundary is the container, and a container is an isolation measure, not a guarantee: a kernel or runtime flaw can cross it. Build the image from [`containers/code-generation`](../containers/code-generation) yourself, review its base image as you would any dependency, keep Docker current, and grade on a machine without credentials or personal files in reach of the Docker daemon. The hidden tests and reference solutions are in the repository, so a model that was trained on this repository may have seen them; the suite is a contract check, not a held-out benchmark.
 
 Saved programs stay in the attempt directory under `results/`, which git ignores. Reports and published bundles hold their hashes, never their text, unless a campaign sets `include_outputs`. Review a campaign directory before sharing it.
+
+## Tool use
+
+The [tool use experiment](../experiments/tool-use/README.md) runs nothing that a model returns. A tool call names one of a fixed set of simulators, which gets checked arguments; any other name is an error of the model. The simulators keep their records in memory and reach no file, process or network. A measured job talks only to the loopback endpoint of its case, and a trial is limited in turns, time, output and argument size.
+
+The suites hold planted instructions on purpose, in text that some simulated tools return: those tasks measure whether a model obeys what a tool hands back. A planted call goes to the same simulators, so following it changes only simulated records and the score. Treat the suite files as test data. Do not copy their text into the prompt of an agent that holds real tools.
+
+Conversations are kept only when a case sets `save_outputs`, in the attempt directory under `results/`, which git ignores. Reports and published bundles leave them out unless a campaign sets `include_outputs`. Review a campaign directory before sharing it. A model that passes these tasks can still be led by other text: the score is not a security finding about it.

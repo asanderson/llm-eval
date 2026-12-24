@@ -25,6 +25,7 @@ METRICS = {
     'legal-models': ('All checks passed', 'Critical errors ↓'),
     'model-offloading': ('Checks passed', None),
     'summarization': ('Proxy passes', 'Key fact recall'),
+    'tool-use': ('First-trial pass rate', 'Every repetition'),
     'transcription': ('Word error rate ↓', None),
     'visual-analysis': ('Exact accuracy', 'Field accuracy'),
 }
@@ -33,14 +34,15 @@ AGGREGATES = {
     'categorization': ('multi-label', 'single-label'),
     'embedding-models': ('embedding-original-v1', 'legal-summarization-test', 'scifact-test'),
 }
-# Each workload gets a table of its own, and no average: a tier of code generation, a test suite of the others.
-SEPARATE = ('code-generation', 'entity-recognition', 'financial-analysis')
+# Each workload gets a table of its own, and no average: a tier of code generation or tool use, a test suite of the others.
+SEPARATE = ('code-generation', 'entity-recognition', 'financial-analysis', 'tool-use')
 LABELS = {'multi-label': 'Multi', 'single-label': 'Single', 'embedding-original-v1': 'Original',
           'legal-summarization-test': 'Legal', 'scifact-test': 'SciFact'}
 NOTES = {
     'decision-models': 'These short tests score router choices. They do not measure the final answer.',
     'entity-recognition': 'Each test suite has a table of its own. A mention counts by its text and type, not by its position in the text.',
     'financial-analysis': 'Each test suite has a table of its own. Accuracy counts every question of the suite, those that the report cannot answer included.',
+    'tool-use': 'A lane whose server cannot send a tool call and accept its result is not ranked. Protocol checks describe the server, not the model, and are not ranked.',
     'hardware-fit': 'Only runs with an in-VRAM verdict qualify. Short prompts cannot establish the maximum usable context.',
     'legal-models': '**Candidates for human review only.** These automated checks cover fictional matters. '
                     'Read the critical error rates before choosing a model to investigate.',
@@ -165,6 +167,12 @@ def measure(job, grades=None):
                 return None
             workload = f"{row['tier']} · {row['placement_verdict']}"
             quality, secondary = tested.get('pass_at_1'), row.get('static_pass_rate')
+        elif exp == 'tool-use' and mode == 'evaluate' and row.get('distinct_tasks') == tasks:
+            if (row.get('benchmark') != 'original-tools-v1' or row.get('lane_verdict') != 'qualified' or not row.get('tier')
+                    or row.get('placement_verdict') in (None, 'not_in_vram', 'load_failed')):
+                return None
+            workload = f"{row['tier']} · {row['placement_verdict']}"
+            quality, secondary = row.get('pass_rate'), row.get('every_repetition_rate')
         else:
             return None
     if job['context'] is not None:

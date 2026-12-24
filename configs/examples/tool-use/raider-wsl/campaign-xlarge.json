@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "id": "tool-use-raider-wsl-xlarge",
+  "inventory": "inventory.json",
+  "phases": [
+    {
+      "id": "tools",
+      "experiments": [
+        {
+          "id": "tool-use",
+          "version": 1,
+          "mode": "evaluate",
+          "cases": [
+            "llamacpp-xlarge",
+            "ik-llamacpp-xlarge",
+            "ollama-xlarge",
+            "lmstudio-xlarge",
+            "koboldcpp-xlarge",
+            "koboldcpp-universal-xlarge"
+          ],
+          "hardware_configs": [
+            "raider-wsl"
+          ]
+        }
+      ]
+    }
+  ],
+  "execution": {
+    "max_parallel_jobs": 1,
+    "measurement_isolation": "physical-host"
+  },
+  "reporting": {
+    "on_experiment_end": true,
+    "include_outputs": false,
+    "publish": {
+      "mode": "none"
+    }
+  }
+}
