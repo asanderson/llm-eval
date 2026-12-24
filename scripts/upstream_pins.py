@@ -24,7 +24,10 @@ What moves automatically (policy "bump"):
     asset (koboldcpp);
   * llama.cpp and Strata: the commit behind the newest GitHub release tag (not
     branch HEAD, which moves many times a day); when no release exists the pin
-    stays and a manual decision is raised, never a silent switch to HEAD;
+    stays and a manual decision is raised, never a silent switch to HEAD. A
+    pin never moves backwards: one that was set by hand to a later commit than
+    the newest release is held until a release passes it, and one on another
+    line of history than that release is a manual decision;
   * ik_llama.cpp: the default branch HEAD, because upstream publishes no
     release to follow (HEAD_FOLLOWERS);
   * LM Studio: newest version in the winget-pkgs manifest tree; the Windows
@@ -183,6 +186,11 @@ class Net:
 
     def head_commit(self, repo: str) -> str:
         return self.json(f"https://api.github.com/repos/{repo}/commits/HEAD")["sha"]
+
+    def compare(self, repo: str, base: str, head: str) -> str:
+        """Where the commit `head` stands relative to `base` in the repository's history: GitHub answers
+        ahead, behind, identical or diverged."""
+        return self.json(f"https://api.github.com/repos/{repo}/compare/{base}...{head}")["status"]
 
     def winget_versions(self, path="manifests/e/ElementLabs/LMStudio"):
         entries = self.json(f"https://api.github.com/repos/microsoft/winget-pkgs/contents/{path}")
@@ -357,7 +365,10 @@ def bump_release_assets(net: Net, platform: str, recipe: dict, rows: list, check
 
 
 def bump_source_revision(net: Net, platform: str, recipe: dict, rows: list) -> bool:
-    """llama.cpp / Strata: the commit behind the newest release tag. ik_llama.cpp: the default branch HEAD."""
+    """llama.cpp / Strata: the commit behind the newest release tag. ik_llama.cpp: the default branch HEAD.
+
+    A release follower moves forwards only. The owner can pin a later commit than the newest release by hand, for a
+    model that the release cannot load yet; taking the release then would move the pin back and lose that model."""
     repo = GITHUB_REPO.match(recipe["repository"]).group(1)
     row = Row(platform, recipe["revision"][:12], "bump")
     rows.append(row)
@@ -379,6 +390,15 @@ def bump_source_revision(net: Net, platform: str, recipe: dict, rows: list) -> b
         if commit == recipe["revision"]:
             row.done(latest, "current")
             return False
+        if platform not in HEAD_FOLLOWERS:
+            standing = net.compare(repo, commit, recipe["revision"])      # the pin, seen from the newest release
+            if standing == "ahead":
+                row.done(latest, "held", "the pin is a later commit than the newest release; it stays until a release passes it")
+                return False
+            if standing != "behind":
+                row.done(latest, "manual", f"the pin is {standing} relative to the newest release, not behind it: "
+                                           "it is on another line of history, and moving it is the owner's call")
+                return False
         recipe["revision"] = commit
         row.done(latest, "bump")
         row.changed = True
@@ -526,7 +546,7 @@ def markdown_summary(result: dict, issue: bool = False) -> str:
     the sections that only describe the pull request's diff."""
     lines = ["## Upstream pin check", "", "| Pin | Pinned | Upstream | Result |", "|---|---|---|---|"]
     for r in result["rows"]:
-        verdict = {"current": "current", "bump": "bumped" if r.changed else "bump available",
+        verdict = {"current": "current", "bump": "bumped" if r.changed else "bump available", "held": f"held: {r.detail}",
                    "manual": f"manual: {r.detail}", "failed": f"resolver failed: {r.detail}"}[r.status]
         lines.append(f"| {r.name} | `{r.pinned}` | `{r.latest or '?'}` | {verdict} |")
     if result["touched"] and not issue:
