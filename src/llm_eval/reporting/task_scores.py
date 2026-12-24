@@ -10,6 +10,7 @@ SUPPLEMENTS = {
     'categorization': None,
     'visual-analysis': None,
     'embedding-models': 'jobs',
+    'financial-analysis': None,
     'entity-recognition': None,
     'code-generation': 'jobs',
 }
@@ -58,6 +59,10 @@ def describe(experiment, row):
         rate = f'{speed:.3g} passages/s indexed' if number(speed) else 'indexing speed unavailable'
         return (f"nDCG@10 {percent(row.get('ndcg_at_10'))} on {count(row.get('planned_queries'))} queries, "
                 f"recall@10 {percent(row.get('recall_at_10'))}, {rate}")
+    if experiment == 'financial-analysis':
+        return (f"accuracy {percent(row.get('accuracy'))} on {count(row.get('questions'))} questions, "
+                f"{count(row.get('invalid_answers'))} invalid, unanswerable declined "
+                f"{count(row.get('unanswerable_declined'))}/{count(row.get('unanswerable_questions'))}")
     if experiment == 'entity-recognition':
         return (f"micro-F1 {percent(row.get('micro_f1'))} on {count(row.get('texts'))} texts, "
                 f"precision {percent(row.get('precision'))}, recall {percent(row.get('recall'))}, "

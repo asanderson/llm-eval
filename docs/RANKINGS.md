@@ -13,6 +13,7 @@ Read each table from left to right after the server name. Higher quality wins, t
 | [Decision models](#decision-models) | [raider-ubuntu](#decision-models-raider-ubuntu-ubuntu-26.04-native) · [raider-windows](#decision-models-raider-windows-windows-11-native) · [raider-wsl](#decision-models-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
 | [Embedding models](#embedding-models) | [raider-windows](#embedding-models-raider-windows-windows-11-native) |
 | [Entity recognition](#entity-recognition) | No published jobs |
+| [Financial analysis](#financial-analysis) | No published jobs |
 | [Hardware fit](#hardware-fit) | [raider-windows](#hardware-fit-raider-windows-windows-11-native) · [raider-wsl](#hardware-fit-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
 | [Legal models](#legal-models) | [raider-windows](#legal-models-raider-windows-windows-11-native) · [raider-wsl](#legal-models-raider-wsl-windows-11-wsl2-ubuntu-26.04) |
 | [Model offloading](#model-offloading) | [raider-windows](#model-offloading-raider-windows-windows-11-native) · [raider-windows-20-layers](#model-offloading-raider-windows-20-layers-windows-11-native) · [raider-windows-32-layers](#model-offloading-raider-windows-32-layers-windows-11-native) · [raider-wsl](#model-offloading-raider-wsl-windows-11-wsl2-ubuntu-26.04) · [raider-wsl-20-layers](#model-offloading-raider-wsl-20-layers-windows-11-wsl2-ubuntu-26.04) · [raider-wsl-32-layers](#model-offloading-raider-wsl-32-layers-windows-11-wsl2-ubuntu-26.04) |
@@ -275,6 +276,14 @@ scifact-test (300 queries · 2048 context tokens) **Best quality · 1 of 6 eligi
 [Experiment guide](../experiments/entity-recognition/README.md) · [All rankings](#top-5-model-and-server-combinations-by-experiment)
 
 Each test suite has a table of its own. A mention counts by its text and type, not by its position in the text.
+
+No published jobs yet.
+
+## Financial analysis
+
+[Experiment guide](../experiments/financial-analysis/README.md) · [All rankings](#top-5-model-and-server-combinations-by-experiment)
+
+Each test suite has a table of its own. Accuracy counts every question of the suite, those that the report cannot answer included.
 
 No published jobs yet.
 

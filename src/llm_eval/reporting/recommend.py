@@ -147,6 +147,9 @@ EXPERIMENTS = {
     'entity-recognition': (
         'Entity recognition', 'Does the model find every named entity and give it the right type?',
         'A mention counts only when its text and its type are right. Micro-F1 pools the mentions of all texts.'),
+    'financial-analysis': (
+        'Financial analysis', 'Does the model answer questions about a report’s tables and text correctly?',
+        'The test covers numbers, yes-or-no answers, text answers and questions that the report cannot answer.'),
     'hardware-fit': (
         'Hardware fit', 'Can the model stay in GPU memory?',
         'The test checks placement, free GPU memory and answer quality at each input length tested.'),

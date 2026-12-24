@@ -21,6 +21,7 @@ Time qualifying configurations across independent sessions with alternating run 
 | Visual analysis | End-to-end time per image or clip, including preprocessing |
 | Transcription | Real-time factor and time to first transcript where streaming is required |
 | Embedding models | Passages indexed per second and p95 time to embed one query |
+| Financial analysis | Questions answered per minute and p95 request time at the output cap |
 | Entity recognition | Texts per minute and p95 request time at the output cap |
 | Code generation | Tasks that pass their hidden tests per minute of generation and p95 time to first text, within one tier and placement verdict |
 

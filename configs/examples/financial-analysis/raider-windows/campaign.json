@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "id": "financial-analysis-raider-windows",
+  "inventory": "inventory.json",
+  "phases": [
+    {
+      "id": "analyze",
+      "experiments": [
+        {
+          "id": "financial-analysis",
+          "version": 1,
+          "mode": "report-qa",
+          "cases": [
+            "ollama-gemma4-31b",
+            "ollama-llama3.1-8b",
+            "ollama-gpt-oss-20b",
+            "ollama-nemotron3-33b",
+            "ollama-muse-glimmer-30b",
+            "lmstudio-gemma4-31b"
+          ],
+          "hardware_configs": [
+            "raider-windows"
+          ]
+        }
+      ]
+    }
+  ],
+  "execution": {
+    "max_parallel_jobs": 1,
+    "measurement_isolation": "physical-host"
+  },
+  "reporting": {
+    "on_experiment_end": true,
+    "include_outputs": false,
+    "publish": {
+      "mode": "none"
+    }
+  }
+}
