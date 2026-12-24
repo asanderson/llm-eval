@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "financial-analysis-smoke",
+  "inventory": "../configs/targets/local.example.json",
+  "phases": [
+    {
+      "id": "analyze",
+      "experiments": [
+        {
+          "id": "financial-analysis",
+          "version": 1,
+          "mode": "report-qa",
+          "cases": [
+            "fixture"
+          ],
+          "hardware_configs": [
+            "raider-ubuntu"
+          ]
+        }
+      ]
+    }
+  ],
+  "reporting": {
+    "on_experiment_end": true,
+    "include_outputs": false,
+    "publish": {
+      "mode": "none"
+    }
+  }
+}

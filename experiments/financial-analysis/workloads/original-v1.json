@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "original-v1",
+  "origin": "Original fictional report excerpts and questions authored for the llm-eval financial-analysis contract. Companies, figures and events are invented. Fixture responses are canned software fixtures, four of them deliberately wrong, not model output.",
+  "license": "CC0-1.0",
+  "documents": {
+    "file": "original-v1/documents.jsonl",
+    "sha256": "4d4e0100deab94ef849bd45d09c3fca94c90e2e5068e31315fe4066632c698b0"
+  },
+  "questions": {
+    "file": "original-v1/questions.jsonl",
+    "sha256": "7d2afefe989876cbd4a1ecec3ac5a665c9a66212ad7c2086eb2f61e97b62462b"
+  }
+}

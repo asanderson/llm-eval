@@ -151,6 +151,21 @@ class RankingTest(unittest.TestCase):
                 run = entities('a', 'original-v1', .9)
                 self.assertEqual(list(rankings.cohorts([{**run, 'task_scores': [{**run['task_scores'][0], **change}]}])), [])
 
+    def test_financial_suites_rank_by_accuracy_apart_and_need_every_question(self):
+        def answers(model, suite, accuracy, seconds=1, questions=5):
+            row = dict(benchmark='financial-analysis-' + suite, questions=questions, accuracy=accuracy)
+            seen = {**job()['observation'], 'suites': {suite: ['sha']}, 'wall_s': seconds}
+            return job(model, experiment='financial-analysis', mode='report-qa', ranked=False, task_scores=[row], observation=seen)
+        runs = [answers('a', 'original-v1', .5, 2), answers('b', 'original-v1', .5, 1), answers('c', 'finqa-test', .3)]
+        self.assertEqual({next(iter(g.values())).workload: ordered(list(r.job for r in g.values())) for g in rankings.cohorts(runs)},
+                         {'original-v1': [('b', .5), ('a', .5)], 'finqa-test': [('c', .3)]})
+        page = rankings.render(runs).split('## Financial analysis')[1].split('## Hardware fit')[0]
+        self.assertEqual(page.count('| Rank |'), 2)
+        for change in ({'questions': 4}, {'accuracy': None}, {'synthetic': True}):
+            with self.subTest(change=change):
+                run = answers('a', 'original-v1', .5)
+                self.assertEqual(list(rankings.cohorts([{**run, 'task_scores': [{**run['task_scores'][0], **change}]}])), [])
+
     def test_code_needs_hidden_tests_and_fit_needs_vram_evidence(self):
         row = dict(graded_tasks=5, distinct_tasks=5, tier='medium', placement_verdict='in_vram',
                    pass_at_1=.6, static_pass_rate=1)

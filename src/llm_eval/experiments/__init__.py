@@ -11,6 +11,7 @@ REGISTRY = {
     'hardware-fit': 'llm_eval.experiments.hardware_fit',
     'transcription': 'llm_eval.experiments.transcription',
     'embedding-models': 'llm_eval.experiments.embedding_models',
+    'financial-analysis': 'llm_eval.experiments.financial_analysis',
     'entity-recognition': 'llm_eval.experiments.entity_recognition',
     'code-generation': 'llm_eval.experiments.code_generation',
 }

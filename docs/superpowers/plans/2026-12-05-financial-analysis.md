@@ -12,6 +12,8 @@
 
 **Status:** Part A was built and tested as a prototype, and then this document was executed step by step from a clean checkout of `main` at `4ee364d`: see [Validation evidence](#validation-evidence). Part B has not been run. Nothing here is a published measurement.
 
+**Carried out:** Part A on 2026-12-24, starting from `main` at `5aed835b`. The file instructions were applied as written, except the entry in `recommend.py`, whose form had changed. Added for what `main` had gained since the plan: the entry in the top five with one table for each suite (`rankings.py`, `docs/RANKINGS.md`, `docs/RESULTS.md`, the generated blocks of `README.md`), and `sampling: greedy` and `speculative_decoding: disabled` in the example cases. Changed after an independent review: exact percentages of FinQA records whose published figure is rounded or missing, single TAT-QA amounts with a unit word as numbers, signs, parentheses and currency signs in text answers, four questions and one table of the original suite that allowed a second reading, the prompt (precision, one list item for each part), one output cap for all example cases, the origin and licence of the test set in the report, and the opening of the guide. The file blocks below and the design show the state before the review. Part B has not been run.
+
 ## Global Constraints
 
 - Python 3.11, 3.12 and 3.13 on Linux and Windows. Standard library only in the package and its tests; no new dependency.
@@ -2855,7 +2857,7 @@ netstat -ano | grep -E ':11435 .*LISTENING'
 "$OLLAMA" pull gemma4:31b
 curl -s http://127.0.0.1:11435/api/tags
 curl -s -o configs/local/financial-analysis/first-reply.json -w '%{http_code}\n' http://127.0.0.1:11435/api/chat \
-  -d '{"model": "gemma4:31b", "stream": false, "think": false, "format": "json", "options": {"num_ctx": 8192, "num_predict": 512, "temperature": 0, "seed": 1}, "messages": [{"role": "user", "content": "Return one JSON object with the key answer. What is 6 times 7?"}]}'
+  -d '{"model": "gemma4:31b", "stream": false, "think": false, "format": "json", "options": {"num_ctx": 8192, "num_predict": 2048, "temperature": 0, "seed": 1}, "messages": [{"role": "user", "content": "Return one JSON object with the key answer. What is 6 times 7?"}]}'
 "$OLLAMA" ps
 ```
 
@@ -2956,7 +2958,7 @@ Expected: the first `grep` prints nothing, and the second prints the number of c
 
 Run each model on the original suite before a public one. Its 24 questions are short and their gold is known, so a broken setup shows within minutes: a model that follows the contract answers most of the questions, and many invalid replies point at the reply format (Markdown fences, prose, or a reply cut at the output cap), not at the model's arithmetic.
 
-A reply whose prompt and completion tokens, as the server reports them, exceed the 8,192-token context is invalid (`ContextBudgetExceeded`) and fails the attempt, and the public suites have not been measured in tokens. So before the first public campaign of each Ollama model, send the longest question of each public suite once, unmeasured, with the settings of the case. For gpt-oss, set `think` to `"low"` and `num_predict` to 2048:
+A reply whose prompt and completion tokens, as the server reports them, exceed the 8,192-token context is invalid (`ContextBudgetExceeded`) and fails the attempt, and the public suites have not been measured in tokens. So before the first public campaign of each Ollama model, send the longest question of each public suite once, unmeasured, with the settings of the case. For gpt-oss, set `think` to `"low"`:
 
 ```bash
 python -I - configs/local/financial-analysis/suites/SUITE_ID.json TAG <<'EOF'
@@ -2965,7 +2967,7 @@ from llm_eval.experiments.financial_analysis.workload import load_suite, message
 suite = load_suite(sys.argv[1])
 prompt = max((messages(task, {}) for task in suite['tasks']), key=lambda m: sum(len(p['content']) for p in m))
 body = {'model': sys.argv[2], 'stream': False, 'think': False, 'format': 'json', 'messages': prompt,
-        'options': {'num_ctx': 8192, 'num_predict': 512, 'temperature': 0, 'seed': 1}}
+        'options': {'num_ctx': 8192, 'num_predict': 2048, 'temperature': 0, 'seed': 1}}
 request = urllib.request.Request('http://127.0.0.1:11435/api/chat', json.dumps(body).encode('utf-8'),
                                  {'Content-Type': 'application/json'})
 reply = json.load(urllib.request.urlopen(request, timeout=300))
@@ -2983,7 +2985,7 @@ python -m llm_eval run --campaign configs/local/financial-analysis/CAMPAIGN.json
 python -m llm_eval status --campaign-dir results/CAMPAIGN
 ```
 
-Each case runs one warmup and three measured requests for each question. Measure the first public job of the first model before estimating the rest: the time grows with the number of questions and the length of the replies. Do not open the files of a running campaign; read them when it has ended. A job that the campaign blocks before it starts, for example on battery power or with changed tracked files, has no output; Task 9, Step 2 checks both. A public suite has many more questions than the original suite, and longer excerpts. The primary score uses only the first measured reply, so if the first public job takes too long, ask the owner whether to set `repeats` to 1 for the public suites: the scores keep their meaning, and only the timing has fewer samples.
+Each case runs one warmup and three measured requests for each question; the top five compares only runs with the same number of repetitions, so a suite whose `repeats` changes later needs its first job again. Measure the first public job of the first model before estimating the rest: the time grows with the number of questions and the length of the replies. Do not open the files of a running campaign; read them when it has ended. A job that the campaign blocks before it starts, for example on battery power or with changed tracked files, has no output; Task 9, Step 2 checks both. A public suite has many more questions than the original suite, and longer excerpts. The primary score uses only the first measured reply, so if the first public job takes too long, ask the owner whether to set `repeats` to 1 for the public suites: the scores keep their meaning, and only the timing has fewer samples.
 
 Repeated identical prompts can hit the prompt cache of the server. `docs/METHODOLOGY.md` asks for a recorded cache policy, and the request loop sets none, so the notes say "repeated prompts" wherever they quote a request time.
 
