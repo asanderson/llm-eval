@@ -2,9 +2,9 @@
 
 [Setup evidence](../README.md) · [Results index](../../README.md)
 
-**One recent run** · 2026-12-23 · medgemma2-e4b on llama.cpp. 5 tasks × 2 measured attempts. 10/10 measured requests completed. exact task 100.00% on 5 tasks, valid format 100.00%.
+**One recent run** · 2026-12-23 · muse-glimmer-1.5-30b-effort-low on llama.cpp. 5 tasks × 2 measured attempts. 10/10 measured requests completed. exact task 100.00% on 5 tasks, valid format 100.00%.
 
-[Report](../../../visual-analysis/campaign-20261223T170047Z-ef3d17ea-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261223T170047Z-ef3d17ea-visualanalysis-visual-analysis-1/resolved-config.json) · [CSV](../../../visual-analysis/campaign-20261223T170047Z-ef3d17ea-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261223T170047Z-ef3d17ea-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz)
+[Report](../../../visual-analysis/campaign-20261223T211935Z-9d9fa780-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261223T211935Z-9d9fa780-visualanalysis-visual-analysis-1/resolved-config.json) · [CSV](../../../visual-analysis/campaign-20261223T211935Z-9d9fa780-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261223T211935Z-9d9fa780-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz)
 
 ## Reproduce a run
 
@@ -12,13 +12,61 @@ Choose a dated report in the table. The manifest pins the code revision. Config 
 
 [Read the reproduction recipe](../../../../REPRODUCE.md) · [Download the comparison manifest](visual-analysis.json).
 
-For the newest listed job (llama.cpp-medgemma2-e4b) run this from the repository root.
+For the newest listed job (llama.cpp-muse-glimmer-1.5-30b-effort-low) run this from the repository root.
+
+```sh
+llm-eval result-inputs --input docs/results/visual-analysis/campaign-20261223T211935Z-9d9fa780-visualanalysis-visual-analysis-1 --job visualanalysis-visual-analysis-1-52549a0b2e13
+```
+
+<details><summary>Copy the input command for another job</summary>
+
+2026-12-23 · muse-glimmer-1.5-30b-effort-low-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/visual-analysis/campaign-20261223T211935Z-9d9fa780-visualanalysis-visual-analysis-1 --job visualanalysis-visual-analysis-1-f4d2f6cb0cf4
+```
+
+2026-12-23 · muse-glimmer-1.5-30b · lmstudio
+
+```sh
+llm-eval result-inputs --input docs/results/visual-analysis/campaign-20261223T210215Z-ce492039-visualanalysis-visual-analysis-1 --job visualanalysis-visual-analysis-1-9e50038ed4e6
+```
+
+2026-12-23 · muse-glimmer-1.5-30b-json · lmstudio
+
+```sh
+llm-eval result-inputs --input docs/results/visual-analysis/campaign-20261223T210215Z-ce492039-visualanalysis-visual-analysis-1 --job visualanalysis-visual-analysis-1-052d814d19d2
+```
+
+2026-12-23 · muse-glimmer-1.5-30b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/visual-analysis/campaign-20261223T184924Z-0013d553-visualanalysis-visual-analysis-1 --job visualanalysis-visual-analysis-1-9c35f2ab7c93
+```
+
+2026-12-23 · muse-glimmer-1.5-30b-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/visual-analysis/campaign-20261223T184924Z-0013d553-visualanalysis-visual-analysis-1 --job visualanalysis-visual-analysis-1-dff14af6484f
+```
+
+2026-12-23 · muse-glimmer-1.5-30b · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/visual-analysis/campaign-20261223T183120Z-4252cfb6-visualanalysis-visual-analysis-1 --job visualanalysis-visual-analysis-1-f11468746dab
+```
+
+2026-12-23 · muse-glimmer-1.5-30b-json · ollama
+
+```sh
+llm-eval result-inputs --input docs/results/visual-analysis/campaign-20261223T183120Z-4252cfb6-visualanalysis-visual-analysis-1 --job visualanalysis-visual-analysis-1-1f40a44f9214
+```
+
+2026-12-23 · medgemma2-e4b · llama.cpp
 
 ```sh
 llm-eval result-inputs --input docs/results/visual-analysis/campaign-20261223T170047Z-ef3d17ea-visualanalysis-visual-analysis-1 --job visualanalysis-visual-analysis-1-e83a72b645ea
 ```
-
-<details><summary>Copy the input command for another job</summary>
 
 2026-12-23 · medgemma2-e4b-json · llama.cpp
 
@@ -652,6 +700,14 @@ One row per published job, newest first. A completed request can still fail its 
 
 | Date | Model / runtime | Mode and status | Actual workload | Completed | Task quality | Median wall s | First visible text s | Backend decode tok/s | Evidence |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
+| 2026-12-23 | muse-glimmer-1.5-30b-effort-low · llama.cpp | evaluate · succeeded | 5 tasks × 2 measured attempts | 10/10 | exact task 100.00% on 5 tasks, valid format 100.00% | 2.69 | 2.22 | 41.5 | [Report](../../../visual-analysis/campaign-20261223T211935Z-9d9fa780-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261223T211935Z-9d9fa780-visualanalysis-visual-analysis-1/resolved-config.json) · [Manifest](../../../visual-analysis/campaign-20261223T211935Z-9d9fa780-visualanalysis-visual-analysis-1/manifest.json) · [CSV](../../../visual-analysis/campaign-20261223T211935Z-9d9fa780-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261223T211935Z-9d9fa780-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | muse-glimmer-1.5-30b-effort-low-json · llama.cpp | evaluate · succeeded | 5 tasks × 2 measured attempts | 10/10 | exact task 100.00% on 5 tasks, valid format 100.00% | 2.69 | 2.22 | 41.7 | [Report](../../../visual-analysis/campaign-20261223T211935Z-9d9fa780-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261223T211935Z-9d9fa780-visualanalysis-visual-analysis-1/resolved-config.json) · [Manifest](../../../visual-analysis/campaign-20261223T211935Z-9d9fa780-visualanalysis-visual-analysis-1/manifest.json) · [CSV](../../../visual-analysis/campaign-20261223T211935Z-9d9fa780-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261223T211935Z-9d9fa780-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | muse-glimmer-1.5-30b · lmstudio | evaluate · succeeded | 5 tasks × 2 measured attempts | 10/10 | exact task 60.00% on 5 tasks, valid format 60.00% | 4.93 | 4.48 | not recorded | [Report](../../../visual-analysis/campaign-20261223T210215Z-ce492039-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261223T210215Z-ce492039-visualanalysis-visual-analysis-1/resolved-config.json) · [Manifest](../../../visual-analysis/campaign-20261223T210215Z-ce492039-visualanalysis-visual-analysis-1/manifest.json) · [CSV](../../../visual-analysis/campaign-20261223T210215Z-ce492039-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261223T210215Z-ce492039-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | muse-glimmer-1.5-30b-json · lmstudio | evaluate · succeeded | 5 tasks × 2 measured attempts | 10/10 | exact task 60.00% on 5 tasks, valid format 60.00% | 5.1 | 4.63 | not recorded | [Report](../../../visual-analysis/campaign-20261223T210215Z-ce492039-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261223T210215Z-ce492039-visualanalysis-visual-analysis-1/resolved-config.json) · [Manifest](../../../visual-analysis/campaign-20261223T210215Z-ce492039-visualanalysis-visual-analysis-1/manifest.json) · [CSV](../../../visual-analysis/campaign-20261223T210215Z-ce492039-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261223T210215Z-ce492039-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | muse-glimmer-1.5-30b · llama.cpp | evaluate · succeeded | 5 tasks × 2 measured attempts | 10/10 | exact task 60.00% on 5 tasks, valid format 60.00% | 4.74 | 3.68 | 41.3 | [Report](../../../visual-analysis/campaign-20261223T184924Z-0013d553-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261223T184924Z-0013d553-visualanalysis-visual-analysis-1/resolved-config.json) · [Manifest](../../../visual-analysis/campaign-20261223T184924Z-0013d553-visualanalysis-visual-analysis-1/manifest.json) · [CSV](../../../visual-analysis/campaign-20261223T184924Z-0013d553-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261223T184924Z-0013d553-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | muse-glimmer-1.5-30b-json · llama.cpp | evaluate · succeeded | 5 tasks × 2 measured attempts | 10/10 | exact task 60.00% on 5 tasks, valid format 60.00% | 4.72 | 3.68 | 41.4 | [Report](../../../visual-analysis/campaign-20261223T184924Z-0013d553-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261223T184924Z-0013d553-visualanalysis-visual-analysis-1/resolved-config.json) · [Manifest](../../../visual-analysis/campaign-20261223T184924Z-0013d553-visualanalysis-visual-analysis-1/manifest.json) · [CSV](../../../visual-analysis/campaign-20261223T184924Z-0013d553-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261223T184924Z-0013d553-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | muse-glimmer-1.5-30b · ollama | evaluate · succeeded | 5 tasks × 2 measured attempts | 10/10 | exact task 100.00% on 5 tasks, valid format 100.00% | 2.49 | 1.86 | 41.7 | [Report](../../../visual-analysis/campaign-20261223T183120Z-4252cfb6-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261223T183120Z-4252cfb6-visualanalysis-visual-analysis-1/resolved-config.json) · [Manifest](../../../visual-analysis/campaign-20261223T183120Z-4252cfb6-visualanalysis-visual-analysis-1/manifest.json) · [CSV](../../../visual-analysis/campaign-20261223T183120Z-4252cfb6-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261223T183120Z-4252cfb6-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | muse-glimmer-1.5-30b-json · ollama | evaluate · succeeded | 5 tasks × 2 measured attempts | 10/10 | exact task 100.00% on 5 tasks, valid format 100.00% | 2.5 | 1.87 | 41.7 | [Report](../../../visual-analysis/campaign-20261223T183120Z-4252cfb6-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261223T183120Z-4252cfb6-visualanalysis-visual-analysis-1/resolved-config.json) · [Manifest](../../../visual-analysis/campaign-20261223T183120Z-4252cfb6-visualanalysis-visual-analysis-1/manifest.json) · [CSV](../../../visual-analysis/campaign-20261223T183120Z-4252cfb6-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261223T183120Z-4252cfb6-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz) |
 | 2026-12-23 | medgemma2-e4b · llama.cpp | evaluate · succeeded | 5 tasks × 2 measured attempts | 10/10 | exact task 100.00% on 5 tasks, valid format 100.00% | 0.191 | 0.0451 | 151 | [Report](../../../visual-analysis/campaign-20261223T170047Z-ef3d17ea-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261223T170047Z-ef3d17ea-visualanalysis-visual-analysis-1/resolved-config.json) · [Manifest](../../../visual-analysis/campaign-20261223T170047Z-ef3d17ea-visualanalysis-visual-analysis-1/manifest.json) · [CSV](../../../visual-analysis/campaign-20261223T170047Z-ef3d17ea-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261223T170047Z-ef3d17ea-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz) |
 | 2026-12-23 | medgemma2-e4b-json · llama.cpp | evaluate · succeeded | 5 tasks × 2 measured attempts | 10/10 | exact task 100.00% on 5 tasks, valid format 100.00% | 0.345 | 0.0936 | 148 | [Report](../../../visual-analysis/campaign-20261223T170047Z-ef3d17ea-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261223T170047Z-ef3d17ea-visualanalysis-visual-analysis-1/resolved-config.json) · [Manifest](../../../visual-analysis/campaign-20261223T170047Z-ef3d17ea-visualanalysis-visual-analysis-1/manifest.json) · [CSV](../../../visual-analysis/campaign-20261223T170047Z-ef3d17ea-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261223T170047Z-ef3d17ea-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz) |
 | 2026-12-23 | gemma4-26b · ik_llama.cpp | evaluate · succeeded | 5 tasks × 2 measured attempts | 10/10 | exact task 100.00% on 5 tasks, valid format 100.00% | 0.159 | 0.0373 | 175 | [Report](../../../visual-analysis/campaign-20261223T141537Z-abc09a7d-visualanalysis-visual-analysis-1/README.md) · [Config](../../../visual-analysis/campaign-20261223T141537Z-abc09a7d-visualanalysis-visual-analysis-1/resolved-config.json) · [Manifest](../../../visual-analysis/campaign-20261223T141537Z-abc09a7d-visualanalysis-visual-analysis-1/manifest.json) · [CSV](../../../visual-analysis/campaign-20261223T141537Z-abc09a7d-visualanalysis-visual-analysis-1/summary.csv) · [Raw](../../../visual-analysis/campaign-20261223T141537Z-abc09a7d-visualanalysis-visual-analysis-1/raw/measurements.jsonl.gz) |

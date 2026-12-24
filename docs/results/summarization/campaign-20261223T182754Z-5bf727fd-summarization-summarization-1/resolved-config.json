@@ -1,0 +1,346 @@
+{
+  "experiment": {
+    "experiment_run_id": "summarization-summarization-1",
+    "experiment_id": "summarization",
+    "version": 1,
+    "mode": "evaluate",
+    "job_ids": [
+      "summarization-summarization-1-f11468746dab",
+      "summarization-summarization-1-1f40a44f9214"
+    ],
+    "campaign_id": "summarization-raider-windows-s7-sum-muse-glimmer-1.5-30b-20261223-132724",
+    "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "summarization-summarization-1-f11468746dab",
+      "experiment_run_id": "summarization-summarization-1",
+      "experiment_id": "summarization",
+      "experiment_version": 1,
+      "mode": "evaluate",
+      "case_id": "ollama-muse-glimmer-1.5-30b",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native",
+        "attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 48.5 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 149 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: a separate Ollama 0.40.25 on 127.0.0.1:11435 started for these runs with OLLAMA_NUM_PARALLEL=1, OLLAMA_MAX_LOADED_MODELS=1, OLLAMA_NO_CLOUD=1 and OLLAMA_NOPRUNE=1, reading a model store of its own for these runs, separate from the user's Ollama models."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "repeats": 3,
+        "warmups": 1,
+        "seed": 7,
+        "temperature": 0,
+        "max_output_tokens": 768,
+        "save_outputs": true,
+        "synthetic": false,
+        "identity": {
+          "harness": "ollama",
+          "model": "muse-glimmer-1.5-30b"
+        },
+        "config": {
+          "platform": "ollama",
+          "protocol": "ollama",
+          "model_id": "muse-glimmer-1.5-30b",
+          "served_model": "muse-glimmer-1.5:30b",
+          "model_revision": "ollama.com/library/muse-glimmer-1.5:30b manifest sha256:3f2693b5ab12fd2daa553a1ea6f1866cde3c0e3687283c31a637ffdff82e2edf; manifest list, llamacpp child manifest sha256:3f2693b5ab12fd2daa553a1ea6f1866cde3c0e3687283c31a637ffdff82e2edf",
+          "model_sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+          "template_sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+          "backend_version": "ollama 0.40.25",
+          "quantization": "Q4_K_S",
+          "context_tokens": 16384,
+          "timeout_s": 1800,
+          "speculative_decoding": "disabled",
+          "placement_notes": "Preload at num_ctx 16384 (load 13.1 s): /api/ps 14.6 GiB resident, 14.6 GiB (100%) in VRAM; 53/53 layers on the GPU; CUDA0 weights 14225.66 MiB, CUDA host 721.42 MiB; KV cache 208.00 MiB (16384 cells, 13 layers); KV cache 117.00 MiB (3072 cells, 39 layers); flash attention enabled. The job's first unmeasured warmup request loads the model again with the same context. Model: the Ollama library tag muse-glimmer-1.5:30b. Its model layer is byte-identical to meta-models/Muse-Glimmer-1.5-30B-GGUF Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf (sha256 ded20b3bb3e9), the file the LM Studio arm loads. Template: Ollama renders this model with its built-in renderer 'glimmer-1.5' and parser 'glimmer' (template_source renderer_parser); template_sha256 is the hash of the template string /api/show reports ('{{ .Prompt }}'), which does not identify the renderer's behavior. Request option think=low is a controlled setting, the lowest thinking level /api/show lists (['low', 'medium', 'high', 'xhigh']): think=false did not stop the thinking in a probe before the run (no option: 575 thinking characters, 128 tokens, done_reason length; think=false: 204 thinking characters, 58 tokens, done_reason stop; think=low: 204 thinking characters, 58 tokens, done_reason stop). The manifest also holds a draft model layer (1,883,980,192 bytes, sha256 f60ab6dee108) for speculative decoding; the run records speculative decoding as disabled and every request, the preload included, sends draft_num_predict 0; the preload's llama-server command does not load it.  Sampling greedy: temperature 0 with repeat_penalty 1.0, presence_penalty 0 and frequency_penalty 0 sent in options (Ollama applies none by default; this also overrides any penalty in the model file). Capabilities completion,vision,tools,thinking; 27.9B parameters; parameters from the model file (temperature/top_k/top_p) are overridden by the harness's temperature and seed.",
+          "request_options": {
+            "think": "low"
+          },
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 48.5 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 149 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: a separate Ollama 0.40.25 on 127.0.0.1:11435 started for these runs with OLLAMA_NUM_PARALLEL=1, OLLAMA_MAX_LOADED_MODELS=1, OLLAMA_NO_CLOUD=1 and OLLAMA_NOPRUNE=1, reading a model store of its own for these runs, separate from the user's Ollama models."
+        },
+        "sampling": "greedy"
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "7dac71faef846effca6737d75f82df3b6e4e46e20dd0012e9cd481651ee9884f",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "382f44a15dd7f392390c176458d2b2f9e0fa93a8cded91f1a515b6e121d0ec11"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "d146a61ecfa8f3fb7850e38bd5b0f13dc28b0d00454630b1801bb6e0c4578801"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "502d5c935447129f4197888991fe743d9bc3a9a512098b3ecb1ac685627f012f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "6090596ada8b3e34a3c78e4a8536c95c0146ce1c5c1ff7bef756c3da6f2f0a7b"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f6ef5c7587c41693858524f6dea7f01672bcb72e3accb02d57eb744a81ded325"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "summarization-summarization-1-1f40a44f9214",
+      "experiment_run_id": "summarization-summarization-1",
+      "experiment_id": "summarization",
+      "experiment_version": 1,
+      "mode": "evaluate",
+      "case_id": "ollama-muse-glimmer-1.5-30b-json",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native",
+        "attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 48.5 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 149 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: a separate Ollama 0.40.25 on 127.0.0.1:11435 started for these runs with OLLAMA_NUM_PARALLEL=1, OLLAMA_MAX_LOADED_MODELS=1, OLLAMA_NO_CLOUD=1 and OLLAMA_NOPRUNE=1, reading a model store of its own for these runs, separate from the user's Ollama models."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "repeats": 3,
+        "warmups": 1,
+        "seed": 7,
+        "temperature": 0,
+        "max_output_tokens": 768,
+        "save_outputs": true,
+        "synthetic": false,
+        "identity": {
+          "harness": "ollama",
+          "model": "muse-glimmer-1.5-30b-json"
+        },
+        "config": {
+          "platform": "ollama",
+          "protocol": "ollama",
+          "model_id": "muse-glimmer-1.5-30b",
+          "served_model": "muse-glimmer-1.5:30b",
+          "model_revision": "ollama.com/library/muse-glimmer-1.5:30b manifest sha256:3f2693b5ab12fd2daa553a1ea6f1866cde3c0e3687283c31a637ffdff82e2edf; manifest list, llamacpp child manifest sha256:3f2693b5ab12fd2daa553a1ea6f1866cde3c0e3687283c31a637ffdff82e2edf",
+          "model_sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+          "template_sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+          "backend_version": "ollama 0.40.25",
+          "quantization": "Q4_K_S",
+          "context_tokens": 16384,
+          "timeout_s": 1800,
+          "speculative_decoding": "disabled",
+          "placement_notes": "Preload at num_ctx 16384 (load 13.1 s): /api/ps 14.6 GiB resident, 14.6 GiB (100%) in VRAM; 53/53 layers on the GPU; CUDA0 weights 14225.66 MiB, CUDA host 721.42 MiB; KV cache 208.00 MiB (16384 cells, 13 layers); KV cache 117.00 MiB (3072 cells, 39 layers); flash attention enabled. The job's first unmeasured warmup request loads the model again with the same context. Model: the Ollama library tag muse-glimmer-1.5:30b. Its model layer is byte-identical to meta-models/Muse-Glimmer-1.5-30B-GGUF Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf (sha256 ded20b3bb3e9), the file the LM Studio arm loads. Template: Ollama renders this model with its built-in renderer 'glimmer-1.5' and parser 'glimmer' (template_source renderer_parser); template_sha256 is the hash of the template string /api/show reports ('{{ .Prompt }}'), which does not identify the renderer's behavior. Request option think=low is a controlled setting, the lowest thinking level /api/show lists (['low', 'medium', 'high', 'xhigh']): think=false did not stop the thinking in a probe before the run (no option: 575 thinking characters, 128 tokens, done_reason length; think=false: 204 thinking characters, 58 tokens, done_reason stop; think=low: 204 thinking characters, 58 tokens, done_reason stop). Request option format=json (Ollama structured output, constrains decoding to valid JSON) is a second controlled setting of this case: the same model without it may wrap its answers in Markdown fences, which the strict output contract rejects. The manifest also holds a draft model layer (1,883,980,192 bytes, sha256 f60ab6dee108) for speculative decoding; the run records speculative decoding as disabled and every request, the preload included, sends draft_num_predict 0; the preload's llama-server command does not load it.  Sampling greedy: temperature 0 with repeat_penalty 1.0, presence_penalty 0 and frequency_penalty 0 sent in options (Ollama applies none by default; this also overrides any penalty in the model file). Capabilities completion,vision,tools,thinking; 27.9B parameters; parameters from the model file (temperature/top_k/top_p) are overridden by the harness's temperature and seed.",
+          "request_options": {
+            "think": "low",
+            "format": "json"
+          },
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 48.5 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced (never sleeps on AC); SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 149 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: a separate Ollama 0.40.25 on 127.0.0.1:11435 started for these runs with OLLAMA_NUM_PARALLEL=1, OLLAMA_MAX_LOADED_MODELS=1, OLLAMA_NO_CLOUD=1 and OLLAMA_NOPRUNE=1, reading a model store of its own for these runs, separate from the user's Ollama models."
+        },
+        "sampling": "greedy"
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "f8538560c6b9995200e362de2e1fe7f92c427689554d3e3c9b2583b34a612195",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "382f44a15dd7f392390c176458d2b2f9e0fa93a8cded91f1a515b6e121d0ec11"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "d146a61ecfa8f3fb7850e38bd5b0f13dc28b0d00454630b1801bb6e0c4578801"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "502d5c935447129f4197888991fe743d9bc3a9a512098b3ecb1ac685627f012f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "6090596ada8b3e34a3c78e4a8536c95c0146ce1c5c1ff7bef756c3da6f2f0a7b"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f6ef5c7587c41693858524f6dea7f01672bcb72e3accb02d57eb744a81ded325"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "26b07cb78cc1e2cc421d25d9944685e5974152c3f7ee840a80aca77670e1cdd5",
+    "45f7c74780a068ccb2b7caf135fedc767cd3579e09d1ec1c33d7ebf175d89e7c",
+    "fe7338a3e034392cddc18267c2d14b1fc2e72fce232a0d05422dde98e5b199ca",
+    "575d7c671c879f215373e46b9b5e2745d9a1bf730aa485ffc3d9474cec436609",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "1579919c1650a3554b6a254c3feb47731692eca7ac692ae442a7cd5898b88019",
+    "382f44a15dd7f392390c176458d2b2f9e0fa93a8cded91f1a515b6e121d0ec11",
+    "d146a61ecfa8f3fb7850e38bd5b0f13dc28b0d00454630b1801bb6e0c4578801",
+    "502d5c935447129f4197888991fe743d9bc3a9a512098b3ecb1ac685627f012f",
+    "6090596ada8b3e34a3c78e4a8536c95c0146ce1c5c1ff7bef756c3da6f2f0a7b",
+    "f6ef5c7587c41693858524f6dea7f01672bcb72e3accb02d57eb744a81ded325"
+  ]
+}

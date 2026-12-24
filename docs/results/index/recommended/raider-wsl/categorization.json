@@ -4,6 +4,498 @@
     {
       "artifact_sha256": [],
       "candidate_comparison_sha256": null,
+      "case": "llama.cpp-muse-glimmer-1.5-30b-effort-low",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "ad2da72ef754e3e66e00d905c6284adfeebf80cbdc57b02a3a06bfe0238fc7e5",
+      "job_id": "categorization-categorization-1-7b893f606c31",
+      "model": "muse-glimmer-1.5-30b-effort-low",
+      "observed_output_tokens": [
+        43,
+        81
+      ],
+      "observed_prompt_tokens": [
+        480,
+        494
+      ],
+      "report": "categorization/campaign-20261223T212409Z-2bb9e0b4-categorization-categorization-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "llama.cpp-muse-glimmer-1.5-30b-effort-low",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "f3aa3f99f8b596ff391f43a92f8bb8fb0460909b466474c02676512e0e4999ed",
+      "job_id": "categorization-categorization-2-7b893f606c31",
+      "model": "muse-glimmer-1.5-30b-effort-low",
+      "observed_output_tokens": [
+        54,
+        62
+      ],
+      "observed_prompt_tokens": [
+        474,
+        491
+      ],
+      "report": "categorization/campaign-20261223T212409Z-2bb9e0b4-categorization-categorization-2/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "failed",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "llama.cpp-muse-glimmer-1.5-30b-effort-low-json",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "c0a3b1ac95df2e7f8ec54db67e004459c93bb8c3efa7bff6efb3751b4329491f",
+      "job_id": "categorization-categorization-1-900de721497c",
+      "model": "muse-glimmer-1.5-30b-effort-low-json",
+      "observed_output_tokens": [
+        43,
+        81
+      ],
+      "observed_prompt_tokens": [
+        480,
+        494
+      ],
+      "report": "categorization/campaign-20261223T212409Z-2bb9e0b4-categorization-categorization-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "llama.cpp-muse-glimmer-1.5-30b-effort-low-json",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "f6f47bca4b198e1e193dced0ca0246049fc8767347c6f0f406a4f0d29edfcdd4",
+      "job_id": "categorization-categorization-2-900de721497c",
+      "model": "muse-glimmer-1.5-30b-effort-low-json",
+      "observed_output_tokens": [
+        54,
+        62
+      ],
+      "observed_prompt_tokens": [
+        474,
+        491
+      ],
+      "report": "categorization/campaign-20261223T212409Z-2bb9e0b4-categorization-categorization-2/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "failed",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "lmstudio-muse-glimmer-1.5-30b",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "3e1e1edcb39085a5b72e3a123d1965b30fd1ea8dc3f17171ce27a7aa420efe55",
+      "job_id": "categorization-categorization-1-274cc7bc658a",
+      "model": "muse-glimmer-1.5-30b",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "categorization/campaign-20261223T200935Z-804be65c-categorization-categorization-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "failed",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "lmstudio-muse-glimmer-1.5-30b",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "570df40ce699845e158055d540bc0a2d9e0e2e1743781da22e112670c23c61d3",
+      "job_id": "categorization-categorization-2-274cc7bc658a",
+      "model": "muse-glimmer-1.5-30b",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "categorization/campaign-20261223T200935Z-804be65c-categorization-categorization-2/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "failed",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "lmstudio-muse-glimmer-1.5-30b-json",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "e8c204dda4ec0be3729abed384536c33bff640980640a12a9d1f47add84a8534",
+      "job_id": "categorization-categorization-1-63cd9605812e",
+      "model": "muse-glimmer-1.5-30b-json",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "categorization/campaign-20261223T200935Z-804be65c-categorization-categorization-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "failed",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "lmstudio-muse-glimmer-1.5-30b-json",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "1d0749cb562ac64d16bc08419f2d7e9637b93d4e4f64ee4f00abaf27033799a4",
+      "job_id": "categorization-categorization-2-63cd9605812e",
+      "model": "muse-glimmer-1.5-30b-json",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "categorization/campaign-20261223T200935Z-804be65c-categorization-categorization-2/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "failed",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-muse-glimmer-1.5-30b",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "e190fbc356a4332e699b7b74b1d23749f22fb99272bcf2cda4855ac5738e23a8",
+      "job_id": "categorization-categorization-1-5ece498b7481",
+      "model": "muse-glimmer-1.5-30b",
+      "observed_output_tokens": [
+        43,
+        81
+      ],
+      "observed_prompt_tokens": [
+        480,
+        494
+      ],
+      "report": "categorization/campaign-20261223T195812Z-186df01e-categorization-categorization-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-muse-glimmer-1.5-30b",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "b479c7026ff76e23ec56ef5f8e69f5c216879828276b61b72279035b256d637d",
+      "job_id": "categorization-categorization-2-5ece498b7481",
+      "model": "muse-glimmer-1.5-30b",
+      "observed_output_tokens": [
+        54,
+        121
+      ],
+      "observed_prompt_tokens": [
+        474,
+        503
+      ],
+      "report": "categorization/campaign-20261223T195812Z-186df01e-categorization-categorization-2/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "failed",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-muse-glimmer-1.5-30b-json",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "d53d04b1bf5772c1082289b5ad3b5a273c4c0181b5fd0b805b6c5f1c89aaa714",
+      "job_id": "categorization-categorization-1-c6fc856c777f",
+      "model": "muse-glimmer-1.5-30b-json",
+      "observed_output_tokens": [
+        43,
+        81
+      ],
+      "observed_prompt_tokens": [
+        480,
+        494
+      ],
+      "report": "categorization/campaign-20261223T195812Z-186df01e-categorization-categorization-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "ollama-muse-glimmer-1.5-30b-json",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "639ed008702d075d8fbda1eb3ce22e06bd4be25fbbd725b0a9af623696bc8bf7",
+      "job_id": "categorization-categorization-2-c6fc856c777f",
+      "model": "muse-glimmer-1.5-30b-json",
+      "observed_output_tokens": [
+        54,
+        121
+      ],
+      "observed_prompt_tokens": [
+        474,
+        503
+      ],
+      "report": "categorization/campaign-20261223T195812Z-186df01e-categorization-categorization-2/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "failed",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "koboldcpp-muse-glimmer-1.5-30b",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "216cd5b3a6169a30fb793d7be9fbb02aa4c13a6bf97292c0e8b50176679fbe56",
+      "job_id": "categorization-categorization-1-bde8d873dabd",
+      "model": "muse-glimmer-1.5-30b",
+      "observed_output_tokens": [
+        14,
+        15
+      ],
+      "observed_prompt_tokens": [
+        342,
+        356
+      ],
+      "report": "categorization/campaign-20261223T194845Z-a4b3ecc4-categorization-categorization-1/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "koboldcpp-muse-glimmer-1.5-30b",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "95f62b1674824826a9219d69149d486b5a23d7bc6e01dfc2f5a571f07b6c6d1a",
+      "job_id": "categorization-categorization-2-bde8d873dabd",
+      "model": "muse-glimmer-1.5-30b",
+      "observed_output_tokens": [
+        14,
+        19
+      ],
+      "observed_prompt_tokens": [
+        336,
+        365
+      ],
+      "report": "categorization/campaign-20261223T194845Z-a4b3ecc4-categorization-categorization-2/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "koboldcpp-muse-glimmer-1.5-30b-json",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "24da38b54fe76739dec0a0b46f24ed2ef616018b4500fa3d39792360814cc157",
+      "job_id": "categorization-categorization-1-eaeb4e3c4dd8",
+      "model": "muse-glimmer-1.5-30b-json",
+      "observed_output_tokens": [
+        14,
+        15
+      ],
+      "observed_prompt_tokens": [
+        342,
+        356
+      ],
+      "report": "categorization/campaign-20261223T194845Z-a4b3ecc4-categorization-categorization-1/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "koboldcpp-muse-glimmer-1.5-30b-json",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "671241d9938f027dc38b369298675751df64c48ffd7c501d7224208145e5f9ca",
+      "job_id": "categorization-categorization-2-eaeb4e3c4dd8",
+      "model": "muse-glimmer-1.5-30b-json",
+      "observed_output_tokens": [
+        14,
+        19
+      ],
+      "observed_prompt_tokens": [
+        336,
+        365
+      ],
+      "report": "categorization/campaign-20261223T194845Z-a4b3ecc4-categorization-categorization-2/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "llama.cpp-muse-glimmer-1.5-30b",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "685d0e4759368242db899fe9cd0165465627e8b96e06b51991bdc8bc489a0f67",
+      "job_id": "categorization-categorization-1-b667f463f69a",
+      "model": "muse-glimmer-1.5-30b",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "categorization/campaign-20261223T191553Z-54f779dd-categorization-categorization-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "failed",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "llama.cpp-muse-glimmer-1.5-30b",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "7192389c5f3851584e8021379cc55de53625c210da910134cccaf3fdcf6c759d",
+      "job_id": "categorization-categorization-2-b667f463f69a",
+      "model": "muse-glimmer-1.5-30b",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "categorization/campaign-20261223T191553Z-54f779dd-categorization-categorization-2/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "failed",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "llama.cpp-muse-glimmer-1.5-30b-json",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "6ab8eca5eb941240d2cf635f8daa2deb6c30be8b2c7db8d97337bfb3cf5a64fd",
+      "job_id": "categorization-categorization-1-e9ecb0f48ad8",
+      "model": "muse-glimmer-1.5-30b-json",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "categorization/campaign-20261223T191553Z-54f779dd-categorization-categorization-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "failed",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "llama.cpp-muse-glimmer-1.5-30b-json",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "0372ad481910d8dcdac916f139a38261f6ad2c194908c5c396d333d9e39d530b",
+      "job_id": "categorization-categorization-2-e9ecb0f48ad8",
+      "model": "muse-glimmer-1.5-30b-json",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "categorization/campaign-20261223T191553Z-54f779dd-categorization-categorization-2/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "failed",
+      "suite_sha256": {
+        "all": [
+          "7979ebac018911d958fd6ed79dd8a34eb2a859ff8d8ec530c282b5b46cf36985"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
       "case": "lmstudio-medgemma2-e4b",
       "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
       "cohort_digests": [],

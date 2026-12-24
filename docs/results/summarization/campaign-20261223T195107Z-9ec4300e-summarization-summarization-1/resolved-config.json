@@ -1,0 +1,350 @@
+{
+  "experiment": {
+    "experiment_run_id": "summarization-summarization-1",
+    "experiment_id": "summarization",
+    "version": 1,
+    "mode": "evaluate",
+    "job_ids": [
+      "summarization-summarization-1-bde8d873dabd",
+      "summarization-summarization-1-eaeb4e3c4dd8"
+    ],
+    "campaign_id": "summarization-raider-wsl-koboldcpp-muse-glimmer-1.5-30b-20261223t195005z",
+    "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "summarization-summarization-1-bde8d873dabd",
+      "experiment_run_id": "summarization-summarization-1",
+      "experiment_id": "summarization",
+      "experiment_version": 1,
+      "mode": "evaluate",
+      "case_id": "koboldcpp-muse-glimmer-1.5-30b",
+      "hardware_config_id": "raider-wsl",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-wsl2-ubuntu-26.04",
+        "attestation": "Windows host: Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 27.7 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 148 GiB free. WSL2 guest: Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, WSL 2.7.12.0, .wslconfig [wsl2] memory=52GB, processors=24, swap=0; guest memory 51.0 GiB, swap 0 MiB; model file system: ext4 on the WSL virtual disk of the guest, on the Windows C: NVMe volume (Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS); C: had 148 GiB free when this config was written. MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid). The guest's page cache was dropped before the server started; the server and the campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; a sampler on the Windows host recorded its paging from the server start to the end of the campaign. Measured run in the WSL2 guest. LM Studio is not running in the guest. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. Server: KoboldCpp 1.126.2 on 127.0.0.1:5001 in the WSL2 guest, started for this model and experiment by the content driver and stopped after its campaign, serving one model. Other model servers listening in the WSL2 guest at the start: none."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "repeats": 3,
+        "warmups": 1,
+        "max_output_tokens": 768,
+        "seed": 7,
+        "temperature": 0,
+        "sampling": "greedy",
+        "save_outputs": true,
+        "identity": {
+          "harness": "koboldcpp",
+          "model": "muse-glimmer-1.5-30b"
+        },
+        "config": {
+          "platform": "koboldcpp",
+          "protocol": "openai",
+          "model_id": "muse-glimmer-1.5-30b",
+          "served_model": "llm-eval-muse-glimmer-1.5-30b",
+          "model_revision": "huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF revision 916bf4e6737f6e99751310a7d4c569f21da516aa file Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf (sha256 ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91)",
+          "model_sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+          "template_sha256": "e18b9feabc98d8096c8513794eb63f97f6116df6363e33802de54f1b15306d41",
+          "backend_version": "koboldcpp 1.126.2",
+          "quantization": "Q4_K",
+          "context_tokens": 16384,
+          "timeout_s": 1800,
+          "placement_notes": "KoboldCpp 1.126.2 (release build for Linux), started for this model and experiment and stopped after its campaign: koboldcpp-linux-x64 --model Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf --host 127.0.0.1 --port 5001 --contextsize 16384 --gpulayers 999 --threads 16 --usecublas --skiplauncher; its log: offloaded 53/53 layers to GPU, model buffer 14225.66 MiB, cache 102.38 MiB, compute 465.60 MiB on the GPU. KoboldCpp 1.126.2 runs as its Linux binary (koboldcpp-linux-x64); the Windows runs used 1.126.1, whose Linux binary is no longer published. The server ran in the WSL2 guest and read the file from the guest's ext4 disk (the WSL virtual disk on the Windows C: volume). The guest's page cache was dropped before the server started; the server and the campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; a sampler on the Windows host recorded its paging from the server start to the end of the campaign. The GGUF file is the publisher's own INT4 file (meta-models/Muse-Glimmer-1.5-30B-GGUF at 916bf4e, sha256 ded20b3bb3e9), which is also the model layer of the Ollama library tag muse-glimmer-1.5:30b. Repeats, warm-ups, output cap, seed, context and timeout are those of the muse-glimmer-30b cases (LM Studio, campaign-20261210T172230Z-98edbf19). Chat format: KoboldCpp ran without --jinja and formatted the requests with the entry \"Muse Glimmer\" of its AutoGuess adapter list, not with the GGUF template; template_sha256 is the SHA-256 of that entry as canonical JSON. The AutoGuess rule of the installed binary, applied before the start to the list bundled in it, picks the same entry. No thinking switch sent: a probe on this server before the run returned no separate reasoning and no reasoning marker in the reply with no option (0 reasoning characters, 7 completion tokens, finish reason stop). Sampling greedy: temperature 0 plus KoboldCpp's penalty fields at their neutral values (llm_eval.adapters.GREEDY_PENALTIES), sent with every request.",
+          "speculative_decoding": "disabled",
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-wsl2-ubuntu-26.04",
+          "hardware_attestation": "Windows host: Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 27.7 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 148 GiB free. WSL2 guest: Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, WSL 2.7.12.0, .wslconfig [wsl2] memory=52GB, processors=24, swap=0; guest memory 51.0 GiB, swap 0 MiB; model file system: ext4 on the WSL virtual disk of the guest, on the Windows C: NVMe volume (Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS); C: had 148 GiB free when this config was written. MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid). The guest's page cache was dropped before the server started; the server and the campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; a sampler on the Windows host recorded its paging from the server start to the end of the campaign. Measured run in the WSL2 guest. LM Studio is not running in the guest. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. Server: KoboldCpp 1.126.2 on 127.0.0.1:5001 in the WSL2 guest, started for this model and experiment by the content driver and stopped after its campaign, serving one model. Other model servers listening in the WSL2 guest at the start: none."
+        },
+        "synthetic": false
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "3840c0b74c2c98ba6bd4c765213b55e26e88dc8d6e7ef07ac3407b6855cf1fe5",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "382f44a15dd7f392390c176458d2b2f9e0fa93a8cded91f1a515b6e121d0ec11"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "d146a61ecfa8f3fb7850e38bd5b0f13dc28b0d00454630b1801bb6e0c4578801"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "502d5c935447129f4197888991fe743d9bc3a9a512098b3ecb1ac685627f012f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "6090596ada8b3e34a3c78e4a8536c95c0146ce1c5c1ff7bef756c3da6f2f0a7b"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f6ef5c7587c41693858524f6dea7f01672bcb72e3accb02d57eb744a81ded325"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "summarization-summarization-1-eaeb4e3c4dd8",
+      "experiment_run_id": "summarization-summarization-1",
+      "experiment_id": "summarization",
+      "experiment_version": 1,
+      "mode": "evaluate",
+      "case_id": "koboldcpp-muse-glimmer-1.5-30b-json",
+      "hardware_config_id": "raider-wsl",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-wsl2-ubuntu-26.04",
+        "attestation": "Windows host: Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 27.7 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 148 GiB free. WSL2 guest: Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, WSL 2.7.12.0, .wslconfig [wsl2] memory=52GB, processors=24, swap=0; guest memory 51.0 GiB, swap 0 MiB; model file system: ext4 on the WSL virtual disk of the guest, on the Windows C: NVMe volume (Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS); C: had 148 GiB free when this config was written. MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid). The guest's page cache was dropped before the server started; the server and the campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; a sampler on the Windows host recorded its paging from the server start to the end of the campaign. Measured run in the WSL2 guest. LM Studio is not running in the guest. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. Server: KoboldCpp 1.126.2 on 127.0.0.1:5001 in the WSL2 guest, started for this model and experiment by the content driver and stopped after its campaign, serving one model. Other model servers listening in the WSL2 guest at the start: none."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "repeats": 3,
+        "warmups": 1,
+        "max_output_tokens": 768,
+        "seed": 7,
+        "temperature": 0,
+        "sampling": "greedy",
+        "save_outputs": true,
+        "identity": {
+          "harness": "koboldcpp",
+          "model": "muse-glimmer-1.5-30b-json"
+        },
+        "config": {
+          "platform": "koboldcpp",
+          "protocol": "openai",
+          "model_id": "muse-glimmer-1.5-30b-json",
+          "served_model": "llm-eval-muse-glimmer-1.5-30b",
+          "model_revision": "huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF revision 916bf4e6737f6e99751310a7d4c569f21da516aa file Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf (sha256 ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91)",
+          "model_sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+          "template_sha256": "e18b9feabc98d8096c8513794eb63f97f6116df6363e33802de54f1b15306d41",
+          "backend_version": "koboldcpp 1.126.2",
+          "quantization": "Q4_K",
+          "context_tokens": 16384,
+          "timeout_s": 1800,
+          "placement_notes": "KoboldCpp 1.126.2 (release build for Linux), started for this model and experiment and stopped after its campaign: koboldcpp-linux-x64 --model Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf --host 127.0.0.1 --port 5001 --contextsize 16384 --gpulayers 999 --threads 16 --usecublas --skiplauncher; its log: offloaded 53/53 layers to GPU, model buffer 14225.66 MiB, cache 102.38 MiB, compute 465.60 MiB on the GPU. KoboldCpp 1.126.2 runs as its Linux binary (koboldcpp-linux-x64); the Windows runs used 1.126.1, whose Linux binary is no longer published. The server ran in the WSL2 guest and read the file from the guest's ext4 disk (the WSL virtual disk on the Windows C: volume). The guest's page cache was dropped before the server started; the server and the campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; a sampler on the Windows host recorded its paging from the server start to the end of the campaign. The GGUF file is the publisher's own INT4 file (meta-models/Muse-Glimmer-1.5-30B-GGUF at 916bf4e, sha256 ded20b3bb3e9), which is also the model layer of the Ollama library tag muse-glimmer-1.5:30b. Repeats, warm-ups, output cap, seed, context and timeout are those of the muse-glimmer-30b cases (LM Studio, campaign-20261210T172230Z-98edbf19). Chat format: KoboldCpp ran without --jinja and formatted the requests with the entry \"Muse Glimmer\" of its AutoGuess adapter list, not with the GGUF template; template_sha256 is the SHA-256 of that entry as canonical JSON. The AutoGuess rule of the installed binary, applied before the start to the list bundled in it, picks the same entry. No thinking switch sent: a probe on this server before the run returned no separate reasoning and no reasoning marker in the reply with no option (0 reasoning characters, 7 completion tokens, finish reason stop). Request option response_format json_schema with the schema {\"type\": \"object\"} is a second controlled setting of this case, the request the other arms sent. In a check before the run KoboldCpp answered a prompt that asks for an explanation first with a JSON object under it. Sampling greedy: temperature 0 plus KoboldCpp's penalty fields at their neutral values (llm_eval.adapters.GREEDY_PENALTIES), sent with every request.",
+          "speculative_decoding": "disabled",
+          "request_options": {
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "name": "answer",
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-wsl2-ubuntu-26.04",
+          "hardware_attestation": "Windows host: Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 27.7 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 148 GiB free. WSL2 guest: Ubuntu 26.04 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, WSL 2.7.12.0, .wslconfig [wsl2] memory=52GB, processors=24, swap=0; guest memory 51.0 GiB, swap 0 MiB; model file system: ext4 on the WSL virtual disk of the guest, on the Windows C: NVMe volume (Phison 2TB NVMe ESR02TBTLCA3-E1J-2MS); C: had 148 GiB free when this config was written. MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid). The guest's page cache was dropped before the server started; the server and the campaign ran in a transient systemd scope of the guest with a soft memory limit (memory.high) of 32 GiB; a sampler on the Windows host recorded its paging from the server start to the end of the campaign. Measured run in the WSL2 guest. LM Studio is not running in the guest. Notable Windows programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, LM Studio's service process (headless, as `lms daemon up` starts it), Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app, a Windows Ollama server. No virtual machine running. Server: KoboldCpp 1.126.2 on 127.0.0.1:5001 in the WSL2 guest, started for this model and experiment by the content driver and stopped after its campaign, serving one model. Other model servers listening in the WSL2 guest at the start: none."
+        },
+        "synthetic": false
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "52059431c3cb10d69864fb3cd6df7638e7c43b730149298218d3d0e9345fa29d",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "382f44a15dd7f392390c176458d2b2f9e0fa93a8cded91f1a515b6e121d0ec11"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "d146a61ecfa8f3fb7850e38bd5b0f13dc28b0d00454630b1801bb6e0c4578801"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "502d5c935447129f4197888991fe743d9bc3a9a512098b3ecb1ac685627f012f"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "6090596ada8b3e34a3c78e4a8536c95c0146ce1c5c1ff7bef756c3da6f2f0a7b"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f6ef5c7587c41693858524f6dea7f01672bcb72e3accb02d57eb744a81ded325"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "ef6469097e057421048e7c30dce550f266ab00b7f67ccbfabb2bb58d468e09fe",
+    "79ab2920f3d560845cc7e705eb145c56d3ce13b40659a9a7f57daeec70914271",
+    "fe7338a3e034392cddc18267c2d14b1fc2e72fce232a0d05422dde98e5b199ca",
+    "3441a0ab9f8f12da6efda05324e076d1d6a23de7130c16c4d1c7e2f4eda189e3",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "4179d7d41ccb4066ec1e1c51b53def57fdf307a29d0ccce33da8436fb235b572",
+    "382f44a15dd7f392390c176458d2b2f9e0fa93a8cded91f1a515b6e121d0ec11",
+    "d146a61ecfa8f3fb7850e38bd5b0f13dc28b0d00454630b1801bb6e0c4578801",
+    "502d5c935447129f4197888991fe743d9bc3a9a512098b3ecb1ac685627f012f",
+    "6090596ada8b3e34a3c78e4a8536c95c0146ce1c5c1ff7bef756c3da6f2f0a7b",
+    "f6ef5c7587c41693858524f6dea7f01672bcb72e3accb02d57eb744a81ded325"
+  ]
+}

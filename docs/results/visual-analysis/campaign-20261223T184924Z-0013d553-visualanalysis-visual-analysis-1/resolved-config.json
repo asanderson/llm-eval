@@ -1,0 +1,387 @@
+{
+  "experiment": {
+    "experiment_run_id": "visualanalysis-visual-analysis-1",
+    "experiment_id": "visual-analysis",
+    "version": 1,
+    "mode": "evaluate",
+    "job_ids": [
+      "visualanalysis-visual-analysis-1-9c35f2ab7c93",
+      "visualanalysis-visual-analysis-1-dff14af6484f"
+    ],
+    "campaign_id": "visual-analysis-raider-windows-llama.cpp-muse-glimmer-1.5-30b-20261223t184854z",
+    "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f"
+  },
+  "jobs": [
+    {
+      "schema_version": 2,
+      "job_id": "visualanalysis-visual-analysis-1-9c35f2ab7c93",
+      "experiment_run_id": "visualanalysis-visual-analysis-1",
+      "experiment_id": "visual-analysis",
+      "experiment_version": 1,
+      "mode": "evaluate",
+      "case_id": "llama.cpp-muse-glimmer-1.5-30b",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native",
+        "attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 33.7 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 149 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: llama-server of llama.cpp 868803eb50d0 on 127.0.0.1:8130, started for this model and experiment by the step 6 content driver and stopped after its campaign, serving one model and its projector. Other model servers listening at the start: 127.0.0.1:11434 (ollama.exe)."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "repeats": 2,
+        "warmups": 1,
+        "max_output_tokens": 256,
+        "seed": 1,
+        "temperature": 0,
+        "sampling": "greedy",
+        "save_outputs": true,
+        "identity": {
+          "harness": "llama.cpp",
+          "model": "muse-glimmer-1.5-30b"
+        },
+        "config": {
+          "platform": "llama.cpp",
+          "protocol": "openai",
+          "model_id": "muse-glimmer-1.5-30b",
+          "served_model": "llm-eval-muse-glimmer-1.5-30b",
+          "model_revision": "huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF revision 916bf4e6737f6e99751310a7d4c569f21da516aa file Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf (sha256 ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91)",
+          "model_sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+          "template_sha256": "ea996e9c9830d740c1527fbd51a3dd88ef2633bbfce9a6e969b2d617af5f5be3",
+          "backend_version": "llama.cpp 868803eb50d0c014f8c68a6ab94a877e90920416",
+          "quantization": "Q4_K",
+          "context_tokens": 8192,
+          "timeout_s": 600,
+          "placement_notes": "llama-server of llama.cpp loaded the file alone with its projector mmproj-Muse-Glimmer-1.5-30B-INT4.gguf (--mmproj), context 8192, one parallel slot, every layer requested on the GPU (-ngl 999); batch sizes, flash attention, KV cache types, image token limits and every other option at the build's defaults. The server log shows: architecture muse-glimmer, n_ctx 8192, n_batch 2048, n_ubatch 512, flash attention auto, 53/53 layers offloaded to the GPU (NVIDIA GeForce RTX 5090 Laptop GPU, compute capability None), model buffers of 14225.66 MiB on the GPU and 721.42 MiB on the host, projector type muse-glimmer-1.5; --fit printed 4 line(s), the first: \"0.00.262.242 I cmn  common_fit_a: fitting params to device memory ...\". nvidia-smi showed 882 MiB of GPU memory in use before the load and 17605 MiB after it. The GGUF file is the publisher's own INT4 file (meta-models/Muse-Glimmer-1.5-30B-GGUF at 916bf4e, sha256 ded20b3bb3e9), which is also the model layer of the Ollama library tag muse-glimmer-1.5:30b. Repeats, warm-ups, output cap, seed, context and timeout are those of the muse-glimmer-30b cases (LM Studio, campaign-20261210T181730Z-1e49ad16). Template: the chat template in the GGUF header (tokenizer.chat_template), which llama-server renders itself (--jinja); template_sha256 is the SHA-256 of the GGUF template's own bytes. Before the run, the chat template the server's /props returned (sha256 fb02e9ce1074) was compared with the GGUF template (sha256 ea996e9c9830) after the changes this build makes to it before rendering (one trailing newline dropped by the jinja lexer), and matched it. Thinking left at the model default: a probe on this server before the run showed reasoning with no option (575 reasoning characters, 128 completion tokens, finish reason length) and reasoning_effort none did not stop it (575 reasoning characters, 128 completion tokens, finish reason length), so its reasoning counts against the output cap. Sampling greedy: temperature 0 plus repeat_penalty 1.0, presence_penalty 0, frequency_penalty 0, dry_multiplier 0 and xtc_probability 0 (llm_eval.adapters.GREEDY_PENALTIES), sent with every request so that no penalty, DRY or XTC setting from the GGUF's general.sampling metadata or a server default applies. Speculative decoding off (speculative_decoding disabled): llama-server was started without a draft model or any draft option, and the harness fails a request whose reply counts draft tokens. llama-server of llama.cpp 868803eb50d0 (build 1 (commit 868803e), built with MSVC 19.44.35230.0 for x64), started as: llama-server.exe -m Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf --host 127.0.0.1 --port 8130 -c 8192 -ngl 999 -t 16 --parallel 1 --alias llm-eval-muse-glimmer-1.5-30b --jinja -lv 4 --mmproj mmproj-Muse-Glimmer-1.5-30B-INT4.gguf. CUDA runtime: toolkit 13.3.1 (cudart 13.3.29, cuBLAS 13.6.0.2) from its bin\\x64. The process loaded cublas64_13.dll from CUDA Toolkit v13.3 bin\\x64, cublasLt64_13.dll from CUDA Toolkit v13.3 bin\\x64. Environment: CUDA_PATH and CUDA_PATH_V13_3 set to the CUDA 13.3 toolkit, its bin\\x64 and bin first on PATH; no inherited LLAMA_*, MTMD_* or GGML_* variable, which llama-server, its multimodal library and ggml read as settings (llm_eval.launch.backend_env and llamaserver.server_env; removed at this start: none was set); no llama.cpp config.ini present.",
+          "speculative_decoding": "disabled",
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 33.7 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 149 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: llama-server of llama.cpp 868803eb50d0 on 127.0.0.1:8130, started for this model and experiment by the step 6 content driver and stopped after its campaign, serving one model and its projector. Other model servers listening at the start: 127.0.0.1:11434 (ollama.exe)."
+        },
+        "synthetic": false,
+        "vision": {
+          "encoder": "separate",
+          "projector_sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827",
+          "preprocessing_notes": "Images go to llama-server as base64 data URLs in image_url content parts; llama.cpp 868803eb50d0 decodes and resizes them in its own multimodal library (tools/mtmd) for the projector file mmproj-Muse-Glimmer-1.5-30B-INT4.gguf (projector type muse-glimmer-1.5 as the server log printed it). The harness sets no resize, crop, frame-limit or vision-token option, and the server runs with its default image token limits; a check request before the run with the suite's first image (384x256) took 129 prompt tokens more than the same request without it; sequences are sent as ordered frames with their timestamps in the prompt."
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "c7b2eb07588e2932dbd1ad1a12a063b9d6e922218032c1fcbcd03f3890265eb5",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "60be635e771355b0e022d58c13dcc5b52c17e1501581e8d77930b6fe3380f33b"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f1f2042209ef813c27a5d693e588b3e719406a13f942ad25baa2c6d1b13a12d3"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "6e48c160db554a9ca95b27a36e9b44f5f6d71a1c4ddc8f96877af68a00faa588"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "5df536b4f9cffdaec8675b8b254d10154c920eb04563dd4d0484ea1622754490"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f6c77474ff592c577954d12ac5a1ca83baf08f39fea663296a6c25c419ba6b50"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "9a1ed6c4003868d7acaf8a4ad110b95ef709df3c45b158333cca94500b0aa329"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "2ffeb1dd99a820a7cf170f91b9099344d5a5e55ef619b5e602807778a3bdbd00"
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "job_id": "visualanalysis-visual-analysis-1-dff14af6484f",
+      "experiment_run_id": "visualanalysis-visual-analysis-1",
+      "experiment_id": "visual-analysis",
+      "experiment_version": 1,
+      "mode": "evaluate",
+      "case_id": "llama.cpp-muse-glimmer-1.5-30b-json",
+      "hardware_config_id": "raider-windows",
+      "hardware": {
+        "target": "raider",
+        "hardware_profile": "msi-raider-18-hx-ai",
+        "os_id": "windows-11-native",
+        "attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 33.7 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 149 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: llama-server of llama.cpp 868803eb50d0 on 127.0.0.1:8130, started for this model and experiment by the step 6 content driver and stopped after its campaign, serving one model and its projector. Other model servers listening at the start: 127.0.0.1:11434 (ollama.exe)."
+      },
+      "hardware_profile": {
+        "id": "msi-raider-18-hx-ai-a2xwjg-069us",
+        "manufacturer": "MSI",
+        "model": "Raider 18 HX AI A2XWJG-069US",
+        "cpu": {
+          "name": "Intel Core Ultra 9 285HX",
+          "architecture": "Arrow Lake-HX",
+          "p_cores": 8,
+          "e_cores": 16,
+          "threads": 24,
+          "instruction_baseline": "AVX2",
+          "amx": false,
+          "avx512": false,
+          "thread_sweep": [
+            7,
+            8,
+            15,
+            23
+          ],
+          "affinity_policy": "Discover actual P/E topology; never hard-code logical CPU IDs"
+        },
+        "ram": {
+          "installed_gib": 64,
+          "type": "DDR5-6400",
+          "channels": 2
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+          "architecture": "Blackwell",
+          "compute_capability": "12.0",
+          "vram_gib": 24,
+          "initial_reserve_gib": 2,
+          "desktop_gpu": false
+        },
+        "igpu": "Intel Graphics; display duties only in CUDA comparisons",
+        "storage": [
+          {
+            "name": "Factory NVMe",
+            "capacity_tb": 2,
+            "model": "not inventoried"
+          },
+          {
+            "name": "WD_BLACK SN7100",
+            "capacity_tb": 4,
+            "interface": "PCIe Gen4 x4",
+            "role": "Model files, artifacts, results; separate swap/offload experiments"
+          }
+        ],
+        "evidence": {
+          "configuration": "user-provided",
+          "cpu": "https://www.intel.com/content/www/us/en/products/sku/242297/intel-core-ultra-9-processor-285hx-36m-cache-up-to-5-50-ghz/specifications.html"
+        },
+        "required_recordings": [
+          "BIOS version",
+          "NVIDIA driver",
+          "GPU power limit/TGP",
+          "AC state",
+          "MSI power/fan profile",
+          "hybrid/MUX setting",
+          "RAM configured speed",
+          "SSD mount and filesystem",
+          "SSD free space and temperature",
+          "OS build/kernel",
+          "WSL version and memory cap if applicable"
+        ],
+        "host_reserve_gib": 12,
+        "os_limits": {
+          "windows-11-wsl2-ubuntu-26.04": {
+            "ram_budget_gib": 46
+          }
+        }
+      },
+      "target_id": "raider",
+      "target": {
+        "transport": "local",
+        "physical_host_id": "raider"
+      },
+      "parameters": {
+        "suite": "[local path omitted]",
+        "repeats": 2,
+        "warmups": 1,
+        "max_output_tokens": 256,
+        "seed": 1,
+        "temperature": 0,
+        "sampling": "greedy",
+        "save_outputs": true,
+        "identity": {
+          "harness": "llama.cpp",
+          "model": "muse-glimmer-1.5-30b-json"
+        },
+        "config": {
+          "platform": "llama.cpp",
+          "protocol": "openai",
+          "model_id": "muse-glimmer-1.5-30b-json",
+          "served_model": "llm-eval-muse-glimmer-1.5-30b",
+          "model_revision": "huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF revision 916bf4e6737f6e99751310a7d4c569f21da516aa file Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf (sha256 ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91)",
+          "model_sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+          "template_sha256": "ea996e9c9830d740c1527fbd51a3dd88ef2633bbfce9a6e969b2d617af5f5be3",
+          "backend_version": "llama.cpp 868803eb50d0c014f8c68a6ab94a877e90920416",
+          "quantization": "Q4_K",
+          "context_tokens": 8192,
+          "timeout_s": 600,
+          "placement_notes": "llama-server of llama.cpp loaded the file alone with its projector mmproj-Muse-Glimmer-1.5-30B-INT4.gguf (--mmproj), context 8192, one parallel slot, every layer requested on the GPU (-ngl 999); batch sizes, flash attention, KV cache types, image token limits and every other option at the build's defaults. The server log shows: architecture muse-glimmer, n_ctx 8192, n_batch 2048, n_ubatch 512, flash attention auto, 53/53 layers offloaded to the GPU (NVIDIA GeForce RTX 5090 Laptop GPU, compute capability None), model buffers of 14225.66 MiB on the GPU and 721.42 MiB on the host, projector type muse-glimmer-1.5; --fit printed 4 line(s), the first: \"0.00.262.242 I cmn  common_fit_a: fitting params to device memory ...\". nvidia-smi showed 882 MiB of GPU memory in use before the load and 17605 MiB after it. The GGUF file is the publisher's own INT4 file (meta-models/Muse-Glimmer-1.5-30B-GGUF at 916bf4e, sha256 ded20b3bb3e9), which is also the model layer of the Ollama library tag muse-glimmer-1.5:30b. Repeats, warm-ups, output cap, seed, context and timeout are those of the muse-glimmer-30b cases (LM Studio, campaign-20261210T181730Z-1e49ad16). Template: the chat template in the GGUF header (tokenizer.chat_template), which llama-server renders itself (--jinja); template_sha256 is the SHA-256 of the GGUF template's own bytes. Before the run, the chat template the server's /props returned (sha256 fb02e9ce1074) was compared with the GGUF template (sha256 ea996e9c9830) after the changes this build makes to it before rendering (one trailing newline dropped by the jinja lexer), and matched it. Thinking left at the model default: a probe on this server before the run showed reasoning with no option (575 reasoning characters, 128 completion tokens, finish reason length) and reasoning_effort none did not stop it (575 reasoning characters, 128 completion tokens, finish reason length), so its reasoning counts against the output cap. Request option response_format json_schema with the schema {\"type\": \"object\"} is a second controlled setting of this case, the request of the other models' -json cases on LM Studio: llama-server turns it into a grammar that constrains decoding to a JSON object (it treats response_format json_object the same way), the closest match to Ollama's format=json. Sampling greedy: temperature 0 plus repeat_penalty 1.0, presence_penalty 0, frequency_penalty 0, dry_multiplier 0 and xtc_probability 0 (llm_eval.adapters.GREEDY_PENALTIES), sent with every request so that no penalty, DRY or XTC setting from the GGUF's general.sampling metadata or a server default applies. Speculative decoding off (speculative_decoding disabled): llama-server was started without a draft model or any draft option, and the harness fails a request whose reply counts draft tokens. llama-server of llama.cpp 868803eb50d0 (build 1 (commit 868803e), built with MSVC 19.44.35230.0 for x64), started as: llama-server.exe -m Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf --host 127.0.0.1 --port 8130 -c 8192 -ngl 999 -t 16 --parallel 1 --alias llm-eval-muse-glimmer-1.5-30b --jinja -lv 4 --mmproj mmproj-Muse-Glimmer-1.5-30B-INT4.gguf. CUDA runtime: toolkit 13.3.1 (cudart 13.3.29, cuBLAS 13.6.0.2) from its bin\\x64. The process loaded cublas64_13.dll from CUDA Toolkit v13.3 bin\\x64, cublasLt64_13.dll from CUDA Toolkit v13.3 bin\\x64. Environment: CUDA_PATH and CUDA_PATH_V13_3 set to the CUDA 13.3 toolkit, its bin\\x64 and bin first on PATH; no inherited LLAMA_*, MTMD_* or GGML_* variable, which llama-server, its multimodal library and ggml read as settings (llm_eval.launch.backend_env and llamaserver.server_env; removed at this start: none was set); no llama.cpp config.ini present.",
+          "speculative_decoding": "disabled",
+          "request_options": {
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "name": "answer",
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "hardware_profile": "msi-raider-18-hx-ai",
+          "os_id": "windows-11-native",
+          "hardware_attestation": "Microsoft Windows 11 Pro 10.0.26300; BIOS E1824IMS.318 (2026-10-05); GPU NVIDIA GeForce RTX 5090 Laptop GPU, 610.74, 24463 MiB; RAM 63.4 GiB usable, 33.7 GiB available now (2 modules at 6400 MT/s configured); AC power connected, power plan Balanced; SSD NVMe Phison 2TB ESR02TBTLCA3-E1J-2MS, NTFS, C: 149 GiB free; MSI Center profile and MUX mode not observed in this run (the earlier published runs recorded Best Performance and MSHybrid); Measured run. Notable programs running at the start: consumer Ollama tray app (idle, no model loaded), VMware tray, VMware authorization service, Brave browser, ProtonVPN client, ChatGPT desktop app, Claude desktop app. No virtual machine and no LM Studio desktop app running. Server: llama-server of llama.cpp 868803eb50d0 on 127.0.0.1:8130, started for this model and experiment by the step 6 content driver and stopped after its campaign, serving one model and its projector. Other model servers listening at the start: 127.0.0.1:11434 (ollama.exe)."
+        },
+        "synthetic": false,
+        "vision": {
+          "encoder": "separate",
+          "projector_sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827",
+          "preprocessing_notes": "Images go to llama-server as base64 data URLs in image_url content parts; llama.cpp 868803eb50d0 decodes and resizes them in its own multimodal library (tools/mtmd) for the projector file mmproj-Muse-Glimmer-1.5-30B-INT4.gguf (projector type muse-glimmer-1.5 as the server log printed it). The harness sets no resize, crop, frame-limit or vision-token option, and the server runs with its default image token limits; a check request before the run with the suite's first image (384x256) took 129 prompt tokens more than the same request without it; sequences are sent as ordered frames with their timestamps in the prompt."
+        }
+      },
+      "depends_on": [],
+      "resources": [
+        "raider"
+      ],
+      "status": "planned",
+      "reason": null,
+      "config_sha256": "0dfdf9644a02db0f20368833c86b917abe51db7bebc9461dc6c5607edb63a8ff",
+      "input_files": [
+        {
+          "path": "[local path omitted]",
+          "sha256": "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "60be635e771355b0e022d58c13dcc5b52c17e1501581e8d77930b6fe3380f33b"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f1f2042209ef813c27a5d693e588b3e719406a13f942ad25baa2c6d1b13a12d3"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "6e48c160db554a9ca95b27a36e9b44f5f6d71a1c4ddc8f96877af68a00faa588"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "5df536b4f9cffdaec8675b8b254d10154c920eb04563dd4d0484ea1622754490"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "f6c77474ff592c577954d12ac5a1ca83baf08f39fea663296a6c25c419ba6b50"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "9a1ed6c4003868d7acaf8a4ad110b95ef709df3c45b158333cca94500b0aa329"
+        },
+        {
+          "path": "[local path omitted]",
+          "sha256": "2ffeb1dd99a820a7cf170f91b9099344d5a5e55ef619b5e602807778a3bdbd00"
+        }
+      ]
+    }
+  ],
+  "input_hashes": [
+    "3587da4a621036fbe089ee956feaa4bd913242cf802830634cfed032a7b01e17",
+    "5bad3adf8435e4011dcb5b10dfaef89ad248a8748dfdf083fdb4dbb79e528c58",
+    "8086d9e784df6d48b7cde3f0ae092229fa49df23d19105f71359c08eca3c3b8b",
+    "6406b3ccc3ec8e04af80954c263b687604d4f79cf87c73e68028e7383af103b4",
+    "9939e1bc67f0af5bda168e4e0092e5378e2471d9bf6299905cb1a0b3dfb8cb6a",
+    "db8c64c94c07b8944ad6a1f161564163aa8ef9385f48a26a3a5ce1fa427d8bf1",
+    "eb4207f0daba19b8c2c47e352f04ad5dcba8b57c5cca6011d271e527f812699a",
+    "60be635e771355b0e022d58c13dcc5b52c17e1501581e8d77930b6fe3380f33b",
+    "f1f2042209ef813c27a5d693e588b3e719406a13f942ad25baa2c6d1b13a12d3",
+    "6e48c160db554a9ca95b27a36e9b44f5f6d71a1c4ddc8f96877af68a00faa588",
+    "5df536b4f9cffdaec8675b8b254d10154c920eb04563dd4d0484ea1622754490",
+    "f6c77474ff592c577954d12ac5a1ca83baf08f39fea663296a6c25c419ba6b50",
+    "9a1ed6c4003868d7acaf8a4ad110b95ef709df3c45b158333cca94500b0aa329",
+    "2ffeb1dd99a820a7cf170f91b9099344d5a5e55ef619b5e602807778a3bdbd00"
+  ]
+}

@@ -3,6 +3,180 @@
   "jobs": [
     {
       "artifact_sha256": [
+        "8b311da78ab5b04b64efc82bf5c052e63545fd0024df67a79ed03e61904a0698"
+      ],
+      "candidate_comparison_sha256": "4943f258ef3db4e2184ad6b6773e40e967ddd11846036f63e9dc28b52b45ba19",
+      "case": "muse-glimmer15-30b-int4-q4_k-lmstudio",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "dd6d32f80869d336e10c144a6be7732ac712cc6defd3d488046ba4ec6469dfb0",
+      "job_id": "fit-hardware-fit-1-5ad417066824",
+      "model": "muse-glimmer15-30b-int4-q4_k",
+      "observed_output_tokens": [
+        96,
+        991
+      ],
+      "observed_prompt_tokens": [
+        164,
+        187
+      ],
+      "report": "hardware-fit/campaign-20261223T215353Z-430e9ee6-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "muse-glimmer15-30b-int4-q4_k-ik_llama.cpp",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "b40a057d36dc8a829179a603aca8e15fc6035110f7765f2ee03183f57ea341bc",
+      "job_id": "fit-hardware-fit-1-ca48cb2719df",
+      "model": "muse-glimmer15-30b-int4-q4_k",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "hardware-fit/campaign-20261223T202910Z-2999c451-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "ik_llama.cpp",
+      "status": "failed",
+      "suite_sha256": {}
+    },
+    {
+      "artifact_sha256": [
+        "8b311da78ab5b04b64efc82bf5c052e63545fd0024df67a79ed03e61904a0698"
+      ],
+      "candidate_comparison_sha256": "c3be269c7e70f1250c411c75fb8e459f85830d74d9248460b7b136330f40b082",
+      "case": "muse-glimmer15-30b-int4-q4_k-koboldcpp",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "e7cb2d466f46a5a4ccaf33951e69f64bd65de4e683a4d6a7be7939b3f84d9b8b",
+      "job_id": "fit-hardware-fit-1-1254c5f744c8",
+      "model": "muse-glimmer15-30b-int4-q4_k",
+      "observed_output_tokens": [
+        2,
+        7
+      ],
+      "observed_prompt_tokens": [
+        22,
+        45
+      ],
+      "report": "hardware-fit/campaign-20261223T202910Z-2999c451-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "koboldcpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
+        "8b311da78ab5b04b64efc82bf5c052e63545fd0024df67a79ed03e61904a0698"
+      ],
+      "candidate_comparison_sha256": "6d5eda9e0ac0b7a656c55f63d2667fa08432b7b8f3c81b8af573b013d7b7c7a8",
+      "case": "muse-glimmer15-30b-int4-q4_k-llama.cpp",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "10256e472a8a2a2f97f01b210cfd3d21a5f0e6ff2c39230a10a29a95b68ada09",
+      "job_id": "fit-hardware-fit-1-d97b7edc2d4e",
+      "model": "muse-glimmer15-30b-int4-q4_k",
+      "observed_output_tokens": [
+        96,
+        708
+      ],
+      "observed_prompt_tokens": [
+        164,
+        187
+      ],
+      "report": "hardware-fit/campaign-20261223T202910Z-2999c451-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "llama.cpp",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [],
+      "candidate_comparison_sha256": null,
+      "case": "muse-glimmer15-30b-int4-q4_k-lmstudio",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "b894c291b1de307e19e273bcd0ee98cc1d973b4b8bbc5d53b82f5e7c3e14d9f3",
+      "job_id": "fit-hardware-fit-1-5ad417066824",
+      "model": "muse-glimmer15-30b-int4-q4_k",
+      "observed_output_tokens": [],
+      "observed_prompt_tokens": [],
+      "report": "hardware-fit/campaign-20261223T202910Z-2999c451-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "lmstudio",
+      "status": "failed",
+      "suite_sha256": {}
+    },
+    {
+      "artifact_sha256": [
+        "8b311da78ab5b04b64efc82bf5c052e63545fd0024df67a79ed03e61904a0698"
+      ],
+      "candidate_comparison_sha256": "4fe6a90962ac7f69fc46224a7762f5f23c1bbf0a64dc602ced40099947452137",
+      "case": "muse-glimmer15-30b-int4-q4_k-ollama",
+      "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+      "cohort_digests": [],
+      "config_sha256": "bc481ae9188a65874e631d0ed3c056d3f4854f988e2f0c6ca21dbef1c2ac76d4",
+      "job_id": "fit-hardware-fit-1-7b271d474d73",
+      "model": "muse-glimmer15-30b-int4-q4_k",
+      "observed_output_tokens": [
+        96,
+        708
+      ],
+      "observed_prompt_tokens": [
+        164,
+        187
+      ],
+      "report": "hardware-fit/campaign-20261223T202910Z-2999c451-fit-hardware-fit-1/README.md",
+      "router_revision": null,
+      "runtime": "ollama",
+      "status": "succeeded",
+      "suite_sha256": {
+        "coding": [
+          "b94a33490cc9881efe62183fc327489710301d04639f7250aa5a7234f51159a5"
+        ],
+        "math": [
+          "426c67059e9a46b2ef0ddf6f7c501b2b25ef1173fcf84dbeddd6214ce168921f"
+        ],
+        "reasoning": [
+          "1b5303c44fe3b0b2287e20aaedeec30c7c2b95c5e347d57e957d65bb4be5acc7"
+        ]
+      }
+    },
+    {
+      "artifact_sha256": [
         "963f92d6d13480f7ba26138bed111d5fc7b0a118b96d894c98f2fe13b41475ca"
       ],
       "candidate_comparison_sha256": "ece078aedf8df786b0b1fc16a91470bc0173447fc6b5e5f6562b6ad5c34b05ca",

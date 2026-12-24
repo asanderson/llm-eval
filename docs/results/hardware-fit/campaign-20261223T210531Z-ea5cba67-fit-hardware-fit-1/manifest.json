@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "experiment_id": "hardware-fit",
+  "experiment_run_id": "fit-hardware-fit-1",
+  "publication_id": "campaign-20261223T210531Z-ea5cba67-fit-hardware-fit-1",
+  "campaign_id": "fit8k-muse-glimmer15-30b-int4-q4k",
+  "created_utc": "2026-12-23T21:05:31.708813+00:00",
+  "code_revision": "e5fc66944760d696916c91e8fe11e617b89e1e1f",
+  "status": "complete",
+  "synthetic": false,
+  "coverage": [
+    {
+      "job_id": "fit-hardware-fit-1-32e4c2cc3042",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    }
+  ],
+  "raw_records": 610,
+  "removed_fields": [
+    "absolute_path_values",
+    "artifact_lock",
+    "artifact_root",
+    "backend_pid",
+    "endpoint",
+    "host",
+    "installation_state",
+    "offload_dir",
+    "python"
+  ],
+  "files": {
+    "diagrams/results/hardware-fit/campaign-20261223T210531Z-ea5cba67-fit-hardware-fit-1/latency.png": "ef9daeb48c0abb8849f57a6bdd9c602568cb19074c9a1fb8d924f4dc57df3144",
+    "docs/results/hardware-fit/campaign-20261223T210531Z-ea5cba67-fit-hardware-fit-1/benchmark-summary.csv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/results/hardware-fit/campaign-20261223T210531Z-ea5cba67-fit-hardware-fit-1/benchmark-summary.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "docs/results/hardware-fit/campaign-20261223T210531Z-ea5cba67-fit-hardware-fit-1/hardware-fit-summary.json": "1905d00acdbe1d21ec2ab1536b68072850e25738fd3c5eab9c24a61b76a1319e",
+    "docs/results/hardware-fit/campaign-20261223T210531Z-ea5cba67-fit-hardware-fit-1/raw/measurements.jsonl.gz": "b82fa36500b7a73bb5174a29341e3f41b0f66af45130ba4309a1ac201cacb649",
+    "docs/results/hardware-fit/campaign-20261223T210531Z-ea5cba67-fit-hardware-fit-1/README.md": "a0ea4b17a2c8247a827d850bb7daa84c6382c034e2fe0d42f912490f3bac2492",
+    "docs/results/hardware-fit/campaign-20261223T210531Z-ea5cba67-fit-hardware-fit-1/resolved-config.json": "b1d3673a6ab42eea78784c4b6c180b68905b52e5b0d7873ee82982241bcaffee",
+    "docs/results/hardware-fit/campaign-20261223T210531Z-ea5cba67-fit-hardware-fit-1/summary.csv": "9b780c05bc6a0084af779877f482cd8aa4859128bfa322709605bebde476ac78",
+    "docs/results/hardware-fit/campaign-20261223T210531Z-ea5cba67-fit-hardware-fit-1/summary.json": "87c783fe72fe637c2bbaec23c4058e8f0a0465a941acdc4b039f4d397dfa875b"
+  },
+  "report_fingerprint": "f4fd8fe33a5f0d2619cb86e3a295fdd20185eb8e04c2dd3f5c581e0f0847ff4b"
+}
