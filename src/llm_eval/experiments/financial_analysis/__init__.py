@@ -30,4 +30,5 @@ def execute(job, output, root):
     validate(job['parameters'], root, job['mode'])
     suite = load_suite(job['parameters']['suite'], job['mode'])
     return execute_tasks(job, output, root, suite['tasks'], benchmark='financial-analysis-' + suite['id'],
-                         messages=messages, score=score, fixture_response=fixture_response)
+                         messages=messages, score=score, fixture_response=fixture_response,
+                         suite_record={key: suite[key] for key in ('id', 'origin', 'license')})

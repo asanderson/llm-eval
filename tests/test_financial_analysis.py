@@ -45,6 +45,12 @@ class AnswerTests(unittest.TestCase):
         self.assertAlmostEqual(span_f1(['Cloud subscriptions'], gold), 0.5)
         self.assertAlmostEqual(span_f1('Cloud subscriptions and support', gold), 1 / 3)
         self.assertTrue(span_matches(2025, ['2025']))
+        for reply, answer, same in ((-0.6, '-0.6', True), (0.6, '-0.6', False), (-2088, '(2,088)', True), ('$ (2,088)', '(2,088)', True), (2088, '(2,088)', False),
+                                    (0.1, '$.10', True), (10, '$.10', False), (1234, '€1,234', True), ('US$1,234', '1,234', True), ('5.3 percent', '5.3%', True),
+                                    ('−5', '-5', True), ('(5.3%)', -5.3, True), (0, '-0', True), ('2018-2019', '2018', False)):
+            with self.subTest(reply=reply, answer=answer):
+                self.assertEqual(span_matches(reply, [str(answer)]), same)
+        self.assertEqual((span_matches('$1.5 million', ['$1.5 million'] * 2), span_f1('$1.5 million', ['$1.5 million'] * 2)), (True, 1.0))
         eight = [f'item {n}' for n in range(8)]
         self.assertAlmostEqual(span_f1(eight, eight[::-1]), 1.0)
         self.assertAlmostEqual(span_f1(eight[:7], eight[::-1]), 7 / 8)
@@ -79,6 +85,7 @@ class WorkloadTests(unittest.TestCase):
                          (False, True, None))
         self.assertNotIn('status', wrong)
         self.assertFalse(score('{"answer": "48,200"}', sample)['answer_correct'])
+        self.assertTrue(score('{"answer": 48200, "steps": null}', sample)['answer_correct'])
         for text in ('48200', '```json\n{"answer": 48200}\n```', '{"answer": 48200, "unit": "USD"}',
                      '{"answer": 1, "answer": 48200}', '{"answer": NaN}', '{"answer": 48200, "steps": 3}',
                      '{"steps": "no answer"}', '[{"answer": 48200}]', 'The answer is 48200.'):
@@ -303,6 +310,11 @@ class CampaignTests(unittest.TestCase):
                 self.assertEqual(summary['by_answer_type']['number'], {'questions': 14, 'correct': 12,
                                                                        'accuracy': 12 / 14})
                 self.assertEqual(summary['timing_all_measured_repetitions']['elapsed_s']['requests'], 0)
+                for key in ('benchmark', 'questions', 'accuracy'):      # what the top five reads (rankings.measure)
+                    self.assertIn(key, summary)
+                suite = read_json(SUITE)
+                self.assertEqual(summary['suite'], {key: suite[key] for key in ('id', 'origin', 'license')})
+                self.assertIn('Test set `original-v1`, license CC0-1.0:', (destination / 'README.md').read_text())
                 self.assertTrue(manifest['synthetic'])
                 raw = gzip.decompress((destination / 'raw/measurements.jsonl.gz').read_bytes()).decode()
                 for text in ('Harbor Lane Instruments', 'What was operating income', '"values"'):
@@ -365,6 +377,32 @@ class PrepareTests(unittest.TestCase):
                          ({'type': 'boolean', 'value': True}, 'comparison'))
         self.assertEqual(documents[0]['table'], FINQA[0]['table_ori'])
 
+    def test_finqa_percentages_are_accepted_exactly_and_disagreements_counted(self):
+        from llm_eval.experiments.financial_analysis.prepare import finqa_answer, finqa_disagrees
+        cases = [('14%', 0.14464, 'what percentage is it?', [0.14464, 14.0, 14.464], False),      # published as a whole number
+                 ('5.7%', 0.0568, 'what percentage is it?', [0.0568, 5.7, 5.68], False),
+                 ('', 1.11971, 'what is the percentage difference?', [1.11971, 111.971], False),      # nothing published
+                 ('', 94.0, 'what is the total?', [94.0], False),
+                 ('42%', -0.38213, 'what is the percentage change?', [-0.38213, 42.0], True),
+                 ('$ 94', 94.0, 'what is the total?', [94.0], False)]
+        for published, executed, question, values, disagrees in cases:
+            with self.subTest(published=published, executed=executed):
+                qa = {'answer': published, 'exe_ans': executed, 'question': question}
+                self.assertEqual(finqa_answer(qa), {'type': 'number', 'values': values})
+                self.assertEqual(finqa_disagrees(qa), disagrees)
+
+    def test_a_single_tatqa_amount_with_a_unit_word_is_a_number(self):
+        from llm_eval.experiments.financial_analysis.prepare import tatqa_answer
+        def answer(*values):
+            return tatqa_answer({'answer': list(values), 'answer_type': 'span', 'scale': ''})
+        for text, values in (('$1.9 million', [1.9, 1900000.0]), ('€1.3 billion', [1.3, 1300000000.0]), ('$ (2,088) thousand', [-2088.0, -2088000.0]),
+                             ('US$ 12 Million', [12.0, 12000000.0])):
+            with self.subTest(text=text):
+                self.assertEqual(answer(text), {'type': 'number', 'values': values})
+        for values in (('2019',), ('1,200',), ('$1.9 million', '$2.3 million'), ('about $1.9 million in cash',)):
+            with self.subTest(values=values):
+                self.assertEqual(answer(*values), {'type': 'span', 'values': list(values)})      # a year or a copied figure stays exact text
+
     def test_tatqa_tables_become_documents_with_scaled_values(self):
         from llm_eval.experiments.financial_analysis.prepare import from_tatqa
         documents, questions, skipped = from_tatqa(deepcopy(TATQA))
@@ -400,11 +438,13 @@ class PrepareTests(unittest.TestCase):
 class ExampleTests(unittest.TestCase):
     def test_bundled_cases_pin_inputs_and_all_os_examples_plan(self):
         from llm_eval.orchestration.planner import compile_campaign
+        from llm_eval.reporting.index import origins
         plan = compile_campaign(ROOT / 'campaigns/financial-analysis-smoke.json', ROOT)
         self.assertEqual(len(plan['jobs']), 1)
         pinned = [p for p in plan['jobs'][0]['input_files'] if p['path'].endswith('.jsonl')]
         self.assertEqual(len(pinned), 2)
         self.assertTrue(all(p['sha256'] == sha256_file(p['path']) for p in pinned))
+        known = origins(ROOT)
         for platform in ('raider-windows', 'raider-wsl', 'raider-ubuntu'):
             with self.subTest(platform=platform):
                 compiled = compile_campaign(ROOT / f'configs/examples/financial-analysis/{platform}/campaign.json',
@@ -412,8 +452,10 @@ class ExampleTests(unittest.TestCase):
                 self.assertEqual(len(compiled['jobs']), 6)
                 self.assertEqual({j['hardware_config_id'] for j in compiled['jobs']}, {platform})
                 self.assertTrue(all(j['status'] == 'planned' for j in compiled['jobs']))
-                for case in (j['parameters'] for j in compiled['jobs']):      # neutral penalties, and no draft model
+                for case in (j['parameters'] for j in compiled['jobs']):      # neutral penalties, no draft model, one cap for all
                     self.assertEqual((case['sampling'], case['config']['speculative_decoding']), ('greedy', 'disabled'))
+                    self.assertEqual(case['max_output_tokens'], 2048)
+                    self.assertIn(case['identity']['model'], known)      # a model without an origin shows as "not recorded"
 
 
 if __name__ == '__main__':

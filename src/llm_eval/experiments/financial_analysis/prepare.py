@@ -26,6 +26,9 @@ UNSAFE = re.compile(r'[^A-Za-z0-9._:-]')
 NUMBER = re.compile(r'-?\d+(?:\.\d+)?')
 OPERATION = re.compile(r'[a-z_]+\(')
 SCALES = {'': None, 'thousand': 1e3, 'million': 1e6, 'billion': 1e9, 'percent': 0.01}
+# One amount with its unit word, such as "$1.9 million" or "(€1.3 billion)".
+AMOUNT = re.compile(r'(\(?)\s*([-−–]?)\s*(?:(?:[a-z]{0,2}\$|[€£¥])\s*)?(\(?)\s*([-−–]?)\s*(\d+(?:\.\d+)?|\.\d+)\s*\)?\s*(thousand|million|billion)\s*\)?',
+                    re.IGNORECASE)
 
 
 def item_id(value):
@@ -57,8 +60,24 @@ def _distinct(values):
     return result[:8]
 
 
+def _near(value, shown, text):
+    """Whether VALUE is the published figure SHOWN, written as TEXT: within 1 % of it or half a unit of its last digit."""
+    decimals = len(NUMBER.search(text.replace(',', '')).group().partition('.')[2])
+    return abs(value - shown) <= max(0.01 * abs(shown), 0.5 * 10 ** -decimals) + 1e-9
+
+
+def finqa_disagrees(qa):
+    """Whether the published figure is neither the executed result nor its percentage. Both are accepted then."""
+    executed, published = _number(qa.get('exe_ans')), qa.get('answer')
+    shown = _number(published)
+    if executed is None or shown is None:
+        return False
+    return not any(_near(value, shown, str(published)) for value in (executed, executed * 100))
+
+
 def finqa_answer(qa):
-    """The gold answer of a FinQA question: yes or no, or the executed result plus the published number."""
+    """The gold answer of a FinQA question: yes or no, or the executed result plus the published number. A percentage is
+    accepted as the exact figure too, also when the published one is rounded or missing."""
     executed = qa.get('exe_ans')
     if isinstance(executed, str) and executed.strip().lower() in ('yes', 'no'):
         return {'type': 'boolean', 'value': executed.strip().lower() == 'yes'}
@@ -68,10 +87,12 @@ def finqa_answer(qa):
     published = qa.get('answer')
     shown = _number(published)
     values = [executed, shown]
-    if isinstance(published, str) and published.strip().endswith('%') and shown is not None:
-        scaled = executed * 100
-        if abs(scaled - shown) <= 0.01 * abs(shown):
-            values.append(scaled)
+    if shown is None:
+        percent = 'percent' in str(qa.get('question')).lower()
+    else:
+        percent = str(published).strip().endswith('%') and _near(executed * 100, shown, str(published))
+    if percent:
+        values.append(executed * 100)
     return {'type': 'number', 'values': _distinct(values)}
 
 
@@ -108,8 +129,13 @@ def tatqa_answer(question):
     answer_type = question.get('answer_type')
     value = question.get('answer')
     if answer_type in ('span', 'multi-span'):
-        spans = value if isinstance(value, list) else [value]
-        return {'type': 'span', 'values': [str(item) for item in spans]}
+        spans = [str(item) for item in (value if isinstance(value, list) else [value])]
+        amount = AMOUNT.fullmatch(spans[0].replace(',', '').strip()) if len(spans) == 1 else None
+        if amount:      # the prompt asks for a number without its unit, so the text "$1.9 million" cannot be the answer
+            opened, minus, inner, sign, figure, unit = amount.groups()
+            figure = -float(figure) if opened or minus or inner or sign else float(figure)
+            return {'type': 'number', 'values': _distinct([figure, figure * SCALES[unit.lower()]])}
+        return {'type': 'span', 'values': spans}
     if answer_type in ('arithmetic', 'count'):
         number = _number(value[0] if isinstance(value, list) and len(value) == 1 else value)
         if number is None:
@@ -211,8 +237,10 @@ def main(argv=None):
     types = {}
     for task in suite['tasks']:
         types[task['answer']['type']] = types.get(task['answer']['type'], 0) + 1
+    disagree = {'published_and_executed_disagree': sum(
+        finqa_disagrees(record['qa']) for record in records if isinstance(record, dict) and isinstance(record.get('qa'), dict))} if args.finqa else {}
     print(json.dumps({'suite': str(suite_path), 'questions': len(suite['tasks']), 'documents': suite['documents'],
-                      'answer_types': dict(sorted(types.items())), 'skipped': dict(sorted(skipped.items()))}))
+                      'answer_types': dict(sorted(types.items())), 'skipped': dict(sorted(skipped.items())), **disagree}))
     return 0
 
 

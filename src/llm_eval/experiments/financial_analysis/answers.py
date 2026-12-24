@@ -6,15 +6,18 @@ from itertools import permutations
 import json
 import math
 import re
-import string
 
 ANSWER_TYPES = ('number', 'boolean', 'span', 'none')
 # A number matches a gold value within 1 % of it; a gold value of 0 accepts answers within 0.005 of 0.
 RELATIVE_TOLERANCE = 0.01
 ZERO_TOLERANCE = 0.005
 MAX_ALIGNED_SPANS = 7
-NUMBER = re.compile(r'-?\d+(?:\.\d+)?')
 THOUSANDS = re.compile(r'(?<=\d),(?=\d{3}(?:\D|$))')
+# What stands beside a number without changing it: a currency sign before it (also US$ and the like), a percent sign after it.
+CURRENCY = re.compile(r'(?:(?:\b[a-z]{1,2})?\$|[€£¥])(?=\s*[-−–(]?\s*\.?\d)')
+PERCENT = re.compile(r'(?<=\d)\s*(?:%|percent\b)')
+NUMBER = re.compile(r'(\W*?)(\d+(?:\.\d+)?|\.\d+)(\W*)')
+EDGES = re.compile(r'^[\W_]+|[\W_]+$')
 
 
 def _pairs(items):
@@ -31,12 +34,12 @@ def _constant(value):
 
 
 def parse_response(text):
-    """The value of "answer" in a reply that is exactly one JSON object with "answer" and, optionally, "steps"."""
+    """The value of "answer" in a reply that is exactly one JSON object with "answer" and, optionally, "steps" (text or null)."""
     response = json.loads(text, object_pairs_hook=_pairs, parse_constant=_constant)
     if not isinstance(response, dict) or 'answer' not in response or set(response) - {'answer', 'steps'}:
         raise ValueError('Expected one JSON object with "answer" and optionally "steps"')
-    if 'steps' in response and not isinstance(response['steps'], str):
-        raise ValueError('steps must be a string')
+    if response.get('steps') is not None and not isinstance(response['steps'], str):
+        raise ValueError('steps must be a string or null')
     return response['answer']
 
 
@@ -78,18 +81,26 @@ def number_matches(value, accepted):
 
 
 def span_tokens(text):
-    """Lowercase tokens without surrounding punctuation or articles; numbers in one canonical form."""
+    """Lowercase tokens without surrounding punctuation or articles; numbers in one canonical form, without currency and
+    percent signs. A number keeps its sign, and one in parentheses is negative, as in accounts: (2,088) is -2088."""
     tokens = []
-    for token in THOUSANDS.sub('', str(text).lower()).split():
-        token = token.strip(string.punctuation)
-        if not token or token in ('a', 'an', 'the'):
+    for token in PERCENT.sub('', CURRENCY.sub('', THOUSANDS.sub('', str(text).lower()))).split():
+        number = NUMBER.fullmatch(token)
+        if number:
+            before, digits, after = number.groups()
+            negative = any(sign in before for sign in '-−–') or ('(' in before and ')' in after)
+            tokens.append(str((-float(digits) if negative else float(digits)) + 0.0))      # + 0.0: no "-0.0"
             continue
-        tokens.append(str(float(token)) if NUMBER.fullmatch(token) else token)
+        token = EDGES.sub('', token)
+        if token and token not in ('a', 'an', 'the'):
+            tokens.append(token)
     return tokens
 
 
 def _spans(value):
-    return [value] if isinstance(value, (str, int, float)) and not isinstance(value, bool) else list(value)
+    """The token lists of an answer's spans, each only once: a text answer is a set."""
+    items = [value] if isinstance(value, (str, int, float)) and not isinstance(value, bool) else value
+    return [list(tokens) for tokens in dict.fromkeys(tuple(span_tokens(item)) for item in items)]
 
 
 def _bag_f1(predicted, gold):
@@ -105,8 +116,7 @@ def _bag_f1(predicted, gold):
 def span_f1(value, gold):
     """Token F1 of predicted against gold spans, each span paired with at most one other so that the sum is largest
     (exhaustively up to seven spans, greedily beyond), divided by the larger number of spans."""
-    predicted = [span_tokens(item) for item in _spans(value)]
-    expected = [span_tokens(item) for item in gold]
+    predicted, expected = _spans(value), _spans(gold)
     size = max(len(predicted), len(expected))
     predicted += [[]] * (size - len(predicted))
     expected += [[]] * (size - len(expected))
@@ -124,8 +134,7 @@ def span_f1(value, gold):
 
 def span_matches(value, gold):
     """True when the predicted spans, normalized, are the same set as the gold spans."""
-    predicted = {' '.join(span_tokens(item)) for item in _spans(value)}
-    return predicted == {' '.join(span_tokens(item)) for item in gold}
+    return {' '.join(tokens) for tokens in _spans(value)} == {' '.join(tokens) for tokens in _spans(gold)}
 
 
 def check_gold(answer):

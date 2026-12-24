@@ -1,5 +1,6 @@
 """Answer accuracy on distinct questions; timing on every measured repetition."""
 from collections import Counter, defaultdict
+from html import escape
 import math
 
 from llm_eval.report import quantile
@@ -75,7 +76,7 @@ def qa_metrics(rows, planned_tasks=()):
 
 def qa_report(records):
     """One entry per job and fixture flag, from the latest attempt of each job."""
-    groups, planned, benchmarks = defaultdict(list), defaultdict(list), {}
+    groups, planned, benchmarks, suites = defaultdict(list), defaultdict(list), {}, {}
     for record in records:
         if not record['latest_attempt']:
             continue
@@ -85,6 +86,7 @@ def qa_report(records):
             groups[key].append(row)
             benchmarks[key] = row.get('benchmark')
         elif record['record_type'] == 'metadata' and record.get('source_file') == 'metadata.json':
+            suites[job, bool(row.get('synthetic', False))] = row.get('suite')
             for task in row.get('planned_tasks', []):
                 if 'answer_type' in task:
                     key = (job, bool(row.get('synthetic', False)))
@@ -94,7 +96,7 @@ def qa_report(records):
     for key in sorted(set(groups) | set(planned)):
         metrics = qa_metrics(groups[key], planned[key])
         if metrics:
-            result.append({'job_id': key[0], 'benchmark': benchmarks[key], **metrics})
+            result.append({'job_id': key[0], 'benchmark': benchmarks[key], 'suite': suites.get(key), **metrics})
     return result
 
 
@@ -129,4 +131,7 @@ def report_supplement(records):
         lines.append(f"| {row['job_id']} | {row['questions']} | {share(row['accuracy'])} | {typed('number')} | "
                      f"{typed('boolean')} | {text} | {declined} | "
                      f"{row['invalid_answers']} / {row['errors']} / {row['missing_questions']} |")
+    for name, suite in sorted({row['suite']['id']: row['suite'] for row in report if row['suite']}.items()):
+        origin = escape(' '.join(suite['origin'].split()), quote=False)
+        lines += ['', f"Test set `{name}`, license {escape(suite['license'], quote=False)}: {origin}"]
     return report, '\n'.join(lines) + '\n'
