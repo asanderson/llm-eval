@@ -1,6 +1,6 @@
 # Entity recognition experiment: design
 
-Date: 2026-12-05. Status: proposed, for review. Implementation plan: [2026-12-05-entity-recognition.md](../plans/2026-12-05-entity-recognition.md).
+Date: 2026-12-05. Status: proposed, for review. Implementation plan: [2026-12-05-entity-recognition.md](../plans/2026-12-05-entity-recognition.md). **Built on 2026-12-24** with changes that this page does not show: one output cap of 2,048 tokens for all example cases, names of the original suite that belong to nobody known, counts by type as a list, a table in the top five for each suite. The guide of the experiment says what holds.
 
 Nothing in this document is a published measurement. No model has answered a request of this experiment yet. The fixture figures below come from canned replies, as described under [Evidence](#evidence).
 

@@ -9,7 +9,7 @@ A BIO file has one token and its tag on each line, separated by a tab or spaces,
 sentence; `--tag-first` reads the tag before the token. A FiNER-ORD file is a CSV with the columns gold_label,
 gold_token, doc_idx and sent_idx. Tokens are joined with single spaces. A tag other than O, B-NAME and I-NAME stops
 the helper with an error; a sentence that breaks a rule of suite texts is skipped and counted by reason. The output
-directory gets `<id>.json` and `<id>/texts.jsonl`. Mentions are printed nowhere; the summary line gives counts only.
+directory gets `<id>.json` and `<id>/texts.jsonl`. The summary line gives counts and type names, never a text or a mention.
 """
 from __future__ import annotations
 
@@ -66,7 +66,9 @@ def read_bio(lines, tag_first=False):
     """Sentences of a BIO file as (tokens, tags) lists."""
     sentences, tokens, tags = [], [], []
     for number, line in enumerate(lines, 1):
-        parts = [part for part in re.split('[ \t]+', line.strip(' \t\r\n')) if part]      # a no-break space belongs to its token
+        line = line.strip(' \t\r\n')
+        parts = [part.strip(' ') for part in line.split('\t')] if '\t' in line else line.split(' ') if line else []
+        parts = [part for part in parts if part]      # with tabs, a space belongs to its token; a no-break space always does
         if not parts or '-DOCSTART-' in parts:
             if tokens:
                 sentences.append((tokens, tags))
@@ -170,8 +172,9 @@ def main(argv=None):
     parser.add_argument('--category', default=None, help='Category of every text; default: the suite id')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--id', required=True)
-    parser.add_argument('--origin', required=True, help='Where the copy came from: URL, commit or release, date')
-    parser.add_argument('--license', required=True, help="The source's licence, as its owners state it")
+    parser.add_argument('--origin', required=True, help='Where the copy came from: URL, commit or release, date. '
+                                                                     'Published in the report: no local path, no private name')
+    parser.add_argument('--license', required=True, help="The source's licence, as its owners state it; published too")
     args = parser.parse_args(argv)
     names = json.loads(args.types.read_text(encoding='utf-8')) if args.types else {}
     if not isinstance(names, dict):

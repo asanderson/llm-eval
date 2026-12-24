@@ -212,7 +212,7 @@ class MetricTests(unittest.TestCase):
         report = ner_report(records)[0]
         self.assertEqual((report['texts'], report['missing_texts'], report['recall']), (2, 1, 0.5))
         _, markdown = report_supplement(records)
-        self.assertIn('| j | 2 | 0.6667 | 1 | 0.5 | 0.6667 | 0.6667 | 1/2 | 0 / 0 | 0 / 0 / 1 |', markdown)
+        self.assertIn('| j | - | 2 | 0.6667 | 1 | 0.5 | 0.6667 | 0.6667 | 1/2 | 0 / 0 | 0 / 0 / 1 |', markdown)
         self.assertIn('(entity-recognition-summary.json)', markdown)
         self.assertEqual(report_supplement([]), (None, ''))
 
@@ -341,6 +341,7 @@ class PrepareTests(unittest.TestCase):
         flipped = [' '.join(reversed(line.split())) for line in BIO.splitlines()]
         self.assertEqual(read_bio(flipped, tag_first=True), sentences)
         self.assertEqual(read_bio(['Ana\u00a0Lee\tB-PER\n']), [(['Ana\u00a0Lee'], ['B-PER'])])      # one token, not a token and a lost word
+        self.assertEqual(read_bio(['B-PER\tana lee', 'O  spoke'], tag_first=True), [(['ana lee', 'spoke'], ['B-PER', 'O'])])
 
     def test_finer_ord_rows_are_grouped_by_document_and_sentence(self):
         from llm_eval.experiments.entity_recognition.prepare import build, read_finer_ord

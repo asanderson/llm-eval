@@ -2709,7 +2709,7 @@ netstat -ano | grep -E ':11435 .*LISTENING'
 "$OLLAMA" pull gemma4:31b
 curl -s http://127.0.0.1:11435/api/tags
 curl -s -o configs/local/entity-recognition/first-reply.json -w '%{http_code}\n' http://127.0.0.1:11435/api/chat \
-  -d '{"model": "gemma4:31b", "stream": false, "think": false, "format": "json", "options": {"num_ctx": 8192, "num_predict": 512, "temperature": 0, "seed": 1}, "messages": [{"role": "user", "content": "Return one JSON object with the key entities, a list of objects with the keys text and type, for each person in: Ada met Linus in Oslo."}]}'
+  -d '{"model": "gemma4:31b", "stream": false, "think": false, "format": "json", "options": {"num_ctx": 8192, "num_predict": 2048, "temperature": 0, "seed": 1}, "messages": [{"role": "user", "content": "Return one JSON object with the key entities, a list of objects with the keys text and type, for each person in: Ada met Linus in Oslo."}]}'
 "$OLLAMA" ps
 ```
 
@@ -2810,7 +2810,7 @@ Expected: the first `grep` prints nothing, and the second prints the number of c
 
 Run each model on the original suite before a public one. Its 24 texts are short and their gold is known, so a broken setup shows within minutes: a model that follows the contract finds most of the 65 mentions, and many invalid replies point at the reply format (Markdown fences, prose, or a reply cut at the output cap), not at the model's recognition.
 
-A reply whose prompt and completion tokens, as the server reports them, exceed the 8,192-token context is invalid (`ContextBudgetExceeded`) and fails the attempt, and the public suites have not been measured in tokens. So before the first public campaign of each Ollama model, send the longest text of each public suite once, unmeasured, with the settings of the case. For gpt-oss, set `think` to `"low"` and `num_predict` to 2048:
+A reply whose prompt and completion tokens, as the server reports them, exceed the 8,192-token context is invalid (`ContextBudgetExceeded`) and fails the attempt, and the public suites have not been measured in tokens. So before the first public campaign of each Ollama model, send the longest text of each public suite once, unmeasured, with the settings of the case. For gpt-oss, set `think` to `"low"`:
 
 ```bash
 python -I - configs/local/entity-recognition/suites/SUITE_ID.json TAG <<'EOF'
@@ -2819,7 +2819,7 @@ from llm_eval.experiments.entity_recognition.workload import load_suite, message
 suite = load_suite(sys.argv[1])
 prompt = max((messages(task, {}) for task in suite['tasks']), key=lambda m: sum(len(p['content']) for p in m))
 body = {'model': sys.argv[2], 'stream': False, 'think': False, 'format': 'json', 'messages': prompt,
-        'options': {'num_ctx': 8192, 'num_predict': 512, 'temperature': 0, 'seed': 1}}
+        'options': {'num_ctx': 8192, 'num_predict': 2048, 'temperature': 0, 'seed': 1}}
 request = urllib.request.Request('http://127.0.0.1:11435/api/chat', json.dumps(body).encode('utf-8'),
                                  {'Content-Type': 'application/json'})
 reply = json.load(urllib.request.urlopen(request, timeout=300))
@@ -2837,7 +2837,7 @@ python -m llm_eval run --campaign configs/local/entity-recognition/CAMPAIGN.json
 python -m llm_eval status --campaign-dir results/CAMPAIGN
 ```
 
-Each case runs one warmup and three measured requests for each text. Measure the first public job of the first model before estimating the rest: the time grows with the number of texts and the length of the replies. Do not open the files of a running campaign; read them when it has ended. A job that the campaign blocks before it starts, for example on battery power or with changed tracked files, has no output; Task 9, Step 2 checks both. A public suite has many more texts than the original suite. The primary scores use only the first measured reply, so if the first public job takes too long, ask the owner whether to set `repeats` to 1 for the public suites: the scores keep their meaning, and only the timing has fewer samples. A sentence with many entities needs a long reply, and a reply cut at the output cap is invalid.
+Each case runs one warmup and three measured requests for each text; the top five compares only runs with the same number of repetitions, so a suite whose `repeats` changes later needs its first job again. Measure the first public job of the first model before estimating the rest: the time grows with the number of texts and the length of the replies. Do not open the files of a running campaign; read them when it has ended. A job that the campaign blocks before it starts, for example on battery power or with changed tracked files, has no output; Task 9, Step 2 checks both. A public suite has many more texts than the original suite. The primary scores use only the first measured reply, so if the first public job takes too long, ask the owner whether to set `repeats` to 1 for the public suites: the scores keep their meaning, and only the timing has fewer samples. A sentence with many entities needs a long reply, and a reply cut at the output cap is invalid.
 
 Repeated identical prompts can hit the prompt cache of the server. `docs/METHODOLOGY.md` asks for a recorded cache policy, and the request loop sets none, so the notes say "repeated prompts" wherever they quote a request time.
 

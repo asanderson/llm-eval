@@ -6,6 +6,7 @@ answers, fetches models, launches a server, or treats fixture execution as infer
 from __future__ import annotations
 
 from contextlib import nullcontext
+from html import escape
 import json
 from pathlib import Path
 import re
@@ -104,6 +105,16 @@ def validate_settings(case, mode, *, allowed_fields=(), required_fields=()):
         raise ValueError('request_options must contain finite JSON values') from exc
     if not case.get('synthetic', False):      # another platform, temperature above 0 or a greedy field in request_options: refused
         sampling_fields(sampling, config['platform'], case.get('temperature', 0), extra)
+
+
+def suite_lines(report):
+    """Markdown lines that name each test set in REPORT, rows with a `suite` record (id, license, origin). License and origin
+    are the operator's words: they stay on one line and make no heading, tag or link."""
+    def plain(value):
+        return escape(' '.join(str(value).split()), quote=False).replace('[', '\\[').replace(']', '\\]')
+    sources = sorted({tuple(row['suite'][key] for key in ('id', 'license', 'origin')) for row in report if row.get('suite')})
+    return [line for name, license_text, origin in sources
+            for line in ('', f'Test set `{name}`, license {plain(license_text)}: {plain(origin)}')]
 
 
 def execute_tasks(job, output, root, tasks, *, benchmark, messages, score, fixture_response, suite_record=None):
