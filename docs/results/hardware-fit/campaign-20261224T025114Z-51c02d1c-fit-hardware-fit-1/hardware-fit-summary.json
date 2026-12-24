@@ -1,0 +1,66 @@
+{
+  "by_runtime": [
+    {
+      "assessed_predicted_fits": 0,
+      "attempts": 1,
+      "backend_version": "4b410dc16a0a1a2857d2744f7e29f3e4a2145273",
+      "false_fits": 0,
+      "headroom_error_pairs": 0,
+      "headroom_pairs_excluded": 0,
+      "matched_predictions": 0,
+      "mean_absolute_headroom_error_mib": null,
+      "mean_headroom_error_mib": null,
+      "platform": "ik_llama.cpp"
+    },
+    {
+      "assessed_predicted_fits": 0,
+      "attempts": 1,
+      "backend_version": "1.127.1",
+      "false_fits": 0,
+      "headroom_error_pairs": 0,
+      "headroom_pairs_excluded": 0,
+      "matched_predictions": 0,
+      "mean_absolute_headroom_error_mib": null,
+      "mean_headroom_error_mib": null,
+      "platform": "koboldcpp"
+    }
+  ],
+  "jobs": [
+    {
+      "configured_context_tokens": 8192,
+      "failure_stage": null,
+      "fit_class": "backend_confirmed",
+      "headroom_mib": 5967.0,
+      "host_model_buffer_mib": 721.42,
+      "input_table_mib": 721.423828125,
+      "job": "fit-hardware-fit-1-f115eb42d099",
+      "measured_requests": 27,
+      "prompt_counted_requests": 27,
+      "prompt_tokens_max": 45,
+      "prompt_tokens_min": 22,
+      "reason": null,
+      "rise_basis": "weights_minus_host_buffer",
+      "rise_basis_mib": 14238.176099853516,
+      "synthetic": false,
+      "weight_mib": 14959.596099853516
+    },
+    {
+      "configured_context_tokens": 8192,
+      "failure_stage": null,
+      "fit_class": "backend_confirmed",
+      "headroom_mib": 5511.0,
+      "host_model_buffer_mib": 721.42,
+      "input_table_mib": 721.423828125,
+      "job": "fit-hardware-fit-1-6f8fcb897e4a",
+      "measured_requests": 27,
+      "prompt_counted_requests": 27,
+      "prompt_tokens_max": 187,
+      "prompt_tokens_min": 164,
+      "reason": null,
+      "rise_basis": "weights_minus_host_buffer",
+      "rise_basis_mib": 14238.176099853516,
+      "synthetic": false,
+      "weight_mib": 14959.596099853516
+    }
+  ]
+}
