@@ -170,11 +170,25 @@ class FakeNet:
         return hashlib.sha256(url.encode()).hexdigest(), self.sizes[name]
 
 
+HOLD = {'since': '2026-10-20', 'reason': 'A model needs a build after the release; see docs/PLATFORMS.md'}
+
+
+def hold(root, platform='llama.cpp', entry=HOLD):
+    """Name a pin of the fixture catalog as held by the owner, as catalog/installers.json does under held_pins."""
+    path = root / 'catalog/installers.json'
+    catalog = json.loads(path.read_text(encoding='utf-8'))
+    catalog.setdefault('held_pins', {})[platform] = entry
+    path.write_text(json.dumps(catalog, indent=2) + '\n', encoding='utf-8')
+
+
 def fixture_root():
     tmp = Path(tempfile.mkdtemp(prefix='upstream-pins-'))
     for rel in ('catalog/installers.json', 'docs/PLATFORMS.md', 'docs/READINESS.md', 'docs/WORKFLOWS.md'):
         (tmp / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / rel, tmp / rel)
+    catalog = json.loads((tmp / 'catalog/installers.json').read_text(encoding='utf-8'))
+    catalog.pop('held_pins', None)      # a test that needs a held pin names it with hold(); the real catalog's holds come and go
+    (tmp / 'catalog/installers.json').write_text(json.dumps(catalog, indent=2) + '\n', encoding='utf-8')
     (tmp / 'README.md').write_text(f'Still says LM Studio {PINNED_LMSTUDIO} here.\n'
                                    f"Strata was reviewed at {PLATFORMS['strata']['revision']}.\n", encoding='utf-8')
     (tmp / 'tests').mkdir()
@@ -261,6 +275,10 @@ class RealCatalogTest(unittest.TestCase):
         for name in ('llama.cpp', 'ik_llama.cpp', 'strata'):
             self.assertRegex(p[name]['repository'], up.GITHUB_REPO)
             self.assertRegex(p[name]['revision'], r'^[0-9a-f]{40}$')
+        for name, entry in CATALOG.get('held_pins', {}).items():      # a pin the owner set ahead of the newest release
+            self.assertIn(name, ('llama.cpp', 'strata'), 'only a release follower can be held')
+            self.assertEqual(set(entry), {'since', 'reason'})
+            self.assertTrue(up.HOLD_SINCE.fullmatch(entry['since']) and up.HOLD_REASON.fullmatch(entry['reason']), entry)
         self.assertRegex(CATALOG['livebench']['repository'], up.GITHUB_REPO)
         for name, recipe in p.items():
             if 'torch' in recipe:   # followed on the recipe's own download.pytorch.org wheel index, never on PyPI
@@ -445,57 +463,112 @@ class BumpTest(unittest.TestCase):
         self.assertEqual(cat['platforms']['ik_llama.cpp']['revision'], 'd' * 40)
         self.assertNotIn('ikawrakow/ik_llama.cpp', net.asked_releases)
 
-    def test_a_release_follower_moves_to_a_newer_release_and_asks_where_its_pin_stands(self):
+    def test_a_release_follower_that_is_not_held_takes_the_newest_release_without_a_comparison(self):
+        """As before holds existed. Strata's releases are not always one line of history, and nobody sets its pin by hand."""
         root, net = fixture_root(), FakeNet()
+        net.standing = {'ggml-org/llama.cpp': 'ahead', 'Niko1221/Strata': 'diverged'}      # never asked, so never obeyed
         up.run(net, root, apply=True, today='2026-10-28')
         cat = json.loads((root / 'catalog/installers.json').read_text(encoding='utf-8'))
-        self.assertEqual(cat['platforms']['llama.cpp']['revision'], 'a' * 40)
-        # The release is the base and the pin the head: "behind" then means that the release is the later commit.
-        self.assertEqual(sorted(net.compared), [('Niko1221/Strata', 'c' * 40, PLATFORMS['strata']['revision']),
-                                                ('ggml-org/llama.cpp', 'a' * 40, PLATFORMS['llama.cpp']['revision'])])
+        self.assertEqual((cat['platforms']['llama.cpp']['revision'], cat['platforms']['strata']['revision']), ('a' * 40, 'c' * 40))
+        self.assertEqual(net.compared, [])
+        self.assertNotIn('held_pins', cat)
 
-    def test_a_pin_ahead_of_the_newest_release_is_held_and_never_moved_back(self):
+    def test_a_held_pin_ahead_of_the_newest_release_stays_and_is_no_open_decision(self):
         """The owner pins a later commit by hand when the newest release cannot load a model yet."""
         root, net = fixture_root(), FakeNet()
+        hold(root)
         net.standing['ggml-org/llama.cpp'] = 'ahead'
         result = up.run(net, root, apply=True, today='2026-10-28')
         cat = json.loads((root / 'catalog/installers.json').read_text(encoding='utf-8'))
         self.assertEqual(cat['platforms']['llama.cpp']['revision'], PLATFORMS['llama.cpp']['revision'])
+        self.assertEqual(cat['held_pins'], {'llama.cpp': HOLD})
         self.assertEqual(cat['platforms']['strata']['revision'], 'c' * 40)      # every other pin moves as before
+        # The release is the base and the pin the head: "ahead" then means that the pin is the later commit.
+        self.assertEqual(net.compared, [('ggml-org/llama.cpp', 'a' * 40, PLATFORMS['llama.cpp']['revision'])])
         row = next(r for r in result['rows'] if r.name == 'llama.cpp')
         self.assertEqual((row.status, row.changed, row.latest), ('held', False, 'b7100 (aaaaaaaaaaaa)'))
         self.assertNotIn(row, result['manual'])      # a held pin is no open decision: the tracking issue can close
         self.assertEqual(result['failures'], [])
         for issue in (False, True):
-            self.assertIn('| held: the pin is a later commit than the newest release; it stays until a release passes it |',
-                          up.markdown_summary(result, issue=issue))
-        self.assertNotIn(PLATFORMS['llama.cpp']['revision'][:12], [old for _, old in result['stale']])
+            self.assertIn(f"| held: since 2026-10-20 ({HOLD['reason']}): a later commit than the newest release, "
+                          'it stays until a release passes it |', up.markdown_summary(result, issue=issue))
 
-    def test_a_pin_on_another_line_of_history_than_the_newest_release_is_a_manual_decision(self):
-        for standing in ('diverged', 'identical', 'unheard-of'):
+    def test_a_release_that_passes_a_held_pin_ends_the_hold(self):
+        for standing, moved in (('behind', True), (None, False)):      # None: the newest release is the held commit itself
             with self.subTest(standing=standing):
+                root, net = fixture_root(), FakeNet(current=standing is None)
+                hold(root)
+                if standing:
+                    net.standing['ggml-org/llama.cpp'] = standing
+                result = up.run(net, root, apply=True, today='2026-10-28')
+                cat = json.loads((root / 'catalog/installers.json').read_text(encoding='utf-8'))
+                self.assertEqual(cat['platforms']['llama.cpp']['revision'], 'a' * 40 if moved else PLATFORMS['llama.cpp']['revision'])
+                self.assertNotIn('held_pins', cat)      # the entry goes, and with the last entry the key
+                self.assertTrue(result['changed'] and result['applied'])
+                row = next(r for r in result['rows'] if r.name == 'llama.cpp')
+                self.assertEqual((row.status, row.changed), ('bump', True) if moved else ('current', False))
+                self.assertEqual(len(net.compared), 1 if moved else 0)
+
+    def test_a_held_pin_on_another_line_of_history_or_unknown_upstream_is_a_manual_decision(self):
+        def unknown(repo, base, head):
+            raise urllib.error.HTTPError(f'https://api.github.com/repos/{repo}/compare/{base}...{head}', 404, 'Not Found', {}, None)
+        for standing, words in (('diverged', 'held, and diverged relative to the newest release'), ('identical', 'held, and identical relative'),
+                                (unknown, 'upstream does not know the pinned commit')):
+            with self.subTest(standing=getattr(standing, '__name__', standing)):
                 root, net = fixture_root(), FakeNet()
-                net.standing['ggml-org/llama.cpp'] = standing
+                hold(root)
+                if callable(standing):
+                    net.compare = standing
+                else:
+                    net.standing['ggml-org/llama.cpp'] = standing
                 result = up.run(net, root, apply=True, today='2026-10-28')
                 cat = json.loads((root / 'catalog/installers.json').read_text(encoding='utf-8'))
                 self.assertEqual(cat['platforms']['llama.cpp']['revision'], PLATFORMS['llama.cpp']['revision'])
+                self.assertEqual(cat['held_pins'], {'llama.cpp': HOLD})
                 row = next(r for r in result['rows'] if r.name == 'llama.cpp')
-                self.assertEqual((row.status, row.changed), ('manual', False))
-                self.assertIn(row, result['manual'])
-                self.assertIn(f'the pin is {standing} relative to the newest release', row.detail)
+                self.assertEqual((row.status, row.changed, row.latest), ('manual', False, 'b7100 (aaaaaaaaaaaa)'))
+                self.assertIn(row, result['manual'])      # the tracking issue names it, with the release that was found
+                self.assertIn(words, row.detail)
+                self.assertEqual(result['failures'], [])
 
-    def test_a_comparison_that_fails_keeps_the_pin_and_is_a_failure_row(self):
+    def test_a_comparison_that_fails_for_another_reason_keeps_the_held_pin_and_is_a_failure_row(self):
         root, net = fixture_root(), FakeNet()
+        hold(root)
 
         def compare(repo, base, head):
-            raise urllib.error.HTTPError(f'https://api.github.com/repos/{repo}/compare/{base}...{head}', 404, 'Not Found', {}, None)
+            raise urllib.error.HTTPError(f'https://api.github.com/repos/{repo}/compare/{base}...{head}', 502, 'Bad Gateway', {}, None)
         net.compare = compare
         result = up.run(net, root, apply=True, today='2026-10-28')
         cat = json.loads((root / 'catalog/installers.json').read_text(encoding='utf-8'))
         self.assertEqual(cat['platforms']['llama.cpp']['revision'], PLATFORMS['llama.cpp']['revision'])
-        self.assertEqual(cat['platforms']['strata']['revision'], PLATFORMS['strata']['revision'])
-        self.assertEqual(sorted(r.name for r in result['failures']), ['llama.cpp', 'strata'])
-        self.assertEqual(cat['platforms']['ik_llama.cpp']['revision'], 'd' * 40)      # a HEAD follower is never compared
+        self.assertEqual(cat['held_pins'], {'llama.cpp': HOLD})
+        self.assertEqual([r.name for r in result['failures']], ['llama.cpp'])      # a night with a failed lookup closes no issue
+        self.assertEqual(result['manual'], [r for r in result['manual'] if r.name != 'llama.cpp'])
+        self.assertEqual(cat['platforms']['strata']['revision'], 'c' * 40)
+
+    def test_a_hold_entry_must_give_a_date_and_a_plain_reason(self):
+        """Both values are printed into the pull request body and the tracking issue, inside a table."""
+        for entry in ({}, {'since': '2026-10-20'}, {'since': 'yesterday', 'reason': 'x'}, {'since': '2026-10-20', 'reason': 'a | b'},
+                      {'since': '2026-10-20', 'reason': 'see `this`'}, {'since': '2026-10-20', 'reason': 'x', 'until': '2027'}, 'held', None):
+            with self.subTest(entry=entry):
+                root, net = fixture_root(), FakeNet()
+                hold(root, entry=entry)
+                net.standing['ggml-org/llama.cpp'] = 'ahead'
+                result = up.run(net, root, apply=True, today='2026-10-28')
+                cat = json.loads((root / 'catalog/installers.json').read_text(encoding='utf-8'))
+                self.assertEqual(cat['platforms']['llama.cpp']['revision'], PLATFORMS['llama.cpp']['revision'])      # never moved on a doubt
+                row = next(r for r in result['rows'] if r.name == 'llama.cpp')
+                self.assertEqual(row.status, 'manual')
+                self.assertIn('its entry in held_pins needs', row.detail)
+                self.assertEqual(net.compared, [])
+
+    def test_a_hold_is_for_release_followers_only(self):
+        root, net = fixture_root(), FakeNet()
+        hold(root, platform='ik_llama.cpp')      # it follows the branch head: there is no release to be ahead of
+        up.run(net, root, apply=True, today='2026-10-28')
+        cat = json.loads((root / 'catalog/installers.json').read_text(encoding='utf-8'))
+        self.assertEqual(cat['platforms']['ik_llama.cpp']['revision'], 'd' * 40)
+        self.assertEqual(net.compared, [])
 
     def test_the_comparison_asks_github_for_the_pin_as_seen_from_the_release(self):
         net, asked = up.Net(token=None), []

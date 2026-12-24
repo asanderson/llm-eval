@@ -25,9 +25,11 @@ What moves automatically (policy "bump"):
   * llama.cpp and Strata: the commit behind the newest GitHub release tag (not
     branch HEAD, which moves many times a day); when no release exists the pin
     stays and a manual decision is raised, never a silent switch to HEAD. A
-    pin never moves backwards: one that was set by hand to a later commit than
-    the newest release is held until a release passes it, and one on another
-    line of history than that release is a manual decision;
+    pin that the owner set by hand to a later commit than the newest release
+    is named in the catalog's held_pins, with the date and the reason. Such a
+    pin is held, not moved back: it stays until a release passes it, which
+    also ends the hold. A held pin that is on another line of history than the
+    newest release, or that upstream no longer knows, is a manual decision;
   * ik_llama.cpp: the default branch HEAD, because upstream publishes no
     release to follow (HEAD_FOLLOWERS);
   * LM Studio: newest version in the winget-pkgs manifest tree; the Windows
@@ -72,6 +74,9 @@ REPORT_ONLY_SOURCES = ("livebench",)
 # that release goes missing the pin stays and a manual decision is raised, never
 # a silent switch to HEAD.
 HEAD_FOLLOWERS = ("ik_llama.cpp",)
+# What an entry of the catalog's held_pins holds. Both values reach the pull request body and the tracking issue.
+HOLD_SINCE = re.compile(r"\d{4}-\d{2}-\d{2}")
+HOLD_REASON = re.compile(r"[A-Za-z0-9][A-Za-z0-9 .,;:()/_+-]{0,199}")
 # Files outside the catalog that spell the LM Studio app version, and the words in which they name the pin. Any other
 # mention in them is of the version that a run or a check of a certain day used, which no bump changes.
 LMSTUDIO_MENTIONS = ("docs/PLATFORMS.md", "docs/READINESS.md")
@@ -364,11 +369,34 @@ def bump_release_assets(net: Net, platform: str, recipe: dict, rows: list, check
         return False
 
 
-def bump_source_revision(net: Net, platform: str, recipe: dict, rows: list) -> bool:
+def held_pin(net: Net, repo: str, release_commit: str, pinned: str, hold) -> tuple:
+    """What to do with a pin that catalog["held_pins"] names, as (status, detail): "held" keeps it, "manual" keeps it
+    and asks the owner, "bump" lets it follow the newest release again. The pin is compared as seen from the release:
+    GitHub answers ahead when the pin is the later commit."""
+    if (not isinstance(hold, dict) or set(hold) != {"since", "reason"} or not isinstance(hold["since"], str)
+            or not HOLD_SINCE.fullmatch(hold["since"]) or not isinstance(hold["reason"], str) or not HOLD_REASON.fullmatch(hold["reason"])):
+        return "manual", "its entry in held_pins needs `since` (YYYY-MM-DD) and a plain-text `reason`, and nothing else"
+    try:
+        standing = net.compare(repo, release_commit, pinned)
+    except urllib.error.HTTPError as exc:
+        if exc.code != 404:
+            raise
+        return "manual", ("held, but upstream does not know the pinned commit, or it shares no history with the newest release; "
+                          "moving the pin is the owner's call")
+    if standing == "ahead":
+        return "held", f"since {hold['since']} ({hold['reason']}): a later commit than the newest release, it stays until a release passes it"
+    if standing == "behind":
+        return "bump", ""
+    return "manual", (f"held, and {standing} relative to the newest release, not behind it: it is on another line of history, "
+                      "and moving the pin is the owner's call")
+
+
+def bump_source_revision(net: Net, platform: str, recipe: dict, rows: list, held=None) -> bool:
     """llama.cpp / Strata: the commit behind the newest release tag. ik_llama.cpp: the default branch HEAD.
 
-    A release follower moves forwards only. The owner can pin a later commit than the newest release by hand, for a
-    model that the release cannot load yet; taking the release then would move the pin back and lose that model."""
+    `held` is the catalog's held_pins. A release follower named there was set by hand to a later commit than the newest
+    release, for a model that the release cannot load yet; taking the release would move it back and lose that model.
+    Its hold ends, and its entry is removed, once the newest release is the pinned commit or a later one."""
     repo = GITHUB_REPO.match(recipe["repository"]).group(1)
     row = Row(platform, recipe["revision"][:12], "bump")
     rows.append(row)
@@ -387,18 +415,18 @@ def bump_source_revision(net: Net, platform: str, recipe: dict, rows: list) -> b
                 return False
             commit = net.tag_commit(repo, tag)
             latest = f"{tag} ({commit[:12]})"
+        holds = platform not in HEAD_FOLLOWERS and isinstance(held, dict) and platform in held
         if commit == recipe["revision"]:
+            if holds:      # the newest release is the held commit itself: nothing is left to hold
+                del held[platform]
             row.done(latest, "current")
             return False
-        if platform not in HEAD_FOLLOWERS:
-            standing = net.compare(repo, commit, recipe["revision"])      # the pin, seen from the newest release
-            if standing == "ahead":
-                row.done(latest, "held", "the pin is a later commit than the newest release; it stays until a release passes it")
+        if holds:
+            status, detail = held_pin(net, repo, commit, recipe["revision"], held[platform])
+            if status != "bump":
+                row.done(latest, status, detail)
                 return False
-            if standing != "behind":
-                row.done(latest, "manual", f"the pin is {standing} relative to the newest release, not behind it: "
-                                           "it is on another line of history, and moving it is the owner's call")
-                return False
+            del held[platform]      # a release has passed the held commit: the pin follows releases again
         recipe["revision"] = commit
         row.done(latest, "bump")
         row.changed = True
@@ -514,7 +542,9 @@ def run(net: Net, root: pathlib.Path, apply: bool, today: str):
     bump_release_assets(net, "ollama", platforms["ollama"], rows, checksum_asset="sha256sum.txt")
     bump_release_assets(net, "koboldcpp", platforms["koboldcpp"], rows)
     for name in ("llama.cpp", "ik_llama.cpp", "strata"):
-        bump_source_revision(net, name, platforms[name], rows)
+        bump_source_revision(net, name, platforms[name], rows, catalog.get("held_pins"))
+    if catalog.get("held_pins") == {}:      # the last hold has ended
+        del catalog["held_pins"]
     bump_lmstudio(net, platforms["lmstudio"], rows)
     report_tag_drift(net, "livebench", catalog["livebench"], "v1-final", rows)
 
