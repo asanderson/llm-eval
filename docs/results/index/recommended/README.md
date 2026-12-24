@@ -4,16 +4,16 @@
 
 | Experiment | Hardware | Published jobs | Matched groups | Evidence |
 |---|---|---:|---:|---|
+| [summarization](../experiment/summarization.md) | [raider-windows](../hardware/raider-windows.md) | 194 | 0 | [Results and reproduction](raider-windows/summarization.md) |
+| [categorization](../experiment/categorization.md) | [raider-windows](../hardware/raider-windows.md) | 424 | 0 | [Results and reproduction](raider-windows/categorization.md) |
+| [visual-analysis](../experiment/visual-analysis.md) | [raider-windows](../hardware/raider-windows.md) | 105 | 0 | [Results and reproduction](raider-windows/visual-analysis.md) |
+| [visual-analysis](../experiment/visual-analysis.md) | [raider-wsl](../hardware/raider-wsl.md) | 91 | 0 | [Results and reproduction](raider-wsl/visual-analysis.md) |
+| [summarization](../experiment/summarization.md) | [raider-wsl](../hardware/raider-wsl.md) | 175 | 0 | [Results and reproduction](raider-wsl/summarization.md) |
+| [categorization](../experiment/categorization.md) | [raider-wsl](../hardware/raider-wsl.md) | 386 | 0 | [Results and reproduction](raider-wsl/categorization.md) |
 | [model-offloading](../experiment/model-offloading.md) | [raider-wsl](../hardware/raider-wsl.md) | 114 | 0 | [Results and reproduction](raider-wsl/model-offloading.md) |
 | [model-offloading](../experiment/model-offloading.md) | [raider-wsl-20-layers](../hardware/raider-wsl-20-layers.md) | 1 | 0 | [Results and reproduction](raider-wsl-20-layers/model-offloading.md) |
 | [model-offloading](../experiment/model-offloading.md) | [raider-wsl-32-layers](../hardware/raider-wsl-32-layers.md) | 1 | 0 | [Results and reproduction](raider-wsl-32-layers/model-offloading.md) |
-| [visual-analysis](../experiment/visual-analysis.md) | [raider-wsl](../hardware/raider-wsl.md) | 29 | 0 | [Results and reproduction](raider-wsl/visual-analysis.md) |
-| [summarization](../experiment/summarization.md) | [raider-wsl](../hardware/raider-wsl.md) | 47 | 0 | [Results and reproduction](raider-wsl/summarization.md) |
-| [categorization](../experiment/categorization.md) | [raider-wsl](../hardware/raider-wsl.md) | 94 | 0 | [Results and reproduction](raider-wsl/categorization.md) |
 | [hardware-fit](../experiment/hardware-fit.md) | [raider-wsl](../hardware/raider-wsl.md) | 39 | 2 | [Results and reproduction](raider-wsl/hardware-fit.md) |
-| [visual-analysis](../experiment/visual-analysis.md) | [raider-windows](../hardware/raider-windows.md) | 73 | 0 | [Results and reproduction](raider-windows/visual-analysis.md) |
-| [summarization](../experiment/summarization.md) | [raider-windows](../hardware/raider-windows.md) | 128 | 0 | [Results and reproduction](raider-windows/summarization.md) |
-| [categorization](../experiment/categorization.md) | [raider-windows](../hardware/raider-windows.md) | 280 | 0 | [Results and reproduction](raider-windows/categorization.md) |
 | [hardware-fit](../experiment/hardware-fit.md) | [raider-windows](../hardware/raider-windows.md) | 33 | 0 | [Results and reproduction](raider-windows/hardware-fit.md) |
 | [model-offloading](../experiment/model-offloading.md) | [raider-windows](../hardware/raider-windows.md) | 193 | 0 | [Results and reproduction](raider-windows/model-offloading.md) |
 | [model-offloading](../experiment/model-offloading.md) | [raider-windows-20-layers](../hardware/raider-windows-20-layers.md) | 1 | 0 | [Results and reproduction](raider-windows-20-layers/model-offloading.md) |

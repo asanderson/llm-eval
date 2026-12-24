@@ -1,0 +1,53 @@
+{
+  "human_review_required": true,
+  "jobs": [
+    {
+      "attempt_id": "eef63b6344214cbd9c126fbb00ae793f",
+      "citation_coverage_macro": 1.0,
+      "distinct_sources": 4,
+      "distinct_tasks": 4,
+      "failed_or_missing_tasks": 0,
+      "human_review_pending_tasks": 4,
+      "job_id": "summarization-summarization-1-39677bc63be3",
+      "key_fact_recall": 0.7727272727272727,
+      "key_facts_covered": 17,
+      "key_facts_total": 22,
+      "proxy_checks_passed": 1,
+      "proxy_pass_rate": 0.25,
+      "rouge_l_f1_macro": 0.6056484030036395,
+      "synthetic": false,
+      "timing_all_measured_repetitions": {
+        "median_s": 3.429198828999972,
+        "p95_s": 3.960064465999949,
+        "requests": 12
+      },
+      "unknown_citations": 0,
+      "word_budget_compliant_tasks": 4
+    },
+    {
+      "attempt_id": "31403447818b4e7c961ae2a7b70da204",
+      "citation_coverage_macro": 1.0,
+      "distinct_sources": 4,
+      "distinct_tasks": 4,
+      "failed_or_missing_tasks": 0,
+      "human_review_pending_tasks": 4,
+      "job_id": "summarization-summarization-1-b9d139e73f42",
+      "key_fact_recall": 0.7727272727272727,
+      "key_facts_covered": 17,
+      "key_facts_total": 22,
+      "proxy_checks_passed": 1,
+      "proxy_pass_rate": 0.25,
+      "rouge_l_f1_macro": 0.6056484030036395,
+      "synthetic": false,
+      "timing_all_measured_repetitions": {
+        "median_s": 3.3829415050000193,
+        "p95_s": 3.9776695360000076,
+        "requests": 12
+      },
+      "unknown_citations": 0,
+      "word_budget_compliant_tasks": 4
+    }
+  ],
+  "metric_version": 1,
+  "quality_repetition_policy": "first measured attempt per distinct task"
+}

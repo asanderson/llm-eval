@@ -1,0 +1,48 @@
+# summarization results
+
+Status: **complete**. Synthetic fixtures: **false**.
+
+Campaign: `summarization-raider-windows-llama.cpp-qwen3.8-27b-20261223t125429z`. Experiment run: `summarization-summarization-1`. Measured code: `5c8c68d22e132bf2867f1eca803b9f1db6061709`.
+
+[Raw measurements](raw/measurements.jsonl.gz) · [JSON summary](summary.json) · [CSV summary](summary.csv) · [Manifest](manifest.json) · [Resolved configuration](resolved-config.json)
+
+[Experiment-specific measurements](summarization-summary.json)
+
+## Summarization evaluation
+
+ROUGE-L, phrase coverage and valid citation identifiers are proxies; they do not establish factuality, entailment or completeness. Every task still needs human review for factual claims, omissions, negation, attribution and chronology.
+
+Quality uses the first measured repetition per task. Failed and missing tasks remain in its denominator; timing uses all successful measured repetitions. Synthetic fixtures have no inference timings.
+
+| Job | Evidence | Tasks | Proxy checks passed | Key-fact recall | ROUGE-L F1 | Citation coverage | Human review pending |
+|---|---|---:|---:|---:|---:|---:|---:|
+| summarization-summarization-1-a5fa4745686c | model requests | 4 | 1/4 | 0.773 | 0.606 | 1.000 | 4 |
+| summarization-summarization-1-eac3565c539d | model requests | 4 | 1/4 | 0.773 | 0.606 | 1.000 | 4 |
+
+## Configuration coverage
+
+| Case | Hardware | OS | Harness | Model | Status |
+|---|---|---|---|---|---|
+| llama.cpp-qwen3.8-27b | raider-windows | windows-11-native | llama.cpp | qwen3.8-27b | succeeded |
+| llama.cpp-qwen3.8-27b-json | raider-windows | windows-11-native | llama.cpp | qwen3.8-27b-json | succeeded |
+
+## Measurements by harness and model
+
+| Harness | Model | Category | Requests | Errors or missing | Quality passes | Decision accuracy | Median seconds | Output tokens/s | Job |
+|---|---|---|---:|---:|---:|---:|---:|---:|---|
+| llama.cpp | qwen3.8-27b | correction | 3 | 0 | 0/3 | unavailable | 3.222 | 37.56 | `a5fa4745686c` |
+| llama.cpp | qwen3.8-27b | incident | 3 | 0 | 0/3 | unavailable | 3.809 | 37.54 | `a5fa4745686c` |
+| llama.cpp | qwen3.8-27b | lecture | 3 | 0 | 0/3 | unavailable | 3.246 | 37.59 | `a5fa4745686c` |
+| llama.cpp | qwen3.8-27b | meeting | 3 | 0 | 3/3 | unavailable | 2.635 | 37.19 | `a5fa4745686c` |
+| llama.cpp | qwen3.8-27b-json | correction | 3 | 0 | 0/3 | unavailable | 3.224 | 37.53 | `eac3565c539d` |
+| llama.cpp | qwen3.8-27b-json | incident | 3 | 0 | 0/3 | unavailable | 3.817 | 37.47 | `eac3565c539d` |
+| llama.cpp | qwen3.8-27b-json | lecture | 3 | 0 | 0/3 | unavailable | 3.256 | 37.47 | `eac3565c539d` |
+| llama.cpp | qwen3.8-27b-json | meeting | 3 | 0 | 3/3 | unavailable | 2.633 | 37.22 | `eac3565c539d` |
+
+![Request latency](../../../../diagrams/results/summarization/campaign-20261223T125445Z-ec437032-summarization-summarization-1/latency.png)
+
+## Interpretation and reproduction
+
+Warmups and superseded attempts remain in raw data and are excluded from summaries. Each job/category is a separate cohort. Missing values remain unknown. Replay cost and generation latency are estimates; an offline oracle is an upper bound. LiveBench upstream grades are exported separately as judgment and benchmark summary records, not relabeled as local smoke scores.
+
+Use the measured code revision and resolved configuration to reconstruct the campaign with your local artifact paths and credential references. Verify the recorded input hashes. Run `llm-eval plan --campaign YOUR_CAMPAIGN.json` before `llm-eval run --campaign YOUR_CAMPAIGN.json`. Synthetic results do not establish model quality or hardware performance.

@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "experiment_id": "summarization",
+  "experiment_run_id": "summarization-summarization-1",
+  "publication_id": "campaign-20261220T162705Z-033c9430-summarization-summarization-1",
+  "campaign_id": "summarization-raider-windows-llama.cpp-dr-tulu2-4b-20261220t162654z",
+  "created_utc": "2026-12-20T16:27:05.403364+00:00",
+  "code_revision": "cd968b198643351eeb631baa357853f978e3c315",
+  "status": "incomplete",
+  "synthetic": false,
+  "coverage": [
+    {
+      "job_id": "summarization-summarization-1-30a4670c1e93",
+      "status": "failed",
+      "reason": null,
+      "attempts": 1
+    },
+    {
+      "job_id": "summarization-summarization-1-71e7650bb110",
+      "status": "succeeded",
+      "reason": null,
+      "attempts": 1
+    }
+  ],
+  "raw_records": 56,
+  "removed_fields": [
+    "absolute_path_values",
+    "backend_pid",
+    "endpoint",
+    "host",
+    "output",
+    "python"
+  ],
+  "files": {
+    "diagrams/results/summarization/campaign-20261220T162705Z-033c9430-summarization-summarization-1/latency.png": "d847ab02a39a971a645d955dd5aa5a81943ca411ee3a365e7ce4244728f960e3",
+    "docs/results/summarization/campaign-20261220T162705Z-033c9430-summarization-summarization-1/benchmark-summary.csv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/results/summarization/campaign-20261220T162705Z-033c9430-summarization-summarization-1/benchmark-summary.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "docs/results/summarization/campaign-20261220T162705Z-033c9430-summarization-summarization-1/raw/measurements.jsonl.gz": "20968fb5a5135f627c77a6a9ba26be0b1cbf8b07cc14f2359912e32fa6678f00",
+    "docs/results/summarization/campaign-20261220T162705Z-033c9430-summarization-summarization-1/README.md": "0daf7ab38ec8030a77c34433419db6da423eb73d5883e7d1c8c2902264b45a2c",
+    "docs/results/summarization/campaign-20261220T162705Z-033c9430-summarization-summarization-1/resolved-config.json": "ad52550af03befeb5805c00c2380b1514efc9a368273b708214a55ba91947b6c",
+    "docs/results/summarization/campaign-20261220T162705Z-033c9430-summarization-summarization-1/summarization-summary.json": "84b44c5ba3015b12426beb86ea613900b8589ea48294b4d25f7a390986cf2dfd",
+    "docs/results/summarization/campaign-20261220T162705Z-033c9430-summarization-summarization-1/summary.csv": "92d1f00320f37e222967d4ee8dd1641cc30d14c9733cb5f4d5d5c1c5b9d24b18",
+    "docs/results/summarization/campaign-20261220T162705Z-033c9430-summarization-summarization-1/summary.json": "59d2d832979c2828f7fb8f2c8bafefbc5ff5155d7cc930dd70191985a7f3678c"
+  },
+  "report_fingerprint": "468c73c8efe288a1d19ff56107b926b4d9cfac6366653da4e93de347c7e3550c"
+}

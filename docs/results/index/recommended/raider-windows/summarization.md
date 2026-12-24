@@ -2,9 +2,9 @@
 
 [Setup evidence](../README.md) · [Results index](../../README.md)
 
-**One recent run** · 2026-12-18 · inkling-2-mini-latest on ollama. 4 tasks × 3 measured attempts. 12/12 measured requests completed. 1/4 proxy passes, 4 awaiting human review.
+**One recent run** · 2026-12-23 · medgemma2-e4b-json on ik_llama.cpp. 4 tasks × 3 measured attempts. 12/12 measured requests completed. 1/4 proxy passes, 4 awaiting human review.
 
-[Report](../../../summarization/campaign-20261218T174715Z-fbfc42f2-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261218T174715Z-fbfc42f2-summarization-summarization-1/resolved-config.json) · [CSV](../../../summarization/campaign-20261218T174715Z-fbfc42f2-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261218T174715Z-fbfc42f2-summarization-summarization-1/raw/measurements.jsonl.gz)
+[Report](../../../summarization/campaign-20261223T170327Z-dfc7aa22-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T170327Z-dfc7aa22-summarization-summarization-1/resolved-config.json) · [CSV](../../../summarization/campaign-20261223T170327Z-dfc7aa22-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T170327Z-dfc7aa22-summarization-summarization-1/raw/measurements.jsonl.gz)
 
 ## Reproduce a run
 
@@ -12,13 +12,409 @@ Choose a dated report in the table. The manifest pins the code revision. Config 
 
 [Read the reproduction recipe](../../../../REPRODUCE.md) · [Download the comparison manifest](summarization.json).
 
-For the newest listed job (ollama-inkling-2-mini-latest) run this from the repository root.
+For the newest listed job (ik_llama.cpp-medgemma2-e4b) run this from the repository root.
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T170327Z-dfc7aa22-summarization-summarization-1 --job summarization-summarization-1-119c1c22667c
+```
+
+<details><summary>Copy the input command for another job</summary>
+
+2026-12-23 · medgemma2-e4b-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T170327Z-dfc7aa22-summarization-summarization-1 --job summarization-summarization-1-586789f13094
+```
+
+2026-12-23 · medgemma2-e4b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T165947Z-330f4912-summarization-summarization-1 --job summarization-summarization-1-e83a72b645ea
+```
+
+2026-12-23 · medgemma2-e4b-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T165947Z-330f4912-summarization-summarization-1 --job summarization-summarization-1-9a5cd540d01d
+```
+
+2026-12-23 · deepseek-r1-32b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T150854Z-3de3ab71-summarization-summarization-1 --job summarization-summarization-1-0a575383f1d6
+```
+
+2026-12-23 · deepseek-r1-32b-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T150854Z-3de3ab71-summarization-summarization-1 --job summarization-summarization-1-a350dc16f039
+```
+
+2026-12-23 · deepseek-r1-32b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T145024Z-48bc2a78-summarization-summarization-1 --job summarization-summarization-1-624de4576133
+```
+
+2026-12-23 · deepseek-r1-32b-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T145024Z-48bc2a78-summarization-summarization-1 --job summarization-summarization-1-92951d46e62d
+```
+
+2026-12-23 · gemma4-26b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T141451Z-b2e3616d-summarization-summarization-1 --job summarization-summarization-1-1144be884187
+```
+
+2026-12-23 · gemma4-26b-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T141451Z-b2e3616d-summarization-summarization-1 --job summarization-summarization-1-62c0bc580ff9
+```
+
+2026-12-23 · gemma4-26b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T141255Z-7f0a97cd-summarization-summarization-1 --job summarization-summarization-1-bd335a81afe9
+```
+
+2026-12-23 · gemma4-26b-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T141255Z-7f0a97cd-summarization-summarization-1 --job summarization-summarization-1-afc86268854b
+```
+
+2026-12-23 · medgemma2-26b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T134333Z-dd2b0ff4-summarization-summarization-1 --job summarization-summarization-1-3fb5a6e10953
+```
+
+2026-12-23 · medgemma2-26b-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T134333Z-dd2b0ff4-summarization-summarization-1 --job summarization-summarization-1-b52d7d976886
+```
+
+2026-12-23 · medgemma2-26b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T134110Z-fcedb571-summarization-summarization-1 --job summarization-summarization-1-b53a9362a79f
+```
+
+2026-12-23 · medgemma2-26b-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T134110Z-fcedb571-summarization-summarization-1 --job summarization-summarization-1-2b0fb4db55c7
+```
+
+2026-12-23 · qwen3.8-27b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T125948Z-1b6da656-summarization-summarization-1 --job summarization-summarization-1-9cb48c53a6c2
+```
+
+2026-12-23 · qwen3.8-27b-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T125948Z-1b6da656-summarization-summarization-1 --job summarization-summarization-1-733da82e0de1
+```
+
+2026-12-23 · qwen3.8-27b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T125445Z-ec437032-summarization-summarization-1 --job summarization-summarization-1-a5fa4745686c
+```
+
+2026-12-23 · qwen3.8-27b-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T125445Z-ec437032-summarization-summarization-1 --job summarization-summarization-1-eac3565c539d
+```
+
+2026-12-23 · gemma3-27b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T115807Z-8aef676c-summarization-summarization-1 --job summarization-summarization-1-d2f99c9c5a13
+```
+
+2026-12-23 · gemma3-27b-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T115807Z-8aef676c-summarization-summarization-1 --job summarization-summarization-1-775b42df101f
+```
+
+2026-12-23 · gemma3-27b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T115309Z-bf1cde6a-summarization-summarization-1 --job summarization-summarization-1-955779ee52fb
+```
+
+2026-12-23 · gemma3-27b-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T115309Z-bf1cde6a-summarization-summarization-1 --job summarization-summarization-1-03eb25bc78f6
+```
+
+2026-12-23 · mistral-small3.1-24b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T111505Z-3a80687c-summarization-summarization-1 --job summarization-summarization-1-b25d303c6ab6
+```
+
+2026-12-23 · mistral-small3.1-24b-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T111505Z-3a80687c-summarization-summarization-1 --job summarization-summarization-1-93f5b8134089
+```
+
+2026-12-23 · mistral-small3.1-24b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T111048Z-676e4822-summarization-summarization-1 --job summarization-summarization-1-1534a1a3804b
+```
+
+2026-12-23 · mistral-small3.1-24b-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261223T111048Z-676e4822-summarization-summarization-1 --job summarization-summarization-1-199efcf8b46a
+```
+
+2026-12-20 · laguna-xs-2.1-latest · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T200427Z-f9fcf489-summarization-summarization-1 --job summarization-summarization-1-b15b0dc41080
+```
+
+2026-12-20 · laguna-xs-2.1-latest-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T200427Z-f9fcf489-summarization-summarization-1 --job summarization-summarization-1-8ca1e9ad4cc2
+```
+
+2026-12-20 · laguna-xs-2.1-latest · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T200244Z-9162bb0e-summarization-summarization-1 --job summarization-summarization-1-e4fd811b5f36
+```
+
+2026-12-20 · laguna-xs-2.1-latest-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T200244Z-9162bb0e-summarization-summarization-1 --job summarization-summarization-1-7fdef5390e3f
+```
+
+2026-12-20 · phi4-reasoning-plus · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T191252Z-efd64c02-summarization-summarization-1 --job summarization-summarization-1-e42661bbd65c
+```
+
+2026-12-20 · phi4-reasoning-plus-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T191252Z-efd64c02-summarization-summarization-1 --job summarization-summarization-1-ad293e09e500
+```
+
+2026-12-20 · phi4-reasoning-plus · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T190615Z-69208b7d-summarization-summarization-1 --job summarization-summarization-1-8e356f69c832
+```
+
+2026-12-20 · phi4-reasoning-plus-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T190615Z-69208b7d-summarization-summarization-1 --job summarization-summarization-1-a98ccfd2bf90
+```
+
+2026-12-20 · medgemma2-e4b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T184311Z-9c0ef422-summarization-summarization-1 --job summarization-summarization-1-119c1c22667c
+```
+
+2026-12-20 · medgemma2-e4b-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T184311Z-9c0ef422-summarization-summarization-1 --job summarization-summarization-1-586789f13094
+```
+
+2026-12-20 · medgemma2-e4b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T183858Z-1e5ebc0c-summarization-summarization-1 --job summarization-summarization-1-e83a72b645ea
+```
+
+2026-12-20 · medgemma2-e4b-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T183858Z-1e5ebc0c-summarization-summarization-1 --job summarization-summarization-1-9a5cd540d01d
+```
+
+2026-12-20 · kimi-vl-a3b-thinking-2506 · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T181006Z-6c838584-summarization-summarization-1 --job summarization-summarization-1-97714d075dad
+```
+
+2026-12-20 · kimi-vl-a3b-thinking-2506-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T181006Z-6c838584-summarization-summarization-1 --job summarization-summarization-1-eaea652650b3
+```
+
+2026-12-20 · kimi-vl-a3b-thinking-2506 · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T180652Z-8fe654af-summarization-summarization-1 --job summarization-summarization-1-8a6adfbbe517
+```
+
+2026-12-20 · kimi-vl-a3b-thinking-2506-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T180652Z-8fe654af-summarization-summarization-1 --job summarization-summarization-1-ed790af4d451
+```
+
+2026-12-20 · summllama3.1-8b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T164333Z-bc654f2d-summarization-summarization-1 --job summarization-summarization-1-92d942332213
+```
+
+2026-12-20 · summllama3.1-8b-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T164333Z-bc654f2d-summarization-summarization-1 --job summarization-summarization-1-4eb16d83fbe8
+```
+
+2026-12-20 · summllama3.1-8b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T164206Z-b3a42e30-summarization-summarization-1 --job summarization-summarization-1-b8825a023c7f
+```
+
+2026-12-20 · summllama3.1-8b-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T164206Z-b3a42e30-summarization-summarization-1 --job summarization-summarization-1-265e02c3e2b6
+```
+
+2026-12-20 · dr-tulu2-4b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T162705Z-033c9430-summarization-summarization-1 --job summarization-summarization-1-30a4670c1e93
+```
+
+2026-12-20 · dr-tulu2-4b-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T162705Z-033c9430-summarization-summarization-1 --job summarization-summarization-1-71e7650bb110
+```
+
+2026-12-20 · summllama3.2-3b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T161655Z-cfe7a19d-summarization-summarization-1 --job summarization-summarization-1-cd77fb0ef82c
+```
+
+2026-12-20 · summllama3.2-3b-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T161655Z-cfe7a19d-summarization-summarization-1 --job summarization-summarization-1-97766cd88079
+```
+
+2026-12-20 · summllama3.2-3b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T161542Z-3f8a256b-summarization-summarization-1 --job summarization-summarization-1-b443e2f11986
+```
+
+2026-12-20 · summllama3.2-3b-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T161542Z-3f8a256b-summarization-summarization-1 --job summarization-summarization-1-29a4ecc120f3
+```
+
+2026-12-20 · inkling-2-mini-latest · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T152633Z-6026e43a-summarization-summarization-1 --job summarization-summarization-1-c4855b5ed443
+```
+
+2026-12-20 · inkling-2-mini-latest-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T152633Z-6026e43a-summarization-summarization-1 --job summarization-summarization-1-79585a0b7f17
+```
+
+2026-12-20 · inkling-2-mini-latest · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T151805Z-43556910-summarization-summarization-1 --job summarization-summarization-1-cb9673f2f6e4
+```
+
+2026-12-20 · inkling-2-mini-latest-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T151805Z-43556910-summarization-summarization-1 --job summarization-summarization-1-13fd2973beab
+```
+
+2026-12-20 · nemotron-3-nano-30b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T140603Z-852cf8a1-summarization-summarization-1 --job summarization-summarization-1-5dcbae5fae54
+```
+
+2026-12-20 · nemotron-3-nano-30b-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T140603Z-852cf8a1-summarization-summarization-1 --job summarization-summarization-1-e418842ef2c5
+```
+
+2026-12-20 · nemotron-3-nano-30b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T135017Z-f3d6fcaa-summarization-summarization-1 --job summarization-summarization-1-7bfeaa6b9c0a
+```
+
+2026-12-20 · nemotron-3-nano-30b-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T135017Z-f3d6fcaa-summarization-summarization-1 --job summarization-summarization-1-ef2046703d1d
+```
+
+2026-12-20 · gpt-oss-20b · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T131128Z-4dd83738-summarization-summarization-1 --job summarization-summarization-1-0c91a3a2378a
+```
+
+2026-12-20 · gpt-oss-20b-json · ik_llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T131128Z-4dd83738-summarization-summarization-1 --job summarization-summarization-1-516a571ef7f0
+```
+
+2026-12-20 · gpt-oss-20b · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T130800Z-72038bf5-summarization-summarization-1 --job summarization-summarization-1-a318963a5576
+```
+
+2026-12-20 · gpt-oss-20b-json · llama.cpp
+
+```sh
+llm-eval result-inputs --input docs/results/summarization/campaign-20261220T130800Z-72038bf5-summarization-summarization-1 --job summarization-summarization-1-fa8a7f6aef9d
+```
+
+2026-12-18 · inkling-2-mini-latest · ollama
 
 ```sh
 llm-eval result-inputs --input docs/results/summarization/campaign-20261218T174715Z-fbfc42f2-summarization-summarization-1 --job summarization-summarization-1-92ce9ae40430
 ```
-
-<details><summary>Copy the input command for another job</summary>
 
 2026-12-18 · inkling-2-mini-latest-json · ollama
 
@@ -790,6 +1186,72 @@ One row per published job, newest first. A completed request can still fail its 
 
 | Date | Model / runtime | Mode and status | Actual workload | Completed | Task quality | Median wall s | First visible text s | Backend decode tok/s | Evidence |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
+| 2026-12-23 | medgemma2-e4b · ik_llama.cpp | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261223T170327Z-dfc7aa22-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T170327Z-dfc7aa22-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T170327Z-dfc7aa22-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T170327Z-dfc7aa22-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T170327Z-dfc7aa22-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | medgemma2-e4b-json · ik_llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 2.18 | 0.0587 | 86.9 | [Report](../../../summarization/campaign-20261223T170327Z-dfc7aa22-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T170327Z-dfc7aa22-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T170327Z-dfc7aa22-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T170327Z-dfc7aa22-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T170327Z-dfc7aa22-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | medgemma2-e4b · llama.cpp | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261223T165947Z-330f4912-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T165947Z-330f4912-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T165947Z-330f4912-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T165947Z-330f4912-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T165947Z-330f4912-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | medgemma2-e4b-json · llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 1.32 | 0.0659 | 146 | [Report](../../../summarization/campaign-20261223T165947Z-330f4912-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T165947Z-330f4912-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T165947Z-330f4912-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T165947Z-330f4912-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T165947Z-330f4912-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | deepseek-r1-32b · ik_llama.cpp | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261223T150854Z-3de3ab71-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T150854Z-3de3ab71-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T150854Z-3de3ab71-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T150854Z-3de3ab71-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T150854Z-3de3ab71-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | deepseek-r1-32b-json · ik_llama.cpp | evaluate · failed (1 failed warmup) | 4 tasks × 3 measured attempts | 9/12 | 0/4 proxy passes, 4 awaiting human review | 14.1 | 9.38 | 29.4 | [Report](../../../summarization/campaign-20261223T150854Z-3de3ab71-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T150854Z-3de3ab71-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T150854Z-3de3ab71-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T150854Z-3de3ab71-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T150854Z-3de3ab71-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | deepseek-r1-32b · llama.cpp | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261223T145024Z-48bc2a78-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T145024Z-48bc2a78-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T145024Z-48bc2a78-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T145024Z-48bc2a78-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T145024Z-48bc2a78-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | deepseek-r1-32b-json · llama.cpp | evaluate · failed (1 failed warmup) | 4 tasks × 3 measured attempts | 9/12 | 0/4 proxy passes, 4 awaiting human review | 12.8 | 8.57 | 32.3 | [Report](../../../summarization/campaign-20261223T145024Z-48bc2a78-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T145024Z-48bc2a78-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T145024Z-48bc2a78-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T145024Z-48bc2a78-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T145024Z-48bc2a78-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | gemma4-26b · ik_llama.cpp | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261223T141451Z-b2e3616d-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T141451Z-b2e3616d-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T141451Z-b2e3616d-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T141451Z-b2e3616d-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T141451Z-b2e3616d-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | gemma4-26b-json · ik_llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 0/4 proxy passes, 4 awaiting human review | 0.872 | 0.041 | 147 | [Report](../../../summarization/campaign-20261223T141451Z-b2e3616d-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T141451Z-b2e3616d-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T141451Z-b2e3616d-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T141451Z-b2e3616d-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T141451Z-b2e3616d-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | gemma4-26b · llama.cpp | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261223T141255Z-7f0a97cd-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T141255Z-7f0a97cd-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T141255Z-7f0a97cd-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T141255Z-7f0a97cd-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T141255Z-7f0a97cd-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | gemma4-26b-json · llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 0/4 proxy passes, 4 awaiting human review | 0.796 | 0.0826 | 168 | [Report](../../../summarization/campaign-20261223T141255Z-7f0a97cd-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T141255Z-7f0a97cd-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T141255Z-7f0a97cd-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T141255Z-7f0a97cd-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T141255Z-7f0a97cd-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | medgemma2-26b · ik_llama.cpp | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261223T134333Z-dd2b0ff4-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T134333Z-dd2b0ff4-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T134333Z-dd2b0ff4-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T134333Z-dd2b0ff4-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T134333Z-dd2b0ff4-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | medgemma2-26b-json · ik_llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 0/4 proxy passes, 4 awaiting human review | 1.47 | 0.0485 | 128 | [Report](../../../summarization/campaign-20261223T134333Z-dd2b0ff4-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T134333Z-dd2b0ff4-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T134333Z-dd2b0ff4-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T134333Z-dd2b0ff4-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T134333Z-dd2b0ff4-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | medgemma2-26b · llama.cpp | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261223T134110Z-fcedb571-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T134110Z-fcedb571-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T134110Z-fcedb571-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T134110Z-fcedb571-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T134110Z-fcedb571-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | medgemma2-26b-json · llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 0/4 proxy passes, 4 awaiting human review | 1.36 | 0.0935 | 144 | [Report](../../../summarization/campaign-20261223T134110Z-fcedb571-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T134110Z-fcedb571-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T134110Z-fcedb571-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T134110Z-fcedb571-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T134110Z-fcedb571-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | qwen3.8-27b · ik_llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 3.42 | 0.104 | 36.6 | [Report](../../../summarization/campaign-20261223T125948Z-1b6da656-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T125948Z-1b6da656-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T125948Z-1b6da656-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T125948Z-1b6da656-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T125948Z-1b6da656-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | qwen3.8-27b-json · ik_llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 3.37 | 0.106 | 37.2 | [Report](../../../summarization/campaign-20261223T125948Z-1b6da656-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T125948Z-1b6da656-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T125948Z-1b6da656-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T125948Z-1b6da656-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T125948Z-1b6da656-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | qwen3.8-27b · llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 3.24 | 0.0855 | 38.5 | [Report](../../../summarization/campaign-20261223T125445Z-ec437032-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T125445Z-ec437032-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T125445Z-ec437032-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T125445Z-ec437032-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T125445Z-ec437032-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | qwen3.8-27b-json · llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 3.25 | 0.0895 | 38.5 | [Report](../../../summarization/campaign-20261223T125445Z-ec437032-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T125445Z-ec437032-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T125445Z-ec437032-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T125445Z-ec437032-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T125445Z-ec437032-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | gemma3-27b · ik_llama.cpp | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261223T115807Z-8aef676c-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T115807Z-8aef676c-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T115807Z-8aef676c-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T115807Z-8aef676c-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T115807Z-8aef676c-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | gemma3-27b-json · ik_llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 17.7 | 0.503 | 8.09 | [Report](../../../summarization/campaign-20261223T115807Z-8aef676c-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T115807Z-8aef676c-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T115807Z-8aef676c-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T115807Z-8aef676c-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T115807Z-8aef676c-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | gemma3-27b · llama.cpp | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261223T115309Z-bf1cde6a-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T115309Z-bf1cde6a-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T115309Z-bf1cde6a-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T115309Z-bf1cde6a-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T115309Z-bf1cde6a-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | gemma3-27b-json · llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 4.19 | 0.205 | 37.1 | [Report](../../../summarization/campaign-20261223T115309Z-bf1cde6a-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T115309Z-bf1cde6a-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T115309Z-bf1cde6a-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T115309Z-bf1cde6a-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T115309Z-bf1cde6a-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | mistral-small3.1-24b · ik_llama.cpp | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261223T111505Z-3a80687c-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T111505Z-3a80687c-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T111505Z-3a80687c-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T111505Z-3a80687c-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T111505Z-3a80687c-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | mistral-small3.1-24b-json · ik_llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 3.94 | 0.109 | 44.2 | [Report](../../../summarization/campaign-20261223T111505Z-3a80687c-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T111505Z-3a80687c-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T111505Z-3a80687c-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T111505Z-3a80687c-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T111505Z-3a80687c-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | mistral-small3.1-24b · llama.cpp | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261223T111048Z-676e4822-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T111048Z-676e4822-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T111048Z-676e4822-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T111048Z-676e4822-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T111048Z-676e4822-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-23 | mistral-small3.1-24b-json · llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 3.85 | 0.106 | 45.1 | [Report](../../../summarization/campaign-20261223T111048Z-676e4822-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261223T111048Z-676e4822-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261223T111048Z-676e4822-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261223T111048Z-676e4822-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261223T111048Z-676e4822-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | laguna-xs-2.1-latest · ik_llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 2/4 proxy passes, 4 awaiting human review | 0.591 | 0.027 | 203 | [Report](../../../summarization/campaign-20261220T200427Z-f9fcf489-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T200427Z-f9fcf489-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T200427Z-f9fcf489-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T200427Z-f9fcf489-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T200427Z-f9fcf489-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | laguna-xs-2.1-latest-json · ik_llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 2/4 proxy passes, 4 awaiting human review | 0.612 | 0.0227 | 194 | [Report](../../../summarization/campaign-20261220T200427Z-f9fcf489-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T200427Z-f9fcf489-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T200427Z-f9fcf489-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T200427Z-f9fcf489-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T200427Z-f9fcf489-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | laguna-xs-2.1-latest · llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 0.89 | 0.326 | 209 | [Report](../../../summarization/campaign-20261220T200244Z-9162bb0e-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T200244Z-9162bb0e-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T200244Z-9162bb0e-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T200244Z-9162bb0e-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T200244Z-9162bb0e-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | laguna-xs-2.1-latest-json · llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 0.88 | 0.315 | 207 | [Report](../../../summarization/campaign-20261220T200244Z-9162bb0e-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T200244Z-9162bb0e-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T200244Z-9162bb0e-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T200244Z-9162bb0e-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T200244Z-9162bb0e-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | phi4-reasoning-plus · ik_llama.cpp | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261220T191252Z-efd64c02-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T191252Z-efd64c02-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T191252Z-efd64c02-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T191252Z-efd64c02-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T191252Z-efd64c02-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | phi4-reasoning-plus-json · ik_llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 1.87 | 0.0495 | 60.4 | [Report](../../../summarization/campaign-20261220T191252Z-efd64c02-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T191252Z-efd64c02-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T191252Z-efd64c02-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T191252Z-efd64c02-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T191252Z-efd64c02-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | phi4-reasoning-plus · llama.cpp | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261220T190615Z-69208b7d-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T190615Z-69208b7d-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T190615Z-69208b7d-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T190615Z-69208b7d-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T190615Z-69208b7d-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | phi4-reasoning-plus-json · llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 1.62 | 0.0442 | 69.6 | [Report](../../../summarization/campaign-20261220T190615Z-69208b7d-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T190615Z-69208b7d-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T190615Z-69208b7d-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T190615Z-69208b7d-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T190615Z-69208b7d-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | medgemma2-e4b · ik_llama.cpp | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261220T184311Z-9c0ef422-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T184311Z-9c0ef422-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T184311Z-9c0ef422-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T184311Z-9c0ef422-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T184311Z-9c0ef422-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | medgemma2-e4b-json · ik_llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 2.27 | 0.0557 | 83 | [Report](../../../summarization/campaign-20261220T184311Z-9c0ef422-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T184311Z-9c0ef422-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T184311Z-9c0ef422-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T184311Z-9c0ef422-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T184311Z-9c0ef422-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | medgemma2-e4b · llama.cpp | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261220T183858Z-1e5ebc0c-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T183858Z-1e5ebc0c-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T183858Z-1e5ebc0c-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T183858Z-1e5ebc0c-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T183858Z-1e5ebc0c-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | medgemma2-e4b-json · llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 1.43 | 0.107 | 145 | [Report](../../../summarization/campaign-20261220T183858Z-1e5ebc0c-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T183858Z-1e5ebc0c-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T183858Z-1e5ebc0c-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T183858Z-1e5ebc0c-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T183858Z-1e5ebc0c-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | kimi-vl-a3b-thinking-2506 · ik_llama.cpp | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261220T181006Z-6c838584-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T181006Z-6c838584-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T181006Z-6c838584-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T181006Z-6c838584-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T181006Z-6c838584-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | kimi-vl-a3b-thinking-2506-json · ik_llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 0.74 | 0.0411 | 200 | [Report](../../../summarization/campaign-20261220T181006Z-6c838584-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T181006Z-6c838584-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T181006Z-6c838584-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T181006Z-6c838584-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T181006Z-6c838584-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | kimi-vl-a3b-thinking-2506 · llama.cpp | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261220T180652Z-8fe654af-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T180652Z-8fe654af-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T180652Z-8fe654af-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T180652Z-8fe654af-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T180652Z-8fe654af-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | kimi-vl-a3b-thinking-2506-json · llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 0.626 | 0.0433 | 240 | [Report](../../../summarization/campaign-20261220T180652Z-8fe654af-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T180652Z-8fe654af-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T180652Z-8fe654af-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T180652Z-8fe654af-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T180652Z-8fe654af-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | summllama3.1-8b · ik_llama.cpp | evaluate · failed (3 failed warmups) | 4 tasks × 3 measured attempts | 3/12 | 0/4 proxy passes, 4 awaiting human review | 1.02 | 0.0199 | 125 | [Report](../../../summarization/campaign-20261220T164333Z-bc654f2d-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T164333Z-bc654f2d-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T164333Z-bc654f2d-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T164333Z-bc654f2d-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T164333Z-bc654f2d-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | summllama3.1-8b-json · ik_llama.cpp | evaluate · failed (1 failed warmup) | 4 tasks × 3 measured attempts | 9/12 | 1/4 proxy passes, 4 awaiting human review | 0.366 | 0.0272 | 120 | [Report](../../../summarization/campaign-20261220T164333Z-bc654f2d-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T164333Z-bc654f2d-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T164333Z-bc654f2d-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T164333Z-bc654f2d-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T164333Z-bc654f2d-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | summllama3.1-8b · llama.cpp | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 3/12 | 0/4 proxy passes, 4 awaiting human review | 1.01 | 0.0211 | 127 | [Report](../../../summarization/campaign-20261220T164206Z-b3a42e30-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T164206Z-b3a42e30-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T164206Z-b3a42e30-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T164206Z-b3a42e30-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T164206Z-b3a42e30-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | summllama3.1-8b-json · llama.cpp | evaluate · failed (1 failed warmup) | 4 tasks × 3 measured attempts | 9/12 | 1/4 proxy passes, 4 awaiting human review | 0.342 | 0.017 | 124 | [Report](../../../summarization/campaign-20261220T164206Z-b3a42e30-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T164206Z-b3a42e30-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T164206Z-b3a42e30-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T164206Z-b3a42e30-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T164206Z-b3a42e30-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | dr-tulu2-4b · llama.cpp | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261220T162705Z-033c9430-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T162705Z-033c9430-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T162705Z-033c9430-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T162705Z-033c9430-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T162705Z-033c9430-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | dr-tulu2-4b-json · llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 0.948 | 0.202 | 176 | [Report](../../../summarization/campaign-20261220T162705Z-033c9430-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T162705Z-033c9430-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T162705Z-033c9430-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T162705Z-033c9430-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T162705Z-033c9430-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | summllama3.2-3b · ik_llama.cpp | evaluate · failed (1 failed warmup) | 4 tasks × 3 measured attempts | 6/12 | 0/4 proxy passes, 4 awaiting human review | 0.553 | 0.017 | 266 | [Report](../../../summarization/campaign-20261220T161655Z-cfe7a19d-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T161655Z-cfe7a19d-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T161655Z-cfe7a19d-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T161655Z-cfe7a19d-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T161655Z-cfe7a19d-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | summllama3.2-3b-json · ik_llama.cpp | evaluate · failed (1 failed warmup) | 4 tasks × 3 measured attempts | 6/12 | 0/4 proxy passes, 4 awaiting human review | 0.578 | 0.0158 | 244 | [Report](../../../summarization/campaign-20261220T161655Z-cfe7a19d-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T161655Z-cfe7a19d-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T161655Z-cfe7a19d-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T161655Z-cfe7a19d-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T161655Z-cfe7a19d-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | summllama3.2-3b · llama.cpp | evaluate · failed (2 failed warmups) | 4 tasks × 3 measured attempts | 6/12 | 0/4 proxy passes, 4 awaiting human review | 0.599 | 0.0187 | 259 | [Report](../../../summarization/campaign-20261220T161542Z-3f8a256b-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T161542Z-3f8a256b-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T161542Z-3f8a256b-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T161542Z-3f8a256b-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T161542Z-3f8a256b-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | summllama3.2-3b-json · llama.cpp | evaluate · failed (2 failed warmups) | 4 tasks × 3 measured attempts | 6/12 | 0/4 proxy passes, 4 awaiting human review | 0.601 | 0.0126 | 259 | [Report](../../../summarization/campaign-20261220T161542Z-3f8a256b-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T161542Z-3f8a256b-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T161542Z-3f8a256b-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T161542Z-3f8a256b-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T161542Z-3f8a256b-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | inkling-2-mini-latest · ik_llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 6.17 | 4.34 | 92.7 | [Report](../../../summarization/campaign-20261220T152633Z-6026e43a-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T152633Z-6026e43a-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T152633Z-6026e43a-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T152633Z-6026e43a-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T152633Z-6026e43a-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | inkling-2-mini-latest-json · ik_llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 6.54 | 4.55 | 87.4 | [Report](../../../summarization/campaign-20261220T152633Z-6026e43a-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T152633Z-6026e43a-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T152633Z-6026e43a-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T152633Z-6026e43a-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T152633Z-6026e43a-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | inkling-2-mini-latest · llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 5.88 | 4.27 | 98.2 | [Report](../../../summarization/campaign-20261220T151805Z-43556910-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T151805Z-43556910-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T151805Z-43556910-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T151805Z-43556910-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T151805Z-43556910-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | inkling-2-mini-latest-json · llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 6 | 4.39 | 98.1 | [Report](../../../summarization/campaign-20261220T151805Z-43556910-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T151805Z-43556910-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T151805Z-43556910-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T151805Z-43556910-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T151805Z-43556910-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | nemotron-3-nano-30b · ik_llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 17 | 0.245 | 8.43 | [Report](../../../summarization/campaign-20261220T140603Z-852cf8a1-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T140603Z-852cf8a1-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T140603Z-852cf8a1-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T140603Z-852cf8a1-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T140603Z-852cf8a1-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | nemotron-3-nano-30b-json · ik_llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 17 | 0.243 | 8.43 | [Report](../../../summarization/campaign-20261220T140603Z-852cf8a1-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T140603Z-852cf8a1-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T140603Z-852cf8a1-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T140603Z-852cf8a1-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T140603Z-852cf8a1-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | nemotron-3-nano-30b · llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 17 | 0.225 | 9.16 | [Report](../../../summarization/campaign-20261220T135017Z-f3d6fcaa-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T135017Z-f3d6fcaa-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T135017Z-f3d6fcaa-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T135017Z-f3d6fcaa-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T135017Z-f3d6fcaa-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | nemotron-3-nano-30b-json · llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 16.9 | 0.219 | 9.14 | [Report](../../../summarization/campaign-20261220T135017Z-f3d6fcaa-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T135017Z-f3d6fcaa-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T135017Z-f3d6fcaa-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T135017Z-f3d6fcaa-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T135017Z-f3d6fcaa-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | gpt-oss-20b · ik_llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 3.14 | 2.63 | 203 | [Report](../../../summarization/campaign-20261220T131128Z-4dd83738-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T131128Z-4dd83738-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T131128Z-4dd83738-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T131128Z-4dd83738-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T131128Z-4dd83738-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | gpt-oss-20b-json · ik_llama.cpp | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 0/4 proxy passes, 4 awaiting human review | 3.36 | 2.83 | 187 | [Report](../../../summarization/campaign-20261220T131128Z-4dd83738-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T131128Z-4dd83738-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T131128Z-4dd83738-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T131128Z-4dd83738-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T131128Z-4dd83738-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | gpt-oss-20b · llama.cpp | evaluate · failed (1 failed warmup) | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 3.06 | 2.52 | 192 | [Report](../../../summarization/campaign-20261220T130800Z-72038bf5-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T130800Z-72038bf5-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T130800Z-72038bf5-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T130800Z-72038bf5-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T130800Z-72038bf5-summarization-summarization-1/raw/measurements.jsonl.gz) |
+| 2026-12-20 | gpt-oss-20b-json · llama.cpp | evaluate · failed | 4 tasks × 3 measured attempts | 11/12 | 0/4 proxy passes, 4 awaiting human review | 3.08 | 2.63 | 192 | [Report](../../../summarization/campaign-20261220T130800Z-72038bf5-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261220T130800Z-72038bf5-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261220T130800Z-72038bf5-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261220T130800Z-72038bf5-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261220T130800Z-72038bf5-summarization-summarization-1/raw/measurements.jsonl.gz) |
 | 2026-12-18 | inkling-2-mini-latest · ollama | evaluate · succeeded | 4 tasks × 3 measured attempts | 12/12 | 1/4 proxy passes, 4 awaiting human review | 5.04 | 3.4 | 98.4 | [Report](../../../summarization/campaign-20261218T174715Z-fbfc42f2-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261218T174715Z-fbfc42f2-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261218T174715Z-fbfc42f2-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261218T174715Z-fbfc42f2-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261218T174715Z-fbfc42f2-summarization-summarization-1/raw/measurements.jsonl.gz) |
 | 2026-12-18 | inkling-2-mini-latest-json · ollama | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261218T174715Z-fbfc42f2-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261218T174715Z-fbfc42f2-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261218T174715Z-fbfc42f2-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261218T174715Z-fbfc42f2-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261218T174715Z-fbfc42f2-summarization-summarization-1/raw/measurements.jsonl.gz) |
 | 2026-12-18 | gemma4-26b · ollama | evaluate · failed (4 failed warmups) | 4 tasks × 3 measured attempts | 0/12 | 0/4 proxy passes, 4 awaiting human review | not recorded | not recorded | not recorded | [Report](../../../summarization/campaign-20261218T174217Z-3a9ff65c-summarization-summarization-1/README.md) · [Config](../../../summarization/campaign-20261218T174217Z-3a9ff65c-summarization-summarization-1/resolved-config.json) · [Manifest](../../../summarization/campaign-20261218T174217Z-3a9ff65c-summarization-summarization-1/manifest.json) · [CSV](../../../summarization/campaign-20261218T174217Z-3a9ff65c-summarization-summarization-1/summary.csv) · [Raw](../../../summarization/campaign-20261218T174217Z-3a9ff65c-summarization-summarization-1/raw/measurements.jsonl.gz) |
