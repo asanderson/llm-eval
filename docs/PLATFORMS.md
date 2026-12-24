@@ -30,7 +30,7 @@ Use native Linux ext4/XFS or native Windows NTFS on the SN7100. For WSL, put mod
 
 ## llama.cpp and ik_llama.cpp
 
-Clone the selected upstream, check out a **full commit**, and build with its documented CUDA option. For a current llama.cpp-style CMake build:
+Clone the selected upstream, check out a **full commit**, and build with its documented CUDA option. The catalog follows llama.cpp's newest release. On 2026-12-24 the owner set the pin ahead of it by hand, to build `b13494` (`22089e2be17c`), 126 commits after release 1.2.0, because that release does not know the architecture of Mistral 5 Nano and this build is the one that Ollama 0.40.25 compiled. `held_pins` in `catalog/installers.json` names such a pin with its date and reason, and the nightly check holds it until a release passes it; the catalog says what is pinned today. For a current llama.cpp-style CMake build:
 
 ```bash
 cmake -S . -B build -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release

@@ -17,7 +17,7 @@
     "llama.cpp": {
       "kind": "cmake",
       "repository": "https://github.com/ggml-org/llama.cpp.git",
-      "revision": "7b923e60af99239b876f33c192b736623ab573cf"
+      "revision": "22089e2be17c78565b3a63f3d3a2285ff008f83e"
     },
     "ik_llama.cpp": {
       "kind": "cmake",
@@ -136,6 +136,12 @@
         "windows": "https://lmstudio.ai/install.ps1",
         "policy": "rolling unpinned vendor scripts; never executed by this harness"
       }
+    }
+  },
+  "held_pins": {
+    "llama.cpp": {
+      "since": "2026-12-24",
+      "reason": "Mistral 5 Nano needs a build after release 1.2.0; b13494 is the build of Ollama 0.40.25"
     }
   },
   "model_download_package": "huggingface-hub==2.8.0"
