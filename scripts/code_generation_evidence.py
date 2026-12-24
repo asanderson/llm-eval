@@ -323,7 +323,7 @@ def rank(directory, only=None, match=None, top=0, since='2025-01-01', max_size=N
         try:
             if LIVEBENCH2_KEY.fullmatch(key):
                 report, rows = livebench2(directory, key)
-                print(f'\n== {key}: release {report["release"]["id"]}, {len(rows)} rows; open-weight rows only')
+                print(f'\n== {key}: release {report["release"]["id"]}, {report["release"].get("scored_rows", len(rows))} rows; open-weight rows only')
                 print('place | model | Coding | overall | decision | catalog id | repository | Q4_K_M GiB by parameter count')
                 listed = [(row['id'], row) for row in sorted(report['rows'], key=lambda row: -row['categories']['Coding'])
                           if row.get('reason') not in ('not_open_weight', 'livebench_closed')]
