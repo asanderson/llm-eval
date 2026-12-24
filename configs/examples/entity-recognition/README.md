@@ -1,6 +1,6 @@
 # Local entity-recognition campaigns
 
-These examples ask six candidate models to extract the entities of the original suite's 24 texts: Gemma 4 31B, Llama 3.1 8B, gpt-oss 20B, Nemotron 3 33B and Muse Glimmer 30B through Ollama, and Gemma 4 31B through LM Studio. Candidate names are editable slots, and all model provenance is deliberately unresolved. The files plan as shipped; real execution refuses unresolved provenance before it sends a request. No model or GPU measurement is included.
+These examples ask five candidate models in six setups to extract the entities of the original suite's 24 texts: Gemma 4 31B, Llama 3.1 8B, gpt-oss 20B, Nemotron 3 33B and Muse Glimmer 30B through Ollama, and Gemma 4 31B through LM Studio. Candidate names are editable slots, and all model provenance is deliberately unresolved. The files plan as shipped; real execution refuses unresolved provenance before it sends a request. No model or GPU measurement is included.
 
 | Environment | Read-only planning command |
 |---|---|

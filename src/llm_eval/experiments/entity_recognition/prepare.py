@@ -66,7 +66,7 @@ def read_bio(lines, tag_first=False):
     """Sentences of a BIO file as (tokens, tags) lists."""
     sentences, tokens, tags = [], [], []
     for number, line in enumerate(lines, 1):
-        parts = line.split()
+        parts = [part for part in re.split('[ \t]+', line.strip(' \t\r\n')) if part]      # a no-break space belongs to its token
         if not parts or '-DOCSTART-' in parts:
             if tokens:
                 sentences.append((tokens, tags))
@@ -104,6 +104,8 @@ def skip_reason(key, text, entities, declared):
         _item_id(key, 'text id')
     except ValueError:
         return 'invalid_text_id'
+    if not text.strip():
+        return 'empty_text'
     if len(text) > MAX_TEXT_CHARS:
         return 'text_too_long'
     try:
@@ -117,7 +119,7 @@ def build(sentences, category, names):
     """Suite rows and entity types. `names` maps a dataset tag to {"id", "description"}; several tags may share a
     type. A tag without an entry becomes a type whose id is the tag and whose description names the tag. An unknown
     tag stops the helper with a ValueError. A sentence that cannot become a valid suite text is skipped and counted by
-    reason: `invalid_text_id`, `text_too_long` or `invalid_mentions`."""
+    reason: `invalid_text_id`, `empty_text`, `text_too_long` or `invalid_mentions`."""
     identifier(category)
     converted, skipped = [(key, *sentence(tokens, tag_list)) for key, tokens, tag_list in sentences], {}
     mapping, types = {}, []
@@ -184,8 +186,9 @@ def main(argv=None):
     rows, types, skipped = build(sentences, args.category or args.id, names)
     path, suite = write_suite(args.output, args.id, args.origin, args.license, rows, types)
     mentions = sum(len(task['gold']) for task in suite['tasks'])
-    print(json.dumps({'suite': str(path), 'texts': len(suite['tasks']), 'mentions': mentions,
-                      'types': suite['types'], 'skipped': dict(sorted(skipped.items()))}))
+    unused = sorted(set(names) - {tag.partition('-')[2] for _, _, tags in sentences for tag in tags})
+    print(json.dumps({'suite': str(path), 'texts': len(suite['tasks']), 'mentions': mentions, 'types': suite['types'],
+                      'skipped': dict(sorted(skipped.items())), 'types_not_in_the_source': unused}))
     return 0
 
 

@@ -1,5 +1,6 @@
 """Strict entity-level scores on distinct texts; timing on every measured repetition."""
 from collections import Counter, defaultdict
+from html import escape
 import math
 
 from llm_eval.report import quantile
@@ -22,12 +23,11 @@ def _counts(row):
     """The counts a row contributes: its own when the reply was accepted, otherwise none predicted."""
     if row.get('status') == 'ok':
         return ({key: row[key] for key in COUNTS},
-                {name: dict(values) for name, values in row['by_type'].items()})
+                {item['type']: {key: item[key] for key in ('tp', 'fp', 'fn')} for item in row['by_type']})
     gold = row['gold_mentions']
     counts = {key: 0 for key in COUNTS}
     counts.update(false_negatives=gold, text_false_negatives=gold)
-    return counts, {name: {'tp': 0, 'fp': 0, 'fn': values['tp'] + values['fn']}
-                    for name, values in row['by_type'].items()}
+    return counts, {item['type']: {'tp': 0, 'fp': 0, 'fn': item['tp'] + item['fn']} for item in row['by_type']}
 
 
 def ner_metrics(rows, planned_tasks=()):
@@ -92,7 +92,7 @@ def ner_metrics(rows, planned_tasks=()):
 
 def ner_report(records):
     """One entry per job and fixture flag, from the latest attempt of each job."""
-    groups, planned, benchmarks = defaultdict(list), defaultdict(list), {}
+    groups, planned, benchmarks, suites = defaultdict(list), defaultdict(list), {}, {}
     for record in records:
         if not record['latest_attempt']:
             continue
@@ -102,6 +102,7 @@ def ner_report(records):
             groups[key].append(row)
             benchmarks[key] = row.get('benchmark')
         elif record['record_type'] == 'metadata' and record.get('source_file') == 'metadata.json':
+            suites[job, bool(row.get('synthetic', False))] = row.get('suite')
             for task in row.get('planned_tasks', []):
                 if 'gold_mentions' in task:
                     key = (job, bool(row.get('synthetic', False)))
@@ -111,7 +112,7 @@ def ner_report(records):
     for key in sorted(set(groups) | set(planned)):
         metrics = ner_metrics(groups[key], planned[key])
         if metrics:
-            result.append({'job_id': key[0], 'benchmark': benchmarks[key], **metrics})
+            result.append({'job_id': key[0], 'benchmark': benchmarks[key], 'suite': suites.get(key), **metrics})
     return result
 
 
@@ -139,4 +140,7 @@ def report_supplement(records):
                      f"{row['exact_texts']}/{row['texts']} | "
                      f"{row['unsupported_mentions']} / {row['unknown_type_mentions']} | "
                      f"{row['invalid_replies']} / {row['errors']} / {row['missing_texts']} |")
+    for name, suite in sorted({row['suite']['id']: row['suite'] for row in report if row['suite']}.items()):
+        origin = escape(' '.join(suite['origin'].split()), quote=False)
+        lines += ['', f"Test set `{name}`, license {escape(suite['license'], quote=False)}: {origin}"]
     return report, '\n'.join(lines) + '\n'
