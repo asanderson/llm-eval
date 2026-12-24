@@ -49,12 +49,12 @@ def match(predicted, gold, types, source):
     expected, found = Counter(gold), Counter(predicted)
     hits = expected & found
     text_hits = Counter(text for text, _ in gold) & Counter(text for text, _ in predicted)
-    by_type = {}
+    by_type = []      # a list, not a dictionary by type: the report removes every key named like a private field, such as `host`
     for name in types:
         true_positive = sum(count for (_, kind), count in hits.items() if kind == name)
-        by_type[name] = {'tp': true_positive,
-                         'fp': sum(1 for _, kind in known if kind == name) - true_positive,
-                         'fn': sum(1 for _, kind in gold if kind == name) - true_positive}
+        by_type.append({'type': name, 'tp': true_positive,
+                        'fp': sum(1 for _, kind in known if kind == name) - true_positive,
+                        'fn': sum(1 for _, kind in gold if kind == name) - true_positive})
     true_positive = sum(hits.values())
     return {'gold_mentions': len(gold), 'predicted_mentions': len(predicted), 'true_positives': true_positive,
             'false_positives': len(predicted) - true_positive, 'false_negatives': len(gold) - true_positive,

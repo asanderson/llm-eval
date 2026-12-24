@@ -42,8 +42,8 @@ class EntityTests(unittest.TestCase):
         self.assertEqual((counts['unknown_type_mentions'], counts['unsupported_mentions']), (1, 2))
         self.assertEqual((counts['text_true_positives'], counts['text_false_positives'],
                           counts['text_false_negatives']), (3, 3, 1))
-        self.assertEqual(counts['by_type'], {'person': {'tp': 2, 'fp': 1, 'fn': 1},
-                                             'location': {'tp': 0, 'fp': 2, 'fn': 1}})
+        self.assertEqual(counts['by_type'], [{'type': 'person', 'tp': 2, 'fp': 1, 'fn': 1},
+                                             {'type': 'location', 'tp': 0, 'fp': 2, 'fn': 1}])
         self.assertFalse(counts['exact_match'])
 
 
@@ -185,6 +185,18 @@ class MetricTests(unittest.TestCase):
         self.assertEqual(result['by_category']['no-entity'], {'texts': 1, 'exact': 1})
         self.assertEqual(result['timing_all_measured_repetitions']['elapsed_s']['requests'], 4)
 
+    def test_types_named_like_private_fields_survive_the_report_filter(self):
+        from llm_eval.experiments.entity_recognition.metrics import ner_metrics
+        from llm_eval.experiments.entity_recognition.workload import score
+        from llm_eval.reporting.experiment import sanitize
+        names = ['person', 'host', 'username']
+        sample = dict(task('Ana logs in on db1 as ana77', [('Ana', 'person'), ('db1', 'host'), ('ana77', 'username')]), types=names,
+                      entity_types=[{'id': name, 'description': name} for name in names])
+        row = {'task_id': 'a', 'category': 'basic', 'status': 'ok', 'repetition': 0, **score(reply(('Ana', 'person')), sample)}
+        result = ner_metrics([sanitize(row, set())])
+        self.assertEqual({name: values['support'] for name, values in result['by_type'].items()}, dict.fromkeys(names, 1))
+        self.assertAlmostEqual(result['macro_f1'], 1 / 3)
+
     def test_missing_planned_texts_and_the_report_table(self):
         from llm_eval.experiments.entity_recognition.metrics import ner_report, report_supplement
         from llm_eval.experiments.entity_recognition.workload import score
@@ -269,6 +281,8 @@ class CampaignTests(unittest.TestCase):
                 self.assertEqual((summary['exact_texts'], summary['unsupported_mentions'],
                                   summary['unknown_type_mentions']), (19, 1, 1))
                 self.assertEqual(summary['by_type']['location']['support'], 21)
+                for key in ('benchmark', 'texts', 'micro_f1', 'exact_text_share'):      # what the top five reads (rankings.measure)
+                    self.assertIn(key, summary)
                 self.assertEqual(summary['timing_all_measured_repetitions']['elapsed_s']['requests'], 0)
                 self.assertTrue(manifest['synthetic'])
                 raw = gzip.decompress((destination / 'raw/measurements.jsonl.gz').read_bytes()).decode()
@@ -323,6 +337,7 @@ class PrepareTests(unittest.TestCase):
         self.assertEqual(sentence(*sentences[1]), ('Lee and Ana met', [('Lee', 'PER'), ('Ana', 'PER')]))
         flipped = [' '.join(reversed(line.split())) for line in BIO.splitlines()]
         self.assertEqual(read_bio(flipped, tag_first=True), sentences)
+        self.assertEqual(read_bio(['Ana\u00a0Lee\tB-PER\n']), [(['Ana\u00a0Lee'], ['B-PER'])])      # one token, not a token and a lost word
 
     def test_finer_ord_rows_are_grouped_by_document_and_sentence(self):
         from llm_eval.experiments.entity_recognition.prepare import build, read_finer_ord
@@ -348,7 +363,7 @@ class PrepareTests(unittest.TestCase):
             (base / 'source').mkdir()
             (base / 'source/test.txt').write_text(BIO, encoding='utf-8')
             names = {'PER': {'id': 'person', 'description': 'A person'},
-                     'LOC': {'id': 'location', 'description': 'A place'}}
+                     'LOC': {'id': 'location', 'description': 'A place'}, 'Loc': {'id': 'place', 'description': 'A place'}}
             (base / 'types.json').write_text(json.dumps(names), encoding='utf-8')
             printed = io.StringIO()
             with redirect_stdout(printed):
@@ -357,6 +372,7 @@ class PrepareTests(unittest.TestCase):
                                        '--license', 'MIT']), 0)
             summary = json.loads(printed.getvalue())
             self.assertEqual((summary['texts'], summary['mentions'], summary['types']), (2, 4, ['location', 'person']))
+            self.assertEqual(summary['types_not_in_the_source'], ['Loc'])
             self.assertNotIn('Ana', printed.getvalue())
             suite = load_suite(base / 'suite/tiny-test.json')
             self.assertEqual([task['id'] for task in suite['tasks']], ['tiny-test-1', 'tiny-test-2'])
@@ -368,20 +384,22 @@ class PrepareTests(unittest.TestCase):
             build([('t-1', ['Ana', 'spoke'], ['S-PER', 'O'])], 'tiny', {})
         sentences = [('t-1', ['Ana', 'spoke'], ['B-PER', 'O']), ('-t-2', ['Lee'], ['B-PER']),
                      ('t-3', ['x' * MAX_TEXT_CHARS, 'y'], ['O', 'O']),
-                     ('t-4', ['A'] * (MAX_MENTIONS + 1), ['B-PER'] * (MAX_MENTIONS + 1))]
+                     ('t-4', ['A'] * (MAX_MENTIONS + 1), ['B-PER'] * (MAX_MENTIONS + 1)), ('t-5', [''], ['O'])]
         rows, _, skipped = build(sentences, 'tiny', {})
         self.assertEqual([row['id'] for row in rows], ['t-1'])
-        self.assertEqual(skipped, {'invalid_text_id': 1, 'text_too_long': 1, 'invalid_mentions': 1})
+        self.assertEqual(skipped, {'invalid_text_id': 1, 'text_too_long': 1, 'invalid_mentions': 1, 'empty_text': 1})
 
 
 class ExampleTests(unittest.TestCase):
     def test_bundled_cases_pin_inputs_and_all_os_examples_plan(self):
         from llm_eval.orchestration.planner import compile_campaign
+        from llm_eval.reporting.index import origins
         plan = compile_campaign(ROOT / 'campaigns/entity-recognition-smoke.json', ROOT)
         self.assertEqual(len(plan['jobs']), 1)
         pinned = [p for p in plan['jobs'][0]['input_files'] if p['path'].endswith('.jsonl')]
         self.assertEqual(len(pinned), 1)
         self.assertEqual(pinned[0]['sha256'], sha256_file(pinned[0]['path']))
+        known = origins(ROOT)
         for platform in ('raider-windows', 'raider-wsl', 'raider-ubuntu'):
             with self.subTest(platform=platform):
                 compiled = compile_campaign(ROOT / f'configs/examples/entity-recognition/{platform}/campaign.json',
@@ -389,8 +407,10 @@ class ExampleTests(unittest.TestCase):
                 self.assertEqual(len(compiled['jobs']), 6)
                 self.assertEqual({j['hardware_config_id'] for j in compiled['jobs']}, {platform})
                 self.assertTrue(all(j['status'] == 'planned' for j in compiled['jobs']))
-                for case in (j['parameters'] for j in compiled['jobs']):      # neutral penalties, and no draft model
+                for case in (j['parameters'] for j in compiled['jobs']):      # neutral penalties, no draft model, one cap for all
                     self.assertEqual((case['sampling'], case['config']['speculative_decoding']), ('greedy', 'disabled'))
+                    self.assertEqual(case['max_output_tokens'], 2048)
+                    self.assertIn(case['identity']['model'], known)      # a model without an origin shows as "not recorded"
 
 
 if __name__ == '__main__':

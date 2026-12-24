@@ -22,12 +22,11 @@ def _counts(row):
     """The counts a row contributes: its own when the reply was accepted, otherwise none predicted."""
     if row.get('status') == 'ok':
         return ({key: row[key] for key in COUNTS},
-                {name: dict(values) for name, values in row['by_type'].items()})
+                {item['type']: {key: item[key] for key in ('tp', 'fp', 'fn')} for item in row['by_type']})
     gold = row['gold_mentions']
     counts = {key: 0 for key in COUNTS}
     counts.update(false_negatives=gold, text_false_negatives=gold)
-    return counts, {name: {'tp': 0, 'fp': 0, 'fn': values['tp'] + values['fn']}
-                    for name, values in row['by_type'].items()}
+    return counts, {item['type']: {'tp': 0, 'fp': 0, 'fn': item['tp'] + item['fn']} for item in row['by_type']}
 
 
 def ner_metrics(rows, planned_tasks=()):

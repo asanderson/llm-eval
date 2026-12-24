@@ -123,6 +123,7 @@
   "aliases": {
     "qwen38-27b-ud-q4_k_xl": "qwen38-27b",
     "inkling2-mini-26b-iq4_nl": "inkling2-mini-26b",
+    "muse-glimmer-30b-json": "muse-glimmer-30b",
     "muse-glimmer-30b-kquant-17gb-q4_k_m": "muse-glimmer-30b",
     "llm-eval-kimi-linear-48b:locked": "kimi-linear-48b",
     "llm-eval-gpt-oss-20b:locked": "gpt-oss-20b",

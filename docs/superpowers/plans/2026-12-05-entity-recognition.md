@@ -12,7 +12,7 @@
 
 **Status:** Part A was built and tested as a prototype, and then this document was executed step by step from a clean checkout of `main` at `4ee364d`: see [Validation evidence](#validation-evidence). Part B has not been run. Nothing here is a published measurement.
 
-**Carried out:** Part A on 2026-12-24, starting from `main` at `5aed835b`. The file instructions were applied as written, except the entry in `recommend.py`, whose form had changed. Added for what `main` had gained since the plan: the entry in the top five with one table for each suite (`rankings.py`, `docs/RANKINGS.md`, `docs/RESULTS.md`, the generated blocks of `README.md`), and `sampling: greedy` and `speculative_decoding: disabled` in the example cases. Part B has not been run.
+**Carried out:** Part A on 2026-12-24, starting from `main` at `5aed835b`. The file instructions were applied as written, except the entry in `recommend.py`, whose form had changed. Added for what `main` had gained since the plan: the entry in the top five with one table for each suite (`rankings.py`, `docs/RANKINGS.md`, `docs/RESULTS.md`, the generated blocks of `README.md`), and `sampling: greedy` and `speculative_decoding: disabled` in the example cases. Changed after an independent review: five names that belong to real people, firms or products, the counts by type as a list (the report filter drops keys such as `host`), one output cap for all example cases, blank sentences skipped by the helper, and the opening of the guide. The file blocks below show the state before the review. Part B has not been run.
 
 ## Global Constraints
 

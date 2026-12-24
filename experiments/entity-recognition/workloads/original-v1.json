@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "original-v1",
-  "origin": "Original fictional sentences authored for the llm-eval entity-recognition contract. People, companies and products are invented and places are real; some invented people and companies in the ambiguous texts carry real place names. Fixture responses are canned software fixtures, five of them deliberately wrong, not model output.",
+  "origin": "Original texts authored for the llm-eval entity-recognition contract. People, companies and products are made up and places are real; a match with a real name is a coincidence. Some of the made-up people and companies in the ambiguous texts carry real place names. Fixture responses are canned software fixtures, five of them deliberately wrong, not model output.",
   "license": "CC0-1.0",
   "entity_types": [
     {
@@ -10,7 +10,7 @@
     },
     {
       "id": "organization",
-      "description": "The name of a company, bank, school, agency, club or other organization."
+      "description": "The name of a company, bank, school, hospital, agency, club or other organization."
     },
     {
       "id": "location",
@@ -23,6 +23,6 @@
   ],
   "texts": {
     "file": "original-v1/texts.jsonl",
-    "sha256": "82681f5b4097223032b12f22408b82a35c05ff0fd14b58a4da6c366990164e1a"
+    "sha256": "f7fb5c92d9efa0401f09a12a370c15ed65e3cef5f872fda30e93da065d5add20"
   }
 }
