@@ -17,7 +17,7 @@
     "llama.cpp": {
       "kind": "cmake",
       "repository": "https://github.com/ggml-org/llama.cpp.git",
-      "revision": "7b923e60af99239b876f33c192b736623ab573cf"
+      "revision": "22089e2be17c78565b3a63f3d3a2285ff008f83e"
     },
     "ik_llama.cpp": {
       "kind": "cmake",
