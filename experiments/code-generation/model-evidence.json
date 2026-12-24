@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "checked_on": "2026-12-23",
-  "rule": "The models of matrix.json were chosen on 2026-12-09, and the choice was repeated on 2026-12-23 with access to every source, by published scores of coding ability, independent ones first. A score read at its source decides the primary model of a tier: the Coding score of LiveBench where a release has a model that fits the tier, then BigCodeBench and the Aider leaderboards. A claim seen only in web search results is recorded under `unverified` and decides no primary model. Vendor figures are not used. Every score is that of the published model at the precision its evaluator ran, never of the quantized file a case names, and scores of different sources or releases cannot be ranked together. scripts/code_generation_evidence.py fetches the sources and recomputes every score below; a figure that a person read on a page without a data file is recorded under `pages` of its model.",
+  "rule": "The models of matrix.json were chosen on 2026-12-09, and the choice was repeated on 2026-12-23 with access to the sites that the first session could not reach, by published scores of coding ability, independent ones first. A score read at its source decides the primary model of a tier: the Coding score of LiveBench where a release has a model that fits the tier, then BigCodeBench and the Aider leaderboards. A claim seen only in web search results is recorded under `unverified` and decides no primary model. Vendor figures are not used. Every score is that of the published model at the precision its evaluator ran, never of the quantized file a case names, and scores of different sources or releases cannot be ranked together. scripts/code_generation_evidence.py fetches the sources and recomputes every score below; a figure that a person read on a page without a data file is recorded under `pages` of its model.",
   "sources": {
     "livebench-2.0": {
       "name": "LiveBench 2.0, release 2026-12-16",
       "release": "20261216",
       "measure": "Coding suite score, 0 to 100; coding_rank is the place by that score",
-      "rows": 36,
+      "rows": 37,
       "url": "https://livebench.ai/data/20261216/table.csv",
       "sha256": "6fc9c1694b125e226d86ff091e5566a98d5db1a27958ab77c852741da5c25952",
-      "read": "From the report of the nightly model discovery run 48247943397 of this repository on 2026-12-09, which fetched the table and records its SHA-256. livebench.ai could not be reached from the review session."
+      "read": "Read from livebench.ai on 2026-12-23 with scripts/model_discovery.py, which fetched the table and records its SHA-256."
     },
     "livebench-2026-01-08": {
       "name": "LiveBench, release table 2026-01-08",
@@ -99,12 +99,12 @@
     },
     "livebench-2.0-20261106": {
       "measure": "coding: the score of the Coding suite, 0 to 100; coding_rank: the place by that score among all rows of the release; overall: the weighted mean of the suites as the site shows it",
-      "read": "File fetched on 2026-12-23.",
+      "read": "Read from livebench.ai on 2026-12-23 with scripts/model_discovery.py and --release 20261106, for Qwen3.8-27B, which the newer release dropped. The table changed after 2026-12-09, when its SHA-256 was 647fc33296d7b48f7cb69b077f81a14e0f8c61e81c0a3e639bba4c0bbdc2c12d: the scores used here are the same, the place of Qwen3.8-27B is 34 instead of 32.",
       "name": "LiveBench 2.0, release 2026-11-06",
       "release": "20261106",
       "url": "https://livebench.ai/data/20261106/table.csv",
       "sha256": "fac59a6e40afb43e0b3d42ece648547bdb7ff4e64b415399dba159a7415f4434",
-      "rows": 46
+      "rows": 48
     }
   },
   "models": {
