@@ -22,12 +22,13 @@ PINNED = read_json(ROOT / 'catalog/installers.json')['platforms']['lmstudio']['v
 class FakeLms:
     """Scripted lms CLI: records argument arrays and answers status/version queries."""
 
-    def __init__(self, version=PINNED, daemon_running=False, server_running=False, import_exit=0, load_exit=0, listed_after=0):
+    def __init__(self, version=PINNED, daemon_running=False, server_running=False, import_exit=0, load_exit=0, listed_after=0, vision=False):
         self.calls = []
         self.version, self.daemon_running, self.server_running = version, daemon_running, server_running
         self.import_exit, self.load_exit = import_exit, load_exit
         # `lms ls` answers this many times without the new import before it lists it; None: it never lists it.
         self.listed_after, self.imported, self.listings = listed_after, False, 0
+        self.vision = vision      # LM Studio 0.4.32 answers true when a projector lies beside the model file
 
     def __call__(self, argv, **kwargs):
         self.calls.append(argv[1:])
@@ -49,10 +50,11 @@ class FakeLms:
         elif argv[1] == 'ls':      # the shape LM Studio 0.4.28 answers: one entry per indexed model
             self.listings += 1
             models = [{'type': 'embedding', 'modelKey': 'text-embedding-nomic-embed-text-v1.5',
-                       'path': 'nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q4_K_M.gguf'}]
+                       'path': 'nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q4_K_M.gguf'},
+                      {'type': 'llm', 'modelKey': 'other', 'path': 'llm-eval/def456/model.gguf', 'vision': True}]      # another model's projector
             if self.imported and self.listed_after is not None and self.listings > self.listed_after:
                 models.append({'type': 'llm', 'modelKey': 'abc123', 'path': 'llm-eval/abc123/model.gguf',
-                               'indexedModelIdentifier': 'llm-eval/abc123/model.gguf'})
+                               'indexedModelIdentifier': 'llm-eval/abc123/model.gguf', 'vision': self.vision})
             out = json.dumps(models)
         elif argv[1] == 'load':
             code = self.load_exit
@@ -169,6 +171,29 @@ class SupervisorTests(unittest.TestCase):
                 self.assertEqual(fake.calls[-1], ['daemon', 'down'])
                 self.assertFalse((Path(tmp) / 'state.json').exists())
 
+    def test_a_projector_beside_the_model_stops_the_launch_before_the_load(self):
+        # LM Studio loads every projector (mmproj) in the model's folder with it, for example one of an earlier import by hand.
+        for name, import_exit in (('new import', 0), ('existing import', 1)):
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                fake, err = FakeLms(import_exit=import_exit, vision=True), io.StringIO()
+                self.assertEqual(self.run_serve(tmp, fake, stderr=err), 1)
+                self.assertFalse(any(c[0] == 'load' for c in fake.calls))
+                self.assertIn('llm-eval/abc123/model.gguf', err.getvalue())
+                self.assertIn('projector', err.getvalue())
+                self.assertEqual(fake.calls[-1], ['daemon', 'down'])
+                self.assertFalse((Path(tmp) / 'state.json').exists())
+
+    def test_a_server_for_image_tasks_loads_the_projector_when_it_is_asked_to(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = FakeLms(vision=True)
+            self.assertEqual(self.run_serve(tmp, fake, self.args(tmp) + ['--with-projector']), 'held')
+            self.assertNotIn('--with-projector', next(c for c in fake.calls if c[0] == 'load'))      # not an option of `lms load`
+
+    def test_a_listing_without_the_image_flag_still_loads(self):
+        for vision in (False, None):
+            with self.subTest(vision=vision), tempfile.TemporaryDirectory() as tmp:
+                self.assertEqual(self.run_serve(tmp, FakeLms(vision=vision)), 'held')
+
     def test_a_failed_or_slow_listing_counts_as_not_listed(self):
         key = 'llm-eval/abc123/model.gguf'
         answers = [subprocess.TimeoutExpired(['lms', 'ls'], 120), (1, 'error'), (0, 'not json'), (0, json.dumps([{'path': key}]))]
@@ -183,20 +208,20 @@ class SupervisorTests(unittest.TestCase):
             self.assertTrue(lmstudio.wait_until_listed('lms', key, 60))
         self.assertEqual((sleep.call_count, answers), (3, []))
 
-    def test_listed_paths_reads_the_json_array_of_lms_ls(self):
+    def test_listed_models_reads_the_json_array_of_lms_ls(self):
         sample = [{'type': 'llm', 'modelKey': 'd44b7f92fe57', 'format': 'gguf', 'path': 'llm-eval/d44b7f92fe57/model-Q6_K.gguf',
                    'indexedModelIdentifier': 'llm-eval/d44b7f92fe57/model-Q6_K.gguf'},
                   {'type': 'embedding', 'modelKey': 'text-embedding-nomic-embed-text-v1.5',
                    'path': 'nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q4_K_M.gguf'}]
         paths = {'llm-eval/d44b7f92fe57/model-Q6_K.gguf', 'nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q4_K_M.gguf'}
-        self.assertEqual(lmstudio.listed_paths(json.dumps(sample)), paths)
-        self.assertEqual(lmstudio.listed_paths('[info] a notice before the answer\n' + json.dumps(sample)), paths)
-        self.assertEqual(lmstudio.listed_paths(json.dumps([{'indexedModelIdentifier': 'llm-eval\\abc123\\model.gguf'}])),
+        self.assertEqual(set(lmstudio.listed_models(json.dumps(sample))), paths)
+        self.assertEqual(set(lmstudio.listed_models('[info] a notice before the answer\n' + json.dumps(sample))), paths)
+        self.assertEqual(set(lmstudio.listed_models(json.dumps([{'indexedModelIdentifier': 'llm-eval\\abc123\\model.gguf'}]))),
                          {'llm-eval/abc123/model.gguf'})      # a Windows separator compares as the path `lms load` takes
         for text in ('', 'No models found', '[not json', json.dumps({'path': 'x'}), json.dumps(['x', 1, None]),
                      json.dumps([{'modelKey': 'abc123'}]), json.dumps([{'path': 7}])):
             with self.subTest(text=text):
-                self.assertEqual(lmstudio.listed_paths(text), set())
+                self.assertEqual(lmstudio.listed_models(text), {})
 
     def test_gpu_offload_values(self):
         for value in ('off', 'max', '0', '1', '0.5'):
@@ -272,8 +297,9 @@ class LaunchAndSetupTests(unittest.TestCase):
             for extra in (tuned, ['--speculative-draft-simple'], ['--speculative-draft-model=llm-eval/x/y.gguf']):
                 with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, 'speculative_decoding'):
                     argv('disabled', extra)
-            with self.assertRaisesRegex(ValueError, 'controlled'):      # the supervisor's own option, not one of `lms load`
-                argv('disabled', [keep])
+            for option in (keep, '--with-projector'):      # the supervisor's own options, not ones of `lms load`
+                with self.subTest(option=option), self.assertRaisesRegex(ValueError, 'controlled'):
+                    argv('disabled', [option])
         # and the supervisor reads no shortened form of its options: `--keep` goes to `lms load`, which refuses it
         args, rest = lmstudio.parser().parse_known_args(self.serve_args() + ['--keep'])
         self.assertEqual((args.keep_drafts, rest), (False, ['--keep']))

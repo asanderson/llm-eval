@@ -65,9 +65,9 @@ def model_key(artifact_id, model_file):
     return f'llm-eval/{artifact_id}/{Path(model_file).name}'
 
 
-def listed_paths(text):
-    """Model paths in the answer of ``lms ls --json``: a JSON array whose entries carry the path that ``lms load
-    --exact`` takes in ``path`` and in ``indexedModelIdentifier``. Anything else gives an empty set."""
+def listed_models(text):
+    """The models in the answer of ``lms ls --json`` by path: a JSON array whose entries carry the path that ``lms load
+    --exact`` takes in ``path`` and in ``indexedModelIdentifier``. Anything else gives an empty dictionary."""
     decoder = json.JSONDecoder()
     for index, char in enumerate(text):      # the first JSON array; a notice printed before it is skipped
         if char != '[':
@@ -76,13 +76,13 @@ def listed_paths(text):
             models, _ = decoder.raw_decode(text, index)
         except ValueError:
             continue
-        return {m[field].replace('\\', '/') for m in models if isinstance(m, dict)
+        return {m[field].replace('\\', '/'): m for m in models if isinstance(m, dict)
                 for field in ('path', 'indexedModelIdentifier') if isinstance(m.get(field), str)}
-    return set()
+    return {}
 
 
 def wait_until_listed(lms, key, timeout):
-    """True once ``lms ls`` lists ``key``, False when ``timeout`` seconds pass first. LM Studio indexes a new import
+    """The entry of ``key`` once ``lms ls`` lists it, None when ``timeout`` seconds pass first. LM Studio indexes a new import
     asynchronously, so ``lms load --exact`` run as soon as ``lms import`` returns can answer that no model has that path
     (seen on Windows on 2026-11-09 and in WSL2 on 2026-11-23)."""
     deadline = time.monotonic() + timeout
@@ -91,10 +91,11 @@ def wait_until_listed(lms, key, timeout):
             code, out = run([lms, 'ls', '--json'], timeout=120)
         except subprocess.TimeoutExpired:
             code, out = 1, ''
-        if code == 0 and key in listed_paths(out):
-            return True
+        entry = listed_models(out).get(key) if code == 0 else None
+        if entry is not None:
+            return entry
         if time.monotonic() >= deadline:
-            return False
+            return None
         time.sleep(LIST_POLL_S)
 
 
@@ -130,8 +131,13 @@ def serve(args, load_args):
     if code and 'already exists' not in out:
         return fail('lms import failed\n' + out[-2000:])
     wait = min(LIST_TIMEOUT_S, args.load_timeout)
-    if not wait_until_listed(args.lms, key, wait):
+    listed = wait_until_listed(args.lms, key, wait)
+    if listed is None:
         return fail(f'LM Studio did not list the imported model {key} within {wait} s; `lms ls --json` shows the models it has indexed')
+    if listed.get('vision') is True and not args.with_projector:
+        return fail(f'LM Studio lists {key} with image input: a vision projector (mmproj) lies beside the model file in its models folder. '
+                    'LM Studio would load it too, and the artifact lock does not cover it. Move the projector out of that folder, '
+                    'or pass --with-projector to serve image tasks with it')
     argv = [args.lms, 'load', key, '--identifier', args.identifier, '--context-length', str(args.context_length),
             '--gpu', args.gpu, '--parallel', '1', '--exact', '--yes', *([] if args.keep_drafts else [NO_DRAFTS]), *load_args]
     code, out = run(argv, timeout=args.load_timeout)
@@ -189,6 +195,8 @@ def parser():
     s.add_argument('--load-timeout', type=int, default=900)
     s.add_argument('--expected-version')
     s.add_argument('--keep-drafts', action='store_true', help='leave the speculative decoding that LM Studio starts by itself as it is')
+    s.add_argument('--with-projector', action='store_true',
+                   help='serve image tasks: accept a vision projector (mmproj) that lies beside the model file; without this option it stops the launch')
     c = sub.add_parser('cleanup')
     c.add_argument('--lms', required=True)
     c.add_argument('--state', required=True)
