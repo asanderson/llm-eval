@@ -30,7 +30,7 @@ Engine support was read from the release notes and sources of the pinned version
 
 ## Measured
 
-Five models ran the nine clips on the Raider under native Windows before this review. All five are US models. The results of [2026-12-02](../results/README.md#transcription-on-windows-of-2026-12-02) and [2026-12-03](../results/README.md#transcription-of-three-more-models-on-windows-2026-12-03) give the run conditions. They also explain why the close error rates do not rank the models.
+Five models ran the nine clips on the Raider under native Windows before this review, and again [in WSL2 on 2026-12-24](../results/README.md#transcription-of-five-models-in-wsl2-and-gemma-4-e4b-again-on-windows-without-drafts-2026-12-24). All five are US models. The results of [2026-12-02](../results/README.md#transcription-on-windows-of-2026-12-02) and [2026-12-03](../results/README.md#transcription-of-three-more-models-on-windows-2026-12-03) give the run conditions. They also explain why the close error rates do not rank the models.
 
 | Model | Developer | Run as | Date | WER (word errors of 227) | Real-time factor | Report |
 |---|---|---|---|---:|---:|---|
@@ -42,8 +42,18 @@ Five models ran the nine clips on the Raider under native Windows before this re
 
 - The three Ollama jobs ran on a separately started Ollama 0.40.19 server, not on the pinned 0.40.21. The wrapper used for the last two models is a local file and is not in the repository.
 - 69 of LFM3-Audio's 76 word errors are on the 29.4 s clip, where it restated the instruction. Its card prescribes ASR through the system prompt "Perform ASR in English.", which the run did not send. A rerun with that prompt would be a separate cohort.
-- Gemma 4 E4B ran with speculative decoding from the MTP draft in its package.
-- These were not run: Whisper on CPU, Granite's BF16 tag, Gemma 4 E4B's Q8_0 (9.0 GB) and BF16 (16 GB) tags, WSL2 and native Ubuntu. They are cohorts of the measured models, not new candidates.
+- Gemma 4 E4B ran with speculative decoding from the MTP draft in its package. On 2026-12-24 it ran again on Windows without it, on Ollama 0.40.21: WER 7.05% (16), real-time factor 0.054 ([report](../results/transcription/campaign-20261224T030137Z-70b9c1d7-transcription-transcription-1/README.md)).
+
+The same five models in WSL2 on 2026-12-24, with the same model files and adapters, Ollama 0.40.21 and no drafts ([notes](../results/README.md#transcription-of-five-models-in-wsl2-and-gemma-4-e4b-again-on-windows-without-drafts-2026-12-24)):
+
+| Model | WER (word errors of 227) | Real-time factor | Report |
+|---|---:|---:|---|
+| Whisper large-v3, float16 | 4.41% (10) | 0.981 | [report](../results/transcription/campaign-20261224T020825Z-ed91db93-transcription-transcription-1/README.md) |
+| Whisper large-v3-turbo, float16 | 5.29% (12) | 0.566 | [report](../results/transcription/campaign-20261224T021600Z-f01afd1e-transcription-transcription-1/README.md) |
+| Granite Speech 5.0 2B, Q8_0 | 5.73% (13) | 0.031 | [report](../results/transcription/campaign-20261224T022112Z-cc522e10-transcription-transcription-1/README.md) |
+| Gemma 4 E4B, Q4_K_M | 6.61% (15) | 0.034 | [report](../results/transcription/campaign-20261224T022347Z-966ab781-transcription-transcription-1/README.md) |
+| LFM3 Audio 2B, Q4_K_M | 33.48% (76) | 0.020 | [report](../results/transcription/campaign-20261224T022523Z-1a754d40-transcription-transcription-1/README.md) |
+- These were not run: Whisper on CPU, Granite's BF16 tag, Gemma 4 E4B's Q8_0 (9.0 GB) and BF16 (16 GB) tags, and native Ubuntu. They are cohorts of the measured models, not new candidates.
 
 ## To measure
 
@@ -154,7 +164,7 @@ The independent check of this review found five models that the review missed or
    - KoboldCpp is pinned at 1.126.2 since 2026-12-07. Over 1.126.1 it adds an Inkling streaming fix and a fix for a Gemma CUDA speed regression, which matters for Gemma timings.
    - transformers is pinned at 5.27.0 since 2026-12-08. That version was not checked against the tier B routes or against the rejections in item 6.
 
-   The three Ollama jobs measured so far ran on a separately started Ollama 0.40.19 server, not on the pinned 0.40.21.
+   The three Ollama jobs of 2026-12-02 and 2026-12-03 ran on a separately started Ollama 0.40.19 server, not on the 0.40.21 pinned for this review. The four of 2026-12-24 ran on 0.40.21.
 2. **Wrappers.** Tier A needs the Ollama chat wrapper for Gemma 4, MedGemma 2, Nemotron 3 Nano Omni and LFM3-Omni. That wrapper is a local file, not in the repository: should it become a maintained adapter? The maintained `ollama` adapter writes a thinking model's reasoning into the transcript and sets no sampling options. Tier B needs new KoboldCpp, llama-server and transformers wrappers. The [platform page](../PLATFORMS.md#os-matrix) rates the transformers stack (Accelerate) as conditional on Windows. Tier C needs NeMo-Speech.cpp, which is not pinned.
 3. **Prompt policy.** The experiment sends one fixed English instruction. The LFM3-Audio and LFM3-Omni cards prescribe the system prompt "Perform ASR in English.", and Gemma 4's card gives its own ASR prompt, which asks for numbers as digits. LFM3-Audio's 33.48% WER comes mostly from one clip where it restated the instruction, so it may be partly a prompt artifact. Before running LFM3-Omni, decide whether a model's documented prompt is allowed, as a separate cohort.
 4. **Unverified audio paths.**
@@ -162,7 +172,7 @@ The independent check of this review found five models that the review missed or
    - On the Raider, audio through Ollama has been shown only for `gemma4:e4b`, `lfm3-audio:2b` and `ibm/granite5-speech`. Probe one clip each with `gemma4:12b`, `nemotron3:33b`, `medgemma2:e4b` and `lfm3-omni` before full campaigns.
    - A probe could reverse the rejection of Nemotron 3.5 Bolt, which Ollama tags with audio although NVIDIA documents text input only.
    - Phi-4-multimodal and Moondream Parakeet Ultra need a probe of whether they load in transformers.
-5. **Speculation.** The `gemma4` E2B and 12B tags ship an MTP draft, and the measured E4B ran with speculative decoding. Record or disable it so that results can be compared.
+5. **Speculation.** The `gemma4` E2B and 12B tags ship an MTP draft, and the measured E4B ran with speculative decoding on 2026-12-03 ([without it on 2026-12-24](../results/README.md#transcription-of-five-models-in-wsl2-and-gemma-4-e4b-again-on-windows-without-drafts-2026-12-24)). Record or disable it so that results can be compared.
 6. **Revisit later.**
    - Cohere Transcribe 2.0 and 2.0 Nano are Apache 2.0 and ungated since 2026-12-04. They wait for a transformers release with `cohere_asr_v2`; the 2.0 card says the code will be in the next release.
    - SOV-Transcribe-1, a US model, waits for native transformers support, since its remote code needs transformers below 5.23.

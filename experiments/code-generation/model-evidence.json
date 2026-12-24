@@ -145,6 +145,30 @@
         }
       ]
     },
+    "granite42-8b": {
+      "scores": [],
+      "pages": [
+        {
+          "name": "Artificial Analysis, page of Granite 4.2 8B",
+          "url": "https://artificialanalysis.ai/models/granite-4-2-8b",
+          "read_on": "2026-12-23",
+          "values": {
+            "scicode": 31.5
+          },
+          "sha256": "ae96902ff03dd6260d08d1db187de671f98b34c512ffbe2e415c4fd96be0aaa8"
+        },
+        {
+          "name": "Artificial Analysis, leaderboard",
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "read_on": "2026-12-23",
+          "values": {
+            "scicode": 31.5,
+            "terminal_bench_2.1": 18.4
+          },
+          "sha256": "753f2eb131319785a58daf9185444b7d48e2a3b778451b95474da274d60b1f68"
+        }
+      ]
+    },
     "qwen35-9b": {
       "scores": [],
       "pages": [
@@ -156,6 +180,16 @@
             "scicode": 29.5
           },
           "sha256": "16f1d1838459ef743daa643c60043f56c12d0b358fcd91d43eb63adfaeb58cae"
+        },
+        {
+          "name": "Artificial Analysis, leaderboard",
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "read_on": "2026-12-23",
+          "values": {
+            "scicode": 29.5,
+            "terminal_bench_2.1": 29.2
+          },
+          "sha256": "753f2eb131319785a58daf9185444b7d48e2a3b778451b95474da274d60b1f68"
         }
       ]
     },

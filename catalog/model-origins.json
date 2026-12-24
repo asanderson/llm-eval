@@ -116,6 +116,7 @@
     "devstral2-123b": {"developer": "Mistral AI", "source": "https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512"},
     "mistral5-nano-95b": {"developer": "Mistral AI", "source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview", "note": "Mistral 5 Nano Preview: pretrained from scratch with no base model, jointly with NVIDIA through the Nemotron Coalition, by its model card; released by Mistral AI. The card does not name the origin of its vision encoder"},
     "qwen25-coder-32b": {"developer": "Alibaba (Qwen)", "bases": ["Alibaba (Qwen)"], "source": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct", "note": "Instruction-tuned from Qwen2.5-Coder-32B"},
+    "granite42-8b": {"developer": "IBM", "bases": ["IBM"], "source": "https://huggingface.co/ibm-granite/granite-4.2-8b", "note": "Its card names IBM's granite-4.1-8b-base as the base model"},
     "qwen35-9b": {"developer": "Alibaba (Qwen)", "source": "https://huggingface.co/Qwen/Qwen3.5-9B"},
     "phi4-14b": {"developer": "Microsoft", "source": "https://huggingface.co/microsoft/phi-4"},
     "minimax-m25": {"developer": "MiniMax", "source": "https://huggingface.co/MiniMaxAI/MiniMax-M2.5", "note": "Base lineage not read on 2026-12-09: confirm it from the model card"}
@@ -172,6 +173,7 @@
     "mistral5-nano-95b-mxfp4": "mistral5-nano-95b",
     "gpt-oss-120b-mxfp4": "gpt-oss-120b",
     "qwen25-coder-32b-iq4_xs": "qwen25-coder-32b",
+    "granite42-8b-q4_k_m": "granite42-8b",
     "qwen35-9b-q4_k_m": "qwen35-9b",
     "phi4-14b-q4_k_m": "phi4-14b",
     "phi4-reasoning-plus-q4_k_m": "phi4-reasoning-plus",
