@@ -32,6 +32,31 @@ Start on native Windows with the same supported artifact and input suite through
 
 Give DGX Spark and each Mac Studio, Mac mini and MacBook Pro chip/memory combination its own profile. Record unified memory availability and actual placement. Use identical task hashes and grading for the first replication. A passing loader check establishes feasibility. An accuracy conclusion requires scored outputs on that profile.
 
+### Precision ladders
+
+A precision ladder answers one question: what does a lower precision cost one model on this machine. No published job has run one model at two precisions in the same experiment, so the archive cannot answer it yet. [catalog/precision-ladders.json](../catalog/precision-ladders.json) declares each ladder before it runs: the files of one quantizer at one commit of its repository, the reference rung, the largest acceptable quality loss and the number of independent sources that an interval needs.
+
+| Ladder | Model | Rungs, with file size | Reference | Accepted loss |
+|---|---|---|---|---:|
+| `gemma4-31b` | Gemma 4 31B, 30.7B parameters | Q4_K_M (19.6 GB), Q6_K (26.7 GB), Q8_0 (32.6 GB) | Q8_0 | 0.05 of the tasks |
+| `gemma4-e4b` | Gemma 4 E4B, 8.0B parameters | Q4_K_M (5.4 GB), Q8_0 (8.0 GB), BF16 (15.1 GB) | Q8_0 | 0.05 of the tasks |
+
+Nothing in that file is a measurement, and no rung has run.
+
+1. **Change the file and nothing else.** The rungs of a ladder run on one server build with the same chat template, context, output cap, request options, sampling mode, seed, repetitions and suite. `scripts/precision_ladder.py` puts two jobs into one comparison only when all of these are equal, and names a rung that has no reference at its settings.
+2. **A rung is the file, not a label.** A job belongs to a rung when the SHA-256 of the file it loaded is one of the rung's files. The `quantization` of a job is the operator's declaration and decides nothing: in the published results one gpt-oss 20B file is recorded as `MXFP4` on three servers and as `MXFP4_MOE` on Ollama, and Gemma 4 31B ran from two different files that are both recorded as `Q4_K_M`.
+3. **Use a suite that can show a difference.** An interval needs at least `minimum_sources` independent sources, so a ladder runs on a frozen sample of a public entity recognition or financial analysis set. The two original suites (24 texts, and 24 questions over 4 reports) check the setup: 4 reports give a difference and no interval. Summarization has 4 tasks, and categorization and visual analysis are near their ceiling, so they are not ladder suites now. The example cases do not cover legal memos or inputs of 16K and 32K tokens.
+4. **Read the verdict as the protocol above reads any pair.** Each task counts once, by its first measured request, and an invalid output is a failed task. The difference is the rung's share of passed tasks minus the reference's. The verdict is `met` only when the lower bound of the 95% interval clears the negative margin. `not established` leaves the decision open and is no evidence of a loss; a small difference with a wide interval is no evidence of equal quality.
+5. **Report time and placement apart.** The Q6_K and Q8_0 files of the 31B model are larger than 24 GiB, so a GPU of that size cannot hold them alone and their times describe that placement. Time and file size stand beside the verdict and are no part of it.
+6. **Rank the reference only.** A rung other than the reference earns no place in the [top five](RESULTS.md#how-the-top-five-are-selected): the rungs are one model.
+
+```bash
+python scripts/precision_ladder.py                    # the published bundles under docs/results
+python scripts/precision_ladder.py --results DIR      # bundles of local reports, as EXPERIMENT/PUBLICATION
+```
+
+The [example campaigns](../configs/examples/precision-ladder/README.md) plan every rung for entity recognition and financial analysis through llama.cpp.
+
 <a id="questions-and-lanes"></a>
 
 ## Offloading questions and lanes

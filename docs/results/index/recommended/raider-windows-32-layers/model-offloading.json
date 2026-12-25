@@ -11,6 +11,7 @@
       "cohort_digests": [],
       "config_sha256": "8425d213797486b0c9d22f911e957535c3d9aacad359e6fe634b850170c83968",
       "job_id": "offload-model-offloading-1-3544c0ce4c82",
+      "ladder": null,
       "model": "llama33-70b",
       "observed_output_tokens": [
         3,
@@ -20,6 +21,7 @@
         59,
         8691
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261217T133209Z-7f6c597a-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",

@@ -11,6 +11,7 @@
       "cohort_digests": [],
       "config_sha256": "d8c0b4602e24b54df998c1d44aa8a81e94f798cdcc64923fe2c0b7b986b51d00",
       "job_id": "fit-hardware-fit-1-ca48cb2719df",
+      "ladder": null,
       "model": "muse-glimmer15-30b-int4-q4_k",
       "observed_output_tokens": [
         87,
@@ -20,6 +21,7 @@
         164,
         187
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261224T020036Z-dd53c25b-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -46,6 +48,7 @@
       "cohort_digests": [],
       "config_sha256": "fcbfb5c63d71d53ea399ccb275d070c2b95a6e8c77159c450669a1e168b73d22",
       "job_id": "fit-hardware-fit-1-1254c5f744c8",
+      "ladder": null,
       "model": "muse-glimmer15-30b-int4-q4_k",
       "observed_output_tokens": [
         2,
@@ -55,6 +58,7 @@
         22,
         45
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261224T020036Z-dd53c25b-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -81,6 +85,7 @@
       "cohort_digests": [],
       "config_sha256": "dd6d32f80869d336e10c144a6be7732ac712cc6defd3d488046ba4ec6469dfb0",
       "job_id": "fit-hardware-fit-1-5ad417066824",
+      "ladder": null,
       "model": "muse-glimmer15-30b-int4-q4_k",
       "observed_output_tokens": [
         96,
@@ -90,6 +95,7 @@
         164,
         187
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261223T215353Z-430e9ee6-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -114,9 +120,11 @@
       "cohort_digests": [],
       "config_sha256": "b40a057d36dc8a829179a603aca8e15fc6035110f7765f2ee03183f57ea341bc",
       "job_id": "fit-hardware-fit-1-ca48cb2719df",
+      "ladder": null,
       "model": "muse-glimmer15-30b-int4-q4_k",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": null,
       "report": "hardware-fit/campaign-20261223T202910Z-2999c451-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -133,6 +141,7 @@
       "cohort_digests": [],
       "config_sha256": "e7cb2d466f46a5a4ccaf33951e69f64bd65de4e683a4d6a7be7939b3f84d9b8b",
       "job_id": "fit-hardware-fit-1-1254c5f744c8",
+      "ladder": null,
       "model": "muse-glimmer15-30b-int4-q4_k",
       "observed_output_tokens": [
         2,
@@ -142,6 +151,7 @@
         22,
         45
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261223T202910Z-2999c451-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -168,6 +178,7 @@
       "cohort_digests": [],
       "config_sha256": "10256e472a8a2a2f97f01b210cfd3d21a5f0e6ff2c39230a10a29a95b68ada09",
       "job_id": "fit-hardware-fit-1-d97b7edc2d4e",
+      "ladder": null,
       "model": "muse-glimmer15-30b-int4-q4_k",
       "observed_output_tokens": [
         96,
@@ -177,6 +188,7 @@
         164,
         187
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261223T202910Z-2999c451-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -201,9 +213,11 @@
       "cohort_digests": [],
       "config_sha256": "b894c291b1de307e19e273bcd0ee98cc1d973b4b8bbc5d53b82f5e7c3e14d9f3",
       "job_id": "fit-hardware-fit-1-5ad417066824",
+      "ladder": null,
       "model": "muse-glimmer15-30b-int4-q4_k",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": null,
       "report": "hardware-fit/campaign-20261223T202910Z-2999c451-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -220,6 +234,7 @@
       "cohort_digests": [],
       "config_sha256": "bc481ae9188a65874e631d0ed3c056d3f4854f988e2f0c6ca21dbef1c2ac76d4",
       "job_id": "fit-hardware-fit-1-7b271d474d73",
+      "ladder": null,
       "model": "muse-glimmer15-30b-int4-q4_k",
       "observed_output_tokens": [
         96,
@@ -229,6 +244,7 @@
         164,
         187
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261223T202910Z-2999c451-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -255,6 +271,7 @@
       "cohort_digests": [],
       "config_sha256": "3c37012d085cdd766e646dcc16e1cc67a25f8702799ab6cd02e9f17de852b564",
       "job_id": "fit-hardware-fit-1-79dc22135c9a",
+      "ladder": null,
       "model": "qwen38-27b-ud-q4_k_xl",
       "observed_output_tokens": [
         42,
@@ -264,6 +281,7 @@
         66,
         88
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T012754Z-6069109e-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -290,6 +308,7 @@
       "cohort_digests": [],
       "config_sha256": "d3661ee01da701a8612472bbf2ce80c12fd9d8921456d7914af06f11a6a64601",
       "job_id": "fit-hardware-fit-1-1479e5e031a5",
+      "ladder": null,
       "model": "qwen38-27b-ud-q4_k_xl",
       "observed_output_tokens": [
         74,
@@ -299,6 +318,7 @@
         23,
         45
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T012754Z-6069109e-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -325,6 +345,7 @@
       "cohort_digests": [],
       "config_sha256": "fb2b3e113859f55c476cb7bf103e9ffa9c9802af00f3f8c9f2b81e370763e325",
       "job_id": "fit-hardware-fit-1-5ea333ad532f",
+      "ladder": null,
       "model": "qwen38-27b-ud-q4_k_xl",
       "observed_output_tokens": [
         42,
@@ -334,6 +355,7 @@
         66,
         88
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T012754Z-6069109e-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -360,6 +382,7 @@
       "cohort_digests": [],
       "config_sha256": "a77b7efd8d9f42012bbd26ce8d2c9ce7225a7ebd3bca07d3b1230405762c4e05",
       "job_id": "fit-hardware-fit-1-4b1c74ff0cbf",
+      "ladder": null,
       "model": "qwen38-27b-ud-q4_k_xl",
       "observed_output_tokens": [
         42,
@@ -369,6 +392,7 @@
         66,
         88
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T012754Z-6069109e-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -395,6 +419,7 @@
       "cohort_digests": [],
       "config_sha256": "13bfa5670a2e2d823dec8226734d0dcbf43b1daafb1b506474ab500a2fb6e1f7",
       "job_id": "fit-hardware-fit-1-aca7cd52ca80",
+      "ladder": null,
       "model": "qwen38-27b-ud-q4_k_xl",
       "observed_output_tokens": [
         42,
@@ -404,6 +429,7 @@
         66,
         88
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T012754Z-6069109e-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -428,9 +454,11 @@
       "cohort_digests": [],
       "config_sha256": "6de23e518010bd5db6c3fe20ead452284e9dcc476173a88f23fe51145d2bce18",
       "job_id": "fit-hardware-fit-1-350a43aad20a",
+      "ladder": null,
       "model": "measured-models-gguf",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T012640Z-d0b3bb73-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "projection",
@@ -447,6 +475,7 @@
       "cohort_digests": [],
       "config_sha256": "e6f6358c44088812a2ee2a3b1b9bf984bd60705abd70259300e015cd60607b65",
       "job_id": "fit-hardware-fit-1-d1ee1ce92b30",
+      "ladder": null,
       "model": "medgemma2-e4b-q8_0",
       "observed_output_tokens": [
         133,
@@ -456,6 +485,7 @@
         30,
         53
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T003954Z-773d4e83-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -482,6 +512,7 @@
       "cohort_digests": [],
       "config_sha256": "03adfa59f99b59182ad6a84d3cd84017d3b39fcc114001313d7341879079e00f",
       "job_id": "fit-hardware-fit-1-c7166de1815b",
+      "ladder": null,
       "model": "medgemma2-e4b-q8_0",
       "observed_output_tokens": [
         2,
@@ -491,6 +522,7 @@
         23,
         46
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T003954Z-773d4e83-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -517,6 +549,7 @@
       "cohort_digests": [],
       "config_sha256": "8a77e5a44ccb2bc60aa59b74a0d5071ab777dac5b970d43286a68404d98a7bff",
       "job_id": "fit-hardware-fit-1-d186601e6199",
+      "ladder": null,
       "model": "medgemma2-e4b-q8_0",
       "observed_output_tokens": [
         133,
@@ -526,6 +559,7 @@
         30,
         53
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T003954Z-773d4e83-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -552,6 +586,7 @@
       "cohort_digests": [],
       "config_sha256": "a28c652ab0920a0f0dcc47f035a4b1f545e12d30f31eda4a860e2aafaac720b0",
       "job_id": "fit-hardware-fit-1-2c33b495da46",
+      "ladder": null,
       "model": "medgemma2-e4b-q8_0",
       "observed_output_tokens": [
         133,
@@ -561,6 +596,7 @@
         30,
         53
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T003954Z-773d4e83-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -587,6 +623,7 @@
       "cohort_digests": [],
       "config_sha256": "ec8cc67e28c02952a1f43a3760bd92d2bad081d726f57ff3a8aa223157f2fbc3",
       "job_id": "fit-hardware-fit-1-159dbfc2483d",
+      "ladder": null,
       "model": "medgemma2-e4b-q8_0",
       "observed_output_tokens": [
         133,
@@ -596,6 +633,7 @@
         30,
         53
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T003954Z-773d4e83-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -622,6 +660,7 @@
       "cohort_digests": [],
       "config_sha256": "4e702984d108271d380ac7d9522ec79c31a7454182b8907b00aa87bd9ae039d6",
       "job_id": "fit-hardware-fit-1-24831d216f41",
+      "ladder": null,
       "model": "muse-glimmer-30b-kquant-17gb-q4_k_m",
       "observed_output_tokens": [
         80,
@@ -631,6 +670,7 @@
         68,
         91
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T002538Z-f91db443-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -657,6 +697,7 @@
       "cohort_digests": [],
       "config_sha256": "d30d17bb2f3decb271910cd62168f0b3664b8a8592ce9c12b22501c1c9bc88b2",
       "job_id": "fit-hardware-fit-1-2672aee4239f",
+      "ladder": null,
       "model": "muse-glimmer-30b-kquant-17gb-q4_k_m",
       "observed_output_tokens": [
         2,
@@ -666,6 +707,7 @@
         22,
         45
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T002538Z-f91db443-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -692,6 +734,7 @@
       "cohort_digests": [],
       "config_sha256": "ac491b8a610caee1dc419a4af83a8dc757088399b3f8486b692a49df576279d1",
       "job_id": "fit-hardware-fit-1-52d9f78aefcf",
+      "ladder": null,
       "model": "muse-glimmer-30b-kquant-17gb-q4_k_m",
       "observed_output_tokens": [
         80,
@@ -701,6 +744,7 @@
         68,
         91
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T002538Z-f91db443-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -727,6 +771,7 @@
       "cohort_digests": [],
       "config_sha256": "25f61f05b2dbf7c56d6146ed3bc3b7d32a44b60a4c8ef5b42d22b2559f68bf36",
       "job_id": "fit-hardware-fit-1-54cda96c277e",
+      "ladder": null,
       "model": "muse-glimmer-30b-kquant-17gb-q4_k_m",
       "observed_output_tokens": [
         80,
@@ -736,6 +781,7 @@
         68,
         91
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T002538Z-f91db443-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -762,6 +808,7 @@
       "cohort_digests": [],
       "config_sha256": "06df1714ad1fc9ca54e03f5ffda832855a766487db9ebe8db34c4ec6200088f3",
       "job_id": "fit-hardware-fit-1-82d35f1d737c",
+      "ladder": null,
       "model": "muse-glimmer-30b-kquant-17gb-q4_k_m",
       "observed_output_tokens": [
         80,
@@ -771,6 +818,7 @@
         68,
         91
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T002538Z-f91db443-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -797,6 +845,7 @@
       "cohort_digests": [],
       "config_sha256": "6e4fb3e62be6b77d1ce2c30af7cf3fe337338463a237587af2d188ace60a1fb7",
       "job_id": "fit-hardware-fit-1-318acd781fd5",
+      "ladder": null,
       "model": "inkling2-mini-26b-iq4_nl",
       "observed_output_tokens": [
         38,
@@ -806,6 +855,7 @@
         27,
         56
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T001710Z-58757d0d-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -832,6 +882,7 @@
       "cohort_digests": [],
       "config_sha256": "153e3d4f5af97890babc22342f66e97b2844e15e82bdbc06875f615a8aed1f27",
       "job_id": "fit-hardware-fit-1-681665f3272a",
+      "ladder": null,
       "model": "inkling2-mini-26b-iq4_nl",
       "observed_output_tokens": [
         52,
@@ -841,6 +892,7 @@
         15,
         44
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T001710Z-58757d0d-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -867,6 +919,7 @@
       "cohort_digests": [],
       "config_sha256": "33f5d84d7d9d54798a5e88847bd09407d9284c0193af69ef2e62e29ee9961275",
       "job_id": "fit-hardware-fit-1-51736f1166e4",
+      "ladder": null,
       "model": "inkling2-mini-26b-iq4_nl",
       "observed_output_tokens": [
         38,
@@ -876,6 +929,7 @@
         27,
         56
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T001710Z-58757d0d-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -902,6 +956,7 @@
       "cohort_digests": [],
       "config_sha256": "9ec6c21887ac813757caebe87ddac10e93daecbe9dc9023eada4343e82a4bc7e",
       "job_id": "fit-hardware-fit-1-971aedbccee6",
+      "ladder": null,
       "model": "inkling2-mini-26b-iq4_nl",
       "observed_output_tokens": [
         38,
@@ -911,6 +966,7 @@
         27,
         56
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T001710Z-58757d0d-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -937,6 +993,7 @@
       "cohort_digests": [],
       "config_sha256": "a711ecd56e743547229aa9b46517c8479273b0be60e2ec673508e3313dda619f",
       "job_id": "fit-hardware-fit-1-9aa57a544a52",
+      "ladder": null,
       "model": "inkling2-mini-26b-iq4_nl",
       "observed_output_tokens": [
         38,
@@ -946,6 +1003,7 @@
         27,
         56
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T001710Z-58757d0d-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -972,6 +1030,7 @@
       "cohort_digests": [],
       "config_sha256": "74e00f06909fcb131cd25895745ab6e256cabc0d804c186ee7dcfd09610c5b5f",
       "job_id": "fit-hardware-fit-1-d3f8621ba6bc",
+      "ladder": null,
       "model": "gpt-oss-20b-mxfp4",
       "observed_output_tokens": [
         41,
@@ -981,6 +1040,7 @@
         79,
         103
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T001100Z-d841e710-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -1007,6 +1067,7 @@
       "cohort_digests": [],
       "config_sha256": "c9c172f09960ec5cb7e71537dff08cd317894fb62ce3f24226ff80fc309c59c4",
       "job_id": "fit-hardware-fit-1-8d3998010a01",
+      "ladder": null,
       "model": "gpt-oss-20b-mxfp4",
       "observed_output_tokens": [
         2,
@@ -1016,6 +1077,7 @@
         33,
         57
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T001100Z-d841e710-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -1042,6 +1104,7 @@
       "cohort_digests": [],
       "config_sha256": "1862c9ecc504b74d2c1145aad9d01ee4eac1864040944cc896b4c8ebec0f9400",
       "job_id": "fit-hardware-fit-1-eb8662ffe977",
+      "ladder": null,
       "model": "gpt-oss-20b-mxfp4",
       "observed_output_tokens": [
         49,
@@ -1051,6 +1114,7 @@
         79,
         103
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T001100Z-d841e710-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -1077,6 +1141,7 @@
       "cohort_digests": [],
       "config_sha256": "56facea97eaeb0d02ebc2ca081828da32bce081d93259a82ad75770c54ea46bd",
       "job_id": "fit-hardware-fit-1-2fcee12b45e1",
+      "ladder": null,
       "model": "gpt-oss-20b-mxfp4",
       "observed_output_tokens": [
         41,
@@ -1086,6 +1151,7 @@
         79,
         103
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T001100Z-d841e710-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -1112,6 +1178,7 @@
       "cohort_digests": [],
       "config_sha256": "06ec1fce28e342d9bf702b6f300b4cc00b7bbfecb9f2fee971805bba6272780c",
       "job_id": "fit-hardware-fit-1-979123e9e3ee",
+      "ladder": null,
       "model": "gpt-oss-20b-mxfp4",
       "observed_output_tokens": [
         37,
@@ -1121,6 +1188,7 @@
         79,
         103
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261219T001100Z-d841e710-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -1147,6 +1215,7 @@
       "cohort_digests": [],
       "config_sha256": "f708812c45057304b08499fdd763168adfab38a777150aadac393cf14a25cee9",
       "job_id": "fit-hardware-fit-1-971aedbccee6",
+      "ladder": null,
       "model": "inkling2-mini-26b-iq4_nl",
       "observed_output_tokens": [
         62,
@@ -1156,6 +1225,7 @@
         27,
         56
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261124T232244Z-86c68e03-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -1182,6 +1252,7 @@
       "cohort_digests": [],
       "config_sha256": "6ce4f71a5cf588fd046a93244c79a49fcdf480ba0f486e4e3d31b4560d4d4e5d",
       "job_id": "fit-hardware-fit-1-54cda96c277e",
+      "ladder": null,
       "model": "muse-glimmer-30b-kquant-17gb-q4_k_m",
       "observed_output_tokens": [
         78,
@@ -1191,6 +1262,7 @@
         68,
         91
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261124T232244Z-86c68e03-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -1217,9 +1289,11 @@
       "cohort_digests": [],
       "config_sha256": "b002021313921eed4c344e554b93886e3fd643dc3c419f96497f65cd505ff9e4",
       "job_id": "fit-hardware-fit-1-9aa57a544a52",
+      "ladder": null,
       "model": "inkling2-mini-26b-iq4_nl",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": null,
       "report": "hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -1246,6 +1320,7 @@
       "cohort_digests": [],
       "config_sha256": "98dbb075908e6d3ae7962359f5f160f3955c64c41a7150e3a8e068bc167100cb",
       "job_id": "fit-hardware-fit-1-82d35f1d737c",
+      "ladder": null,
       "model": "muse-glimmer-30b-kquant-17gb-q4_k_m",
       "observed_output_tokens": [
         80,
@@ -1255,6 +1330,7 @@
         68,
         91
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -1281,6 +1357,7 @@
       "cohort_digests": [],
       "config_sha256": "faa864f7afae2ae9228bad95985a05cfc0c47cccb31a3ea862b2c90ca447d58e",
       "job_id": "fit-hardware-fit-1-aca7cd52ca80",
+      "ladder": null,
       "model": "qwen38-27b-ud-q4_k_xl",
       "observed_output_tokens": [
         42,
@@ -1290,6 +1367,7 @@
         66,
         88
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261124T230811Z-0fa376ca-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -1316,6 +1394,7 @@
       "cohort_digests": [],
       "config_sha256": "55c465019c9d86c1b237b6a05d58c019592b62b3986eaf0900309a450f380761",
       "job_id": "fit-hardware-fit-1-681665f3272a",
+      "ladder": null,
       "model": "inkling2-mini-26b-iq4_nl",
       "observed_output_tokens": [
         52,
@@ -1325,6 +1404,7 @@
         15,
         44
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -1351,6 +1431,7 @@
       "cohort_digests": [],
       "config_sha256": "9134ec7e839cbb94feb76d69a2b974b554a483ceb4ead1c948251f9f7c509e46",
       "job_id": "fit-hardware-fit-1-2672aee4239f",
+      "ladder": null,
       "model": "muse-glimmer-30b-kquant-17gb-q4_k_m",
       "observed_output_tokens": [
         2,
@@ -1360,6 +1441,7 @@
         22,
         45
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -1386,6 +1468,7 @@
       "cohort_digests": [],
       "config_sha256": "afd1968f8398f572d8c91b5e1c4c05c3fa4f5afc409c0a4ec0ea0e6be21a91fc",
       "job_id": "fit-hardware-fit-1-1479e5e031a5",
+      "ladder": null,
       "model": "qwen38-27b-ud-q4_k_xl",
       "observed_output_tokens": [
         57,
@@ -1395,6 +1478,7 @@
         23,
         45
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261124T225210Z-e801df32-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -1421,6 +1505,7 @@
       "cohort_digests": [],
       "config_sha256": "e77d82686d0b942a95da059cfae496a244cabc4ad0d41ced5caad0be1cd737f9",
       "job_id": "fit-hardware-fit-1-4b1c74ff0cbf",
+      "ladder": null,
       "model": "qwen38-27b-ud-q4_k_xl",
       "observed_output_tokens": [
         36,
@@ -1430,6 +1515,7 @@
         66,
         88
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261123T120632Z-53d7833d-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -1456,6 +1542,7 @@
       "cohort_digests": [],
       "config_sha256": "37c493c2969402d125a8a9ab93ffc27101a7212b4867810ba7d1f67087618149",
       "job_id": "fit-hardware-fit-1-aca7cd52ca80",
+      "ladder": null,
       "model": "qwen38-27b-ud-q4_k_xl",
       "observed_output_tokens": [
         42,
@@ -1465,6 +1552,7 @@
         66,
         88
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261123T120632Z-53d7833d-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -1491,6 +1579,7 @@
       "cohort_digests": [],
       "config_sha256": "da0f6f37076b0fa00379c0cb9b5e331b0f3371539aa6e70daf68da21ad52e8c2",
       "job_id": "fit-hardware-fit-1-1479e5e031a5",
+      "ladder": null,
       "model": "qwen38-27b-ud-q4_k_xl",
       "observed_output_tokens": [
         6,
@@ -1500,6 +1589,7 @@
         23,
         45
       ],
+      "precision": null,
       "report": "hardware-fit/campaign-20261123T060454Z-d3e0de27-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -1524,9 +1614,11 @@
       "cohort_digests": [],
       "config_sha256": "6de23e518010bd5db6c3fe20ead452284e9dcc476173a88f23fe51145d2bce18",
       "job_id": "fit-hardware-fit-1-350a43aad20a",
+      "ladder": null,
       "model": "measured-models-gguf",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": null,
       "report": "hardware-fit/campaign-20261123T060120Z-252fece8-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "projection",
@@ -1541,9 +1633,11 @@
       "cohort_digests": [],
       "config_sha256": "281fe19f42593f9ff00bdefed0ee4920324cee078a0a285ea2a46cdb1dd5899a",
       "job_id": "fit-hardware-fit-1-f008c633e429",
+      "ladder": null,
       "model": "measured-models-gguf-as-found",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": null,
       "report": "hardware-fit/campaign-20261123T060120Z-252fece8-fit-hardware-fit-1/README.md",
       "router_revision": null,
       "runtime": "projection",

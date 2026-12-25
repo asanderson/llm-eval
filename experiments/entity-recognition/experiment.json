@@ -11,6 +11,12 @@
     "ollama-gpt-oss-20b": "cases/ollama-gpt-oss-20b.example.json",
     "ollama-nemotron3-33b": "cases/ollama-nemotron3-33b.example.json",
     "ollama-muse-glimmer-30b": "cases/ollama-muse-glimmer-30b.example.json",
-    "lmstudio-gemma4-31b": "cases/lmstudio-gemma4-31b.example.json"
+    "lmstudio-gemma4-31b": "cases/lmstudio-gemma4-31b.example.json",
+    "ladder-gemma4-31b-q4_k_m": "cases/ladder-gemma4-31b-q4_k_m.example.json",
+    "ladder-gemma4-31b-q6_k": "cases/ladder-gemma4-31b-q6_k.example.json",
+    "ladder-gemma4-31b-q8_0": "cases/ladder-gemma4-31b-q8_0.example.json",
+    "ladder-gemma4-e4b-q4_k_m": "cases/ladder-gemma4-e4b-q4_k_m.example.json",
+    "ladder-gemma4-e4b-q8_0": "cases/ladder-gemma4-e4b-q8_0.example.json",
+    "ladder-gemma4-e4b-bf16": "cases/ladder-gemma4-e4b-bf16.example.json"
   }
 }

@@ -17,6 +17,8 @@ def main(argv):
     parser.add_argument('--publish-pr',action='store_true')
     parser.add_argument('--dry-run',action='store_true')
     parser.add_argument('--check',action='store_true',help='With rank-results, check the guide without writing it')
+    parser.add_argument('--ladder-rungs',action='store_true',
+                        help='With rank-results, print the guide with every precision ladder rung included; the page is not written')
     parser.add_argument('--prepare-fork',metavar='OWNER/REPO',help='Prepare a verified local branch for a fork pull request')
     parser.add_argument('--job',help='Job ID in a published bundle')
     parser.add_argument('--artifact-dir',type=Path,help='Directory holding a local artifact to verify')
@@ -26,9 +28,11 @@ def main(argv):
             raise ValueError('Use --prepare-fork with publish-results after the publication dry run')
         if args.check and args.command!='rank-results':
             raise ValueError('--check requires rank-results')
+        if args.ladder_rungs and args.command!='rank-results':
+            raise ValueError('--ladder-rungs requires rank-results')
         if args.command=='rank-results':
             from .rankings import update
-            return update(args.project_root, check=args.check or args.dry_run)
+            return update(args.project_root, check=args.check or args.dry_run, ladder_rungs=args.ladder_rungs)
         if args.command=='verify-results':
             from .integrity import verify_results
             print(json.dumps(verify_results(args.project_root),indent=2));return 0

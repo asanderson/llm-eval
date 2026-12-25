@@ -1,0 +1,48 @@
+{
+  "id": "ladder-gemma4-e4b-q4_k_m",
+  "parameters": {
+    "identity": {
+      "harness": "llama.cpp",
+      "model": "gemma4-e4b-q4_k_m-json"
+    },
+    "suite": "../workloads/original-v1.json",
+    "config": {
+      "platform": "llama.cpp",
+      "protocol": "openai",
+      "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+      "model_id": "gemma4-e4b",
+      "served_model": "REPLACE_WITH_EXACT_LOADED_MODEL_ID",
+      "model_revision": "huggingface.co/bartowski/google_gemma-4-E4B-it-GGUF revision 029e94146666900b08caf49a3b47b413dfa8ec66",
+      "model_sha256": "d35a3aa7a6d47de237fd488bb6f7f3efd62908d828f85a63da0ee93acdbefe9f",
+      "template_sha256": "REPLACE_WITH_SHA256_OF_ACTIVE_CHAT_TEMPLATE",
+      "backend_version": "REPLACE_WITH_EXACT_BACKEND_VERSION",
+      "quantization": "Q4_K_M",
+      "context_tokens": 8192,
+      "timeout_s": 1800,
+      "speculative_decoding": "disabled",
+      "placement_notes": "REPLACE_WITH_OBSERVED_CPU_GPU_PLACEMENT",
+      "hardware_profile": "msi-raider-18-hx-ai",
+      "os_id": "ubuntu-26.04-native",
+      "hardware_attestation": "REPLACE_WITH_BIOS_POWER_MUX_SSD_AND_DRIVER_OBSERVATIONS",
+      "request_options": {
+        "reasoning_effort": "none",
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "answer",
+            "schema": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "synthetic": false,
+    "warmups": 1,
+    "repeats": 3,
+    "max_output_tokens": 2048,
+    "seed": 1,
+    "temperature": 0,
+    "sampling": "greedy"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-25",
+  "scope": "Precision ladders: one model at several precisions, every rung a file of one quantizer at one commit of its repository. A job belongs to a rung when it loaded one of the rung's files, by SHA-256. The reference is the rung that the others are compared with; max_quality_loss is the share of tasks a rung may lose against it, and minimum_sources the number of independent sources an interval needs. Both were written down before any rung ran. Paths, sizes and hashes were read from the Hugging Face tree and the Git LFS pointers on 2026-12-25. Nothing here is a measurement, and the nightly model pin check does not read this file. See docs/METHODOLOGY.md.",
+  "ladders": [
+    {
+      "id": "gemma4-31b",
+      "model_id": "gemma4-31b",
+      "base_model": "google/gemma-4-31B-it",
+      "source_repo": "bartowski/google_gemma-4-31B-it-GGUF",
+      "source_revision": "619aca7589c72be65dd968de8602ad23d68b5c14",
+      "reference": "Q8_0",
+      "max_quality_loss": 0.05,
+      "minimum_sources": 10,
+      "rungs": [
+        {
+          "precision": "Q4_K_M",
+          "files": [
+            {
+              "path": "google_gemma-4-31B-it-Q4_K_M.gguf",
+              "bytes": 19598489952,
+              "sha256": "2959c1b0a4f792493bb0092846ea06aec54547e47be979c282634d938d501b75"
+            }
+          ]
+        },
+        {
+          "precision": "Q6_K",
+          "files": [
+            {
+              "path": "google_gemma-4-31B-it-Q6_K.gguf",
+              "bytes": 26726721888,
+              "sha256": "3ddedb5dbd39acced499c489181983f27bd6e6bd3cd5d4a367696eeda3d1e397"
+            }
+          ]
+        },
+        {
+          "precision": "Q8_0",
+          "files": [
+            {
+              "path": "google_gemma-4-31B-it-Q8_0.gguf",
+              "bytes": 32635677024,
+              "sha256": "b2021742dad920260eea1a2fe3f7ebacc6f4963b4242ea3211f6bdb46e494a8e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gemma4-e4b",
+      "model_id": "gemma4-e4b",
+      "base_model": "google/gemma-4-E4B-it",
+      "source_repo": "bartowski/google_gemma-4-E4B-it-GGUF",
+      "source_revision": "029e94146666900b08caf49a3b47b413dfa8ec66",
+      "reference": "Q8_0",
+      "max_quality_loss": 0.05,
+      "minimum_sources": 10,
+      "rungs": [
+        {
+          "precision": "Q4_K_M",
+          "files": [
+            {
+              "path": "google_gemma-4-E4B-it-Q4_K_M.gguf",
+              "bytes": 5405170144,
+              "sha256": "d35a3aa7a6d47de237fd488bb6f7f3efd62908d828f85a63da0ee93acdbefe9f"
+            }
+          ]
+        },
+        {
+          "precision": "Q8_0",
+          "files": [
+            {
+              "path": "google_gemma-4-E4B-it-Q8_0.gguf",
+              "bytes": 8031242720,
+              "sha256": "6a6eba0d36a051b5d924211a889c1436717006e7c5d413830c47caa1d46cb598"
+            }
+          ]
+        },
+        {
+          "precision": "BF16",
+          "files": [
+            {
+              "path": "google_gemma-4-E4B-it-bf16.gguf",
+              "bytes": 15053097184,
+              "sha256": "af40178d97d8d083836ef3db24ee48cbb705710e7292d870d0233d91fba0b6ac"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

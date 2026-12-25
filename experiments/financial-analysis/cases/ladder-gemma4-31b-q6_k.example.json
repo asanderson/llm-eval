@@ -1,0 +1,48 @@
+{
+  "id": "ladder-gemma4-31b-q6_k",
+  "parameters": {
+    "identity": {
+      "harness": "llama.cpp",
+      "model": "gemma4-31b-q6_k-json"
+    },
+    "suite": "../workloads/original-v1.json",
+    "config": {
+      "platform": "llama.cpp",
+      "protocol": "openai",
+      "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+      "model_id": "gemma4-31b",
+      "served_model": "REPLACE_WITH_EXACT_LOADED_MODEL_ID",
+      "model_revision": "huggingface.co/bartowski/google_gemma-4-31B-it-GGUF revision 619aca7589c72be65dd968de8602ad23d68b5c14",
+      "model_sha256": "3ddedb5dbd39acced499c489181983f27bd6e6bd3cd5d4a367696eeda3d1e397",
+      "template_sha256": "REPLACE_WITH_SHA256_OF_ACTIVE_CHAT_TEMPLATE",
+      "backend_version": "REPLACE_WITH_EXACT_BACKEND_VERSION",
+      "quantization": "Q6_K",
+      "context_tokens": 8192,
+      "timeout_s": 1800,
+      "speculative_decoding": "disabled",
+      "placement_notes": "REPLACE_WITH_OBSERVED_CPU_GPU_PLACEMENT",
+      "hardware_profile": "msi-raider-18-hx-ai",
+      "os_id": "ubuntu-26.04-native",
+      "hardware_attestation": "REPLACE_WITH_BIOS_POWER_MUX_SSD_AND_DRIVER_OBSERVATIONS",
+      "request_options": {
+        "reasoning_effort": "none",
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "answer",
+            "schema": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "synthetic": false,
+    "warmups": 1,
+    "repeats": 3,
+    "max_output_tokens": 2048,
+    "seed": 1,
+    "temperature": 0,
+    "sampling": "greedy"
+  }
+}

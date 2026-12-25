@@ -547,6 +547,7 @@ def manifest(records):
             'matched_groups': {key: {'controls': group[0]['controls'], 'job_ids': [r['job_id'] for r in group]}
                                for key, group in matched(records).items()},
             'jobs': [{'job_id': r['job_id'], 'report': r['report'], 'case': r['case'], 'model': r['model'], 'runtime': r['harness'],
+                      'precision': r['precision'], 'ladder': r['ladder'],
                       'status': r['status'], 'code_revision': r['revision'], 'config_sha256': r['config_sha256'],
                       'artifact_sha256': r['observation']['artifacts'], 'router_revision': r['model_revision'],
                       'suite_sha256': r['observation']['suites'], 'observed_prompt_tokens': r['observation']['prompt_range'],

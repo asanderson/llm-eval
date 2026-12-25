@@ -10,6 +10,7 @@ import statistics
 from collections import defaultdict
 from pathlib import Path
 
+from llm_eval import ladders
 from llm_eval.common import digest
 from llm_eval.experiments import canonical
 from . import evidence, task_scores
@@ -152,6 +153,7 @@ def collect(root):
     """One record per published job, newest first."""
     results = Path(root) / 'docs/results'
     records, origin = [], origins(root)
+    rungs = ladders.rungs(ladders.load(root))
     for manifest_path in sorted(results.glob('*/*/manifest.json')):
         bundle = manifest_path.parent
         manifest, resolved = _read(manifest_path), _read(bundle / 'resolved-config.json')
@@ -178,6 +180,9 @@ def collect(root):
                 'hardware': job.get('hardware_config_id', 'unknown'), 'os': (job.get('hardware') or {}).get('os_id'),
                 'harness': harness, 'model': model, 'case': job.get('case_id'),
                 'model_key': config.get('model_sha256') or config.get('model_id') or model,
+                # The precision is the job's own record. A ladder rung is recognized by the file the job loaded.
+                'precision': config['quantization'] if isinstance(config.get('quantization'), str) and config['quantization'].strip() else None,
+                'ladder': rungs.get(config['model_sha256']) if isinstance(config.get('model_sha256'), str) else None,
                 'status': (coverage.get(job['job_id']) or {}).get('status', manifest.get('status')),
                 'synthetic': bool(parameters.get('synthetic')) if 'projection' in manifest else bool(manifest.get('synthetic')),
                 'output_cap': config.get('max_output_tokens', parameters.get('max_output_tokens')),
@@ -231,15 +236,15 @@ def _link(category, value, index_prefix):
 
 
 def table(records, index_prefix, report_prefix):
-    lines = ['| Date | Experiment | Hardware | Harness | Model | Case | Output cap | Status | Requests | Errors | '
+    lines = ['| Date | Experiment | Hardware | Harness | Model | Precision | Case | Output cap | Status | Requests | Errors | '
              'Median wall s | Output tok/s | Quality | Decisions | Report |',
-             '|---|---|---|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|']
+             '|---|---|---|---|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|']
     for r in records:
         status = _cell(r['status']) + (f" ({r['class']})" if r.get('class') else ' (synthetic)' if r['synthetic'] else '')
         lines.append('| ' + ' | '.join([
             _link('date', r['date'], index_prefix), _link('experiment', r['experiment'], index_prefix),
             _link('hardware', r['hardware'], index_prefix), _link('harness', r['harness'], index_prefix),
-            _link('model', r['model'], index_prefix), _cell(r['case']), _cell(r['output_cap']), status,
+            _link('model', r['model'], index_prefix), _cell(r['precision']), _cell(r['case']), _cell(r['output_cap']), status,
             str(r['requests']), str(r['errors']), _cell(r['wall_s']), _cell(r['tokens_per_s']), _cell(task_scores.headline(r) or r['quality']),
             _cell(r['decisions']), f"[report]({report_prefix}{r['report']})"]) + ' |')
     return '\n'.join(lines)
