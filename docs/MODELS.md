@@ -199,6 +199,21 @@ The check does not cover:
 
 Run `python3 scripts/model_pins.py` locally for a report without writing anything. On 2026-11-22 one report run against the real Hugging Face API resolved every row without a failed lookup: sixteen pins were current, one artifact repository had moved with its pinned file unchanged, and two publisher repositories had moved. The workflow first ran `--apply` on GitHub on 2026-11-23: its pull request, merged as #108, moved the `qwen38-27b` artifact pin with its pinned file unchanged. The publisher snapshot bump was first applied against the real Hugging Face API on 2026-11-25 and moved `qwen38-27b`, `qwen35-35b-moe` and `mistral-small31`, all with unchanged parameter counts and license. `tests/test_model_pins.py` checks the shell steps of the workflow as text and executes none of them.
 
+## Precision ladders
+
+[catalog/precision-ladders.json](../catalog/precision-ladders.json) declares the models that are compared with themselves at several precisions. The [methodology](METHODOLOGY.md#precision-ladders) says how a ladder is run and read.
+
+| Field | Meaning |
+|---|---|
+| `id`, `model_id` | The ladder, and the model ID that its cases configure. |
+| `base_model` | The publisher's repository. |
+| `source_repo`, `source_revision` | The artifact repository on Hugging Face and one full 40-character commit of it. Every rung is a file of that commit. |
+| `reference` | The precision of the rung that the others are compared with. |
+| `max_quality_loss`, `minimum_sources` | The share of tasks a rung may lose, and the number of independent sources that an interval needs. Both are written down before a rung runs. |
+| `rungs` | One entry per precision with its `files`: `path`, `bytes` and `sha256` as Hugging Face lists them at that commit. |
+
+The paths, sizes and hashes were read on 2026-12-25. The Q8_0 rung of `gemma4-31b` is the file that the artifact pins hold for that model. The nightly model pin check does not read this file: a ladder stays at its commit, and a rung that moved would be another ladder. No run reads the file either. A job is recognized afterwards, by the SHA-256 of the file it loaded.
+
 ## Initial experiment order
 
 1. Llama 3.3 70B Q4_K_M: compare the same GGUF on llama.cpp, ik_llama.cpp, Ollama import, KoboldCpp, and LM Studio import.
