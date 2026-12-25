@@ -133,6 +133,8 @@ def measure(job, grades=None):
         row = job['task_scores'][0]
         if row.get('synthetic') or row.get('missing_tasks') or row.get('failed_or_missing_tasks'):
             return None
+        if row.get('variability'):      # sampled trials with varied seeds: its own table, never beside a greedy run
+            return None
         if exp == 'categorization' and mode in ('single-label', 'multi-label'):
             if row.get('classification_mode') != mode or row.get('unique_tasks') != tasks:
                 return None

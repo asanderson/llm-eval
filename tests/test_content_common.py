@@ -240,6 +240,61 @@ class ContentExecutionTests(unittest.TestCase):
         self.assertEqual([i[0] for i in identities], ['greedy', None])
         self.assertNotEqual(identities[0][1], identities[1][1])
 
+    def run_with_server(self):
+        with patch('llm_eval.experiments.content_common.HTTPAdapter') as adapter:
+            adapter.return_value.generate.return_value = {'text': 'correct', 'prompt_tokens': 10, 'completion_tokens': 1}
+            self.assertEqual(self.execute()['status'], 'succeeded')
+        seeds = [call.args[2] for call in adapter.return_value.generate.call_args_list]
+        rows = [json.loads(line) for line in (self.root / 'attempt/requests.jsonl').read_text().splitlines()]
+        return seeds, rows, read_json(self.root / 'attempt/metadata.json')
+
+    def test_the_variability_lane_gives_each_measured_trial_a_seed_of_its_own(self):
+        self.real_config()
+        self.case.update(warmups=1, repeats=4, seed=10, temperature=0.7, vary='seed')
+        validate_settings(self.case, 'evaluate')
+        seeds, rows, varied = self.run_with_server()
+        self.assertEqual(seeds, [10, 10, 11, 12, 13])      # the warmup, then four trials
+        self.assertEqual([(row['warmup'], row['repetition'], row['trial_seed']) for row in rows],
+                         [(True, 0, 10), (False, 0, 10), (False, 1, 11), (False, 2, 12), (False, 3, 13)])
+        self.assertEqual(varied['measurement']['vary'], 'seed')
+        del self.case['vary']      # the same case outside the lane: one seed, no new field, another measurement identity
+        seeds, rows, plain = self.run_with_server()
+        self.assertEqual(seeds, [10] * 5)
+        self.assertTrue(all('trial_seed' not in row for row in rows))
+        self.assertNotIn('vary', plain['measurement'])
+        self.assertNotEqual(plain['measurement_sha256'], varied['measurement_sha256'])
+
+    def test_the_variability_lane_needs_sampling_that_a_seed_can_change_and_four_trials(self):
+        self.real_config()
+        lane = dict(self.case, repeats=4, temperature=0.7, vary='seed')
+        validate_settings(lane, 'evaluate')
+        fixture = {'identity': {'harness': 'fixture', 'model': 'original-fixture'}, 'suite': str(self.suite), 'synthetic': True,
+                   'repeats': 4, 'temperature': 0.7, 'vary': 'seed'}
+        validate_settings(fixture, 'fixture')
+        for name, case, message in (('cold', dict(lane, temperature=0), 'temperature above 0'),
+                                    ('greedy', dict(lane, sampling='greedy'), 'temperature 0'),
+                                    ('three trials', dict(lane, repeats=3), 'at least 4'),
+                                    ('another factor', dict(lane, vary='restart'), 'vary must be'),
+                                    ('last seed too large', dict(lane, seed=2 ** 31 - 2), 'seed'),
+                                    ('cold fixture', dict(fixture, temperature=0), 'temperature above 0')):
+            with self.subTest(name), self.assertRaisesRegex(ValueError, message):
+                validate_settings(case, 'evaluate')
+
+    def test_trial_outcomes_count_tasks_by_how_their_varied_trials_ended(self):
+        from llm_eval.experiments.content_common import trial_outcomes
+
+        def trials(task, *passed, status='ok'):
+            return [{'task_id': task, 'warmup': False, 'repetition': index, 'trial_seed': 5 + index, 'status': status,
+                     'quality_pass': value} for index, value in enumerate(passed)]
+        warmup = {'task_id': 'steady', 'warmup': True, 'repetition': 0, 'trial_seed': 5, 'status': 'ok', 'quality_pass': False}
+        rows = [warmup, *trials('steady', True, True, True, True), *trials('mixed', False, True, False, True),
+                *trials('never', False, False, False, False), *trials('faulty', True, True, True, True, status='error'),
+                *trials('cut-short', True, True)]
+        self.assertEqual(trial_outcomes(rows), {'varied': 'seed', 'trials_per_task': 4, 'tasks': 5, 'pass_every_trial': 1,
+                                                'pass_any_trial': 3, 'mixed_tasks': 1, 'incomplete_tasks': 1})
+        plain = [{'task_id': 'steady', 'warmup': False, 'repetition': 0, 'status': 'ok', 'quality_pass': True}]
+        self.assertIsNone(trial_outcomes(plain))      # repetitions outside a lane are replicates, not trials
+
     def test_only_an_invalid_reply_that_the_server_cut_for_length_is_truncated(self):
         from llm_eval.experiments.content_common import truncated
         self.assertTrue(truncated({'status': 'invalid', 'finish_reason': 'length'}))

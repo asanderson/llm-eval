@@ -77,6 +77,24 @@ def summaries(records):
     return result
 
 
+def task_quality(records):
+    """{(job, category, benchmark): (tasks, checked, passed)}: each task counts once, by its first measured request. `checked`
+    are the tasks whose first request has an applicable quality check. A group with a request that names no task is left out."""
+    first,unnamed={},set()
+    for r in records:
+        if r['record_type']!='request' or not r['latest_attempt'] or r['data'].get('warmup'):continue
+        data=r['data'];key=(r['job_id'],data.get('category','unspecified'),data.get('benchmark','unspecified'))
+        if data.get('task_id') is None:unnamed.add(key);continue
+        tasks=first.setdefault(key,{})
+        if data['task_id'] not in tasks or data.get('repetition',0)<tasks[data['task_id']].get('repetition',0):tasks[data['task_id']]=data
+    result={}
+    for key,tasks in first.items():
+        if key in unnamed:continue
+        checked=[r for r in tasks.values() if r.get('quality_check_applicable',r.get('quality_pass') is not None)]
+        result[key]=(len(tasks),len(checked),sum(r.get('quality_pass') is True and r.get('status')=='ok' for r in checked))
+    return result
+
+
 def chart(rows,path,names=None):
     import matplotlib
     matplotlib.use('Agg')
@@ -239,13 +257,15 @@ def build_report(experiment_dir):
         complete=all(x['status'] in {'succeeded','skipped'} for x in coverage)
         synthetic=any(j['parameters'].get('synthetic') for j in jobs)
         status='complete' if complete else 'incomplete'
-        metrics=['| Harness | Model | Category | Requests | Errors or missing | Quality passes | Decision accuracy | Median seconds | Output tokens/s | Job |','|---|---|---|---:|---:|---:|---:|---:|---:|---|']
+        metrics=['| Harness | Model | Category | Tasks | Quality passes by task | Requests | Errors or missing | Decision accuracy | Median seconds | Output tokens/s | Job |','|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|']
+        by_task=task_quality(records)
         who={j['job_id']:identity(j) for j in jobs}
         for row in sorted(summary,key=lambda r:(*who.get(r['job_id'],('unknown','unknown')),r['category'])):
             def fmt(v):return 'unavailable' if v is None else f'{v:.4g}'
             harness,model=who.get(row['job_id'],('unknown','unknown'))
-            passes='unavailable' if not row['quality_check_n'] else f"{round(row['quality_pass_rate']*row['quality_check_n'])}/{row['quality_check_n']}"
-            metrics.append(f"| {harness} | {model} | {row['category']} | {row['requests']} | {row['errors_or_missing']} | {passes} | {fmt(row['decision_accuracy'])} | {fmt(row['elapsed_s_median'])} | {fmt(row['output_tokens_per_wall_second_median'])} | `{row['job_id'][-12:]}` |")
+            tasks,checked,passed=by_task.get((row['job_id'],row['category'],row['benchmark']),(None,0,0))
+            passes=f'{passed}/{checked}' if checked else 'unavailable'
+            metrics.append(f"| {harness} | {model} | {row['category']} | {'unavailable' if tasks is None else tasks} | {passes} | {row['requests']} | {row['errors_or_missing']} | {fmt(row['decision_accuracy'])} | {fmt(row['elapsed_s_median'])} | {fmt(row['output_tokens_per_wall_second_median'])} | `{row['job_id'][-12:]}` |")
         image=os.path.relpath(chart_rel,rel).replace(os.sep,'/')
         text=f"# {exp['experiment_id']} results\n\nStatus: **{status}**. Synthetic fixtures: **{str(synthetic).lower()}**.\n\n"
         text+=f"Campaign: `{plan['campaign_id']}`. Experiment run: `{exp['experiment_run_id']}`. Measured code: `{plan['code_revision']}`.\n\n"
@@ -266,7 +286,7 @@ def build_report(experiment_dir):
             harness,model=identity(j)
             text+=f"| {j['case_id']} | {j['hardware_config_id']} | {j['hardware']['os_id']} | {harness} | {model} | {state['jobs'][j['job_id']]['status']} |\n"
         text+='\n## Measurements by harness and model\n\n'+'\n'.join(metrics)+f'\n\n![Request latency]({image})\n\n'
-        text+='## Interpretation and reproduction\n\nWarmups and superseded attempts remain in raw data and are excluded from summaries. Each job/category is a separate cohort. Missing values remain unknown. Replay cost and generation latency are estimates; an offline oracle is an upper bound. LiveBench upstream grades are exported separately as judgment and benchmark summary records, not relabeled as local smoke scores.\n\n'
+        text+='## Interpretation and reproduction\n\nWarmups and superseded attempts remain in raw data and are excluded from summaries. Each job/category is a separate cohort. Quality counts each task once, by its first measured request; with a fixed seed and temperature 0 the further repetitions repeat one answer and add no quality information. Requests, errors and times count every measured request. The summary files keep the request counts. Missing values remain unknown. Replay cost and generation latency are estimates; an offline oracle is an upper bound. LiveBench upstream grades are exported separately as judgment and benchmark summary records, not relabeled as local smoke scores.\n\n'
         text+='Use the measured code revision and resolved configuration to reconstruct the campaign with your local artifact paths and credential references. Verify the recorded input hashes. Run `llm-eval plan --campaign YOUR_CAMPAIGN.json` before `llm-eval run --campaign YOUR_CAMPAIGN.json`. Synthetic results do not establish model quality or hardware performance.\n'
         (dest/'README.md').write_bytes(text.replace('\r\n','\n').replace('\r','\n').encode('utf-8'))
         manifest={'schema_version':2,'experiment_id':exp['experiment_id'],'experiment_run_id':exp['experiment_run_id'],

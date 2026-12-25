@@ -5,7 +5,7 @@ import statistics
 import unicodedata
 
 from llm_eval.core.contracts import fields
-from llm_eval.experiments.content_common import truncated
+from llm_eval.experiments.content_common import trial_outcomes, truncated
 from .workload import strict_json
 
 
@@ -100,7 +100,9 @@ def aggregate(rows, planned_tasks=()):
              and isinstance(row.get('elapsed_s'), (float, int)) and not isinstance(row['elapsed_s'], bool)
              and math.isfinite(row['elapsed_s']) and row['elapsed_s'] >= 0]
     passed = sum(row.get('status') == 'ok' and row.get('quality_pass', False) for row in tasks)
-    return {'distinct_tasks': count, 'distinct_sources': len({row['source_sha256'] for row in tasks}),
+    lane = trial_outcomes(measured)
+    return {**({'variability': lane} if lane else {}),      # absent outside a variability lane
+            'distinct_tasks': count, 'distinct_sources': len({row['source_sha256'] for row in tasks}),
             'proxy_checks_passed': passed, 'proxy_pass_rate': passed / count if count else None,
             'failed_or_missing_tasks': sum(row.get('status') != 'ok' for row in tasks),
             'invalid_tasks': sum(row.get('status') == 'invalid' for row in tasks),
@@ -157,5 +159,18 @@ def report_supplement(records):
                      f"{job['invalid_tasks']} ({job['truncated_tasks']}) | "
                      f"{number(job['key_fact_recall'])} | {number(job['rouge_l_f1_macro'])} | "
                      f"{number(job['citation_coverage_macro'])} | {job['human_review_pending_tasks']} |")
+    lanes = [job for job in jobs if job.get('variability')]
+    if lanes:
+        lines += ['', '### Variability lane', '',
+                  'In these jobs the measured trials of a task differ in the seed, at the temperature of the case. A task '
+                  'passes a trial when its proxy checks pass. Quality above is the first trial; the columns below say how many '
+                  'tasks pass every trial and how many pass at least one. All planned tasks are the denominator. '
+                  'The proxy limits above apply to every trial.', '',
+                  '| Job | Varied | Trials per task | First trial passes | Pass every trial | Pass any trial | Mixed tasks |',
+                  '|---|---|---:|---:|---:|---:|---:|']
+        for job in lanes:
+            lane, tasks = job['variability'], job['distinct_tasks']
+            lines.append(f"| {job['job_id']} | {lane['varied']} | {lane['trials_per_task']} | {job['proxy_checks_passed']}/{tasks} | "
+                         f"{lane['pass_every_trial']}/{tasks} | {lane['pass_any_trial']}/{tasks} | {lane['mixed_tasks']} |")
     return {'metric_version': 1, 'quality_repetition_policy': 'first measured attempt per distinct task',
             'human_review_required': True, 'jobs': jobs}, '\n'.join(lines) + '\n'

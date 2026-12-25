@@ -104,6 +104,27 @@ Record effective CPU threads, expert placement, GPU layers, KV type/location, pr
 
 Repeated identical prompts may hit prefix caches. Set and record a cache policy; either disable prompt reuse on the server for uncached-prefill experiments or label the test cached. Warmup != cold-start measurement. Cold-load comparisons require an explicitly controlled fresh process and disk-cache state; do not call OS cache-dropping commands or reboot automatically.
 
+### Repetitions and the variability lane
+
+**Repetitions repeat one answer.** The content experiments send the measured repetitions of a task with one seed at temperature 0. The published categorization, summarization and visual analysis jobs hold 8,832 tasks with two or three measured requests, and not one has a pass beside a failure; in two summarization tasks an invalid answer stands beside a valid answer that fails. So the repetitions are timing samples. Quality counts each task once, by its first measured request, and a job with 8 tasks and 24 requests holds 8 quality observations. The share of tasks that pass every repetition would equal the accuracy and says nothing about reliability.
+
+**A variability lane asks how often one task succeeds.** It runs each task k times, k of 4 or more, and changes one thing between the trials. It reports three numbers per model and server: the first-trial pass rate, the share of tasks that pass every trial, and the share that pass at least one. The gap between the last two is the share of tasks whose outcome depends on the trial.
+
+| Varied | What the trials share | What the spread estimates | State |
+|---|---|---|---|
+| `seed` | Prompt, server process, temperature above 0 and every other sampling setting | How often a request succeeds when the deployment samples: the variation a user meets by asking again | Built: `vary: seed` in a content case |
+| Server restart | Prompt, seed and settings | Variation from the server's state at fixed settings: caches, load order, placement, kernels that are not deterministic | Defined, not built |
+| Rephrasing | Seed, settings and the meaning of the input | Sensitivity to wording that does not change the task. This is robustness, not run-to-run noise | Defined, not built |
+
+Rules for a lane:
+
+1. Change one thing. A lane that varies the seed keeps the server process, and one that restarts keeps the seed.
+2. Use the sampling settings of the deployment. At temperature 0 a seed changes nothing, so the runner refuses `vary: seed` there; it also refuses fewer than four trials. Trial r runs with `seed` + r, the warmup with `seed`, and each request row records its `trial_seed`.
+3. Keep a lane apart from the greedy runs. Its measurement identity differs, it earns no place in the top five, and its first-trial pass rate is not comparable with a temperature 0 run of the same model.
+4. Read small numbers as counts. With 4 tasks, "3 of 4 pass every trial" is a description of those four tasks.
+
+Summarization reports a lane in a table of its own. The other content experiments accept the setting and record the trial seeds; their reports do not show the two shares yet. No lane has run.
+
 ## Metric definitions
 
 | Field | Meaning |

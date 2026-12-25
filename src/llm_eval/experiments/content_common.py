@@ -19,7 +19,9 @@ from llm_eval.telemetry import Sampler, host_snapshot
 
 
 CASE_FIELDS = {'identity', 'suite', 'config', 'repeats', 'warmups', 'max_output_tokens',
-               'seed', 'temperature', 'synthetic', 'save_outputs', 'sampling'}
+               'seed', 'temperature', 'synthetic', 'save_outputs', 'sampling', 'vary'}
+VARIED = ('seed',)      # what a variability lane may change between the measured trials of a task
+MIN_TRIALS = 4
 CONFIG_REQUIRED = {'platform', 'protocol', 'endpoint', 'model_id', 'served_model',
                    'model_revision', 'model_sha256', 'template_sha256', 'backend_version',
                    'quantization', 'context_tokens', 'timeout_s', 'placement_notes'}
@@ -61,6 +63,14 @@ def validate_settings(case, mode, *, allowed_fields=(), required_fields=()):
         raise ValueError('sampling must be one of: ' + ', '.join(SAMPLING_MODES))
     if case.get('synthetic', False):      # a fixture sends nothing, but the mode's temperature rule still holds
         sampling_fields(sampling, None, case.get('temperature', 0))
+    if 'vary' in case:      # a variability lane: the measured trials of a task differ in one declared thing
+        if case['vary'] not in VARIED:
+            raise ValueError('vary must be one of: ' + ', '.join(VARIED))
+        if case.get('repeats', 3) < MIN_TRIALS:
+            raise ValueError(f'A variability lane needs at least {MIN_TRIALS} measured trials (repeats)')
+        if case.get('temperature', 0) <= 0:
+            raise ValueError('vary seed needs a temperature above 0: at temperature 0 a seed changes nothing')
+        integer(case.get('seed', 0) + case.get('repeats', 3) - 1, 'the seed of the last trial', 0, 2 ** 31 - 1)
     config = case.get('config')
     if config is None:
         if not case.get('synthetic', False):
@@ -132,6 +142,24 @@ def truncated(row):
     return row.get('status') == 'invalid' and row.get('finish_reason') == 'length'
 
 
+def trial_outcomes(rows):
+    """How the tasks of a variability lane ended over their measured trials, or None when no row belongs to a lane. A task
+    passes a trial when the request succeeded and its quality check passed. A task with fewer trials than the others is
+    incomplete and cannot pass every trial. Repetitions outside a lane are replicates of one answer and are not counted."""
+    trials = {}
+    for row in rows:
+        if not row.get('warmup') and 'trial_seed' in row:
+            trials.setdefault(row['task_id'], []).append(row.get('status') == 'ok' and row.get('quality_pass') is True)
+    if not trials:
+        return None
+    most = max(map(len, trials.values()))
+    return {'varied': 'seed', 'trials_per_task': most, 'tasks': len(trials),
+            'pass_every_trial': sum(len(passed) == most and all(passed) for passed in trials.values()),
+            'pass_any_trial': sum(any(passed) for passed in trials.values()),
+            'mixed_tasks': sum(any(passed) and not all(passed) for passed in trials.values()),
+            'incomplete_tasks': sum(len(passed) < most for passed in trials.values())}
+
+
 def execute_tasks(job, output, root, tasks, *, benchmark, messages, score, fixture_response, suite_record=None):
     """Write every attempt, including failures, plus a pre-request task denominator.
 
@@ -162,6 +190,8 @@ def execute_tasks(job, output, root, tasks, *, benchmark, messages, score, fixtu
                     ('seed', 0), ('temperature', 0), ('synthetic', False))}
     if case.get('sampling', 'engine') != 'engine':      # absent for `engine`: earlier fingerprints stay as they were
         measurement['sampling'] = case['sampling']
+    if 'vary' in case:      # absent outside a variability lane, for the same reason
+        measurement['vary'] = case['vary']
     experiment_settings = {key: value for key, value in case.items() if key not in CASE_FIELDS}
     fingerprint = digest({'config': config, 'measurement': measurement, 'suite_sha256': suite_hash,
                           'experiment_settings': experiment_settings})
@@ -189,6 +219,10 @@ def execute_tasks(job, output, root, tasks, *, benchmark, messages, score, fixtu
                        'suite_sha256': suite_hash, 'measurement_sha256': fingerprint,
                        **{key: None for key in MEASUREMENTS},
                        'token_count_source': 'not_measured' if synthetic else 'unavailable'}
+                # In a variability lane measured trial r runs with seed + r; a warmup runs with the seed itself.
+                seed = measurement['seed'] + (0 if warmup or 'vary' not in measurement else index - warmups)
+                if 'vary' in measurement:
+                    row['trial_seed'] = seed
                 start = time.perf_counter()
                 try:
                     prompt = messages(task, case)
@@ -196,8 +230,7 @@ def execute_tasks(job, output, root, tasks, *, benchmark, messages, score, fixtu
                     if synthetic:
                         text = fixture_response(task)
                     else:
-                        result = adapter.generate(prompt, measurement['max_output_tokens'],
-                                                  measurement['seed'], measurement['temperature'])
+                        result = adapter.generate(prompt, measurement['max_output_tokens'], seed, measurement['temperature'])
                         text = result['text']
                         row.update({key: result.get(key) for key in (*MEASUREMENTS, 'token_count_source')})
                     if not isinstance(text, str):

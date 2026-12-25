@@ -58,11 +58,29 @@ class ReportingTests(unittest.TestCase):
         self.assertEqual(manifest['status'],'incomplete')
         readme=(dest/'README.md').read_text(encoding='utf-8')
         self.assertIn('## Measurements by harness and model',readme)
-        self.assertIn('| fixed | fixed | math | 2 | 1 | unavailable | 0.5 | 2 | unavailable | `job` |',readme)
+        self.assertIn('| Harness | Model | Category | Tasks | Quality passes by task | Requests | Errors or missing | Decision accuracy | Median seconds | Output tokens/s | Job |',readme)
+        self.assertIn('| fixed | fixed | math | unavailable | unavailable | 2 | 1 | 0.5 | 2 | unavailable | `job` |',readme)      # these rows name no task
         self.assertIn('| fixed | fixture | fixture | fixed | fixed | failed |',readme)
         self.assertEqual(read_json(dest/'benchmark-summary.json')[0]['data']['score'],'0')
         fingerprint=spec['report_fingerprint'];build_report(self.experiment)
         self.assertEqual(validate_bundle(self.report)[0]['report_fingerprint'],fingerprint)
+
+    def test_quality_counts_each_task_once_and_time_counts_every_request(self):
+        out=self.campaign/'experiments/routing/jobs/job/attempt'
+        def request(task,repetition,passed,**extra):
+            return {'category':'math','benchmark':'fixture','task_id':task,'repetition':repetition,'status':'ok','warmup':False,'synthetic':True,
+                    'quality_check_applicable':True,'quality_pass':passed,'elapsed_s':2,**extra}
+        rows=[request('a',0,True),request('a',1,True),request('a',2,True),      # passes: counted once
+              request('b',1,True),request('b',0,False),request('b',2,True),      # its first measured request failed
+              request('c',0,True,status='invalid',quality_pass=False),request('c',1,True),request('c',2,True),      # an invalid first answer
+              request('d',0,True,quality_check_applicable=False),request('d',1,True,quality_check_applicable=False),      # no check applies
+              request('a',0,False,warmup=True)]
+        (out/'requests.jsonl').write_text('\n'.join(json.dumps(r) for r in rows)+'\n')
+        report=build_report(self.experiment);dest=report/'bundle'/read_json(report/'publication.json')['report_path']
+        readme=(dest/'README.md').read_text(encoding='utf-8')
+        self.assertIn('| fixed | fixed | math | 4 | 1/3 | 11 | 1 | unavailable | 2 | unavailable | `job` |',readme)
+        self.assertIn('Quality counts each task once, by its first measured request',readme)
+        self.assertEqual(read_json(dest/'summary.json')[0]['quality_check_n'],9)      # the summary files keep their request counts
 
     def test_size_tamper_and_dry_run(self):
         self.assertTrue(publish_report(self.report,ROOT,dry_run=True)['dry_run'])
@@ -146,8 +164,10 @@ def text_digests(report):
 
 PUBLICATION='docs/results/llm-routing/campaign-20261112T000000Z-0000abcd-routing/'
 # Computed with the reporting code before package F (d3c7cc7) for fixed_routing_report, whose campaign names the former id.
+# README.md was computed again on 2026-12-25, when the measurements table got its task columns and the interpretation
+# its sentence on them (it was f1a6550e…9454b); the other six files are as before.
 BASE_TEXT_DIGESTS={k:v for k,v in {
-    PUBLICATION+'README.md':'f1a6550e5d04b8bea7f2de1f9b224eb008a27885a3ea4b64c9b75042edd9454b',
+    PUBLICATION+'README.md':'84afdd4b08a400f8ca0b256b51d5513eef1797c8003eb96281b43cd2b8210bc8',
     PUBLICATION+'benchmark-summary.csv':'8333f1dca0f881692f30a4b843dee3428c8162741bb4b1dac8e5b663689732d1',
     PUBLICATION+'benchmark-summary.json':'a260f71a5b074a57fd4c80d4781d10e358a86fa133fbe6f891bb49420d350f47',
     PUBLICATION+'raw/measurements.jsonl.gz':'53f8943aeb558f8346c200a2ae526ab1fdfadb464eb2bcc70675fba539be8f87',
