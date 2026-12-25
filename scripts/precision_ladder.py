@@ -15,6 +15,8 @@ from pathlib import Path
 import statistics
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))      # a checkout runs it without an installed package
+
 from llm_eval import ladders
 from llm_eval.common import digest
 from llm_eval.reporting import evidence

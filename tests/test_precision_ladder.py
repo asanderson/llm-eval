@@ -3,7 +3,10 @@ import gzip
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -167,6 +170,13 @@ class LadderComparisonTests(unittest.TestCase):
         with contextlib.redirect_stdout(printed):
             self.assertEqual(self.ladder.main(['--root', str(self.root)]), 0)
         self.assertIn('No published job loaded a file of a declared ladder.', printed.getvalue())
+
+    def test_the_script_runs_from_a_checkout_whose_package_is_not_installed(self):
+        environment = {key: value for key, value in os.environ.items() if key != 'PYTHONPATH'}
+        done = subprocess.run([sys.executable, str(ROOT / 'scripts/precision_ladder.py'), '--root', str(self.root)],
+                              capture_output=True, text=True, env=environment, cwd=self.root, timeout=120)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn('No published job loaded a file of a declared ladder.', done.stdout)
 
 
 if __name__ == '__main__':
