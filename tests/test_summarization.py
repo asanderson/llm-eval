@@ -148,6 +148,30 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(metrics['failed_or_missing_tasks'], 2)
         self.assertEqual(metrics['timing_all_measured_repetitions']['requests'], 1)
 
+    def cut_malformed_and_whole(self):
+        task = self.loaded()
+        empty = {'task_id': task['id'], 'category': task['category'], **score(None, task)}
+        whole = json.dumps(task['fixture_response'])
+        def reply(name, text, finish_reason):
+            return {**empty, 'status': 'ok', **score(text, task), 'task_id': name, 'warmup': False, 'repetition': 0,
+                    'synthetic': False, 'finish_reason': finish_reason}
+        return [reply('cut', whole[:20], 'length'), reply('malformed', 'Mina will send the plan.', 'stop'),
+                reply('whole-at-cap', whole, 'length')]
+
+    def test_invalid_summaries_cut_for_length_are_counted_apart(self):
+        metrics = aggregate(self.cut_malformed_and_whole())
+        self.assertEqual((metrics.get('invalid_tasks'), metrics.get('truncated_tasks')), (2, 1))
+        self.assertEqual((metrics['failed_or_missing_tasks'], metrics['proxy_checks_passed']), (2, 1))
+
+    def test_report_table_shows_how_many_invalid_summaries_were_cut_for_length(self):
+        records = [{'job_id': 'j', 'attempt_id': 'a', 'latest_attempt': True, 'record_type': 'request', 'data': row}
+                   for row in self.cut_malformed_and_whole()]
+        markdown = report_supplement(records)[1]
+        self.assertIn('| Invalid (truncated) |', markdown)
+        self.assertIn('| 2 (1) |', markdown)
+        self.assertIn('cut for length (finish reason `length`), as when a reply reaches the output cap', markdown)
+        self.assertIn('broke the output contract or exceeded a declared token budget', markdown)
+
     def test_report_ignores_superseded_attempts_and_labels_proxy_limitations(self):
         task = self.loaded()
         row = dict(score(json.dumps(task['fixture_response']), task), task_id='meeting',

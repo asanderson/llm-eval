@@ -135,6 +135,31 @@ class MetricTests(unittest.TestCase):
         self.assertEqual((report['unique_tasks'], report['missing_tasks'], report['accuracy']), (2, 1, .5))
         self.assertIn({'expected': 'delivery', 'predicted': '<missing>', 'count': 1}, report['confusion'])
 
+    def reply(self, name, text, finish_reason):
+        from llm_eval.experiments.categorization.workload import score
+        return {'task_id': name, 'status': 'ok', 'warmup': False, 'repetition': 0, 'elapsed_s': 2, 'synthetic': False,
+                **score(text, task(['billing'])), 'finish_reason': finish_reason}
+
+    def cut_malformed_and_whole(self):
+        whole = '{"labels":["billing"],"abstain":false}'
+        return [self.reply('cut', whole[:12], 'length'), self.reply('malformed', 'billing', 'stop'),
+                self.reply('whole-at-cap', whole, 'length')]
+
+    def test_invalid_output_cut_for_length_is_counted_apart(self):
+        from llm_eval.experiments.categorization.metrics import classification_metrics
+        result = classification_metrics(self.cut_malformed_and_whole())
+        self.assertEqual((result['invalid_predictions'], result.get('truncated_predictions')), (2, 1))
+        self.assertEqual(result['accuracy'], 1 / 3)
+
+    def test_report_table_shows_how_many_invalid_outputs_were_cut_for_length(self):
+        from llm_eval.experiments.categorization.metrics import report_supplement
+        records = [{'job_id': 'j', 'attempt_id': 'a', 'record_type': 'request', 'latest_attempt': True, 'data': row}
+                   for row in self.cut_malformed_and_whole()]
+        markdown = report_supplement(records)[1]
+        self.assertIn('| Invalid (truncated) / error / missing |', markdown)
+        self.assertIn('| 2 (1) / 0 / 0 |', markdown)
+        self.assertIn('cut for length (finish reason `length`), as when a reply reaches the output cap', markdown)
+
 
 class FrozenInputTests(unittest.TestCase):
     def test_suite_validates_taxonomy_labels_modes_and_source_bytes(self):

@@ -210,6 +210,15 @@ experiment's per-task table. `distinct_sources` separately counts unique source
 SHA256 values; multiple task IDs may legitimately evaluate different summary
 objectives over the same source. Warmups and superseded attempts are excluded.
 
+The experiment table also counts the invalid tasks and, in parentheses, the
+**truncated** ones: invalid answers that the server cut for length, where the
+request ended with finish reason `length`, as when an answer reaches the output
+cap `max_output_tokens`. `summarization-summary.json` records them as
+`invalid_tasks` and `truncated_tasks`. A truncated answer stays a failed task.
+The count separates a cap that the model exhausted, for example on hidden
+reasoning, from a complete answer in the wrong format. It does not show that a
+higher cap would have given a valid answer.
+
 Review all generated summaries for supported facts, major omissions, negation,
 attribution and chronological consistency. To retain outputs locally, set case
 `save_outputs: true`; by default only output hashes and metrics are stored. To

@@ -240,6 +240,15 @@ class ContentExecutionTests(unittest.TestCase):
         self.assertEqual([i[0] for i in identities], ['greedy', None])
         self.assertNotEqual(identities[0][1], identities[1][1])
 
+    def test_only_an_invalid_reply_that_the_server_cut_for_length_is_truncated(self):
+        from llm_eval.experiments.content_common import truncated
+        self.assertTrue(truncated({'status': 'invalid', 'finish_reason': 'length'}))
+        self.assertFalse(truncated({'status': 'invalid', 'finish_reason': 'stop'}))
+        self.assertFalse(truncated({'status': 'invalid', 'finish_reason': None}))
+        self.assertFalse(truncated({'status': 'ok', 'finish_reason': 'length'}))      # a whole answer that ended at the cap
+        self.assertFalse(truncated({'status': 'error', 'finish_reason': None}))
+        self.assertFalse(truncated({'status': 'missing'}))
+
 
 if __name__ == '__main__':
     unittest.main()
