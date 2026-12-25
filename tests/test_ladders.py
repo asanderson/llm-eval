@@ -86,5 +86,55 @@ class ShippedLadderTests(unittest.TestCase):
         self.assertGreaterEqual(shared, 1)      # the Q8_0 rung of gemma4-31b is the catalog's artifact
 
 
+class LadderCampaignTests(unittest.TestCase):
+    EXPERIMENTS = {'entity-recognition': 'extraction', 'financial-analysis': 'report-qa'}
+    PLATFORMS = ('raider-windows', 'raider-wsl', 'raider-ubuntu')
+
+    def planned(self, platform):
+        from llm_eval.orchestration.planner import compile_campaign
+        return compile_campaign(ROOT / f'configs/examples/precision-ladder/{platform}/campaign.json', ROOT)['jobs']
+
+    def test_the_example_campaigns_plan_every_rung_with_the_pins_of_its_ladder(self):
+        from llm_eval.ladders import load, rungs
+        declared = load(ROOT)
+        by_hash = rungs(declared)
+        expected = {(item['id'], rung['precision']) for item in declared for rung in item['rungs']}
+        for platform in self.PLATFORMS:
+            with self.subTest(platform=platform):
+                jobs = self.planned(platform)
+                self.assertEqual(len(jobs), len(self.EXPERIMENTS) * len(expected))
+                for experiment, mode in self.EXPERIMENTS.items():
+                    seen = set()
+                    for job in (job for job in jobs if job['experiment_id'] == experiment):
+                        self.assertEqual((job['mode'], job['status'], job['hardware_config_id']), (mode, 'planned', platform))
+                        config = job['parameters']['config']
+                        rung = by_hash[config['model_sha256']]
+                        item = next(item for item in declared if item['id'] == rung['id'])
+                        seen.add((rung['id'], rung['precision']))
+                        self.assertEqual((config['quantization'], config['model_id'], config['platform']),
+                                         (rung['precision'], item['model_id'], 'llama.cpp'))
+                        self.assertEqual(config['model_revision'],
+                                         f"huggingface.co/{item['source_repo']} revision {item['source_revision']}")
+                        self.assertEqual(job['parameters']['identity'],
+                                         {'harness': 'llama.cpp', 'model': f"{item['model_id']}-{rung['precision'].lower()}-json"})
+                    self.assertEqual(seen, expected)
+
+    def test_the_rungs_of_a_ladder_differ_in_nothing_but_the_file(self):
+        from llm_eval.ladders import load, rungs
+        by_hash = rungs(load(ROOT))
+        groups = {}
+        for job in self.planned('raider-windows'):
+            parameters = json.loads(json.dumps(job['parameters']))
+            config = parameters['config']
+            ladder_id = by_hash[config['model_sha256']]['id']
+            parameters.pop('identity')
+            for key in ('model_sha256', 'quantization'):
+                config.pop(key)
+            groups.setdefault((job['experiment_id'], ladder_id), set()).add(json.dumps(parameters, sort_keys=True))
+        self.assertEqual(len(groups), 4)
+        for key, variants in groups.items():
+            self.assertEqual(len(variants), 1, key)
+
+
 if __name__ == '__main__':
     unittest.main()

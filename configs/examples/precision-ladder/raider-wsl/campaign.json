@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "id": "precision-ladder-raider-wsl",
+  "inventory": "inventory.json",
+  "phases": [
+    {
+      "id": "entities",
+      "experiments": [
+        {
+          "id": "entity-recognition",
+          "version": 1,
+          "mode": "extraction",
+          "cases": [
+            "ladder-gemma4-31b-q4_k_m",
+            "ladder-gemma4-31b-q6_k",
+            "ladder-gemma4-31b-q8_0",
+            "ladder-gemma4-e4b-q4_k_m",
+            "ladder-gemma4-e4b-q8_0",
+            "ladder-gemma4-e4b-bf16"
+          ],
+          "hardware_configs": [
+            "raider-wsl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "experiments": [
+        {
+          "id": "financial-analysis",
+          "version": 1,
+          "mode": "report-qa",
+          "cases": [
+            "ladder-gemma4-31b-q4_k_m",
+            "ladder-gemma4-31b-q6_k",
+            "ladder-gemma4-31b-q8_0",
+            "ladder-gemma4-e4b-q4_k_m",
+            "ladder-gemma4-e4b-q8_0",
+            "ladder-gemma4-e4b-bf16"
+          ],
+          "hardware_configs": [
+            "raider-wsl"
+          ]
+        }
+      ]
+    }
+  ],
+  "execution": {
+    "max_parallel_jobs": 1,
+    "measurement_isolation": "physical-host"
+  },
+  "reporting": {
+    "on_experiment_end": true,
+    "include_outputs": false,
+    "publish": {
+      "mode": "none"
+    }
+  }
+}
