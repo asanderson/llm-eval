@@ -44,6 +44,15 @@ class RankingTest(unittest.TestCase):
         self.assertEqual(ordered([job('a'), job('b'), job('different', 10, output_cap=99)]),
                          [('a', .8), ('b', .8)])
 
+    def test_a_variability_lane_job_earns_no_place(self):
+        def summary(model, **row):
+            return job(model, experiment='summarization', mode='evaluate',
+                       task_scores=[{'distinct_tasks': 5, 'proxy_pass_rate': .8, 'key_fact_recall': .9, **row}])
+        lane = {'varied': 'seed', 'trials_per_task': 4, 'tasks': 5, 'pass_every_trial': 3, 'pass_any_trial': 5,
+                'mixed_tasks': 2, 'incomplete_tasks': 0}
+        self.assertEqual(ordered([summary('plain'), summary('sampled', variability=lane)]), [('plain', .8)])
+        self.assertEqual(ordered([summary('plain'), summary('other')]), [('other', .8), ('plain', .8)])
+
     def test_tie_count_includes_eligible_pairs_outside_five_and_excludes_variants(self):
         runs = [job(str(i), 10, i) for i in range(7)]
         runs += [job('0-json', 10, 8, model_key='0'), job('other', 9), job('bad', status='failed')]
@@ -218,17 +227,6 @@ class RankingTest(unittest.TestCase):
             self.assertIn(f'## {name}\n', page)
         for path in re.findall(r'\]\((results/[^ )#]+)', page):      # without the anchor of a section
             self.assertTrue((root / 'docs' / path).is_file(), path)
-
-
-class VariabilityLaneTests(unittest.TestCase):
-    def test_a_variability_lane_job_earns_no_place(self):
-        def summary(model, **row):
-            return job(model, experiment='summarization', mode='evaluate',
-                       task_scores=[{'distinct_tasks': 5, 'proxy_pass_rate': .8, 'key_fact_recall': .9, **row}])
-        lane = {'varied': 'seed', 'trials_per_task': 4, 'tasks': 5, 'pass_every_trial': 3, 'pass_any_trial': 5,
-                'mixed_tasks': 2, 'incomplete_tasks': 0}
-        self.assertEqual(ordered([summary('plain'), summary('sampled', variability=lane)]), [('plain', .8)])
-        self.assertEqual(ordered([summary('plain'), summary('other')]), [('other', .8), ('plain', .8)])
 
 
 if __name__ == '__main__':

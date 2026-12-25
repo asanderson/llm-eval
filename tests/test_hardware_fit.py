@@ -1959,7 +1959,8 @@ class CampaignTests(TempCase):
         self.assertEqual([(r['category'], r['benchmark'], r['requests'], r['successful_requests'], r['quality_check_n'], r['decision_labelled_n'])
                           for r in read_json(dest / 'summary.json')],
                          [('exceeds-vram', 'fit-projection', 1, 1, 0, 0), ('fits', 'fit-projection', 4, 4, 0, 0)])
-        self.assertIn('| projection | smoke | fits | 4 | 0 | unavailable | unavailable | unavailable | unavailable |', (dest / 'README.md').read_text(encoding='utf-8'))
+        # Four tasks without a quality check, then four requests without an error: tasks, quality by task, requests, errors.
+        self.assertIn('| projection | smoke | fits | 4 | unavailable | 4 | 0 | unavailable | unavailable | unavailable |', (dest / 'README.md').read_text(encoding='utf-8'))
         # Every row and the whole metadata reach the raw archive as written: no key is dropped or rewritten by the report.
         records = raw_records(report)
         self.assertEqual([r['data'] for r in records if r['record_type'] == 'request'],

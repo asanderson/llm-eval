@@ -213,6 +213,19 @@ class SummaryTests(unittest.TestCase):
         self.assertIn('synthetic', markdown.lower())
 
 
+    def test_the_variability_example_differs_from_the_ordinary_case_in_the_lane_settings_only(self):
+        cases = ROOT / 'experiments/summarization/cases'
+        lane = read_json(cases / 'ollama-inkling2-mini-vary-seed.example.json')['parameters']
+        plain = read_json(cases / 'ollama-inkling2-mini.example.json')['parameters']
+        validate(dict(lane, suite=str(ROOT / 'experiments/summarization/workloads/original-v1.json')), ROOT, 'evaluate')
+        self.assertEqual((lane['vary'], lane['repeats'], lane['temperature'], lane.get('sampling', 'engine')), ('seed', 5, 0.7, 'engine'))
+        self.assertEqual(lane['identity'], {'harness': 'ollama', 'model': plain['config']['model_id'] + '-vary-seed'})
+        same = lambda case: {key: value for key, value in case.items() if key not in ('vary', 'repeats', 'temperature', 'identity')}
+        self.assertEqual(same(lane), same(plain))
+        registered = read_json(ROOT / 'experiments/summarization/experiment.json')['cases']
+        self.assertEqual(registered['ollama-inkling2-mini-vary-seed'], 'cases/ollama-inkling2-mini-vary-seed.example.json')
+
+
 class SummaryCampaignTests(unittest.TestCase):
     def test_all_example_plans_freeze_sources(self):
         from llm_eval.orchestration.planner import compile_campaign

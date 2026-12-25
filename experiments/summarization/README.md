@@ -210,6 +210,17 @@ experiment's per-task table. `distinct_sources` separately counts unique source
 SHA256 values; multiple task IDs may legitimately evaluate different summary
 objectives over the same source. Warmups and superseded attempts are excluded.
 
+A case with `vary: seed` is a [variability
+lane](../../docs/METHODOLOGY.md#repetitions-and-the-variability-lane): the
+measured trials of a task run with seeds of their own (`seed` + trial) at a
+temperature above 0, with at least four trials. Quality stays the first trial.
+The report then has a second table with the tasks that pass every trial and
+those that pass at least one, over all planned tasks, and the summary records
+them under `variability`. `cases/ollama-inkling2-mini-vary-seed.example.json`
+differs from the ordinary example in these settings only: five trials at
+temperature 0.7, which stands for the temperature of the deployment. A lane job
+is not ranked. No lane has run.
+
 The experiment table also counts the invalid tasks and, in parentheses, the
 **truncated** ones: invalid answers that the server cut for length, where the
 request ended with finish reason `length`, as when an answer reaches the output
