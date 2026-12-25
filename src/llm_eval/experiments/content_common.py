@@ -126,6 +126,12 @@ def suite_lines(report):
             for line in ('', f'Test set `{name}`, license {plain(license_text)}: {plain(origin)}')]
 
 
+def truncated(row):
+    """True for an invalid reply that the server cut for length (finish reason `length`), as when it reaches the output cap.
+    The reply ended before it met its output contract; whether a higher cap would have given a valid answer is not known."""
+    return row.get('status') == 'invalid' and row.get('finish_reason') == 'length'
+
+
 def execute_tasks(job, output, root, tasks, *, benchmark, messages, score, fixture_response, suite_record=None):
     """Write every attempt, including failures, plus a pre-request task denominator.
 

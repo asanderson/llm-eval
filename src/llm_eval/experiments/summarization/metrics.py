@@ -5,6 +5,7 @@ import statistics
 import unicodedata
 
 from llm_eval.core.contracts import fields
+from llm_eval.experiments.content_common import truncated
 from .workload import strict_json
 
 
@@ -102,6 +103,8 @@ def aggregate(rows, planned_tasks=()):
     return {'distinct_tasks': count, 'distinct_sources': len({row['source_sha256'] for row in tasks}),
             'proxy_checks_passed': passed, 'proxy_pass_rate': passed / count if count else None,
             'failed_or_missing_tasks': sum(row.get('status') != 'ok' for row in tasks),
+            'invalid_tasks': sum(row.get('status') == 'invalid' for row in tasks),
+            'truncated_tasks': sum(truncated(row) for row in tasks),      # a part of the invalid tasks
             'key_facts_total': fact_total, 'key_facts_covered': covered,
             'key_fact_recall': covered / fact_total if fact_total else None,
             'rouge_l_f1_macro': sum(row.get('rouge_l_f1', 0) for row in tasks if row.get('status') == 'ok') / count if count else None,
@@ -139,14 +142,19 @@ def report_supplement(records):
              'entailment or completeness. Every task still needs human review for factual claims, omissions, '
              'negation, attribution and chronology.', '',
              'Quality uses the first measured repetition per task. Failed and missing tasks remain in its denominator; '
-             'timing uses all successful measured repetitions. Synthetic fixtures have no inference timings.', '',
-             '| Job | Evidence | Tasks | Proxy checks passed | Key-fact recall | ROUGE-L F1 | Citation coverage | Human review pending |',
-             '|---|---|---:|---:|---:|---:|---:|---:|']
+             'timing uses all successful measured repetitions. Synthetic fixtures have no inference timings. '
+             'Invalid counts the replies that broke the output contract or exceeded a declared token budget. The figure in '
+             'parentheses is the truncated part, which the server cut for length (finish reason `length`), as when a reply '
+             'reaches the output cap `max_output_tokens`; whether a higher cap would have made them valid is not known.', '',
+             '| Job | Evidence | Tasks | Proxy checks passed | Invalid (truncated) | Key-fact recall | ROUGE-L F1 | '
+             'Citation coverage | Human review pending |',
+             '|---|---|---:|---:|---:|---:|---:|---:|---:|']
     def number(value):
         return f'{value:.3f}' if value is not None else 'n/a'
     for job in jobs:
         lines.append(f"| {job['job_id']} | {'synthetic fixture' if job['synthetic'] else 'model requests'} | "
                      f"{job['distinct_tasks']} | {job['proxy_checks_passed']}/{job['distinct_tasks']} | "
+                     f"{job['invalid_tasks']} ({job['truncated_tasks']}) | "
                      f"{number(job['key_fact_recall'])} | {number(job['rouge_l_f1_macro'])} | "
                      f"{number(job['citation_coverage_macro'])} | {job['human_review_pending_tasks']} |")
     return {'metric_version': 1, 'quality_repetition_policy': 'first measured attempt per distinct task',

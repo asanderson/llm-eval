@@ -105,6 +105,8 @@ The primary score uses the first measured response per task. A later correct rep
 
 Single-label confusion tables include `<abstain>`, `<invalid>`, `<error>`, and `<missing>` columns. Multi-label reports use the per-class TP/FP/FN counts instead of a multiclass confusion matrix. Counts of distinct tasks and distinct source hashes remain visible when several tasks reuse content.
 
+**Truncated predictions** are the invalid predictions that the server cut for length: the request ended with finish reason `length`, as when a reply reaches the output cap `max_output_tokens`, and the reply did not meet the output contract. The report table shows their count in parentheses after the invalid count, and `categorization-summary.json` records it as `truncated_predictions`. A truncated prediction stays invalid in every score. The count separates a cap that the model exhausted, for example on hidden reasoning, from a complete reply in the wrong format. It does not show that a higher cap would have given a valid or a correct answer.
+
 Latency and token distributions use all successful measured repetitions, including a well-formed incorrect response or abstention. Warmups, failed/invalid requests, and all synthetic responses are excluded. Available metrics include request wall time, first output, first visible output, backend decode/prefill rates, load duration, and token counts. Unavailable observations remain `null`; the number of measurements contributing to each median/p95 is explicit. The telemetry sampler records host and backend process observations when available.
 
 ## Exported evidence

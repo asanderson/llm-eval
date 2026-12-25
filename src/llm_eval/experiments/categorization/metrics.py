@@ -15,6 +15,7 @@ def _accepted(row):
 
 
 def classification_metrics(rows, planned_tasks=()):
+    from llm_eval.experiments.content_common import truncated
     measured = [row for row in rows if not row.get('warmup')]
     first = {}
     for row in measured:
@@ -80,6 +81,7 @@ def classification_metrics(rows, planned_tasks=()):
         'abstentions': sum(row.get('abstained') is True and row.get('status') == 'ok' for row in tasks),
         'unknown_predictions': sum(_accepted(row) and row.get('predicted_labels') == [row['unknown_label']] for row in tasks),
         'invalid_predictions': sum(row.get('status') == 'invalid' for row in tasks),
+        'truncated_predictions': sum(truncated(row) for row in tasks),      # a part of the invalid predictions
         'errors': sum(row.get('status') == 'error' for row in tasks),
         'missing_tasks': sum(row.get('status') == 'missing' for row in tasks),
         'first_request_status': dict(sorted(Counter(row.get('status', 'missing') for row in tasks).items())),
@@ -128,15 +130,19 @@ def report_supplement(records):
     lines = ['## Content categorization', '',
              'Accuracy is exact label-set agreement on the first measured request per distinct task. '
              'Abstentions, invalid outputs, errors, and missing planned tasks remain in the denominator. '
+             'The figure in parentheses after the invalid count is the truncated part: invalid outputs that the server '
+             'cut for length (finish reason `length`), as when a reply reaches the output cap `max_output_tokens`. '
+             'Whether a higher cap would have made them valid is not known. '
              'Macro-F1 includes every declared taxonomy class; a class with no true or predicted positives scores zero. '
              'Timing uses all successful measured repetitions and excludes synthetic fixtures.', '',
              '[Per-class scores, confusion, coverage, and timing](categorization-summary.json)', '',
-             '| Job | Mode | Tasks | Accuracy | Macro-F1 | Micro-F1 | Accepted | Abstain | Invalid / error / missing |',
+             '| Job | Mode | Tasks | Accuracy | Macro-F1 | Micro-F1 | Accepted | Abstain | Invalid (truncated) / error / missing |',
              '|---|---|---:|---:|---:|---:|---:|---:|---:|']
     for row in report:
         def value(key):
             return 'unavailable' if row[key] is None else f'{row[key]:.4g}'
         lines.append(f"| {row['job_id']} | {row['classification_mode']} | {row['unique_tasks']} | "
                      f"{value('accuracy')} | {value('macro_f1')} | {value('micro_f1')} | {row['accepted_tasks']} | "
-                     f"{row['abstentions']} | {row['invalid_predictions']} / {row['errors']} / {row['missing_tasks']} |")
+                     f"{row['abstentions']} | {row['invalid_predictions']} ({row['truncated_predictions']}) / "
+                     f"{row['errors']} / {row['missing_tasks']} |")
     return report, '\n'.join(lines) + '\n'
