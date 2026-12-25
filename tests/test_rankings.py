@@ -220,5 +220,16 @@ class RankingTest(unittest.TestCase):
             self.assertTrue((root / 'docs' / path).is_file(), path)
 
 
+class VariabilityLaneTests(unittest.TestCase):
+    def test_a_variability_lane_job_earns_no_place(self):
+        def summary(model, **row):
+            return job(model, experiment='summarization', mode='evaluate',
+                       task_scores=[{'distinct_tasks': 5, 'proxy_pass_rate': .8, 'key_fact_recall': .9, **row}])
+        lane = {'varied': 'seed', 'trials_per_task': 4, 'tasks': 5, 'pass_every_trial': 3, 'pass_any_trial': 5,
+                'mixed_tasks': 2, 'incomplete_tasks': 0}
+        self.assertEqual(ordered([summary('plain'), summary('sampled', variability=lane)]), [('plain', .8)])
+        self.assertEqual(ordered([summary('plain'), summary('other')]), [('other', .8), ('plain', .8)])
+
+
 if __name__ == '__main__':
     unittest.main()

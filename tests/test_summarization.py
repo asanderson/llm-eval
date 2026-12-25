@@ -172,6 +172,33 @@ class SummaryTests(unittest.TestCase):
         self.assertIn('cut for length (finish reason `length`), as when a reply reaches the output cap', markdown)
         self.assertIn('broke the output contract or exceeded a declared token budget', markdown)
 
+    def lane_rows(self):
+        """Three tasks, four trials each: one passes every trial, one passes the second and fourth, one never passes."""
+        task = self.loaded()
+        empty = {'task_id': task['id'], 'category': task['category'], **score(None, task)}
+        good, bad = json.dumps(task['fixture_response']), json.dumps({'bullets': [{'text': 'Nothing happened.', 'source_ids': ['s1']}]})
+        return [{**empty, 'status': 'ok', **score(good if passed else bad, task), 'task_id': name, 'warmup': False,
+                 'repetition': index, 'trial_seed': 7 + index, 'synthetic': False}
+                for name, outcomes in (('steady', (1, 1, 1, 1)), ('mixed', (0, 1, 0, 1)), ('never', (0, 0, 0, 0)))
+                for index, passed in enumerate(outcomes)]
+
+    def test_a_variability_lane_reports_tasks_that_pass_every_trial_and_any_trial(self):
+        metrics = aggregate(self.lane_rows())
+        self.assertEqual(metrics['variability'], {'varied': 'seed', 'trials_per_task': 4, 'tasks': 3, 'pass_every_trial': 1,
+                                                  'pass_any_trial': 2, 'mixed_tasks': 1, 'incomplete_tasks': 0})
+        self.assertEqual((metrics['distinct_tasks'], metrics['proxy_checks_passed']), (3, 1))      # quality stays the first trial
+        self.assertNotIn('variability', aggregate(self.cut_malformed_and_whole()))
+
+    def test_the_report_has_a_variability_table_only_for_lane_jobs(self):
+        def records(rows, job):
+            return [{'job_id': job, 'attempt_id': 'a', 'latest_attempt': True, 'record_type': 'request', 'data': row} for row in rows]
+        markdown = report_supplement(records(self.lane_rows(), 'lane') + records(self.cut_malformed_and_whole(), 'plain'))[1]
+        self.assertIn('### Variability lane', markdown)
+        self.assertIn('| Job | Varied | Trials per task | First trial passes | Pass every trial | Pass any trial | Mixed tasks |', markdown)
+        self.assertIn('| lane | seed | 4 | 1/3 | 1/3 | 2/3 | 1 |', markdown)
+        self.assertNotIn('| plain | seed', markdown)
+        self.assertNotIn('Variability lane', report_supplement(records(self.cut_malformed_and_whole(), 'plain'))[1])
+
     def test_report_ignores_superseded_attempts_and_labels_proxy_limitations(self):
         task = self.loaded()
         row = dict(score(json.dumps(task['fixture_response']), task), task_id='meeting',
