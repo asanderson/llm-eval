@@ -11,6 +11,7 @@
       "cohort_digests": [],
       "config_sha256": "6a88e6919573423c1bacd048c25c607619c633ddc396e563a6b9c69b62e73d8a",
       "job_id": "offload-model-offloading-1-e019c1cd88de",
+      "ladder": null,
       "model": "kimi-dev-72b",
       "observed_output_tokens": [
         112,
@@ -20,6 +21,7 @@
         43,
         65
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T224604Z-fe034875-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -46,6 +48,7 @@
       "cohort_digests": [],
       "config_sha256": "7951edd82cedac48e0e19d5e6a8414824962a81b840753cb541a274cf7fa8e94",
       "job_id": "offload-model-offloading-1-2357915b8f64",
+      "ladder": null,
       "model": "kimi-dev-72b",
       "observed_output_tokens": [
         106,
@@ -55,6 +58,7 @@
         22,
         44
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T224604Z-fe034875-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -81,6 +85,7 @@
       "cohort_digests": [],
       "config_sha256": "2f180839ed5bac5cac28a65ae62b9f35bf082dae4b1b64ccb735a14c936ebb54",
       "job_id": "offload-model-offloading-1-45fd18c75ef1",
+      "ladder": null,
       "model": "kimi-dev-72b",
       "observed_output_tokens": [
         100,
@@ -90,6 +95,7 @@
         43,
         65
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T224604Z-fe034875-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -116,6 +122,7 @@
       "cohort_digests": [],
       "config_sha256": "f3c129be4dbadbaf8f57afc7db35d8c8adf8acdf94a8f71c6fbd89321eb2b927",
       "job_id": "offload-model-offloading-1-e5b59b4414ba",
+      "ladder": null,
       "model": "kimi-dev-72b",
       "observed_output_tokens": [
         100,
@@ -125,6 +132,7 @@
         43,
         65
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T224604Z-fe034875-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -151,6 +159,7 @@
       "cohort_digests": [],
       "config_sha256": "8a2130a657f477a4186a0a6ac0b1e561e46ed58195ae3ada47de3a6b8b428af2",
       "job_id": "offload-model-offloading-1-83cefbf471c1",
+      "ladder": null,
       "model": "kimi-dev-72b",
       "observed_output_tokens": [
         100,
@@ -160,6 +169,7 @@
         43,
         65
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T224604Z-fe034875-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -186,6 +196,7 @@
       "cohort_digests": [],
       "config_sha256": "33eb77164da721588487b652500aca43b60e16f83ad1a0ba74edabaf91a3075a",
       "job_id": "offload-model-offloading-1-dbc077b19b91",
+      "ladder": null,
       "model": "inkling2-mini-26b",
       "observed_output_tokens": [
         38,
@@ -195,6 +206,7 @@
         27,
         56
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T213058Z-2de59fb1-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -221,6 +233,7 @@
       "cohort_digests": [],
       "config_sha256": "94e4d8bef9962c0ce58860839c38494db29dcbb598190e47442574cf9a007d9a",
       "job_id": "offload-model-offloading-1-59dd589541af",
+      "ladder": null,
       "model": "inkling2-mini-26b",
       "observed_output_tokens": [
         52,
@@ -230,6 +243,7 @@
         15,
         44
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T213058Z-2de59fb1-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -256,6 +270,7 @@
       "cohort_digests": [],
       "config_sha256": "fa918367dc16c55d703035973a56507c2b4a6d2830e240225cf1c1cef471563e",
       "job_id": "offload-model-offloading-1-f98bddc03e44",
+      "ladder": null,
       "model": "inkling2-mini-26b",
       "observed_output_tokens": [
         38,
@@ -265,6 +280,7 @@
         27,
         56
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T213058Z-2de59fb1-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -291,6 +307,7 @@
       "cohort_digests": [],
       "config_sha256": "d1a806052c72bf448311aae0cc4d444dc61e05140821b56424b181de71220f86",
       "job_id": "offload-model-offloading-1-e21a32147575",
+      "ladder": null,
       "model": "inkling2-mini-26b",
       "observed_output_tokens": [
         38,
@@ -300,6 +317,7 @@
         27,
         56
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T213058Z-2de59fb1-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -326,6 +344,7 @@
       "cohort_digests": [],
       "config_sha256": "83b26623b9c33cce9b2f1c75d898424efc60d9eacec24e9984c2df7cd484d0ad",
       "job_id": "offload-model-offloading-1-cde494e86b4d",
+      "ladder": null,
       "model": "inkling2-mini-26b",
       "observed_output_tokens": [
         38,
@@ -335,6 +354,7 @@
         27,
         56
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T213058Z-2de59fb1-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -361,6 +381,7 @@
       "cohort_digests": [],
       "config_sha256": "aecbc153a36c6111a5ea6fb0adfdda3d12032cb9b6de5be67736cdcabacb0006",
       "job_id": "offload-model-offloading-1-578397653deb",
+      "ladder": null,
       "model": "glm45-air",
       "observed_output_tokens": [
         91,
@@ -370,6 +391,7 @@
         17,
         41
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T191038Z-767248a8-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -396,6 +418,7 @@
       "cohort_digests": [],
       "config_sha256": "beaed597e6e71a32559837f5d64522f818b675e30b6f7fd288c1717d957b6be0",
       "job_id": "offload-model-offloading-1-6ad75b2de411",
+      "ladder": null,
       "model": "glm45-air",
       "observed_output_tokens": [
         93,
@@ -405,6 +428,7 @@
         20,
         44
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T191038Z-767248a8-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -431,6 +455,7 @@
       "cohort_digests": [],
       "config_sha256": "c2cf095e9dac22557bb62fe47283128c6bc2f6be886393dc6285e119ad5e5181",
       "job_id": "offload-model-offloading-1-8261298f48d0",
+      "ladder": null,
       "model": "glm45-air",
       "observed_output_tokens": [
         85,
@@ -440,6 +465,7 @@
         17,
         41
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T191038Z-767248a8-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -466,6 +492,7 @@
       "cohort_digests": [],
       "config_sha256": "32f7938af6db099544d3d0bc48c99c9aebd440410303f8f43b2db464449b7084",
       "job_id": "offload-model-offloading-1-167c79ebd965",
+      "ladder": null,
       "model": "glm45-air",
       "observed_output_tokens": [
         85,
@@ -475,6 +502,7 @@
         17,
         41
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T191038Z-767248a8-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -501,6 +529,7 @@
       "cohort_digests": [],
       "config_sha256": "eb34c9eb5542fb8a528adfd77189e9c4cb5cdc78bdf2d96f41179170f7f35dda",
       "job_id": "offload-model-offloading-1-601de0b2fb1f",
+      "ladder": null,
       "model": "glm45-air",
       "observed_output_tokens": [
         95,
@@ -510,6 +539,7 @@
         17,
         41
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T191038Z-767248a8-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -536,6 +566,7 @@
       "cohort_digests": [],
       "config_sha256": "97f94672c728522e6127925008d944b42eaf3b86c83b6007b275eaaaca1ac05d",
       "job_id": "offload-model-offloading-1-e54e8a0ec32e",
+      "ladder": null,
       "model": "qwen35-122b-moe",
       "observed_output_tokens": [
         232,
@@ -545,6 +576,7 @@
         24,
         46
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T162115Z-ecc42f04-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -571,6 +603,7 @@
       "cohort_digests": [],
       "config_sha256": "505b5e2dde4db29b516ef40b76720c232f3a0ad98a13de3e6fb7ee5f5377de8d",
       "job_id": "offload-model-offloading-1-8be41c600c2d",
+      "ladder": null,
       "model": "qwen35-122b-moe",
       "observed_output_tokens": [
         6,
@@ -580,6 +613,7 @@
         22,
         44
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T162115Z-ecc42f04-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -606,6 +640,7 @@
       "cohort_digests": [],
       "config_sha256": "347721323bf484527fbd4aef5b94ccb53f956465e47a03b46cab58f04e93183e",
       "job_id": "offload-model-offloading-1-2f6f08217ac6",
+      "ladder": null,
       "model": "qwen35-122b-moe",
       "observed_output_tokens": [
         232,
@@ -615,6 +650,7 @@
         24,
         46
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T162115Z-ecc42f04-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -641,6 +677,7 @@
       "cohort_digests": [],
       "config_sha256": "f604e3e83b40180d66da9b127125aa5e07518ca5ac0ce143785289876acbf7ef",
       "job_id": "offload-model-offloading-1-35b35c73d628",
+      "ladder": null,
       "model": "qwen35-122b-moe",
       "observed_output_tokens": [
         233,
@@ -650,6 +687,7 @@
         24,
         46
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T162115Z-ecc42f04-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -676,6 +714,7 @@
       "cohort_digests": [],
       "config_sha256": "533bd4e0a867e9c60babccfdbe29c2004962b1f5eee1e1515eecb82b6aa08fe8",
       "job_id": "offload-model-offloading-1-7134f91a0be9",
+      "ladder": null,
       "model": "qwen35-122b-moe",
       "observed_output_tokens": [
         232,
@@ -685,6 +724,7 @@
         24,
         46
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T162115Z-ecc42f04-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -711,6 +751,7 @@
       "cohort_digests": [],
       "config_sha256": "a8b913f680547416e2c91e7ed7c7d6790f904abf0764c362c3d6684582f1ec56",
       "job_id": "offload-model-offloading-1-f502941d4375",
+      "ladder": null,
       "model": "muse-glimmer-30b",
       "observed_output_tokens": [
         64,
@@ -720,6 +761,7 @@
         68,
         91
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T142122Z-a62b539f-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -746,6 +788,7 @@
       "cohort_digests": [],
       "config_sha256": "8fb3af6af0e968512e732936b943257b7cbb36d2505c29eaec54b7877855893e",
       "job_id": "offload-model-offloading-1-f687759b066c",
+      "ladder": null,
       "model": "muse-glimmer-30b",
       "observed_output_tokens": [
         2,
@@ -755,6 +798,7 @@
         22,
         45
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T142122Z-a62b539f-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -781,6 +825,7 @@
       "cohort_digests": [],
       "config_sha256": "123c57574296677a41f14abcece885d610b99a9d45b455b4084cb4ae3da4cc5d",
       "job_id": "offload-model-offloading-1-539613220276",
+      "ladder": null,
       "model": "muse-glimmer-30b",
       "observed_output_tokens": [
         63,
@@ -790,6 +835,7 @@
         68,
         91
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T142122Z-a62b539f-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -816,6 +862,7 @@
       "cohort_digests": [],
       "config_sha256": "b94bda3a347fe743b057dc321380056bb0860dd7a61d7e77543dc364058a7641",
       "job_id": "offload-model-offloading-1-b769d12a45ae",
+      "ladder": null,
       "model": "muse-glimmer-30b",
       "observed_output_tokens": [
         63,
@@ -825,6 +872,7 @@
         68,
         91
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T142122Z-a62b539f-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -851,6 +899,7 @@
       "cohort_digests": [],
       "config_sha256": "6cf8a786452f0faa08a6c1705a84ee73254f6e45ad48fe3f512a0e3e216a7a3a",
       "job_id": "offload-model-offloading-1-f143e118e967",
+      "ladder": null,
       "model": "muse-glimmer-30b",
       "observed_output_tokens": [
         63,
@@ -860,6 +909,7 @@
         68,
         91
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T142122Z-a62b539f-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -886,6 +936,7 @@
       "cohort_digests": [],
       "config_sha256": "914c00945cdd26bce82a3dcd1bff8a67d3db5d9ee92139c210e3caf71fc8c34a",
       "job_id": "offload-model-offloading-1-44c14bd67f1c",
+      "ladder": null,
       "model": "gpt-oss-120b",
       "observed_output_tokens": [
         40,
@@ -895,6 +946,7 @@
         79,
         103
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T134440Z-4e9ff677-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -921,6 +973,7 @@
       "cohort_digests": [],
       "config_sha256": "abe8393fc9681ec2ce71d81daf843eda9c23e2bf47d57baa4dc3baac1410971a",
       "job_id": "offload-model-offloading-1-0fb1aaa7ef24",
+      "ladder": null,
       "model": "gpt-oss-120b",
       "observed_output_tokens": [
         2,
@@ -930,6 +983,7 @@
         33,
         57
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T134440Z-4e9ff677-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -956,6 +1010,7 @@
       "cohort_digests": [],
       "config_sha256": "6be43c11103e835be9ab3a72ba989ae5e35005d71f07bd23a17542574cbfdfca",
       "job_id": "offload-model-offloading-1-98bef62ef9f0",
+      "ladder": null,
       "model": "gpt-oss-120b",
       "observed_output_tokens": [
         40,
@@ -965,6 +1020,7 @@
         79,
         103
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T134440Z-4e9ff677-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -991,6 +1047,7 @@
       "cohort_digests": [],
       "config_sha256": "e4ceff048f8fa54b2afe2a55cdb9451fad9c5c643009295a85a8930f40e64b48",
       "job_id": "offload-model-offloading-1-e58f2d2d9ebc",
+      "ladder": null,
       "model": "gpt-oss-120b",
       "observed_output_tokens": [
         40,
@@ -1000,6 +1057,7 @@
         79,
         103
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T134440Z-4e9ff677-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -1026,6 +1084,7 @@
       "cohort_digests": [],
       "config_sha256": "b9cc31d65703990e96892761d4dd82311657935bf23700e780aa50039fd2d269",
       "job_id": "offload-model-offloading-1-aefb4d0e0c7a",
+      "ladder": null,
       "model": "gpt-oss-120b",
       "observed_output_tokens": [
         40,
@@ -1035,6 +1094,7 @@
         79,
         103
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T134440Z-4e9ff677-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -1061,6 +1121,7 @@
       "cohort_digests": [],
       "config_sha256": "90c2c12257fee266876e0b80e12f7f577d313f8aeff9290d5e8e1fe4a1c249f2",
       "job_id": "offload-model-offloading-1-3bc304bdca68",
+      "ladder": null,
       "model": "gemma4-26b-moe",
       "observed_output_tokens": [
         140,
@@ -1070,6 +1131,7 @@
         30,
         53
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T123549Z-3f5054c1-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -1096,6 +1158,7 @@
       "cohort_digests": [],
       "config_sha256": "c50207112a5ebaf805816d7d004e9106e6207d3df8ae3e83a36bc4a84067bca2",
       "job_id": "offload-model-offloading-1-44b1e0ca0edb",
+      "ladder": null,
       "model": "gemma4-26b-moe",
       "observed_output_tokens": [
         2,
@@ -1105,6 +1168,7 @@
         27,
         50
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T123549Z-3f5054c1-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -1131,6 +1195,7 @@
       "cohort_digests": [],
       "config_sha256": "2384580494ce0deed646fab93452a1fbbc575f28c2fa3ea66d42be591874e373",
       "job_id": "offload-model-offloading-1-232f2eb60e0c",
+      "ladder": null,
       "model": "gemma4-26b-moe",
       "observed_output_tokens": [
         140,
@@ -1140,6 +1205,7 @@
         30,
         53
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T123549Z-3f5054c1-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -1166,6 +1232,7 @@
       "cohort_digests": [],
       "config_sha256": "c740d0023a04288f395638ebd62666a3fdd3b7dd539c31ce15f1d0a3a5d1f088",
       "job_id": "offload-model-offloading-1-d6bed139f905",
+      "ladder": null,
       "model": "gemma4-26b-moe",
       "observed_output_tokens": [
         140,
@@ -1175,6 +1242,7 @@
         30,
         53
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T123549Z-3f5054c1-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -1201,6 +1269,7 @@
       "cohort_digests": [],
       "config_sha256": "2f7deee1b8ed2805c645fc233862c48c63a43ff1350d8bd8539b5bff1bc92383",
       "job_id": "offload-model-offloading-1-a5de5a44d6b9",
+      "ladder": null,
       "model": "gemma4-26b-moe",
       "observed_output_tokens": [
         140,
@@ -1210,6 +1279,7 @@
         30,
         53
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T123549Z-3f5054c1-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -1236,6 +1306,7 @@
       "cohort_digests": [],
       "config_sha256": "c63a3ef58783f15b9072eea5d757dfa551e7b9cd161308f2738786e1356a4062",
       "job_id": "offload-model-offloading-1-8655edd37c33",
+      "ladder": null,
       "model": "medgemma2-26b-moe",
       "observed_output_tokens": [
         91,
@@ -1245,6 +1316,7 @@
         30,
         53
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T120154Z-10b6e8af-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -1271,6 +1343,7 @@
       "cohort_digests": [],
       "config_sha256": "69410343d28b2b4474eabba32ec4f4fc78c299e0392d3ac96b1c764b0d4e9f19",
       "job_id": "offload-model-offloading-1-2cc465f1a5bb",
+      "ladder": null,
       "model": "medgemma2-26b-moe",
       "observed_output_tokens": [
         2,
@@ -1280,6 +1353,7 @@
         27,
         50
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T120154Z-10b6e8af-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -1306,6 +1380,7 @@
       "cohort_digests": [],
       "config_sha256": "476a3eec7c0db0280c7e9064da19f4c966357518379976a9e15f26540ca4dd76",
       "job_id": "offload-model-offloading-1-6dcf884dc14c",
+      "ladder": null,
       "model": "medgemma2-26b-moe",
       "observed_output_tokens": [
         91,
@@ -1315,6 +1390,7 @@
         30,
         53
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T120154Z-10b6e8af-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -1341,6 +1417,7 @@
       "cohort_digests": [],
       "config_sha256": "04f6db2db988da5548fe842da855d96dcda100d0d0f16b3d9d06688e7b284bad",
       "job_id": "offload-model-offloading-1-ae721d4b975b",
+      "ladder": null,
       "model": "medgemma2-26b-moe",
       "observed_output_tokens": [
         91,
@@ -1350,6 +1427,7 @@
         30,
         53
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T120154Z-10b6e8af-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -1376,6 +1454,7 @@
       "cohort_digests": [],
       "config_sha256": "1e4e0d3fce942c272977b820bc0e54bc02fa87ff79864560d2b707b73d91331b",
       "job_id": "offload-model-offloading-1-cbf9a17eff12",
+      "ladder": null,
       "model": "medgemma2-26b-moe",
       "observed_output_tokens": [
         137,
@@ -1385,6 +1464,7 @@
         30,
         53
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T120154Z-10b6e8af-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -1411,6 +1491,7 @@
       "cohort_digests": [],
       "config_sha256": "945c159b75f0bcc00df1c576106d5e001c38932c1cff175e837de1db5ad34e87",
       "job_id": "offload-model-offloading-1-cc0b541470a1",
+      "ladder": null,
       "model": "qwen4-35b-moe",
       "observed_output_tokens": [
         4,
@@ -1420,6 +1501,7 @@
         36,
         58
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T060946Z-4607edfb-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -1446,6 +1528,7 @@
       "cohort_digests": [],
       "config_sha256": "905f849c68dd4ed704a2bd5282143cb96adc19fdfd3ddff8802c75d68d945c3a",
       "job_id": "offload-model-offloading-1-b59dd6c70956",
+      "ladder": null,
       "model": "qwen4-35b-moe",
       "observed_output_tokens": [
         6,
@@ -1455,6 +1538,7 @@
         22,
         44
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T060946Z-4607edfb-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -1481,6 +1565,7 @@
       "cohort_digests": [],
       "config_sha256": "7003f02748941cdb0f92278945f74c331654e088651141c1256a6632896b5811",
       "job_id": "offload-model-offloading-1-225405a743da",
+      "ladder": null,
       "model": "qwen4-35b-moe",
       "observed_output_tokens": [
         8,
@@ -1490,6 +1575,7 @@
         36,
         58
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T060946Z-4607edfb-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -1516,6 +1602,7 @@
       "cohort_digests": [],
       "config_sha256": "d9c11a22bdaaa930dbf7e91a2cc435d0b2f05cf500c2ff20a8d9a2e6f9defa7b",
       "job_id": "offload-model-offloading-1-082a94cb0408",
+      "ladder": null,
       "model": "qwen4-35b-moe",
       "observed_output_tokens": [
         20,
@@ -1525,6 +1612,7 @@
         36,
         58
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T060946Z-4607edfb-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -1551,6 +1639,7 @@
       "cohort_digests": [],
       "config_sha256": "d10804f8392069bbd0d970860aa7527e75c95c71553a664c54d43e7e4301d37f",
       "job_id": "offload-model-offloading-1-cdf31fb21bdd",
+      "ladder": null,
       "model": "qwen4-35b-moe",
       "observed_output_tokens": [
         8,
@@ -1560,6 +1649,7 @@
         36,
         58
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T060946Z-4607edfb-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -1586,6 +1676,7 @@
       "cohort_digests": [],
       "config_sha256": "5a1e069d939bb78ebb22531f6f67835c6aa064dc728ee5cd6e8735674f4e1f1d",
       "job_id": "offload-model-offloading-1-e37788266bcf",
+      "ladder": null,
       "model": "laguna-xs21",
       "observed_output_tokens": [
         231,
@@ -1595,6 +1686,7 @@
         56,
         77
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T050002Z-cec86d12-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -1621,6 +1713,7 @@
       "cohort_digests": [],
       "config_sha256": "4b85c04c39a6f1a217c7d1f1095d23250676abf5b03e88610f59794b95154532",
       "job_id": "offload-model-offloading-1-29fef6a4c03e",
+      "ladder": null,
       "model": "laguna-xs21",
       "observed_output_tokens": [
         2,
@@ -1630,6 +1723,7 @@
         57,
         78
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T050002Z-cec86d12-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -1656,6 +1750,7 @@
       "cohort_digests": [],
       "config_sha256": "8438fa6b982551bc69d95063e1ce2efdddd6f7983033c601615b2b4f5a7d1b0e",
       "job_id": "offload-model-offloading-1-1decced4e821",
+      "ladder": null,
       "model": "laguna-xs21",
       "observed_output_tokens": [
         202,
@@ -1665,6 +1760,7 @@
         56,
         77
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T050002Z-cec86d12-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -1691,6 +1787,7 @@
       "cohort_digests": [],
       "config_sha256": "5dc869f630bab844c2d6ec2732288f8f8f644b04cc0ae3579337f5ff408dc72e",
       "job_id": "offload-model-offloading-1-763cbda33c3c",
+      "ladder": null,
       "model": "laguna-xs21",
       "observed_output_tokens": [
         280,
@@ -1700,6 +1797,7 @@
         56,
         77
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T050002Z-cec86d12-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -1726,6 +1824,7 @@
       "cohort_digests": [],
       "config_sha256": "702cc125c25b2d4c8b332b3da13414260e8723121f0c8ec11a41e7509dc27d3f",
       "job_id": "offload-model-offloading-1-e08cf58f281b",
+      "ladder": null,
       "model": "laguna-xs21",
       "observed_output_tokens": [
         260,
@@ -1735,6 +1834,7 @@
         64,
         85
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T050002Z-cec86d12-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -1761,6 +1861,7 @@
       "cohort_digests": [],
       "config_sha256": "e1a3a9b3408ecab44c621332e13a0f2a2b46f30a4c6097cdc12422fafebb828f",
       "job_id": "offload-model-offloading-1-496b1aedff7f",
+      "ladder": null,
       "model": "qwen35-35b-moe",
       "observed_output_tokens": [
         238,
@@ -1770,6 +1871,7 @@
         24,
         46
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T035243Z-801ebdd9-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -1796,6 +1898,7 @@
       "cohort_digests": [],
       "config_sha256": "3764e44ac47bfc9002da4543457a306c5a03e8573cdc1abd3b12b46a2fbb8460",
       "job_id": "offload-model-offloading-1-2c78be84112a",
+      "ladder": null,
       "model": "qwen35-35b-moe",
       "observed_output_tokens": [
         6,
@@ -1805,6 +1908,7 @@
         22,
         44
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T035243Z-801ebdd9-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -1831,6 +1935,7 @@
       "cohort_digests": [],
       "config_sha256": "b6dac2175851f64876adaeaa59f0e96bf9700c27142b94819f2c92ef3b955084",
       "job_id": "offload-model-offloading-1-dcde86363a6d",
+      "ladder": null,
       "model": "qwen35-35b-moe",
       "observed_output_tokens": [
         233,
@@ -1840,6 +1945,7 @@
         24,
         46
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T035243Z-801ebdd9-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -1866,6 +1972,7 @@
       "cohort_digests": [],
       "config_sha256": "9aac953a3268d49f2a2d9b28eb956d7b82d3c9bc033c28561b94d9c494ee4f2c",
       "job_id": "offload-model-offloading-1-2c1d7fe5267e",
+      "ladder": null,
       "model": "qwen35-35b-moe",
       "observed_output_tokens": [
         233,
@@ -1875,6 +1982,7 @@
         24,
         46
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T035243Z-801ebdd9-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -1901,6 +2009,7 @@
       "cohort_digests": [],
       "config_sha256": "9064cc9f3d3a2ea8861366e1ccfc4fbdaf9ed957178eb372e2ad647c84b1359e",
       "job_id": "offload-model-offloading-1-117277261757",
+      "ladder": null,
       "model": "qwen35-35b-moe",
       "observed_output_tokens": [
         233,
@@ -1910,6 +2019,7 @@
         24,
         46
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T035243Z-801ebdd9-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -1936,6 +2046,7 @@
       "cohort_digests": [],
       "config_sha256": "9b4bb2b2a6085e63036a0639b847df6ccb0259e36e8c5fe61ad18dcc8ca7a6e0",
       "job_id": "offload-model-offloading-1-4673553fb81c",
+      "ladder": null,
       "model": "llama33-70b",
       "observed_output_tokens": [
         2,
@@ -1945,6 +2056,7 @@
         47,
         71
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T020805Z-316c0204-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -1971,6 +2083,7 @@
       "cohort_digests": [],
       "config_sha256": "cd5036ed06e13b2b03feacbccdcc08c3af52ad934a268e0dd3a38c81ee8f568e",
       "job_id": "offload-model-offloading-1-10b30d53fd20",
+      "ladder": null,
       "model": "llama33-70b",
       "observed_output_tokens": [
         2,
@@ -1980,6 +2093,7 @@
         22,
         46
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T020805Z-316c0204-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -2006,6 +2120,7 @@
       "cohort_digests": [],
       "config_sha256": "21172dd9f6d982e4c02d83012855f548f5068a061a679cf7e6738fe6c293121b",
       "job_id": "offload-model-offloading-1-dadfd722f535",
+      "ladder": null,
       "model": "llama33-70b",
       "observed_output_tokens": [
         2,
@@ -2015,6 +2130,7 @@
         47,
         71
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T020805Z-316c0204-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -2041,6 +2157,7 @@
       "cohort_digests": [],
       "config_sha256": "3bbd422893e7593f8698cff36bafcdb0b855f5fb52c7a4410574339130ef657b",
       "job_id": "offload-model-offloading-1-c705435db276",
+      "ladder": null,
       "model": "llama33-70b",
       "observed_output_tokens": [
         2,
@@ -2050,6 +2167,7 @@
         47,
         71
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T020805Z-316c0204-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2076,6 +2194,7 @@
       "cohort_digests": [],
       "config_sha256": "dc18c9216a881094c7ffeefa4b5241ca538cab591e7d68eb8321a4eab2c977c6",
       "job_id": "offload-model-offloading-1-bd49a015ccb1",
+      "ladder": null,
       "model": "llama33-70b",
       "observed_output_tokens": [
         2,
@@ -2085,6 +2204,7 @@
         47,
         71
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261219T020805Z-316c0204-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -2111,6 +2231,7 @@
       "cohort_digests": [],
       "config_sha256": "4b4090536af16ac985699931bf9743fd2d49c85e6642a9d645ab2b41bb80d0f8",
       "job_id": "offload-model-offloading-1-a5de5a44d6b9",
+      "ladder": null,
       "model": "gemma4-26b-moe",
       "observed_output_tokens": [
         140,
@@ -2120,6 +2241,7 @@
         30,
         53
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261123T104721Z-e2a3aa26-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -2146,6 +2268,7 @@
       "cohort_digests": [],
       "config_sha256": "9c3ff36defcc84ff521df1a552b50158c0e455da633e15a3c60d844f76412e05",
       "job_id": "offload-model-offloading-1-d6bed139f905",
+      "ladder": null,
       "model": "gemma4-26b-moe",
       "observed_output_tokens": [
         103,
@@ -2155,6 +2278,7 @@
         30,
         53
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261122T143702Z-f61498fb-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2181,6 +2305,7 @@
       "cohort_digests": [],
       "config_sha256": "c2737f399ce06fbe281d1177d28fe4583039cad21397802dbd1e66e715d96246",
       "job_id": "offload-model-offloading-1-e5b59b4414ba",
+      "ladder": null,
       "model": "kimi-dev-72b",
       "observed_output_tokens": [
         187,
@@ -2190,6 +2315,7 @@
         43,
         65
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261122T124804Z-80069b0a-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2216,6 +2342,7 @@
       "cohort_digests": [],
       "config_sha256": "b240e664fe41f5bc95841f3e429a83fff852d5ed7fe38b09a669482ed95083f9",
       "job_id": "offload-model-offloading-1-0c83a717d527",
+      "ladder": null,
       "model": "mistral-small31",
       "observed_output_tokens": [
         2,
@@ -2225,6 +2352,7 @@
         175,
         199
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261122T122121Z-ad75034c-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2251,6 +2379,7 @@
       "cohort_digests": [],
       "config_sha256": "f22e1822957e7747f518d5958a7b3e61cb9c60358687bc233638a01d967363be",
       "job_id": "offload-model-offloading-1-9eda56ea4102",
+      "ladder": null,
       "model": "deepseek-r1-70b",
       "observed_output_tokens": [
         202,
@@ -2260,6 +2389,7 @@
         15,
         39
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261122T101018Z-e2ea6a6f-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2286,6 +2416,7 @@
       "cohort_digests": [],
       "config_sha256": "e01b11907017be61d722b5cd6c5e5c7370b26d2d4e0575c2821562010d514188",
       "job_id": "offload-model-offloading-1-d4a0e8e8470a",
+      "ladder": null,
       "model": "llama3-70b",
       "observed_output_tokens": [
         2,
@@ -2295,6 +2426,7 @@
         22,
         46
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261122T094709Z-cbbdfa68-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2321,6 +2453,7 @@
       "cohort_digests": [],
       "config_sha256": "94eeb16994bd8c881f3d3d9fc5229db64c5a50a270c1df982f5894492aa8c08c",
       "job_id": "offload-model-offloading-1-10e3fa786966",
+      "ladder": null,
       "model": "llama31-70b",
       "observed_output_tokens": [
         20,
@@ -2330,6 +2463,7 @@
         103,
         127
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261122T092400Z-30894afc-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2356,6 +2490,7 @@
       "cohort_digests": [],
       "config_sha256": "4b8f6ea79f2bb284470bdf994f649d9cb3e8354ea1d34ada12e76906796e1c5d",
       "job_id": "offload-model-offloading-1-c705435db276",
+      "ladder": null,
       "model": "llama33-70b",
       "observed_output_tokens": [
         2,
@@ -2365,6 +2500,7 @@
         47,
         71
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261122T090027Z-2fbb4fe0-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2391,6 +2527,7 @@
       "cohort_digests": [],
       "config_sha256": "45d935365a9325dbcbfa52f6750bbf1e50e6d59af6a4a2e5b3859261a0e2dfe1",
       "job_id": "offload-model-offloading-1-2c1d7fe5267e",
+      "ladder": null,
       "model": "qwen35-35b-moe",
       "observed_output_tokens": [
         241,
@@ -2400,6 +2537,7 @@
         24,
         46
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261122T083921Z-1f20982a-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2426,6 +2564,7 @@
       "cohort_digests": [],
       "config_sha256": "c19df5d0cdc88fafa711322da4e00945aba3be884a1ecd8842cddbeb7c19c0d6",
       "job_id": "offload-model-offloading-1-763cbda33c3c",
+      "ladder": null,
       "model": "laguna-xs21",
       "observed_output_tokens": [
         265,
@@ -2435,6 +2574,7 @@
         56,
         77
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261122T080915Z-a8f825b0-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2461,6 +2601,7 @@
       "cohort_digests": [],
       "config_sha256": "8d9bcdd9a87c4b4d29ffacc12cd066d0f6f9d42ec2e7a99388111649753e9212",
       "job_id": "offload-model-offloading-1-fa9dc87abb1d",
+      "ladder": null,
       "model": "nemotron-super-49b",
       "observed_output_tokens": [
         354,
@@ -2470,6 +2611,7 @@
         27,
         51
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261122T051919Z-18802dd7-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2496,6 +2638,7 @@
       "cohort_digests": [],
       "config_sha256": "bac01d876d630f0ccb27fce45e9eb49e87f6c61d2a45bcb74c3a0e6623c54086",
       "job_id": "offload-model-offloading-1-10419522d3de",
+      "ladder": null,
       "model": "deepseek-r1-32b",
       "observed_output_tokens": [
         249,
@@ -2505,6 +2648,7 @@
         17,
         39
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261122T035237Z-c1de26ec-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2531,6 +2675,7 @@
       "cohort_digests": [],
       "config_sha256": "8d8f6a12fda5a873463bf0e0126610fa358b19500bb32de3afe7ab09092698eb",
       "job_id": "offload-model-offloading-1-3f1d0d5d9170",
+      "ladder": null,
       "model": "gemma4-31b",
       "observed_output_tokens": [
         84,
@@ -2540,6 +2685,7 @@
         30,
         53
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261122T030132Z-4cfa054c-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2566,6 +2712,7 @@
       "cohort_digests": [],
       "config_sha256": "8c4972c1e0ea7d6a8185422ddc01fadbe680b7e9bd3efcbcd5264b50817451d5",
       "job_id": "offload-model-offloading-1-3f84789d43f0",
+      "ladder": null,
       "model": "phi4-reasoning-plus",
       "observed_output_tokens": [
         190,
@@ -2575,6 +2722,7 @@
         250,
         274
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261122T012251Z-02ce34e6-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2601,6 +2749,7 @@
       "cohort_digests": [],
       "config_sha256": "d60dd47f23f2d5af1bf9d75e0bc22c2c1752714e2266ec44fd5d2ef10ddc913a",
       "job_id": "offload-model-offloading-1-14e1a00935ac",
+      "ladder": null,
       "model": "qwen38-27b",
       "observed_output_tokens": [
         36,
@@ -2610,6 +2759,7 @@
         66,
         88
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261122T010725Z-569a049b-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2636,6 +2786,7 @@
       "cohort_digests": [],
       "config_sha256": "9edce47128eaed60421685b66e9107433ff615c1a559dc3e8b70184793b776f9",
       "job_id": "offload-model-offloading-1-097e8d2fdfb9",
+      "ladder": null,
       "model": "gemma3-27b",
       "observed_output_tokens": [
         3,
@@ -2645,6 +2796,7 @@
         23,
         46
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261122T004854Z-df06d9cb-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2671,6 +2823,7 @@
       "cohort_digests": [],
       "config_sha256": "56997c891cf2f706c18d248584fc1a75518608f89ca78bbf82ce605f9a0a81bf",
       "job_id": "offload-model-offloading-1-04df176a7bbb",
+      "ladder": null,
       "model": "nemotron-nano-30b",
       "observed_output_tokens": [
         38,
@@ -2680,6 +2833,7 @@
         30,
         54
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261122T003348Z-8d8d894b-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2706,6 +2860,7 @@
       "cohort_digests": [],
       "config_sha256": "21ca92f350d1738361953de44da1782f1994f1b5f6d1ddf3c32155cd767612a6",
       "job_id": "offload-model-offloading-1-271b4a18bdab",
+      "ladder": null,
       "model": "kimi-linear-48b",
       "observed_output_tokens": [
         2,
@@ -2715,6 +2870,7 @@
         19,
         42
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261122T001756Z-e1adff6b-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2741,6 +2897,7 @@
       "cohort_digests": [],
       "config_sha256": "7ea14fcb318973c634a62b45f43d654fbc4a26028a3b449abaf3c3d44e97524e",
       "job_id": "offload-model-offloading-1-a5de5a44d6b9",
+      "ladder": null,
       "model": "gemma4-26b-moe",
       "observed_output_tokens": [
         140,
@@ -2750,6 +2907,7 @@
         30,
         53
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261118T120658Z-2f4fa5af-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -2776,6 +2934,7 @@
       "cohort_digests": [],
       "config_sha256": "8904aa7df9001cf5433787189b3d2f65429ac4591da95766277fd2d60b9b85f5",
       "job_id": "offload-model-offloading-1-83cefbf471c1",
+      "ladder": null,
       "model": "kimi-dev-72b",
       "observed_output_tokens": [
         106,
@@ -2785,6 +2944,7 @@
         43,
         65
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261118T091847Z-e5ed63b4-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -2811,6 +2971,7 @@
       "cohort_digests": [],
       "config_sha256": "68b3194bfc767cce4933b28d6bb03029db1b46ee27c7612c26fb0c62ffa45950",
       "job_id": "offload-model-offloading-1-44b1e0ca0edb",
+      "ladder": null,
       "model": "gemma4-26b-moe",
       "observed_output_tokens": [
         2,
@@ -2820,6 +2981,7 @@
         27,
         50
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261118T050451Z-60d1fe39-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -2844,9 +3006,11 @@
       "cohort_digests": [],
       "config_sha256": "fceecbcc34a8af1f251b1ee7e504ed92ff8c9b36325d16ec0fc92f30f7981cde",
       "job_id": "offload-model-offloading-1-a5de5a44d6b9",
+      "ladder": null,
       "model": "gemma4-26b-moe",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": null,
       "report": "model-offloading/campaign-20261118T050451Z-60d1fe39-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -2863,6 +3027,7 @@
       "cohort_digests": [],
       "config_sha256": "07752916e9fa285c56a081005eeef217a8898062205fa628359d47a7d217be47",
       "job_id": "offload-model-offloading-1-2357915b8f64",
+      "ladder": null,
       "model": "kimi-dev-72b",
       "observed_output_tokens": [
         106,
@@ -2872,6 +3037,7 @@
         22,
         44
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261118T014808Z-cc8eec8c-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -2898,6 +3064,7 @@
       "cohort_digests": [],
       "config_sha256": "edf1a80cc524959d3e59d4281d6249de6380e7d60aeacc7fa05b86d353e19c1f",
       "job_id": "offload-model-offloading-1-83cefbf471c1",
+      "ladder": null,
       "model": "kimi-dev-72b",
       "observed_output_tokens": [
         106,
@@ -2907,6 +3074,7 @@
         43,
         65
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261118T014808Z-cc8eec8c-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -2933,6 +3101,7 @@
       "cohort_digests": [],
       "config_sha256": "8871b2383e7b10c5a50fd7c74c349b93886d29b2ee6bf43ac10d76c0a1cf2368",
       "job_id": "offload-model-offloading-1-4f5a36938fca",
+      "ladder": null,
       "model": "deepseek-r1-70b",
       "observed_output_tokens": [
         242,
@@ -2942,6 +3111,7 @@
         15,
         39
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T220944Z-fb65881a-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -2968,6 +3138,7 @@
       "cohort_digests": [],
       "config_sha256": "885661c96181302b591735030b40b2474f3eb1d667e2cdf4ae97b4b2cebd006d",
       "job_id": "offload-model-offloading-1-2321c8a27cbf",
+      "ladder": null,
       "model": "deepseek-r1-70b",
       "observed_output_tokens": [
         242,
@@ -2977,6 +3148,7 @@
         15,
         39
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T220944Z-fb65881a-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -3003,6 +3175,7 @@
       "cohort_digests": [],
       "config_sha256": "9bab9bda6eae306bb7f20cba9bd48c08bc0295fbae0bbccf7217a566ecfff93c",
       "job_id": "offload-model-offloading-1-cf340a409611",
+      "ladder": null,
       "model": "llama3-70b",
       "observed_output_tokens": [
         2,
@@ -3012,6 +3185,7 @@
         22,
         46
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T213717Z-0797f5e5-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -3038,6 +3212,7 @@
       "cohort_digests": [],
       "config_sha256": "b9da4b6461940464f73efde22183d0fcbdc29b32a8220edb230968cc2ad02bf2",
       "job_id": "offload-model-offloading-1-a40c31013f27",
+      "ladder": null,
       "model": "llama3-70b",
       "observed_output_tokens": [
         2,
@@ -3047,6 +3222,7 @@
         22,
         46
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T213717Z-0797f5e5-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -3073,6 +3249,7 @@
       "cohort_digests": [],
       "config_sha256": "bc3282f7f986ab627b850d28b12fed937ee90d7baa068c0fa60faeabf7c9ac57",
       "job_id": "offload-model-offloading-1-10b30d53fd20",
+      "ladder": null,
       "model": "llama33-70b",
       "observed_output_tokens": [
         2,
@@ -3082,6 +3259,7 @@
         22,
         46
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T210308Z-f839a69f-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -3108,6 +3286,7 @@
       "cohort_digests": [],
       "config_sha256": "0328a92670e14f911c41d97b55468612136a9df6beca6dafce4d76f3cea9f327",
       "job_id": "offload-model-offloading-1-bd49a015ccb1",
+      "ladder": null,
       "model": "llama33-70b",
       "observed_output_tokens": [
         2,
@@ -3117,6 +3296,7 @@
         47,
         71
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T210308Z-f839a69f-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -3143,6 +3323,7 @@
       "cohort_digests": [],
       "config_sha256": "bf329be85d1f8e09e301118b29f140c976038bc3fc22d006ec81c7ef3aabb960",
       "job_id": "offload-model-offloading-1-1466120223c6",
+      "ladder": null,
       "model": "llama31-70b",
       "observed_output_tokens": [
         2,
@@ -3152,6 +3333,7 @@
         22,
         46
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T202720Z-89dcd579-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -3178,6 +3360,7 @@
       "cohort_digests": [],
       "config_sha256": "6087cde7f34e88e615dd5f8ca051895c9fd3ef855710703092db25024a5f691a",
       "job_id": "offload-model-offloading-1-52df5e5eccae",
+      "ladder": null,
       "model": "llama31-70b",
       "observed_output_tokens": [
         22,
@@ -3187,6 +3370,7 @@
         103,
         127
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T202720Z-89dcd579-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -3213,6 +3397,7 @@
       "cohort_digests": [],
       "config_sha256": "6be7dabe0898f6062f1fe5fcca8c129c1a94c8b59709e422076a02a0f4f71e66",
       "job_id": "offload-model-offloading-1-4fdd4a317ab7",
+      "ladder": null,
       "model": "mistral-small31",
       "observed_output_tokens": [
         2,
@@ -3222,6 +3407,7 @@
         17,
         41
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T195001Z-d94a644a-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -3248,6 +3434,7 @@
       "cohort_digests": [],
       "config_sha256": "0ae649c5a6c58b129f40cb193a209f37b2a2cfbbd6ba597b546646ddacebd4a7",
       "job_id": "offload-model-offloading-1-6415edfa1ed2",
+      "ladder": null,
       "model": "mistral-small31",
       "observed_output_tokens": [
         2,
@@ -3257,6 +3444,7 @@
         175,
         199
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T195001Z-d94a644a-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -3283,6 +3471,7 @@
       "cohort_digests": [],
       "config_sha256": "de8e3ee388b249065c858ff271ba2922424df0ef407d25b419983ce6db0c9624",
       "job_id": "offload-model-offloading-1-3143d7ff5534",
+      "ladder": null,
       "model": "nemotron-super-49b",
       "observed_output_tokens": [
         345,
@@ -3292,6 +3481,7 @@
         28,
         52
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T152529Z-a4c8f742-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -3318,6 +3508,7 @@
       "cohort_digests": [],
       "config_sha256": "b9a0d9257d80a0ed5e1b8a86cc1c91d522895d9ddac508324adb160a59b16636",
       "job_id": "offload-model-offloading-1-d4bf061daedb",
+      "ladder": null,
       "model": "nemotron-super-49b",
       "observed_output_tokens": [
         308,
@@ -3327,6 +3518,7 @@
         27,
         51
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T152529Z-a4c8f742-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -3353,6 +3545,7 @@
       "cohort_digests": [],
       "config_sha256": "ce6e17558521a16f074ac9c0ef7ec8bb5d2c4a23b140a6e9e4744a3c44c32dd7",
       "job_id": "offload-model-offloading-1-26eb342f820d",
+      "ladder": null,
       "model": "phi4-reasoning-plus",
       "observed_output_tokens": [
         2,
@@ -3362,6 +3555,7 @@
         26,
         50
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T101636Z-6ef57688-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -3388,6 +3582,7 @@
       "cohort_digests": [],
       "config_sha256": "f8a98f6d62aefd0beea824d32bac1ef59b4ced49fd76850f139fbb82c5f64d11",
       "job_id": "offload-model-offloading-1-9a6470999bac",
+      "ladder": null,
       "model": "phi4-reasoning-plus",
       "observed_output_tokens": [
         2048,
@@ -3397,6 +3592,7 @@
         250,
         274
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T101636Z-6ef57688-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -3423,6 +3619,7 @@
       "cohort_digests": [],
       "config_sha256": "1c8d7a99d293585bcd6d6ec398a01016c031f97b9955b6a8d1af6f8757ac7ec4",
       "job_id": "offload-model-offloading-1-be7755f6bfa6",
+      "ladder": null,
       "model": "deepseek-r1-32b",
       "observed_output_tokens": [
         231,
@@ -3432,6 +3629,7 @@
         17,
         39
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T080318Z-29021cec-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -3458,6 +3656,7 @@
       "cohort_digests": [],
       "config_sha256": "6b9bf16e9e5e2fd8fe39a565184b0fb9fd3199c2b26b8d408de0474d50223c79",
       "job_id": "offload-model-offloading-1-09645320a4dd",
+      "ladder": null,
       "model": "deepseek-r1-32b",
       "observed_output_tokens": [
         231,
@@ -3467,6 +3666,7 @@
         17,
         39
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T080318Z-29021cec-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -3493,6 +3693,7 @@
       "cohort_digests": [],
       "config_sha256": "acef753c9aa79973fc2bce2dfbb0e5e46c97d3ceb42571c768f62facd1cf122d",
       "job_id": "offload-model-offloading-1-3c527ba7186d",
+      "ladder": null,
       "model": "gemma3-27b",
       "observed_output_tokens": [
         3,
@@ -3502,6 +3703,7 @@
         23,
         46
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T073753Z-bee9d8ce-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -3528,6 +3730,7 @@
       "cohort_digests": [],
       "config_sha256": "dc0843b169cdd87b6eee185ca63d5530ea0909e2a7bc836de7a247399aed91ab",
       "job_id": "offload-model-offloading-1-192aa0635cfc",
+      "ladder": null,
       "model": "gemma3-27b",
       "observed_output_tokens": [
         3,
@@ -3537,6 +3740,7 @@
         23,
         46
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T073753Z-bee9d8ce-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -3563,6 +3767,7 @@
       "cohort_digests": [],
       "config_sha256": "51f479e9485a0ccae6868cd53c8c3fecbcb7cfacc3483953b3c67766b20a0527",
       "job_id": "offload-model-offloading-1-2c78be84112a",
+      "ladder": null,
       "model": "qwen35-35b-moe",
       "observed_output_tokens": [
         6,
@@ -3572,6 +3777,7 @@
         22,
         44
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T070552Z-eb1d47f8-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -3598,6 +3804,7 @@
       "cohort_digests": [],
       "config_sha256": "768125583168a81cbd7569343b47980cc2c09a12f5614cb48656c2e209e10323",
       "job_id": "offload-model-offloading-1-117277261757",
+      "ladder": null,
       "model": "qwen35-35b-moe",
       "observed_output_tokens": [
         233,
@@ -3607,6 +3814,7 @@
         24,
         46
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T070552Z-eb1d47f8-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -3633,6 +3841,7 @@
       "cohort_digests": [],
       "config_sha256": "f3d44a683b3cc478c63675278c454d6be0f1a824da0056f9e0d39ee617a368e5",
       "job_id": "offload-model-offloading-1-28129d927ca2",
+      "ladder": null,
       "model": "nemotron-nano-30b",
       "observed_output_tokens": [
         2,
@@ -3642,6 +3851,7 @@
         23,
         47
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T064606Z-ca04bbea-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -3668,6 +3878,7 @@
       "cohort_digests": [],
       "config_sha256": "246ae111e5a5c19ee2ac4574171192a8f91d6c8608ba596dca778c853dc58a1e",
       "job_id": "offload-model-offloading-1-94b0edd74bf6",
+      "ladder": null,
       "model": "nemotron-nano-30b",
       "observed_output_tokens": [
         53,
@@ -3677,6 +3888,7 @@
         30,
         54
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T064606Z-ca04bbea-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -3703,6 +3915,7 @@
       "cohort_digests": [],
       "config_sha256": "2e43178c01cfe6e50aac5cceff5975979658a6b205605b0b313dcd4ac2d3990d",
       "job_id": "offload-model-offloading-1-29fef6a4c03e",
+      "ladder": null,
       "model": "laguna-xs21",
       "observed_output_tokens": [
         2,
@@ -3712,6 +3925,7 @@
         57,
         78
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T061720Z-22ef705a-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -3738,6 +3952,7 @@
       "cohort_digests": [],
       "config_sha256": "0d942762aed8851984926f4942ff245a8edf766ae9c56d505791083f473066e5",
       "job_id": "offload-model-offloading-1-e08cf58f281b",
+      "ladder": null,
       "model": "laguna-xs21",
       "observed_output_tokens": [
         246,
@@ -3747,6 +3962,7 @@
         64,
         85
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T061720Z-22ef705a-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -3773,6 +3989,7 @@
       "cohort_digests": [],
       "config_sha256": "c0e1f4cc5b2af2fff4c1b3cc494134a1d6a1b20dcb75b70bb0d5f5296a662993",
       "job_id": "offload-model-offloading-1-9729952f4b4b",
+      "ladder": null,
       "model": "gemma4-31b",
       "observed_output_tokens": [
         2,
@@ -3782,6 +3999,7 @@
         27,
         50
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T052908Z-16a250ab-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -3808,6 +4026,7 @@
       "cohort_digests": [],
       "config_sha256": "b63d5d9a96eb9c5480e4c7b4e788615b5d2d748af7da035a6ca8cbe612c7876c",
       "job_id": "offload-model-offloading-1-3a3ebc52dbf6",
+      "ladder": null,
       "model": "gemma4-31b",
       "observed_output_tokens": [
         75,
@@ -3817,6 +4036,7 @@
         30,
         53
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T052908Z-16a250ab-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -3843,6 +4063,7 @@
       "cohort_digests": [],
       "config_sha256": "3d50533c05a8e0d3cca9d2e3edc386a3a90b6ce0f0837b5fa567216a51269417",
       "job_id": "offload-model-offloading-1-60da8e110b61",
+      "ladder": null,
       "model": "qwen38-27b",
       "observed_output_tokens": [
         51,
@@ -3852,6 +4073,7 @@
         23,
         45
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T044726Z-01d2a5a1-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -3878,6 +4100,7 @@
       "cohort_digests": [],
       "config_sha256": "a3e248dce9799aef61f215973d417d3b6238efd31611c4ca0cb4c04d8b77f67f",
       "job_id": "offload-model-offloading-1-f310d5966d5c",
+      "ladder": null,
       "model": "qwen38-27b",
       "observed_output_tokens": [
         42,
@@ -3887,6 +4110,7 @@
         66,
         88
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T044726Z-01d2a5a1-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -3913,6 +4137,7 @@
       "cohort_digests": [],
       "config_sha256": "7a4283962b704730ef863d69315ef52dfcf598a0a2a7167182f377001d845788",
       "job_id": "offload-model-offloading-1-0663edde83e7",
+      "ladder": null,
       "model": "kimi-linear-48b",
       "observed_output_tokens": [
         2,
@@ -3922,6 +4147,7 @@
         20,
         43
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T043857Z-d2cbbd81-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -3948,6 +4174,7 @@
       "cohort_digests": [],
       "config_sha256": "fc2b515a5d68fb3b6b8c2f1c9bcb7b21e2b49bff19376ad9712660c91eb037a5",
       "job_id": "offload-model-offloading-1-1ae17d24547e",
+      "ladder": null,
       "model": "kimi-linear-48b",
       "observed_output_tokens": [
         2,
@@ -3957,6 +4184,7 @@
         19,
         42
       ],
+      "precision": null,
       "report": "model-offloading/campaign-20261117T043857Z-d2cbbd81-offload-model-offloading-1/README.md",
       "router_revision": null,
       "runtime": "ollama",

@@ -9,6 +9,7 @@
       "cohort_digests": [],
       "config_sha256": "b3d6b1329b80e1599ace7bd0463108945e419b03d60e7ebe3ab46979400a7061",
       "job_id": "summarization-summarization-1-ced2ba920444",
+      "ladder": null,
       "model": "muse-glimmer-1.5-30b-effort-low",
       "observed_output_tokens": [
         201,
@@ -18,6 +19,7 @@
         361,
         400
       ],
+      "precision": "Q4_K",
       "report": "summarization/campaign-20261224T031940Z-4023f86c-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -36,6 +38,7 @@
       "cohort_digests": [],
       "config_sha256": "a211e06438c53bf1afcde96d524ad54af5536cd4f43900352b575ac1d676900a",
       "job_id": "summarization-summarization-1-7952f70b5293",
+      "ladder": null,
       "model": "muse-glimmer-1.5-30b-effort-low-json",
       "observed_output_tokens": [
         109,
@@ -45,6 +48,7 @@
         361,
         382
       ],
+      "precision": "Q4_K",
       "report": "summarization/campaign-20261224T031940Z-4023f86c-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -63,6 +67,7 @@
       "cohort_digests": [],
       "config_sha256": "c2e64a52cb33b1475e41414fb102cafd5feb0a3ee6ce5253cef5822141222a11",
       "job_id": "summarization-summarization-1-bde8d873dabd",
+      "ladder": null,
       "model": "muse-glimmer-1.5-30b",
       "observed_output_tokens": [
         99,
@@ -72,6 +77,7 @@
         223,
         262
       ],
+      "precision": "Q4_K",
       "report": "summarization/campaign-20261224T015401Z-d26855f5-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -90,6 +96,7 @@
       "cohort_digests": [],
       "config_sha256": "03a4d4a4ee2eedec2dfeec1888af57789a4188cc917db5c1014f52e0c9be71ba",
       "job_id": "summarization-summarization-1-eaeb4e3c4dd8",
+      "ladder": null,
       "model": "muse-glimmer-1.5-30b-json",
       "observed_output_tokens": [
         99,
@@ -99,6 +106,7 @@
         223,
         262
       ],
+      "precision": "Q4_K",
       "report": "summarization/campaign-20261224T015401Z-d26855f5-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -117,6 +125,7 @@
       "cohort_digests": [],
       "config_sha256": "0ad7e39d43821242ba5d7d0f812bc1afbfad8966295f6bad8fc99f1051c4f999",
       "job_id": "summarization-summarization-1-c290aff9a887",
+      "ladder": null,
       "model": "muse-glimmer-1.5-30b",
       "observed_output_tokens": [
         537,
@@ -126,6 +135,7 @@
         361,
         387
       ],
+      "precision": "Q4_K",
       "report": "summarization/campaign-20261224T013206Z-bd437804-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -144,9 +154,11 @@
       "cohort_digests": [],
       "config_sha256": "f01e33667787116ec524c1a810ba9dfbedffb5509f4c56ad010dfc6fbf3ed34b",
       "job_id": "summarization-summarization-1-4ff7c1d8bc6d",
+      "ladder": null,
       "model": "muse-glimmer-1.5-30b-json",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K",
       "report": "summarization/campaign-20261224T013206Z-bd437804-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -165,6 +177,7 @@
       "cohort_digests": [],
       "config_sha256": "229d6a034116b6a6d39505a804b3ac955db016c9223b668408c5a1022b26f325",
       "job_id": "summarization-summarization-1-7b893f606c31",
+      "ladder": null,
       "model": "muse-glimmer-1.5-30b-effort-low",
       "observed_output_tokens": [
         201,
@@ -174,6 +187,7 @@
         361,
         400
       ],
+      "precision": "Q4_K",
       "report": "summarization/campaign-20261223T213030Z-e9978a4e-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -192,6 +206,7 @@
       "cohort_digests": [],
       "config_sha256": "a2ab0c6f30975f4606499aad2e21094c1e62eb8b4c8309426037fbbb77e3625e",
       "job_id": "summarization-summarization-1-900de721497c",
+      "ladder": null,
       "model": "muse-glimmer-1.5-30b-effort-low-json",
       "observed_output_tokens": [
         201,
@@ -201,6 +216,7 @@
         361,
         400
       ],
+      "precision": "Q4_K",
       "report": "summarization/campaign-20261223T213030Z-e9978a4e-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -219,6 +235,7 @@
       "cohort_digests": [],
       "config_sha256": "5e2034e7fe50ee88aada67058f35dac47b559cc1f353977e549e48d6545dc0de",
       "job_id": "summarization-summarization-1-274cc7bc658a",
+      "ladder": null,
       "model": "muse-glimmer-1.5-30b",
       "observed_output_tokens": [
         537,
@@ -228,6 +245,7 @@
         361,
         382
       ],
+      "precision": "Q4_K_S",
       "report": "summarization/campaign-20261223T201649Z-fe164449-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -246,6 +264,7 @@
       "cohort_digests": [],
       "config_sha256": "06dc0e8c470c35025ba8641ae5e69f5677a08cd92282c3e8a025f757c545f50f",
       "job_id": "summarization-summarization-1-63cd9605812e",
+      "ladder": null,
       "model": "muse-glimmer-1.5-30b-json",
       "observed_output_tokens": [
         537,
@@ -255,6 +274,7 @@
         361,
         382
       ],
+      "precision": "Q4_K_S",
       "report": "summarization/campaign-20261223T201649Z-fe164449-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -273,6 +293,7 @@
       "cohort_digests": [],
       "config_sha256": "e720762f08a0c187bede7834730bb70bdb416954df002f2548f5ff6c67649d2c",
       "job_id": "summarization-summarization-1-5ece498b7481",
+      "ladder": null,
       "model": "muse-glimmer-1.5-30b",
       "observed_output_tokens": [
         188,
@@ -282,6 +303,7 @@
         361,
         400
       ],
+      "precision": "Q4_K_S",
       "report": "summarization/campaign-20261223T200233Z-6280ac05-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -300,6 +322,7 @@
       "cohort_digests": [],
       "config_sha256": "04b9e0bad22467d891ba7bad18365bbb449c2714d8ba15b9f3b7bacd23c3ddd4",
       "job_id": "summarization-summarization-1-c6fc856c777f",
+      "ladder": null,
       "model": "muse-glimmer-1.5-30b-json",
       "observed_output_tokens": [
         188,
@@ -309,6 +332,7 @@
         361,
         400
       ],
+      "precision": "Q4_K_S",
       "report": "summarization/campaign-20261223T200233Z-6280ac05-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -327,6 +351,7 @@
       "cohort_digests": [],
       "config_sha256": "3840c0b74c2c98ba6bd4c765213b55e26e88dc8d6e7ef07ac3407b6855cf1fe5",
       "job_id": "summarization-summarization-1-bde8d873dabd",
+      "ladder": null,
       "model": "muse-glimmer-1.5-30b",
       "observed_output_tokens": [
         99,
@@ -336,6 +361,7 @@
         223,
         262
       ],
+      "precision": "Q4_K",
       "report": "summarization/campaign-20261223T195107Z-9ec4300e-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -354,6 +380,7 @@
       "cohort_digests": [],
       "config_sha256": "52059431c3cb10d69864fb3cd6df7638e7c43b730149298218d3d0e9345fa29d",
       "job_id": "summarization-summarization-1-eaeb4e3c4dd8",
+      "ladder": null,
       "model": "muse-glimmer-1.5-30b-json",
       "observed_output_tokens": [
         99,
@@ -363,6 +390,7 @@
         223,
         262
       ],
+      "precision": "Q4_K",
       "report": "summarization/campaign-20261223T195107Z-9ec4300e-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -381,6 +409,7 @@
       "cohort_digests": [],
       "config_sha256": "0137c810ad6f12307ffff00215cd344cd85e8d1799e03fb92ac9088de8c4900f",
       "job_id": "summarization-summarization-1-b667f463f69a",
+      "ladder": null,
       "model": "muse-glimmer-1.5-30b",
       "observed_output_tokens": [
         537,
@@ -390,6 +419,7 @@
         361,
         387
       ],
+      "precision": "Q4_K",
       "report": "summarization/campaign-20261223T192450Z-3baaa1ff-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -408,6 +438,7 @@
       "cohort_digests": [],
       "config_sha256": "b6bd3921edf2a1aee71140a296940e61ea3934da3c0dcec60e6323b20cabf09b",
       "job_id": "summarization-summarization-1-e9ecb0f48ad8",
+      "ladder": null,
       "model": "muse-glimmer-1.5-30b-json",
       "observed_output_tokens": [
         537,
@@ -417,6 +448,7 @@
         361,
         387
       ],
+      "precision": "Q4_K",
       "report": "summarization/campaign-20261223T192450Z-3baaa1ff-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -435,9 +467,11 @@
       "cohort_digests": [],
       "config_sha256": "4085e97f72a5c4cd1c49e75d35f20aed9ba66424f52cc57090a8747851e4659f",
       "job_id": "summarization-summarization-1-a8cffeb2399f",
+      "ladder": null,
       "model": "medgemma2-e4b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T165536Z-8920c194-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -456,6 +490,7 @@
       "cohort_digests": [],
       "config_sha256": "35b8af908cfdb269fe7348b97ced21cd7db14b58bcd25cdc0880fe08d2dd6efe",
       "job_id": "summarization-summarization-1-8aef1789ab83",
+      "ladder": null,
       "model": "medgemma2-e4b-json",
       "observed_output_tokens": [
         161,
@@ -465,6 +500,7 @@
         251,
         289
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T165536Z-8920c194-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -483,9 +519,11 @@
       "cohort_digests": [],
       "config_sha256": "2b2afc7bed82b45021770664c0ca1fbf73f5c1d4fda5f36280e213b1c1db8788",
       "job_id": "summarization-summarization-1-8577b3feadad",
+      "ladder": null,
       "model": "deepseek-r1-32b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T164118Z-0de2f148-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -504,6 +542,7 @@
       "cohort_digests": [],
       "config_sha256": "b09e207cbc221306bc92ae3c30993697d6768d4c9fcd7cf156cbb0d90397d6e0",
       "job_id": "summarization-summarization-1-ada5422fbd31",
+      "ladder": null,
       "model": "deepseek-r1-32b-json",
       "observed_output_tokens": [
         390,
@@ -513,6 +552,7 @@
         235,
         259
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T164118Z-0de2f148-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -531,9 +571,11 @@
       "cohort_digests": [],
       "config_sha256": "f0f89226c4d735b88aa89d1ec638d292e04d7e597b74a950735dc31364435172",
       "job_id": "summarization-summarization-1-465b0ba4de1a",
+      "ladder": null,
       "model": "deepseek-r1-32b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T161317Z-36b7df5a-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -552,6 +594,7 @@
       "cohort_digests": [],
       "config_sha256": "f502f0b5114fa1e3b108c57719e19d229cd73523d78b3e378a7948851c42affd",
       "job_id": "summarization-summarization-1-a768d0b77bd6",
+      "ladder": null,
       "model": "deepseek-r1-32b-json",
       "observed_output_tokens": [
         379,
@@ -561,6 +604,7 @@
         235,
         274
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T161317Z-36b7df5a-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -579,9 +623,11 @@
       "cohort_digests": [],
       "config_sha256": "c62346482483c388d691815f90a3b1edb907bb87afbd74a42d262fe92eda423f",
       "job_id": "summarization-summarization-1-72ffd9c8bd8c",
+      "ladder": null,
       "model": "deepseek-r1-32b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T154910Z-eec10909-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -600,6 +646,7 @@
       "cohort_digests": [],
       "config_sha256": "44cea90fd2895ae442354091d53e7aec918a36135a97f87224300cef8705e699",
       "job_id": "summarization-summarization-1-01d81f51c18f",
+      "ladder": null,
       "model": "deepseek-r1-32b-json",
       "observed_output_tokens": [
         397,
@@ -609,6 +656,7 @@
         235,
         259
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T154910Z-eec10909-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -627,9 +675,11 @@
       "cohort_digests": [],
       "config_sha256": "ea6248c89aff3cd6bd3ca6dcd79c3e984bcca7373b25dbc10c7cf8eff5fdc1b4",
       "job_id": "summarization-summarization-1-557caabe9a1d",
+      "ladder": null,
       "model": "deepseek-r1-32b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T152931Z-a6ea55c7-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -648,6 +698,7 @@
       "cohort_digests": [],
       "config_sha256": "4a658540fcd54fafa5c1aea881ea4be4e044f501863079d8d0ed6ec8159a1ff4",
       "job_id": "summarization-summarization-1-32fa788b471c",
+      "ladder": null,
       "model": "deepseek-r1-32b-json",
       "observed_output_tokens": [
         398,
@@ -657,6 +708,7 @@
         235,
         259
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T152931Z-a6ea55c7-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -675,9 +727,11 @@
       "cohort_digests": [],
       "config_sha256": "086a50833844c0744431584b98eedf071c0aa6ff9555525f7f2c395063e30b38",
       "job_id": "summarization-summarization-1-a6e0fda2a9ab",
+      "ladder": null,
       "model": "gemma4-26b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T143510Z-c92d6166-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -696,6 +750,7 @@
       "cohort_digests": [],
       "config_sha256": "411a47df483014bbc7dc71da2d27798bd6c514b559b76dcbf01ad7f3ecbe0cdb",
       "job_id": "summarization-summarization-1-5e0d947fc4cd",
+      "ladder": null,
       "model": "gemma4-26b-json",
       "observed_output_tokens": [
         97,
@@ -705,6 +760,7 @@
         255,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T143510Z-c92d6166-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -723,9 +779,11 @@
       "cohort_digests": [],
       "config_sha256": "94ecca8423b055fc78dd55a009743a3270aa5486958571b110667459c24e5d22",
       "job_id": "summarization-summarization-1-807833cbef73",
+      "ladder": null,
       "model": "gemma4-26b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T143100Z-3f03d1ad-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -744,6 +802,7 @@
       "cohort_digests": [],
       "config_sha256": "eceb8d0efee8bb2246509dcfce0254308f5b1cedd2110ada6d3cd16fb5df9154",
       "job_id": "summarization-summarization-1-a8fa950da679",
+      "ladder": null,
       "model": "gemma4-26b-json",
       "observed_output_tokens": [
         102,
@@ -753,6 +812,7 @@
         255,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T143100Z-3f03d1ad-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -771,9 +831,11 @@
       "cohort_digests": [],
       "config_sha256": "ab58a86f1c227602244bf49a7d6b02492d18ab7517fb33dd580990f1e97f3760",
       "job_id": "summarization-summarization-1-88f53436b00b",
+      "ladder": null,
       "model": "gemma4-26b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T142238Z-feafd03e-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -792,6 +854,7 @@
       "cohort_digests": [],
       "config_sha256": "e12187b19c630b39533c6c47aead862c1ce8556f34a8f74246aa40bdb24c50e6",
       "job_id": "summarization-summarization-1-296136743a90",
+      "ladder": null,
       "model": "gemma4-26b-json",
       "observed_output_tokens": [
         98,
@@ -801,6 +864,7 @@
         255,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T142238Z-feafd03e-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -819,9 +883,11 @@
       "cohort_digests": [],
       "config_sha256": "e5b1a18c2db375bc4df044bf179089324b57eb72917a0154252a844c462c3387",
       "job_id": "summarization-summarization-1-f2226e5d89f2",
+      "ladder": null,
       "model": "gemma4-26b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T141900Z-7f6d28d4-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -840,6 +906,7 @@
       "cohort_digests": [],
       "config_sha256": "61a49a5c4750a9b1e6597b696fe410654f57e1ec945b3bb77ac6edb443c8a178",
       "job_id": "summarization-summarization-1-80a8847613a1",
+      "ladder": null,
       "model": "gemma4-26b-json",
       "observed_output_tokens": [
         98,
@@ -849,6 +916,7 @@
         255,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T141900Z-7f6d28d4-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -867,9 +935,11 @@
       "cohort_digests": [],
       "config_sha256": "999c8c73ab7c862916b43ffe432c9a49ec69a0af6dba1f299c2749ada2d784c7",
       "job_id": "summarization-summarization-1-e0e2b1a7f4ea",
+      "ladder": null,
       "model": "medgemma2-26b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T140505Z-a822ba0c-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -888,6 +958,7 @@
       "cohort_digests": [],
       "config_sha256": "f3c07b2eaa0c1544ab07f5a3924f371c2a9644cf6a31dae6d9437c5b0e6ee7c3",
       "job_id": "summarization-summarization-1-6c02679353b9",
+      "ladder": null,
       "model": "medgemma2-26b-json",
       "observed_output_tokens": [
         165,
@@ -897,6 +968,7 @@
         255,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T140505Z-a822ba0c-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -915,9 +987,11 @@
       "cohort_digests": [],
       "config_sha256": "5328c26c2bb79588ba0a164da22c422122d22c0fe18b5096f219c6aa7eb9961e",
       "job_id": "summarization-summarization-1-6f6cf512693f",
+      "ladder": null,
       "model": "medgemma2-26b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T140035Z-5a353a00-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -936,6 +1010,7 @@
       "cohort_digests": [],
       "config_sha256": "5214091c3f67bdacd66a96615e7a249eedfe6f67b6aa627b93138e3c261c905a",
       "job_id": "summarization-summarization-1-bb5f8c405666",
+      "ladder": null,
       "model": "medgemma2-26b-json",
       "observed_output_tokens": [
         160,
@@ -945,6 +1020,7 @@
         255,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T140035Z-5a353a00-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -963,9 +1039,11 @@
       "cohort_digests": [],
       "config_sha256": "39f9cfa63c17202899440d7e3f38e9fe0feba5b1dd97fd10d49b2044d43a389d",
       "job_id": "summarization-summarization-1-002436b970cf",
+      "ladder": null,
       "model": "medgemma2-26b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T135158Z-9a27f062-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -984,6 +1062,7 @@
       "cohort_digests": [],
       "config_sha256": "0f6deea0796fed934a873171be71c574e903975a9e300c5ae761c049ee45948a",
       "job_id": "summarization-summarization-1-a1b959b37969",
+      "ladder": null,
       "model": "medgemma2-26b-json",
       "observed_output_tokens": [
         165,
@@ -993,6 +1072,7 @@
         255,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T135158Z-9a27f062-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -1011,9 +1091,11 @@
       "cohort_digests": [],
       "config_sha256": "79bc72d1719b1f6215a164755634431e0d1095bf77dd775fa44415dd97167738",
       "job_id": "summarization-summarization-1-74aceeca1d7b",
+      "ladder": null,
       "model": "medgemma2-26b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T134803Z-dd40ca17-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -1032,6 +1114,7 @@
       "cohort_digests": [],
       "config_sha256": "db9d117d7f8275576292bf36130c95d8b7214121896ce7fbdab288b8207e7b1a",
       "job_id": "summarization-summarization-1-63964871c1e3",
+      "ladder": null,
       "model": "medgemma2-26b-json",
       "observed_output_tokens": [
         165,
@@ -1041,6 +1124,7 @@
         255,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T134803Z-dd40ca17-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -1059,6 +1143,7 @@
       "cohort_digests": [],
       "config_sha256": "c73b83279f3ee41c896d33d2b5f5fb46ab3f85e5b87dae3e0efc3dfd4b5a0c70",
       "job_id": "summarization-summarization-1-2aaf2029bf62",
+      "ladder": null,
       "model": "qwen3.8-27b",
       "observed_output_tokens": [
         98,
@@ -1068,6 +1153,7 @@
         249,
         288
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T133201Z-14b042ec-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -1086,6 +1172,7 @@
       "cohort_digests": [],
       "config_sha256": "ab21b39519f02011930f4bfa4db4a1bd4114dd2567aa33fc7f2ea8212e14d3a7",
       "job_id": "summarization-summarization-1-d622afcb43a2",
+      "ladder": null,
       "model": "qwen3.8-27b-json",
       "observed_output_tokens": [
         98,
@@ -1095,6 +1182,7 @@
         249,
         288
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T133201Z-14b042ec-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -1113,6 +1201,7 @@
       "cohort_digests": [],
       "config_sha256": "16ce28b00d8968b17a622e7a7fda14f08458fbf1ab6da90cea644641f4b810c2",
       "job_id": "summarization-summarization-1-40dd45bf1e14",
+      "ladder": null,
       "model": "qwen3.8-27b",
       "observed_output_tokens": [
         98,
@@ -1122,6 +1211,7 @@
         249,
         288
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T132511Z-75c6e088-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -1140,6 +1230,7 @@
       "cohort_digests": [],
       "config_sha256": "65eef6edc1070e33937c7c6932d690c005f2305d47a3bbcf1a47a6058cf2aa1c",
       "job_id": "summarization-summarization-1-1dac9143a133",
+      "ladder": null,
       "model": "qwen3.8-27b-json",
       "observed_output_tokens": [
         98,
@@ -1149,6 +1240,7 @@
         249,
         288
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T132511Z-75c6e088-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -1167,6 +1259,7 @@
       "cohort_digests": [],
       "config_sha256": "8e61d7621b6c04daad3f69eb9f40a73b12b3a596b99350375745384b7d9badba",
       "job_id": "summarization-summarization-1-39677bc63be3",
+      "ladder": null,
       "model": "qwen3.8-27b",
       "observed_output_tokens": [
         98,
@@ -1176,6 +1269,7 @@
         249,
         288
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T131426Z-d8597459-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -1194,6 +1288,7 @@
       "cohort_digests": [],
       "config_sha256": "dcb7b675d2097798cc901c7191f40af2113bf3ac227feb3c87cc14f2f3350e01",
       "job_id": "summarization-summarization-1-b9d139e73f42",
+      "ladder": null,
       "model": "qwen3.8-27b-json",
       "observed_output_tokens": [
         98,
@@ -1203,6 +1298,7 @@
         249,
         288
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T131426Z-d8597459-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -1221,6 +1317,7 @@
       "cohort_digests": [],
       "config_sha256": "cbccdcdaf128355bdbe2e03c5fb9aaa1817cde8d7d7d13bf8c233626602d5525",
       "job_id": "summarization-summarization-1-7191e39826ba",
+      "ladder": null,
       "model": "qwen3.8-27b",
       "observed_output_tokens": [
         98,
@@ -1230,6 +1327,7 @@
         249,
         288
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T130743Z-a8059a4a-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -1248,6 +1346,7 @@
       "cohort_digests": [],
       "config_sha256": "76dd8d373e1fe38d71e56d518a42ab6da56473bd0af3a75aa6b8fe1e87bc23aa",
       "job_id": "summarization-summarization-1-a3152c4f521c",
+      "ladder": null,
       "model": "qwen3.8-27b-json",
       "observed_output_tokens": [
         98,
@@ -1257,6 +1356,7 @@
         249,
         288
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T130743Z-a8059a4a-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -1275,9 +1375,11 @@
       "cohort_digests": [],
       "config_sha256": "7d19f8a2f015b0b01733c5f0030774df138331982de073ca3974d376b1c7587d",
       "job_id": "summarization-summarization-1-2f77bc6e06d3",
+      "ladder": null,
       "model": "gemma3-27b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T124428Z-6898a110-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -1296,6 +1398,7 @@
       "cohort_digests": [],
       "config_sha256": "a44a80674b9913bf4c5f33e0b0da2723ed079280f95d10ee40fa103288088a70",
       "job_id": "summarization-summarization-1-2a0ac6989b85",
+      "ladder": null,
       "model": "gemma3-27b-json",
       "observed_output_tokens": [
         107,
@@ -1305,6 +1408,7 @@
         247,
         285
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T124428Z-6898a110-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -1323,9 +1427,11 @@
       "cohort_digests": [],
       "config_sha256": "b5415501f6c3e22dcd5ec7e382742e2b39c20528d9110a2079eaeb50b6306efb",
       "job_id": "summarization-summarization-1-d9cd9b8346e1",
+      "ladder": null,
       "model": "gemma3-27b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T123727Z-c2a3dbd2-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -1344,6 +1450,7 @@
       "cohort_digests": [],
       "config_sha256": "882a91fe500663b97954c3aaa614343886a96646528f64970720001e0ce431c9",
       "job_id": "summarization-summarization-1-c86503113d01",
+      "ladder": null,
       "model": "gemma3-27b-json",
       "observed_output_tokens": [
         102,
@@ -1353,6 +1460,7 @@
         253,
         291
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T123727Z-c2a3dbd2-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -1371,9 +1479,11 @@
       "cohort_digests": [],
       "config_sha256": "c9f905a7190b4a96beef35652c418f565aa150c2eed6930fda4e47c0df4cd4d6",
       "job_id": "summarization-summarization-1-8963b6bf850d",
+      "ladder": null,
       "model": "gemma3-27b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T121853Z-57c998d5-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -1392,6 +1502,7 @@
       "cohort_digests": [],
       "config_sha256": "f28bc4f71cb20c711b44dcc5efa3084f4919d3d74825e6348bca07855fdf88bc",
       "job_id": "summarization-summarization-1-2e946280bd5c",
+      "ladder": null,
       "model": "gemma3-27b-json",
       "observed_output_tokens": [
         107,
@@ -1401,6 +1512,7 @@
         247,
         285
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T121853Z-57c998d5-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -1419,9 +1531,11 @@
       "cohort_digests": [],
       "config_sha256": "56d4fde2597a5126ec3143d34206190dae09e768eaba198efc64db197061a75e",
       "job_id": "summarization-summarization-1-b5396015f004",
+      "ladder": null,
       "model": "gemma3-27b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T121221Z-94570d1c-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -1440,6 +1554,7 @@
       "cohort_digests": [],
       "config_sha256": "332ed7747310e0272252a50de3b13b60dfcf5fe0bfd3c5ad095041aed77f5f67",
       "job_id": "summarization-summarization-1-a85d8a68f07e",
+      "ladder": null,
       "model": "gemma3-27b-json",
       "observed_output_tokens": [
         107,
@@ -1449,6 +1564,7 @@
         247,
         285
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T121221Z-94570d1c-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -1467,9 +1583,11 @@
       "cohort_digests": [],
       "config_sha256": "c3dde6b38885409b5162e3e77a823aec686895476da71b2cb8031ed948e679e8",
       "job_id": "summarization-summarization-1-510b0461fdf4",
+      "ladder": null,
       "model": "mistral-small3.1-24b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T114314Z-2d77c720-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -1488,6 +1606,7 @@
       "cohort_digests": [],
       "config_sha256": "f36ffa16e37d6ed9ed05917a89c17575b3f54f73ebaabc3f918b4a67abdb059f",
       "job_id": "summarization-summarization-1-c394090ff1bd",
+      "ladder": null,
       "model": "mistral-small3.1-24b-json",
       "observed_output_tokens": [
         153,
@@ -1497,6 +1616,7 @@
         242,
         282
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T114314Z-2d77c720-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -1515,9 +1635,11 @@
       "cohort_digests": [],
       "config_sha256": "8065bfee8808f52b26751c813719dd588d20f7047a1b6911610fcac54aba1d8c",
       "job_id": "summarization-summarization-1-d84e7b116c0e",
+      "ladder": null,
       "model": "mistral-small3.1-24b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T113709Z-1a9d6bdd-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -1536,6 +1658,7 @@
       "cohort_digests": [],
       "config_sha256": "2dce0e8978dad7a33979c2e92a7afbdd3b8a2ab6be682e2e87bb559b7ed34967",
       "job_id": "summarization-summarization-1-6930f3a371f2",
+      "ladder": null,
       "model": "mistral-small3.1-24b-json",
       "observed_output_tokens": [
         129,
@@ -1545,6 +1668,7 @@
         242,
         282
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T113709Z-1a9d6bdd-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -1563,9 +1687,11 @@
       "cohort_digests": [],
       "config_sha256": "0cc8b5861eb595d939351097b34e8f75ad7eade9b95b1bd78c09e9ac5a6f480c",
       "job_id": "summarization-summarization-1-94b9f59fa55f",
+      "ladder": null,
       "model": "mistral-small3.1-24b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T112728Z-d934eedb-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -1584,6 +1710,7 @@
       "cohort_digests": [],
       "config_sha256": "8d0631257dc467dd4a3e7effcfe713674c81b4af3005db9951780b2e9dd65e8b",
       "job_id": "summarization-summarization-1-d8f2ea6dc6bb",
+      "ladder": null,
       "model": "mistral-small3.1-24b-json",
       "observed_output_tokens": [
         153,
@@ -1593,6 +1720,7 @@
         242,
         282
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T112728Z-d934eedb-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -1611,9 +1739,11 @@
       "cohort_digests": [],
       "config_sha256": "c99898e6b608ce0225273e3be7520dadd2db1ae8952618087e1e01ff56b9267d",
       "job_id": "summarization-summarization-1-92706ff4f1d1",
+      "ladder": null,
       "model": "mistral-small3.1-24b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T112131Z-21d2a42e-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -1632,6 +1762,7 @@
       "cohort_digests": [],
       "config_sha256": "931d263755e07b7874dc3d5959b3ce529ebb7bf2116a897e123bd3bda8ada858",
       "job_id": "summarization-summarization-1-01820ba43de8",
+      "ladder": null,
       "model": "mistral-small3.1-24b-json",
       "observed_output_tokens": [
         153,
@@ -1641,6 +1772,7 @@
         242,
         282
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T112131Z-21d2a42e-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -1659,9 +1791,11 @@
       "cohort_digests": [],
       "config_sha256": "084328d22e8fd7d346ac34d8576129698737ec0e1dd1ed2753fa6627dbe4d153",
       "job_id": "summarization-summarization-1-19682b9e98b6",
+      "ladder": null,
       "model": "medgemma2-e4b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T110510Z-cf103437-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -1680,6 +1814,7 @@
       "cohort_digests": [],
       "config_sha256": "20ea5f194cdd069a90d18b167962e3657247c4e58fbfcf8d7af995f0a4cc6fc2",
       "job_id": "summarization-summarization-1-9367d356cda2",
+      "ladder": null,
       "model": "medgemma2-e4b-json",
       "observed_output_tokens": [
         161,
@@ -1689,6 +1824,7 @@
         251,
         289
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T110510Z-cf103437-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -1707,9 +1843,11 @@
       "cohort_digests": [],
       "config_sha256": "a98b298c1c2e02da542643273b6d68c2a508c5f18c709ead24dbdbb1c2af8d04",
       "job_id": "summarization-summarization-1-a9088b897693",
+      "ladder": null,
       "model": "medgemma2-e4b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T105944Z-0238ef60-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -1728,6 +1866,7 @@
       "cohort_digests": [],
       "config_sha256": "d97b72a37f591f5751090100a0a566e993b9cca9b7d0ca46237da7b27985179c",
       "job_id": "summarization-summarization-1-f80bb8ce0161",
+      "ladder": null,
       "model": "medgemma2-e4b-json",
       "observed_output_tokens": [
         161,
@@ -1737,6 +1876,7 @@
         251,
         289
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261223T105944Z-0238ef60-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -1755,6 +1895,7 @@
       "cohort_digests": [],
       "config_sha256": "83dad8c63bb86e7dddaf3af7177e0ff6dd9ba4c365dea15ad1e452f81788209e",
       "job_id": "summarization-summarization-1-69cf4fede291",
+      "ladder": null,
       "model": "laguna-xs-2.1-latest",
       "observed_output_tokens": [
         110,
@@ -1764,6 +1905,7 @@
         245,
         279
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T201836Z-e155b8a6-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -1782,6 +1924,7 @@
       "cohort_digests": [],
       "config_sha256": "0c49240c94d23f3a969dd7e5da1030a03d77fdb72e2cc2d2943b98438413884f",
       "job_id": "summarization-summarization-1-64e27b8cc59c",
+      "ladder": null,
       "model": "laguna-xs-2.1-latest-json",
       "observed_output_tokens": [
         110,
@@ -1791,6 +1934,7 @@
         245,
         279
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T201836Z-e155b8a6-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -1809,6 +1953,7 @@
       "cohort_digests": [],
       "config_sha256": "956757c5ff0ae378b27162c56813c97f8bac03eff76a6d045c2501c3273d2fc4",
       "job_id": "summarization-summarization-1-b3cb6b6c3846",
+      "ladder": null,
       "model": "laguna-xs-2.1-latest",
       "observed_output_tokens": [
         110,
@@ -1818,6 +1963,7 @@
         245,
         279
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T201455Z-f875afcc-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -1836,6 +1982,7 @@
       "cohort_digests": [],
       "config_sha256": "09f566efebe7a8acb25d8997ccd9254c84f6c63ccf2fd4cd87a84b4fd1149f22",
       "job_id": "summarization-summarization-1-c7d1b5476167",
+      "ladder": null,
       "model": "laguna-xs-2.1-latest-json",
       "observed_output_tokens": [
         110,
@@ -1845,6 +1992,7 @@
         245,
         279
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T201455Z-f875afcc-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -1863,6 +2011,7 @@
       "cohort_digests": [],
       "config_sha256": "4f09764542a04447422d76ea6f7d26a710518f11ad6a4e8425cab4225d312bde",
       "job_id": "summarization-summarization-1-a1f6b7df9fb8",
+      "ladder": null,
       "model": "laguna-xs-2.1-latest",
       "observed_output_tokens": [
         110,
@@ -1872,6 +2021,7 @@
         245,
         279
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T201132Z-04c63987-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -1890,6 +2040,7 @@
       "cohort_digests": [],
       "config_sha256": "2952c6ffed45eee4b397c42c6b727b26309ee0036b6850621537d312ac04d7c6",
       "job_id": "summarization-summarization-1-2a1b044e50e6",
+      "ladder": null,
       "model": "laguna-xs-2.1-latest-json",
       "observed_output_tokens": [
         110,
@@ -1899,6 +2050,7 @@
         245,
         279
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T201132Z-04c63987-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -1917,6 +2069,7 @@
       "cohort_digests": [],
       "config_sha256": "0ba0baed179afe1a75eebe8dbf96f91fb19df42fa8704278c072a0e18653949e",
       "job_id": "summarization-summarization-1-f17cb5a753df",
+      "ladder": null,
       "model": "laguna-xs-2.1-latest",
       "observed_output_tokens": [
         110,
@@ -1926,6 +2079,7 @@
         245,
         279
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T200853Z-3efb2fe1-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -1944,6 +2098,7 @@
       "cohort_digests": [],
       "config_sha256": "4efcbedaacec17e996c427eec3222cfa4650ca00c9c3adba06a59c7502cccd5a",
       "job_id": "summarization-summarization-1-219aa0cfedb1",
+      "ladder": null,
       "model": "laguna-xs-2.1-latest-json",
       "observed_output_tokens": [
         110,
@@ -1953,6 +2108,7 @@
         245,
         279
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T200853Z-3efb2fe1-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -1971,9 +2127,11 @@
       "cohort_digests": [],
       "config_sha256": "bb34c8ebe3c48be1a1d66faf93dfd8ea0112adfcd7ee613917f1404daf8ff732",
       "job_id": "summarization-summarization-1-19fcb5091075",
+      "ladder": null,
       "model": "phi4-reasoning-plus",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T194922Z-27e57181-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -1992,6 +2150,7 @@
       "cohort_digests": [],
       "config_sha256": "1b534687a6fc7f56c106b53da52bce30efeb91d57dc161f7b070ae0f6049f660",
       "job_id": "summarization-summarization-1-349936c5d877",
+      "ladder": null,
       "model": "phi4-reasoning-plus-json",
       "observed_output_tokens": [
         85,
@@ -2001,6 +2160,7 @@
         449,
         490
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T194922Z-27e57181-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2019,9 +2179,11 @@
       "cohort_digests": [],
       "config_sha256": "87d0b1dfc382eb14f7820ad65f3527a005f46e10efe51cf8e77d1a86d000ace5",
       "job_id": "summarization-summarization-1-e0229489e410",
+      "ladder": null,
       "model": "phi4-reasoning-plus",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T194057Z-bf8822d9-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -2040,6 +2202,7 @@
       "cohort_digests": [],
       "config_sha256": "5bf663abe6fa992a0655201e70d39250d074ffa8154e5a092dabb2ee8fa0b9ab",
       "job_id": "summarization-summarization-1-c6851c35ee2f",
+      "ladder": null,
       "model": "phi4-reasoning-plus-json",
       "observed_output_tokens": [
         85,
@@ -2049,6 +2212,7 @@
         440,
         481
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T194057Z-bf8822d9-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -2067,9 +2231,11 @@
       "cohort_digests": [],
       "config_sha256": "4dd9e79048121e754cc483111bc8aaee44ef779abe3b36665791d2d1713a5f3c",
       "job_id": "summarization-summarization-1-955473e00085",
+      "ladder": null,
       "model": "phi4-reasoning-plus",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T192836Z-7d1f3ede-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -2088,6 +2254,7 @@
       "cohort_digests": [],
       "config_sha256": "4544d8f5fd8a571b53429368e792c7796fe7223e25a29bbc185cea094caad3a6",
       "job_id": "summarization-summarization-1-4e4eecbebd1e",
+      "ladder": null,
       "model": "phi4-reasoning-plus-json",
       "observed_output_tokens": [
         85,
@@ -2097,6 +2264,7 @@
         449,
         490
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T192836Z-7d1f3ede-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -2115,9 +2283,11 @@
       "cohort_digests": [],
       "config_sha256": "7a287f1970812a553f7d261a8ccc148f07c223428b872b1462fc41d3191b2e7c",
       "job_id": "summarization-summarization-1-b9c641590335",
+      "ladder": null,
       "model": "phi4-reasoning-plus",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T192116Z-0b116cbf-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -2136,6 +2306,7 @@
       "cohort_digests": [],
       "config_sha256": "6abdc3879a0a47d2a35f07906812350459a102926724bb7b5bfd4c7418395db9",
       "job_id": "summarization-summarization-1-d0e5cc902953",
+      "ladder": null,
       "model": "phi4-reasoning-plus-json",
       "observed_output_tokens": [
         85,
@@ -2145,6 +2316,7 @@
         449,
         490
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T192116Z-0b116cbf-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -2163,9 +2335,11 @@
       "cohort_digests": [],
       "config_sha256": "ebdf2427fc595547f0c5b6333116558e735133b3f238f9e412b98d9e4c642f9b",
       "job_id": "summarization-summarization-1-a8cffeb2399f",
+      "ladder": null,
       "model": "medgemma2-e4b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T185648Z-dd4ab2aa-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2184,6 +2358,7 @@
       "cohort_digests": [],
       "config_sha256": "f2ae8add87627be3d79593ae7e9497ddf8da2656577b349bd2dcfe8814919391",
       "job_id": "summarization-summarization-1-8aef1789ab83",
+      "ladder": null,
       "model": "medgemma2-e4b-json",
       "observed_output_tokens": [
         161,
@@ -2193,6 +2368,7 @@
         251,
         289
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T185648Z-dd4ab2aa-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2211,9 +2387,11 @@
       "cohort_digests": [],
       "config_sha256": "207bd6c79cb0feee0d6b0f5e91441c6fab30f388b4d3c1c5cccfe9dd9033ae4d",
       "job_id": "summarization-summarization-1-e2f8533d3568",
+      "ladder": null,
       "model": "medgemma2-e4b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T185037Z-c86f4bbf-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -2232,6 +2410,7 @@
       "cohort_digests": [],
       "config_sha256": "9725eb26b7bb8d7b5cbc93db2ad4f5cb2c3f24f92d404c79a8b9f4a96306f2b5",
       "job_id": "summarization-summarization-1-093918ded06a",
+      "ladder": null,
       "model": "medgemma2-e4b-json",
       "observed_output_tokens": [
         156,
@@ -2241,6 +2420,7 @@
         251,
         289
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T185037Z-c86f4bbf-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -2259,9 +2439,11 @@
       "cohort_digests": [],
       "config_sha256": "84776229d55e74d23a7bb663976bdccb20b2bb88cb82dd5e7abaeab345206774",
       "job_id": "summarization-summarization-1-45c21d7299d7",
+      "ladder": null,
       "model": "kimi-vl-a3b-thinking-2506",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T183014Z-d550cffd-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2280,6 +2462,7 @@
       "cohort_digests": [],
       "config_sha256": "384328eeda5cacae739180f9b11d9752a426d7335215bea7dc1e7780502ee7e3",
       "job_id": "summarization-summarization-1-4ba75677bcf9",
+      "ladder": null,
       "model": "kimi-vl-a3b-thinking-2506-json",
       "observed_output_tokens": [
         118,
@@ -2289,6 +2472,7 @@
         221,
         262
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T183014Z-d550cffd-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2307,9 +2491,11 @@
       "cohort_digests": [],
       "config_sha256": "be82f2e98e33b576e25f82822da191f433a93cbe8930a47d07a872120b24968c",
       "job_id": "summarization-summarization-1-46cb4851020e",
+      "ladder": null,
       "model": "kimi-vl-a3b-thinking-2506",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T182606Z-f82ade81-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -2328,6 +2514,7 @@
       "cohort_digests": [],
       "config_sha256": "0069180f218883d902d79fbdf6a64a6ffbf7181e637ca9b264d7dfbf9e27d109",
       "job_id": "summarization-summarization-1-549e7468d157",
+      "ladder": null,
       "model": "kimi-vl-a3b-thinking-2506-json",
       "observed_output_tokens": [
         118,
@@ -2337,6 +2524,7 @@
         221,
         262
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T182606Z-f82ade81-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -2355,9 +2543,11 @@
       "cohort_digests": [],
       "config_sha256": "ad128eb12cf19c5109743617d9eadd246c26ff0f356c792af40bb751b904c806",
       "job_id": "summarization-summarization-1-9b2d77869f72",
+      "ladder": null,
       "model": "kimi-vl-a3b-thinking-2506",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T181959Z-1305418d-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -2376,6 +2566,7 @@
       "cohort_digests": [],
       "config_sha256": "cdb9b31fbd6a86da3472886f134751f114bb0d8ccc18c4f50c28f232e8a11d1b",
       "job_id": "summarization-summarization-1-93f0b0688dfc",
+      "ladder": null,
       "model": "kimi-vl-a3b-thinking-2506-json",
       "observed_output_tokens": [
         118,
@@ -2385,6 +2576,7 @@
         221,
         262
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T181959Z-1305418d-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -2403,9 +2595,11 @@
       "cohort_digests": [],
       "config_sha256": "32b4475ab909abc71bbc3a7de9355217cc61017dd49caae64646ba35eff2a200",
       "job_id": "summarization-summarization-1-a2f5dd6be057",
+      "ladder": null,
       "model": "kimi-vl-a3b-thinking-2506",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T181514Z-a3761d41-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -2424,6 +2618,7 @@
       "cohort_digests": [],
       "config_sha256": "d2346d922563667fa17bf3adc4bdfd803b3d2891cf82c80d2ad6a11fa3f1baa8",
       "job_id": "summarization-summarization-1-a0e82d17d6b2",
+      "ladder": null,
       "model": "kimi-vl-a3b-thinking-2506-json",
       "observed_output_tokens": [
         118,
@@ -2433,6 +2628,7 @@
         221,
         262
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T181514Z-a3761d41-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -2451,9 +2647,11 @@
       "cohort_digests": [],
       "config_sha256": "912783cf89e3f9924dd24c664937555be0be5ce92ade94f8959f7a6cc915bf21",
       "job_id": "summarization-summarization-1-ebf04e0b2d46",
+      "ladder": null,
       "model": "summllama3.1-8b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T165244Z-75835927-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2472,6 +2670,7 @@
       "cohort_digests": [],
       "config_sha256": "9720f3f7c461f4425874a6b1352955751a8936b99a0346596e3a780e4bcc6abc",
       "job_id": "summarization-summarization-1-c2e158102505",
+      "ladder": null,
       "model": "summllama3.1-8b-json",
       "observed_output_tokens": [
         27,
@@ -2481,6 +2680,7 @@
         247,
         288
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T165244Z-75835927-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2499,9 +2699,11 @@
       "cohort_digests": [],
       "config_sha256": "8551238a188f2298b5064bc57acdffe86a9a05cc07ed7bdf2dce37493a975065",
       "job_id": "summarization-summarization-1-3964c2d39a7f",
+      "ladder": null,
       "model": "summllama3.1-8b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T165044Z-ef1e1c25-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -2520,6 +2722,7 @@
       "cohort_digests": [],
       "config_sha256": "e5d6dced0a5a4c57802a74f7e30ae896bc028c9393672c227cc3a77932cabdc3",
       "job_id": "summarization-summarization-1-bd06a2fd3116",
+      "ladder": null,
       "model": "summllama3.1-8b-json",
       "observed_output_tokens": [
         27,
@@ -2529,6 +2732,7 @@
         247,
         288
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T165044Z-ef1e1c25-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -2547,6 +2751,7 @@
       "cohort_digests": [],
       "config_sha256": "4c6a21a24d3a3fdeba270a72630dcde635bcb26c8362518cc0a1c105f1fb4719",
       "job_id": "summarization-summarization-1-8036be2897e1",
+      "ladder": null,
       "model": "summllama3.1-8b",
       "observed_output_tokens": [
         125,
@@ -2556,6 +2761,7 @@
         268,
         268
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T164743Z-6265886d-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -2574,6 +2780,7 @@
       "cohort_digests": [],
       "config_sha256": "d04168f5f27a42e8e050c1768d5039dc3b28c9a17af63b417cc950e8ac1b58e0",
       "job_id": "summarization-summarization-1-6555d6988803",
+      "ladder": null,
       "model": "summllama3.1-8b-json",
       "observed_output_tokens": [
         27,
@@ -2583,6 +2790,7 @@
         247,
         288
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T164743Z-6265886d-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -2601,6 +2809,7 @@
       "cohort_digests": [],
       "config_sha256": "34b726bf32ae9cf436d3c72af14f7e263813a5ac32ff1ded5c8dea658dbb7bc9",
       "job_id": "summarization-summarization-1-24ae730764ad",
+      "ladder": null,
       "model": "summllama3.1-8b",
       "observed_output_tokens": [
         125,
@@ -2610,6 +2819,7 @@
         268,
         268
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T164552Z-951b4a90-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -2628,6 +2838,7 @@
       "cohort_digests": [],
       "config_sha256": "387d9d960d597580805de2fafbba91f39e6c78a9de7ca0b12645c544b4731756",
       "job_id": "summarization-summarization-1-9022ca0cf257",
+      "ladder": null,
       "model": "summllama3.1-8b-json",
       "observed_output_tokens": [
         27,
@@ -2637,6 +2848,7 @@
         247,
         288
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T164552Z-951b4a90-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -2655,9 +2867,11 @@
       "cohort_digests": [],
       "config_sha256": "bc995bcae60e204a144b2eef5719ad925f7702677ebe156678045fdc8bf4fb39",
       "job_id": "summarization-summarization-1-fb38be0c58a8",
+      "ladder": null,
       "model": "dr-tulu2-4b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T163851Z-e7addf3f-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2676,6 +2890,7 @@
       "cohort_digests": [],
       "config_sha256": "19270e59d899395c032d70befe2c1310f09e1b071d400edde237a45920db839a",
       "job_id": "summarization-summarization-1-ae09865cdad5",
+      "ladder": null,
       "model": "dr-tulu2-4b-json",
       "observed_output_tokens": [
         110,
@@ -2685,6 +2900,7 @@
         249,
         288
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T163851Z-e7addf3f-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2703,9 +2919,11 @@
       "cohort_digests": [],
       "config_sha256": "53b0fcee0c58bd2b0b46bd99357b99ed01214fdcda686cc4dca80282b97ac1c5",
       "job_id": "summarization-summarization-1-038efa0237c3",
+      "ladder": null,
       "model": "dr-tulu2-4b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T163531Z-3883cfa9-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -2724,6 +2942,7 @@
       "cohort_digests": [],
       "config_sha256": "a1c6bd6dfe1f1eaa4614bef61252ec44349586af74f3d5b7955448d0951fce98",
       "job_id": "summarization-summarization-1-204e270f911e",
+      "ladder": null,
       "model": "dr-tulu2-4b-json",
       "observed_output_tokens": [
         110,
@@ -2733,6 +2952,7 @@
         249,
         288
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T163531Z-3883cfa9-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -2751,9 +2971,11 @@
       "cohort_digests": [],
       "config_sha256": "e429423f2367e8111bf136610777754f2ec9717be06cac19baab5fc935f540ee",
       "job_id": "summarization-summarization-1-b4ad37e695d5",
+      "ladder": null,
       "model": "dr-tulu2-4b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T163013Z-2f5fd775-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -2772,6 +2994,7 @@
       "cohort_digests": [],
       "config_sha256": "1c347e654ae7a572747da0f39db0a220cb8aabb5bdb2fd8a8b5532bbd17df020",
       "job_id": "summarization-summarization-1-5be3064bb0ab",
+      "ladder": null,
       "model": "dr-tulu2-4b-json",
       "observed_output_tokens": [
         110,
@@ -2781,6 +3004,7 @@
         249,
         288
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T163013Z-2f5fd775-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -2799,6 +3023,7 @@
       "cohort_digests": [],
       "config_sha256": "5522023c8ffc25e998291f5403bf62e74414f71db5df651d56bd0c2ea481bd40",
       "job_id": "summarization-summarization-1-86c5549baaa0",
+      "ladder": null,
       "model": "summllama3.2-3b",
       "observed_output_tokens": [
         126,
@@ -2808,6 +3033,7 @@
         272,
         272
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T162311Z-a63337ce-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2826,6 +3052,7 @@
       "cohort_digests": [],
       "config_sha256": "70b4beb42b02f310155ee0239a0a69d1da94f4895f8656fb5c0fa393e9ded229",
       "job_id": "summarization-summarization-1-9200a1d1865b",
+      "ladder": null,
       "model": "summllama3.2-3b-json",
       "observed_output_tokens": [
         126,
@@ -2835,6 +3062,7 @@
         247,
         272
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T162311Z-a63337ce-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -2853,6 +3081,7 @@
       "cohort_digests": [],
       "config_sha256": "ae93abfa0c84960ef19bc39a9fbbca6bb96d586654511c73c196100c76f5d96a",
       "job_id": "summarization-summarization-1-8a6c12921b2e",
+      "ladder": null,
       "model": "summllama3.2-3b",
       "observed_output_tokens": [
         126,
@@ -2862,6 +3091,7 @@
         268,
         272
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T162133Z-96154491-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -2880,6 +3110,7 @@
       "cohort_digests": [],
       "config_sha256": "471542c70f0f6ff9c641a79b83a02507e85486a71920f973fbb75c8cc48b8e23",
       "job_id": "summarization-summarization-1-4f00de80bd24",
+      "ladder": null,
       "model": "summllama3.2-3b-json",
       "observed_output_tokens": [
         126,
@@ -2889,6 +3120,7 @@
         268,
         272
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T162133Z-96154491-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -2907,6 +3139,7 @@
       "cohort_digests": [],
       "config_sha256": "45bd076f1e4a857f2f0afa59795d42fcd694c32c72725a6f3695976c6743000d",
       "job_id": "summarization-summarization-1-a7c42fba99f4",
+      "ladder": null,
       "model": "summllama3.2-3b",
       "observed_output_tokens": [
         126,
@@ -2916,6 +3149,7 @@
         268,
         272
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T161958Z-ce883092-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -2934,6 +3168,7 @@
       "cohort_digests": [],
       "config_sha256": "13c3d07919a987ecdaaf679c740b9cb4f8761ccfa343cf84d6e9717fe089af86",
       "job_id": "summarization-summarization-1-0e8b8c19771a",
+      "ladder": null,
       "model": "summllama3.2-3b-json",
       "observed_output_tokens": [
         126,
@@ -2943,6 +3178,7 @@
         268,
         272
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T161958Z-ce883092-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -2961,6 +3197,7 @@
       "cohort_digests": [],
       "config_sha256": "d131c1d39bb2bea3c0a6135668e9bef8d4641c663fdaa31eba5542bf56e195a9",
       "job_id": "summarization-summarization-1-34279eff9f4b",
+      "ladder": null,
       "model": "summllama3.2-3b",
       "observed_output_tokens": [
         149,
@@ -2970,6 +3207,7 @@
         268,
         272
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T161821Z-db6f82f7-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -2988,6 +3226,7 @@
       "cohort_digests": [],
       "config_sha256": "ed5426ae1811c79f0b7085ba159c553126e3b749e23b4fdc7b9f3b090df1718d",
       "job_id": "summarization-summarization-1-627e50d2ac27",
+      "ladder": null,
       "model": "summllama3.2-3b-json",
       "observed_output_tokens": [
         149,
@@ -2997,6 +3236,7 @@
         268,
         272
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261220T161821Z-db6f82f7-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -3015,6 +3255,7 @@
       "cohort_digests": [],
       "config_sha256": "a8283b43612f1de32fc8c130308b0270ceb8edd2346796382b38dd2e0bbbafdb",
       "job_id": "summarization-summarization-1-698cacb34cb9",
+      "ladder": null,
       "model": "inkling-2-mini-latest",
       "observed_output_tokens": [
         479,
@@ -3024,6 +3265,7 @@
         291,
         332
       ],
+      "precision": "IQ4_NL",
       "report": "summarization/campaign-20261220T160843Z-89e19adf-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -3042,6 +3284,7 @@
       "cohort_digests": [],
       "config_sha256": "540598f3d145a0fa38a49d124f6df08544e220bace113c8cf369b8c07c4a51be",
       "job_id": "summarization-summarization-1-27cacf5f0fc5",
+      "ladder": null,
       "model": "inkling-2-mini-latest-json",
       "observed_output_tokens": [
         479,
@@ -3051,6 +3294,7 @@
         291,
         332
       ],
+      "precision": "IQ4_NL",
       "report": "summarization/campaign-20261220T160843Z-89e19adf-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -3069,6 +3313,7 @@
       "cohort_digests": [],
       "config_sha256": "3ee205c76167a3b53db21d3bd19c7da0b507ddf65c38a0f02a5fef6601914f9f",
       "job_id": "summarization-summarization-1-360a0e692b41",
+      "ladder": null,
       "model": "inkling-2-mini-latest",
       "observed_output_tokens": [
         450,
@@ -3078,6 +3323,7 @@
         289,
         330
       ],
+      "precision": "IQ4_NL",
       "report": "summarization/campaign-20261220T155726Z-7d2b5b89-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -3096,9 +3342,11 @@
       "cohort_digests": [],
       "config_sha256": "dea1a5a72672dc0f4889ebc0ec0041575c68b18deb28482a6767dd2110c31a5e",
       "job_id": "summarization-summarization-1-3dfbb39b535b",
+      "ladder": null,
       "model": "inkling-2-mini-latest-json",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "IQ4_NL",
       "report": "summarization/campaign-20261220T155726Z-7d2b5b89-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -3117,6 +3365,7 @@
       "cohort_digests": [],
       "config_sha256": "8b413f830e5e3a377758c3fca31c2a9c559bca80eba781f25cbddbe5cd7f4af4",
       "job_id": "summarization-summarization-1-5f4f5c1b5828",
+      "ladder": null,
       "model": "inkling-2-mini-latest",
       "observed_output_tokens": [
         501,
@@ -3126,6 +3375,7 @@
         291,
         332
       ],
+      "precision": "IQ4_NL",
       "report": "summarization/campaign-20261220T154603Z-16557f24-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -3144,6 +3394,7 @@
       "cohort_digests": [],
       "config_sha256": "a04ed425adf5abd098037f5f5392b250dd0c7458ea9a20b068248e697258b37f",
       "job_id": "summarization-summarization-1-8be678af3890",
+      "ladder": null,
       "model": "inkling-2-mini-latest-json",
       "observed_output_tokens": [
         501,
@@ -3153,6 +3404,7 @@
         291,
         332
       ],
+      "precision": "IQ4_NL",
       "report": "summarization/campaign-20261220T154603Z-16557f24-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -3171,6 +3423,7 @@
       "cohort_digests": [],
       "config_sha256": "c4d796f0550f44e96109cfdcd1481b83e95b97a2f7e14d5181223e839fb70483",
       "job_id": "summarization-summarization-1-5d21e0a799c6",
+      "ladder": null,
       "model": "inkling-2-mini-latest",
       "observed_output_tokens": [
         523,
@@ -3180,6 +3433,7 @@
         291,
         332
       ],
+      "precision": "IQ4_NL",
       "report": "summarization/campaign-20261220T153620Z-1e6f2929-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -3198,6 +3452,7 @@
       "cohort_digests": [],
       "config_sha256": "4fdce59db9fd3e7939e72539b20c8ea70a92ed7c2e10ea42c2d18ed85df6a8b2",
       "job_id": "summarization-summarization-1-44bce688c0a1",
+      "ladder": null,
       "model": "inkling-2-mini-latest-json",
       "observed_output_tokens": [
         523,
@@ -3207,6 +3462,7 @@
         291,
         332
       ],
+      "precision": "IQ4_NL",
       "report": "summarization/campaign-20261220T153620Z-1e6f2929-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -3225,6 +3481,7 @@
       "cohort_digests": [],
       "config_sha256": "bc7ea476b12f481ec5778dad9c3ccf1356816db9f0849083da4d7a0b266088a4",
       "job_id": "summarization-summarization-1-8fd37b79076d",
+      "ladder": null,
       "model": "nemotron-3-nano-30b",
       "observed_output_tokens": [
         125,
@@ -3234,6 +3491,7 @@
         253,
         293
       ],
+      "precision": "Q8_0",
       "report": "summarization/campaign-20261220T150902Z-9bbbc734-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -3252,6 +3510,7 @@
       "cohort_digests": [],
       "config_sha256": "39df5a5e872a357f355613918e50c4654e6a889dfb1c3cf891ea6fae88ef7589",
       "job_id": "summarization-summarization-1-618a7402ff69",
+      "ladder": null,
       "model": "nemotron-3-nano-30b-json",
       "observed_output_tokens": [
         125,
@@ -3261,6 +3520,7 @@
         253,
         293
       ],
+      "precision": "Q8_0",
       "report": "summarization/campaign-20261220T150902Z-9bbbc734-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -3279,6 +3539,7 @@
       "cohort_digests": [],
       "config_sha256": "c619da789cf508f01d29cb05d0dc2bfdf06f27f4760a644ebd84e12a3c18f58b",
       "job_id": "summarization-summarization-1-f20b721547f1",
+      "ladder": null,
       "model": "nemotron-3-nano-30b",
       "observed_output_tokens": [
         125,
@@ -3288,6 +3549,7 @@
         253,
         293
       ],
+      "precision": "Q8_0",
       "report": "summarization/campaign-20261220T145833Z-fa17b71f-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -3306,6 +3568,7 @@
       "cohort_digests": [],
       "config_sha256": "a3405c4a0b6061aa63bc014765dcf3294ea351c2e9df605ce722c6a14dfeb11a",
       "job_id": "summarization-summarization-1-89fb89f1c80b",
+      "ladder": null,
       "model": "nemotron-3-nano-30b-json",
       "observed_output_tokens": [
         125,
@@ -3315,6 +3578,7 @@
         253,
         293
       ],
+      "precision": "Q8_0",
       "report": "summarization/campaign-20261220T145833Z-fa17b71f-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -3333,6 +3597,7 @@
       "cohort_digests": [],
       "config_sha256": "c0fa9f932d63f894e79ec1c3175eca1989295cb23b1a151165ec832ea9c58e51",
       "job_id": "summarization-summarization-1-fdaff086acd3",
+      "ladder": null,
       "model": "nemotron-3-nano-30b",
       "observed_output_tokens": [
         125,
@@ -3342,6 +3607,7 @@
         253,
         293
       ],
+      "precision": "Q8_0",
       "report": "summarization/campaign-20261220T144050Z-927c7606-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -3360,6 +3626,7 @@
       "cohort_digests": [],
       "config_sha256": "38f4ad5f264af39b8d19a5a8432c5b676b737a2135151116e24af4ba6b361258",
       "job_id": "summarization-summarization-1-1fa81532ea26",
+      "ladder": null,
       "model": "nemotron-3-nano-30b-json",
       "observed_output_tokens": [
         125,
@@ -3369,6 +3636,7 @@
         253,
         293
       ],
+      "precision": "Q8_0",
       "report": "summarization/campaign-20261220T144050Z-927c7606-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -3387,6 +3655,7 @@
       "cohort_digests": [],
       "config_sha256": "948d9c45c1886beac95ba97c345c4123508e87be7ce7dec34248fa6d9972da7a",
       "job_id": "summarization-summarization-1-a665a37a4ad2",
+      "ladder": null,
       "model": "nemotron-3-nano-30b",
       "observed_output_tokens": [
         125,
@@ -3396,6 +3665,7 @@
         253,
         293
       ],
+      "precision": "Q8_0",
       "report": "summarization/campaign-20261220T142519Z-33689a7c-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -3414,6 +3684,7 @@
       "cohort_digests": [],
       "config_sha256": "c82a5343b3710f4138e5f817305e49123ccb12426a4288fa1dff1f2506f8551f",
       "job_id": "summarization-summarization-1-f326653bbd7b",
+      "ladder": null,
       "model": "nemotron-3-nano-30b-json",
       "observed_output_tokens": [
         125,
@@ -3423,6 +3694,7 @@
         253,
         293
       ],
+      "precision": "Q8_0",
       "report": "summarization/campaign-20261220T142519Z-33689a7c-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -3441,6 +3713,7 @@
       "cohort_digests": [],
       "config_sha256": "eed0f0139de53e455b0de0877c484ab35a791c951a806cbcc2e911b4c74f6b14",
       "job_id": "summarization-summarization-1-7252b2328b78",
+      "ladder": null,
       "model": "gpt-oss-20b",
       "observed_output_tokens": [
         471,
@@ -3450,6 +3723,7 @@
         287,
         328
       ],
+      "precision": "MXFP4",
       "report": "summarization/campaign-20261220T132935Z-81081287-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -3468,6 +3742,7 @@
       "cohort_digests": [],
       "config_sha256": "e993d003436950551307f3950a7795fe308673510909f36c0b6cb5d9e8dc6f37",
       "job_id": "summarization-summarization-1-1823df842ddb",
+      "ladder": null,
       "model": "gpt-oss-20b-json",
       "observed_output_tokens": [
         471,
@@ -3477,6 +3752,7 @@
         287,
         328
       ],
+      "precision": "MXFP4",
       "report": "summarization/campaign-20261220T132935Z-81081287-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -3495,6 +3771,7 @@
       "cohort_digests": [],
       "config_sha256": "089304ef2bee80b07e96118647f8a4b04733b1887aed2295d02ecb7434354e15",
       "job_id": "summarization-summarization-1-5b58ea53e36b",
+      "ladder": null,
       "model": "gpt-oss-20b",
       "observed_output_tokens": [
         101,
@@ -3504,6 +3781,7 @@
         287,
         328
       ],
+      "precision": "MXFP4_MOE",
       "report": "summarization/campaign-20261220T132555Z-07274d68-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -3522,6 +3800,7 @@
       "cohort_digests": [],
       "config_sha256": "53338b021ca99bf6f9ee8da6a095e6d136ebf970eca0b29f3b8fc42e1c0e061c",
       "job_id": "summarization-summarization-1-07c252ee8d9b",
+      "ladder": null,
       "model": "gpt-oss-20b-json",
       "observed_output_tokens": [
         111,
@@ -3531,6 +3810,7 @@
         287,
         328
       ],
+      "precision": "MXFP4_MOE",
       "report": "summarization/campaign-20261220T132555Z-07274d68-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -3549,6 +3829,7 @@
       "cohort_digests": [],
       "config_sha256": "10a5cf296b27b060c1ba08e45789c480756cca0a073c487990b92c3a90378d27",
       "job_id": "summarization-summarization-1-a80c19d56541",
+      "ladder": null,
       "model": "gpt-oss-20b",
       "observed_output_tokens": [
         452,
@@ -3558,6 +3839,7 @@
         287,
         328
       ],
+      "precision": "MXFP4",
       "report": "summarization/campaign-20261220T132046Z-d42ced3d-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -3576,6 +3858,7 @@
       "cohort_digests": [],
       "config_sha256": "6bc37e223ac8d6408fd2b0258117a1cfe1a427f5e48fabd04cbee5f86df14e4d",
       "job_id": "summarization-summarization-1-68f796dc5135",
+      "ladder": null,
       "model": "gpt-oss-20b-json",
       "observed_output_tokens": [
         502,
@@ -3585,6 +3868,7 @@
         287,
         328
       ],
+      "precision": "MXFP4",
       "report": "summarization/campaign-20261220T132046Z-d42ced3d-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -3603,6 +3887,7 @@
       "cohort_digests": [],
       "config_sha256": "c3e79a75b45043fd5143ad8cc0b26efaf0be82efefb34711540bc7b454ee1039",
       "job_id": "summarization-summarization-1-dcbaa6a1bffb",
+      "ladder": null,
       "model": "gpt-oss-20b",
       "observed_output_tokens": [
         243,
@@ -3612,6 +3897,7 @@
         287,
         328
       ],
+      "precision": "MXFP4",
       "report": "summarization/campaign-20261220T131623Z-87aebbeb-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -3630,6 +3916,7 @@
       "cohort_digests": [],
       "config_sha256": "b383f6bccadf8ba0c06529a8e706fc361b1cb1dd0053d4acba6670e571485d55",
       "job_id": "summarization-summarization-1-9d1b8660ddd2",
+      "ladder": null,
       "model": "gpt-oss-20b-json",
       "observed_output_tokens": [
         455,
@@ -3639,6 +3926,7 @@
         287,
         328
       ],
+      "precision": "MXFP4",
       "report": "summarization/campaign-20261220T131623Z-87aebbeb-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -3657,9 +3945,11 @@
       "cohort_digests": [],
       "config_sha256": "33103d899952acde84ad50540abbbdf55d9c74099a707a447ce780a1f136e70b",
       "job_id": "summarization-summarization-1-cfffedcae3c8",
+      "ladder": null,
       "model": "gemma4-31b-swa-compress",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261219T014500Z-f2894762-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -3678,6 +3968,7 @@
       "cohort_digests": [],
       "config_sha256": "d5619fdb610901429bf263d7b68be366042a310b0d9340b78c5d860e43b60c06",
       "job_id": "summarization-summarization-1-920b09d658dc",
+      "ladder": null,
       "model": "gemma4-31b-swa-compress-json",
       "observed_output_tokens": [
         105,
@@ -3687,6 +3978,7 @@
         255,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261219T014500Z-f2894762-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -3705,6 +3997,7 @@
       "cohort_digests": [],
       "config_sha256": "92336b3a3e34f137d8ca26897447064d8a6cc0faa67a6c468405229c9869d880",
       "job_id": "summarization-summarization-1-8842755d14bb",
+      "ladder": null,
       "model": "nemotron3-33b",
       "observed_output_tokens": [
         123,
@@ -3714,6 +4007,7 @@
         253,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261219T011632Z-f89e8464-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -3732,6 +4026,7 @@
       "cohort_digests": [],
       "config_sha256": "de185ca1d7261655f721c9bc357960b598a1f4a47082b0175ba12ab8afac0703",
       "job_id": "summarization-summarization-1-8a7dd9ded893",
+      "ladder": null,
       "model": "nemotron3-33b-json",
       "observed_output_tokens": [
         110,
@@ -3741,6 +4036,7 @@
         253,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261219T011632Z-f89e8464-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -3759,6 +4055,7 @@
       "cohort_digests": [],
       "config_sha256": "98cd15d04317e4029386eaf3a2fdbe5091c97dab73339ee25592f9d1cfc2ac9d",
       "job_id": "summarization-summarization-1-ed59a8c30508",
+      "ladder": null,
       "model": "nemotron-3.5-lightning-latest",
       "observed_output_tokens": [
         100,
@@ -3768,6 +4065,7 @@
         253,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261219T011502Z-844d5b9d-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -3786,6 +4084,7 @@
       "cohort_digests": [],
       "config_sha256": "32fe4070c65f0cbd46ffdc7e25b449792e8f3c56e89afcd61a702b39336bcfa0",
       "job_id": "summarization-summarization-1-d1a140474ff5",
+      "ladder": null,
       "model": "nemotron-3.5-lightning-latest-json",
       "observed_output_tokens": [
         100,
@@ -3795,6 +4094,7 @@
         253,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261219T011502Z-844d5b9d-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -3813,9 +4113,11 @@
       "cohort_digests": [],
       "config_sha256": "f90e69759dc4fb613451169a6dc8c69ec9e8e74cc6836421ac457df59af49d20",
       "job_id": "summarization-summarization-1-7b51d95e10a5",
+      "ladder": null,
       "model": "gemma4-31b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261219T011141Z-8746a485-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -3834,6 +4136,7 @@
       "cohort_digests": [],
       "config_sha256": "f133304c3b5f56c8356a36087bc9daedab1d2d35558cfc1861344ab6e4913b1b",
       "job_id": "summarization-summarization-1-9c1c0556f7dc",
+      "ladder": null,
       "model": "gemma4-31b-json",
       "observed_output_tokens": [
         105,
@@ -3843,6 +4146,7 @@
         255,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261219T011141Z-8746a485-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -3861,6 +4165,7 @@
       "cohort_digests": [],
       "config_sha256": "cb6ac58a20ce8e8467fa2ceecccc9a83f70790bc1030e2b6b0e40e18626c8c5d",
       "job_id": "summarization-summarization-1-87beda8cabd6",
+      "ladder": null,
       "model": "muse-glimmer-30b",
       "observed_output_tokens": [
         645,
@@ -3870,6 +4175,7 @@
         236,
         257
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261219T010514Z-252762e9-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -3888,9 +4194,11 @@
       "cohort_digests": [],
       "config_sha256": "c665b273a5af09ff527fd60d17a2ce60552dacd7825f86b74381b58364db0711",
       "job_id": "summarization-summarization-1-7d41a087f7d1",
+      "ladder": null,
       "model": "llama3.1-8b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261219T010335Z-117c2c19-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -3909,6 +4217,7 @@
       "cohort_digests": [],
       "config_sha256": "6096aebf676591131636e5a2bb4af9f1660dc00afad336e9e7e07b2c2fd3d24c",
       "job_id": "summarization-summarization-1-dd253c032439",
+      "ladder": null,
       "model": "llama3.1-8b-json",
       "observed_output_tokens": [
         70,
@@ -3918,6 +4227,7 @@
         247,
         288
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261219T010335Z-117c2c19-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "lmstudio",
@@ -3936,6 +4246,7 @@
       "cohort_digests": [],
       "config_sha256": "daa02975340bd77877b6a757753ee9ae523f84ed5b9b042170f6cc40b848b4e0",
       "job_id": "summarization-summarization-1-667db5b62ed6",
+      "ladder": null,
       "model": "muse-glimmer-30b",
       "observed_output_tokens": [
         101,
@@ -3945,6 +4256,7 @@
         262,
         262
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261219T000453Z-8a4c9c32-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -3963,6 +4275,7 @@
       "cohort_digests": [],
       "config_sha256": "129c8949bec11d79626d765581f742e213f3deaab27c1710bab88c1997df635a",
       "job_id": "summarization-summarization-1-3d09aaf966f5",
+      "ladder": null,
       "model": "nemotron3-33b",
       "observed_output_tokens": [
         515,
@@ -3972,6 +4285,7 @@
         251,
         291
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T232446Z-e7e484d8-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -3990,6 +4304,7 @@
       "cohort_digests": [],
       "config_sha256": "2274119f930374606466eef0560e7d2ae60756b842c5f366d9afef666c29f001",
       "job_id": "summarization-summarization-1-312dc4a0d22c",
+      "ladder": null,
       "model": "nemotron3-33b-json",
       "observed_output_tokens": [
         147,
@@ -3999,6 +4314,7 @@
         251,
         291
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T232446Z-e7e484d8-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -4017,6 +4333,7 @@
       "cohort_digests": [],
       "config_sha256": "4c39ef355766b8ca477759cf3f161c95decb4d1c1ad7dc5e37a599b4e9169052",
       "job_id": "summarization-summarization-1-4cdd0b094b8d",
+      "ladder": null,
       "model": "nemotron-3.5-lightning-latest",
       "observed_output_tokens": [
         100,
@@ -4026,6 +4343,7 @@
         251,
         291
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T232013Z-02dc2c64-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -4044,6 +4362,7 @@
       "cohort_digests": [],
       "config_sha256": "b589cc0549c33b1bc1b0d466dc1762238e4858f0582b202819971a86481535e8",
       "job_id": "summarization-summarization-1-0916187a843d",
+      "ladder": null,
       "model": "nemotron-3.5-lightning-latest-json",
       "observed_output_tokens": [
         100,
@@ -4053,6 +4372,7 @@
         251,
         291
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T232013Z-02dc2c64-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -4071,9 +4391,11 @@
       "cohort_digests": [],
       "config_sha256": "b0ee549d680bcf1377e161cf89c8f3a33e7569b682b7297e9fe74975837718cf",
       "job_id": "summarization-summarization-1-8526e91d7b2c",
+      "ladder": null,
       "model": "llama3.1-8b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T231610Z-eb5c798d-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -4092,6 +4414,7 @@
       "cohort_digests": [],
       "config_sha256": "139dd04834be84afa51e137ee6793ba614dfd2c65286e635541dc666e60dd8f5",
       "job_id": "summarization-summarization-1-71af6035335e",
+      "ladder": null,
       "model": "llama3.1-8b-json",
       "observed_output_tokens": [
         55,
@@ -4101,6 +4424,7 @@
         227,
         268
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T231610Z-eb5c798d-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -4119,9 +4443,11 @@
       "cohort_digests": [],
       "config_sha256": "de156d1b69583e6147e2ef57ac99d61bbf341e16595252e61047f589a8dcd5aa",
       "job_id": "summarization-summarization-1-391eac914092",
+      "ladder": null,
       "model": "gemma4-31b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T230904Z-931ad0b0-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -4140,6 +4466,7 @@
       "cohort_digests": [],
       "config_sha256": "90a72f60392c4a87ff339b4479c31f4c5f7d6e94a22b8ebb360a134137813d29",
       "job_id": "summarization-summarization-1-1a3609edc1ac",
+      "ladder": null,
       "model": "gemma4-31b-json",
       "observed_output_tokens": [
         100,
@@ -4149,6 +4476,7 @@
         255,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T230904Z-931ad0b0-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "koboldcpp",
@@ -4167,9 +4495,11 @@
       "cohort_digests": [],
       "config_sha256": "76b3cf6a6edb6941f7262789c43f9fdd539dd8cd04cf13984c62fed71e57927b",
       "job_id": "summarization-summarization-1-1f5e8f62452a",
+      "ladder": null,
       "model": "muse-glimmer-30b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T225218Z-ba72da2b-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -4188,6 +4518,7 @@
       "cohort_digests": [],
       "config_sha256": "c8106797322ca323dbef17149aeaffcb87b0115a7b9e90a18ba0ae00c47a5e4c",
       "job_id": "summarization-summarization-1-7d56040a78ff",
+      "ladder": null,
       "model": "muse-glimmer-30b",
       "observed_output_tokens": [
         655,
@@ -4197,6 +4528,7 @@
         236,
         257
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T223938Z-143f76b3-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -4215,6 +4547,7 @@
       "cohort_digests": [],
       "config_sha256": "453cd9949e9ef317fd67e0fbcc6ad1fa5c0a2649737936ef4f563a1239e24e4c",
       "job_id": "summarization-summarization-1-878d3f79fe92",
+      "ladder": null,
       "model": "nemotron3-33b",
       "observed_output_tokens": [
         123,
@@ -4224,6 +4557,7 @@
         253,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T223331Z-5e4457e5-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -4242,6 +4576,7 @@
       "cohort_digests": [],
       "config_sha256": "174a0fe622cefaa8d4019df403353152ce9239d6a379a1e21214b0b5ea3973fb",
       "job_id": "summarization-summarization-1-9e7f9f19c2a6",
+      "ladder": null,
       "model": "nemotron3-33b-json",
       "observed_output_tokens": [
         123,
@@ -4251,6 +4586,7 @@
         253,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T223331Z-5e4457e5-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -4269,6 +4605,7 @@
       "cohort_digests": [],
       "config_sha256": "bf740f2eba4c1819334793ae7e8c19dfa7023642cff88315c1e0d0aebf7672e1",
       "job_id": "summarization-summarization-1-bcb86c0b4520",
+      "ladder": null,
       "model": "nemotron3-33b",
       "observed_output_tokens": [
         123,
@@ -4278,6 +4615,7 @@
         253,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T223013Z-372f2263-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -4296,6 +4634,7 @@
       "cohort_digests": [],
       "config_sha256": "6523d5cf900532a8d08eadb24716e18ffbeb7254edcfffac5b94157b90f1055c",
       "job_id": "summarization-summarization-1-928c8e43c82c",
+      "ladder": null,
       "model": "nemotron3-33b-json",
       "observed_output_tokens": [
         123,
@@ -4305,6 +4644,7 @@
         253,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T223013Z-372f2263-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -4323,6 +4663,7 @@
       "cohort_digests": [],
       "config_sha256": "a9bcd23f2d090a482d3cf65cb3eb5a402e650ed9a8c6102b93db28ca1606a2d8",
       "job_id": "summarization-summarization-1-a099af39fc91",
+      "ladder": null,
       "model": "nemotron-3.5-lightning-latest",
       "observed_output_tokens": [
         100,
@@ -4332,6 +4673,7 @@
         253,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T222732Z-473e8266-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -4350,6 +4692,7 @@
       "cohort_digests": [],
       "config_sha256": "26ac2f3ac88cd71364608e7bce1ccc89bad5967a91cfbf8b644ed69c4dedf106",
       "job_id": "summarization-summarization-1-f889e6315a44",
+      "ladder": null,
       "model": "nemotron-3.5-lightning-latest-json",
       "observed_output_tokens": [
         100,
@@ -4359,6 +4702,7 @@
         253,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T222732Z-473e8266-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -4377,6 +4721,7 @@
       "cohort_digests": [],
       "config_sha256": "d320bacb1d451a3436df4de2b3b950cdd6e9dfe715dca2b0eb56652e7a636727",
       "job_id": "summarization-summarization-1-2bc489417784",
+      "ladder": null,
       "model": "nemotron-3.5-lightning-latest",
       "observed_output_tokens": [
         100,
@@ -4386,6 +4731,7 @@
         253,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T222525Z-2c8596d1-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -4404,6 +4750,7 @@
       "cohort_digests": [],
       "config_sha256": "fecf1954f6ef3cc9171a619e035df94645ee80fb5d022bdb4cf9e288bba095ba",
       "job_id": "summarization-summarization-1-6c30db5f4700",
+      "ladder": null,
       "model": "nemotron-3.5-lightning-latest-json",
       "observed_output_tokens": [
         100,
@@ -4413,6 +4760,7 @@
         253,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T222525Z-2c8596d1-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -4431,9 +4779,11 @@
       "cohort_digests": [],
       "config_sha256": "53e7e7cc5ca9f5c410704003ef97523fba047e17043560b1aa8cc26c525db377",
       "job_id": "summarization-summarization-1-6a0ea99fb72c",
+      "ladder": null,
       "model": "llama3.1-8b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T222251Z-7ef97cfe-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -4452,6 +4802,7 @@
       "cohort_digests": [],
       "config_sha256": "7ea8c3634447de49ea65d778fd8e13e61960f6b9bd86f20d5f0bddd582818dfa",
       "job_id": "summarization-summarization-1-54e0f3b8e366",
+      "ladder": null,
       "model": "llama3.1-8b-json",
       "observed_output_tokens": [
         70,
@@ -4461,6 +4812,7 @@
         247,
         288
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T222251Z-7ef97cfe-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -4479,9 +4831,11 @@
       "cohort_digests": [],
       "config_sha256": "e9931113ff08283ad2ae6da07b97956bdef1d670d3772984bd5ae238a4c93cce",
       "job_id": "summarization-summarization-1-96134358ca54",
+      "ladder": null,
       "model": "llama3.1-8b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T222033Z-b569e700-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -4500,6 +4854,7 @@
       "cohort_digests": [],
       "config_sha256": "817081bd1d5491137a5368f4eb23fa2ea3c764fa4546ec477c11ca30881eb905",
       "job_id": "summarization-summarization-1-347f340931c0",
+      "ladder": null,
       "model": "llama3.1-8b-json",
       "observed_output_tokens": [
         70,
@@ -4509,6 +4864,7 @@
         247,
         288
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T222033Z-b569e700-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -4527,9 +4883,11 @@
       "cohort_digests": [],
       "config_sha256": "f6ac9675eaf5327c7f7eab7be5c650c34467c1c425561606475a1272fda8f46f",
       "job_id": "summarization-summarization-1-1a78ed272536",
+      "ladder": null,
       "model": "gemma4-31b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T220222Z-59e970c5-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -4548,6 +4906,7 @@
       "cohort_digests": [],
       "config_sha256": "e54eeca49c47c25f07a2fbff5f153b9df2f92b9eadfd111bbb9860fd682878ea",
       "job_id": "summarization-summarization-1-f788e00fe367",
+      "ladder": null,
       "model": "gemma4-31b-json",
       "observed_output_tokens": [
         105,
@@ -4557,6 +4916,7 @@
         255,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T220222Z-59e970c5-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ik_llama.cpp",
@@ -4575,9 +4935,11 @@
       "cohort_digests": [],
       "config_sha256": "66c69ed86a2f3150d171c9ff8408bbfb7e93887d0e01071a5bf8fcc123601c55",
       "job_id": "summarization-summarization-1-e69615aff628",
+      "ladder": null,
       "model": "gemma4-31b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T215014Z-bde61de1-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -4596,6 +4958,7 @@
       "cohort_digests": [],
       "config_sha256": "3f96f77e87f007646fc819666e3e0d56941fc496d3621b9660098d48888bea1b",
       "job_id": "summarization-summarization-1-81e1275f8a45",
+      "ladder": null,
       "model": "gemma4-31b-json",
       "observed_output_tokens": [
         105,
@@ -4605,6 +4968,7 @@
         255,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T215014Z-bde61de1-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "llama.cpp",
@@ -4623,6 +4987,7 @@
       "cohort_digests": [],
       "config_sha256": "3aea9112b42ef3cb279f4331590b67a850b9e4de29c6148a3e499e7f146b43ee",
       "job_id": "summarization-summarization-1-c693d1f8938e",
+      "ladder": null,
       "model": "nemotron3-33b",
       "observed_output_tokens": [
         126,
@@ -4632,6 +4997,7 @@
         282,
         322
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T213953Z-b5306645-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -4650,6 +5016,7 @@
       "cohort_digests": [],
       "config_sha256": "05fd7d530d8a9f15bcb80a33bb42da34a1aa1f6c80bf267da7e51372d4f6ac4f",
       "job_id": "summarization-summarization-1-dcadbd47ced5",
+      "ladder": null,
       "model": "nemotron3-33b-json",
       "observed_output_tokens": [
         112,
@@ -4659,6 +5026,7 @@
         282,
         322
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T213953Z-b5306645-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -4677,6 +5045,7 @@
       "cohort_digests": [],
       "config_sha256": "8492d5b4a4855b316feacd29b284300d7285efeb5077577ee3e16b499d3a06b3",
       "job_id": "summarization-summarization-1-a974d0749c90",
+      "ladder": null,
       "model": "nemotron-3.5-lightning-latest",
       "observed_output_tokens": [
         100,
@@ -4686,6 +5055,7 @@
         253,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T212238Z-a0a4e026-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -4704,6 +5074,7 @@
       "cohort_digests": [],
       "config_sha256": "d2c5def75348f5d048eb80e627fd3790df24a4729f5914a4d7e4c4eb45ee8254",
       "job_id": "summarization-summarization-1-94cfc5610806",
+      "ladder": null,
       "model": "nemotron-3.5-lightning-latest-json",
       "observed_output_tokens": [
         100,
@@ -4713,6 +5084,7 @@
         253,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T212238Z-a0a4e026-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -4731,9 +5103,11 @@
       "cohort_digests": [],
       "config_sha256": "4ec2333fc4dc17ca62a07c46a26bce0cdd059a917d1158f00c391174ba08e211",
       "job_id": "summarization-summarization-1-94e6d3310ec5",
+      "ladder": null,
       "model": "gemma4-31b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T210757Z-0fa777da-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -4752,6 +5126,7 @@
       "cohort_digests": [],
       "config_sha256": "5905e6007e3d11351bc199c2920526f40474a6ccc73ed7bf5c44639821e99b31",
       "job_id": "summarization-summarization-1-7e98cb478519",
+      "ladder": null,
       "model": "gemma4-31b-json",
       "observed_output_tokens": [
         100,
@@ -4761,6 +5136,7 @@
         255,
         293
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T210757Z-0fa777da-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -4779,6 +5155,7 @@
       "cohort_digests": [],
       "config_sha256": "50c1b08b6000946c0e2542195ab7046792a62dcaaf15ab1b189158ac51a0678f",
       "job_id": "summarization-summarization-1-877d6746fbe8",
+      "ladder": null,
       "model": "muse-glimmer-30b",
       "observed_output_tokens": [
         276,
@@ -4788,6 +5165,7 @@
         236,
         275
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T204848Z-82117b91-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -4806,9 +5184,11 @@
       "cohort_digests": [],
       "config_sha256": "c7ff7d3987be3a03ed1c50d58e20a33ae5f649db9c10d19459dee49bc1ff5532",
       "job_id": "summarization-summarization-1-4c8a87d7946b",
+      "ladder": null,
       "model": "llama3.1-8b",
       "observed_output_tokens": [],
       "observed_prompt_tokens": [],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T203427Z-cbfe490c-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
@@ -4827,6 +5207,7 @@
       "cohort_digests": [],
       "config_sha256": "9fc00fee984728d61215b369688e0866f62cb4313c25a8c41281c67ded3502f3",
       "job_id": "summarization-summarization-1-1e42f373a5a3",
+      "ladder": null,
       "model": "llama3.1-8b-json",
       "observed_output_tokens": [
         55,
@@ -4836,6 +5217,7 @@
         227,
         268
       ],
+      "precision": "Q4_K_M",
       "report": "summarization/campaign-20261218T203427Z-cbfe490c-summarization-summarization-1/README.md",
       "router_revision": null,
       "runtime": "ollama",
