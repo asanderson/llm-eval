@@ -245,9 +245,31 @@ class MetricTests(unittest.TestCase):
         report = qa_report(records)[0]
         self.assertEqual((report['questions'], report['missing_questions'], report['accuracy']), (2, 1, 0.5))
         _, markdown = report_supplement(records)
-        self.assertIn('| j | - | 2 | 0.5 | 1/2 | - | - | - | 0 / 0 / 1 |', markdown)
+        self.assertIn('| j | - | 2 | 0.5 | 1/2 | - | - | - | 0 (0) / 0 / 1 |', markdown)
         self.assertIn('(financial-analysis-summary.json)', markdown)
         self.assertEqual(report_supplement([]), (None, ''))
+
+    def cut_malformed_and_whole(self):
+        number, whole = {'type': 'number', 'values': [10]}, '{"answer": 10}'
+        return [{**self.row('cut', number, whole[:9]), 'finish_reason': 'length'},
+                {**self.row('malformed', number, 'The answer is 10.'), 'finish_reason': 'stop'},
+                {**self.row('whole-at-cap', number, whole), 'finish_reason': 'length'},
+                {**self.row('whole-at-cap', number, whole[:9], repetition=1), 'finish_reason': 'length'}]
+
+    def test_invalid_answers_cut_for_length_are_counted_apart(self):
+        from llm_eval.experiments.financial_analysis.metrics import qa_metrics
+        result = qa_metrics(self.cut_malformed_and_whole())
+        self.assertEqual((result['invalid_answers'], result.get('truncated_answers')), (2, 1))
+        self.assertEqual((result['questions'], result['correct']), (3, 1))
+
+    def test_report_table_shows_how_many_invalid_answers_were_cut_for_length(self):
+        from llm_eval.experiments.financial_analysis.metrics import report_supplement
+        records = [{'job_id': 'j', 'attempt_id': 'a', 'record_type': 'request', 'latest_attempt': True, 'data': row}
+                   for row in self.cut_malformed_and_whole()]
+        markdown = report_supplement(records)[1]
+        self.assertIn('| Invalid (truncated) / error / missing |', markdown)
+        self.assertIn('| 2 (1) / 0 / 0 |', markdown)
+        self.assertIn('cut for length (finish reason `length`), as when a reply reaches the output cap', markdown)
 
 
 class CampaignTests(unittest.TestCase):

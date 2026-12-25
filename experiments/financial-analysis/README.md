@@ -100,6 +100,8 @@ The primary score uses the first measured reply to each planned question; a late
 - **Abstentions** count `null` answers to questions that have an answer. **Unanswerable declined** counts `null` answers to questions without one; a failed request is never a declined question.
 - **Text F1** is the mean token F1 over the text questions; a question without a valid reply scores 0.
 
+**Truncated answers** are the invalid replies that the server cut for length: the request ended with finish reason `length`, as when a reply reaches the output cap `max_output_tokens`. The report table shows their count in parentheses after the invalid count, and `financial-analysis-summary.json` records it as `truncated_answers`. A truncated answer stays invalid in every score. The count separates a cap that the model exhausted, for example on hidden reasoning, from a complete reply in the wrong format. It does not show that a higher cap would have given a valid or a correct answer.
+
 Latency and token distributions use every successful measured repetition, including a valid wrong answer. Warmups, failed or invalid requests and fixtures are excluded. Repeated identical prompts can hit a server's prompt cache, so request times describe repeated prompts.
 
 ## Public datasets

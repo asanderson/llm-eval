@@ -2,7 +2,7 @@
 from collections import Counter, defaultdict
 import math
 
-from llm_eval.experiments.content_common import suite_lines
+from llm_eval.experiments.content_common import suite_lines, truncated
 from llm_eval.report import quantile
 
 TIMING_KEYS = ('elapsed_s', 'first_output_s', 'first_visible_s', 'output_tokens_per_wall_second',
@@ -77,6 +77,7 @@ def ner_metrics(rows, planned_tasks=()):
         'unknown_type_mentions': totals['unknown_type_mentions'],
         'unsupported_mentions': totals['unsupported_mentions'],
         'invalid_replies': sum(row.get('status') == 'invalid' for row in tasks),
+        'truncated_replies': sum(truncated(row) for row in tasks),      # a part of the invalid replies
         'errors': sum(row.get('status') == 'error' for row in tasks),
         'missing_texts': sum(row.get('status') == 'missing' for row in tasks),
         'by_type': per_type,
@@ -128,11 +129,14 @@ def report_supplement(records):
              'Scores count the first measured reply to each distinct text. A predicted mention is correct only when '
              'its text, after whitespace is collapsed, and its type equal a gold mention; each gold mention matches '
              'at most once. Invalid replies, errors and missing texts predict nothing, so their gold mentions stay '
-             'false negatives. Macro-F1 averages the declared types that have gold or predicted mentions. Timing uses '
+             'false negatives. The figure in parentheses after the invalid count is the truncated part: invalid replies '
+             'that the server cut for length (finish reason `length`), as when a reply reaches the output cap '
+             '`max_output_tokens`. Whether a higher cap would have made them valid is not known. '
+             'Macro-F1 averages the declared types that have gold or predicted mentions. Timing uses '
              'every successful measured repetition and excludes fixtures.', '',
              '[Scores by type, exact texts by category, counts and timing](entity-recognition-summary.json)', '',
              '| Job | Test set | Texts | Micro-F1 | Precision | Recall | Macro-F1 | Text-only F1 | Exact texts | '
-             'Unsupported / unknown type | Invalid / error / missing |',
+             'Unsupported / unknown type | Invalid (truncated) / error / missing |',
              '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
     for row in report:
         name = (row['benchmark'] or '-').removeprefix('entity-recognition-')
@@ -140,5 +144,5 @@ def report_supplement(records):
                      f"{share(row['recall'])} | {share(row['macro_f1'])} | {share(row['text_only_f1'])} | "
                      f"{row['exact_texts']}/{row['texts']} | "
                      f"{row['unsupported_mentions']} / {row['unknown_type_mentions']} | "
-                     f"{row['invalid_replies']} / {row['errors']} / {row['missing_texts']} |")
+                     f"{row['invalid_replies']} ({row['truncated_replies']}) / {row['errors']} / {row['missing_texts']} |")
     return report, '\n'.join(lines + suite_lines(report)) + '\n'

@@ -2,7 +2,7 @@
 from collections import Counter, defaultdict
 import math
 
-from llm_eval.experiments.content_common import suite_lines
+from llm_eval.experiments.content_common import suite_lines, truncated
 from llm_eval.report import quantile
 
 TIMING_KEYS = ('elapsed_s', 'first_output_s', 'first_visible_s', 'output_tokens_per_wall_second',
@@ -63,6 +63,7 @@ def qa_metrics(rows, planned_tasks=()):
         'span_f1_mean': _ratio(sum((row.get('span_f1') or 0.0) if row.get('status') == 'ok' else 0.0
                                    for row in spans), len(spans)),
         'invalid_answers': sum(row.get('status') == 'invalid' for row in tasks),
+        'truncated_answers': sum(truncated(row) for row in tasks),      # a part of the invalid answers
         'errors': sum(row.get('status') == 'error' for row in tasks),
         'missing_questions': sum(row.get('status') == 'missing' for row in tasks),
         'answer_kinds': dict(sorted(Counter(row.get('answer_kind') or '<none>' for row in tasks).items())),
@@ -112,11 +113,14 @@ def report_supplement(records):
              'Accuracy counts the first measured reply to each distinct question. A number is correct within 1 % of '
              'an accepted gold value, a yes-or-no answer must be the JSON boolean, a text answer must match every '
              'gold span after normalization, and an unanswerable question is correct only when the answer is null. '
-             'Invalid replies, errors and missing questions stay in the denominator. Timing uses every successful '
+             'Invalid replies, errors and missing questions stay in the denominator. '
+             'The figure in parentheses after the invalid count is the truncated part: invalid replies that the server '
+             'cut for length (finish reason `length`), as when a reply reaches the output cap `max_output_tokens`. '
+             'Whether a higher cap would have made them valid is not known. Timing uses every successful '
              'measured repetition and excludes fixtures.', '',
              '[Scores by category and answer type, answer kinds and timing](financial-analysis-summary.json)', '',
              '| Job | Test set | Questions | Accuracy | Numbers | Yes or no | Text: exact / F1 | Unanswerable declined | '
-             'Invalid / error / missing |',
+             'Invalid (truncated) / error / missing |',
              '|---|---|---:|---:|---:|---:|---:|---:|---:|']
     for row in report:
         types = row['by_answer_type']
@@ -131,5 +135,5 @@ def report_supplement(records):
         name = (row['benchmark'] or '-').removeprefix('financial-analysis-')
         lines.append(f"| {row['job_id']} | {name} | {row['questions']} | {share(row['accuracy'])} | {typed('number')} | "
                      f"{typed('boolean')} | {text} | {declined} | "
-                     f"{row['invalid_answers']} / {row['errors']} / {row['missing_questions']} |")
+                     f"{row['invalid_answers']} ({row['truncated_answers']}) / {row['errors']} / {row['missing_questions']} |")
     return report, '\n'.join(lines + suite_lines(report)) + '\n'

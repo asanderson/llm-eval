@@ -212,9 +212,32 @@ class MetricTests(unittest.TestCase):
         report = ner_report(records)[0]
         self.assertEqual((report['texts'], report['missing_texts'], report['recall']), (2, 1, 0.5))
         _, markdown = report_supplement(records)
-        self.assertIn('| j | - | 2 | 0.6667 | 1 | 0.5 | 0.6667 | 0.6667 | 1/2 | 0 / 0 | 0 / 0 / 1 |', markdown)
+        self.assertIn('| j | - | 2 | 0.6667 | 1 | 0.5 | 0.6667 | 0.6667 | 1/2 | 0 / 0 | 0 (0) / 0 / 1 |', markdown)
         self.assertIn('(entity-recognition-summary.json)', markdown)
         self.assertEqual(report_supplement([]), (None, ''))
+
+    def cut_malformed_and_whole(self):
+        both = [('Ana', 'person'), ('Oslo', 'location')]
+        whole = reply(*both)
+        return [{**self.row('cut', both, whole[:20]), 'finish_reason': 'length'},
+                {**self.row('malformed', both, 'Ana, Oslo'), 'finish_reason': 'stop'},
+                {**self.row('whole-at-cap', both, whole), 'finish_reason': 'length'},
+                {**self.row('whole-at-cap', both, whole[:20], repetition=1), 'finish_reason': 'length'}]
+
+    def test_invalid_replies_cut_for_length_are_counted_apart(self):
+        from llm_eval.experiments.entity_recognition.metrics import ner_metrics
+        result = ner_metrics(self.cut_malformed_and_whole())
+        self.assertEqual((result['invalid_replies'], result.get('truncated_replies')), (2, 1))
+        self.assertEqual((result['texts'], result['exact_texts'], result['false_negatives']), (3, 1, 4))
+
+    def test_report_table_shows_how_many_invalid_replies_were_cut_for_length(self):
+        from llm_eval.experiments.entity_recognition.metrics import report_supplement
+        records = [{'job_id': 'j', 'attempt_id': 'a', 'record_type': 'request', 'latest_attempt': True, 'data': row}
+                   for row in self.cut_malformed_and_whole()]
+        markdown = report_supplement(records)[1]
+        self.assertIn('| Invalid (truncated) / error / missing |', markdown)
+        self.assertIn('| 2 (1) / 0 / 0 |', markdown)
+        self.assertIn('cut for length (finish reason `length`), as when a reply reaches the output cap', markdown)
 
 
 class CampaignTests(unittest.TestCase):
