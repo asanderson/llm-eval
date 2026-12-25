@@ -220,5 +220,37 @@ class RankingTest(unittest.TestCase):
             self.assertTrue((root / 'docs' / path).is_file(), path)
 
 
+class LadderRungTests(unittest.TestCase):
+    def jobs(self):
+        rung = {'id': 'toy', 'precision': 'Q4_K_M', 'reference': False}
+        reference = {'id': 'toy', 'precision': 'Q8_0', 'reference': True}
+        return [job('toy-q4', 10, ladder=rung), job('toy-q8', 9, ladder=reference), job('plain', 8, ladder=None), job('older', 7)]
+
+    def test_a_ladder_rung_other_than_the_reference_earns_no_place_unless_asked(self):
+        self.assertEqual(ordered(self.jobs()), [('toy-q8', .9), ('plain', .8), ('older', .7)])
+        asked = rankings.top_five('model-offloading', list(rankings.cohorts(self.jobs(), ladder_rungs=True)))
+        self.assertEqual([runs[0].job['model'] for _, runs, *_ in asked], ['toy-q4', 'toy-q8', 'plain', 'older'])
+        self.assertNotIn('toy-q4', rankings.render(self.jobs()))
+        self.assertIn('toy-q4', rankings.render(self.jobs(), ladder_rungs=True))
+
+    def test_asking_for_the_rungs_prints_the_guide_and_leaves_the_page(self):
+        import contextlib
+        import io
+        import tempfile
+        from llm_eval.reporting.cli import main
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / rankings.PAGE
+            page.parent.mkdir(parents=True)
+            page.write_text('kept\n', encoding='utf-8')
+            printed = io.StringIO()
+            with contextlib.redirect_stdout(printed):
+                code = main(['rank-results', '--ladder-rungs', '--project-root', tmp])
+            self.assertEqual(code, 0)
+            self.assertTrue(printed.getvalue().startswith('# Top 5 model and server combinations'))
+            self.assertEqual(page.read_text(encoding='utf-8'), 'kept\n')
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                main(['index-results', '--ladder-rungs', '--project-root', tmp])
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -642,5 +642,59 @@ class ModelOriginsCatalogTests(unittest.TestCase):
         self.assertEqual([m for m in ('deepseek-r1-70b', 'qwen38-27b-ud-q4_k_xl', 'llm-eval-nimble:locked', 'mistral-small31') if known[m]['us']], [])
 
 
+def precise(job_id, model, precision, sha256):
+    """A job that records the precision and the SHA-256 of the file it loaded."""
+    job = offload_job(job_id, 'llama.cpp', model)
+    job['parameters']['config'].update(quantization=precision, model_sha256=sha256)
+    return job
+
+
+class PrecisionTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        (self.root / 'catalog').mkdir()
+        rungs = [{'precision': name, 'files': [{'path': name + '.gguf', 'bytes': 1, 'sha256': digit * 64}]}
+                 for name, digit in (('Q4_K_M', '1'), ('Q8_0', '2'))]
+        (self.root / 'catalog/precision-ladders.json').write_text(json.dumps({'schema_version': 1, 'ladders': [{
+            'id': 'toy-2b', 'model_id': 'toy-2b', 'base_model': 'maker/Toy-2B', 'source_repo': 'quantizer/Toy-2B-GGUF',
+            'source_revision': 'a' * 40, 'reference': 'Q8_0', 'max_quality_loss': 0.05, 'minimum_sources': 10,
+            'rungs': rungs}]}), encoding='utf-8')
+        bundle(self.root, 'model-offloading', 'campaign-p', '2026-12-01T00:00:00+00:00',
+               [precise('q4', 'toy-2b-q4_k_m', 'Q4_K_M', '1' * 64), precise('q8', 'toy-2b-q8_0', 'Q8_0', '2' * 64),
+                precise('other', 'other-7b', 'Q5_K_M', '9' * 64), offload_job('plain', 'ollama', 'plain-3b')],
+               [row(job_id, 'coding', 1.0, 9.0, quality=1.0) for job_id in ('q4', 'q8', 'other', 'plain')])
+
+    def test_a_job_carries_its_recorded_precision_and_the_ladder_rung_of_its_file(self):
+        records = {r['job_id']: r for r in collect(self.root)}
+        self.assertEqual([records[job_id]['precision'] for job_id in ('q4', 'q8', 'other', 'plain')],
+                         ['Q4_K_M', 'Q8_0', 'Q5_K_M', None])
+        self.assertEqual(records['q4']['ladder'], {'id': 'toy-2b', 'precision': 'Q4_K_M', 'reference': False})
+        self.assertEqual(records['q8']['ladder'], {'id': 'toy-2b', 'precision': 'Q8_0', 'reference': True})
+        self.assertIsNone(records['other']['ladder'])
+        self.assertIsNone(records['plain']['ladder'])
+
+    def test_the_index_tables_have_a_precision_column(self):
+        write_results_index(self.root)
+        page = (self.root / 'docs/results/index/README.md').read_text(encoding='utf-8')
+        self.assertIn('| Harness | Model | Precision | Case |', page)
+        cells = [line.split(' | ') for line in page.splitlines() if line.startswith('| [2026-12-01]')]
+        precision_by_case = {row[6]: row[5] for row in cells}
+        self.assertEqual(precision_by_case['toy-2b-q4_k_m-llama.cpp'], 'Q4_K_M')
+        self.assertEqual(precision_by_case['plain-3b-ollama'], '–')
+        header, rule = next((line, page.splitlines()[index + 1]) for index, line in enumerate(page.splitlines())
+                            if line.startswith('| Date | Experiment'))
+        self.assertEqual(header.count('|'), rule.count('|'))
+
+    def test_the_setup_evidence_file_names_the_precision_and_the_rung_of_each_job(self):
+        write_results_index(self.root)
+        path = self.root / 'docs/results/index/recommended/raider-windows/model-offloading.json'
+        jobs = {job['job_id']: job for job in json.loads(path.read_text(encoding='utf-8'))['jobs']}
+        self.assertEqual((jobs['q4']['precision'], jobs['plain']['precision']), ('Q4_K_M', None))
+        self.assertEqual(jobs['q4']['ladder'], {'id': 'toy-2b', 'precision': 'Q4_K_M', 'reference': False})
+        self.assertIsNone(jobs['other']['ladder'])
+
+
 if __name__ == '__main__':
     unittest.main()
