@@ -96,7 +96,7 @@ Rules for a lane:
 1. Change one thing. A lane that varies the seed keeps the server process, and one that restarts keeps the seed.
 2. Use the sampling settings of the deployment. At temperature 0 a seed changes nothing, so the runner refuses `vary: seed` there; it also refuses fewer than four trials. Trial r runs with `seed` + r, the warmup with `seed`, and each request row records its `trial_seed`.
 3. Keep a lane apart from the greedy runs. Its measurement identity differs, it earns no place in the top five, and its first-trial pass rate is not comparable with a temperature 0 run of the same model.
-4. Read small numbers as counts. With 4 tasks, "3 of 4 pass every trial" is a description of those four tasks. Published agent benchmarks report the largest gaps between one run and every run; no job here has measured one yet.
+4. Read small numbers as counts. With 4 tasks, "3 of 4 pass every trial" is a description of those four tasks.
 
 Summarization reports a lane in a table of its own. The other content experiments accept the setting and record the trial seeds; their reports do not show the two shares yet. No lane has run.
 
