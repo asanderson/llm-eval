@@ -92,6 +92,8 @@ The primary scores use the first measured reply to each planned text; a later co
 - **Exact texts** count texts whose predicted mentions equal the gold mentions, a text without entities included.
 - **Unsupported mentions** count predicted mentions whose text does not occur in the source; **unknown type** counts mentions of an undeclared type.
 
+**Truncated replies** are the invalid replies that the server cut for length: the request ended with finish reason `length`, as when a reply reaches the output cap `max_output_tokens`. The report table shows their count in parentheses after the invalid count, and `entity-recognition-summary.json` records it as `truncated_replies`. A truncated reply stays invalid in every score. The count separates a cap that the model exhausted, for example on hidden reasoning, from a complete reply in the wrong format. It does not show that a higher cap would have given a valid or a correct reply.
+
 Latency and token distributions use every successful measured repetition. Warmups, failed or invalid requests and fixtures are excluded. Repeated identical prompts can hit a server's prompt cache, so request times describe repeated prompts.
 
 ## Public datasets
