@@ -35,7 +35,8 @@ def case(matrix, harness, model, case_id, *, kind='evaluate', cold=False, suite_
     pins = pins or {}
     tier, settings = model['tier'], matrix['tiers'][model['tier']]
     pinned = {**pins.get('models', {}).get(label(model), {}), **pins.get('harnesses', {}).get(harness['id'], {})}
-    context = settings['stress_context_tokens' if kind == 'stress' else 'context_tokens']
+    # The protocol checks offer fifty tools: with the reply they do not fit the context of the tasks.
+    context = settings['context_tokens' if kind == 'evaluate' else 'stress_context_tokens']
     field = 'gpu_offload' if harness['platform'] == 'lmstudio' else 'gpu_layers'
     value = ('max' if field == 'gpu_offload' else 999) if tier in IN_VRAM else pinned.get(field, settings[field])
     where = ('every layer requested on the GPU' if tier in IN_VRAM else
@@ -52,8 +53,9 @@ def case(matrix, harness, model, case_id, *, kind='evaluate', cold=False, suite_
         'quantization': model['quantization'], 'context_tokens': context, 'timeout_s': settings['timeout_s'],
         'speculative_decoding': 'disabled',
         'placement_notes': f'Managed launch, {where}: {field} {value}, {matrix["threads"]} threads, context {context} tokens'}
-    if cold:
-        config['request_options'] = {'cache_prompt': False}
+    options = {**harness.get('request_options', {}), **({'cache_prompt': False} if cold else {})}
+    if options:
+        config['request_options'] = options
     launch = {'model_file': pinned.get('model_file', 'REPLACE_WITH_WEIGHT_FILE_NAME.gguf'),
               'threads': matrix['threads'], field: value}
     if harness.get('extra_args'):

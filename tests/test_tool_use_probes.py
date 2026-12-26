@@ -32,6 +32,25 @@ class LaneTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, message):
                 lanes.check_placement(bad, '.')
 
+    def test_lm_studio_says_whether_it_knows_the_loaded_model_as_trained_for_tools(self):
+        config = {**CONFIG, 'platform': 'lmstudio'}
+        known = {'vision': False, 'trained_for_tool_use': True}
+        listed = {'models': [
+            {'key': 'other', 'loaded_instances': [], 'capabilities': {'vision': True, 'trained_for_tool_use': False}},
+            {'key': 'embedder', 'loaded_instances': [{'id': 'e'}]},
+            {'key': 'llm-eval/a/m', 'loaded_instances': [{'id': 'm', 'config': {}}], 'capabilities': known}]}
+        asked = []
+
+        def fetch(method, path, body=None):
+            asked.append((method, path))
+            return listed
+        self.assertEqual(lanes.server_report(config, fetch), {'capabilities': known})
+        self.assertEqual(asked, [('GET', '/api/v1/models')])
+        self.assertEqual(lanes.server_report({**config, 'served_model': 'absent'}, fetch), {})
+        for malformed in ({}, {'models': None}, {'models': [None]}, {'models': [{'capabilities': known}]}):
+            with self.subTest(malformed=malformed):
+                self.assertEqual(lanes.server_report(config, lambda *args: malformed), {'unavailable': True})
+
 
 class Server:
     """A compliant chat server in a few rules."""

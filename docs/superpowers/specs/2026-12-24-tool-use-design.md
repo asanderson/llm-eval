@@ -109,6 +109,14 @@ Part B is a runbook in the plan. In short: repeat the evidence lookup, get each 
 15. **Order against code generation.** Recommended: Part B after the first round of code generation's Part B. Both take the host lock `raider` and share files.
 16. **Housekeeping.** Recommended: leave dated reviews as they are; keep downloads until both operating-system rounds are merged.
 
+## Changes after the approval
+
+Proposed on 2026-12-25, after reading the source of the servers and the chat templates of the eleven files. No server was started for it. The owner decides by merging the pull request that adds this section.
+
+- **Decision 8, reasoning.** Gemma 4's template has thinking off. llama.cpp, ik_llama.cpp, Ollama and LM Studio switch it on; KoboldCpp uses the template as it is. The cases of the KoboldCpp lane with `--jinjatools` therefore ask for `enable_thinking: true`. Without it, KoboldCpp would look faster with Gemma 4, or worse at tools, when the model was only not thinking. The value changes nothing for the other nine files: their templates think by default or do not read it.
+- **Decision 12, context.** The protocol checks run at 16,384 tokens, like the stress suite. The fifty tool definitions of check C11 are 7,051 tokens with the vocabulary of Qwen3.5. Together with the 2,048 tokens of the reply they do not fit 8,192, so the check would have measured the context and not the server. The tasks stay at 8,192.
+- **The lane record of LM Studio** holds what its model list says about the loaded model: whether it is trained for tool use, and its reasoning options. For other models LM Studio's guide announces a prompt format of its own, which the results would not show.
+
 ## Where the build differs from the research plan
 
 The research behind this design was written for the owner before the build and is not part of the repository. These points of it changed:

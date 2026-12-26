@@ -12,6 +12,7 @@ from llm_eval.common import read_json
 from llm_eval.core.contracts import identifier
 from llm_eval.experiments.code_generation import placement as tiers
 from llm_eval.experiments.tool_use import lanes
+from llm_eval.experiments.tool_use.client import refused_options
 from llm_eval.orchestration.planner import compile_campaign
 from llm_eval.reporting.index import origins
 
@@ -81,6 +82,7 @@ class MatrixTests(unittest.TestCase):
         self.assertEqual({h['platform'] for h in harnesses}, set(lanes.PLATFORMS))
         for harness in harnesses:
             self.assertTrue(set(harness.get('extra_args', [])) <= set(lanes.TEMPLATE_FLAGS))
+            self.assertEqual(refused_options(harness.get('request_options')), [])
             self.assertNotIn(':11434/', harness['endpoint'])      # the port of an Ollama the owner may run
 
 
@@ -116,6 +118,15 @@ class ExampleTests(unittest.TestCase):
                   if job['parameters']['config']['platform'] == 'koboldcpp'}
         self.assertEqual(extras['qwen35-9b-q4_k_m'], ['--jinjatools'])
         self.assertIsNone(extras['qwen35-9b-q4_k_m-universal'])
+        # KoboldCpp alone leaves thinking to the template, where Gemma 4 has it off; the other servers ask for it.
+        asked = {job['case_id']: lanes.record(job['parameters'], {})['reasoning'] for job in in_vram}
+        self.assertEqual({case: fields for case, fields in asked.items() if fields},
+                         {f'koboldcpp-{tier}': {'chat_template_kwargs': {'enable_thinking': True}}
+                          for tier in tiers.IN_VRAM})
+        # Fifty tools and the reply do not fit the 8,192 tokens of the tasks.
+        self.assertEqual({job['parameters']['config']['context_tokens'] for job in in_vram}, {8192})
+        checks = jobs_of(EXAMPLES / 'raider-windows/campaign-conformance.json')
+        self.assertEqual({job['parameters']['config']['context_tokens'] for job in checks}, {16384})
         stress = jobs_of(EXAMPLES / 'raider-windows/campaign-stress.json')
         self.assertEqual({job['parameters']['config']['context_tokens'] for job in stress}, {16384})
         self.assertEqual({Path(job['parameters']['suite']).name for job in stress}, {'stress-v1.json'})
