@@ -101,7 +101,7 @@ Observed with 1.126.1 for Windows in the [content runs of 2026-12-18](results/RE
 | KoboldCpp 1.126.1 | Windows | Muse Glimmer 1.5 30B INT4-Q4_K | 25.3 | 29.0 |
 | KoboldCpp 1.126.2 | WSL2 | Muse Glimmer 1.5 30B INT4-Q4_K | not available | 29.4 |
 
-`GGML_CUDA_DISABLE_GRAPHS=1` in the server's environment switched the graphs off. So a comparison of KoboldCpp on Windows with KoboldCpp in WSL2 compares two builds, not two systems. The Linux release on native Linux and a Linux build with CMake were not measured.
+`GGML_CUDA_DISABLE_GRAPHS=1` in the server's environment switched the graphs off. So a comparison of KoboldCpp on Windows with KoboldCpp in WSL2 compares two builds, not two systems. The Linux release on native Linux and a Linux build with CMake were not measured. Reported on 2026-12-25 as [issue 2761](https://github.com/LostRuins/koboldcpp/issues/2761).
 
 ## KTransformers
 
