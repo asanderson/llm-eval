@@ -151,7 +151,7 @@ Left out, with the evidence and the reason, on [the review's page](candidates/co
 
 ## Tool use
 
-The [tool use experiment](../experiments/tool-use/README.md) measures 11 files on five servers, chosen by published evidence, independent sources first. The choice is provisional until the sources are read again on the measuring machine. Nothing in this table has been measured in this experiment. Evidence, sizes and known risks are on [the review's page](candidates/tool-use.md).
+The [tool use experiment](../experiments/tool-use/README.md) measures 11 files on five servers, chosen by published evidence, independent sources first. Every source was read again on the measuring machine on 2026-12-25, and the list of files stayed as it was. Nothing in this table has been measured in this experiment. Evidence, sizes and known risks are on [the review's page](candidates/tool-use.md).
 
 | Tier | Model | Developer | GGUF file | US model |
 |---|---|---|---|---|
