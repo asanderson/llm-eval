@@ -216,13 +216,14 @@ def build_report(experiment_dir):
                 if not path.is_file():continue
                 if path.name in {'execution.json','heartbeat.json','cancel.json'}:continue
                 kind=None;items=[]
+                # Only a newline ends a record: str.splitlines() also cuts at U+2028, U+2029 and U+0085, which a saved reply may hold.
                 if path.name=='requests.jsonl':
-                    kind='request';items=[json.loads(line) for line in path.read_text(encoding='utf-8').splitlines() if line]
+                    kind='request';items=[json.loads(line) for line in path.read_text(encoding='utf-8').split('\n') if line]
                 elif path.name=='telemetry.json' or path.name=='load-telemetry.json':kind='telemetry';items=read_json(path)
                 elif path.name=='replay-outcomes.json':kind='replay_corpus';items=[read_json(path)]
                 elif path.name in {'job.json','result.json','metadata.json','host.json','routing-metadata.json','livebench-run.json'}:kind='metadata';items=[read_json(path)]
                 elif path.suffix=='.jsonl' and 'model_judgment' in path.parts:
-                    kind='judgment';items=[json.loads(line) for line in path.read_text(encoding='utf-8').splitlines() if line]
+                    kind='judgment';items=[json.loads(line) for line in path.read_text(encoding='utf-8').split('\n') if line]
                 elif path.suffix=='.csv' and 'reports' in path.parts:
                     kind='benchmark_summary'
                     with path.open(encoding='utf-8',newline='') as f:items=list(csv.DictReader(f))
