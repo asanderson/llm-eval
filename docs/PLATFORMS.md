@@ -90,6 +90,19 @@ Use a pinned official release or source build appropriate to your OS/GPU. Select
 
 Observed with 1.126.1 for Windows in the [content runs of 2026-12-18](results/README.md#categorization-summarization-and-visual-analysis-on-koboldcpp-windows-2026-12-18): the stream carried no text before about 0.56 seconds into any measured request (only a job's first warm-up could have text after about 0.4 s), and 261 of the 546 measured replies, none longer than 40 tokens, arrived in one piece at the end. Request times of short replies therefore include that delay, and the client cannot compute a decoding rate from the first output; KoboldCpp's own log line for each request (`Generated: N in T s (R T/s)`) gives one. Without `--jinja` KoboldCpp formats requests with an entry of its AutoGuess adapter list, not with the GGUF chat template. The entry can decide whether a model reasons (`reasoning_effort: "none"` did not stop Nemotron 3 33B under the ChatML entry), so record it in `placement_notes`.
 
+**The Linux release runs without CUDA graphs**, so each generated token takes longer than with the Windows release. Checked on 2026-12-25 for 1.126.2 and 1.127.1: the [Makefile](https://github.com/LostRuins/koboldcpp/blob/v1.127.1/Makefile), which builds the release file `koboldcpp-linux-x64`, does not define `GGML_CUDA_USE_GRAPHS`; [CMakeLists.txt](https://github.com/LostRuins/koboldcpp/blob/v1.127.1/CMakeLists.txt), which builds the Windows release, does for a CUDA toolkit above 12.0. The CUDA library inside the Linux file names none of the graph functions; the one inside the Windows file (1.126.1 and 1.127.1) does. The price, from a check outside the harness on `raider-windows` and `raider-wsl` (200 tokens a reply, temperature 0, every layer on the GPU, median of the measured replies; the last row is from a check on 2026-12-23 with 400 tokens):
+
+| Server | System | Model | With graphs, ms per token | Without |
+|---|---|---|---:|---:|
+| llama.cpp `1579b02` | WSL2 | gpt-oss-20b MXFP4 | 5.0 | 7.0 |
+| llama.cpp `1579b02` | WSL2 | Inkling 2 Mini IQ4_NL | 9.9 | 22.8 |
+| llama.cpp `868803e` | WSL2 | Muse Glimmer 1.5 30B INT4-Q4_K | 24.2 | 26.3 |
+| llama.cpp `868803e` | Windows | Muse Glimmer 1.5 30B INT4-Q4_K | 24.0 | 26.2 |
+| KoboldCpp 1.126.1 | Windows | Muse Glimmer 1.5 30B INT4-Q4_K | 25.3 | 29.0 |
+| KoboldCpp 1.126.2 | WSL2 | Muse Glimmer 1.5 30B INT4-Q4_K | not available | 29.4 |
+
+`GGML_CUDA_DISABLE_GRAPHS=1` in the server's environment switched the graphs off. So a comparison of KoboldCpp on Windows with KoboldCpp in WSL2 compares two builds, not two systems. The Linux release on native Linux and a Linux build with CMake were not measured.
+
 ## KTransformers
 
 Use the upstream **model-specific** Linux/WSL recipe and serving mode; recent source separates `kt-kernel` capabilities and integrations. Select an AVX2-capable path for the 285HX. AMX or AVX-512 server results do not predict this laptop's behavior. Check whether the exact architecture and CPU quantization are supported before selecting a checkpoint.
