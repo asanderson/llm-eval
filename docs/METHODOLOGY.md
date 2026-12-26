@@ -93,6 +93,29 @@ The catalog pins original model metadata to public Hugging Face revisions. It do
 
 Record effective CPU threads, expert placement, GPU layers, KV type/location, prefill batch, context, cache settings, speculative decoding, and reasoning mode. Disable speculation for the initial controlled comparison; add a separate tuned lane afterward. [LM Studio](PLATFORMS.md#lm-studio) and some packages of the [Ollama](PLATFORMS.md#ollama) library turn it on by themselves. Reasoning tokens can dominate apparent speed: preserve provider-native format and report visible-answer latency independently when available. gpt-oss requires Harmony. A safety classifier is not scored as a coding assistant.
 
+### Chat templates that write the date
+
+Some chat templates put the day of the request into the prompt, and the server fills it in. The same file, task, seed and greedy settings then make another prompt on another day, and the model may think and answer differently. Two runs of such a model from different days therefore do not compare only the engines, systems or settings that they are meant to compare.
+
+Read on 2026-12-26 from the templates in 106 GGUF repositories whose files were measured here or are chosen for the next runs:
+
+| In the prompt | Models |
+|---|---|
+| The day of the request | gpt-oss-20b, gpt-oss-120b, gpt-oss-safeguard-20b, Muse Glimmer 1.5 30B, SummLlama 3.2 3B, Schematron 3B, Ultravox on Llama 3.2 1B |
+| The day of the request, but only if there is no system message | Muse Glimmer 30B (so in hardware fit and offloading, but in none of the other experiments), Granite Speech 3.3 2B and 8B |
+| Always 26 July 2024 | SummLlama 3.1 8B, Fino1 8B, SLIMER, Ultravox on Llama 3.1 8B |
+| None | the others |
+
+The fine-tunes of gpt-oss-20b, Muse Glimmer 1.5 and Muse Glimmer 30B in this list carry the lines of their base model. MiniMax-M2.5 writes a date only if the caller sends one.
+
+**How much it matters.** On 2026-12-26 gpt-oss-20b was asked in WSL2 once more for the 48 drafts and 48 workflows of its [legal runs on Windows](results/README.md#legal-models-on-llamacpp-and-ik_llamacpp-windows-2026-12-15-to-2026-12-17), whose prompts carry `Current date: 2026-12-15`, this time with a fixed day in a copy of the template. With 2026-12-15 llama.cpp returned the Windows text for 48 of 48 drafts and 48 of 48 workflows, and ik_llama.cpp for 48 of 48 drafts. With 2026-12-23 llama.cpp returned it for 3 of 48 drafts. The model file, the commit of each server, the seed and the settings were those of the Windows runs. This check has no published bundle.
+
+What follows from it:
+
+- Compare texts and scores of these models between engines, systems or settings only when the runs are of one day, or serve every run a copy of the template with a fixed day (`--chat-template-file` on llama.cpp and ik_llama.cpp) and say so in the notes. A small difference in scores between runs of different days may come from the date alone.
+- An engine that does not use the template in the file may write another date or none. KoboldCpp formats gpt-oss and both Muse Glimmer models with adapters of its own, which write none. The logs of Ollama and LM Studio do not show the prompt, so expect a date there.
+- Rates, memory and placement can be compared across days.
+
 ## Workload schedule
 
 1. **Compatibility smoke:** one prompt per supported cell; record unsupported/OOM/loader/format problems. Unknown support is not success.
