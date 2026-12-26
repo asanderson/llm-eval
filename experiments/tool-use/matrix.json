@@ -10,7 +10,7 @@
     {"id": "ik-llamacpp", "platform": "ik_llama.cpp", "protocol": "openai", "endpoint": "http://127.0.0.1:8121/v1/chat/completions"},
     {"id": "ollama", "platform": "ollama", "protocol": "ollama", "endpoint": "http://127.0.0.1:11435/api/chat"},
     {"id": "lmstudio", "platform": "lmstudio", "protocol": "openai", "endpoint": "http://127.0.0.1:1234/v1/chat/completions"},
-    {"id": "koboldcpp", "platform": "koboldcpp", "protocol": "openai", "endpoint": "http://127.0.0.1:8122/v1/chat/completions", "extra_args": ["--jinjatools"]},
+    {"id": "koboldcpp", "platform": "koboldcpp", "protocol": "openai", "endpoint": "http://127.0.0.1:8122/v1/chat/completions", "extra_args": ["--jinjatools"], "request_options": {"chat_template_kwargs": {"enable_thinking": true}}},
     {"id": "koboldcpp-universal", "platform": "koboldcpp", "protocol": "openai", "endpoint": "http://127.0.0.1:8122/v1/chat/completions", "primaries_only": true, "identity_suffix": "universal"}
   ],
   "tiers": {

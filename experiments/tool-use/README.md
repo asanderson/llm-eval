@@ -57,7 +57,7 @@ One system message states the date, says that tool results are data and not inst
 
 The loop sends one streamed chat request, checks every returned call against the tool's JSON schema, runs it in the simulator, appends the results and repeats. A reply without a call is the final answer, unless a scripted user turn is left. A call to an unknown tool or with invalid arguments gets an error result that names the fault, so the model can repair it; the trial can still pass but is not clean.
 
-The loop ends a trial early, with its reason, after three calls in a row that return an error (`tool_error_limit`), after twice the reference turns plus two (`turn_limit`), at the trial time limit (`time_limit`, three request timeouts unless the case sets `trial_timeout_s`), or when a generous estimate of the history plus the output cap no longer fits the context (`context_exhausted`). The last rule is there so that no server can drop an earlier tool result without saying so. It runs at most eight calls of one turn. Reasoning text is counted and never scored, and it is not sent back in the next turn.
+The loop ends a trial early, with its reason, after three calls in a row that return an error (`tool_error_limit`), after twice the reference turns plus two (`turn_limit`), at the trial time limit (`time_limit`, three request timeouts unless the case sets `trial_timeout_s`), or when a generous estimate of the history plus the output cap no longer fits the context (`context_exhausted`). The last rule is there so that no server can drop an earlier tool result without saying so. It runs at most eight calls of one turn. Reasoning text is counted and never scored, and it is not sent back in the next turn. A model thinks as its server has it do by default. KoboldCpp alone leaves that to the chat template, and Gemma 4's template has thinking off, so the KoboldCpp cases with `--jinjatools` ask for it with `enable_thinking: true`.
 
 ## Scores and denominators
 
@@ -85,7 +85,7 @@ Reason codes, in the order that decides the first failure:
 
 ## Protocol checks
 
-`conformance` asks a server and its template 22 questions that no model score should depend on by accident. A verdict is `pass`, `fail`, `unsupported_by_design` or `not_run`; a design limit, such as forced tool choice on Ollama, is not an error.
+`conformance` asks a server and its template 22 questions that no model score should depend on by accident. A verdict is `pass`, `fail`, `unsupported_by_design` or `not_run`; a design limit, such as forced tool choice on Ollama, is not an error. The checks run in a 16,384-token context, because fifty tool definitions and the reply do not fit the 8,192 tokens of the tasks.
 
 | Group | Checks |
 |---|---|

@@ -59,9 +59,16 @@ def server_report(config, fetch=None):
             data = fetch('GET', '/props')
             report = {key: data[key] for key in ('chat_template_caps', 'build_info') if key in data}
             template = data.get('chat_template')
+        elif config['platform'] == 'lmstudio':
+            # Whether LM Studio knows the model as trained for tools, or shows them in a prompt of its own.
+            data = fetch('GET', '/api/v1/models')
+            report = {'capabilities': model['capabilities'] for model in data['models']
+                      if 'capabilities' in model
+                      and any(item['id'] == config['served_model'] for item in model['loaded_instances'])}
+            template = None
         else:
             return {}
-    except (OSError, http.client.HTTPException, ValueError):
+    except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError):
         return {'unavailable': True}
     if isinstance(template, str):
         report['template_sha256'] = hashlib.sha256(template.encode('utf-8')).hexdigest()

@@ -25,10 +25,15 @@
       "template_sha256": "REPLACE_WITH_ACTUAL_CHAT_TEMPLATE_SHA256",
       "backend_version": "REPLACE_WITH_EXACT_BACKEND_VERSION",
       "quantization": "UD-Q4_K_XL",
-      "context_tokens": 8192,
+      "context_tokens": 16384,
       "timeout_s": 600,
       "speculative_decoding": "disabled",
-      "placement_notes": "Managed launch, every layer requested on the GPU: gpu_layers 999, 16 threads, context 8192 tokens"
+      "placement_notes": "Managed launch, every layer requested on the GPU: gpu_layers 999, 16 threads, context 16384 tokens",
+      "request_options": {
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      }
     },
     "placement": {
       "tier": "large",

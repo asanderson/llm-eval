@@ -217,5 +217,6 @@ The [tool use experiment](../experiments/tool-use/README.md) starts its own serv
 
 - **Ollama has no `tool_choice` and no `parallel_tool_calls`.** The checks that need them report `unsupported_by_design`, which is not a failure of the model.
 - **KoboldCpp's universal mode** generates twice to make a call and keeps all calls of a turn to one tool. Its scores and times are not comparable with those of the other lanes.
-- **Templates decide the result.** Different code can render the same GGUF file on different servers, so a difference between two lanes is not a difference of the model. A job records what llama.cpp, ik_llama.cpp and Ollama report about the template; LM Studio and KoboldCpp report nothing.
+- **Templates decide the result.** Different code can render the same GGUF file on different servers, so a difference between two lanes is not a difference of the model. A job records what llama.cpp, ik_llama.cpp and Ollama report about the template and, for LM Studio, whether the app lists the model as trained for tool use; KoboldCpp reports nothing.
+- **Thinking.** The servers do not start from the same setting. Gemma 4's template has thinking off; llama.cpp, ik_llama.cpp, Ollama and LM Studio switch it on, KoboldCpp does not. The KoboldCpp cases with `--jinjatools` therefore send `enable_thinking: true`.
 - **Context.** Every case sets the context size. Ollama is told not to cut or shift the history, and a trial whose counted tokens exceed the budget is invalid.
