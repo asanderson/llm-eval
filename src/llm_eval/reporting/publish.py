@@ -239,7 +239,7 @@ def publish_report(report,root,dry_run=False,api=None,prepare_fork=None):
     # The generic build always writes both summaries; a projected (canonical) bundle has its plugin summary instead.
     for file in ('summary.json','legal-summary.json' if manifest.get('canonical_bytes') else 'benchmark-summary.json'):
         if not (dest/file).is_file():raise ValueError('Publication needs the report summary: '+file)
-    try:records=[json.loads(line) for line in gzip.decompress(raw.read_bytes()).decode('utf-8').splitlines() if line]
+    try:records=[json.loads(line) for line in gzip.decompress(raw.read_bytes()).decode('utf-8').split('\n') if line]      # not splitlines(): see build_report
     except (OSError,EOFError,UnicodeDecodeError,ValueError,RecursionError):raise ValueError('Malformed raw measurements archive') from None
     if not all(isinstance(r,dict) and isinstance(r.get('data',{}),dict) for r in records):raise ValueError('Malformed raw measurements archive')
     try:
