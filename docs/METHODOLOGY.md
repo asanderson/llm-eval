@@ -113,7 +113,7 @@ The fine-tunes of gpt-oss-20b, Muse Glimmer 1.5 and Muse Glimmer 30B in this lis
 What follows from it:
 
 - Compare texts and scores of these models between engines, systems or settings only when the runs are of one day, or serve every run a copy of the template with a fixed day (`--chat-template-file` on llama.cpp and ik_llama.cpp) and say so in the notes. A small difference in scores between runs of different days may come from the date alone.
-- An engine that does not use the template in the file may write another date or none. KoboldCpp formats gpt-oss with an adapter of its own, which writes none. The logs of Ollama and LM Studio do not show the prompt, so expect a date there.
+- An engine that does not use the template in the file may write another date or none. KoboldCpp formats gpt-oss and both Muse Glimmer models with adapters of its own, which write none. The logs of Ollama and LM Studio do not show the prompt, so expect a date there.
 - Rates, memory and placement can be compared across days.
 
 ## Workload schedule
