@@ -83,7 +83,7 @@ def host_requirements(parameters, mode):
 
 def _run(job, output, root, suite):
     """The shared request loop on the suite. Its rows are then written again with non-ASCII characters escaped: a saved
-    reply can hold a line separator such as U+2028, which the report builder would take for the end of a row."""
+    reply can hold a line separator such as U+2028, which a reader with str.splitlines() takes for the end of a row."""
     language = suite['language']
     result = execute_tasks(job, output, root, suite['tasks'], benchmark=suite['id'],
                            messages=lambda task, case: messages(task, case, language),

@@ -82,6 +82,18 @@ class ReportingTests(unittest.TestCase):
         self.assertIn('Quality counts each task once, by its first measured request',readme)
         self.assertEqual(read_json(dest/'summary.json')[0]['quality_check_n'],9)      # the summary files keep their request counts
 
+    def test_only_a_newline_ends_a_record(self):
+        """json.dumps(..., ensure_ascii=False) leaves U+2028, U+2029 and U+0085 as they are, and str.splitlines() ends a line at each of them."""
+        out=self.campaign/'experiments/routing/jobs/job/attempt';text='one\u2028two\u2029three\x85four'
+        def write(path,record):path.write_text(json.dumps(record,ensure_ascii=False)+'\n',encoding='utf-8')
+        write(out/'requests.jsonl',{'category':'math','benchmark':'fixture','status':'ok','warmup':False,'synthetic':True,'elapsed_s':2,'output':text,'note':text})
+        (out/'model_judgment').mkdir();write(out/'model_judgment/scores.jsonl',{'note':text})
+        report=build_report(self.experiment);dest=report/'bundle'/read_json(report/'publication.json')['report_path']
+        raw=gzip.decompress((dest/'raw/measurements.jsonl.gz').read_bytes()).decode()
+        records=[json.loads(line) for line in raw.split('\n') if line]
+        self.assertEqual([r['record_type'] for r in records if r['data'].get('note')==text],['judgment','request'])
+        self.assertTrue(publish_report(report,ROOT,dry_run=True)['dry_run'])      # the archive itself holds the three characters
+
     def test_size_tamper_and_dry_run(self):
         self.assertTrue(publish_report(self.report,ROOT,dry_run=True)['dry_run'])
         spec=read_json(self.report/'publication.json');spec['max_artifact_bytes']=1;write_json(self.report/'publication.json',spec)

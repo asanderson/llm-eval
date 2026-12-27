@@ -202,7 +202,7 @@ def grade_rows(rows, suite, runner, per_call_timeout_s, workdir):
 
 def write_rows(path, rows):
     """Write rows as JSON lines, replacing the file in one step. Non-ASCII characters are escaped: a saved reply can hold
-    a line separator such as U+2028, which the report builder would take for the end of a row."""
+    a line separator such as U+2028, which a reader with str.splitlines() takes for the end of a row."""
     path = Path(path)
     temporary = path.with_name(path.name + '.writing')
     with temporary.open('w', encoding='utf-8', newline='\n') as handle:
