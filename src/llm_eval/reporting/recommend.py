@@ -9,11 +9,25 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import median
 
+from llm_eval.outcomes import CAUSE_LABELS, COUNT_LABELS
 from . import task_scores
 from .index import CHARTS, PLATFORMS, _cell, _link, matched, slug, table, us_model
 
 UNKNOWN = 'not recorded'
 FIT = 'hardware-fit'
+# The causes of failed jobs in the short words of a table cell, in the order of CAUSE_LABELS.
+CAUSE_WORDS = {'cap': 'cap', 'invalid': 'invalid', 'cap_and_invalid': 'cap+invalid', 'errors': 'errors', 'other': 'other'}
+
+
+def failure_causes(records):
+    """{cause: failed jobs} among `records`, in the order of CAUSE_LABELS, causes that occur only. A failed job whose record
+    names no cause counts nowhere; a cause this code does not know counts as `other`."""
+    found = Counter()
+    for r in records:
+        cause = r.get('failure_cause') if r['status'] == 'failed' else None
+        if cause:
+            found[cause if cause in CAUSE_LABELS else 'other'] += 1
+    return {cause: found[cause] for cause in CAUSE_LABELS if found[cause]}
 
 
 def value(v):
@@ -240,6 +254,12 @@ def coverage_map(records):
         'Choose an experiment for its **top five**, or a cell for the settings and reports on that host. '
         'Fractions count **successful model jobs / attempted model jobs**, including reruns. '
         'Success means the job ran. Check the task scores before choosing a setup. '
+        'The parentheses after a fraction give the cause of each failed job, by its measured requests: `cap` for replies cut '
+        'at the output cap (invalid, finish reason `length`), `invalid` for complete replies in the wrong format, `cap+invalid` '
+        'for both, `errors` for at least one request that ended in an error or is missing, and `other` for a job whose published '
+        'request rows show no cause: it failed outside its measured requests, or its report publishes no request rows. '
+        'Each failed job counts once, and one with a request error counts under `errors` '
+        'whatever its other replies were. '
         'A dash means no publication. Other evidence is counted separately.', '',
         '| Experiment | ' + ' | '.join(columns) + ' |', '|---|' + '---|' * len(hosts)]
     for exp in sorted(EXPERIMENTS.keys() | {r['experiment'] for r in records}):
@@ -251,6 +271,7 @@ def coverage_map(records):
                 continue
             other = Counter()
             runs = passed = 0
+            attempted = []
             for job in jobs:
                 kind = job['class'] or ('fixture' if job['synthetic'] else job['mode'])
                 if kind in ('projection', 'replay', 'fixture', 'score-only', 'legacy', 'invalid'):
@@ -258,7 +279,10 @@ def coverage_map(records):
                 else:
                     runs += 1
                     passed += job['status'] == 'succeeded'
-            parts = [f'{passed}/{runs}'] if runs else []
+                    attempted.append(job)
+            causes = failure_causes(attempted)
+            why = ' (' + ' · '.join(f'{n} {CAUSE_WORDS[cause]}' for cause, n in causes.items()) + ')' if causes else ''
+            parts = [f'{passed}/{runs}{why}'] if runs else []
             parts.extend(f"{n} {kind}" + ('s' if n != 1 else '') for kind, n in sorted(other.items()))
             anchor = f'runs-{slug(host)}-{slug(exp)}'
             cells.append(f'<a id="{anchor}"></a>[{" · ".join(parts)}]({detail(jobs[0], index)})')
@@ -290,7 +314,8 @@ def highlights(records, index, report_prefix):
         names = {'measured': 'measured model run', 'score-only': 'rescore'}
         state = ', '.join(f'{n} {_cell(names.get(k, k))}' + ('s' if n != 1 else '') for k, n in sorted(counts.items()))
         failed = sum(r['status'] == 'failed' for r in group)
-        state += f' ({failed} failed)' if failed else ''
+        causes = ', '.join(f'{n} {COUNT_LABELS[cause]}' for cause, n in failure_causes(group).items())
+        state += f" ({failed} failed{': ' + causes if causes else ''})" if failed else ''
         anchor = f"runs-{slug(hardware)}-{slug(experiment)}"
         lines.append(f"| [{_cell(experiment)} · {_cell(hardware)}](#{anchor}) | {state} | [Evidence and reproduction]({detail(group[0], index)}) |")
     lines += review_notice(records, index)

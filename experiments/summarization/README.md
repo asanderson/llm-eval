@@ -237,6 +237,94 @@ include saved outputs in a report, also set campaign `reporting.include_outputs:
 true`. Default reports redact bodies. This version records review as pending; it
 does not implement a signed human adjudication or LLM-judge workflow.
 
+## Default lane: JSON output
+
+The answer is one JSON object, so the default lane of this experiment asks the
+server for JSON output. The [top five](../../docs/RANKINGS.md#summarization)
+rank a model file on a server by its JSON-lane run when it has one
+([rule](../../docs/RESULTS.md#default-lane-and-exclusion-counts)). A case is in
+the JSON lane when its `config.request_options` hold one of these options.
+
+On Ollama:
+
+```json
+"request_options": {"format": "json"}
+```
+
+On the OpenAI-protocol servers (LM Studio, llama.cpp, ik_llama.cpp, KoboldCpp):
+
+```json
+"request_options": {
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "answer",
+      "schema": {
+        "type": "object"
+      }
+    }
+  }
+}
+```
+
+This `json_schema` object is copied from a published LM Studio JSON-lane job of
+this experiment, `muse-glimmer-1.5-30b-json` in [this resolved
+configuration](../../docs/results/summarization/campaign-20261223T205158Z-f3901261-summarization-summarization-1/resolved-config.json).
+It asks for a JSON object and does not describe the output contract: the scorer
+checks the bullets and their citations as before. A `response_format` of type
+`json_object` counts as the JSON lane too. The placement notes of that job
+record that LM Studio rejects that type, which is why the job sent
+`json_schema`.
+
+By convention the model label of a JSON-lane case ends in `-json`: set
+`identity.model` to the label of the plain case plus `-json`, as the
+[entity-recognition examples](../entity-recognition/cases/ollama-gemma4-31b.example.json)
+do. `config.model_id` can stay, because a label may extend it by a suffix. Keep
+`config.model_sha256`: the hash is what makes the two cases one model file.
+Record the option in `placement_notes` as a controlled setting of the case.
+
+A case without such an option is in the plain lane. The example cases under
+[cases](cases) are plain-lane cases; add the option to your copy. A plain-lane
+run stays in the index and in its report. It is diagnostic for a model file and
+server that also has a JSON-lane run on the same workload version, and earns no
+place there. A pair that has plain-lane runs only is ranked by them.
+
+## Output cap cohort
+
+The examples cap the answer at 768 output tokens. A model that reasons before
+it answers can spend output tokens on the reasoning. Where the server counts
+them against `max_output_tokens`, the cap can end the reply before the summary
+is complete. The count of truncated tasks shows that a reply was cut. It does
+not show what a higher cap would have given.
+
+The cohort for such a model is the same case at three caps: 128, 512 and 1,024
+output tokens. Copy the case, change `id` and `max_output_tokens`, and keep
+everything else, the model label included. For the default lane, add the same
+JSON option to all three cases. A cap below the length of a complete summary
+cuts every reply, with or without reasoning: compare the lowest cap with the
+word budgets of the suite before you read its truncated tasks as an effect of
+reasoning.
+
+Each cap ranks apart. The comparison digest of the top five holds the output
+cap, so the runs at each cap are a comparison version of their own and never
+share a table. The page shows the version with the most model and server pairs
+([selection rules](../../docs/RESULTS.md#how-the-top-five-are-selected)).
+
+To compare the caps request by request, run this from the repository root:
+
+```sh
+python scripts/output_cap_cohort.py --experiment summarization
+python scripts/output_cap_cohort.py --experiment summarization --worklist
+```
+
+The first command pairs the published jobs that agree in hardware, system,
+server, model ID, lane, mode, suite, context and repetition schedule and differ
+in the output cap. For the requests that were cut at the lowest cap it shows how
+many are correct, wrong, still cut, invalid or in error at each higher cap.
+Correct and wrong are the proxy checks of each request. `--worklist` lists the
+configurations whose job at their highest published cap still has requests cut
+at the cap. No such cohort has been measured yet.
+
 ## Validation
 
 ```sh

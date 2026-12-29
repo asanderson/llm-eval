@@ -140,10 +140,24 @@ class RankingTest(unittest.TestCase):
         run = job(experiment='legal-models', mode='generation', legal={'matters': 16},
                   legal_rows=[row], ranked=False, **{'class': 'measured'})
         self.assertEqual(ordered([run]), [('m', .25)])
-        for patch in ({'suppressed': True}, {'arm': 'reference'}, {'run_status': 'incomplete'},
-                      {'metrics': {**row['metrics'], 'status.ok': {'value': 15}}}):
-            self.assertIsNone(rankings.measure({**run, 'legal_rows': [{**row, **patch}]}))
+        self.assertIsNone(rankings.measure({**run, 'legal_rows': [{**row, 'arm': 'reference'}]}))
+        self.assertIsNone(rankings.measure({**run, 'legal_rows': [{**row, 'cohort': {'scorer_version': 'v2'}}]}))      # no version
         self.assertIsNone(rankings.measure({**run, 'class': 'score-only'}))
+        # A job of the arm that is not eligible is excluded in the version of an eligible one, with the cause its arm shows.
+        version = rankings.measure(run).cohort
+        short = {**row['metrics'], 'status.ok': {'value': 15}}
+        for patch, reason in (({'suppressed': True}, 'other'), ({'run_status': 'incomplete'}, 'other'), ({'metrics': short}, 'other'),
+                              ({'metrics': {**short, 'status.invalid': {'value': 1}}}, 'invalid'),
+                              ({'metrics': {**short, 'status.invalid': {'value': 1}, 'status.missing': {'value': 1}}}, 'errors'),
+                              ({'run_status': 'incomplete', 'metrics': {**short, 'status.error': {'value': 1}}}, 'errors')):
+            found = rankings.measure({**run, 'legal_rows': [{**row, **patch}]})
+            self.assertEqual((type(found), found.workload, found.cohort, found.reason), (rankings.Excluded, 'generation', version, reason))
+        self.assertEqual(rankings.measure({**run, 'status': 'failed'}).reason, 'other')
+        # The line counts the pair without a pass and the pair with an incomplete arm, each once, and not the ranked pair.
+        runs = [run, {**run, 'model': 'none', 'model_key': 'none', 'legal_rows': [{**row, 'metrics': {**row['metrics'], 'all_pass_deterministic': {**checks, 'value': 0}}}]},
+                {**run, 'model': 'cut', 'model_key': 'cut', 'legal_rows': [{**row, 'run_status': 'incomplete', 'metrics': {**short, 'status.error': {'value': 1}}}]}]
+        self.assertEqual(ordered(runs), [('m', .25)])
+        self.assertEqual(rankings.not_ranked('legal-models', list(rankings.cohorts(runs))), {'errors': 1, 'other': 1})
 
     def test_each_entity_suite_gets_its_own_table_and_needs_every_text(self):
         def entities(model, suite, f1, texts=5, exact=.5):
@@ -180,10 +194,13 @@ class RankingTest(unittest.TestCase):
                    pass_at_1=.6, static_pass_rate=1)
         run = job(experiment='code-generation', mode='generate', ranked=False, task_scores=[row])
         self.assertEqual(ordered([run]), [('m', .6)])
-        self.assertIsNone(rankings.measure({**run, 'task_scores': [{**row, 'graded_tasks': 4}]}))
+        partly = rankings.measure({**run, 'task_scores': [{**row, 'graded_tasks': 4}]})      # no result: counted as not ranked
+        self.assertEqual((type(partly), partly.reason), (rankings.Excluded, 'other'))
         fit = job(experiment='hardware-fit', mode='measured')
         fit['observation']['fit'] = {'verdict': 'not_in_vram'}
-        self.assertIsNone(rankings.measure(fit))
+        outside = rankings.measure(fit)
+        self.assertEqual((type(outside), outside.reason), (rankings.Excluded, 'other'))
+        self.assertEqual(list(rankings.cohorts([fit])), [])
         fit['observation']['fit']['verdict'] = 'in_vram'
         self.assertEqual(ordered([fit]), [('m', .8)])
 
@@ -227,6 +244,211 @@ class RankingTest(unittest.TestCase):
             self.assertIn(f'## {name}\n', page)
         for path in re.findall(r'\]\((results/[^ )#]+)', page):      # without the anchor of a section
             self.assertTrue((root / 'docs' / path).is_file(), path)
+
+
+# mode, quality metric and the rest of the task-score row of a complete job with five tasks
+SCORED = {'categorization': ('single-label', 'macro_f1', dict(classification_mode='single-label', unique_tasks=5, accuracy=.8, taxonomy_sha256='t')),
+          'summarization': ('evaluate', 'proxy_pass_rate', dict(distinct_tasks=5, key_fact_recall=.9)),
+          'visual-analysis': ('evaluate', 'task_accuracy', dict(unique_tasks=5, field_accuracy=.9)),
+          'entity-recognition': ('extraction', 'micro_f1', dict(benchmark='entity-recognition-original-v1', texts=5, exact_text_share=.5)),
+          'financial-analysis': ('report-qa', 'accuracy', dict(benchmark='financial-analysis-original-v1', questions=5))}
+SINGLE, MULTI = 'single-label', 'multi-label'
+
+
+def scored(exp, model, quality=.7, **changes):
+    """A complete job of a content experiment. A model ID that ends in -json is in the JSON lane, as the index records it,
+    and loads the model file of the ID without the suffix."""
+    mode, metric, row = SCORED[exp]
+    settings = dict(experiment=exp, mode=mode, ranked=False, task_scores=[{**row, metric: quality}],
+                    model_key=model.removesuffix('-json'), lane='json' if model.endswith('-json') else 'plain')
+    return job(model, **{**settings, **changes})
+
+
+def labels(model, mode=SINGLE, quality=.7, **changes):
+    """A complete categorization job in one of the two label modes."""
+    row = {**SCORED['categorization'][2], 'classification_mode': mode, 'macro_f1': quality}
+    return scored('categorization', model, **{'mode': mode, 'task_scores': [row], **changes})
+
+
+def failed(record, cause):
+    """The same job as the index records it when it failed with this cause."""
+    return {**record, 'status': 'failed', 'failure_cause': cause}
+
+
+def both_modes(runs):
+    """The selected version of each categorization workload, in the order of the combined table."""
+    groups = {next(iter(group.values())).workload: group for group in rankings.cohorts(runs)}
+    return [groups[name] for name in rankings.AGGREGATES['categorization']]
+
+
+class ExclusionTests(unittest.TestCase):
+    def test_an_incomplete_job_is_excluded_in_the_version_of_an_eligible_job_with_its_cause(self):
+        good = labels('m')
+        result = rankings.measure(good)
+        self.assertIsInstance(result, rankings.Result)
+        seen = good['observation']
+        for change, reason in (({'status': 'failed', 'failure_cause': 'cap'}, 'cap'), ({'status': 'failed', 'failure_cause': 'invalid'}, 'invalid'),
+                               ({'status': 'failed', 'failure_cause': 'cap_and_invalid'}, 'cap_and_invalid'),
+                               ({'status': 'failed', 'failure_cause': 'errors'}, 'errors'), ({'status': 'failed', 'failure_cause': 'other'}, 'other'),
+                               ({'status': 'failed'}, 'other'),      # a record without the key
+                               ({'status': 'failed', 'failure_cause': 'novel'}, 'other'),
+                               # A job that counts as succeeded with requests that did not: the cause its request classes give.
+                               ({'errors': 2, 'outcomes': {'cap_exhausted': 2, 'correct': 8}}, 'cap'), ({'errors': 1}, 'other'),
+                               ({'observation': {**seen, 'completed': 9}, 'outcomes': {'error': 1}}, 'errors'),
+                               ({'observation': {**seen, 'observations': 9}}, 'other'),
+                               # Complete and not eligible: `other`, whatever the record says about a cause.
+                               ({'task_scores': [{**good['task_scores'][0], 'unique_tasks': 4}], 'failure_cause': 'cap'}, 'other'),
+                               ({'task_scores': [{**good['task_scores'][0], 'missing_tasks': 1}]}, 'other'),
+                               ({'task_scores': [{**good['task_scores'][0], 'variability': {'varied': 'seed'}}]}, 'other')):
+            with self.subTest(change=change):
+                excluded = rankings.measure({**good, **change})
+                self.assertIsInstance(excluded, rankings.Excluded)
+                self.assertEqual((excluded.workload, excluded.cohort, excluded.reason), (result.workload, result.cohort, reason))
+        other_taxonomy = rankings.measure(failed({**good, 'task_scores': [{**good['task_scores'][0], 'taxonomy_sha256': 'u'}]}, 'cap'))
+        self.assertNotEqual(other_taxonomy.cohort, result.cohort)      # the digest still tells the versions apart
+        self.assertNotEqual(rankings.measure(failed({**good, 'output_cap': 512}, 'cap')).cohort, result.cohort)
+        smoke = rankings.measure(job('ok'))
+        broken = rankings.measure(job('bad', status='failed', failure_cause='errors'))
+        self.assertEqual((broken.workload, broken.cohort, broken.reason), (smoke.workload, smoke.cohort, 'errors'))
+
+    def test_a_job_that_is_no_measured_attempt_or_has_no_version_is_counted_nowhere(self):
+        good = labels('m')
+        seen = good['observation']
+        for change in ({'synthetic': True}, {'class': 'score-only'}, {'os': None}, {'hardware': 'unknown'}, {'requests': 0},
+                       {'observation': {**seen, 'schedule': None}}, {'observation': {**seen, 'suites': {}}},
+                       {'task_scores': []}, {'task_scores': good['task_scores'] * 2}, {'mode': 'other-mode'},
+                       {'task_scores': [{**good['task_scores'][0], 'synthetic': True}]}):
+            for record in ({**good, **change}, failed({**good, **change}, 'cap')):
+                with self.subTest(change=change, status=record['status']):
+                    self.assertIsNone(rankings.measure(record))
+        row = dict(corpus={'words': {'rate': .1, 'reference': 27}}, timing={'rtf': 1})
+        speech = job(experiment='transcription', mode='transcribe', ranked=False, task_scores=[row], audio_workload='audio')
+        self.assertIsInstance(rankings.measure(speech), rankings.Result)
+        # The audio workload is unknown unless every request succeeded: a failed transcription job has no version.
+        self.assertIsNone(rankings.measure(failed({**speech, 'audio_workload': None}, 'errors')))
+        self.assertIsNone(rankings.measure(failed(job(mode='projection'), 'other')))
+
+    def test_a_version_holds_its_newest_excluded_jobs_and_is_yielded_only_with_a_result(self):
+        runs = [labels('ok'), failed(labels('x-json'), 'cap'), failed(labels('x-json', created='2026-01-02'), 'errors'),
+                labels('nan', quality=float('nan')), labels('old', created='2025-12-31'), failed(labels('old'), 'invalid')]
+        group, = rankings.cohorts(runs)
+        self.assertIsInstance(group, rankings.Group)
+        self.assertEqual(sorted(group), [('ok', 'ollama'), ('old', 'ollama')])      # the latest eligible run stays, as before
+        self.assertEqual({key: excluded.reason for key, excluded in group.excluded.items()},
+                         {('x-json', 'ollama'): 'errors', ('nan', 'ollama'): 'other', ('old', 'ollama'): 'invalid'})
+        self.assertEqual({excluded.cohort for excluded in group.excluded.values()}, {group['ok', 'ollama'].cohort})
+        group, = rankings.cohorts(runs[::-1])
+        self.assertEqual(group.excluded['x-json', 'ollama'].reason, 'errors')
+        # Three failed jobs at another cap are a version of their own. It has no result: never yielded, never selected.
+        elsewhere = [failed(labels(name, output_cap=512), 'cap') for name in 'abc']
+        self.assertEqual(list(rankings.cohorts(elsewhere)), [])
+        for every in (False, True):
+            group, = rankings.cohorts(elsewhere + [labels('ok')], all_versions=every)
+            self.assertEqual((list(group), group.excluded), ([('ok', 'ollama')], {}))
+        self.assertEqual(rankings.not_ranked('categorization', []), {})
+
+
+class DefaultLaneTests(unittest.TestCase):
+    def test_json_output_is_the_default_lane_of_the_bounded_tasks(self):
+        self.assertEqual(rankings.JSON_DEFAULT, ('categorization', 'summarization', 'visual-analysis', 'entity-recognition', 'financial-analysis'))
+        for exp in rankings.JSON_DEFAULT:
+            with self.subTest(experiment=exp):
+                # A better plain score earns no place beside a JSON-lane run of the same file on the same server.
+                self.assertEqual(ordered([scored(exp, 'm', .9), scored(exp, 'm-json', .6), scored(exp, 'other', .7)]),
+                                 [('other', .7), ('m-json', .6)])
+                # A JSON-lane attempt that failed leaves the pair unranked, although its plain run is eligible.
+                runs = [scored(exp, 'm', .9), failed(scored(exp, 'm-json', .6), 'cap'), scored(exp, 'other', .7)]
+                self.assertEqual(ordered(runs), [('other', .7)])
+                self.assertEqual(rankings.not_ranked(exp, list(rankings.cohorts(runs))), {'cap': 1})
+                # Without a JSON-lane attempt the plain run ranks as before, whatever lane another pair ran in.
+                self.assertEqual(ordered([scored(exp, 'm', .9), scored(exp, 'other-json', .7)]), [('m', .9), ('other-json', .7)])
+                # The same file on another server is another pair.
+                self.assertEqual(ordered([scored(exp, 'm', .9, harness='lmstudio'), scored(exp, 'm-json', .6)]),
+                                 [('m', .9), ('m-json', .6)])
+                # A plain run that failed is diagnostic too: the JSON-lane run ranks and nothing is counted.
+                runs = [failed(scored(exp, 'm', .9), 'errors'), scored(exp, 'm-json', .6)]
+                self.assertEqual((ordered(runs), rankings.not_ranked(exp, list(rankings.cohorts(runs)))), ([('m-json', .6)], {}))
+
+    def test_the_version_is_chosen_by_the_pairs_that_the_default_lane_leaves(self):
+        # At cap 768 two pairs have an eligible plain run and a JSON-lane run cut at the cap: neither earns a place there.
+        low = [run for model in ('a', 'b') for run in (scored('summarization', model, .9, output_cap=768),
+                                                       failed(scored('summarization', model + '-json', .6, output_cap=768), 'cap'))]
+        high = [scored('summarization', 'c-json', .7, output_cap=1024)]
+        self.assertEqual(ordered(low + high), [('c-json', .7)])      # one rankable pair beats none, although 768 has more results
+        self.assertEqual(ordered(low), [])      # the only version is still shown, with its count
+        self.assertEqual(rankings.not_ranked('summarization', list(rankings.cohorts(low))), {'cap': 2})
+        # Outside the default lane every result counts as before: the version with more pairs is chosen.
+        wide = [job('a', 9, output_cap=768), job('b', 8, output_cap=768), job('c', 10, output_cap=1024)]
+        self.assertEqual(ordered(wide), [('a', .9), ('b', .8)])
+
+    def test_other_experiments_keep_the_best_variant_of_either_lane(self):
+        runs = [job('slow', 10, 8, lane='plain'), job('slow-json', 9, 7, model_key='slow', lane='json'),
+                job('late', 8, lane='plain'), job('late-json', status='failed', failure_cause='cap', model_key='late', lane='json')]
+        self.assertEqual(ordered(runs), [('slow', 1), ('late', .8)])
+        self.assertEqual(rankings.not_ranked('model-offloading', list(rankings.cohorts(runs))), {})
+        self.assertNotIn('\nNot ranked:', rankings.render(runs))      # the introduction names the line; no table has one
+
+    def test_a_record_without_a_lane_and_a_hand_built_group_rank_as_before(self):
+        runs = [scored('summarization', 'm', .9), scored('summarization', 'm-json', .6)]
+        for record in runs:
+            del record['lane']
+        self.assertEqual(ordered(runs), [('m', .9)])      # one place per model file and server, the better variant
+        plain = [dict(group) for group in rankings.cohorts(runs)]      # no `excluded`: a group built by hand
+        self.assertEqual([row[1][0].job['model'] for row in rankings.eligible_pairs('summarization', plain)], ['m'])
+        self.assertEqual(rankings.not_ranked('summarization', plain), {})
+
+
+class NotRankedTests(unittest.TestCase):
+    def runs(self):
+        return [labels('ok', SINGLE), labels('ok', MULTI),
+                labels('cut-json', SINGLE), failed(labels('cut-json', MULTI), 'cap'),
+                failed(labels('both', SINGLE), 'cap'), failed(labels('both', MULTI), 'invalid'),
+                failed(labels('errs', SINGLE), 'errors'), failed(labels('errs', MULTI), 'cap'),
+                failed(labels('bad', SINGLE), 'invalid'), labels('bad', MULTI),
+                labels('half', SINGLE),
+                labels('odd', SINGLE), labels('odd', MULTI, task_scores=[{**SCORED['categorization'][2], 'classification_mode': MULTI,
+                                                                          'macro_f1': .7, 'unique_tasks': 4}]),
+                labels('split', SINGLE), labels('split', MULTI), labels('split-json', SINGLE),
+                labels('diag', SINGLE), labels('diag', MULTI),
+                failed(labels('diag-json', SINGLE), 'cap'), failed(labels('diag-json', MULTI), 'cap'),
+                labels('fine-json', SINGLE), labels('fine-json', MULTI),
+                failed(labels('fine', SINGLE), 'errors'), failed(labels('fine', MULTI), 'errors')]
+
+    def test_each_attempted_pair_without_a_row_has_one_reason(self):
+        workloads = both_modes(self.runs())
+        self.assertEqual([next(iter(group.values())).workload for group in workloads], [MULTI, SINGLE])
+        self.assertEqual(sorted(row[1][0].job['model'] for row in rankings.eligible_pairs('categorization', workloads)), ['fine-json', 'ok'])
+        # cut: its JSON run was cut on one workload. diag: its JSON runs were cut, and its complete plain runs are diagnostic.
+        # half: one workload only. split: a result on each workload, the JSON run on one and the plain run on the other.
+        # odd: complete on both, and not eligible on one for a reason that is none of the four causes.
+        self.assertEqual(rankings.not_ranked('categorization', workloads),
+                         {'cap': 2, 'cap_and_invalid': 1, 'errors': 1, 'invalid': 1, 'not_every_workload': 2, 'other': 1})
+        self.assertEqual(rankings.not_ranked('categorization', workloads[::-1]), rankings.not_ranked('categorization', workloads))
+        # On one workload alone no pair can miss a workload.
+        single = rankings.not_ranked('categorization', workloads[1:])
+        self.assertEqual(single, {'cap': 2, 'errors': 1, 'invalid': 1})      # both and diag; errs; bad
+
+    def test_the_table_counts_the_pairs_that_are_not_ranked_after_its_scope(self):
+        lines = rankings.table('categorization', both_modes(self.runs()))
+        self.assertIn('**Best quality · 2 of 2 eligible pairs.**', lines[0])
+        self.assertEqual(lines[1:4], ['', 'Not ranked: 8 pairs. 2 cut at the output cap · 1 invalid output · 1 cut at the cap and invalid output · '
+                                      '1 with request errors · 2 not run on every workload · 1 other', ''])
+        self.assertTrue(lines[4].startswith('| Rank |'))
+        one = [scored('summarization', 'a'), failed(scored('summarization', 'b-json'), 'invalid')]
+        lines = rankings.table('summarization', list(rankings.cohorts(one)))
+        self.assertEqual(lines[1:4], ['', 'Not ranked: 1 pair. 1 invalid output', ''])      # nonzero parts only, and the singular
+        page = rankings.render(one)
+        self.assertIn('\n\nNot ranked: 1 pair. 1 invalid output\n\n| Rank |', page)
+        self.assertIn('The Not ranked line of a table counts the pairs of model file and server', page)
+        self.assertIn('a pair is represented by its run that asked the server for JSON output when it has one', page)
+        self.assertEqual(page, rankings.render(one[::-1]))
+        every = rankings.table('summarization', list(rankings.cohorts(one[:1])))
+        self.assertFalse(any(line.startswith('Not ranked') for line in every))      # every attempted pair has a row: no line
+
+    def test_an_empty_table_still_counts_the_pairs_that_were_attempted(self):
+        lines = rankings.table('categorization', both_modes([labels('x', SINGLE), labels('y', MULTI), failed(labels('y', SINGLE), 'cap')]))
+        self.assertEqual(lines, ['No model and server combination completed every workload.', '',
+                                 'Not ranked: 2 pairs. 1 cut at the output cap · 1 not run on every workload'])
 
 
 class LadderRungTests(unittest.TestCase):

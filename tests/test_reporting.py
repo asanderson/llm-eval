@@ -11,6 +11,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from llm_eval import outcomes
 from llm_eval.common import read_json, write_json
 from llm_eval.orchestration.scheduler import initialize
 from llm_eval.orchestration.planner import revision
@@ -58,8 +59,10 @@ class ReportingTests(unittest.TestCase):
         self.assertEqual(manifest['status'],'incomplete')
         readme=(dest/'README.md').read_text(encoding='utf-8')
         self.assertIn('## Measurements by harness and model',readme)
-        self.assertIn('| Harness | Model | Category | Tasks | Quality passes by task | Requests | Errors or missing | Decision accuracy | Median seconds | Output tokens/s | Job |',readme)
-        self.assertIn('| fixed | fixed | math | unavailable | unavailable | 2 | 1 | 0.5 | 2 | unavailable | `job` |',readme)      # these rows name no task
+        self.assertIn('| Harness | Model | Category | Tasks | Quality passes by task | Requests | Errors or missing | Cut at cap / invalid / wrong | Decision accuracy | Median seconds | Output tokens/s | Job |',readme)
+        self.assertIn('| fixed | fixed | math | unavailable | unavailable | 2 | 1 | 0 / 0 / 0 | 0.5 | 2 | unavailable | `job` |',readme)      # these rows name no task
+        header,rule=readme.splitlines()[readme.splitlines().index('## Measurements by harness and model')+2:][:2]
+        self.assertEqual(header.count('|'),rule.count('|'))
         self.assertIn('| fixed | fixture | fixture | fixed | fixed | failed |',readme)
         self.assertEqual(read_json(dest/'benchmark-summary.json')[0]['data']['score'],'0')
         fingerprint=spec['report_fingerprint'];build_report(self.experiment)
@@ -78,9 +81,39 @@ class ReportingTests(unittest.TestCase):
         (out/'requests.jsonl').write_text('\n'.join(json.dumps(r) for r in rows)+'\n')
         report=build_report(self.experiment);dest=report/'bundle'/read_json(report/'publication.json')['report_path']
         readme=(dest/'README.md').read_text(encoding='utf-8')
-        self.assertIn('| fixed | fixed | math | 4 | 1/3 | 11 | 1 | unavailable | 2 | unavailable | `job` |',readme)
+        self.assertIn('| fixed | fixed | math | 4 | 1/3 | 11 | 1 | 0 / 1 / 1 | unavailable | 2 | unavailable | `job` |',readme)      # c's invalid reply, b's wrong one
         self.assertIn('Quality counts each task once, by its first measured request',readme)
         self.assertEqual(read_json(dest/'summary.json')[0]['quality_check_n'],9)      # the summary files keep their request counts
+
+    def test_summary_rows_count_the_request_classes_and_the_table_shows_three_of_them(self):
+        out=self.campaign/'experiments/routing/jobs/job/attempt'
+        def request(task,**extra):
+            return {'category':'math','benchmark':'fixture','task_id':task,'repetition':0,'status':'ok','warmup':False,'synthetic':True,
+                    'quality_pass':True,'elapsed_s':2,**extra}
+        cut={'status':'invalid','finish_reason':'length','quality_pass':False}
+        rows=[request('a'),request('b'),request('c',quality_pass=False),request('d',**cut),request('e',**cut),
+              request('f',status='invalid',finish_reason='stop',quality_pass=False),request('g',status='error',quality_pass=False),
+              request('h',quality_check_applicable=False),request('a',warmup=True,**cut)]      # the warmup counts nowhere
+        (out/'requests.jsonl').write_text('\n'.join(json.dumps(r) for r in rows)+'\n')
+        report=build_report(self.experiment);dest=report/'bundle'/read_json(report/'publication.json')['report_path']
+        row,=read_json(dest/'summary.json')
+        counted={key:value for key,value in row.items() if key.startswith('outcome_')}
+        self.assertEqual(counted,{'outcome_correct':2,'outcome_wrong':1,'outcome_cap_exhausted':2,'outcome_invalid_output_contract':1,
+                                  'outcome_error':1,'outcome_unscored':1})
+        self.assertEqual(list(counted),['outcome_'+name for name in outcomes.CLASSES])
+        self.assertEqual(sum(counted.values()),row['requests'])
+        self.assertEqual(row['outcome_cap_exhausted']+row['outcome_invalid_output_contract']+row['outcome_error'],row['errors_or_missing'])
+        self.assertIn('| fixed | fixed | math | 8 | 2/7 | 8 | 4 | 2 / 1 / 1 | unavailable |',(dest/'README.md').read_text(encoding='utf-8'))
+        fields=(dest/'summary.csv').read_text(encoding='utf-8').splitlines()[0].split(',')
+        start=fields.index('errors_or_missing')+1
+        self.assertEqual(fields[start:start+6],['outcome_'+name for name in outcomes.CLASSES])      # flat fields, beside the counts they split
+
+    def test_a_projection_can_leave_the_request_classes_out_of_its_summary_rows(self):
+        records=[{'record_type':'request','latest_attempt':True,'job_id':'j','data':{'status':'ok','warmup':False}}]
+        (full,),(bare,)=summaries(records),summaries(records,outcome_classes=False)
+        self.assertEqual([key for key in full if key not in bare],['outcome_'+name for name in outcomes.CLASSES])
+        self.assertEqual({key:full[key] for key in bare},bare)
+        self.assertEqual((full['outcome_unscored'],full['requests']),(1,1))
 
     def test_only_a_newline_ends_a_record(self):
         """json.dumps(..., ensure_ascii=False) leaves U+2028, U+2029 and U+0085 as they are, and str.splitlines() ends a line at each of them."""
@@ -177,15 +210,17 @@ def text_digests(report):
 PUBLICATION='docs/results/llm-routing/campaign-20261112T000000Z-0000abcd-routing/'
 # Computed with the reporting code before package F (d3c7cc7) for fixed_routing_report, whose campaign names the former id.
 # README.md was computed again on 2026-12-25, when the measurements table got its task columns and the interpretation
-# its sentence on them (it was f1a6550e…9454b); the other six files are as before.
+# its sentence on them (it was f1a6550e…9454b). README.md, summary.csv and summary.json were computed again on 2026-12-28,
+# when the table got the column `Cut at cap / invalid / wrong` and each summary row its six `outcome_*` counts (they were
+# 84afdd4b…10bc8, c6006f01…5e479 and a21d1580…d672d); the other four files are as before.
 BASE_TEXT_DIGESTS={k:v for k,v in {
-    PUBLICATION+'README.md':'84afdd4b08a400f8ca0b256b51d5513eef1797c8003eb96281b43cd2b8210bc8',
+    PUBLICATION+'README.md':'92b3c73b04c6c667130749359d9f4a72809909dd4c9a0c37ffdb38d97586792d',
     PUBLICATION+'benchmark-summary.csv':'8333f1dca0f881692f30a4b843dee3428c8162741bb4b1dac8e5b663689732d1',
     PUBLICATION+'benchmark-summary.json':'a260f71a5b074a57fd4c80d4781d10e358a86fa133fbe6f891bb49420d350f47',
     PUBLICATION+'raw/measurements.jsonl.gz':'53f8943aeb558f8346c200a2ae526ab1fdfadb464eb2bcc70675fba539be8f87',
     PUBLICATION+'resolved-config.json':'35125c0d9ee8bf5386eb43add25d14097176a252d0359ef6b94e5e3656955e3b',
-    PUBLICATION+'summary.csv':'c6006f0151de2fd16b7f638258f11a3a9f8e6e9e46247e197ce070d1cb25e479',
-    PUBLICATION+'summary.json':'a21d1580beef5f782baca1215f2aea72db94ad9d224d269908f88d2cd8ed672d',
+    PUBLICATION+'summary.csv':'0631c753c05fb82b0e2f7bd723b44de006a514564b5e30bd1f7b6668eb87ffed',
+    PUBLICATION+'summary.json':'9121971646d10a47e39c7b5063193972816c9f6432d7451d07543001869d8c36',
 }.items()}
 
 

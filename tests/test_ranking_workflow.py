@@ -62,6 +62,17 @@ class ComparisonTests(unittest.TestCase):
         self.assertTrue(changes(GUIDE, GUIDE + details))
         self.assertTrue(changes(GUIDE + details, GUIDE + details.replace('1.25', '1.24')))
 
+    def test_the_not_ranked_line_is_compared_and_the_workload_description_stays_the_scope(self):
+        place = ('Hardware fit', 'test-host · native')
+        counted = GUIDE.replace('\n\n| Rank |', '\n\nNot ranked: 2 pairs. 1 cut at the output cap · 1 other\n\n| Rank |')
+        self.assertIn('requests)\n\nNot ranked: 2 pairs.', counted)
+        self.assertEqual(changes(counted, counted), [])
+        self.assertEqual(changes(GUIDE, counted), [place])
+        self.assertEqual(changes(counted, counted.replace('2 pairs. 1 cut', '3 pairs. 2 cut')), [place])
+        self.assertEqual(changes(counted, counted.replace('9 tasks', '8 tasks')), [place])      # the line before it is still compared
+        empty = '## Code generation\n\n### test-host\n\nNo model and server combination completed every workload.\n\nNot ranked: 1 pair. 1 other\n'
+        self.assertEqual(changes(empty, empty.replace('1 pair. 1 other', '2 pairs. 2 other')), [('Code generation', 'test-host')])
+
     def test_equivalent_rerun_repairs_removed_report(self):
         with tempfile.TemporaryDirectory() as tmp:
             docs = Path(tmp)

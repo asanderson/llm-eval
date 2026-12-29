@@ -93,6 +93,38 @@ In `single-label` mode, a non-abstaining response contains exactly one class. In
 
 Abstention is structurally valid but is never a correct classification. Empty labels with `abstain: false` are invalid. Unknown predictions, abstentions, invalid predictions, request errors, and wholly missing planned tasks are reported separately.
 
+## Default lane: JSON output
+
+The reply is one JSON object, so the default lane of this experiment asks the server for JSON output. The [top five](../../docs/RANKINGS.md#categorization) rank a model file on a server by its JSON-lane run when it has one ([rule](../../docs/RESULTS.md#default-lane-and-exclusion-counts)). A case is in the JSON lane when its `config.request_options` hold one of these options.
+
+On Ollama:
+
+```json
+"request_options": {"format": "json"}
+```
+
+On the OpenAI-protocol servers (LM Studio, llama.cpp, ik_llama.cpp, KoboldCpp):
+
+```json
+"request_options": {
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "answer",
+      "schema": {
+        "type": "object"
+      }
+    }
+  }
+}
+```
+
+This `json_schema` object is copied from a published LM Studio JSON-lane job of this experiment, `muse-glimmer-1.5-30b-json` in [this resolved configuration](../../docs/results/categorization/campaign-20261223T204442Z-68cae3a3-categorization-categorization-1/resolved-config.json). It asks for a JSON object and does not describe the response contract: the scorer checks the fields as before. A `response_format` of type `json_object` counts as the JSON lane too. The placement notes of that job record that LM Studio rejects that type, which is why the job sent `json_schema`.
+
+By convention the model label of a JSON-lane case ends in `-json`: set `identity.model` to the label of the plain case plus `-json`, as the [entity-recognition examples](../entity-recognition/cases/ollama-gemma4-31b.example.json) do. `config.model_id` can stay, because a label may extend it by a suffix. Keep `config.model_sha256`: the hash is what makes the two cases one model file. Record the option in `placement_notes` as a controlled setting of the case.
+
+A case without such an option is in the plain lane. The example cases under `cases/` are plain-lane cases; add the option to your copy. A plain-lane run stays in the index and in its report. It is diagnostic for a model file and server that also has a JSON-lane run on the same workload version, and earns no place there. A pair that has plain-lane runs only is ranked by them.
+
 ## Scores and denominators
 
 The primary score uses the first measured response per task. A later correct repetition cannot hide an earlier error. Warmups and superseded attempts remain in raw data but do not affect primary scores. The metadata records planned tasks before requests begin, so a task with no measured response after interruption is still counted as missing.
@@ -108,6 +140,29 @@ Single-label confusion tables include `<abstain>`, `<invalid>`, `<error>`, and `
 **Truncated predictions** are the invalid predictions that the server cut for length: the request ended with finish reason `length`, as when a reply reaches the output cap `max_output_tokens`, and the reply did not meet the output contract. The report table shows their count in parentheses after the invalid count, and `categorization-summary.json` records it as `truncated_predictions`. A truncated prediction stays invalid in every score. The count separates a cap that the model exhausted, for example on hidden reasoning, from a complete reply in the wrong format. It does not show that a higher cap would have given a valid or a correct answer.
 
 Latency and token distributions use all successful measured repetitions, including a well-formed incorrect response or abstention. Warmups, failed/invalid requests, and all synthetic responses are excluded. Available metrics include request wall time, first output, first visible output, backend decode/prefill rates, load duration, and token counts. Unavailable observations remain `null`; the number of measurements contributing to each median/p95 is explicit. The telemetry sampler records host and backend process observations when available.
+
+## Output cap cohort
+
+A model that reasons before it answers can spend output tokens on the reasoning. Where the server counts them against `max_output_tokens`, a cap of 128 tokens can end the reply before the answer. A reply that is cut at the cap says that the cap was exhausted. It does not say what the model would have answered. The cohort for such a model is the same case at three caps: 128, 512 and 1,024 output tokens.
+
+| Output cap | Example case | Alias |
+|---:|---|---|
+| 128 | [ollama-inkling2-mini.example.json](cases/ollama-inkling2-mini.example.json) | `ollama-inkling2-mini` |
+| 512 | [ollama-inkling2-mini-cap512.example.json](cases/ollama-inkling2-mini-cap512.example.json) | `ollama-inkling2-mini-cap512` |
+| 1,024 | [ollama-inkling2-mini-cap1024.example.json](cases/ollama-inkling2-mini-cap1024.example.json) | `ollama-inkling2-mini-cap1024` |
+
+The two new cases differ from the first in `id` and `max_output_tokens` only. Declare the cohort for another model in the same way: copy its case, change these two fields, and keep everything else, the model label included. For the [default lane](#default-lane-json-output), add the same JSON option to all three cases. Run each cap in both modes.
+
+Each cap ranks apart. The comparison digest of the top five holds the output cap, so the runs at 512 tokens are a comparison version of their own, and so are the runs at 1,024. The expandable tables show each version; the combined ranking uses the version of each mode with the most pairs, and only when their limits match ([selection rules](../../docs/RESULTS.md#how-the-top-five-are-selected)).
+
+To compare the caps request by request, run this from the repository root:
+
+```bash
+python scripts/output_cap_cohort.py --experiment categorization
+python scripts/output_cap_cohort.py --experiment categorization --worklist
+```
+
+The first command pairs the published jobs that agree in hardware, system, server, model ID, lane, mode, suite, context and repetition schedule and differ in the output cap. For the requests that were cut at the lowest cap it shows how many are correct, wrong, still cut, invalid or in error at each higher cap. `--worklist` lists the configurations whose job at their highest published cap still has requests cut at the cap. No such cohort has been measured yet.
 
 ## Exported evidence
 

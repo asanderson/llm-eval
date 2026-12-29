@@ -1,12 +1,13 @@
 """Build the top-five guide from published measurements, independently of index-results."""
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 from statistics import mean
 from urllib.parse import quote
 
+from llm_eval import outcomes
 from llm_eval.common import digest
 from .evidence import number
 from .index import PLATFORMS, _cell, collect, slug
@@ -36,6 +37,14 @@ AGGREGATES = {
 }
 # Each workload gets a table of its own, and no average: a tier of code generation or tool use, a test suite of the others.
 SEPARATE = ('code-generation', 'entity-recognition', 'financial-analysis', 'tool-use')
+# JSON output is the default lane of these experiments: a model file on a server that has a run which asked the server
+# for JSON output is ranked by that run, and its plain-output runs are diagnostic.
+JSON_DEFAULT = ('categorization', 'summarization', 'visual-analysis', 'entity-recognition', 'financial-analysis')
+# These experiments rank the counts of the generic summary, each in one mode. The others rank a task-score row.
+SUMMARY_MODES = {'decision-models': 'decision', 'hardware-fit': 'measured', 'model-offloading': 'category-smoke'}
+# Why a pair has no row, in the order of the Not ranked line.
+NOT_RANKED = (('cap', 'cut at the output cap'), ('invalid', 'invalid output'), ('cap_and_invalid', 'cut at the cap and invalid output'),
+              ('errors', 'with request errors'), ('not_every_workload', 'not run on every workload'), ('other', 'other'))
 LABELS = {'multi-label': 'Multi', 'single-label': 'Single', 'embedding-original-v1': 'Original',
           'legal-summarization-test': 'Legal', 'scifact-test': 'SciFact'}
 NOTES = {
@@ -63,25 +72,52 @@ class Result:
     time: float | None
 
 
+@dataclass(frozen=True)
+class Excluded:
+    """A measured job that cannot be ranked, with the workload and the comparison digest an eligible job of its workload
+    version gets. `reason` is the cause of an incomplete job (`cap`, `invalid`, `cap_and_invalid`, `errors`), else `other`."""
+    job: dict
+    workload: str
+    cohort: str
+    reason: str
+
+
+class Group(dict):
+    """The results of one workload version, by published model ID and server. `excluded` holds, by the same key, the
+    newest job of that version that could not be ranked."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.excluded = {}
+
+
 def legal_result(job):
-    """Use only the published aggregate for the retrieved-context generation arm."""
+    """Use only the published aggregate for the retrieved-context generation arm. A measured generation job whose one row
+    of that arm names its comparison version and is not eligible gives an Excluded: `errors` when the arm has requests in
+    error or missing, `invalid` when it has invalid replies and none of those, else `other`. None for every other job."""
     if job['class'] != 'measured' or job['mode'] != 'generation':
         return None
     rows = [r for r in job['legal_rows'] if r.get('arm') == 'lexical-eligible']
-    if len(rows) != 1 or rows[0].get('suppressed') is not False or rows[0].get('run_status') != 'complete':
+    if len(rows) != 1:
         return None
     row = rows[0]
-    cohort, metrics = row['cohort'], row['metrics']
+    cohort, metrics = row.get('cohort') or {}, row.get('metrics') or {}
+    if not cohort.get('suite_lock_sha256') or not cohort.get('scorer_fingerprint'):
+        return None
+    key = digest([cohort.get(k) for k in ('suite_lock_sha256', 'scorer_fingerprint', 'split_id', 'rubric_version',
+                                          'policy_id', 'policy_version', 'retrieval_sha256', 'prompt_template_sha256')])
     n = job['legal'].get('matters')
     checks, errors = metrics.get('all_pass_deterministic', {}), metrics.get('critical_errors', {})
     # Other arms may have errors. Check completeness on this arm alone.
-    if (not n or metrics.get('status.ok', {}).get('value') != n
-            or any(m.get('n') != n or m.get('missing') != 0 for m in (checks, errors))
-            or not cohort.get('suite_lock_sha256') or not cohort.get('scorer_fingerprint')):
-        return None
-    key = [cohort.get(k) for k in ('suite_lock_sha256', 'scorer_fingerprint', 'split_id', 'rubric_version',
-                                   'policy_id', 'policy_version', 'retrieval_sha256', 'prompt_template_sha256')]
-    return Result(job, 'generation', digest(key), f"lexical-eligible · {n} matters · {cohort['scorer_version']}",
+    if (job['status'] != 'succeeded' or row.get('suppressed') is not False or row.get('run_status') != 'complete'
+            or not n or metrics.get('status.ok', {}).get('value') != n
+            or any(m.get('n') != n or m.get('missing') != 0 for m in (checks, errors))):
+        def count(name):
+            value = (metrics.get(name) or {}).get('value')
+            return value if number(value) else 0
+        reason = 'errors' if count('status.error') or count('status.missing') else 'invalid' if count('status.invalid') else 'other'
+        return Excluded(job, 'generation', key, reason)
+    return Result(job, 'generation', key, f"lexical-eligible · {n} matters · {cohort['scorer_version']}",
                   checks.get('value'), errors.get('value'), metrics.get('elapsed_s.median', {}).get('value'))
 
 
@@ -99,97 +135,143 @@ def late_grades(jobs):
     return grades
 
 
-def measure(job, grades=None):
+def version(job, row):
+    """(workload, comparison digest, scope) of a job, from its record and its task-score row (None for an experiment of
+    SUMMARY_MODES). None when the mode is not ranked or the key needs a value that the job lacks. Nothing here depends on
+    how the requests ended, so a failed job gets the digest of an eligible job of the same workload version."""
     exp, mode, obs = job['experiment'], job['mode'], job['observation']
-    if (job['status'] != 'succeeded' or job['synthetic'] or job['class'] not in (None, 'measured')
-            or any(not job[k] or job[k] == 'unknown' for k in ('model', 'harness', 'hardware', 'os'))):
-        return None
-    if exp == 'legal-models':
-        return legal_result(job)
-    if (job['errors'] or not obs['schedule'] or not obs['suites'] or not job['requests']
-            or obs['completed'] != job['requests'] or obs['observations'] != job['requests']):
-        return None
-
     tasks = obs['tasks']
-    scope = f"{tasks} tasks · {job['requests']} requests"
+    workload, scope = mode, f"{tasks} tasks · {job['requests']} requests"
     key = [mode, obs['suites'], obs['schedule'], job['context'], job['output_cap']]
-    timing, secondary = obs['wall_s'], None
-    workload = mode
-    if exp in ('decision-models', 'model-offloading', 'hardware-fit'):
-        if not job['ranked'] or not job['score'] or job['score'][1] != job['requests']:
+    if exp in SUMMARY_MODES:
+        if mode != SUMMARY_MODES[exp]:
             return None
-        if exp == 'decision-models':
-            if mode != 'decision' or job['protocol'] != 'systemone' or not job['decisions']:
-                return None
-        elif exp == 'hardware-fit':
-            if mode != 'measured' or obs['fit'].get('verdict') != 'in_vram' or not job['quality']:
-                return None
-        elif mode != 'category-smoke' or not job['quality']:
+    elif exp == 'categorization' and mode in ('single-label', 'multi-label'):
+        key.append(row.get('taxonomy_sha256'))
+    elif exp == 'embedding-models' and mode == 'retrieval':
+        if not isinstance(row.get('suite'), dict) or 'id' not in row['suite']:
             return None
-        quality = job['score'][0] / job['requests']
+        workload, scope = row['suite']['id'], f'{tasks} queries'
+    elif (exp, mode) in (('summarization', 'evaluate'), ('visual-analysis', 'evaluate')):
+        pass
+    elif exp == 'transcription' and mode == 'transcribe':
+        words = (row.get('corpus') or {}).get('words') or {}
+        if not job.get('audio_workload') or 'reference' not in words:      # no audio workload unless every request succeeded
+            return None
+        key.append(job['audio_workload'])
+        scope = f"{tasks} clips · {words['reference']} reference words"
+    elif exp == 'entity-recognition' and mode == 'extraction':
+        workload = str(row.get('benchmark')).removeprefix('entity-recognition-')
+    elif exp == 'financial-analysis' and mode == 'report-qa':
+        workload = str(row.get('benchmark')).removeprefix('financial-analysis-')
+    elif (exp, mode) in (('code-generation', 'generate'), ('tool-use', 'evaluate')):
+        if not row.get('tier') or row.get('placement_verdict') is None:
+            return None
+        workload = f"{row['tier']} · {row['placement_verdict']}"
     else:
-        if len(job['task_scores']) != 1:
-            return None
-        row = job['task_scores'][0]
-        if row.get('synthetic') or row.get('missing_tasks') or row.get('failed_or_missing_tasks'):
-            return None
-        if row.get('variability'):      # sampled trials with varied seeds: its own table, never beside a greedy run
-            return None
-        if exp == 'categorization' and mode in ('single-label', 'multi-label'):
-            if row.get('classification_mode') != mode or row.get('unique_tasks') != tasks:
-                return None
-            key.append(row.get('taxonomy_sha256'))
-            quality, secondary = row.get('macro_f1'), row.get('accuracy')
-        elif exp == 'embedding-models' and mode == 'retrieval':
-            if row.get('planned_queries') != tasks or row.get('scored_queries') != tasks:
-                return None
-            workload = row['suite']['id']
-            scope = f'{tasks} queries'
-            quality, secondary = row.get('ndcg_at_10'), row.get('recall_at_10')
-        elif exp == 'summarization' and mode == 'evaluate' and row.get('distinct_tasks') == tasks:
-            quality, secondary = row.get('proxy_pass_rate'), row.get('key_fact_recall')
-        elif exp == 'visual-analysis' and mode == 'evaluate' and row.get('unique_tasks') == tasks:
-            quality, secondary = row.get('task_accuracy'), row.get('field_accuracy')
-        elif exp == 'transcription' and mode == 'transcribe' and job.get('audio_workload'):
-            key.append(job['audio_workload'])
-            words = row['corpus']['words']
-            quality, timing = words.get('rate'), row['timing'].get('rtf')
-            scope = f"{tasks} clips · {words['reference']} reference words"
-        elif exp == 'entity-recognition' and mode == 'extraction' and row.get('texts') == tasks:
-            workload = str(row.get('benchmark')).removeprefix('entity-recognition-')
-            quality, secondary = row.get('micro_f1'), row.get('exact_text_share')
-        elif exp == 'financial-analysis' and mode == 'report-qa' and row.get('questions') == tasks:
-            workload, quality = str(row.get('benchmark')).removeprefix('financial-analysis-'), row.get('accuracy')
-        elif exp == 'code-generation' and mode == 'generate':
-            tested = row      # the run tested its own programs, or a later grade job tested the programs of this attempt
-            if not row.get('graded_tasks'):
-                tested = (grades or {}).get((job['model'], job['harness'], row.get('job_id'), row.get('attempt_id')), row)
-            if (tested.get('graded_tasks') != tasks or tested.get('distinct_tasks') != tasks or row.get('distinct_tasks') != tasks
-                    or not row.get('tier') or row.get('placement_verdict') in (None, 'not_in_vram', 'load_failed')):
-                return None
-            workload = f"{row['tier']} · {row['placement_verdict']}"
-            quality, secondary = tested.get('pass_at_1'), row.get('static_pass_rate')
-        elif exp == 'tool-use' and mode == 'evaluate' and row.get('distinct_tasks') == tasks:
-            if (row.get('benchmark') != 'original-tools-v1' or row.get('lane_verdict') != 'qualified' or not row.get('tier')
-                    or row.get('placement_verdict') in (None, 'not_in_vram', 'load_failed')):
-                return None
-            workload = f"{row['tier']} · {row['placement_verdict']}"
-            quality, secondary = row.get('pass_rate'), row.get('every_repetition_rate')
-        else:
-            return None
+        return None
     if job['context'] is not None:
         scope += f" · {job['context']} context tokens"
     if job['output_cap'] is not None:
         scope += f" · {job['output_cap']} output cap"
-    return Result(job, workload, digest(key), scope, quality, secondary, timing)
+    return workload, digest(key), scope
+
+
+def measure(job, grades=None):
+    """A Result for an eligible job. An Excluded for a measured job of a ranked workload version that is not eligible: with
+    the cause of the failure when the job is not complete, else with `other`. None for a job that is no measured attempt
+    (a fixture, another class, an unknown identity) or whose workload version cannot be computed. A legal job is judged
+    by `legal_result`, from the published row of its retrieved-context arm."""
+    exp, obs = job['experiment'], job['observation']
+    if (job['synthetic'] or job['class'] not in (None, 'measured')
+            or any(not job[k] or job[k] == 'unknown' for k in ('model', 'harness', 'hardware', 'os'))):
+        return None
+    if exp == 'legal-models':
+        return legal_result(job)
+    if not obs['schedule'] or not obs['suites'] or not job['requests']:
+        return None
+    row = None
+    if exp not in SUMMARY_MODES:
+        rows = job.get('task_scores') or []
+        if len(rows) != 1 or rows[0].get('synthetic'):
+            return None
+        row = rows[0]
+    found = version(job, row)
+    if found is None:
+        return None
+    workload, cohort, scope = found
+    if (job['status'] != 'succeeded' or job['errors']
+            or obs['completed'] != job['requests'] or obs['observations'] != job['requests']):
+        # The cause the index recorded for a failed job; for a job that counts as succeeded with requests that are not,
+        # the cause its request classes give.
+        cause = job.get('failure_cause') or outcomes.failure_cause(job.get('outcomes') or {})
+        return Excluded(job, workload, cohort, cause if cause in outcomes.CAUSE_LABELS else 'other')
+    other = Excluded(job, workload, cohort, 'other')
+
+    tasks = obs['tasks']
+    timing, secondary = obs['wall_s'], None
+    if exp in SUMMARY_MODES:
+        if not job['ranked'] or not job['score'] or job['score'][1] != job['requests']:
+            return other
+        if exp == 'decision-models':
+            if job['protocol'] != 'systemone' or not job['decisions']:
+                return other
+        elif exp == 'hardware-fit':
+            if obs['fit'].get('verdict') != 'in_vram' or not job['quality']:
+                return other
+        elif not job['quality']:
+            return other
+        quality = job['score'][0] / job['requests']
+    else:
+        if row.get('missing_tasks') or row.get('failed_or_missing_tasks'):
+            return other
+        if row.get('variability'):      # sampled trials with varied seeds: its own table, never beside a greedy run
+            return other
+        if exp == 'categorization':
+            if row.get('classification_mode') != job['mode'] or row.get('unique_tasks') != tasks:
+                return other
+            quality, secondary = row.get('macro_f1'), row.get('accuracy')
+        elif exp == 'embedding-models':
+            if row.get('planned_queries') != tasks or row.get('scored_queries') != tasks:
+                return other
+            quality, secondary = row.get('ndcg_at_10'), row.get('recall_at_10')
+        elif exp == 'summarization' and row.get('distinct_tasks') == tasks:
+            quality, secondary = row.get('proxy_pass_rate'), row.get('key_fact_recall')
+        elif exp == 'visual-analysis' and row.get('unique_tasks') == tasks:
+            quality, secondary = row.get('task_accuracy'), row.get('field_accuracy')
+        elif exp == 'transcription':
+            quality, timing = row['corpus']['words'].get('rate'), row['timing'].get('rtf')
+        elif exp == 'entity-recognition' and row.get('texts') == tasks:
+            quality, secondary = row.get('micro_f1'), row.get('exact_text_share')
+        elif exp == 'financial-analysis' and row.get('questions') == tasks:
+            quality = row.get('accuracy')
+        elif exp == 'code-generation':
+            tested = row      # the run tested its own programs, or a later grade job tested the programs of this attempt
+            if not row.get('graded_tasks'):
+                tested = (grades or {}).get((job['model'], job['harness'], row.get('job_id'), row.get('attempt_id')), row)
+            if (tested.get('graded_tasks') != tasks or tested.get('distinct_tasks') != tasks or row.get('distinct_tasks') != tasks
+                    or row.get('placement_verdict') in ('not_in_vram', 'load_failed')):
+                return other
+            quality, secondary = tested.get('pass_at_1'), row.get('static_pass_rate')
+        elif exp == 'tool-use' and row.get('distinct_tasks') == tasks:
+            if (row.get('benchmark') != 'original-tools-v1' or row.get('lane_verdict') != 'qualified'
+                    or row.get('placement_verdict') in ('not_in_vram', 'load_failed')):
+                return other
+            quality, secondary = row.get('pass_rate'), row.get('every_repetition_rate')
+        else:
+            return other
+    return Result(job, workload, cohort, scope, quality, secondary, timing)
 
 
 def cohorts(jobs, *, all_versions=False, grades=None, ladder_rungs=False):
     """Select one comparable version per workload and the newest eligible evidence per pair. `grades` are the late grade
     jobs to draw on, by default those among `jobs`: a grade job may be published under another hardware configuration
     than the run it tested. A job that loaded a rung of a precision ladder other than its reference is left out unless
-    `ladder_rungs` asks for it: the rungs are one model, and their comparison has its own table."""
-    groups = defaultdict(lambda: defaultdict(dict))
+    `ladder_rungs` asks for it: the rungs are one model, and their comparison has its own table.
+    Each version is a Group: its `excluded` holds the newest job of each published model ID and server that belongs to
+    the version and cannot be ranked. Only results count for the choice of a version, and a version without a result is
+    never yielded."""
+    groups = defaultdict(lambda: defaultdict(Group))
     grades = late_grades(jobs) if grades is None else grades
     for job in sorted(jobs, key=lambda r: (r['created'], r['report'], r['job_id'])):
         if not ladder_rungs and (job.get('ladder') or {}).get('reference') is False:
@@ -198,26 +280,49 @@ def cohorts(jobs, *, all_versions=False, grades=None, ladder_rungs=False):
         if result is None:
             continue
         exp = job['experiment']
-        if not number(result.quality) or result.quality < 0 or (exp != 'transcription' and result.quality > 1):
-            continue
-        if METRICS[exp][1] and (not number(result.secondary) or not 0 <= result.secondary <= 1):
-            continue
-        if result.time is not None and (not number(result.time) or result.time < 0):
-            continue
-        groups[result.workload][result.cohort][job['model'], job['harness']] = result
+        if isinstance(result, Result) and (
+                not number(result.quality) or result.quality < 0 or (exp != 'transcription' and result.quality > 1)
+                or (METRICS[exp][1] and (not number(result.secondary) or not 0 <= result.secondary <= 1))
+                or (result.time is not None and (not number(result.time) or result.time < 0))):
+            result = Excluded(job, result.workload, result.cohort, 'other')      # a score outside its range
+        group = groups[result.workload][result.cohort]
+        (group.excluded if isinstance(result, Excluded) else group)[job['model'], job['harness']] = result
     for _, variants in sorted(groups.items()):
-        # Count distinct combinations, never reruns. Digest breaks equal-coverage ties deterministically.
+        # Count distinct combinations, never reruns, and only those the default-lane rule leaves: a plain-output result
+        # that earns no place is no coverage. Digest breaks equal-coverage ties deterministically.
         def coverage(key):
-            pairs = {(r.job['model_key'], r.job['harness']) for r in variants[key].values()}
-            return -len(pairs), key
-        for key in sorted(variants, key=coverage):
+            group = variants[key]
+            kept = lanes(next(iter(group.values())).job['experiment'], group)[0]
+            return -len({_pair(r) for r in kept.values()}), key
+        for key in sorted((key for key in variants if variants[key]), key=coverage):
             yield variants[key]
             if not all_versions:
                 break
 
 
+def _pair(result):
+    """The model file and the server of a Result or an Excluded: what gets one place."""
+    return result.job['model_key'], result.job['harness']
+
+
+def lanes(exp, group):
+    """(results, excluded) of one workload group after the default-lane rule. For an experiment of JSON_DEFAULT, a model
+    file on a server that has any attempt in the JSON lane in this group, eligible or excluded, is judged by that lane
+    alone: its plain-output attempts are diagnostic and are left out. Every other pair and experiment keeps all of them."""
+    results, excluded = dict(group), dict(getattr(group, 'excluded', {}))
+    if exp not in JSON_DEFAULT:
+        return results, excluded
+    asked = {_pair(r) for r in (*results.values(), *excluded.values()) if r.job.get('lane') == 'json'}
+
+    def kept(attempts):
+        return {key: r for key, r in attempts.items() if _pair(r) not in asked or r.job.get('lane') == 'json'}
+    return kept(results), kept(excluded)
+
+
 def eligible_pairs(exp, workloads):
-    """Each combination must cover the same workloads. A rerun cannot count as another vote."""
+    """Each combination must cover the same workloads. A rerun cannot count as another vote. Where JSON output is the
+    default lane, the plain-output results of a pair with a JSON-lane attempt are left out before anything else."""
+    workloads = [lanes(exp, group)[0] for group in workloads]
     common = set.intersection(*(set(group) for group in workloads))
     rows = []
     for model, server in common:
@@ -246,11 +351,55 @@ def top_five(exp, workloads):
     return eligible_pairs(exp, workloads)[:5]
 
 
+def not_ranked(exp, workloads):
+    """{reason: pairs} over the pairs of model file and server that have an attempt in one of the workload groups, a result
+    or an excluded job after the default-lane rule, and are not among `eligible_pairs` (of which a table prints five). The reason of a pair comes from its
+    excluded jobs in the groups where it has no result: `errors` if one of them has request errors; else `cap_and_invalid`
+    if one has both kinds of invalid reply or the two kinds occur between them; else `cap`; else `invalid`. Without such a
+    cause it is `not_every_workload` when, of several groups, the pair has no attempt in one, or has a result in each but
+    under no one published model ID; and `other` in every other case."""
+    if not workloads:
+        return Counter()
+    ranked = {_pair(runs[0]) for _, runs, *_ in eligible_pairs(exp, workloads)}
+    attempts = []      # per workload group: the pairs with a result, and the exclusion reasons of each pair
+    for results, excluded in (lanes(exp, group) for group in workloads):
+        reasons = {}
+        for attempt in excluded.values():
+            reasons.setdefault(_pair(attempt), set()).add(attempt.reason)
+        attempts.append(({_pair(r) for r in results.values()}, reasons))
+    counts = Counter()
+    for pair in set().union(*(done | set(reasons) for done, reasons in attempts)) - ranked:
+        found = set().union(*(reasons[pair] for done, reasons in attempts if pair not in done and pair in reasons))
+        if 'errors' in found:
+            reason = 'errors'
+        elif 'cap_and_invalid' in found or {'cap', 'invalid'} <= found:
+            reason = 'cap_and_invalid'
+        elif 'cap' in found or 'invalid' in found:
+            reason = 'cap' if 'cap' in found else 'invalid'
+        elif len(attempts) > 1 and (any(pair not in done and pair not in reasons for done, reasons in attempts)
+                                    or all(pair in done for done, _ in attempts)):
+            reason = 'not_every_workload'
+        else:
+            reason = 'other'
+        counts[reason] += 1
+    return counts
+
+
+def not_ranked_lines(exp, workloads):
+    """The Not ranked line of a table, after an empty line; nothing when every attempted pair is eligible."""
+    counts = not_ranked(exp, workloads)
+    total = sum(counts.values())
+    if not total:
+        return []
+    parts = ' · '.join(f'{counts[reason]} {label}' for reason, label in NOT_RANKED if counts[reason])
+    return ['', f"Not ranked: {total} pair{'' if total == 1 else 's'}. {parts}"]
+
+
 def table(exp, workloads):
     first, second = METRICS[exp]
     rows = eligible_pairs(exp, workloads)
     if not rows:
-        return ['No model and server combination completed every workload.']
+        return ['No model and server combination completed every workload.', *not_ranked_lines(exp, workloads)]
     examples = rows[0][1]
     scope = ' · '.join(f'{_cell(r.workload)} ({_cell(r.scope)})' for r in examples)
     if len(workloads) > 1:
@@ -262,7 +411,8 @@ def table(exp, workloads):
         timing = 'Mean of medians (s) ↓'
     source = 'Scores by workload' if len(workloads) > 1 else 'Report'
     headings = ['Rank', 'Model as tested', 'Server or runtime', first, *([second] if second else []), timing, source]
-    lines = [scope, '', '| ' + ' | '.join(headings) + ' |', '|---:|---|---|' + '---:|' * (len(headings)-4) + '---|']
+    lines = [scope, *not_ranked_lines(exp, workloads), '',
+             '| ' + ' | '.join(headings) + ' |', '|---:|---|---|' + '---:|' * (len(headings)-4) + '---|']
     for rank, (_, runs, quality, secondary, seconds) in enumerate(rows[:5], 1):
         job = runs[0].job
         evidence = []
@@ -307,6 +457,11 @@ def render(records, ladder_rungs=False):
              '<!-- Generated by python -m llm_eval rank-results -->', '',
              'Choose a hardware profile below to see which combinations to try first. '
              'Each model and server gets one place per table. The model ID preserves settings such as `-json` for reproduction. '
+             'The Not ranked line of a table counts the pairs of model file and server that were attempted on its workloads '
+             'and are not among its eligible pairs, by reason: replies cut at the output cap, invalid output, both, request errors, a workload '
+             'that was not run, or another reason. '
+             'For categorization, summarization, visual analysis, entity recognition and financial analysis, a pair is '
+             'represented by its run that asked the server for JSON output when it has one. '
              'Small pilots, repeated prompts and differences in server settings '
              'limit how far these results generalize.', '',
              'Read each table from left to right after the server name. Higher quality wins, then the next score, '
