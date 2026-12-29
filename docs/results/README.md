@@ -18,26 +18,26 @@ Jump to [raider-wsl](#runs-raider-wsl) · [raider-windows](#runs-raider-windows)
 
 | Experiment and hardware | Evidence available | Read the runs |
 |---|---|---|
-| [visual-analysis · raider-wsl](#runs-raider-wsl-visual-analysis) | 103 jobs (1 failed) | [Evidence and reproduction](index/recommended/raider-wsl/visual-analysis.md) |
-| [summarization · raider-wsl](#runs-raider-wsl-summarization) | 191 jobs (84 failed) | [Evidence and reproduction](index/recommended/raider-wsl/summarization.md) |
-| [categorization · raider-wsl](#runs-raider-wsl-categorization) | 418 jobs (179 failed) | [Evidence and reproduction](index/recommended/raider-wsl/categorization.md) |
+| [visual-analysis · raider-wsl](#runs-raider-wsl-visual-analysis) | 103 jobs (1 failed: 1 with request errors) | [Evidence and reproduction](index/recommended/raider-wsl/visual-analysis.md) |
+| [summarization · raider-wsl](#runs-raider-wsl-summarization) | 191 jobs (84 failed: 22 cut at cap, 42 invalid output, 18 cut at cap and invalid output, 2 other) | [Evidence and reproduction](index/recommended/raider-wsl/summarization.md) |
+| [categorization · raider-wsl](#runs-raider-wsl-categorization) | 418 jobs (179 failed: 107 cut at cap, 41 invalid output, 16 cut at cap and invalid output, 8 with request errors, 7 other) | [Evidence and reproduction](index/recommended/raider-wsl/categorization.md) |
 | [visual-analysis · raider-windows](#runs-raider-windows-visual-analysis) | 119 jobs | [Evidence and reproduction](index/recommended/raider-windows/visual-analysis.md) |
-| [summarization · raider-windows](#runs-raider-windows-summarization) | 210 jobs (91 failed) | [Evidence and reproduction](index/recommended/raider-windows/summarization.md) |
-| [categorization · raider-windows](#runs-raider-windows-categorization) | 456 jobs (187 failed) | [Evidence and reproduction](index/recommended/raider-windows/categorization.md) |
+| [summarization · raider-windows](#runs-raider-windows-summarization) | 210 jobs (91 failed: 24 cut at cap, 50 invalid output, 15 cut at cap and invalid output, 1 with request errors, 1 other) | [Evidence and reproduction](index/recommended/raider-windows/summarization.md) |
+| [categorization · raider-windows](#runs-raider-windows-categorization) | 456 jobs (187 failed: 117 cut at cap, 48 invalid output, 18 cut at cap and invalid output, 4 other) | [Evidence and reproduction](index/recommended/raider-windows/categorization.md) |
 | [transcription · raider-windows](#runs-raider-windows-transcription) | 6 jobs | [Evidence and reproduction](index/recommended/raider-windows/transcription.md) |
-| [hardware-fit · raider-windows](#runs-raider-windows-hardware-fit) | 41 model runs, 1 projection (6 failed) | [Evidence and reproduction](index/recommended/raider-windows/hardware-fit.md) |
+| [hardware-fit · raider-windows](#runs-raider-windows-hardware-fit) | 41 model runs, 1 projection (6 failed: 6 other) | [Evidence and reproduction](index/recommended/raider-windows/hardware-fit.md) |
 | [transcription · raider-wsl](#runs-raider-wsl-transcription) | 5 jobs | [Evidence and reproduction](index/recommended/raider-wsl/transcription.md) |
-| [hardware-fit · raider-wsl](#runs-raider-wsl-hardware-fit) | 44 model runs, 3 projections (4 failed) | [Evidence and reproduction](index/recommended/raider-wsl/hardware-fit.md) |
+| [hardware-fit · raider-wsl](#runs-raider-wsl-hardware-fit) | 44 model runs, 3 projections (4 failed: 1 with request errors, 3 other) | [Evidence and reproduction](index/recommended/raider-wsl/hardware-fit.md) |
 | [decision-models · raider-wsl](#runs-raider-wsl-decision-models) | 42 model runs | [Evidence and reproduction](index/recommended/raider-wsl/decision-models.md) |
-| [model-offloading · raider-wsl](#runs-raider-wsl-model-offloading) | 114 model runs (2 failed) | [Evidence and reproduction](index/recommended/raider-wsl/model-offloading.md) |
+| [model-offloading · raider-wsl](#runs-raider-wsl-model-offloading) | 114 model runs (2 failed: 2 other) | [Evidence and reproduction](index/recommended/raider-wsl/model-offloading.md) |
 | [model-offloading · raider-wsl-20-layers](#runs-raider-wsl-20-layers-model-offloading) | 1 performance job | [Evidence and reproduction](index/recommended/raider-wsl-20-layers/model-offloading.md) |
 | [model-offloading · raider-wsl-32-layers](#runs-raider-wsl-32-layers-model-offloading) | 1 performance job | [Evidence and reproduction](index/recommended/raider-wsl-32-layers/model-offloading.md) |
-| [model-offloading · raider-windows](#runs-raider-windows-model-offloading) | 193 model runs (7 failed) | [Evidence and reproduction](index/recommended/raider-windows/model-offloading.md) |
+| [model-offloading · raider-windows](#runs-raider-windows-model-offloading) | 193 model runs (7 failed: 1 with request errors, 6 other) | [Evidence and reproduction](index/recommended/raider-windows/model-offloading.md) |
 | [model-offloading · raider-windows-20-layers](#runs-raider-windows-20-layers-model-offloading) | 1 performance job | [Evidence and reproduction](index/recommended/raider-windows-20-layers/model-offloading.md) |
 | [model-offloading · raider-windows-32-layers](#runs-raider-windows-32-layers-model-offloading) | 1 performance job | [Evidence and reproduction](index/recommended/raider-windows-32-layers/model-offloading.md) |
 | [legal-models · raider-windows](#runs-raider-windows-legal-models) | 1 fixture, 72 measured model runs, 36 rescores | [Evidence and reproduction](index/recommended/raider-windows/legal-models.md) |
 | [decision-models · raider-windows](#runs-raider-windows-decision-models) | 34 model runs | [Evidence and reproduction](index/recommended/raider-windows/decision-models.md) |
-| [embedding-models · raider-windows](#runs-raider-windows-embedding-models) | 147 jobs (1 failed) | [Evidence and reproduction](index/recommended/raider-windows/embedding-models.md) |
+| [embedding-models · raider-windows](#runs-raider-windows-embedding-models) | 147 jobs (1 failed: 1 other) | [Evidence and reproduction](index/recommended/raider-windows/embedding-models.md) |
 | [legal-models · raider-wsl](#runs-raider-wsl-legal-models) | 1 fixture, 2 measured model runs, 1 rescore | [Evidence and reproduction](index/recommended/raider-wsl/legal-models.md) |
 | [decision-models · raider-ubuntu](#runs-raider-ubuntu-decision-models) | 1 fixture | [Evidence and reproduction](index/recommended/raider-ubuntu/decision-models.md) |
 
