@@ -50,7 +50,8 @@ class CardValidationTests(unittest.TestCase):
     def test_valid_cards_load_in_the_order_of_the_file(self):
         public = outside(id='toy-public-v1', role='public', suite_sha256=[], frozen_on=None,
                          published_scores='https://example.org/scores', notes='Frozen from the public release.')
-        data = document(card(), outside(), public, card(id='toy-public-copy', role='public', suite_sha256=[]))
+        data = document(card(), outside(), public, card(id='toy-public-copy', role='public', suite_sha256=[],
+                                                        published_scores='https://example.org/copy'))
         self.assertIs(suites.validate(data), data)
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(suites.load(tmp), [])      # a checkout without the file has no cards
@@ -72,6 +73,8 @@ class CardValidationTests(unittest.TestCase):
             (document(card(location='elsewhere')), named + 'location must be one of: repository, outside'),
             (document(card(role='held-out')), named + 'A held-out suite lies outside the repository'),
             (document(outside(role='pilot')), 'Suite card toy-held-out-v1: A pilot suite lies in the repository'),
+            (document(outside(role='public')), 'Suite card toy-held-out-v1: A public suite names its published scores'),
+            (document(card(role='public')), named + 'A public suite names its published scores'),
             (document(card(path=ABSENT)), named + RULE),
             (document(card(file_sha256=ABSENT)), named + RULE),
             (document(outside(path='suite.json')), 'Suite card toy-held-out-v1: ' + RULE),

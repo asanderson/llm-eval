@@ -60,6 +60,8 @@ def _card(card):
         raise ValueError('A held-out suite lies outside the repository')
     if card['role'] == 'pilot' and card['location'] != 'repository':
         raise ValueError('A pilot suite lies in the repository')
+    if card['role'] == 'public' and 'published_scores' not in card:      # the role gives precedence in the top five
+        raise ValueError('A public suite names its published scores')
     here = card['location'] == 'repository'
     if ('path' in card) != here or ('file_sha256' in card) != here:
         raise ValueError('A suite in the repository needs path and file_sha256; a suite outside it has neither')

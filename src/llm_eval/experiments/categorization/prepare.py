@@ -8,8 +8,8 @@ visual-evidence), `text`, `labels` and the source field, which names the origina
 optional and defaults to the kind. The taxonomy file holds the `taxonomy` object of a suite. The helper writes
 `DIR/NAME/suite.json` and one input file per item under `DIR/NAME/inputs/`, loads the result with the loader of the
 experiment, and prints a suite card for catalog/suites.json. Beside the suite it writes `DIR/NAME/sources.json`, the
-source of every item: a paired analysis resamples whole sources and needs it. The suite file does not name that file,
-so no run reads or publishes it. The helper refuses an output folder inside a checkout of this repository. With
+source of every item in the order of the tasks: a paired analysis resamples whole sources and needs it. The suite file
+does not name that file, so no run reads or publishes it. The helper refuses an output folder inside a checkout of this repository. With
 --sample it draws whole sources, so the rows of one source stay together. The same input and arguments give the same
 bytes. The card holds counts, the split rule and the suite hash: no text and no label.
 """
@@ -62,6 +62,8 @@ def read_rows(lines, field='source'):
                 raise ValueError('text must be a string')
             if not isinstance(row[field], str) or not row[field].strip():
                 raise ValueError(field + ' must be a nonempty string')
+            if row[field] != row[field].strip():      # or one source would count as two
+                raise ValueError(field + ' must not begin or end with whitespace')
         except ValueError as exc:
             raise ValueError(f'Line {number}: {exc}') from exc
         seen.add(row['id'])
@@ -89,10 +91,10 @@ def sample_sources(rows, count, seed):
 
 
 def write_suite(output, suite_id, origin, license_text, taxonomy, rows):
-    """Write `<id>/suite.json` and `<id>/inputs/<item id>.txt` below `output`, then load the suite in every mode it holds
-    to prove that the experiment accepts it, then write `<id>/sources.json`: the SHA-256 of the suite file and the source
-    of every item, in the order of the tasks. A folder that already holds files is refused, and a suite that does not
-    load is removed again. Returns the path of the suite file."""
+    """Write `<id>/inputs/<item id>.txt`, `<id>/sources.json` and last `<id>/suite.json` below `output`, then load the
+    suite in every mode it holds to prove that the experiment accepts it. `sources.json` holds the SHA-256 of the suite
+    file and the id and source of every item, in the order of the tasks. A folder that already holds files is refused.
+    A suite that does not load, or a write that is interrupted, leaves no folder. Returns the path of the suite file."""
     identifier(suite_id)
     if len(rows) > MAX_TASKS:
         raise ValueError(f'A suite holds at most {MAX_TASKS} tasks; split the source first')
@@ -110,14 +112,15 @@ def write_suite(output, suite_id, origin, license_text, taxonomy, rows):
                           'input': {'kind': row['kind'], 'file': name, 'sha256': hashlib.sha256(data).hexdigest()},
                           'expected_labels': row['labels']})
         suite = {'schema_version': 1, 'id': suite_id, 'origin': origin, 'license': license_text, 'taxonomy': taxonomy, 'tasks': tasks}
-        path = folder / 'suite.json'
-        path.write_bytes((json.dumps(suite, indent=2, ensure_ascii=False) + '\n').encode('utf-8'))
+        data = (json.dumps(suite, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
+        record = {'schema_version': 1, 'suite_sha256': hashlib.sha256(data).hexdigest(),
+                  'items': [{'id': row['id'], 'source': row['source']} for row in rows]}
+        (folder / SOURCES).write_bytes((json.dumps(record, indent=2, ensure_ascii=False) + '\n').encode('utf-8'))
+        path = folder / 'suite.json'      # last: a suite file never stands without the record of its sources
+        path.write_bytes(data)
         for mode in sorted({str(row['mode']) for row in rows}):
             load_suite(path, mode)
-        record = {'schema_version': 1, 'suite_sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
-                  'sources': {row['id']: row['source'] for row in rows}}
-        (folder / SOURCES).write_bytes((json.dumps(record, indent=2, ensure_ascii=False) + '\n').encode('utf-8'))
-    except Exception:
+    except BaseException:      # an interrupt too: a half-written folder would refuse the next run
         shutil.rmtree(folder, ignore_errors=True)
         raise
     return path

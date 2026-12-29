@@ -556,6 +556,8 @@ class SuiteCardTests(unittest.TestCase):
         self.assertEqual(rankings.suite_cards(runs[0], by_hash), smoke)
         self.assertEqual(rankings.suite_cards(runs[0], {'c': smoke[0]}), [])
         self.assertEqual(rankings.suite_cards({**runs[0], 'observation': {}}, by_hash), [])      # a job that recorded no suite
+        swapped = on_suite(job('m'), a=['m'], b=['c'])      # the order of the suite names decides, not that of the hashes
+        self.assertEqual(rankings.suite_cards(swapped, by_hash), smoke[::-1])
 
     def test_the_page_names_the_suites_only_when_it_gets_the_cards(self):
         runs = [scored('summarization', 'a')]
@@ -579,6 +581,10 @@ class SuiteCardTests(unittest.TestCase):
         self.assertEqual(self.suite_lines(lines), ['Suite: [toy-legal-smoke](TEST_DATA.md#suite-cards) · pilot · the whole suite has 16 matters '
                                                    'from 8 independent sources (matter families)'])
         self.assertEqual(self.suite_lines(rankings.table('legal-models', list(rankings.cohorts([run])), [self.PILOT])), [])
+        other = {**row, 'arm': 'reference', 'cohort': {'suite_lock_sha256': 'a-lock'}}      # every row counts, in sorted order
+        self.assertEqual(rankings._suite_hashes({**run, 'legal_rows': [row, other, row]}), ['a-lock', 'lock'])
+        self.assertEqual(rankings.suite_cards({**run, 'legal_rows': [row, other]}, {'lock': smoke}), [])      # a lock without a card
+        self.assertEqual([rankings._suite_hashes(record) for record in ({}, {'observation': {}}, {'legal_rows': [{}]})], [[], [], []])
         # The suites of the observation come first: the lock is read only where none is recorded.
         self.assertEqual(rankings.suite_cards({**run, 'observation': job()['observation']}, {'lock': smoke, 'suite': self.PILOT}), [self.PILOT])
 
@@ -660,6 +666,22 @@ class SuitePrecedenceTests(unittest.TestCase):
         self.assertEqual(self.versions(self.pilot + self.new, self.cards[:1]), [self.old_models, self.new_models])
         partly = [on_suite(run, first=['new'], second=['no-card']) for run in self.new]      # one of its two suites has no card
         self.assertEqual(self.versions(self.pilot + partly, self.cards), [self.old_models, self.new_models])
+        mixed = [on_suite(run, first=['new'], second=['suite']) for run in self.new]      # a held-out suite and a pilot suite
+        self.assertEqual(self.versions(self.pilot + mixed, self.cards), [self.old_models, self.new_models])
+        # A full top five means five model files: here five published IDs in the plain lane are four files.
+        twin = on_suite(scored('summarization', 'h3-q8', model_key='h3'), 'new')
+        self.assertEqual(self.versions(self.pilot + self.new[:4] + [twin], self.cards),
+                         [self.old_models, ['h0', 'h1', 'h2', 'h3', 'h3-q8']])
+
+    def test_several_held_out_versions_come_before_the_pilot_in_the_order_of_their_pairs(self):
+        wide = [on_suite(scored('summarization', f'w{i}', output_cap=512), 'new') for i in range(6)]
+        more = [scored('summarization', f'p{i}') for i in range(7)]
+        wide_models, more_models = [f'w{i}' for i in range(6)], [f'p{i}' for i in range(7)]
+        self.assertEqual(self.versions(more + self.new + wide, self.cards), [wide_models, self.new_models, more_models])
+        self.assertEqual(self.versions(more + self.new + wide, None), [more_models, wide_models, self.new_models])
+        # A held-out version with five pairs of which one scored nothing still has five eligible pairs.
+        weak = self.new[:4] + [on_suite(scored('summarization', 'h4', 0), 'new')]
+        self.assertEqual(self.versions(self.pilot + weak, self.cards), [self.new_models, self.old_models])
         # Five results, of which one is the plain run of a pair whose JSON-lane run was cut: four pairs after the default-lane rule.
         cut = self.new[:4] + [on_suite(scored('summarization', 'h4'), 'new'), on_suite(failed(scored('summarization', 'h4-json'), 'cap'), 'new')]
         self.assertEqual(self.versions(self.pilot + cut, self.cards), [self.old_models, self.new_models])
@@ -727,6 +749,77 @@ class JointPrecedenceTests(unittest.TestCase):
         self.assertNotIn('No aggregate', self.combined(runs, self.CARDS))
 
 
+    def test_a_suite_that_cannot_take_both_modes_stands_behind_the_pilot_in_both(self):
+        more = [f'h{i}' for i in range(7)]      # more pairs than the pilot in single-label, four in multi-label
+        runs = self.pilot + self.held(SINGLE, more) + self.held(MULTI, more[:4])
+        self.assertEqual(self.heads(runs, self.CARDS), {MULTI: self.old, SINGLE: self.old})
+        page = self.combined(runs, self.CARDS)
+        self.assertNotIn('No aggregate', page)
+        self.assertIn('| 1 | p0 |', page)
+        versions = [sorted(model for model, _ in group) for group in rankings.cohorts(runs, all_versions=True, cards=self.CARDS)]
+        self.assertEqual(versions, [self.old, more[:4], self.old, more])      # every version keeps a table of its own
+        # Without the cards the order is by pairs, and the two selected versions are of two suites.
+        self.assertEqual(self.heads(runs, None), {MULTI: self.old, SINGLE: more})
+        self.assertIn('No aggregate. Selected workloads use different suites.', self.combined(runs, None))
+        # A profile without a pilot run: the versions on the held-out suite are all there is, and they have their tables.
+        alone = self.held(SINGLE, more[:2]) + self.held(MULTI, more[:2])
+        self.assertEqual(self.heads(alone, self.CARDS), {MULTI: more[:2], SINGLE: more[:2]})
+
+    def test_the_same_models_on_both_suites_are_no_common_pairs_across_suites(self):
+        runs = self.pilot + self.held(SINGLE, self.old[:5]) + self.held(MULTI, self.old[:4])
+        self.assertEqual(self.heads(runs, self.CARDS), {MULTI: self.old, SINGLE: self.old})
+        self.assertNotIn('No aggregate', self.combined(runs, self.CARDS))
+        both = self.pilot + self.held(SINGLE, self.old[:5]) + self.held(MULTI, self.old[:5])
+        self.assertEqual(self.heads(both, self.CARDS), {MULTI: self.old[:5], SINGLE: self.old[:5]})
+        self.assertIn('Suite: [toy-held-out-v1](TEST_DATA.md#suite-cards) · held-out · ', self.combined(both, self.CARDS))
+
+    def test_one_label_mode_alone_takes_no_precedence(self):
+        runs = [labels(name, SINGLE) for name in self.old] + self.held(SINGLE, self.new)
+        self.assertEqual(self.heads(runs, self.CARDS), {SINGLE: self.old})
+        self.assertEqual(self.heads(runs[::-1], self.CARDS), {SINGLE: self.old})
+
+    def test_five_common_pairs_are_five_model_files(self):
+        names = ['h0', 'h1', 'h2', 'h3', 'h3-json']      # five published IDs in each mode, of which two are one model file
+        runs = self.pilot + self.held(SINGLE, names) + self.held(MULTI, names)
+        self.assertEqual(self.heads(runs, self.CARDS), {MULTI: self.old, SINGLE: self.old})
+
+    def test_more_runs_at_another_output_cap_do_not_take_the_tables_back(self):
+        # The held-out suite at two output caps in multi-label: the versions that fit one combined table are selected,
+        # although the version at the other cap has more pairs.
+        extra = [{**run, 'output_cap': 512} for run in self.held(MULTI, [f'h{i}' for i in range(7)])]
+        runs = self.pilot + self.held(SINGLE, self.new) + self.held(MULTI, self.new) + extra
+        for given in (runs, runs[::-1]):
+            self.assertEqual(self.heads(given, self.CARDS), {MULTI: self.new, SINGLE: self.new})
+        page = self.combined(runs, self.CARDS)
+        self.assertNotIn('No aggregate', page)
+        self.assertIn('| 1 | h0 |', page)
+        versions = [sorted(model for model, _ in group) for group in rankings.cohorts(runs, all_versions=True, cards=self.CARDS)]
+        self.assertEqual(versions[:3], [self.new, [f'h{i}' for i in range(7)], self.old])      # then the others by their pairs
+
+    def test_two_output_caps_in_both_modes_select_one_cap_for_both(self):
+        runs = self.pilot + [{**run, 'output_cap': cap} for cap in (256, 512) for mode in (MULTI, SINGLE) for run in self.held(mode, self.new)]
+        for given in (runs, runs[::-1]):
+            caps = {next(iter(group.values())).workload: {result.job['output_cap'] for result in group.values()}
+                    for group in rankings.cohorts(given, cards=self.CARDS)}
+            self.assertEqual(len(caps[MULTI]), 1)
+            self.assertEqual(caps[MULTI], caps[SINGLE])
+            self.assertEqual(self.heads(given, self.CARDS), {MULTI: self.new, SINGLE: self.new})
+        self.assertNotIn('No aggregate', self.combined(runs, self.CARDS))
+        # The pair of versions with more common pairs is selected, whatever its digests.
+        wide = runs + [{**run, 'output_cap': 512} for mode in (MULTI, SINGLE) for run in self.held(mode, ['h5'])]
+        selected = next(rankings.cohorts(wide, cards=self.CARDS))
+        self.assertEqual(({result.job['output_cap'] for result in selected.values()}, len(selected)), ({512}, 6))
+
+    def test_an_aggregate_of_several_suites_keeps_the_precedence_of_each_workload(self):
+        def embed(model, value):
+            row = dict(suite={'id': 'scifact-test'}, planned_queries=5, scored_queries=5, ndcg_at_10=.8, recall_at_10=.5)
+            return on_suite(job(model, experiment='embedding-models', mode='retrieval', task_scores=[row]), value)
+        runs = [embed(name, 'old') for name in self.old] + [embed(name, 'new') for name in self.new]
+        public = [card('toy-public-v1', 'public', 'new')]
+        self.assertEqual(sorted(model for model, _ in next(rankings.cohorts(runs, cards=public))), self.new)
+        self.assertEqual(sorted(model for model, _ in next(rankings.cohorts(runs))), self.old)
+
+
 class SuiteVersionTests(unittest.TestCase):
     def test_two_jobs_that_differ_in_the_suite_hash_only_never_share_a_table(self):
         old, new = scored('summarization', 'a'), on_suite(scored('summarization', 'b'), 'other')
@@ -736,6 +829,10 @@ class SuiteVersionTests(unittest.TestCase):
         self.assertEqual(rankings.measure(on_suite(old, 'suite')).cohort, first.cohort)
         versions = [sorted(model for model, _ in group) for group in rankings.cohorts([old, new], all_versions=True)]
         self.assertEqual(sorted(versions), [['a'], ['b']])
+        smaller = 'a' if first.cohort < second.cohort else 'b'      # equal coverage: the smaller digest, whatever the input order
+        for runs in ([old, new], [new, old]):
+            selected, = rankings.cohorts(runs)
+            self.assertEqual([model for model, _ in selected], [smaller])
         cards = [card('toy-pilot-v1', 'pilot', 'suite'), card('toy-held-out-v1', 'held-out', 'other')]
         for given in (None, cards):
             with self.subTest(cards=given):
@@ -752,6 +849,9 @@ class SuiteVersionTests(unittest.TestCase):
         self.assertIn('No aggregate. Selected workloads use different suites.', combined)
         self.assertNotIn('| Rank |', combined)
         self.assertEqual(section.count('| Rank |'), 3)      # every version keeps its own table
+        pilots = [card('toy-pilot-v1', 'pilot', 'suite'), card('toy-second-pilot', 'pilot', 'new')]      # two suites, no precedence
+        self.assertIn('No aggregate. Selected workloads use different suites.',
+                      rankings.render(runs, cards=pilots).split('## Categorization')[1].split('<details>')[0])
         same = [labels('a', MULTI), labels('a', SINGLE)]
         self.assertIn('| Rank |', rankings.render(same).split('## Categorization')[1].split('<details>')[0])
 

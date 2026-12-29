@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from itertools import product
 from pathlib import Path
 from statistics import mean
 from urllib.parse import quote
@@ -24,7 +25,7 @@ TIE_SHARE = 0.20
 # has TOP eligible pairs.
 PREFERRED_ROLES = ('held-out', 'public')
 # The workloads of these aggregates are modes of one suite: their combined table needs one suite for all of them, and a
-# held-out or public suite takes their tables only for all modes at once.
+# held-out or public suite takes their tables for all modes at once or stands behind the other suites in all of them.
 ONE_SUITE = ('categorization',)
 # Display columns in comparison order. Lower is better only for errors and time.
 METRICS = {
@@ -287,9 +288,11 @@ def cohorts(jobs, *, all_versions=False, grades=None, ladder_rungs=False, cards=
     PREFERRED_ROLES and which hold at least TOP eligible pairs; then all others. Within each part the version with the
     most distinct pairs after the default-lane rule comes first. Without cards the order is by pairs alone. So a held-out
     or public suite takes the table of its workload once a full top five exists on it, and one early run on it does not.
-    For an experiment of ONE_SUITE the precedence holds for all workloads of its aggregate or for none: the versions that
-    it would select must be of one suite, fit one combined table and share at least TOP eligible pairs there. Until then
-    every workload of the aggregate keeps the order by pairs, so the combined table of the pilot stays."""
+    For an experiment of ONE_SUITE the choice is made for all workloads of its aggregate at once. Among the versions on
+    held-out or public suites, one per workload, that fit one combined table (one suite, the same context and output
+    limits) and share at least TOP eligible pairs there, those with the most common pairs come first in their workloads;
+    the smallest digests break a tie. While no such versions exist, every version on a held-out or public suite stands
+    behind the other versions of its workload, so the tables of the pilot stay until the new suite can take them all."""
     groups = defaultdict(lambda: defaultdict(Group))
     by_hash = suites.by_hash(cards or [])
     grades = late_grades(jobs) if grades is None else grades
@@ -308,30 +311,42 @@ def cohorts(jobs, *, all_versions=False, grades=None, ladder_rungs=False, cards=
         group = groups[result.workload][result.cohort]
         (group.excluded if isinstance(result, Excluded) else group)[job['model'], job['harness']] = result
 
-    def preferred(group):
-        first = next(iter(group.values())).job
-        found = suite_cards(first, by_hash)
-        return (bool(found) and all(card.get('role') in PREFERRED_ROLES for card in found)
-                and len(eligible_pairs(first['experiment'], [group])) >= TOP)
+    def experiment(group):
+        return next(iter(group.values())).job['experiment']
 
-    def ordered(variants, prefer):
-        # Count distinct combinations, never reruns, and only those the default-lane rule leaves: a plain-output result
-        # that earns no place is no coverage. Digest breaks equal-coverage ties deterministically.
+    def on_cards(group):
+        """Every suite of the version has a card, and each card has a role of PREFERRED_ROLES."""
+        found = suite_cards(next(iter(group.values())).job, by_hash)
+        return bool(found) and all(card.get('role') in PREFERRED_ROLES for card in found)
+
+    def ordered(variants, later):
+        # `later(group)` puts a version behind the others. Then count distinct combinations, never reruns, and only those
+        # the default-lane rule leaves: a plain-output result that earns no place is no coverage. Digest breaks
+        # equal-coverage ties deterministically.
         def coverage(key):
             group = variants[key]
-            exp = next(iter(group.values())).job['experiment']
-            return not (prefer and preferred(group)), -len({_pair(r) for r in lanes(exp, group)[0].values()}), key
+            return bool(later(group)), -len({_pair(r) for r in lanes(experiment(group), group)[0].values()}), key
         return [variants[key] for key in sorted((key for key in variants if variants[key]), key=coverage)]
 
-    order = {workload: ordered(variants, bool(by_hash)) for workload, variants in groups.items()}
+    def alone(group):      # a workload on its own: a full top five on held-out or public suites comes first
+        return not (on_cards(group) and len(eligible_pairs(experiment(group), [group])) >= TOP)
+
+    order = {workload: ordered(variants, alone if by_hash else lambda group: False) for workload, variants in groups.items()}
     for exp in ONE_SUITE if by_hash else ():
-        heads = [order[name][0] for name in AGGREGATES[exp] if order.get(name)]
-        if not any(next(iter(group.values())).job['experiment'] == exp and preferred(group) for group in heads):
-            continue
-        if len(heads) < len(AGGREGATES[exp]) or _no_aggregate(exp, heads) or len(eligible_pairs(exp, heads)) < TOP:
-            for name in AGGREGATES[exp]:      # not for all modes at once: for none
-                if name in groups:
-                    order[name] = ordered(groups[name], False)
+        names = [name for name in AGGREGATES[exp] if order.get(name) and experiment(order[name][0]) == exp]
+        best = None
+        if len(names) == len(AGGREGATES[exp]):
+            options = [[(key, group) for key, group in sorted(groups[name].items()) if group and on_cards(group)] for name in names]
+            for choice in product(*options):
+                picked = [group for _, group in choice]
+                common = 0 if _no_aggregate(exp, picked) else len(eligible_pairs(exp, picked))
+                rank = -common, [key for key, _ in choice]
+                if common >= TOP and (best is None or rank < best[0]):
+                    best = rank, picked
+        for index, name in enumerate(names):
+            first = best[1][index] if best else None
+            # All workloads at once: the chosen versions first, or every version on held-out and public suites last.
+            order[name] = ordered(groups[name], (lambda group, first=first: group is not first) if best else on_cards)
     for workload in sorted(order):
         for group in order[workload]:
             yield group

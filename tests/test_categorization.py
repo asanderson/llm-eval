@@ -366,9 +366,9 @@ class FreezeTests(unittest.TestCase):
         # Beside the suite: the source of every item, in the order of the tasks. The suite file does not name the file.
         record = json.loads((path.parent / 'sources.json').read_text(encoding='utf-8'))
         self.assertEqual(record, {'schema_version': 1, 'suite_sha256': sha256_file(path),
-                                  'sources': {row['id']: row['source'] for row in self.rows()}})
-        self.assertEqual(list(record['sources']), [task['id'] for task in suite['tasks']])
-        self.assertEqual(len(set(record['sources'].values())), card['independent_sources'])
+                                  'items': [{'id': row['id'], 'source': row['source']} for row in self.rows()]})
+        self.assertEqual([item['id'] for item in record['items']], [task['id'] for task in suite['tasks']])
+        self.assertEqual(len({item['source'] for item in record['items']}), card['independent_sources'])
         self.assertNotIn('sources.json', path.read_text(encoding='utf-8'))
         self.assertNotIn('parcel', out + err)      # no text of an item is printed
         self.assertNotIn('billing', out + err)      # and no label
@@ -386,7 +386,10 @@ class FreezeTests(unittest.TestCase):
         listed = ('suite.json', 'sources.json')      # the two files that follow the order of the rows
         self.assertEqual({name: data for name, data in reordered.items() if name not in listed},
                          {name: data for name, data in first.items() if name not in listed})
-        self.assertEqual(json.loads(reordered['sources.json'])['sources'], json.loads(first['sources.json'])['sources'])
+        def sources(files):
+            return sorted((item['id'], item['source']) for item in json.loads(files['sources.json'])['items'])
+        self.assertEqual(sources(reordered), sources(first))
+        self.assertEqual(json.loads(reordered['sources.json'])['suite_sha256'], hashlib.sha256(reordered['suite.json']).hexdigest())
 
     def test_a_sample_draws_whole_sources_in_a_seeded_order_until_the_rows_are_reached(self):
         from llm_eval.experiments.categorization.prepare import read_rows, sample_sources
@@ -429,7 +432,7 @@ class FreezeTests(unittest.TestCase):
         self.assertEqual(suite['origin'], self.ORIGIN + ' ' + rule)      # the suite file says how it was drawn
         self.assertEqual(sorted(files), sorted(['sources.json', 'suite.json', *(f'inputs/{name}.txt' for name in ids)]))
         # The record of the sources names the source of every drawn item, under whatever field the rows call it.
-        self.assertEqual(json.loads(files['sources.json'])['sources'], {name: name.rsplit('-', 1)[0] for name in ids})
+        self.assertEqual(json.loads(files['sources.json'])['items'], [{'id': name, 'source': name.rsplit('-', 1)[0]} for name in ids])
 
     def test_an_output_inside_a_checkout_of_this_repository_is_refused(self):
         from llm_eval.experiments.categorization.prepare import repository_root
@@ -475,6 +478,7 @@ class FreezeTests(unittest.TestCase):
     def test_rows_and_arguments_that_cannot_be_frozen_are_refused_before_anything_is_written(self):
         changes = ((lambda rows: rows[0].pop('source'), 'Line 1: Missing fields: source'),
                    (lambda rows: rows[1].update(source=' '), 'Line 2: source must be a nonempty string'),
+                   (lambda rows: rows[1].update(source='thread-a '), 'Line 2: source must not begin or end with whitespace'),
                    (lambda rows: rows[2].update(id=rows[0]['id']), 'Line 3: Duplicate id thread-a-0'),
                    (lambda rows: rows[0].update(id='Thread A'), 'Line 1: Expected a lowercase identifier'),
                    (lambda rows: rows[0].update(text=3), 'Line 1: text must be a string'),
