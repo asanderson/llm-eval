@@ -111,7 +111,12 @@ def validate(data):
 def load(root):
     """The proxy calibration entries of a checkout, in the order of the file; none when the file is absent."""
     path = Path(root) / FILE
-    return validate(read_json(path))['proxies'] if path.is_file() else []
+    if not path.is_file():
+        return []
+    try:
+        return validate(read_json(path))['proxies']
+    except ValueError as exc:      # the page build prints this one line: it must say which file is wrong
+        raise ValueError(f'{FILE}: {exc}') from exc
 
 
 def by_experiment(entries):
@@ -393,10 +398,18 @@ def report(experiment, proxy, items, sampling, *, seed, size, sampled_from, unit
 
 
 def write_report(folder, experiment, markdown, data):
-    """Write `<experiment>.md` and its `.json` twin into `folder`, as UTF-8 with LF on every system. Returns the two paths."""
+    """Write `<experiment>.md` and its `.json` twin into `folder`, as UTF-8 with LF on every system. Returns the two paths.
+    Both files are written beside their places first and then moved, so a failure while writing leaves an existing
+    report as it was and never a new page beside an old twin."""
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     page, twin = folder / f'{experiment}.md', folder / f'{experiment}.json'
-    page.write_bytes(markdown.replace('\r\n', '\n').encode('utf-8'))
-    twin.write_bytes((json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + '\n').encode('utf-8'))
+    written = []
+    for target, content in ((page, markdown.replace('\r\n', '\n').encode('utf-8')),
+                            (twin, (json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + '\n').encode('utf-8'))):
+        temporary = target.with_name(target.name + '.tmp')
+        temporary.write_bytes(content)
+        written.append((temporary, target))
+    for temporary, target in written:
+        temporary.replace(target)
     return page, twin

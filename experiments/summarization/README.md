@@ -378,7 +378,7 @@ checkout of this repository and a folder that holds files.
 
 | File | Who gets it | What it holds |
 |---|---|---|
-| `packet.json` | each reviewer | Per item an opaque `item_id`, the source segments with their IDs as the model saw them, the word budget and the bullets of the summary. The items are in a shuffled order. Nothing names a model, a server, a job, a time or the proxy outcome. |
+| `packet.json` | each reviewer | Per item an opaque `item_id`, the source segments with their IDs as the model saw them and the bullets of the summary with their citations. The items are in a shuffled order. Nothing names a model, a server, a job, a time or the proxy outcome. |
 | `review-template.json` | each reviewer | An empty review file for this packet. |
 | `key.json` | the operator only | The digest of the packet, the seed, the sampling table by proxy outcome and model, and per item the model, job, attempt, task, repetition, output hash and what the proxy found. |
 
@@ -386,13 +386,17 @@ The review is blind only while `key.json` stays with the operator. The packet,
 the key and the review files stay outside the repository. They are never
 published.
 
-The blindness has a second limit, which the packet cannot remove. The pilot
-suite, the scorer and the published request records are public. With them a
-reviewer could recompute the proxy outcome of an item, or match an item to a
-model and server by the hash and the counts of its reply. Tell the reviewers
-not to open the repository or its published results while they review. The
-report states this limit. A sample that must be blind against it has to come
-from a [held-out suite](../../docs/TEST_DATA.md#freeze-a-held-out-suite).
+The blindness has two more limits, which the packet cannot remove. First, a
+reviewer sees the citations and the length of a summary, and they are two of
+the three conditions of the proxy; the word budget itself is not in the packet.
+Second, the pilot suite, the scorer and the published request records are
+public. With them a reviewer could recompute the proxy outcome of an item, or
+match an item to a model and server by the counts of its reply. Tell the
+reviewers not to open the repository or its published results while they
+review. The report states both limits. A sample from a
+[held-out suite](../../docs/TEST_DATA.md#freeze-a-held-out-suite) removes the
+recomputation; matching by counts stays possible once the sampled runs are
+published.
 
 ### The rubric
 
@@ -462,10 +466,11 @@ The report does not decide. The owner of the repository reads it and records
 one of three decisions in `catalog/proxy-calibration.json`: `keep`, `re-weight`
 or `demote`. The entry then holds the date, the path of the report and five
 figures copied from `summarization.json`: `reviewed_items`, `sampled_from`,
-`reviewers`, `raw_agreement` and `kappa`. `python -m llm_eval rank-results`
-refuses an entry whose figures differ from the published report. A demoted
-proxy stays in the reports as a diagnostic, and its table is labelled as
-candidates only.
+`reviewers`, `raw_agreement` and `kappa`. A `re-weight` entry also needs a
+`note` that says what changes. `python -m llm_eval rank-results` refuses an
+entry whose figures differ from the published report; with matching figures it
+rewrites the paragraph of the tables. A demoted proxy stays in the reports as
+a diagnostic, and its table is labelled as candidates only.
 
 ## Validation
 

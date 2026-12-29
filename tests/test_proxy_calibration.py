@@ -57,6 +57,18 @@ class EntryValidationTests(unittest.TestCase):
         self.assertEqual(pc.by_experiment(data['proxies']), {'summarization': data['proxies'][0], 'legal-models': legal})
         self.assertEqual(pc.report_path('summarization'), REPORT)
 
+    def test_an_error_of_the_catalog_names_the_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / 'catalog').mkdir()
+            for text, message in (('{', 'catalog/proxy-calibration.json: '),      # no JSON: the page build prints this one line
+                                  (json.dumps({'schema_version': 1}), 'catalog/proxy-calibration.json: Missing fields: proxies'),
+                                  (json.dumps(document(pending(status='done'))),
+                                   'catalog/proxy-calibration.json: Proxy calibration entry summarization: status must be one of')):
+                (Path(tmp) / pc.FILE).write_text(text, encoding='utf-8')
+                with self.subTest(text=text[:20]), self.assertRaises(ValueError) as raised:
+                    pc.load(tmp)
+                self.assertTrue(str(raised.exception).startswith(message), str(raised.exception))
+
     def test_each_broken_rule_has_its_message(self):
         named = 'Proxy calibration entry summarization: '
         cases = [
@@ -180,12 +192,13 @@ class CheckTests(unittest.TestCase):
 
 
 class ShippedCatalogTests(unittest.TestCase):
-    def test_both_proxies_are_pending_and_the_catalog_holds(self):
+    def test_the_catalog_holds_and_a_pending_entry_has_no_figure(self):
         entries = pc.load(ROOT)
-        self.assertEqual([(entry['experiment'], entry['status']) for entry in entries], [('summarization', 'pending'), ('legal-models', 'pending')])
+        self.assertEqual([entry['experiment'] for entry in entries], ['summarization', 'legal-models'])
         self.assertEqual(pc.check(ROOT, entries), [])      # a decision without its published report fails here
-        for entry in entries:      # no review has been done: no entry holds a figure
-            self.assertEqual(set(entry), {'experiment', 'proxy', 'metric', 'status'})
+        for entry in entries:
+            if entry['status'] == 'pending':      # no review has been compared with the proxy: the entry holds no figure
+                self.assertLessEqual(set(entry), {'experiment', 'proxy', 'metric', 'status', 'note'})
             # The metric is the quality column of the top five, in the words of the ranking code.
             self.assertEqual(entry['metric'], rankings.METRICS[entry['experiment']][0])
         by_name = pc.by_experiment(entries)

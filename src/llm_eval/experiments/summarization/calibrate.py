@@ -11,16 +11,17 @@ summary; equal outputs of one model on one task count once. The model of a row i
 `metadata.json` beside a local requests file, the metadata record of the same job and attempt in an export, or the name
 that `--model NAME=FILE` gives the file. The draw is stratified by proxy outcome and by model
 (`proxy_calibration.allocate`). Three files are written into a new folder outside every checkout of this repository:
-`packet.json` for the reviewer, with nothing that names a model, a server, a job or the proxy outcome; `key.json`, which
+`packet.json` for the reviewer, with nothing that names a model, a server, a job, the word budget or the proxy outcome; `key.json`, which
 is private and joins the items back; and `review-template.json`, an empty review file.
 
 `report` joins one or two human reviews to the key and writes the proxy calibration report of the experiment, counts
 only, below a checkout: docs/results/proxy-calibration/summarization.md and its .json twin. An existing report is replaced
 only with --replace. It decides nothing.
 
-The blindness has a limit that the packet cannot remove. The pilot suite, the scorer and the published request records
-are public: with them a reviewer could recompute the proxy outcome of an output, or match it to a model by its hash and
-counts. The review is blind for a reviewer who does not use them, and the report says so.
+The blindness has limits that the packet cannot remove. The citations and the length of a summary are visible, and they
+are two of the three conditions of the proxy; the word budget itself stays in the key. And the pilot suite, the scorer
+and the published request records are public: with them a reviewer could recompute the proxy outcome of an output, or
+match it to a model by its counts. The review is blind for a reviewer who does not use them, and the report says so.
 """
 from __future__ import annotations
 
@@ -63,10 +64,11 @@ VERSION = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]{0,63}')
 VERDICT_RULE = ('The reviewer verdict of an output is pass when the summary needs no correction and has no critical error, by the rubric of '
                 'the experiment README. The proxy verdict is pass when the summary is within the word budget, every bullet is cited with '
                 'known source IDs and every key fact is matched by a phrase.')
-BLIND = ('The review was blind as far as the packet goes: it held the source segments, the word budget and the bullets of each summary, in '
-         'a shuffled order, and nothing that names a model, a server, a job or the proxy outcome. The suite, the scorer and the published '
-         'request records of this experiment are public. A reviewer who used them could recompute the proxy outcome of an output or match '
-         'it to a model, so the blindness rests on the reviewers not having used them.')
+BLIND = ('The review was blind as far as the packet goes: it held the source segments and the bullets of each summary with their citations, '
+         'in a shuffled order, and nothing that names a model, a server, a job or the proxy outcome. Two limits remain. The citations and '
+         'the length of a summary are visible to the reviewer, and they are two of the three conditions of the proxy. And where the suite, '
+         'the scorer or the request records of the sampled runs are public, a reviewer who used them could recompute the proxy outcome of an '
+         'output or match it to a model; the blindness then rests on the reviewers not having used them.')
 
 
 def _records(path):
@@ -146,7 +148,7 @@ def candidates(files, suite_path, models=None):
     tasks = {task['id']: task for task in suite['tasks']}
     found, skipped = {}, Counter()
     for path in files:
-        name, with_text = Path(path).name, 0
+        name, with_text, fixture_rows = Path(path).name, 0, 0
         for record in read_requests(path, (models or {}).get(Path(path).resolve())):
             row = record['row']
             if row.get('warmup'):
@@ -154,6 +156,7 @@ def candidates(files, suite_path, models=None):
                 continue
             if row.get('synthetic'):      # a fixture reply is no output of the model that the fixture names
                 skipped['synthetic'] += 1
+                fixture_rows += 1
                 continue
             if row.get('status') != 'ok':
                 skipped['not_ok'] += 1
@@ -184,6 +187,8 @@ def candidates(files, suite_path, models=None):
                           'repetition': row.get('repetition'), 'output_sha256': output_sha,
                           'proxy': {field: scored[field] for field in PROXY_FIELDS}, 'outcome': 'pass' if scored['quality_pass'] else 'fail',
                           'bullets': strict_json(row['output'])['bullets']}
+        if not with_text and fixture_rows:
+            raise ValueError(f'{name} holds fixture rows only: a fixture reply is no output of a model')
         if not with_text:
             raise ValueError(f'{name} holds no output text of a measured request that succeeded: rerun the case with save_outputs: true '
                              '(published bundles hold no text)')
@@ -229,8 +234,8 @@ def sample(files, suite_path, output, *, seed, size=30, models=None, generator=s
     drawn = sorted(zip(ids, chosen), key=lambda pair: hashlib.sha256(f'{order_seed}:{pair[0]}'.encode('utf-8')).hexdigest())
     tasks = {task['id']: task for task in suite['tasks']}
     packet = {'schema_version': 1, 'kind': 'summarization-review-packet', 'rubric_version': RUBRIC_VERSION,
-              'items': [{'item_id': item_id, 'word_budget': tasks[found[key]['task_id']]['word_budget'],
-                         'segments': tasks[found[key]['task_id']]['_segments'], 'bullets': found[key]['bullets']} for item_id, key in drawn]}
+              'items': [{'item_id': item_id, 'segments': tasks[found[key]['task_id']]['_segments'], 'bullets': found[key]['bullets']}
+                        for item_id, key in drawn]}      # no word budget: it is a condition of the proxy, and the rubric does not use it
     packet_sha = digest(packet)
     record = {'schema_version': 1, 'kind': 'summarization-review-key', 'packet_sha256': packet_sha, 'rubric_version': RUBRIC_VERSION,
               'suite_sha256': sha256_file(suite_path), 'seed': seed, 'size': size, 'order_seed': order_seed, 'sampled_from': len(found),
@@ -260,7 +265,8 @@ def load_key(path):
     if type(key['schema_version']) is not int or key['schema_version'] != 1 or key['kind'] != 'summarization-review-key':
         raise ValueError('Not a summarization review key v1')
     if not isinstance(key['items'], list) or not isinstance(key['sampling'], list) or type(key['sampled_from']) is not int \
-            or type(key['seed']) is not int or type(key['size']) is not int:
+            or type(key['seed']) is not int or type(key['size']) is not int \
+            or not isinstance(key['suite_sha256'], str) or not re.fullmatch('[0-9a-f]{64}', key['suite_sha256']):
         raise ValueError('Malformed review key')
     seen = set()
     for item in key['items']:
@@ -270,8 +276,11 @@ def load_key(path):
                 or not isinstance(proxy, dict) or type(proxy.get('quality_pass')) is not bool or type(proxy.get('claims')) is not int:
             raise ValueError('Malformed review key item')
         seen.add(item['item_id'])
-    for row in key['sampling']:
+    for row in key['sampling']:      # the report prints the outcome and adds up the counts
         fields(row, ('outcome', 'model', 'candidates', 'drawn'), ('outcome', 'model', 'candidates', 'drawn'))
+        if row['outcome'] not in proxy_calibration.OUTCOMES or not isinstance(row['model'], str) \
+                or any(type(row[name]) is not int or row[name] < 0 for name in ('candidates', 'drawn')):
+            raise ValueError('Malformed review key sampling row')
     return key
 
 

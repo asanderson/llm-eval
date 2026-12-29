@@ -2,38 +2,49 @@
 verdict with the reviews of that sample.
 
     python -m llm_eval.experiments.legal_models.proxy_calibration plan --manifest NAME=review-key.json [...] \
-        --score-detail NAME=score-detail.jsonl [...] --output DIR --seed N [--size 30] [--arm ARM ...]
+        --output-manifest NAME=output-manifest.json [...] --output DIR --seed N [--size 30] [--arm ARM ...] [--suite LOCK]
     python -m llm_eval.experiments.legal_models.proxy_calibration report --plan DIR/plan.json --manifest NAME=review-key.json [...] \
-        --score-detail NAME=score-detail.jsonl [...] --review NAME=review.json [...] --output DIR
+        --output-manifest NAME=output-manifest.json [...] --review NAME=review.json [...] --output DIR [--suite LOCK] [--replace]
 
 This module stands beside the review path of `grading` and changes no gate, projection or scorer. It reads three kinds
 of operator file. A review key is the private key table that `grading packet` writes for one output manifest; NAME is
-the operator's name of the model of that manifest. A score detail is `local/score-detail.jsonl` of a `score` attempt of
-the same manifest: its metadata must name the manifest digest of the key, a suite of the reviewed list of
-`contracts.approved_suites`, whose grader outcomes may leave the plugin, and the rubric version of that suite. A review
-is an ordinary review file of the packet, read by `grading.load_review`; its rubric version must be that of the suite.
+the operator's name of the model of that manifest. An output manifest is `local/output-manifest.json` of the inference
+attempt. A review is an ordinary review file of the packet, read by `grading.load_review`.
+
+No label of a file is believed. The suite lock is read from disk and verified with every file it pins, and it must be an
+approved fixture suite of `contracts.approved_suites`: the counts of this module are grader outcomes, which may leave
+the plugin only for the suites of the reviewed list. The outputs are graded here, by `grading.score_records`, from the
+files that the manifest pins by digest; the score detail of an attempt is never read. The manifest must be the one of the
+key, and the packet rebuilt from its outputs must have the digest that the key records. A review is held to the rubric
+version of the verified suite, and `report` accepts a plan only when it is the draw of the manifests that it is given.
 
 The proxy is the deterministic verdict of an output: `grading.all_pass` of its score-detail record without a review, which
 is what `grading.aggregate` counts as `all_pass_deterministic`: every criterion passes and the record has no critical
 code. The reviewer verdict of an output exists when its review is complete, which is `grading.review_status` giving
 `reviewed`: a verdict on all four pending dimensions and an adjudication of every critical code. It is a pass when every
 dimension passes and no critical code is upheld. That is the pass rule of `all_pass_reviewed` without its deterministic
-criteria, which are the proxy's own part. The reviewer of a legal packet sees the critical codes of an item, because the
-review adjudicates them: the review is blind to the model and the arm, not to the proxy's flags.
+criteria, which are the proxy's own part.
+
+The review is blind to the model and the deployment as far as the packet goes, and it is not blind to the proxy. The
+packet shows the critical codes of an item, because the review adjudicates them, and an output with a critical code is a
+fail of the proxy. An approved suite is a published fixture with its gold answers and its scorer, so a reviewer who used
+them could recompute the whole deterministic verdict. And a reviewer may guess the arm of an output from its content.
 
 `plan` writes `plan.json`, which is private, and `worklist.json` for the reviewers: per packet digest the item ids to
 review, without a name. The reviewer fills the ordinary review file of each packet for those items, and the `score` path
 with `review_file` and `review_key` takes it as before. `report` writes `legal-models.md` and `legal-models.json`, counts
-only, to the folder that the operator names, never inside a repository. A legal report is published only with the
-written consent of the repository owner.
+only, to the folder that the operator names, never inside a repository, and keeps a report that is there unless
+--replace is given. A legal report is published only with the written consent of the repository owner.
 """
 from __future__ import annotations
 
 import argparse
 from pathlib import Path
+import re
 import sys
 
 from llm_eval import proxy_calibration
+from llm_eval.common import digest
 from llm_eval.core.contracts import atomic_json, fields
 
 from . import contracts, grading
@@ -50,8 +61,13 @@ VERDICT_RULE = ('The proxy verdict of an output is pass when every deterministic
                 'complete: a verdict on all four pending dimensions and an adjudication of every critical code. It is pass when every '
                 'dimension passes and no critical code is upheld. This is the pass rule of `all_pass_reviewed` without the deterministic '
                 'criteria, which are the part of the proxy.')
-BLIND = ('The review was blind to the model, the arm and the deployment. It was not blind to the flags of the proxy: the packet shows the '
-         'critical codes of each output, because the review adjudicates them.')
+BLIND = ('The review was blind to the model and the deployment as far as the packet goes. It was not blind to the proxy: the packet shows '
+         'the critical codes of each output, because the review adjudicates them, and an output with a critical code is a fail of the '
+         'proxy. The suite of the sample is a published fixture with its gold answers and its scorer, so a reviewer who used them could '
+         'recompute the whole deterministic verdict. A reviewer may also guess the arm of an output from its content.')
+UNAPPROVED = ('Proxy calibration is limited to approved fixture suites: the grader outcomes of another suite may not leave the plugin')
+ARM = re.compile(r'[a-z0-9][a-z0-9-]{0,63}')
+ITEM_ID = re.compile(r'[0-9a-f]{16}')
 
 
 def read_key(path):
@@ -76,38 +92,45 @@ def read_key(path):
 
 
 class Details(dict):
-    """The score-detail records of one score attempt, by (matter_id, arm, repetition). `rubric_version` is that of the suite
-    which the attempt scored; None for records that were not read from an attempt."""
+    """The score-detail records of the outputs of one output manifest, by (matter_id, arm, repetition). `rubric_version`
+    and `suite_lock_sha256` are those of the verified suite that graded them; None for records built by hand."""
     rubric_version = None
+    suite_lock_sha256 = None
 
 
-def read_details(path, key):
-    """{(matter_id, arm, repetition): score-detail record} of `local/score-detail.jsonl` of a score attempt, as Details.
-    The metadata of that attempt must name the output manifest of the key: the detail of another manifest is refused. It
-    must name an approved suite: the counts of this module are grader outcomes, which may leave the plugin only for the
-    suites of the reviewed list. And it must name the rubric version of the suite, which the reviews are held to."""
-    path = Path(path)
+def read_details(manifest_path, key, lock_path=None):
+    """The score-detail records of the outputs that an output manifest pins, as Details. The records are graded here, by
+    `grading.score_records` without a review, from the files that the manifest lists and whose digests it checks: the
+    score detail of an attempt is never read, and no label of a file is believed.
+    The suite lock is the one that the attempt was planned with, or `lock_path`. `contracts.load_suite` verifies it with
+    every file it pins. Its digest must be on the reviewed list with its benchmark and with fixture export, the rule of
+    `contracts.export_allowed`: the counts of this module are grader outcomes, which may leave the plugin only for such
+    suites. The manifest must be the one of the key, and the packet rebuilt from its outputs with the item ids of the
+    key must have the digest that the key records, as the `score` mode requires of a review."""
+    path = Path(manifest_path).resolve()
     try:
-        metadata, _ = contracts.read_json_strict(path.parent.parent / 'metadata.json')
-        lines = contracts.read_jsonl(path)
+        source_job, _ = contracts.read_json_strict(path.parent.parent / 'job.json')
     except OSError:
-        raise ValueError('Score detail is not in a score attempt: name the local/score-detail.jsonl of the attempt') from None
-    inference = metadata.get('inference') if isinstance(metadata, dict) else None
-    if not isinstance(inference, dict) or inference.get('output_manifest_sha256') != key['output_manifest_sha256']:
-        raise ValueError('Score detail belongs to another output manifest')
-    if metadata.get('suite_lock_sha256') not in contracts.approved_suites():
-        raise ValueError('Proxy calibration reads approved suites only: the grader outcomes of another suite may not leave the plugin')
-    if not isinstance(metadata.get('rubric_version'), str) or not metadata['rubric_version']:
-        raise ValueError('Score attempt names no rubric version')
-    records = Details()
-    records.rubric_version = metadata['rubric_version']
-    for record in lines:
-        if not isinstance(record, dict) or any(name not in record for name in ('matter_id', 'arm', 'repetition', 'grading_status')):
-            raise ValueError('Malformed score-detail record')
-        position = _position(record)
-        if position in records:
-            raise ValueError('Score detail repeats a record')
-        records[position] = record
+        raise ValueError('Output manifest not found') from None
+    parameters = source_job.get('parameters') if isinstance(source_job, dict) else None
+    lock = lock_path or (parameters.get('suite') if isinstance(parameters, dict) else None)
+    try:
+        if not isinstance(lock, str) or not lock:
+            raise OSError('no suite lock')
+        suite = contracts.load_suite(lock)
+    except OSError:
+        raise ValueError('Suite lock not found: name the suite the attempt ran on with --suite') from None
+    approved = contracts.approved_suites().get(suite['lock_sha256'])
+    if approved is None or approved['benchmark_id'] != suite['lock']['benchmark_id'] or approved['fixture_export'] is not True:
+        raise ValueError(UNAPPROVED)
+    _, attempt, manifest_sha, _, _, _, details = grading.score_records({'output_manifest': str(path)}, suite)
+    if manifest_sha != key['output_manifest_sha256']:
+        raise ValueError('Review key belongs to another output manifest')
+    outputs = grading._packet_outputs(attempt, suite)
+    if {_position(item) for item in key['items']} != set(outputs) or digest(grading._packet(key['items'], outputs)) != key['packet_sha256']:
+        raise ValueError('Review key does not match the outputs of its manifest')
+    records = Details((_position(record), record) for record in details)
+    records.rubric_version, records.suite_lock_sha256 = suite['rubric']['rubric_version'], suite['lock_sha256']
     return records
 
 
@@ -149,10 +172,16 @@ def _drawn_only(review, item_ids):
 def plan(sources, size, seed, arms=None):
     """The private plan of a blind sample over the packets of `sources`, {name: (review key, score-detail records)}; the
     name is the operator's name of the model of that output manifest. A candidate is a packet item whose record is scored
-    and, with `arms`, whose arm is one of them. The strata are the deterministic verdict by name, and
-    `proxy_calibration.allocate` draws. The plan lists, per packet, the item ids to review in the order of the packet."""
+    and, with `arms`, whose arm is one of them; every arm must be the arm of a packet item. The manifests are of one
+    suite. The strata are the deterministic verdict by name, and `proxy_calibration.allocate` draws. The plan lists, per
+    packet, the item ids to review in the order of the packet. The same sources, size, seed and arms give the same plan."""
     if len({key['packet_sha256'] for key, _ in sources.values()}) != len(sources):
         raise ValueError('Two manifests name one packet')
+    if len({getattr(details, 'suite_lock_sha256', None) for _, details in sources.values()}) > 1:
+        raise ValueError('A sample is drawn from the manifests of one suite')      # one rubric version holds every review
+    unknown = set(arms or ()) - {item['arm'] for key, _ in sources.values() for item in key['items']}
+    if unknown:      # a name that matches nothing would be printed in the report as an arm of the sample
+        raise ValueError('No packet item has the arm: ' + ', '.join(sorted(unknown)))
     strata, labels, unscored = {}, {}, 0
     for name, (key, details) in sources.items():
         for item in key['items']:
@@ -191,11 +220,20 @@ def read_plan(path):
     fields(drawn, PLAN_KEYS, PLAN_KEYS)
     if type(drawn['schema_version']) is not int or drawn['schema_version'] != 1 or drawn['kind'] != 'legal-proxy-calibration-plan':
         raise ValueError('Not a proxy calibration plan v1')
-    if not isinstance(drawn['packets'], list) or not isinstance(drawn['sampling'], list) or type(drawn['sampled_from']) is not int:
+    arms = drawn['arms']
+    if not isinstance(drawn['packets'], list) or not isinstance(drawn['sampling'], list) \
+            or type(drawn['seed']) is not int or any(type(drawn[name]) is not int or drawn[name] < 0 for name in ('size', 'sampled_from', 'unscored')) \
+            or not (arms is None or (isinstance(arms, list) and all(isinstance(arm, str) and ARM.fullmatch(arm) for arm in arms))):
         raise ValueError('Malformed proxy calibration plan')
+    for row in drawn['sampling']:
+        fields(row, ('outcome', 'model', 'candidates', 'drawn'), ('outcome', 'model', 'candidates', 'drawn'))
+        if row['outcome'] not in proxy_calibration.OUTCOMES or not isinstance(row['model'], str) \
+                or any(type(row[name]) is not int or row[name] < 0 for name in ('candidates', 'drawn')):
+            raise ValueError('Malformed proxy calibration plan')
     for packet in drawn['packets']:
         fields(packet, PACKET_KEYS, PACKET_KEYS)
-        if not isinstance(packet['item_ids'], list):
+        if not all(isinstance(packet[name], str) for name in PACKET_KEYS[:3]) or not isinstance(packet['item_ids'], list) \
+                or not all(isinstance(item, str) and ITEM_ID.fullmatch(item) for item in packet['item_ids']):
             raise ValueError('Malformed proxy calibration plan')
     return drawn
 
@@ -234,6 +272,8 @@ def report(drawn, sources, reviews):
         raise ValueError('A proxy calibration compares at most two reviewers')
     if len(version) > 1:
         raise ValueError('The reviews belong to different rubric versions')
+    if set(drawn['arms'] or ()) - {item['arm'] for key, _ in sources.values() for item in key['items']}:
+        raise ValueError('The plan names an arm that no packet item has')
     items, verdicts, agreed, critical_splits, adjudication_splits, pairs = [], 0, 0, 0, 0, []
     for packet in drawn['packets']:
         name = packet['name']
@@ -267,7 +307,7 @@ def report(drawn, sources, reviews):
     notes, extra = [], {'arms': drawn['arms'], 'unscored_items': drawn['unscored']}
     notes.append('Arms of the sample: ' + (', '.join(drawn['arms']) if drawn['arms'] else 'every arm of the packets') + '. '
                  f"{drawn['unscored']:,} packet items have no scored record and are no candidates.")
-    if len(tokens) == 2:
+    if len({label for entry in items for label in entry['verdicts']}) == 2:      # two reviewers with a complete review of a drawn output
         extra['dimension_agreement'] = {'verdicts': verdicts, 'agreed': agreed, 'raw_agreement': proxy_calibration.rounded(proxy_calibration.raw_agreement(pairs)),
                                         'kappa': proxy_calibration.rounded(proxy_calibration.cohen_kappa(pairs)),
                                         'critical_disagreements': critical_splits, 'adjudication_disagreements': adjudication_splits}
@@ -302,13 +342,13 @@ def _named(values, option, several=False):
 
 
 def _sources(args):
-    keys, details = _named(args.manifest, '--manifest'), _named(args.score_detail, '--score-detail')
-    if set(keys) != set(details):
-        raise ValueError('Every --manifest needs the --score-detail of the same name, and the reverse')
+    keys, manifests = _named(args.manifest, '--manifest'), _named(args.output_manifest, '--output-manifest')
+    if set(keys) != set(manifests):
+        raise ValueError('Every --manifest needs the --output-manifest of the same name, and the reverse')
     sources = {}
     for name, path in keys.items():
         key = read_key(path)
-        sources[name] = (key, read_details(details[name], key))
+        sources[name] = (key, read_details(manifests[name], key, args.suite))
     return sources
 
 
@@ -322,8 +362,9 @@ def main(argv=None):
     for command in (draw, compare):
         command.add_argument('--manifest', action='append', required=True, metavar='NAME=FILE',
                              help='the review key of one output manifest, under the name of its model')
-        command.add_argument('--score-detail', action='append', required=True, metavar='NAME=FILE',
-                             help='local/score-detail.jsonl of a score attempt of the manifest of that name')
+        command.add_argument('--output-manifest', action='append', required=True, metavar='NAME=FILE',
+                             help='local/output-manifest.json of the inference attempt of that name; its outputs are graded here')
+        command.add_argument('--suite', help='the suite lock of the outputs; defaults to the path each attempt was planned with')
         command.add_argument('--output', required=True, help='local directory outside the checkout and campaign attempts')
     draw.add_argument('--size', type=int, default=30, help='the number of outputs to draw; default 30')
     draw.add_argument('--seed', type=int, required=True, help='the seed of the draw; it is recorded in the plan and in the report')
@@ -331,6 +372,7 @@ def main(argv=None):
     compare.add_argument('--plan', required=True, help='plan.json of the sample')
     compare.add_argument('--review', action='append', required=True, metavar='NAME=FILE',
                          help='a review file of the packet of that name; give a name twice for two reviewers')
+    compare.add_argument('--replace', action='store_true', help='replace a report that exists; without it an existing report is kept')
     args = parser.parse_args(argv)
     out = Path(args.output).resolve()
     if args.command == 'plan':
@@ -343,14 +385,19 @@ def main(argv=None):
         print(f"Drew {sum(len(packet['item_ids']) for packet in drawn['packets'])} of {drawn['sampled_from']} outputs. "
               'Give the reviewers worklist.json and keep plan.json private.')
         return 0
-    for name in (EXPERIMENT + '.md', EXPERIMENT + '.json'):
-        contracts.check_output(out / name, 'The proxy calibration report')
+    targets = [contracts.check_output(out / name, 'The proxy calibration report') for name in (EXPERIMENT + '.md', EXPERIMENT + '.json')]
+    existing = [target.name for target in targets if target.exists()]
+    if existing and not args.replace:
+        raise ValueError(f"A report exists ({', '.join(existing)}): it is not overwritten; pass --replace to replace it")
+    drawn = read_plan(args.plan)
     sources, keys = _sources(args), _named(args.manifest, '--manifest')
+    if plan(sources, drawn['size'], drawn['seed'], arms=set(drawn['arms']) if drawn['arms'] else None) != drawn:
+        raise ValueError('The plan is not the draw of these manifests: name the manifests that it was drawn from')
     named = _named(args.review, '--review', several=True)
     if set(named) - set(sources):
         raise ValueError('Every --review needs the --manifest of the same name')
     reviews = {name: [grading.load_review(path, keys[name]) for path in paths] for name, paths in named.items()}
-    markdown, data = report(read_plan(args.plan), sources, reviews)
+    markdown, data = report(drawn, sources, reviews)
     page, twin = proxy_calibration.write_report(out, EXPERIMENT, markdown, data)
     print(f'Wrote {page.name} and {twin.name}. {CONSENT}')
     return 0

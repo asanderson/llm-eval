@@ -10,11 +10,17 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from llm_eval import proxy_calibration
 from llm_eval.common import read_json, write_json
 from llm_eval.experiments.legal_models import contracts, fixture, grading
 from llm_eval.experiments.legal_models import proxy_calibration as legal
+
+try:      # the campaign fixtures of the workflow tests: a real inference attempt with its output manifest
+    import test_legal_workflow as workflow_tests
+except ImportError:
+    from tests import test_legal_workflow as workflow_tests
 
 ROOT = Path(__file__).resolve().parents[1]
 ARM = 'lexical-eligible'
@@ -56,6 +62,13 @@ def sources():
     return {name: (KEYS[name], {(record['matter_id'], record['arm'], 0): record for record in DETAILS[name]}) for name in (ONE, TWO)}
 
 
+def graded(name, rubric=RUBRIC, lock='a' * 64):
+    """The records of a manifest as `read_details` gives them: with the rubric version and the lock digest of their suite."""
+    records = legal.Details(sources()[name][1])
+    records.rubric_version, records.suite_lock_sha256 = rubric, lock
+    return records
+
+
 def review_file(name, judged, token=TOKEN_A, **changes):
     """A review file of the packet of `name`. `judged` maps a matter to (verdict by dimension, {critical code: upheld})."""
     return {'schema_version': 1, 'kind': 'legal-review', 'reviewer': {'kind': 'human', 'reviewer_token': token, 'blind': True, 'prompt_version': None},
@@ -80,23 +93,16 @@ class Base(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        self.key_paths, self.detail_paths = {}, {}
+        self.key_paths = {}
         for name in (ONE, TWO):
             self.key_paths[name] = self.root / 'keys' / (name + '.json')
             write_json(self.key_paths[name], KEYS[name])
-            self.detail_paths[name] = self.score_attempt(name, KEYS[name]['output_manifest_sha256'])
+        # The command grades the outputs of a manifest itself (RegradeTests). Here that step gives the hand-built records.
+        self.manifest_paths = {name: self.root / 'attempts' / name / 'local' / 'output-manifest.json' for name in (ONE, TWO)}
 
-    def score_attempt(self, name, manifest_sha, folder='score', lock=None, rubric=RUBRIC):
-        """The private score detail of a score attempt, with the metadata that names the output manifest it scored, the
-        lock of its suite (by default an approved one) and the rubric version of that suite."""
-        lock = lock or sorted(contracts.approved_suites())[0]
-        attempt = self.root / folder / name / 'attempt'
-        (attempt / 'local').mkdir(parents=True)
-        (attempt / 'local/score-detail.jsonl').write_text(''.join(json.dumps(record, sort_keys=True) + '\n' for record in DETAILS[name]),
-                                                          encoding='utf-8', newline='\n')
-        write_json(attempt / 'metadata.json', {'mode': 'score', 'suite_lock_sha256': lock, 'rubric_version': rubric,
-                                               'inference': {'output_manifest_sha256': manifest_sha}})
-        return attempt / 'local/score-detail.jsonl'
+    def grading_step(self):
+        by_path = {str(path): name for name, path in self.manifest_paths.items()}
+        return patch.object(legal, 'read_details', side_effect=lambda manifest, key, lock=None: graded(by_path[str(manifest)]))
 
     def loaded(self, name, judged, token=TOKEN_A, **changes):
         path = self.root / 'reviews' / f'{name}-{token[:4]}.json'
@@ -108,7 +114,7 @@ class Base(unittest.TestCase):
 
     def run_main(self, *argv):
         out = io.StringIO()
-        with contextlib.redirect_stdout(out):
+        with self.grading_step(), contextlib.redirect_stdout(out):
             code = legal.main([str(value) for value in argv])
         return code, out.getvalue()
 
@@ -192,25 +198,17 @@ class PlanTests(Base):
             legal.plan({ONE: (KEYS[ONE], {})}, 4, 7)
         with self.assertRaisesRegex(ValueError, 'Two manifests name one packet'):
             legal.plan({ONE: found[ONE], 'again': found[ONE]}, 4, 7)
+        pending = {**KEYS[ONE], 'items': [item for item in KEYS[ONE]['items'] if item['matter_id'] == 'm6']}      # no grader entry
         with self.assertRaisesRegex(ValueError, 'No candidate: no packet item has a scored record'):
-            legal.plan({ONE: found[ONE]}, 4, 7, arms={'reference'})
+            legal.plan({ONE: (pending, found[ONE][1])}, 4, 7, arms={ARM})
         self.assertEqual(legal.read_key(self.key_paths[ONE]), KEYS[ONE])
-        self.assertEqual(legal.read_details(self.detail_paths[ONE], KEYS[ONE]), found[ONE][1])
-        with self.assertRaisesRegex(ValueError, 'Score detail belongs to another output manifest'):
-            legal.read_details(self.detail_paths[ONE], KEYS[TWO])
-        self.assertEqual(legal.read_details(self.detail_paths[ONE], KEYS[ONE]).rubric_version, RUBRIC)
-        # Grader outcomes leave the plugin only for the suites of the reviewed list: another suite is refused.
-        manifest = KEYS[ONE]['output_manifest_sha256']
-        with self.assertRaisesRegex(ValueError, '^Proxy calibration reads approved suites only: the grader outcomes of another suite may not '
-                                                'leave the plugin$'):
-            legal.read_details(self.score_attempt(ONE, manifest, folder='declared', lock='f' * 64), KEYS[ONE])
-        with self.assertRaisesRegex(ValueError, '^Score attempt names no rubric version$'):
-            legal.read_details(self.score_attempt(ONE, manifest, folder='unnamed', rubric=None), KEYS[ONE])
-        stray = self.root / 'stray' / 'local' / 'score-detail.jsonl'      # no attempt metadata beside it
-        stray.parent.mkdir(parents=True)
-        stray.write_text('', encoding='utf-8')
-        with self.assertRaisesRegex(ValueError, 'Score detail is not in a score attempt'):
-            legal.read_details(stray, KEYS[ONE])
+        # An arm that no packet item has would be printed in the report as an arm of the sample: free text of the operator.
+        with self.assertRaisesRegex(ValueError, r'^No packet item has the arm: gemma \(ollama\), hybrid$'):
+            legal.plan(found, 4, 7, arms={ARM, 'hybrid', 'gemma (ollama)'})
+        # One rubric version holds every review of a sample, so its manifests are of one suite.
+        with self.assertRaisesRegex(ValueError, '^A sample is drawn from the manifests of one suite$'):
+            legal.plan({ONE: (KEYS[ONE], graded(ONE)), TWO: (KEYS[TWO], graded(TWO, lock='b' * 64))}, 4, 7)
+        self.assertEqual(legal.plan({name: (KEYS[name], graded(name)) for name in (ONE, TWO)}, 8, 7, arms={ARM}), self.drawn())
         for message, change in (('Not a review key v1', {'kind': 'legal-review'}), ('Malformed review key', {'items': {}}),
                                 ('Review key repeats an item', {'items': KEYS[ONE]['items'][:1] * 2}),
                                 ('Malformed review key item', {'items': [{**KEYS[ONE]['items'][0], 'repetition': '0'}]})):
@@ -241,7 +239,12 @@ class ReportTests(Base):
                      legal.VERDICT_RULE, legal.BLIND, legal.CONSENT, 'Arms of the sample: lexical-eligible. 1 packet items have no scored record and are no candidates.',
                      '| Proxy outcome | Judgments | Failed dimensions | Upheld critical codes |'):
             self.assertIn(line, text)
-        self.assertIn('It was not blind to the flags of the proxy: the packet shows the critical codes of each output', legal.BLIND)
+        for limit in ('It was not blind to the proxy: the packet shows the critical codes of each output',
+                      'an output with a critical code is a fail of the proxy',
+                      'a reviewer who used them could recompute the whole deterministic verdict',
+                      'A reviewer may also guess the arm of an output from its content.'):
+            self.assertIn(limit, legal.BLIND)
+        self.assertNotIn('blind to the model, the arm', legal.BLIND)
         self.assertTrue(text.endswith('\n## Decision\n\n' + proxy_calibration.DECISION_SENTENCE + '\n'))
 
     def test_two_reviewers_and_their_agreement_by_item_and_by_dimension(self):
@@ -313,19 +316,38 @@ class ReportTests(Base):
         # No free text of a hand-filled review reaches the report, and a review is held to the rubric of the scored suite.
         with self.assertRaisesRegex(ValueError, '^rubric_version must be a version string$'):
             legal.report(plan, found, {ONE: [self.loaded(ONE, A_ONE, rubric_version='v1 reviewed by a named person')]})
-        bound = {name: (key, legal.read_details(self.detail_paths[name], key)) for name, (key, _) in found.items()}
+        bound = {name: (key, graded(name)) for name, (key, _) in found.items()}
         with self.assertRaisesRegex(ValueError, '^Review belongs to another rubric version$'):
             legal.report(plan, bound, {ONE: [self.loaded(ONE, A_ONE, rubric_version='toy-rubric-2')]})
         reviews = {ONE: [self.loaded(ONE, A_ONE)], TWO: [self.loaded(TWO, A_TWO)]}
         self.assertEqual(legal.report(plan, bound, reviews), legal.report(plan, found, reviews))
         with self.assertRaisesRegex(ValueError, 'The plan names an item that the key or the score detail does not hold'):
             legal.report(plan, {ONE: (KEYS[ONE], {}), TWO: found[TWO]}, {})
+        with self.assertRaisesRegex(ValueError, '^The plan names an arm that no packet item has$'):
+            legal.report({**plan, 'arms': [ARM, 'gemma']}, found, reviews)
+        # A reviewer without a complete review of a drawn output is no second reviewer of the report.
+        three = {matter: ({dimension: verdict for dimension, verdict in verdicts.items() if dimension != 'sufficiency'}, codes)
+                 for matter, (verdicts, codes) in A_ONE.items()}
+        text, data = legal.report(plan, found, {ONE: [self.loaded(ONE, A_ONE), self.loaded(ONE, three, TOKEN_B)], TWO: [self.loaded(TWO, A_TWO)]})
+        self.assertEqual((data['reviewers'], 'dimension_agreement' in data, 'On single dimension verdicts' in text), (1, False, False))
 
 
 class CommandTests(Base):
     def plan_arguments(self, output):
-        return ['plan', *self.named('--manifest', self.key_paths), *self.named('--score-detail', self.detail_paths), '--arm', ARM,
+        return ['plan', *self.named('--manifest', self.key_paths), *self.named('--output-manifest', self.manifest_paths), '--arm', ARM,
                 '--output', output, '--seed', 7, '--size', 8]
+
+    def report_arguments(self, plan, output, reviews):
+        return ['report', '--plan', plan, *self.named('--manifest', self.key_paths), *self.named('--output-manifest', self.manifest_paths),
+                *(word for name, paths in reviews.items() for path in paths for word in ('--review', f'{name}={path}')), '--output', output]
+
+    def filled(self):
+        reviews = {}
+        for name, judged, token in ((ONE, A_ONE, TOKEN_A), (ONE, B_ONE, TOKEN_B), (TWO, A_TWO, TOKEN_A), (TWO, B_TWO, TOKEN_B)):
+            path = self.root / 'filled' / f'{name}-{token[:4]}.json'
+            write_json(path, review_file(name, judged, token))
+            reviews.setdefault(name, []).append(path)
+        return reviews
 
     def test_plan_and_report_through_the_command(self):
         private = self.root / 'private'
@@ -337,15 +359,9 @@ class CommandTests(Base):
         self.assertEqual((legal.read_plan(private / 'plan.json'), read_json(private / 'worklist.json')), (plan, legal.worklist(plan)))
         with self.assertRaisesRegex(ValueError, 'The output directory holds a plan: a drawn sample is not overwritten'):
             self.run_main(*self.plan_arguments(private))
-        reviews = {}
-        for name, judged, token in ((ONE, A_ONE, TOKEN_A), (ONE, B_ONE, TOKEN_B), (TWO, A_TWO, TOKEN_A), (TWO, B_TWO, TOKEN_B)):
-            path = self.root / 'filled' / f'{name}-{token[:4]}.json'
-            write_json(path, review_file(name, judged, token))
-            reviews.setdefault(name, []).append(path)
-        review_arguments = [word for name, paths in reviews.items() for path in paths for word in ('--review', f'{name}={path}')]
+        reviews = self.filled()
         output = self.root / 'calibration'
-        code, out = self.run_main('report', '--plan', private / 'plan.json', *self.named('--manifest', self.key_paths),
-                                  *self.named('--score-detail', self.detail_paths), *review_arguments, '--output', output)
+        code, out = self.run_main(*self.report_arguments(private / 'plan.json', output, reviews))
         self.assertEqual((code, out), (0, 'Wrote legal-models.md and legal-models.json. A legal report is published only with the written consent of '
                                           'the repository owner.\n'))
         self.assertEqual(sorted(path.name for path in output.iterdir()), ['legal-models.json', 'legal-models.md'])
@@ -361,10 +377,44 @@ class CommandTests(Base):
                  'decided_on': '2027-02-01', 'report': 'docs/results/proxy-calibration/legal-models.md', **{key: data[key] for key in proxy_calibration.FIGURES}}
         proxy_calibration.validate({'schema_version': 1, 'proxies': [entry]})
         self.assertEqual(proxy_calibration.check(checkout, [entry]), [])
+        # A report that exists is kept. --replace writes the new one, here of reviewer A alone.
+        before = (output / 'legal-models.json').read_bytes()
+        alone = {name: paths[:1] for name, paths in reviews.items()}
+        with self.assertRaisesRegex(ValueError, r'^A report exists \(legal-models.md, legal-models.json\): it is not overwritten; pass --replace to replace it$'):
+            self.run_main(*self.report_arguments(private / 'plan.json', output, alone))
+        self.assertEqual((output / 'legal-models.json').read_bytes(), before)
+        self.assertEqual(self.run_main(*self.report_arguments(private / 'plan.json', output, alone), '--replace')[0], 0)
+        self.assertEqual(read_json(output / 'legal-models.json')['reviewers'], 1)
+        self.assertEqual(sorted(path.name for path in output.iterdir()), ['legal-models.json', 'legal-models.md'])      # no temporary file stays
+
+    def test_the_report_takes_only_the_plan_that_is_the_draw_of_its_manifests(self):
+        private = self.root / 'private'
+        self.run_main(*self.plan_arguments(private))
+        plan = read_json(private / 'plan.json')
+        # (Another seed alone is still the draw here: with every candidate drawn, the seed changes nothing but its own field.)
+        changes = ({'size': 4}, {'arms': None}, {'sampled_from': 80}, {'unscored': 0},
+                   {'packets': [{**plan['packets'][0], 'item_ids': plan['packets'][0]['item_ids'][:2]}, plan['packets'][1]]})
+        for index, change in enumerate(changes):
+            with self.subTest(change=sorted(change)):
+                write_json(self.root / f'edited-{index}.json', {**plan, **change})
+                with self.assertRaisesRegex(ValueError, '^The plan is not the draw of these manifests: name the manifests that it was drawn from$'):
+                    self.run_main(*self.report_arguments(self.root / f'edited-{index}.json', self.root / f'report-{index}', self.filled()))
+                self.assertFalse((self.root / f'report-{index}').exists())
+        # What a report prints or adds up from a plan has its type, whatever else the plan holds.
+        for index, change in enumerate(({'arms': ['gemma (ollama)']}, {'unscored': 'none'}, {'seed': '7'}, {'size': -1},
+                                        {'sampling': [{**plan['sampling'][0], 'outcome': 'model-one passes'}, *plan['sampling'][1:]]},
+                                        {'packets': [{**plan['packets'][0], 'item_ids': ['m1']}, plan['packets'][1]]})):
+            with self.subTest(malformed=sorted(change)):
+                write_json(self.root / f'malformed-{index}.json', {**plan, **change})
+                with self.assertRaisesRegex(ValueError, '^Malformed proxy calibration plan$'):
+                    legal.read_plan(self.root / f'malformed-{index}.json')
 
     def test_no_file_is_written_into_a_repository_an_attempt_or_a_scanned_directory(self):
-        attempt = self.detail_paths[ONE].parent.parent
-        (attempt / 'requests.jsonl').write_text('', encoding='utf-8')      # the score attempt has its public rows
+        attempt = self.root / 'score' / ONE / 'attempt'      # an attempt directory: it has its job, its rows and its local files
+        (attempt / 'local').mkdir(parents=True)
+        for name in ('job.json', 'metadata.json'):
+            write_json(attempt / name, {})
+        (attempt / 'requests.jsonl').write_text('', encoding='utf-8')
         (self.root / 'repository' / '.git').mkdir(parents=True)      # any repository, and so its docs/results too
         refused = [(self.root / 'repository' / 'docs/results/proxy-calibration', 'inside the repository'),
                    (self.root / 'reports' / 'calibration', 'under a directory the report builder scans'),
@@ -375,25 +425,111 @@ class CommandTests(Base):
                 with self.assertRaisesRegex(ValueError, 'The proxy calibration plan must not be written ' + reason):
                     self.run_main(*self.plan_arguments(output))
                 with self.assertRaisesRegex(ValueError, 'The proxy calibration report must not be written ' + reason):
-                    self.run_main('report', '--plan', self.root / 'plan.json', *self.named('--manifest', self.key_paths),
-                                  *self.named('--score-detail', self.detail_paths), '--review', f'{ONE}={self.root / "review.json"}', '--output', output)
+                    self.run_main(*self.report_arguments(self.root / 'plan.json', output, {ONE: [self.root / 'review.json']}))
                 self.assertFalse(output.exists())
 
-    def test_the_command_needs_a_score_detail_for_every_manifest(self):
-        with self.assertRaisesRegex(ValueError, 'Every --manifest needs the --score-detail of the same name, and the reverse'):
-            self.run_main('plan', *self.named('--manifest', self.key_paths), '--score-detail', f'{ONE}={self.detail_paths[ONE]}',
+    def test_the_command_needs_an_output_manifest_for_every_review_key(self):
+        with self.assertRaisesRegex(ValueError, 'Every --manifest needs the --output-manifest of the same name, and the reverse'):
+            self.run_main('plan', *self.named('--manifest', self.key_paths), '--output-manifest', f'{ONE}={self.manifest_paths[ONE]}',
                           '--output', self.root / 'out', '--seed', 7)
         with self.assertRaisesRegex(ValueError, '--manifest names model-one twice'):
             self.run_main('plan', *self.named('--manifest', self.key_paths), '--manifest', f'{ONE}={self.key_paths[ONE]}',
-                          *self.named('--score-detail', self.detail_paths), '--output', self.root / 'out', '--seed', 7)
+                          *self.named('--output-manifest', self.manifest_paths), '--output', self.root / 'out', '--seed', 7)
         with self.assertRaisesRegex(ValueError, '--manifest takes NAME=FILE'):
-            self.run_main('plan', '--manifest', str(self.key_paths[ONE]).replace('=', ''), *self.named('--score-detail', self.detail_paths),
+            self.run_main('plan', '--manifest', str(self.key_paths[ONE]).replace('=', ''), *self.named('--output-manifest', self.manifest_paths),
                           '--output', self.root / 'out', '--seed', 7)
-        other = self.score_attempt(ONE, 'f' * 64, folder='other-score')      # the score detail of another output manifest
-        with self.assertRaisesRegex(ValueError, 'Score detail belongs to another output manifest'):
-            self.run_main('plan', *self.named('--manifest', self.key_paths), '--score-detail', f'{ONE}={other}', '--score-detail',
-                          f'{TWO}={self.detail_paths[TWO]}', '--output', self.root / 'out', '--seed', 7)
         self.assertFalse((self.root / 'out').exists())
+
+
+class RegradeTests(workflow_tests.CampaignBase):
+    """The command against a real inference attempt: it verifies the suite from disk, grades the pinned outputs itself and
+    believes no label of a file."""
+    def setUp(self):
+        super().setUp()
+        self.attempt = self.source(arms=(ARM,))
+        self.manifest = self.attempt / 'local/output-manifest.json'
+        self.review_path, self.key_path = self.review(self.attempt)
+        self.key = legal.read_key(self.key_path)
+        # The suite of the campaign fixture is a relocked part of the shipped suite: it is on no reviewed list.
+        self.listed = {self.suite['lock_sha256']: {'benchmark_id': self.suite['lock']['benchmark_id'], 'fixture_export': True}}
+
+    def approved(self, **changes):
+        entry = {**self.listed[self.suite['lock_sha256']], **changes}
+        return patch.object(contracts, 'approved_suites', return_value={self.suite['lock_sha256']: entry})
+
+    def test_a_suite_that_is_not_an_approved_fixture_suite_is_refused(self):
+        self.assertNotIn(self.suite['lock_sha256'], contracts.approved_suites())
+        message = '^Proxy calibration is limited to approved fixture suites: the grader outcomes of another suite may not leave the plugin$'
+        with self.assertRaisesRegex(ValueError, message):
+            legal.read_details(self.manifest, self.key)
+        for change in ({'fixture_export': False}, {'benchmark_id': 'another-benchmark'}):
+            with self.subTest(change=change), self.approved(**change), self.assertRaisesRegex(ValueError, message):
+                legal.read_details(self.manifest, self.key)
+        # Through the command, for plan and for report, and nothing is written.
+        private = self.path / 'private'
+        arguments = ['--manifest', f'm={self.key_path}', '--output-manifest', f'm={self.manifest}']
+        with self.assertRaisesRegex(ValueError, message):
+            legal.main(['plan', *arguments, '--output', str(private), '--seed', '7'])
+        with self.approved():      # a plan that was drawn while the suite was listed
+            write_json(self.path / 'plan.json', legal.plan({'m': (self.key, legal.read_details(self.manifest, self.key))}, 30, 7))
+        with self.assertRaisesRegex(ValueError, message):
+            legal.main(['report', '--plan', str(self.path / 'plan.json'), *arguments, '--review', f'm={self.review_path}',
+                        '--output', str(self.path / 'calibration')])
+        self.assertFalse(private.exists() or (self.path / 'calibration').exists())
+
+    def test_the_outputs_are_graded_from_the_pinned_files_and_no_score_detail_is_read(self):
+        scored, _ = self.score(self.attempt)      # a score job of the same manifest, for comparison only
+        written = workflow_tests.lines(scored / 'local/score-detail.jsonl')
+        with self.approved():
+            details = legal.read_details(self.manifest, self.key)
+            self.assertEqual((details.rubric_version, details.suite_lock_sha256),
+                             (self.suite['rubric']['rubric_version'], self.suite['lock_sha256']))
+            self.assertLessEqual({(item['matter_id'], item['arm'], item['repetition']) for item in self.key['items']}, set(details))
+            # They are the records that a score job of the same manifest writes.
+            self.assertEqual(json.loads(json.dumps(list(details.values()), sort_keys=True)), json.loads(json.dumps(written, sort_keys=True)))
+            # The score attempt is no input: its files can say anything.
+            (scored / 'local/score-detail.jsonl').write_text('not the records\n', encoding='utf-8')
+            write_json(scored / 'metadata.json', {'suite_lock_sha256': 'f' * 64, 'rubric_version': 'made up'})
+            self.assertEqual(legal.read_details(self.manifest, self.key), details)
+            # A key of another manifest, and a key whose packet is not that of these outputs.
+            with self.assertRaisesRegex(ValueError, '^Review key belongs to another output manifest$'):
+                legal.read_details(self.manifest, {**self.key, 'output_manifest_sha256': 'f' * 64})
+            with self.assertRaisesRegex(ValueError, '^Review key does not match the outputs of its manifest$'):
+                legal.read_details(self.manifest, {**self.key, 'packet_sha256': 'f' * 64})
+            with self.assertRaisesRegex(ValueError, '^Review key does not match the outputs of its manifest$'):
+                legal.read_details(self.manifest, {**self.key, 'items': self.key['items'][1:]})
+            # A pinned output that changed after the manifest was written stops the grading.
+            outputs = self.attempt / 'local/candidate-outputs.jsonl'
+            outputs.write_bytes(outputs.read_bytes() + b'\n')
+            with self.assertRaises(ValueError):
+                legal.read_details(self.manifest, self.key)
+
+    def test_plan_and_report_of_a_real_attempt_through_the_command(self):
+        private, output = self.path / 'private', self.path / 'calibration'
+        arguments = ['--manifest', f'm={self.key_path}', '--output-manifest', f'm={self.manifest}']
+        out = io.StringIO()
+        with self.approved(), contextlib.redirect_stdout(out):
+            self.assertEqual(legal.main(['plan', *arguments, '--arm', ARM, '--output', str(private), '--seed', '7']), 0)
+            plan = read_json(private / 'plan.json')
+            self.assertEqual(legal.main(['report', '--plan', str(private / 'plan.json'), *arguments, '--review', f'm={self.review_path}',
+                                         '--output', str(output)]), 0)
+        items = [item for item in self.key['items'] if item['arm'] == ARM]
+        drawn = plan['sampled_from']
+        self.assertGreater(drawn, 0)
+        self.assertEqual((plan['arms'], drawn + plan['unscored'], len(plan['packets'][0]['item_ids'])), ([ARM], len(items), drawn))
+        data = read_json(output / 'legal-models.json')
+        self.assertEqual((data['experiment'], data['rubric_version'], data['reviewers'], data['reviewed_items'], data['sampled_from']),
+                         ('legal-models', self.suite['rubric']['rubric_version'], 1, drawn, drawn))
+        self.assertEqual(sum(data['confusion'].values()), drawn)      # the review of the packet is complete on every drawn output
+        text = (output / 'legal-models.md').read_text(encoding='utf-8')
+        for hidden in (*self.MATTERS, *(item['item_id'] for item in self.key['items']), self.key['packet_sha256']):
+            self.assertNotIn(hidden, text)
+        # A review written for another rubric version is refused: the version is that of the verified suite.
+        review = read_json(self.review_path)
+        write_json(self.path / 'other-rubric.json', {**review, 'rubric_version': 'another-rubric-1'})
+        with self.approved(), self.assertRaisesRegex(ValueError, '^Review belongs to another rubric version$'):
+            legal.main(['report', '--plan', str(private / 'plan.json'), *arguments, '--review', f"m={self.path / 'other-rubric.json'}",
+                        '--output', str(self.path / 'second')])
 
 
 if __name__ == '__main__':
