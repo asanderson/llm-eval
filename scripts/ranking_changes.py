@@ -10,6 +10,8 @@ PAGE = 'docs/RANKINGS.md'
 REPORT = re.compile(r'\[([^]]+)\]\((results/[^ )]+)(?: "Job [^"]*")?\)')
 STATUS = ('No published jobs', 'Synthetic fixtures only.', 'No complete, eligible measurement',
           'No recommendation.', 'No model and server combination', 'No aggregate.')
+# Paragraphs that stand between the workload description and its table: the tie label, the Suite line and the Not ranked line.
+PARAGRAPHS = ('**Tied on quality; ordered by speed.**', 'Suite: ', 'Not ranked:')
 
 
 def tables(text, *, docs=None):
@@ -28,8 +30,9 @@ def tables(text, *, docs=None):
             profile, scope = line[4:], None
         elif line.startswith(STATUS):
             groups.setdefault((experiment, profile), []).append(line)
-        elif line.startswith('Not ranked:'):
-            # The pairs without a row are coverage: compared as a line of their own. The workload description stays the scope.
+        elif line.startswith(PARAGRAPHS):
+            # The pairs without a row are coverage, and the label and the suite describe the test: each is compared as a
+            # line of its own. The workload description stays the scope.
             groups.setdefault((experiment, profile), []).append(line)
         elif line.startswith('| Rank |'):
             # The preceding workload description identifies the inputs underlying the scores.

@@ -18,6 +18,7 @@ def compare(study, draws=5000, seed=1):
         raise ValueError('Use at least 1000 bootstrap draws')
     groups = {}
     seen = set()
+    discordant = 0      # items on which the two arms differ: what a later study is sized from
     for item in study['items']:
         key, source = item['id'], item['source']
         if not isinstance(key, str) or not key or key in seen or not isinstance(source, str) or not source:
@@ -28,6 +29,7 @@ def compare(study, draws=5000, seed=1):
             raise ValueError('Both arms need nonnegative event counts and a positive shared denominator')
         if direction == 'higher' and max(ref, cand) > denom:
             raise ValueError('Correct answers cannot exceed the number of scored opportunities')
+        discordant += ref != cand
         delta, weight = groups.get(source, (0, 0))
         groups[source] = (delta + cand - ref, weight + denom)
     if not groups:
@@ -35,7 +37,7 @@ def compare(study, draws=5000, seed=1):
     values = [groups[k] for k in sorted(groups)]
     def rate(pairs):
         return sum(p[0] for p in pairs) / sum(p[1] for p in pairs)
-    result = {'items': len(seen), 'sources': len(groups), 'candidate_minus_reference': rate(values),
+    result = {'items': len(seen), 'sources': len(groups), 'discordant_items': discordant, 'candidate_minus_reference': rate(values),
               'interval95': None, 'quality_margin': 'insufficient independent sources'}
     if len(groups) >= minimum:
         rng = random.Random(seed)
