@@ -75,6 +75,37 @@ To evaluate a prior transcription or visual-analysis output, freeze its relevant
 
 To define a new taxonomy, add it and a separately labeled corpus in a new suite. Do not tune descriptions against this suite and then interpret its score as held-out performance. Compare models only on the same suite, taxonomy hash, prompts, mode, and generation settings.
 
+## Freeze a held-out suite
+
+The original suite is a pilot: its 14 items are public, and most eligible pairs tie on it. A held-out suite is frozen outside the repository from a local file of labelled rows. The helper reads local files only and downloads nothing. The [suite cards](../../docs/TEST_DATA.md#suite-cards) list the suites that exist.
+
+```bash
+python -m llm_eval.experiments.categorization.prepare --input PATH/rows.jsonl --taxonomy PATH/taxonomy.json \
+  --output PATH/held-out --id held-out-v1 --frozen-on 2027-01-15 \
+  --license "The licence of the rows, as their owners state it" --origin "Where the rows came from" \
+  --sample 200 --seed 1 --source-field source
+```
+
+`rows.jsonl` holds one JSON object per item. `taxonomy.json` holds the `taxonomy` object of the [suite contract](#frozen-suite-contract): `id`, `unknown_label` and `classes`.
+
+| Field of a row | Meaning |
+|---|---|
+| `id` | Unique task identifier |
+| `mode` | `single-label` or `multi-label` |
+| `kind` | `text`, `transcript`, or `visual-evidence` |
+| `text` | The content to classify; it becomes the input file of the task |
+| `labels` | The gold class IDs |
+| `source` | The original source of the item, such as a conversation or a document. `--source-field` names another field |
+| `category` | Optional reporting cohort; the kind when absent |
+
+The helper writes `held-out-v1/suite.json` and one file per item under `held-out-v1/inputs/` in the output folder, then loads the suite with the loader of this experiment. Then it writes `held-out-v1/sources.json`: the SHA-256 of the suite file and the source of every item. The suite file does not name that file, so no run reads or publishes it. Keep it with the suite: a [paired analysis](../../docs/TEST_DATA.md#run-a-paired-analysis) resamples whole sources and needs the source of each item. A suite that does not load is removed again. It refuses three things: an output folder inside a checkout of this repository, a suite folder that already holds files, and a row without a source.
+
+`--sample N` draws whole sources. The sources are put in the order of the SHA-256 of the seed and the source name, and are taken in that order until at least N rows are reached. All rows of a taken source stay in the suite, so it can hold more than N rows. Without `--sample` every row is kept. The same input and arguments give the same bytes. The freeze date comes from `--frozen-on` and never from the clock.
+
+The helper prints a suite card as JSON: role `held-out`, location `outside`, the item count, the number of distinct sources, the split rule in one or two sentences, the freeze date, the licence, the origin and the SHA-256 of the suite file, which is the suite hash that request rows record. The card holds no text and no label. Add it to `catalog/suites.json` and run `python scripts/suite_cards.py` ([suite cards](../../docs/TEST_DATA.md#suite-cards)). `--source-unit` sets what the card calls one source; the default is `original sources`. Size the suite before you freeze it: see [Freeze a held-out suite](../../docs/TEST_DATA.md#freeze-a-held-out-suite) in the test-data guide.
+
+A run on the new suite is a comparison version of its own and never shares a table with the pilot. It takes the tables of this experiment for both label modes at once: when five pairs are eligible on it in the combined table, with the same context and output limits in both modes ([selection rules](../../docs/RESULTS.md#how-the-top-five-are-selected)). Until then the pilot keeps the combined table and the first place among the tables by workload, and the runs on the new suite have tables of their own there.
+
 ## Response contract
 
 The only accepted output is one JSON object containing exactly `labels` and `abstain`:

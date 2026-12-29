@@ -430,10 +430,11 @@ class NotRankedTests(unittest.TestCase):
 
     def test_the_table_counts_the_pairs_that_are_not_ranked_after_its_scope(self):
         lines = rankings.table('categorization', both_modes(self.runs()))
-        self.assertIn('**Best quality · 2 of 2 eligible pairs.**', lines[0])
-        self.assertEqual(lines[1:4], ['', 'Not ranked: 8 pairs. 2 cut at the output cap · 1 invalid output · 1 cut at the cap and invalid output · '
+        self.assertIn('**Best quality · 2 of 2 eligible pairs (100%).**', lines[0])
+        self.assertTrue(lines[2].startswith('**Tied on quality; ordered by speed.** 2 of 2 eligible pairs'))      # the two pairs tie
+        self.assertEqual(lines[3:6], ['', 'Not ranked: 8 pairs. 2 cut at the output cap · 1 invalid output · 1 cut at the cap and invalid output · '
                                       '1 with request errors · 2 not run on every workload · 1 other', ''])
-        self.assertTrue(lines[4].startswith('| Rank |'))
+        self.assertTrue(lines[6].startswith('| Rank |'))
         one = [scored('summarization', 'a'), failed(scored('summarization', 'b-json'), 'invalid')]
         lines = rankings.table('summarization', list(rankings.cohorts(one)))
         self.assertEqual(lines[1:4], ['', 'Not ranked: 1 pair. 1 invalid output', ''])      # nonzero parts only, and the singular
@@ -449,6 +450,319 @@ class NotRankedTests(unittest.TestCase):
         lines = rankings.table('categorization', both_modes([labels('x', SINGLE), labels('y', MULTI), failed(labels('y', SINGLE), 'cap')]))
         self.assertEqual(lines, ['No model and server combination completed every workload.', '',
                                  'Not ranked: 2 pairs. 1 cut at the output cap · 1 not run on every workload'])
+
+
+def on_suite(record, *hashes, **named):
+    """The same job on other suites: only the suite hashes of its observation differ. Keywords give the hashes by suite name."""
+    return {**record, 'observation': {**record['observation'], 'suites': named or {'test': list(hashes)}}}
+
+
+def card(name, role='pilot', *hashes, **changes):
+    """A suite card with the fields that the top five read."""
+    value = {'id': name, 'experiment': 'categorization', 'role': role, 'location': 'repository' if role == 'pilot' else 'outside',
+             'suite_sha256': list(hashes), 'items': 14, 'item_unit': 'items', 'independent_sources': 1, 'source_unit': 'authored scenarios'}
+    return {**value, **changes}
+
+
+class TieTests(unittest.TestCase):
+    LABEL = ('**Tied on quality; ordered by speed.** {} of {} eligible pairs share the best quality scores, more than 20% of them. '
+             'This test does not separate them: the order among them is by time alone.')
+
+    def table(self, tied, total):
+        """The jobs and the table of `total` eligible pairs of which the first `tied` share the best score."""
+        runs = [job(f'm{i:02d}', 10 if i < tied else 9, i + 1) for i in range(total)]
+        return runs, rankings.table('model-offloading', list(rankings.cohorts(runs)))
+
+    def test_the_scope_line_gives_the_share_of_the_tied_pairs(self):
+        for tied, total, share in ((2, 2, '100%'), (3, 10, '30%'), (2, 10, '20%'), (1, 1, '100%'), (1, 3, '33%')):
+            with self.subTest(tied=tied, total=total):
+                _, lines = self.table(tied, total)
+                self.assertTrue(lines[0].endswith(f' **Best quality · {tied} of {total} eligible pairs ({share}).**'), lines[0])
+
+    def test_a_table_is_labelled_when_two_or_more_pairs_tie_above_the_agreed_share(self):
+        self.assertEqual(rankings.TIE_SHARE, 0.20)
+        # 2 of 10 is exactly the agreed share: not labelled. 9 of 44 prints as 20% and is above it: the exact fraction decides.
+        for tied, total, labelled in ((2, 2, True), (3, 10, True), (2, 10, False), (1, 1, False), (1, 3, False), (9, 44, True)):
+            with self.subTest(tied=tied, total=total):
+                runs, lines = self.table(tied, total)
+                found = [line for line in lines if line.startswith('**Tied on quality')]
+                self.assertEqual(found, [self.LABEL.format(tied, total)] if labelled else [])
+                rows = rankings.eligible_pairs('model-offloading', list(rankings.cohorts(runs)))
+                self.assertEqual(rankings.tie(rows), (tied, tied / total, labelled))
+                if labelled:      # a paragraph of its own, directly after the scope line
+                    self.assertEqual(lines[1:4], ['', found[0], ''])
+                    self.assertTrue(lines[4].startswith('| Rank |'))
+                else:
+                    self.assertEqual(lines[1], '')
+                    self.assertTrue(lines[2].startswith('| Rank |'))
+        self.assertIn('eligible pairs (20%).**', self.table(9, 44)[1][0])
+        self.assertEqual(rankings.tie([]), (0, 0.0, False))
+
+    def test_the_label_stands_before_the_not_ranked_line_and_the_page_states_the_rule(self):
+        runs = [scored('summarization', 'a'), scored('summarization', 'b'), failed(scored('summarization', 'c-json'), 'invalid')]
+        lines = rankings.table('summarization', list(rankings.cohorts(runs)))
+        self.assertIn('**Best quality · 2 of 2 eligible pairs (100%).**', lines[0])
+        self.assertEqual(lines[1:6], ['', self.LABEL.format(2, 2), '', 'Not ranked: 1 pair. 1 invalid output', ''])
+        self.assertTrue(lines[6].startswith('| Rank |'))
+        page = rankings.render(runs)
+        self.assertIn('eligible pairs (100%).**\n\n**Tied on quality; ordered by speed.** 2 of 2 eligible pairs', page)
+        self.assertIn('by time alone.\n\nNot ranked: 1 pair. 1 invalid output\n\n| Rank |', page)
+        self.assertIn('where two or more pairs tie and the share is above 20% the table is labelled "Tied on quality; ordered by speed"', page)
+        self.assertNotIn('\n**Tied on quality', rankings.render(runs[:1]))      # one best pair: the introduction names the label, no table has it
+
+
+class SuiteCardTests(unittest.TestCase):
+    PILOT = card('toy-pilot-v1', 'pilot', 'suite')
+    HELD = card('toy-held-out-v1', 'held-out', 'new', items=240, independent_sources=60, source_unit='conversations')
+    LINE = 'Suite: [toy-pilot-v1](TEST_DATA.md#suite-cards) · pilot · the whole suite has 14 items from 1 independent source (authored scenarios)'
+
+    def suite_lines(self, lines):
+        return [line for line in lines if line.startswith('Suite: ')]
+
+    def test_a_table_names_the_card_of_its_suite_once_after_the_scope_line(self):
+        runs = [labels('a', MULTI), labels('a', SINGLE), labels('b', MULTI), labels('b', SINGLE, quality=.6)]
+        lines = rankings.table('categorization', both_modes(runs), [self.PILOT, self.HELD])
+        self.assertEqual(lines[1:4], ['', self.LINE, ''])      # both workloads are of one suite: its card is named once
+        self.assertTrue(lines[4].startswith('| Rank |'))
+        for cards in (None, [], [self.HELD]):      # no card lists the suite hash of these jobs: no line
+            with self.subTest(cards=cards):
+                self.assertEqual(self.suite_lines(rankings.table('categorization', both_modes(runs), cards)), [])
+        self.assertEqual(rankings.table('categorization', both_modes(runs)), rankings.table('categorization', both_modes(runs), []))
+
+    def test_the_suite_line_stands_after_the_label_and_before_the_not_ranked_line(self):
+        runs = [scored('summarization', 'a'), scored('summarization', 'b'), failed(scored('summarization', 'c-json'), 'invalid')]
+        lines = rankings.table('summarization', list(rankings.cohorts(runs)), [self.PILOT])
+        self.assertEqual([line.split(' ')[0] for line in lines[2:7:2]], ['**Tied', 'Suite:', 'Not'])
+        self.assertEqual((lines[4], lines[7]), (self.LINE, ''))
+        self.assertTrue(lines[8].startswith('| Rank |'))
+
+    def test_a_table_of_two_workloads_names_each_card_and_needs_a_card_for_every_workload(self):
+        mixed = [labels('a', MULTI), on_suite(labels('a', SINGLE), 'new')]
+        lines = rankings.table('categorization', both_modes(mixed), [self.HELD, self.PILOT])
+        self.assertEqual(self.suite_lines(lines), [self.LINE + '; [toy-held-out-v1](TEST_DATA.md#suite-cards) · held-out · '
+                                                               'the whole suite has 240 items from 60 independent sources (conversations)'])
+        # A table is never described by part of its data.
+        self.assertEqual(self.suite_lines(rankings.table('categorization', both_modes(mixed), [self.PILOT])), [])
+
+    def test_a_job_with_several_suites_needs_a_card_for_each(self):
+        smoke = [card('toy-coding', 'pilot', 'c', items=3, item_unit='tasks', independent_sources=3, source_unit='authored tasks'),
+                 card('toy-math', 'pilot', 'm', items=3, item_unit='tasks', independent_sources=3, source_unit='authored tasks')]
+        runs = [on_suite(job('m'), math=['m'], coding=['c'])]
+        lines = rankings.table('model-offloading', list(rankings.cohorts(runs)), smoke)
+        self.assertEqual(self.suite_lines(lines), ['Suite: [toy-coding](TEST_DATA.md#suite-cards) · pilot · the whole suite has 3 tasks from 3 independent sources (authored tasks); '
+                                                   '[toy-math](TEST_DATA.md#suite-cards) · pilot · the whole suite has 3 tasks from 3 independent sources (authored tasks)'])
+        self.assertEqual(self.suite_lines(rankings.table('model-offloading', list(rankings.cohorts(runs)), smoke[:1])), [])
+        by_hash = {'c': smoke[0], 'm': smoke[1]}
+        self.assertEqual(rankings.suite_cards(runs[0], by_hash), smoke)
+        self.assertEqual(rankings.suite_cards(runs[0], {'c': smoke[0]}), [])
+        self.assertEqual(rankings.suite_cards({**runs[0], 'observation': {}}, by_hash), [])      # a job that recorded no suite
+
+    def test_the_page_names_the_suites_only_when_it_gets_the_cards(self):
+        runs = [scored('summarization', 'a')]
+        self.assertNotIn('\nSuite: ', rankings.render(runs))
+        page = rankings.render(runs, cards=[self.PILOT])
+        self.assertIn('eligible pairs (100%).**\n\n' + self.LINE + '\n\n| Rank |', page)
+        self.assertIn('The Suite line of a table names the [suite card](TEST_DATA.md#suite-cards)', page)
+        self.assertIn('the items and independent sources of the whole suite; a table can run part of a suite', page)
+
+    def test_a_legal_table_names_the_card_of_its_suite_lock(self):
+        checks = dict(n=16, missing=0, value=.25)
+        row = dict(arm='lexical-eligible', run_status='complete', suppressed=False,
+                   cohort=dict(suite_lock_sha256='lock', scorer_fingerprint='f', scorer_version='v2'),
+                   metrics={'all_pass_deterministic': checks, 'critical_errors': checks, 'status.ok': {'value': 16}})
+        # A legal job records no suite in its observation: its rows name the suite lock.
+        run = job(experiment='legal-models', mode='generation', legal={'matters': 16}, legal_rows=[row], ranked=False,
+                  observation={**job()['observation'], 'suites': {}}, **{'class': 'measured'})
+        smoke = card('toy-legal-smoke', 'pilot', 'lock', items=16, item_unit='matters', independent_sources=8, source_unit='matter families')
+        self.assertEqual(rankings.suite_cards(run, {'lock': smoke}), [smoke])
+        lines = rankings.table('legal-models', list(rankings.cohorts([run])), [smoke])
+        self.assertEqual(self.suite_lines(lines), ['Suite: [toy-legal-smoke](TEST_DATA.md#suite-cards) · pilot · the whole suite has 16 matters '
+                                                   'from 8 independent sources (matter families)'])
+        self.assertEqual(self.suite_lines(rankings.table('legal-models', list(rankings.cohorts([run])), [self.PILOT])), [])
+        # The suites of the observation come first: the lock is read only where none is recorded.
+        self.assertEqual(rankings.suite_cards({**run, 'observation': job()['observation']}, {'lock': smoke, 'suite': self.PILOT}), [self.PILOT])
+
+    def test_a_public_legal_suite_takes_the_table_with_five_pairs_that_pass_a_matter(self):
+        checks = dict(n=16, missing=0, value=.25)
+
+        def legal(model, lock, value=.25):
+            row = dict(arm='lexical-eligible', run_status='complete', suppressed=False,
+                       cohort=dict(suite_lock_sha256=lock, scorer_fingerprint='f', scorer_version='v2'),
+                       metrics={'all_pass_deterministic': {**checks, 'value': value}, 'critical_errors': checks, 'status.ok': {'value': 16}})
+            return job(model, experiment='legal-models', mode='generation', legal={'matters': 16}, legal_rows=[row], ranked=False,
+                       observation={**job()['observation'], 'suites': {}}, **{'class': 'measured'})
+
+        def first(runs):
+            return sorted(model for model, _ in next(rankings.cohorts(runs, cards=cards)))
+        cards = [card('toy-legal-smoke', 'pilot', 'lock'), card('toy-legal-public', 'public', 'other')]
+        old, new = [f'm{i}' for i in range(6)], [f'n{i}' for i in range(5)]
+        pilot = [legal(name, 'lock') for name in old]
+        self.assertEqual(first(pilot + [legal(name, 'other') for name in new[:4]]), old)      # four pairs: no precedence
+        # A pair without a pass on any matter is no eligible pair of a legal table, so it does not count towards the five.
+        self.assertEqual(first(pilot + [legal(name, 'other', 0 if name == 'n0' else .25) for name in new]), old)
+        self.assertEqual(first(pilot + [legal(name, 'other') for name in new]), new)
+
+    def test_update_reads_the_cards_of_the_checkout(self):
+        import contextlib
+        import io
+        import json
+        import tempfile
+        from unittest.mock import patch
+        value = 'a' * 64
+        runs = [on_suite(scored('summarization', 'a'), value)]
+        shipped = {'id': 'summarization-toy', 'experiment': 'summarization', 'role': 'pilot', 'location': 'repository',
+                   'path': 'suite.json', 'file_sha256': value, 'suite_sha256': [value], 'items': 4, 'item_unit': 'tasks',
+                   'independent_sources': 4, 'source_unit': 'documents', 'split_rule': 'No split.', 'frozen_on': None,
+                   'license': 'CC0-1.0', 'origin': 'Written for the test.'}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'docs').mkdir()
+            (root / 'catalog').mkdir()
+            with patch.object(rankings, 'collect', return_value=runs), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(rankings.update(root), 0)      # a checkout without the catalog: the page as before
+                without = (root / rankings.PAGE).read_text(encoding='utf-8')
+                (root / 'catalog/suites.json').write_text(json.dumps({'schema_version': 1, 'suites': [shipped]}), encoding='utf-8')
+                self.assertEqual(rankings.update(root, check=True), 1)
+                self.assertEqual(rankings.update(root), 0)
+            page = (root / rankings.PAGE).read_text(encoding='utf-8')
+        self.assertEqual(without, rankings.render(runs))
+        self.assertIn('\n\nSuite: [summarization-toy](TEST_DATA.md#suite-cards) · pilot · the whole suite has 4 tasks from 4 independent sources (documents)\n\n| Rank |', page)
+
+
+class SuitePrecedenceTests(unittest.TestCase):
+    def setUp(self):
+        self.pilot = [scored('summarization', f'p{i}') for i in range(6)]
+        self.new = [on_suite(scored('summarization', f'h{i}'), 'new') for i in range(5)]
+        self.cards = [card('toy-pilot-v1', 'pilot', 'suite'), card('toy-held-out-v1', 'held-out', 'new')]
+        self.old_models, self.new_models = [f'p{i}' for i in range(6)], [f'h{i}' for i in range(5)]
+
+    def versions(self, runs, cards=None):
+        """The models of each version of the workload, in the order in which the versions are selected."""
+        return [sorted(model for model, _ in group) for group in rankings.cohorts(runs, all_versions=True, cards=cards)]
+
+    def test_a_held_out_or_public_version_with_five_pairs_comes_before_a_pilot_with_more(self):
+        runs = self.pilot + self.new
+        self.assertEqual(rankings.TOP, 5)
+        for cards in (None, []):      # without cards the order is by pairs alone, as before
+            with self.subTest(cards=cards):
+                self.assertEqual(self.versions(runs, cards), [self.old_models, self.new_models])
+        self.assertEqual(self.versions(runs, self.cards), [self.new_models, self.old_models])
+        self.assertEqual(self.versions(runs[::-1], self.cards), [self.new_models, self.old_models])
+        public = [self.cards[0], card('toy-public-v1', 'public', 'new')]
+        self.assertEqual(self.versions(runs, public), [self.new_models, self.old_models])
+        selected, = rankings.cohorts(runs, cards=self.cards)      # the first version alone is selected
+        self.assertEqual(sorted(model for model, _ in selected), self.new_models)
+
+    def test_four_pairs_a_pilot_card_or_a_suite_without_a_card_take_no_precedence(self):
+        self.assertEqual(self.versions(self.pilot + self.new[:4], self.cards), [self.old_models, self.new_models[:4]])
+        both_pilots = [self.cards[0], card('toy-second-pilot', 'pilot', 'new')]
+        self.assertEqual(self.versions(self.pilot + self.new, both_pilots), [self.old_models, self.new_models])
+        self.assertEqual(self.versions(self.pilot + self.new, self.cards[:1]), [self.old_models, self.new_models])
+        partly = [on_suite(run, first=['new'], second=['no-card']) for run in self.new]      # one of its two suites has no card
+        self.assertEqual(self.versions(self.pilot + partly, self.cards), [self.old_models, self.new_models])
+        # Five results, of which one is the plain run of a pair whose JSON-lane run was cut: four pairs after the default-lane rule.
+        cut = self.new[:4] + [on_suite(scored('summarization', 'h4'), 'new'), on_suite(failed(scored('summarization', 'h4-json'), 'cap'), 'new')]
+        self.assertEqual(self.versions(self.pilot + cut, self.cards), [self.old_models, self.new_models])
+
+    def test_the_page_shows_the_held_out_table_once_it_has_a_full_top_five(self):
+        def section(runs, cards):
+            return rankings.render(runs, cards=cards).split('## Summarization')[1].split('## Tool use')[0]
+        before, after = section(self.pilot + self.new, None), section(self.pilot + self.new, self.cards)
+        self.assertEqual((before.count('| 1 | p0 |'), before.count('| 1 | h0 |')), (1, 0))
+        self.assertEqual((after.count('| 1 | p0 |'), after.count('| 1 | h0 |')), (0, 1))
+        self.assertIn('Suite: [toy-held-out-v1](TEST_DATA.md#suite-cards) · held-out · ', after)
+        early = section(self.pilot + self.new[:1], self.cards)      # one early run does not empty the table
+        self.assertEqual((early.count('| 1 | p0 |'), early.count('| Rank |')), (1, 1))
+
+
+class JointPrecedenceTests(unittest.TestCase):
+    """The two label modes of categorization are tasks of one suite: a held-out suite takes both tables or neither."""
+    CARDS = [card('toy-pilot-v1', 'pilot', 'suite'), card('toy-held-out-v1', 'held-out', 'new')]
+
+    def held(self, mode, names):
+        return [on_suite(labels(name, mode), 'new') for name in names]
+
+    def heads(self, runs, cards):
+        """The models of the selected version of each label mode, by mode."""
+        return {next(iter(group.values())).workload: sorted(model for model, _ in group) for group in rankings.cohorts(runs, cards=cards)}
+
+    def combined(self, runs, cards):
+        return rankings.render(runs, cards=cards).split('## Categorization')[1].split('<details>')[0]
+
+    def setUp(self):
+        self.old = [f'p{i}' for i in range(6)]
+        self.new = [f'h{i}' for i in range(5)]
+        self.pilot = [labels(name, mode) for mode in (MULTI, SINGLE) for name in self.old]
+
+    def test_five_pairs_in_one_mode_alone_leave_the_pilot_tables_and_the_combined_table(self):
+        runs = self.pilot + self.held(SINGLE, self.new) + self.held(MULTI, self.new[:4])
+        self.assertEqual(self.heads(runs, self.CARDS), {MULTI: self.old, SINGLE: self.old})
+        page = self.combined(runs, self.CARDS)
+        self.assertNotIn('No aggregate', page)
+        self.assertIn('| 1 | p0 |', page)
+        self.assertIn('Suite: [toy-pilot-v1](TEST_DATA.md#suite-cards) · pilot · ', page)
+        # A mode without any run on the held-out suite: the same.
+        self.assertEqual(self.heads(self.pilot + self.held(SINGLE, self.new), self.CARDS), {MULTI: self.old, SINGLE: self.old})
+
+    def test_five_common_pairs_in_both_modes_take_both_tables_and_the_combined_table(self):
+        runs = self.pilot + self.held(SINGLE, self.new) + self.held(MULTI, self.new)
+        self.assertEqual(self.heads(runs, self.CARDS), {MULTI: self.new, SINGLE: self.new})
+        page = self.combined(runs, self.CARDS)
+        self.assertIn('| 1 | h0 |', page)
+        self.assertNotIn('| p0 |', page)
+        self.assertIn('Suite: [toy-held-out-v1](TEST_DATA.md#suite-cards) · held-out · ', page)
+        for cards in (None, self.CARDS[:1]):      # no card of a preferred role: the order by pairs
+            with self.subTest(cards=cards):
+                self.assertEqual(self.heads(runs, cards), {MULTI: self.old, SINGLE: self.old})
+
+    def test_five_pairs_in_each_mode_need_five_in_common(self):
+        other = ['h0', 'h1', 'h2', 'h3', 'h9']      # five pairs in multi-label, of which four ran single-label too
+        runs = self.pilot + self.held(SINGLE, self.new) + self.held(MULTI, other)
+        self.assertEqual(self.heads(runs, self.CARDS), {MULTI: self.old, SINGLE: self.old})
+        self.assertIn('| 1 | p0 |', self.combined(runs, self.CARDS))
+
+    def test_other_limits_on_the_held_out_suite_in_one_mode_leave_the_pilot(self):
+        runs = self.pilot + self.held(SINGLE, self.new) + [{**run, 'output_cap': 512} for run in self.held(MULTI, self.new)]
+        self.assertEqual(self.heads(runs, self.CARDS), {MULTI: self.old, SINGLE: self.old})
+        self.assertNotIn('No aggregate', self.combined(runs, self.CARDS))
+
+
+class SuiteVersionTests(unittest.TestCase):
+    def test_two_jobs_that_differ_in_the_suite_hash_only_never_share_a_table(self):
+        old, new = scored('summarization', 'a'), on_suite(scored('summarization', 'b'), 'other')
+        first, second = rankings.measure(old), rankings.measure(new)
+        self.assertEqual((first.workload, first.scope), (second.workload, second.scope))
+        self.assertNotEqual(first.cohort, second.cohort)      # the suite hash alone makes another comparison version
+        self.assertEqual(rankings.measure(on_suite(old, 'suite')).cohort, first.cohort)
+        versions = [sorted(model for model, _ in group) for group in rankings.cohorts([old, new], all_versions=True)]
+        self.assertEqual(sorted(versions), [['a'], ['b']])
+        cards = [card('toy-pilot-v1', 'pilot', 'suite'), card('toy-held-out-v1', 'held-out', 'other')]
+        for given in (None, cards):
+            with self.subTest(cards=given):
+                page = rankings.render([old, new], cards=given).split('## Summarization')[1].split('## Tool use')[0]
+                rows = [line for line in page.splitlines() if re.match(r'\| \d+ \| ', line)]
+                self.assertEqual((page.count('| Rank |'), len(rows)), (1, 1))      # one table with one of the two jobs
+
+    def test_the_combined_categorization_table_needs_one_suite_for_both_modes(self):
+        # The most covered single-label version is on another suite than the multi-label version.
+        runs = [labels('a', MULTI), labels('b', MULTI), on_suite(labels('a', SINGLE), 'new'), on_suite(labels('b', SINGLE), 'new'),
+                labels('c', SINGLE)]
+        section = rankings.render(runs).split('## Categorization')[1].split('## Code generation')[0]
+        combined = section.split('<details>')[0]
+        self.assertIn('No aggregate. Selected workloads use different suites.', combined)
+        self.assertNotIn('| Rank |', combined)
+        self.assertEqual(section.count('| Rank |'), 3)      # every version keeps its own table
+        same = [labels('a', MULTI), labels('a', SINGLE)]
+        self.assertIn('| Rank |', rankings.render(same).split('## Categorization')[1].split('<details>')[0])
+
+    def test_the_retrieval_mix_of_three_suites_keeps_its_combined_table(self):
+        def embed(model, suite):
+            row = dict(suite={'id': suite}, planned_queries=5, scored_queries=5, ndcg_at_10=.8, recall_at_10=.5)
+            return on_suite(job(model, experiment='embedding-models', mode='retrieval', task_scores=[row]), suite + '-hash')
+        runs = [embed(model, suite) for suite in rankings.AGGREGATES['embedding-models'] for model in 'ab']
+        combined = rankings.render(runs).split('## Embedding models')[1].split('<details>')[0]
+        self.assertIn('Best quality · 2 of 2 eligible pairs (100%)', combined)
+        self.assertNotIn('No aggregate', combined)
 
 
 class LadderRungTests(unittest.TestCase):

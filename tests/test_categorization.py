@@ -1,6 +1,9 @@
 """Content labels, frozen evidence, and campaign exports; no model or GPU required."""
+import contextlib
 from copy import deepcopy
 import gzip
+import hashlib
+import io
 import json
 from pathlib import Path
 import tempfile
@@ -295,6 +298,205 @@ class CampaignTests(unittest.TestCase):
                 first_fingerprint = manifest['report_fingerprint']
                 build_report(campaign / 'experiments' / experiment['experiment_run_id'])
                 self.assertEqual(validate_bundle(report)[1]['report_fingerprint'], first_fingerprint)
+
+
+class FreezeTests(unittest.TestCase):
+    """The freeze helper of a held-out suite: local files in, a suite outside the repository and its card out."""
+    TAXONOMY = {'id': 'topics-v1', 'unknown_label': 'unknown', 'classes': [
+        {'id': 'billing', 'description': 'Invoices and payments'}, {'id': 'delivery', 'description': 'Shipment progress'},
+        {'id': 'unknown', 'description': 'Outside these topics'}]}
+    SIZES = {'thread-a': 3, 'thread-b': 2, 'thread-c': 2, 'thread-d': 1}
+    ORIGIN = 'Synthetic rows written for the test.'
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base = Path(tmp.name)
+        self.input, self.taxonomy = self.base / 'rows.jsonl', self.base / 'taxonomy.json'
+        self.write(self.rows())
+        self.taxonomy.write_text(json.dumps(self.TAXONOMY), encoding='utf-8')
+
+    def rows(self, field='source'):
+        """Eight labelled rows from four sources; the second row of a source is a multi-label item."""
+        return [{'id': f'{source}-{index}', 'mode': 'multi-label' if index == 1 else 'single-label', 'kind': 'text',
+                 'text': f'Synthetic text {source} {index}: the parcel and the invoice.',
+                 'labels': ['billing', 'delivery'] if index == 1 else ['delivery'], field: source}
+                for source, count in self.SIZES.items() for index in range(count)]
+
+    def write(self, rows):
+        self.input.write_text(''.join(json.dumps(row) + '\n' for row in rows), encoding='utf-8', newline='\n')
+
+    def run_main(self, output, *extra):
+        from llm_eval.experiments.categorization.prepare import main
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = main(['--input', str(self.input), '--taxonomy', str(self.taxonomy), '--output', str(output), '--id', 'held-out-v1',
+                         '--frozen-on', '2027-01-15', '--license', 'CC BY 4.0', '--origin', self.ORIGIN, *extra])
+        return code, out.getvalue(), err.getvalue()
+
+    def frozen(self, folder, *extra):
+        """The files of the suite that the helper writes below `folder`, by relative path, and the printed card."""
+        code, out, err = self.run_main(folder, *extra)
+        self.assertEqual(code, 0, err)
+        root = folder / 'held-out-v1'
+        return {path.relative_to(root).as_posix(): path.read_bytes() for path in sorted(root.rglob('*')) if path.is_file()}, json.loads(out)
+
+    def test_the_written_suite_loads_through_the_experiment_and_the_card_is_valid(self):
+        from llm_eval import suites
+        from llm_eval.experiments.categorization.workload import load_suite
+        code, out, err = self.run_main(self.base / 'frozen')
+        self.assertEqual(code, 0, err)
+        path = self.base / 'frozen/held-out-v1/suite.json'
+        for mode, count in (('single-label', 5), ('multi-label', 3)):
+            suite, tasks = load_suite(path, mode)
+            self.assertEqual(len(tasks), count)
+        self.assertEqual(tasks[0]['content'], 'Synthetic text thread-a 1: the parcel and the invoice.')
+        self.assertEqual((suite['id'], suite['license'], suite['origin'], suite['taxonomy']),
+                         ('held-out-v1', 'CC BY 4.0', self.ORIGIN, self.TAXONOMY))
+        self.assertEqual([task['id'] for task in suite['tasks']], [row['id'] for row in self.rows()])      # the order of the input
+        self.assertEqual({task['category'] for task in suite['tasks']}, {'text'})      # the kind, when a row names no category
+        card = json.loads(out)
+        self.assertEqual(card, {
+            'id': 'categorization-held-out-v1', 'experiment': 'categorization', 'role': 'held-out', 'location': 'outside',
+            'suite_sha256': [sha256_file(path)], 'items': 8, 'item_unit': 'items', 'independent_sources': 4,
+            'source_unit': 'original sources', 'frozen_on': '2027-01-15', 'license': 'CC BY 4.0', 'origin': self.ORIGIN,
+            'split_rule': 'No sample: all 8 rows of the input are in the suite, and none was held back. '
+                          'The field source names the source of a row.'})
+        self.assertIs(suites.validate({'schema_version': 1, 'suites': [card]})['suites'][0], card)
+        # Beside the suite: the source of every item, in the order of the tasks. The suite file does not name the file.
+        record = json.loads((path.parent / 'sources.json').read_text(encoding='utf-8'))
+        self.assertEqual(record, {'schema_version': 1, 'suite_sha256': sha256_file(path),
+                                  'sources': {row['id']: row['source'] for row in self.rows()}})
+        self.assertEqual(list(record['sources']), [task['id'] for task in suite['tasks']])
+        self.assertEqual(len(set(record['sources'].values())), card['independent_sources'])
+        self.assertNotIn('sources.json', path.read_text(encoding='utf-8'))
+        self.assertNotIn('parcel', out + err)      # no text of an item is printed
+        self.assertNotIn('billing', out + err)      # and no label
+
+    def test_the_same_input_and_arguments_give_the_same_bytes(self):
+        first, card = self.frozen(self.base / 'one', '--sample', '4', '--seed', '7')
+        second, again = self.frozen(self.base / 'two', '--sample', '4', '--seed', '7')
+        self.assertEqual((first, card), (second, again))
+        self.assertIn('suite.json', first)
+        self.assertIn('sources.json', first)      # the record of the sources is part of the frozen bytes
+        self.assertNotIn(b'\r', first['suite.json'] + first['sources.json'])
+        self.assertEqual(card['suite_sha256'], [hashlib.sha256(first['suite.json']).hexdigest()])
+        self.write(self.rows()[::-1])      # the order of the rows changes the order of the tasks and not the sources drawn
+        reordered, _ = self.frozen(self.base / 'three', '--sample', '4', '--seed', '7')
+        listed = ('suite.json', 'sources.json')      # the two files that follow the order of the rows
+        self.assertEqual({name: data for name, data in reordered.items() if name not in listed},
+                         {name: data for name, data in first.items() if name not in listed})
+        self.assertEqual(json.loads(reordered['sources.json'])['sources'], json.loads(first['sources.json'])['sources'])
+
+    def test_a_sample_draws_whole_sources_in_a_seeded_order_until_the_rows_are_reached(self):
+        from llm_eval.experiments.categorization.prepare import read_rows, sample_sources
+        rows = read_rows([json.dumps(row) for row in self.rows()])
+        for seed in range(1, 7):
+            order = sorted(self.SIZES, key=lambda source: hashlib.sha256(f'{seed}:{source}'.encode('utf-8')).hexdigest())
+            for count in range(1, 9):
+                with self.subTest(seed=seed, count=count):
+                    kept = sample_sources(rows, count, seed)
+                    taken = {row['source'] for row in kept}
+                    expected, reached = [], 0
+                    for source in order:      # the documented rule, written out
+                        if reached >= count:
+                            break
+                        expected.append(source)
+                        reached += self.SIZES[source]
+                    self.assertEqual(taken, set(expected))
+                    self.assertEqual(kept, [row for row in rows if row['source'] in taken])      # every row of a taken source, in input order
+                    self.assertGreaterEqual(len(kept), count)
+                    self.assertEqual(sample_sources(rows[::-1], count, seed)[::-1], kept)
+        for count in (0, 9, -1, 2.0, True):
+            with self.subTest(count=count), self.assertRaisesRegex(ValueError, 'A sample needs 1 to 8 rows'):
+                sample_sources(rows, count, 1)
+
+    def test_the_card_of_a_sample_states_the_rule_with_the_seed_and_the_field(self):
+        from llm_eval.experiments.categorization.workload import load_suite
+        self.write(self.rows('thread'))
+        files, card = self.frozen(self.base / 'sampled', '--sample', '4', '--seed', '7', '--source-field', 'thread',
+                                  '--source-unit', 'conversations')
+        ids = [task['id'] for task in json.loads(files['suite.json'])['tasks']]
+        drawn = {name.rsplit('-', 1)[0] for name in ids}
+        self.assertEqual(sorted(ids), sorted(f'{source}-{index}' for source in drawn for index in range(self.SIZES[source])))
+        self.assertEqual(card['items'], len(ids))
+        self.assertGreaterEqual(card['items'], 4)
+        self.assertEqual((card['independent_sources'], card['source_unit']), (len(drawn), 'conversations'))
+        rule = (f"Whole sources were drawn in the order of the SHA-256 of seed 7 and the value of the field thread until at least 4 rows "
+                f"were reached: {card['items']} of 8 rows from {len(drawn)} of 4 sources. All rows of a drawn source are in the suite.")
+        self.assertEqual((card['split_rule'], card['origin']), (rule, self.ORIGIN))
+        suite, _ = load_suite(self.base / 'sampled/held-out-v1/suite.json', 'single-label')
+        self.assertEqual(suite['origin'], self.ORIGIN + ' ' + rule)      # the suite file says how it was drawn
+        self.assertEqual(sorted(files), sorted(['suite.json', *(f'inputs/{name}.txt' for name in ids)]))
+
+    def test_an_output_inside_a_checkout_of_this_repository_is_refused(self):
+        from llm_eval.experiments.categorization.prepare import repository_root
+        checkout = self.base / 'checkout'
+        (checkout / 'src/llm_eval').mkdir(parents=True)
+        (checkout / '.git').mkdir()
+        (checkout / 'configs/local/private/.git').mkdir(parents=True)      # a repository nested in the checkout does not hide it
+        for output in (checkout / 'held-out', checkout / 'configs/local/private/held-out', checkout):
+            with self.subTest(output=output.relative_to(self.base).as_posix()):
+                code, out, err = self.run_main(output)
+                self.assertEqual((code, out), (2, ''))
+                self.assertIn('a held-out suite is frozen outside the repository', err)
+                self.assertFalse((output / 'held-out-v1').exists())
+        self.assertFalse((checkout / 'held-out').exists())
+        self.assertEqual(repository_root(checkout / 'not/yet/there'), checkout.resolve())
+        worktree = self.base / 'worktree'      # a worktree has a file named .git
+        (worktree / 'src/llm_eval').mkdir(parents=True)
+        (worktree / '.git').write_text('gitdir: elsewhere\n', encoding='utf-8')
+        self.assertEqual(repository_root(worktree / 'held-out'), worktree.resolve())
+        if (ROOT / '.git').exists():      # this checkout, its ignored folders included
+            self.assertEqual(repository_root(ROOT / 'configs/local/held-out'), ROOT)
+        other = self.base / 'other-repository'      # another repository is no checkout of this one
+        (other / '.git').mkdir(parents=True)
+        self.assertIsNone(repository_root(other / 'held-out'))
+        self.assertEqual(self.run_main(other / 'held-out')[0], 0)
+
+    def test_a_frozen_suite_is_not_overwritten_and_a_suite_that_does_not_load_is_removed(self):
+        self.assertEqual(self.run_main(self.base / 'frozen')[0], 0)
+        path = self.base / 'frozen/held-out-v1/suite.json'
+        before = path.read_bytes()
+        code, out, err = self.run_main(self.base / 'frozen', '--sample', '2')
+        self.assertEqual((code, out), (2, ''))
+        self.assertIn('a frozen suite is not overwritten', err)
+        self.assertEqual(path.read_bytes(), before)
+        rows = self.rows()
+        rows[3]['labels'] = ['refund']      # no class of the taxonomy: the loader of the experiment refuses the suite
+        self.write(rows)
+        code, out, err = self.run_main(self.base / 'second')
+        self.assertEqual((code, out), (2, ''))
+        self.assertIn('Labels must be distinct IDs in the fixed taxonomy', err)
+        self.assertFalse((self.base / 'second/held-out-v1').exists())
+
+    def test_rows_and_arguments_that_cannot_be_frozen_are_refused_before_anything_is_written(self):
+        changes = ((lambda rows: rows[0].pop('source'), 'Line 1: Missing fields: source'),
+                   (lambda rows: rows[1].update(source=' '), 'Line 2: source must be a nonempty string'),
+                   (lambda rows: rows[2].update(id=rows[0]['id']), 'Line 3: Duplicate id thread-a-0'),
+                   (lambda rows: rows[0].update(id='Thread A'), 'Line 1: Expected a lowercase identifier'),
+                   (lambda rows: rows[0].update(text=3), 'Line 1: text must be a string'),
+                   (lambda rows: rows[0].update(note='kept by the annotator'), 'Line 1: Unknown fields: note'),
+                   (lambda rows: rows.clear(), 'The input holds no row'))
+        for change, message in changes:
+            with self.subTest(message=message):
+                rows = self.rows()
+                change(rows)
+                self.write(rows)
+                code, out, err = self.run_main(self.base / 'never')
+                self.assertEqual((code, out), (2, ''))
+                self.assertIn(message, err)
+                self.assertNotIn('parcel', err)      # an error names the line and never quotes it
+        self.write(self.rows())
+        for extra, message in ((('--frozen-on', 'tomorrow'), 'frozen_on must be a date as YYYY-MM-DD or null'),
+                               (('--license', ' '), 'license must be a nonempty string'),
+                               (('--sample', '9'), 'A sample needs 1 to 8 rows, not 9'),
+                               (('--id', 'Held Out'), 'Expected a lowercase identifier')):
+            with self.subTest(extra=extra):
+                code, out, err = self.run_main(self.base / 'never', *extra)
+                self.assertEqual((code, out), (2, ''))
+                self.assertIn(message, err)
+        self.assertFalse((self.base / 'never').exists())
 
 
 if __name__ == '__main__':

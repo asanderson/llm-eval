@@ -7,13 +7,25 @@ from pathlib import Path
 from statistics import mean
 from urllib.parse import quote
 
-from llm_eval import outcomes
+from llm_eval import outcomes, suites
 from llm_eval.common import digest
 from .evidence import number
 from .index import PLATFORMS, _cell, collect, slug
 from .recommend import EXPERIMENTS
 
 PAGE = Path('docs/RANKINGS.md')
+# The size of the top five: the rows a table prints, and the eligible pairs a held-out or public suite needs before its
+# version takes the table of a workload.
+TOP = 5
+# The agreed share of issue 358. A table whose best-quality tie holds more than this share of its eligible pairs is
+# labelled as tied on quality and ordered by speed.
+TIE_SHARE = 0.20
+# A version whose suites all have a card of one of these roles comes before the other versions of its workload once it
+# has TOP eligible pairs.
+PREFERRED_ROLES = ('held-out', 'public')
+# The workloads of these aggregates are modes of one suite: their combined table needs one suite for all of them, and a
+# held-out or public suite takes their tables only for all modes at once.
+ONE_SUITE = ('categorization',)
 # Display columns in comparison order. Lower is better only for errors and time.
 METRICS = {
     'categorization': ('Macro-F1', 'Exact accuracy'),
@@ -263,15 +275,23 @@ def measure(job, grades=None):
     return Result(job, workload, cohort, scope, quality, secondary, timing)
 
 
-def cohorts(jobs, *, all_versions=False, grades=None, ladder_rungs=False):
+def cohorts(jobs, *, all_versions=False, grades=None, ladder_rungs=False, cards=None):
     """Select one comparable version per workload and the newest eligible evidence per pair. `grades` are the late grade
     jobs to draw on, by default those among `jobs`: a grade job may be published under another hardware configuration
     than the run it tested. A job that loaded a rung of a precision ladder other than its reference is left out unless
     `ladder_rungs` asks for it: the rungs are one model, and their comparison has its own table.
     Each version is a Group: its `excluded` holds the newest job of each published model ID and server that belongs to
     the version and cannot be ranked. Only results count for the choice of a version, and a version without a result is
-    never yielded."""
+    never yielded.
+    The versions of a workload come in this order. First those whose suites all have a card of `cards` with a role of
+    PREFERRED_ROLES and which hold at least TOP eligible pairs; then all others. Within each part the version with the
+    most distinct pairs after the default-lane rule comes first. Without cards the order is by pairs alone. So a held-out
+    or public suite takes the table of its workload once a full top five exists on it, and one early run on it does not.
+    For an experiment of ONE_SUITE the precedence holds for all workloads of its aggregate or for none: the versions that
+    it would select must be of one suite, fit one combined table and share at least TOP eligible pairs there. Until then
+    every workload of the aggregate keeps the order by pairs, so the combined table of the pilot stays."""
     groups = defaultdict(lambda: defaultdict(Group))
+    by_hash = suites.by_hash(cards or [])
     grades = late_grades(jobs) if grades is None else grades
     for job in sorted(jobs, key=lambda r: (r['created'], r['report'], r['job_id'])):
         if not ladder_rungs and (job.get('ladder') or {}).get('reference') is False:
@@ -287,15 +307,34 @@ def cohorts(jobs, *, all_versions=False, grades=None, ladder_rungs=False):
             result = Excluded(job, result.workload, result.cohort, 'other')      # a score outside its range
         group = groups[result.workload][result.cohort]
         (group.excluded if isinstance(result, Excluded) else group)[job['model'], job['harness']] = result
-    for _, variants in sorted(groups.items()):
+
+    def preferred(group):
+        first = next(iter(group.values())).job
+        found = suite_cards(first, by_hash)
+        return (bool(found) and all(card.get('role') in PREFERRED_ROLES for card in found)
+                and len(eligible_pairs(first['experiment'], [group])) >= TOP)
+
+    def ordered(variants, prefer):
         # Count distinct combinations, never reruns, and only those the default-lane rule leaves: a plain-output result
         # that earns no place is no coverage. Digest breaks equal-coverage ties deterministically.
         def coverage(key):
             group = variants[key]
-            kept = lanes(next(iter(group.values())).job['experiment'], group)[0]
-            return -len({_pair(r) for r in kept.values()}), key
-        for key in sorted((key for key in variants if variants[key]), key=coverage):
-            yield variants[key]
+            exp = next(iter(group.values())).job['experiment']
+            return not (prefer and preferred(group)), -len({_pair(r) for r in lanes(exp, group)[0].values()}), key
+        return [variants[key] for key in sorted((key for key in variants if variants[key]), key=coverage)]
+
+    order = {workload: ordered(variants, bool(by_hash)) for workload, variants in groups.items()}
+    for exp in ONE_SUITE if by_hash else ():
+        heads = [order[name][0] for name in AGGREGATES[exp] if order.get(name)]
+        if not any(next(iter(group.values())).job['experiment'] == exp and preferred(group) for group in heads):
+            continue
+        if len(heads) < len(AGGREGATES[exp]) or _no_aggregate(exp, heads) or len(eligible_pairs(exp, heads)) < TOP:
+            for name in AGGREGATES[exp]:      # not for all modes at once: for none
+                if name in groups:
+                    order[name] = ordered(groups[name], False)
+    for workload in sorted(order):
+        for group in order[workload]:
+            yield group
             if not all_versions:
                 break
 
@@ -303,6 +342,40 @@ def cohorts(jobs, *, all_versions=False, grades=None, ladder_rungs=False):
 def _pair(result):
     """The model file and the server of a Result or an Excluded: what gets one place."""
     return result.job['model_key'], result.job['harness']
+
+
+def _suite_hashes(job):
+    """The suite hashes that a job recorded, in the order of the names they were recorded under. A legal job records no
+    suite there: its rows name the SHA-256 of the suite lock, which is the suite hash of its card."""
+    recorded = (job.get('observation') or {}).get('suites') or {}
+    found = [value for _, values in sorted(recorded.items()) for value in values]
+    if not found:
+        locks = {(row.get('cohort') or {}).get('suite_lock_sha256') for row in job.get('legal_rows') or []}
+        found = sorted(value for value in locks if isinstance(value, str) and value)
+    return found
+
+
+def _no_aggregate(exp, required):
+    """The sentence that says why the selected versions of an aggregate cannot share a table; None when they can."""
+    settings = {(r.job['context'], r.job['output_cap']) for group in required for r in group.values()}
+    if len(settings) > 1:
+        return 'No aggregate. Selected workloads use different context or output limits.'
+    if exp in ONE_SUITE and len({frozenset(_suite_hashes(next(iter(group.values())).job)) for group in required}) > 1:
+        return 'No aggregate. Selected workloads use different suites.'
+    return None
+
+
+def suite_cards(job, by_hash):
+    """The suite cards of a job, each once, in the order of its suite hashes; `by_hash` is `suites.by_hash` of the cards.
+    Empty unless every suite hash that the job recorded belongs to a card: a job is never described by part of its data."""
+    found = []
+    for value in _suite_hashes(job):
+        card = by_hash.get(value)
+        if card is None:
+            return []
+        if card not in found:
+            found.append(card)
+    return found
 
 
 def lanes(exp, group):
@@ -348,7 +421,49 @@ def eligible_pairs(exp, workloads):
 
 
 def top_five(exp, workloads):
-    return eligible_pairs(exp, workloads)[:5]
+    return eligible_pairs(exp, workloads)[:TOP]
+
+
+def tie(rows):
+    """(tied, share, labelled) of the rows of `eligible_pairs`, best first. `tied` counts the pairs that match the first on
+    every unrounded quality metric, before time and names break the tie; `share` is that count over all eligible pairs.
+    The table is labelled as tied on quality when at least two pairs are tied and the exact share is above TIE_SHARE:
+    a single best pair is no tie, and a share of exactly TIE_SHARE is not labelled."""
+    if not rows:
+        return 0, 0.0, False
+    tied = sum(row[2:4] == rows[0][2:4] for row in rows)
+    share = tied / len(rows)
+    return tied, share, tied >= 2 and share > TIE_SHARE
+
+
+def tie_lines(rows):
+    """The label of a table whose test does not separate its best pairs, after an empty line; nothing for any other table."""
+    tied, _, labelled = tie(rows)
+    if not labelled:
+        return []
+    return ['', f'**Tied on quality; ordered by speed.** {tied} of {len(rows)} eligible pairs share the best quality scores, '
+                f'more than {TIE_SHARE:.0%} of them. This test does not separate them: the order among them is by time alone.']
+
+
+def suite_lines(examples, cards):
+    """The Suite line of a table, after an empty line: the card of each suite of its workloads, each card once, with its
+    role and the items and independent sources of the whole suite, in the units of the card. A table can run part of a
+    suite, such as one label mode: its scope line gives the tasks it ran. `examples` holds one result per workload.
+    Nothing unless every workload has cards for all its suites."""
+    by_hash = suites.by_hash(cards or [])
+    found = []
+    for result in examples:
+        matched = suite_cards(result.job, by_hash)
+        if not matched:
+            return []
+        found += [card for card in matched if card not in found]
+    parts = []
+    for card in found:
+        sources = card['independent_sources']
+        parts.append(f"[{_cell(card['id'])}](TEST_DATA.md#suite-cards) · {_cell(card['role'])} · the whole suite has {card['items']} "
+                     f"{_cell(card['item_unit'])} from {sources} independent source{'' if sources == 1 else 's'} "
+                     f"({_cell(card['source_unit'])})")
+    return ['', 'Suite: ' + '; '.join(parts)] if parts else []
 
 
 def not_ranked(exp, workloads):
@@ -395,7 +510,9 @@ def not_ranked_lines(exp, workloads):
     return ['', f"Not ranked: {total} pair{'' if total == 1 else 's'}. {parts}"]
 
 
-def table(exp, workloads):
+def table(exp, workloads, cards=None):
+    """The lines of one table: the scope line with the best-quality count and its share, then, each as a paragraph of its
+    own where it applies, the tie label, the Suite line of `cards` and the Not ranked line, then up to TOP rows."""
     first, second = METRICS[exp]
     rows = eligible_pairs(exp, workloads)
     if not rows:
@@ -404,16 +521,16 @@ def table(exp, workloads):
     scope = ' · '.join(f'{_cell(r.workload)} ({_cell(r.scope)})' for r in examples)
     if len(workloads) > 1:
         scope += '. Each column averages the workloads equally. Linked scores follow the same order.'
-    tied = sum(row[2:4] == rows[0][2:4] for row in rows)
-    scope += f' **Best quality · {tied} of {len(rows)} eligible pairs.**'
+    tied, share, _ = tie(rows)
+    scope += f' **Best quality · {tied} of {len(rows)} eligible pairs ({share:.0%}).**'
     timing = 'RTF ↓' if exp == 'transcription' else 'Median seconds ↓'
     if len(workloads) > 1:
         timing = 'Mean of medians (s) ↓'
     source = 'Scores by workload' if len(workloads) > 1 else 'Report'
     headings = ['Rank', 'Model as tested', 'Server or runtime', first, *([second] if second else []), timing, source]
-    lines = [scope, *not_ranked_lines(exp, workloads), '',
+    lines = [scope, *tie_lines(rows), *suite_lines(examples, cards), *not_ranked_lines(exp, workloads), '',
              '| ' + ' | '.join(headings) + ' |', '|---:|---|---|' + '---:|' * (len(headings)-4) + '---|']
-    for rank, (_, runs, quality, secondary, seconds) in enumerate(rows[:5], 1):
+    for rank, (_, runs, quality, secondary, seconds) in enumerate(rows[:TOP], 1):
         job = runs[0].job
         evidence = []
         for r in runs:
@@ -430,8 +547,10 @@ def table(exp, workloads):
     return lines
 
 
-def workload_tables(exp, groups):
-    """Group versions arrive in decreasing coverage order within each workload."""
+def workload_tables(exp, groups, cards=None):
+    """Group versions arrive in the order of `cohorts` within each workload: the first of a workload is the selected one.
+    For an experiment of ONE_SUITE the selected versions must be of one suite, or an old and a new suite would share the
+    combined table."""
     selected = {}
     for group in groups:
         result = next(iter(group.values()))
@@ -441,18 +560,15 @@ def workload_tables(exp, groups):
         lines = ['No aggregate. Missing eligible evidence for ' + ', '.join(missing) + '.']
     else:
         required = [selected[name] for name in AGGREGATES[exp]]
-        settings = {(r.job['context'], r.job['output_cap']) for group in required for r in group.values()}
-        if len(settings) > 1:
-            lines = ['No aggregate. Selected workloads use different context or output limits.']
-        else:
-            lines = table(exp, required)
+        problem = _no_aggregate(exp, required)
+        lines = [problem] if problem else table(exp, required, cards)
     lines += ['', '<details><summary>Top five by workload and settings</summary>', '']
     for group in groups:
-        lines += table(exp, [group]) + ['']
+        lines += table(exp, [group], cards) + ['']
     return lines + ['</details>']
 
 
-def render(records, ladder_rungs=False):
+def render(records, ladder_rungs=False, cards=None):
     lines = ['# Top 5 model and server combinations by experiment', '',
              '<!-- Generated by python -m llm_eval rank-results -->', '',
              'Choose a hardware profile below to see which combinations to try first. '
@@ -468,6 +584,10 @@ def render(records, ladder_rungs=False):
              'then lower time. Arrows (↓) mark lower-is-better columns. '
              'The best-quality count includes every eligible pair matching the leading quality scores before '
              'timing and name break ties. Exact ties on small tests give limited evidence about new inputs. '
+             f'The percentage after the count is its share of the eligible pairs, and where two or more pairs tie and the share is above {TIE_SHARE:.0%} '
+             'the table is labelled "Tied on quality; ordered by speed", because its test does not separate those pairs. '
+             'The Suite line of a table names the [suite card](TEST_DATA.md#suite-cards) of its test data, with its role and the items and independent sources of the whole suite; '
+             'a table can run part of a suite, and its scope line gives the tasks it ran. '
              'Some older times are shorter because the server used speculative decoding: Qwen3.5 and Qwen 3.8 on LM Studio, '
              'and Gemma 4 26B and E4B on Ollama '
              '([correction](results/README.md#correction-runs-that-used-speculative-decoding-2026-12-17)). '
@@ -492,29 +612,30 @@ def render(records, ladder_rungs=False):
             links.append(f'[{_cell(hardware)}](#{anchor})')
             sections += ['', f'<a id="{anchor}"></a>', '', f'### {_cell(hardware)} · {_cell(system)}', '',
                          f'[All runs and settings](results/index/recommended/{slug(hardware)}/{exp}.md)', '']
-            workloads = list(cohorts(jobs, all_versions=exp in AGGREGATES, grades=grades, ladder_rungs=ladder_rungs))
+            workloads = list(cohorts(jobs, all_versions=exp in AGGREGATES, grades=grades, ladder_rungs=ladder_rungs, cards=cards))
             if not workloads:
                 sections.append('Synthetic fixtures only. No measured recommendation.' if all(r['synthetic'] for r in jobs)
                                 else 'No complete, eligible measurement yet.')
             elif exp == 'legal-models' and not any(r.quality for r in workloads[0].values()):
                 sections.append('No recommendation. No eligible run passed all deterministic checks on any matter.')
             elif exp in AGGREGATES:
-                sections += workload_tables(exp, workloads)
+                sections += workload_tables(exp, workloads, cards)
             elif exp in SEPARATE:
                 for group in workloads:
-                    sections += table(exp, [group]) + ['']
+                    sections += table(exp, [group], cards) + ['']
             else:
-                sections += table(exp, workloads)
+                sections += table(exp, workloads, cards)
         lines.append(f'| [{name}](#{exp}) | {" · ".join(links) or "No published jobs"} |')
     return '\n'.join(lines + sections).rstrip() + '\n'
 
 
 def update(root, *, check=False, ladder_rungs=False):
     target = Path(root) / PAGE
+    cards = suites.load(root)      # the suite cards of the checkout: none without the catalog file
     if ladder_rungs:      # a view on request: printed, never written to the page
-        print(render(collect(root), ladder_rungs=True), end='')
+        print(render(collect(root), ladder_rungs=True, cards=cards), end='')
         return 0
-    page = render(collect(root))
+    page = render(collect(root), cards=cards)
     if target.exists() and target.read_text(encoding='utf-8') == page:
         print(f'{PAGE} is up to date.')
         return 0

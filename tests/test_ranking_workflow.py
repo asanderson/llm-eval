@@ -73,6 +73,27 @@ class ComparisonTests(unittest.TestCase):
         empty = '## Code generation\n\n### test-host\n\nNo model and server combination completed every workload.\n\nNot ranked: 1 pair. 1 other\n'
         self.assertEqual(changes(empty, empty.replace('1 pair. 1 other', '2 pairs. 2 other')), [('Code generation', 'test-host')])
 
+    def test_the_tie_label_and_the_suite_line_are_compared_and_never_taken_for_the_workload_description(self):
+        place = ('Hardware fit', 'test-host · native')
+        label = ('**Tied on quality; ordered by speed.** 2 of 2 eligible pairs share the best quality scores, more than 20% of them. '
+                 'This test does not separate them: the order among them is by time alone.')
+        suite = ('Suite: [category-smoke-coding](TEST_DATA.md#suite-cards) · pilot · the whole suite has 3 tasks from 3 independent sources '
+                 '(authored tasks)')
+        for paragraphs in ([label], [suite], [label, suite], [label, suite, 'Not ranked: 1 pair. 1 other']):
+            with self.subTest(paragraphs=[text.split(' ')[0] for text in paragraphs]):
+                page = GUIDE.replace('\n\n| Rank |', '\n\n' + '\n\n'.join(paragraphs) + '\n\n| Rank |')
+                self.assertIn('requests)\n\n' + paragraphs[0], page)
+                self.assertEqual(changes(page, page), [])
+                self.assertEqual(changes(GUIDE, page), [place])      # a paragraph that appears is a change
+                # The line before the paragraphs is still the workload description: a change of it alone is seen.
+                self.assertEqual(changes(page, page.replace('9 tasks', '8 tasks')), [place])
+                for text in paragraphs:      # each paragraph is compared as an item of its own
+                    self.assertEqual(changes(page, page.replace(text, text.replace('2 of 2', '3 of 3').replace('3 tasks', '4 tasks')
+                                                                .replace('1 pair. 1 other', '2 pairs. 2 other'))), [place])
+        both = GUIDE.replace('\n\n| Rank |', '\n\n' + label + '\n\n' + suite + '\n\n| Rank |')
+        self.assertEqual(changes(both, both.replace(label + '\n\n', '')), [place])      # the label goes when the test separates again
+        self.assertEqual(changes(both, both.replace('pilot · the whole suite has 3 tasks', 'held-out · the whole suite has 120 tasks')), [place])
+
     def test_equivalent_rerun_repairs_removed_report(self):
         with tempfile.TemporaryDirectory() as tmp:
             docs = Path(tmp)
