@@ -427,7 +427,9 @@ class FreezeTests(unittest.TestCase):
         self.assertEqual((card['split_rule'], card['origin']), (rule, self.ORIGIN))
         suite, _ = load_suite(self.base / 'sampled/held-out-v1/suite.json', 'single-label')
         self.assertEqual(suite['origin'], self.ORIGIN + ' ' + rule)      # the suite file says how it was drawn
-        self.assertEqual(sorted(files), sorted(['suite.json', *(f'inputs/{name}.txt' for name in ids)]))
+        self.assertEqual(sorted(files), sorted(['sources.json', 'suite.json', *(f'inputs/{name}.txt' for name in ids)]))
+        # The record of the sources names the source of every drawn item, under whatever field the rows call it.
+        self.assertEqual(json.loads(files['sources.json'])['sources'], {name: name.rsplit('-', 1)[0] for name in ids})
 
     def test_an_output_inside_a_checkout_of_this_repository_is_refused(self):
         from llm_eval.experiments.categorization.prepare import repository_root
