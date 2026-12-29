@@ -4,7 +4,7 @@
 
 Choose a hardware profile below to see which combinations to try first. Each model and server gets one place per table. The model ID preserves settings such as `-json` for reproduction. The Not ranked line of a table counts the pairs of model file and server that were attempted on its workloads and are not among its eligible pairs, by reason: replies cut at the output cap, invalid output, both, request errors, a workload that was not run, or another reason. For categorization, summarization, visual analysis, entity recognition and financial analysis, a pair is represented by its run that asked the server for JSON output when it has one. Small pilots, repeated prompts and differences in server settings limit how far these results generalize.
 
-Read each table from left to right after the server name. Higher quality wins, then the next score, then lower time. Arrows (↓) mark lower-is-better columns. The best-quality count includes every eligible pair matching the leading quality scores before timing and name break ties. Exact ties on small tests give limited evidence about new inputs. Some older times are shorter because the server used speculative decoding: Qwen3.5 and Qwen 3.8 on LM Studio, and Gemma 4 26B and E4B on Ollama ([correction](results/README.md#correction-runs-that-used-speculative-decoding-2026-12-17)). [What to test next](EXPERIMENT_REVIEW.md) · [Selection rules](RESULTS.md#how-the-top-five-are-selected) · [Test data](TEST_DATA.md) · [Reproduce a run](REPRODUCE.md)
+Read each table from left to right after the server name. Higher quality wins, then the next score, then lower time. Arrows (↓) mark lower-is-better columns. The best-quality count includes every eligible pair matching the leading quality scores before timing and name break ties. Exact ties on small tests give limited evidence about new inputs. The percentage after the count is its share of the eligible pairs, and where two or more pairs tie and the share is above 20% the table is labelled "Tied on quality; ordered by speed", because its test does not separate those pairs. The Suite line of a table names the [suite card](TEST_DATA.md#suite-cards) of its test data, with its role and the items and independent sources of the whole suite; a table can run part of a suite, and its scope line gives the tasks it ran. Some older times are shorter because the server used speculative decoding: Qwen3.5 and Qwen 3.8 on LM Studio, and Gemma 4 26B and E4B on Ollama ([correction](results/README.md#correction-runs-that-used-speculative-decoding-2026-12-17)). [What to test next](EXPERIMENT_REVIEW.md) · [Selection rules](RESULTS.md#how-the-top-five-are-selected) · [Test data](TEST_DATA.md) · [Reproduce a run](REPRODUCE.md)
 
 | Experiment | Tested environments |
 |---|---|
@@ -32,7 +32,11 @@ Read each table from left to right after the server name. Higher quality wins, t
 
 [All runs and settings](results/index/recommended/raider-windows/categorization.md)
 
-multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) · single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap). Each column averages the workloads equally. Linked scores follow the same order. **Best quality · 47 of 64 eligible pairs.**
+multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) · single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap). Each column averages the workloads equally. Linked scores follow the same order. **Best quality · 47 of 64 eligible pairs (73%).**
+
+**Tied on quality; ordered by speed.** 47 of 64 eligible pairs share the best quality scores, more than 20% of them. This test does not separate them: the order among them is by time alone.
+
+Suite: [categorization-original-v1](TEST_DATA.md#suite-cards) · pilot · the whole suite has 14 items from 14 independent sources (authored texts)
 
 Not ranked: 38 pairs. 24 cut at the output cap · 11 invalid output · 1 cut at the cap and invalid output · 2 other
 
@@ -46,7 +50,11 @@ Not ranked: 38 pairs. 24 cut at the output cap · 11 invalid output · 1 cut at 
 
 <details><summary>Top five by workload and settings</summary>
 
-multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) **Best quality · 52 of 67 eligible pairs.**
+multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) **Best quality · 52 of 67 eligible pairs (78%).**
+
+**Tied on quality; ordered by speed.** 52 of 67 eligible pairs share the best quality scores, more than 20% of them. This test does not separate them: the order among them is by time alone.
+
+Suite: [categorization-original-v1](TEST_DATA.md#suite-cards) · pilot · the whole suite has 14 items from 14 independent sources (authored texts)
 
 Not ranked: 35 pairs. 24 cut at the output cap · 9 invalid output · 1 cut at the cap and invalid output · 1 other
 
@@ -58,7 +66,11 @@ Not ranked: 35 pairs. 24 cut at the output cap · 9 invalid output · 1 cut at t
 | 4 | wemm-ecom-9b-json | LM Studio | 100.00% | 100.00% | 0.1936 | [2026-12-10](results/categorization/campaign-20261210T194151Z-f66565cc-categorization-categorization-2/README.md "Job categorization-categorization-2-f18760e327e7") |
 | 5 | wemm-ecom-9b-json | Ollama | 100.00% | 100.00% | 0.1952 | [2026-12-10](results/categorization/campaign-20261210T194052Z-baa2dbd3-categorization-categorization-2/README.md "Job categorization-categorization-2-9db1b9a2b8da") |
 
-single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap) **Best quality · 59 of 75 eligible pairs.**
+single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap) **Best quality · 59 of 75 eligible pairs (79%).**
+
+**Tied on quality; ordered by speed.** 59 of 75 eligible pairs share the best quality scores, more than 20% of them. This test does not separate them: the order among them is by time alone.
+
+Suite: [categorization-original-v1](TEST_DATA.md#suite-cards) · pilot · the whole suite has 14 items from 14 independent sources (authored texts)
 
 Not ranked: 27 pairs. 21 cut at the output cap · 4 invalid output · 2 other
 
@@ -78,7 +90,11 @@ Not ranked: 27 pairs. 21 cut at the output cap · 4 invalid output · 2 other
 
 [All runs and settings](results/index/recommended/raider-wsl/categorization.md)
 
-multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) · single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap). Each column averages the workloads equally. Linked scores follow the same order. **Best quality · 46 of 63 eligible pairs.**
+multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) · single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap). Each column averages the workloads equally. Linked scores follow the same order. **Best quality · 46 of 63 eligible pairs (73%).**
+
+**Tied on quality; ordered by speed.** 46 of 63 eligible pairs share the best quality scores, more than 20% of them. This test does not separate them: the order among them is by time alone.
+
+Suite: [categorization-original-v1](TEST_DATA.md#suite-cards) · pilot · the whole suite has 14 items from 14 independent sources (authored texts)
 
 Not ranked: 39 pairs. 24 cut at the output cap · 9 invalid output · 1 cut at the cap and invalid output · 2 with request errors · 3 other
 
@@ -92,7 +108,11 @@ Not ranked: 39 pairs. 24 cut at the output cap · 9 invalid output · 1 cut at t
 
 <details><summary>Top five by workload and settings</summary>
 
-multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) **Best quality · 50 of 66 eligible pairs.**
+multi-label (6 tasks · 18 requests · 8192 context tokens · 128 output cap) **Best quality · 50 of 66 eligible pairs (76%).**
+
+**Tied on quality; ordered by speed.** 50 of 66 eligible pairs share the best quality scores, more than 20% of them. This test does not separate them: the order among them is by time alone.
+
+Suite: [categorization-original-v1](TEST_DATA.md#suite-cards) · pilot · the whole suite has 14 items from 14 independent sources (authored texts)
 
 Not ranked: 36 pairs. 24 cut at the output cap · 7 invalid output · 1 cut at the cap and invalid output · 2 with request errors · 2 other
 
@@ -104,7 +124,11 @@ Not ranked: 36 pairs. 24 cut at the output cap · 7 invalid output · 1 cut at t
 | 4 | gemma4-26b-json | Ollama | 100.00% | 100.00% | 0.1989 | [2026-12-23](results/categorization/campaign-20261223T142945Z-f81825fd-categorization-categorization-2/README.md "Job categorization-categorization-2-a8fa950da679") |
 | 5 | medgemma2-26b-json | Ollama | 100.00% | 100.00% | 0.2029 | [2026-12-23](results/categorization/campaign-20261223T135919Z-8a79b0a5-categorization-categorization-2/README.md "Job categorization-categorization-2-bb5f8c405666") |
 
-single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap) **Best quality · 58 of 74 eligible pairs.**
+single-label (8 tasks · 24 requests · 8192 context tokens · 128 output cap) **Best quality · 58 of 74 eligible pairs (78%).**
+
+**Tied on quality; ordered by speed.** 58 of 74 eligible pairs share the best quality scores, more than 20% of them. This test does not separate them: the order among them is by time alone.
+
+Suite: [categorization-original-v1](TEST_DATA.md#suite-cards) · pilot · the whole suite has 14 items from 14 independent sources (authored texts)
 
 Not ranked: 28 pairs. 20 cut at the output cap · 3 invalid output · 2 with request errors · 3 other
 
@@ -144,7 +168,11 @@ Synthetic fixtures only. No measured recommendation.
 
 [All runs and settings](results/index/recommended/raider-windows/decision-models.md)
 
-decision (2 tasks · 6 requests) **Best quality · 30 of 30 eligible pairs.**
+decision (2 tasks · 6 requests) **Best quality · 30 of 30 eligible pairs (100%).**
+
+**Tied on quality; ordered by speed.** 30 of 30 eligible pairs share the best quality scores, more than 20% of them. This test does not separate them: the order among them is by time alone.
+
+Suite: [decision-models-choice-smoke](TEST_DATA.md#suite-cards) · pilot · the whole suite has 2 items from 2 independent sources (authored prompts)
 
 | Rank | Model as tested | Server or runtime | Decision accuracy | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---|
@@ -160,7 +188,11 @@ decision (2 tasks · 6 requests) **Best quality · 30 of 30 eligible pairs.**
 
 [All runs and settings](results/index/recommended/raider-wsl/decision-models.md)
 
-decision (2 tasks · 6 requests) **Best quality · 30 of 30 eligible pairs.**
+decision (2 tasks · 6 requests) **Best quality · 30 of 30 eligible pairs (100%).**
+
+**Tied on quality; ordered by speed.** 30 of 30 eligible pairs share the best quality scores, more than 20% of them. This test does not separate them: the order among them is by time alone.
+
+Suite: [decision-models-choice-smoke](TEST_DATA.md#suite-cards) · pilot · the whole suite has 2 items from 2 independent sources (authored prompts)
 
 | Rank | Model as tested | Server or runtime | Decision accuracy | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---|
@@ -180,7 +212,7 @@ decision (2 tasks · 6 requests) **Best quality · 30 of 30 eligible pairs.**
 
 [All runs and settings](results/index/recommended/raider-windows/embedding-models.md)
 
-embedding-original-v1 (24 queries · 8192 context tokens) · legal-summarization-test (284 queries · 8192 context tokens) · scifact-test (300 queries · 8192 context tokens). Each column averages the workloads equally. Linked scores follow the same order. **Best quality · 1 of 35 eligible pairs.**
+embedding-original-v1 (24 queries · 8192 context tokens) · legal-summarization-test (284 queries · 8192 context tokens) · scifact-test (300 queries · 8192 context tokens). Each column averages the workloads equally. Linked scores follow the same order. **Best quality · 1 of 35 eligible pairs (3%).**
 
 Not ranked: 1 pair. 1 other
 
@@ -194,7 +226,9 @@ Not ranked: 1 pair. 1 other
 
 <details><summary>Top five by workload and settings</summary>
 
-embedding-original-v1 (24 queries · 8192 context tokens) **Best quality · 5 of 36 eligible pairs.**
+embedding-original-v1 (24 queries · 8192 context tokens) **Best quality · 5 of 36 eligible pairs (14%).**
+
+Suite: [embedding-models-original-v1](TEST_DATA.md#suite-cards) · pilot · the whole suite has 24 queries from 8 independent sources (fictional settings of six passages each)
 
 | Rank | Model as tested | Server or runtime | nDCG@10 | Recall@10 | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
@@ -204,7 +238,11 @@ embedding-original-v1 (24 queries · 8192 context tokens) **Best quality · 5 of
 | 4 | bge-m3 | Ollama | 97.98% | 100.00% | 0.02115 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-bb961a212401") |
 | 5 | bge-m3 | KoboldCpp | 97.98% | 100.00% | 0.06287 | [2026-12-05](results/embedding-models/campaign-20261205T195330Z-9afa3c02-embed-embedding-models-1/README.md "Job embed-embedding-models-1-ad7224cc1f38") |
 
-embedding-original-v1 (24 queries · 512 context tokens) **Best quality · 3 of 7 eligible pairs.**
+embedding-original-v1 (24 queries · 512 context tokens) **Best quality · 3 of 7 eligible pairs (43%).**
+
+**Tied on quality; ordered by speed.** 3 of 7 eligible pairs share the best quality scores, more than 20% of them. This test does not separate them: the order among them is by time alone.
+
+Suite: [embedding-models-original-v1](TEST_DATA.md#suite-cards) · pilot · the whole suite has 24 queries from 8 independent sources (fictional settings of six passages each)
 
 | Rank | Model as tested | Server or runtime | nDCG@10 | Recall@10 | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
@@ -214,7 +252,9 @@ embedding-original-v1 (24 queries · 512 context tokens) **Best quality · 3 of 
 | 4 | nomic-embed-text-v2-moe | KoboldCpp | 97.13% | 100.00% | 0.06279 | [2026-12-05](results/embedding-models/campaign-20261205T181327Z-284d8dce-embed-embedding-models-1/README.md "Job embed-embedding-models-1-3b12e258ff9b") |
 | 5 | lfm2.5-embedding-350m | Ollama | 95.39% | 100.00% | 0.01348 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-dbbbf9f972df") |
 
-embedding-original-v1 (24 queries · 2048 context tokens) **Best quality · 1 of 6 eligible pairs.**
+embedding-original-v1 (24 queries · 2048 context tokens) **Best quality · 1 of 6 eligible pairs (17%).**
+
+Suite: [embedding-models-original-v1](TEST_DATA.md#suite-cards) · pilot · the whole suite has 24 queries from 8 independent sources (fictional settings of six passages each)
 
 | Rank | Model as tested | Server or runtime | nDCG@10 | Recall@10 | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
@@ -224,7 +264,7 @@ embedding-original-v1 (24 queries · 2048 context tokens) **Best quality · 1 of
 | 4 | nomic-embed-text-v1.5 | llama.cpp | 92.71% | 100.00% | 0.01472 | [2026-12-15](results/embedding-models/campaign-20261215T121313Z-1047b19a-embed-embedding-models-1/README.md "Job embed-embedding-models-1-ad4a3cef8095") |
 | 5 | nomic-embed-text-v1.5 | KoboldCpp | 92.71% | 100.00% | 0.06266 | [2026-12-05](results/embedding-models/campaign-20261205T140705Z-70ee9649-embed-embedding-models-1/README.md "Job embed-embedding-models-1-ae1af5222fd9") |
 
-legal-summarization-test (284 queries · 8192 context tokens) **Best quality · 2 of 35 eligible pairs.**
+legal-summarization-test (284 queries · 8192 context tokens) **Best quality · 2 of 35 eligible pairs (6%).**
 
 Not ranked: 1 pair. 1 other
 
@@ -236,7 +276,7 @@ Not ranked: 1 pair. 1 other
 | 4 | llama-nemotron-embed-1b-v2 | llama.cpp | 71.06% | 83.30% | 0.009449 | [2026-12-15](results/embedding-models/campaign-20261215T114118Z-2e5c4476-embed-embedding-models-1/README.md "Job embed-embedding-models-1-5959b1497e9b") |
 | 5 | llama-nemotron-embed-1b-v2 | Ollama | 71.06% | 83.30% | 0.02309 | [2026-12-05](results/embedding-models/campaign-20261205T142154Z-150f9c5f-embed-embedding-models-1/README.md "Job embed-embedding-models-1-c143880b6771") |
 
-legal-summarization-test (284 queries · 512 context tokens) **Best quality · 1 of 7 eligible pairs.**
+legal-summarization-test (284 queries · 512 context tokens) **Best quality · 1 of 7 eligible pairs (14%).**
 
 | Rank | Model as tested | Server or runtime | nDCG@10 | Recall@10 | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
@@ -246,7 +286,7 @@ legal-summarization-test (284 queries · 512 context tokens) **Best quality · 1
 | 4 | nomic-embed-text-v2-moe | llama.cpp | 65.14% | 79.49% | 0.007482 | [2026-12-15](results/embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1/README.md "Job embed-embedding-models-1-aa0761202764") |
 | 5 | lfm2.5-embedding-350m | llama.cpp | 61.18% | 75.36% | 0.02008 | [2026-12-15](results/embedding-models/campaign-20261215T121850Z-0ddeb533-embed-embedding-models-1/README.md "Job embed-embedding-models-1-785452921819") |
 
-legal-summarization-test (284 queries · 2048 context tokens) **Best quality · 1 of 6 eligible pairs.**
+legal-summarization-test (284 queries · 2048 context tokens) **Best quality · 1 of 6 eligible pairs (17%).**
 
 | Rank | Model as tested | Server or runtime | nDCG@10 | Recall@10 | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
@@ -256,7 +296,7 @@ legal-summarization-test (284 queries · 2048 context tokens) **Best quality · 
 | 4 | nomic-embed-text-v1.5 | LM Studio | 61.47% | 76.30% | 0.02077 | [2026-12-05](results/embedding-models/campaign-20261205T141453Z-0447188b-embed-embedding-models-1/README.md "Job embed-embedding-models-1-f37bc28b542a") |
 | 5 | nomic-embed-text-v1.5 | Ollama | 61.47% | 76.30% | 0.0255 | [2026-12-05](results/embedding-models/campaign-20261205T135852Z-4f6e24bc-embed-embedding-models-1/README.md "Job embed-embedding-models-1-b5353e391d19") |
 
-scifact-test (300 queries · 8192 context tokens) **Best quality · 2 of 36 eligible pairs.**
+scifact-test (300 queries · 8192 context tokens) **Best quality · 2 of 36 eligible pairs (6%).**
 
 | Rank | Model as tested | Server or runtime | nDCG@10 | Recall@10 | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
@@ -266,7 +306,7 @@ scifact-test (300 queries · 8192 context tokens) **Best quality · 2 of 36 elig
 | 4 | qwen3-embedding-4b | KoboldCpp | 78.69% | 92.50% | 0.1828 | [2026-12-05](results/embedding-models/campaign-20261205T201053Z-38736270-embed-embedding-models-1/README.md "Job embed-embedding-models-1-1e2fc7bc62b1") |
 | 5 | qwen3-embedding-8b | ik_llama.cpp | 78.67% | 92.06% | 0.03718 | [2026-12-15](results/embedding-models/campaign-20261215T123556Z-0e1dd4f9-embed-embedding-models-1/README.md "Job embed-embedding-models-1-babefa5f579e") |
 
-scifact-test (300 queries · 512 context tokens) **Best quality · 1 of 7 eligible pairs.**
+scifact-test (300 queries · 512 context tokens) **Best quality · 1 of 7 eligible pairs (14%).**
 
 | Rank | Model as tested | Server or runtime | nDCG@10 | Recall@10 | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
@@ -276,7 +316,7 @@ scifact-test (300 queries · 512 context tokens) **Best quality · 1 of 7 eligib
 | 4 | nomic-embed-text-v2-moe | llama.cpp | 67.40% | 80.40% | 0.02686 | [2026-12-15](results/embedding-models/campaign-20261215T120802Z-ce4f414c-embed-embedding-models-1/README.md "Job embed-embedding-models-1-7fd42d0e8eab") |
 | 5 | nomic-embed-text-v2-moe | LM Studio | 67.35% | 80.22% | 0.03429 | [2026-12-05](results/embedding-models/campaign-20261205T233540Z-a59bee8e-embed-embedding-models-1/README.md "Job embed-embedding-models-1-c70b2dd05a5a") |
 
-scifact-test (300 queries · 2048 context tokens) **Best quality · 1 of 6 eligible pairs.**
+scifact-test (300 queries · 2048 context tokens) **Best quality · 1 of 6 eligible pairs (17%).**
 
 | Rank | Model as tested | Server or runtime | nDCG@10 | Recall@10 | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
@@ -316,7 +356,9 @@ Only runs with an in-VRAM verdict qualify. Short prompts cannot establish the ma
 
 [All runs and settings](results/index/recommended/raider-windows/hardware-fit.md)
 
-measured (9 tasks · 27 requests · 8192 context tokens · 2048 output cap) **Best quality · 5 of 29 eligible pairs.**
+measured (9 tasks · 27 requests · 8192 context tokens · 2048 output cap) **Best quality · 5 of 29 eligible pairs (17%).**
+
+Suite: [category-smoke-coding](TEST_DATA.md#suite-cards) · pilot · the whole suite has 3 tasks from 3 independent sources (authored tasks); [category-smoke-math](TEST_DATA.md#suite-cards) · pilot · the whole suite has 3 tasks from 3 independent sources (authored tasks); [category-smoke-reasoning](TEST_DATA.md#suite-cards) · pilot · the whole suite has 3 tasks from 3 independent sources (authored tasks)
 
 Not ranked: 1 pair. 1 other
 
@@ -334,7 +376,9 @@ Not ranked: 1 pair. 1 other
 
 [All runs and settings](results/index/recommended/raider-wsl/hardware-fit.md)
 
-measured (9 tasks · 27 requests · 8192 context tokens · 2048 output cap) **Best quality · 5 of 29 eligible pairs.**
+measured (9 tasks · 27 requests · 8192 context tokens · 2048 output cap) **Best quality · 5 of 29 eligible pairs (17%).**
+
+Suite: [category-smoke-coding](TEST_DATA.md#suite-cards) · pilot · the whole suite has 3 tasks from 3 independent sources (authored tasks); [category-smoke-math](TEST_DATA.md#suite-cards) · pilot · the whole suite has 3 tasks from 3 independent sources (authored tasks); [category-smoke-reasoning](TEST_DATA.md#suite-cards) · pilot · the whole suite has 3 tasks from 3 independent sources (authored tasks)
 
 Not ranked: 1 pair. 1 other
 
@@ -358,7 +402,9 @@ Not ranked: 1 pair. 1 other
 
 [All runs and settings](results/index/recommended/raider-windows/legal-models.md)
 
-generation (lexical-eligible · 16 matters · legal-scorer-2) **Best quality · 1 of 7 eligible pairs.**
+generation (lexical-eligible · 16 matters · legal-scorer-2) **Best quality · 1 of 7 eligible pairs (14%).**
+
+Suite: [legal-models-original-smoke](TEST_DATA.md#suite-cards) · pilot · the whole suite has 16 matters from 8 independent sources (fictional matter families of a base matter and one paired change)
 
 Not ranked: 17 pairs. 12 invalid output · 5 other
 
@@ -390,7 +436,9 @@ Short answers can pass these smoke checks. Verify sustained output and paging on
 
 [All runs and settings](results/index/recommended/raider-windows/model-offloading.md)
 
-category-smoke (9 tasks · 27 requests · 4096 context tokens · 2048 output cap) **Best quality · 5 of 98 eligible pairs.**
+category-smoke (9 tasks · 27 requests · 4096 context tokens · 2048 output cap) **Best quality · 5 of 98 eligible pairs (5%).**
+
+Suite: [category-smoke-coding](TEST_DATA.md#suite-cards) · pilot · the whole suite has 3 tasks from 3 independent sources (authored tasks); [category-smoke-math](TEST_DATA.md#suite-cards) · pilot · the whole suite has 3 tasks from 3 independent sources (authored tasks); [category-smoke-reasoning](TEST_DATA.md#suite-cards) · pilot · the whole suite has 3 tasks from 3 independent sources (authored tasks)
 
 | Rank | Model as tested | Server or runtime | Checks passed | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---|
@@ -422,7 +470,9 @@ No complete, eligible measurement yet.
 
 [All runs and settings](results/index/recommended/raider-wsl/model-offloading.md)
 
-category-smoke (9 tasks · 27 requests · 4096 context tokens · 2048 output cap) **Best quality · 6 of 96 eligible pairs.**
+category-smoke (9 tasks · 27 requests · 4096 context tokens · 2048 output cap) **Best quality · 6 of 96 eligible pairs (6%).**
+
+Suite: [category-smoke-coding](TEST_DATA.md#suite-cards) · pilot · the whole suite has 3 tasks from 3 independent sources (authored tasks); [category-smoke-math](TEST_DATA.md#suite-cards) · pilot · the whole suite has 3 tasks from 3 independent sources (authored tasks); [category-smoke-reasoning](TEST_DATA.md#suite-cards) · pilot · the whole suite has 3 tasks from 3 independent sources (authored tasks)
 
 | Rank | Model as tested | Server or runtime | Checks passed | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---|
@@ -460,7 +510,9 @@ Phrase and citation checks are proxies. A human still needs to check factual acc
 
 [All runs and settings](results/index/recommended/raider-windows/summarization.md)
 
-evaluate (4 tasks · 12 requests · 16384 context tokens · 768 output cap) **Best quality · 2 of 75 eligible pairs.**
+evaluate (4 tasks · 12 requests · 16384 context tokens · 768 output cap) **Best quality · 2 of 75 eligible pairs (3%).**
+
+Suite: [summarization-original-v1](TEST_DATA.md#suite-cards) · pilot · the whole suite has 4 tasks from 4 independent sources (CC0 documents)
 
 Not ranked: 18 pairs. 11 cut at the output cap · 4 invalid output · 3 cut at the cap and invalid output
 
@@ -478,7 +530,9 @@ Not ranked: 18 pairs. 11 cut at the output cap · 4 invalid output · 3 cut at t
 
 [All runs and settings](results/index/recommended/raider-wsl/summarization.md)
 
-evaluate (4 tasks · 12 requests · 16384 context tokens · 768 output cap) **Best quality · 1 of 75 eligible pairs.**
+evaluate (4 tasks · 12 requests · 16384 context tokens · 768 output cap) **Best quality · 1 of 75 eligible pairs (1%).**
+
+Suite: [summarization-original-v1](TEST_DATA.md#suite-cards) · pilot · the whole suite has 4 tasks from 4 independent sources (CC0 documents)
 
 Not ranked: 18 pairs. 11 cut at the output cap · 3 invalid output · 4 cut at the cap and invalid output
 
@@ -510,7 +564,7 @@ Lower is better for both word error rate and real-time factor (processing time d
 
 [All runs and settings](results/index/recommended/raider-windows/transcription.md)
 
-transcribe (9 clips · 227 reference words) **Best quality · 1 of 5 eligible pairs.**
+transcribe (9 clips · 227 reference words) **Best quality · 1 of 5 eligible pairs (20%).**
 
 | Rank | Model as tested | Server or runtime | Word error rate ↓ | RTF ↓ | Report |
 |---:|---|---|---:|---:|---|
@@ -526,7 +580,7 @@ transcribe (9 clips · 227 reference words) **Best quality · 1 of 5 eligible pa
 
 [All runs and settings](results/index/recommended/raider-wsl/transcription.md)
 
-transcribe (9 clips · 227 reference words) **Best quality · 1 of 5 eligible pairs.**
+transcribe (9 clips · 227 reference words) **Best quality · 1 of 5 eligible pairs (20%).**
 
 | Rank | Model as tested | Server or runtime | Word error rate ↓ | RTF ↓ | Report |
 |---:|---|---|---:|---:|---|
@@ -546,7 +600,11 @@ transcribe (9 clips · 227 reference words) **Best quality · 1 of 5 eligible pa
 
 [All runs and settings](results/index/recommended/raider-windows/visual-analysis.md)
 
-evaluate (5 tasks · 10 requests · 8192 context tokens · 256 output cap) **Best quality · 43 of 58 eligible pairs.**
+evaluate (5 tasks · 10 requests · 8192 context tokens · 256 output cap) **Best quality · 43 of 58 eligible pairs (74%).**
+
+**Tied on quality; ordered by speed.** 43 of 58 eligible pairs share the best quality scores, more than 20% of them. This test does not separate them: the order among them is by time alone.
+
+Suite: [visual-analysis-original-v1](TEST_DATA.md#suite-cards) · pilot · the whole suite has 5 tasks from 5 independent sources (generated scenes)
 
 | Rank | Model as tested | Server or runtime | Exact accuracy | Field accuracy | Median seconds ↓ | Report |
 |---:|---|---|---:|---:|---:|---|
@@ -562,7 +620,11 @@ evaluate (5 tasks · 10 requests · 8192 context tokens · 256 output cap) **Bes
 
 [All runs and settings](results/index/recommended/raider-wsl/visual-analysis.md)
 
-evaluate (5 tasks · 10 requests · 8192 context tokens · 256 output cap) **Best quality · 43 of 56 eligible pairs.**
+evaluate (5 tasks · 10 requests · 8192 context tokens · 256 output cap) **Best quality · 43 of 56 eligible pairs (77%).**
+
+**Tied on quality; ordered by speed.** 43 of 56 eligible pairs share the best quality scores, more than 20% of them. This test does not separate them: the order among them is by time alone.
+
+Suite: [visual-analysis-original-v1](TEST_DATA.md#suite-cards) · pilot · the whole suite has 5 tasks from 5 independent sources (generated scenes)
 
 Not ranked: 1 pair. 1 with request errors
 
