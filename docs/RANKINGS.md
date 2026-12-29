@@ -4,7 +4,7 @@
 
 Choose a hardware profile below to see which combinations to try first. Each model and server gets one place per table. The model ID preserves settings such as `-json` for reproduction. The Not ranked line of a table counts the pairs of model file and server that were attempted on its workloads and are not among its eligible pairs, by reason: replies cut at the output cap, invalid output, both, request errors, a workload that was not run, or another reason. For categorization, summarization, visual analysis, entity recognition and financial analysis, a pair is represented by its run that asked the server for JSON output when it has one. Small pilots, repeated prompts and differences in server settings limit how far these results generalize.
 
-Read each table from left to right after the server name. Higher quality wins, then the next score, then lower time. Arrows (↓) mark lower-is-better columns. The best-quality count includes every eligible pair matching the leading quality scores before timing and name break ties. Exact ties on small tests give limited evidence about new inputs. The percentage after the count is its share of the eligible pairs, and where two or more pairs tie and the share is above 20% the table is labelled "Tied on quality; ordered by speed", because its test does not separate those pairs. The Suite line of a table names the [suite card](TEST_DATA.md#suite-cards) of its test data, with its role and the items and independent sources of the whole suite; a table can run part of a suite, and its scope line gives the tasks it ran. Some older times are shorter because the server used speculative decoding: Qwen3.5 and Qwen 3.8 on LM Studio, and Gemma 4 26B and E4B on Ollama ([correction](results/README.md#correction-runs-that-used-speculative-decoding-2026-12-17)). [What to test next](EXPERIMENT_REVIEW.md) · [Selection rules](RESULTS.md#how-the-top-five-are-selected) · [Test data](TEST_DATA.md) · [Reproduce a run](REPRODUCE.md)
+Read each table from left to right after the server name. Higher quality wins, then the next score, then lower time. Arrows (↓) mark lower-is-better columns. The best-quality count includes every eligible pair matching the leading quality scores before timing and name break ties. Exact ties on small tests give limited evidence about new inputs. The percentage after the count is its share of the eligible pairs, and where two or more pairs tie and the share is above 20% the table is labelled "Tied on quality; ordered by speed", because its test does not separate those pairs. The Suite line of a table names the [suite card](TEST_DATA.md#suite-cards) of its test data, with its role and the items and independent sources of the whole suite; a table can run part of a suite, and its scope line gives the tasks it ran. Where the quality column of a table is an automated proxy, a paragraph after the scope line says how far a blind human review supports it: "Proxy not calibrated" while no review has been compared with the proxy, "Proxy calibrated" with the agreement that the review found, or "Candidates only; proxy not validated" when the review did not support it. Some older times are shorter because the server used speculative decoding: Qwen3.5 and Qwen 3.8 on LM Studio, and Gemma 4 26B and E4B on Ollama ([correction](results/README.md#correction-runs-that-used-speculative-decoding-2026-12-17)). [What to test next](EXPERIMENT_REVIEW.md) · [Selection rules](RESULTS.md#how-the-top-five-are-selected) · [Test data](TEST_DATA.md) · [Reproduce a run](REPRODUCE.md)
 
 | Experiment | Tested environments |
 |---|---|
@@ -404,6 +404,8 @@ Not ranked: 1 pair. 1 other
 
 generation (lexical-eligible · 16 matters · legal-scorer-2) **Best quality · 1 of 7 eligible pairs (14%).**
 
+**Proxy not calibrated.** The All checks passed column is an automated check. Its agreement with a human reviewer has not been measured: read the rows as candidates for review.
+
 Suite: [legal-models-original-smoke](TEST_DATA.md#suite-cards) · pilot · the whole suite has 16 matters from 8 independent sources (fictional matter families of a base matter and one paired change)
 
 Not ranked: 17 pairs. 12 invalid output · 5 other
@@ -512,6 +514,8 @@ Phrase and citation checks are proxies. A human still needs to check factual acc
 
 evaluate (4 tasks · 12 requests · 16384 context tokens · 768 output cap) **Best quality · 2 of 75 eligible pairs (3%).**
 
+**Proxy not calibrated.** The Proxy passes column is an automated check. Its agreement with a human reviewer has not been measured: read the rows as candidates for review.
+
 Suite: [summarization-original-v1](TEST_DATA.md#suite-cards) · pilot · the whole suite has 4 tasks from 4 independent sources (CC0 documents)
 
 Not ranked: 18 pairs. 11 cut at the output cap · 4 invalid output · 3 cut at the cap and invalid output
@@ -531,6 +535,8 @@ Not ranked: 18 pairs. 11 cut at the output cap · 4 invalid output · 3 cut at t
 [All runs and settings](results/index/recommended/raider-wsl/summarization.md)
 
 evaluate (4 tasks · 12 requests · 16384 context tokens · 768 output cap) **Best quality · 1 of 75 eligible pairs (1%).**
+
+**Proxy not calibrated.** The Proxy passes column is an automated check. Its agreement with a human reviewer has not been measured: read the rows as candidates for review.
 
 Suite: [summarization-original-v1](TEST_DATA.md#suite-cards) · pilot · the whole suite has 4 tasks from 4 independent sources (CC0 documents)
 
