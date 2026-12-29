@@ -400,16 +400,25 @@ def report(experiment, proxy, items, sampling, *, seed, size, sampled_from, unit
 def write_report(folder, experiment, markdown, data):
     """Write `<experiment>.md` and its `.json` twin into `folder`, as UTF-8 with LF on every system. Returns the two paths.
     Both files are written beside their places first and then moved, so a failure while writing leaves an existing
-    report as it was and never a new page beside an old twin."""
+    report as it was. No temporary file stays behind. Should the second move fail after the first, the error says that
+    the page and the twin no longer belong together."""
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     page, twin = folder / f'{experiment}.md', folder / f'{experiment}.json'
-    written = []
-    for target, content in ((page, markdown.replace('\r\n', '\n').encode('utf-8')),
-                            (twin, (json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + '\n').encode('utf-8'))):
-        temporary = target.with_name(target.name + '.tmp')
-        temporary.write_bytes(content)
-        written.append((temporary, target))
-    for temporary, target in written:
-        temporary.replace(target)
+    contents = ((page, markdown.replace('\r\n', '\n').encode('utf-8')),
+                (twin, (json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + '\n').encode('utf-8')))
+    temporaries = [target.with_name(target.name + '.tmp') for target, _ in contents]
+    moved = 0
+    try:
+        for temporary, (_, content) in zip(temporaries, contents):
+            temporary.write_bytes(content)
+        for temporary, (target, _) in zip(temporaries, contents):
+            temporary.replace(target)
+            moved += 1
+    except OSError as exc:
+        for temporary in temporaries:
+            temporary.unlink(missing_ok=True)
+        if moved == 1:      # the page is new and the twin is not
+            raise OSError(f'{page.name} was replaced and {twin.name} was not ({exc}): write the report again') from exc
+        raise
     return page, twin

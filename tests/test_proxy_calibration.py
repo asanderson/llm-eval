@@ -57,6 +57,33 @@ class EntryValidationTests(unittest.TestCase):
         self.assertEqual(pc.by_experiment(data['proxies']), {'summarization': data['proxies'][0], 'legal-models': legal})
         self.assertEqual(pc.report_path('summarization'), REPORT)
 
+    def test_a_report_is_replaced_as_a_whole_and_no_temporary_file_stays(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / 'reports'
+            page, twin = pc.write_report(folder, 'summarization', 'old\n', {'n': 1})
+            self.assertEqual((page.read_bytes(), json.loads(twin.read_text(encoding='utf-8'))), (b'old\n', {'n': 1}))
+            original = Path.write_bytes
+
+            def failing(path, content):      # the disk is full while the twin is written
+                if path.name == 'summarization.json.tmp':
+                    raise OSError('no space left')
+                return original(path, content)
+            with patch.object(Path, 'write_bytes', failing), self.assertRaisesRegex(OSError, 'no space left'):
+                pc.write_report(folder, 'summarization', 'new\n', {'n': 2})
+            self.assertEqual((page.read_bytes(), json.loads(twin.read_text(encoding='utf-8'))), (b'old\n', {'n': 1}))      # as it was
+            self.assertEqual(sorted(path.name for path in folder.iterdir()), ['summarization.json', 'summarization.md'])
+            moving = Path.replace
+
+            def stuck(path, target):      # the old twin cannot be replaced after the page was
+                if Path(target).name == 'summarization.json':
+                    raise OSError('file in use')
+                return moving(path, target)
+            with patch.object(Path, 'replace', stuck), \
+                    self.assertRaisesRegex(OSError, r'^summarization.md was replaced and summarization.json was not \(file in use\): write the report again$'):
+                pc.write_report(folder, 'summarization', 'new\n', {'n': 2})
+            self.assertEqual(sorted(path.name for path in folder.iterdir()), ['summarization.json', 'summarization.md'])
+
     def test_an_error_of_the_catalog_names_the_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / 'catalog').mkdir()

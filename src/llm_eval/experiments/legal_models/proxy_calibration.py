@@ -11,7 +11,9 @@ of operator file. A review key is the private key table that `grading packet` wr
 the operator's name of the model of that manifest. An output manifest is `local/output-manifest.json` of the inference
 attempt. A review is an ordinary review file of the packet, read by `grading.load_review`.
 
-No label of a file is believed. The suite lock is read from disk and verified with every file it pins, and it must be an
+No label of a suite, a manifest or an attempt file is believed. (A review file is the statement of its reviewer: that it
+is by a human, blind and of that token is taken as filed, as the `score` mode takes it.) The suite lock is read from disk
+and verified with every file it pins, and it must be an
 approved fixture suite of `contracts.approved_suites`: the counts of this module are grader outcomes, which may leave
 the plugin only for the suites of the reviewed list. The outputs are graded here, by `grading.score_records`, from the
 files that the manifest pins by digest; the score detail of an attempt is never read. The manifest must be the one of the
@@ -56,7 +58,7 @@ PACKET_KEYS = ('name', 'packet_sha256', 'output_manifest_sha256', 'item_ids')
 # The counts of one review of one output whose means the report gives by proxy outcome.
 MEASURES = (('failed_dimensions', 'Failed dimensions'), ('upheld_critical_codes', 'Upheld critical codes'))
 CONSENT = 'A legal report is published only with the written consent of the repository owner.'
-VERDICT_RULE = ('The proxy verdict of an output is pass when every deterministic criterion passes and the output has no critical code '
+VERDICT_RULE = ('The proxy verdict of an output is pass when every applicable deterministic criterion passes and the output has no critical code '
                 '(`all_pass_deterministic` on a record without a review). The reviewer verdict exists when the review of the output is '
                 'complete: a verdict on all four pending dimensions and an adjudication of every critical code. It is pass when every '
                 'dimension passes and no critical code is upheld. This is the pass rule of `all_pass_reviewed` without the deterministic '
@@ -76,14 +78,16 @@ def read_key(path):
     fields(key, grading.KEY_KEYS, grading.KEY_KEYS)
     if type(key['schema_version']) is not int or key['schema_version'] != 1 or key['kind'] != 'legal-review-key':
         raise ValueError('Not a review key v1')
-    if not isinstance(key['items'], list) or not isinstance(key['packet_sha256'], str) or not isinstance(key['output_manifest_sha256'], str):
+    if not isinstance(key['items'], list) or type(key['order_seed']) is not int \
+            or not all(isinstance(key[name], str) and re.fullmatch('[0-9a-f]{64}', key[name]) for name in ('packet_sha256', 'output_manifest_sha256')):
         raise ValueError('Malformed review key')
     ids, positions = set(), set()
     for item in key['items']:
         fields(item, grading.KEY_ITEM_KEYS, grading.KEY_ITEM_KEYS)
         position = (item['matter_id'], item['arm'], item['repetition'])
-        if not all(isinstance(item[name], str) and item[name] for name in ('item_id', 'matter_id', 'arm')) or type(item['repetition']) is not int:
-            raise ValueError('Malformed review key item')
+        if not all(isinstance(item[name], str) and item[name] for name in ('item_id', 'matter_id', 'arm')) \
+                or not ITEM_ID.fullmatch(item['item_id']) or type(item['repetition']) is not int or item['repetition'] < 0:
+            raise ValueError('Malformed review key item')      # what `grading.load_review` requires of the key at report time
         if item['item_id'] in ids or position in positions:
             raise ValueError('Review key repeats an item')
         ids.add(item['item_id'])
@@ -177,12 +181,15 @@ def plan(sources, size, seed, arms=None):
     packet, the item ids to review in the order of the packet. The same sources, size, seed and arms give the same plan."""
     if len({key['packet_sha256'] for key, _ in sources.values()}) != len(sources):
         raise ValueError('Two manifests name one packet')
+    if len({key['output_manifest_sha256'] for key, _ in sources.values()}) != len(sources):      # or its outputs would count twice
+        raise ValueError('Two names for one output manifest')
     if len({getattr(details, 'suite_lock_sha256', None) for _, details in sources.values()}) > 1:
         raise ValueError('A sample is drawn from the manifests of one suite')      # one rubric version holds every review
     unknown = set(arms or ()) - {item['arm'] for key, _ in sources.values() for item in key['items']}
     if unknown:      # a name that matches nothing would be printed in the report as an arm of the sample
         raise ValueError('No packet item has the arm: ' + ', '.join(sorted(unknown)))
     strata, labels, unscored = {}, {}, 0
+    sources = dict(sorted(sources.items()))      # the plan does not depend on the order in which the manifests are named
     for name, (key, details) in sources.items():
         for item in key['items']:
             if arms and item['arm'] not in arms:
@@ -289,6 +296,8 @@ def report(drawn, sources, reviews):
             codes, entry = critical(record), {'outcome': 'pass' if proxy_pass(record) else 'fail', 'verdicts': {}, 'measures': {}}
             for label, review in by_label.items():
                 judged = review['items'].get(positions[item_id])
+                if judged and set(judged['adjudications']) - set(codes):      # the rule of the agreement command
+                    raise ValueError('Review adjudicates a critical code absent from the packet item')
                 verdict = reviewer_verdict(record, judged)
                 if verdict is not None:
                     entry['verdicts'][label] = verdict

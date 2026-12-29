@@ -198,6 +198,12 @@ class PlanTests(Base):
             legal.plan({ONE: (KEYS[ONE], {})}, 4, 7)
         with self.assertRaisesRegex(ValueError, 'Two manifests name one packet'):
             legal.plan({ONE: found[ONE], 'again': found[ONE]}, 4, 7)
+        twice = {**KEYS[ONE], 'packet_sha256': 'c' * 64}      # a second packet of the same output manifest
+        with self.assertRaisesRegex(ValueError, '^Two names for one output manifest$'):
+            legal.plan({ONE: found[ONE], 'again': (twice, found[ONE][1])}, 4, 7)
+        # The plan does not depend on the order in which the manifests are named.
+        self.assertEqual(legal.plan(dict(reversed(list(found.items()))), 8, 7, arms={ARM}), self.drawn())
+        self.assertEqual(legal.plan(dict(reversed(list(found.items()))), 4, 7, arms={ARM}), self.drawn(size=4))
         pending = {**KEYS[ONE], 'items': [item for item in KEYS[ONE]['items'] if item['matter_id'] == 'm6']}      # no grader entry
         with self.assertRaisesRegex(ValueError, 'No candidate: no packet item has a scored record'):
             legal.plan({ONE: (pending, found[ONE][1])}, 4, 7, arms={ARM})
@@ -211,6 +217,9 @@ class PlanTests(Base):
         self.assertEqual(legal.plan({name: (KEYS[name], graded(name)) for name in (ONE, TWO)}, 8, 7, arms={ARM}), self.drawn())
         for message, change in (('Not a review key v1', {'kind': 'legal-review'}), ('Malformed review key', {'items': {}}),
                                 ('Review key repeats an item', {'items': KEYS[ONE]['items'][:1] * 2}),
+                                ('Malformed review key', {'order_seed': 'x'}), ('Malformed review key', {'packet_sha256': 'not a digest'}),
+                                ('Malformed review key item', {'items': [{**KEYS[ONE]['items'][0], 'item_id': 'item-1'}]}),
+                                ('Malformed review key item', {'items': [{**KEYS[ONE]['items'][0], 'repetition': -1}]}),
                                 ('Malformed review key item', {'items': [{**KEYS[ONE]['items'][0], 'repetition': '0'}]})):
             write_json(self.root / 'broken-key.json', {**KEYS[ONE], **change})
             with self.subTest(message=message), self.assertRaisesRegex(ValueError, '^' + message + '$'):
@@ -325,6 +334,9 @@ class ReportTests(Base):
             legal.report(plan, {ONE: (KEYS[ONE], {}), TWO: found[TWO]}, {})
         with self.assertRaisesRegex(ValueError, '^The plan names an arm that no packet item has$'):
             legal.report({**plan, 'arms': [ARM, 'gemma']}, found, reviews)
+        absent = {**A_ONE, 'm1': (PASS, {'false_charge': True})}      # m1 has no critical code to adjudicate
+        with self.assertRaisesRegex(ValueError, '^Review adjudicates a critical code absent from the packet item$'):
+            legal.report(plan, found, {ONE: [self.loaded(ONE, absent)]})
         # A reviewer without a complete review of a drawn output is no second reviewer of the report.
         three = {matter: ({dimension: verdict for dimension, verdict in verdicts.items() if dimension != 'sufficiency'}, codes)
                  for matter, (verdicts, codes) in A_ONE.items()}
@@ -386,6 +398,17 @@ class CommandTests(Base):
         self.assertEqual(self.run_main(*self.report_arguments(private / 'plan.json', output, alone), '--replace')[0], 0)
         self.assertEqual(read_json(output / 'legal-models.json')['reviewers'], 1)
         self.assertEqual(sorted(path.name for path in output.iterdir()), ['legal-models.json', 'legal-models.md'])      # no temporary file stays
+        (output / 'legal-models.json').unlink()      # one of the two files is a report too
+        with self.assertRaisesRegex(ValueError, r'^A report exists \(legal-models.md\): it is not overwritten; pass --replace to replace it$'):
+            self.run_main(*self.report_arguments(private / 'plan.json', output, alone))
+        # The manifests named in another order at report time are the same manifests.
+        swapped = ['report', '--plan', private / 'plan.json', *self.named('--manifest', dict(reversed(list(self.key_paths.items())))),
+                   *self.named('--output-manifest', dict(reversed(list(self.manifest_paths.items())))),
+                   *(word for name, paths in alone.items() for path in paths for word in ('--review', f'{name}={path}')),
+                   '--output', self.root / 'swapped']
+        self.assertEqual(self.run_main(*swapped)[0], 0)
+        expected = legal.report(plan, sources(), {name: [grading.load_review(path, self.key_paths[name]) for path in paths] for name, paths in alone.items()})
+        self.assertEqual(read_json(self.root / 'swapped' / 'legal-models.json'), expected[1])
 
     def test_the_report_takes_only_the_plan_that_is_the_draw_of_its_manifests(self):
         private = self.root / 'private'
@@ -393,6 +416,9 @@ class CommandTests(Base):
         plan = read_json(private / 'plan.json')
         # (Another seed alone is still the draw here: with every candidate drawn, the seed changes nothing but its own field.)
         changes = ({'size': 4}, {'arms': None}, {'sampled_from': 80}, {'unscored': 0},
+                   {'sampling': [{**plan['sampling'][0], 'candidates': 40}, *plan['sampling'][1:]]},
+                   {'packets': [{**plan['packets'][0], 'name': 'another-name'}, plan['packets'][1]]},
+                   {'packets': [{**plan['packets'][0], 'packet_sha256': 'c' * 64}, plan['packets'][1]]},
                    {'packets': [{**plan['packets'][0], 'item_ids': plan['packets'][0]['item_ids'][:2]}, plan['packets'][1]]})
         for index, change in enumerate(changes):
             with self.subTest(change=sorted(change)):
@@ -465,6 +491,12 @@ class RegradeTests(workflow_tests.CampaignBase):
         for change in ({'fixture_export': False}, {'benchmark_id': 'another-benchmark'}):
             with self.subTest(change=change), self.approved(**change), self.assertRaisesRegex(ValueError, message):
                 legal.read_details(self.manifest, self.key)
+            with self.subTest(change=change, named=True), self.approved(**change), self.assertRaisesRegex(ValueError, message):
+                legal.read_details(self.manifest, self.key, str(self.lock))
+        # Naming a listed suite does not help: these outputs were not produced on it, and the manifest check says so.
+        with self.assertRaises(ValueError) as refused:
+            legal.read_details(self.manifest, self.key, str(workflow_tests.LOCK))
+        self.assertNotIn('limited to approved fixture suites', str(refused.exception))
         # Through the command, for plan and for report, and nothing is written.
         private = self.path / 'private'
         arguments = ['--manifest', f'm={self.key_path}', '--output-manifest', f'm={self.manifest}']
@@ -491,6 +523,8 @@ class RegradeTests(workflow_tests.CampaignBase):
             (scored / 'local/score-detail.jsonl').write_text('not the records\n', encoding='utf-8')
             write_json(scored / 'metadata.json', {'suite_lock_sha256': 'f' * 64, 'rubric_version': 'made up'})
             self.assertEqual(legal.read_details(self.manifest, self.key), details)
+            # The lock can be named; it is verified and checked against the list in the same way.
+            self.assertEqual(legal.read_details(self.manifest, self.key, str(self.lock)), details)
             # A key of another manifest, and a key whose packet is not that of these outputs.
             with self.assertRaisesRegex(ValueError, '^Review key belongs to another output manifest$'):
                 legal.read_details(self.manifest, {**self.key, 'output_manifest_sha256': 'f' * 64})
