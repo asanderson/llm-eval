@@ -168,6 +168,38 @@ Task metrics use the **first scheduled measured repetition per unique task from 
 
 The sequence task's elapsed time is supplied metadata, so its elapsed-time field checks timestamp handling rather than visual perception. The other sequence fields require image evidence. Category scores allow this distinction to remain visible; the small fixture score is not a general visual leaderboard.
 
+## Default lane: JSON output
+
+The answer is one JSON object, so the default lane of this experiment asks the server for JSON output. The [top five](../../docs/RANKINGS.md#visual-analysis) rank a model file on a server by its JSON-lane run when it has one ([rule](../../docs/RESULTS.md#default-lane-and-exclusion-counts)). A case is in the JSON lane when its `config.request_options` hold one of these options.
+
+On Ollama:
+
+```json
+"request_options": {"format": "json"}
+```
+
+On the OpenAI-protocol servers (LM Studio, llama.cpp, ik_llama.cpp, KoboldCpp):
+
+```json
+"request_options": {
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "answer",
+      "schema": {
+        "type": "object"
+      }
+    }
+  }
+}
+```
+
+This `json_schema` object is copied from a published LM Studio JSON-lane job of this experiment, `muse-glimmer-1.5-30b-json` in [this resolved configuration](../../docs/results/visual-analysis/campaign-20261223T210215Z-ce492039-visualanalysis-visual-analysis-1/resolved-config.json). It asks for a JSON object and does not name the fields of a task: the scorer checks keys and types as before. A `response_format` of type `json_object` counts as the JSON lane too.
+
+By convention the model label of a JSON-lane case ends in `-json`: set `identity.model` to the label of the plain case plus `-json`, for example `gemma4-26b-moe-json`. `config.model_id` can stay, because a label may extend it by a suffix. Keep `config.model_sha256`: the hash is what makes the two cases one model file. Record the option in `placement_notes` as a controlled setting of the case.
+
+A case without such an option is in the plain lane. The cases under `cases/` are plain-lane cases; add the option to your copy. A plain-lane run stays in the index and in its report. It is diagnostic for a model file and server that also has a JSON-lane run on the same workload version, and earns no place there, also when the JSON-lane run failed. A pair that has plain-lane runs only is ranked by them.
+
 ## Attempts, telemetry, and reports
 
 An attempt writes `requests.jsonl`, `metadata.json`, and `telemetry.json` using the shared content runner. Requests retain hashes, frame sizes/dimensions/timestamps, repetition and synthetic labels, numeric scores, backend usage, timings, and error types. Raw outputs are opt-in through `save_outputs`; the default omits them. Image payloads and base64 data are never written into the request records. The frozen suite and generated assets remain the input evidence.

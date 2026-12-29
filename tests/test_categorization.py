@@ -204,6 +204,20 @@ class FrozenInputTests(unittest.TestCase):
                 self.assertEqual({j['hardware_config_id'] for j in compiled['jobs']}, {platform})
                 self.assertTrue(all(j['status'] == 'planned' for j in compiled['jobs']))
 
+    def test_the_output_cap_examples_differ_from_the_ordinary_case_in_the_cap_only(self):
+        from llm_eval.experiments.categorization import validate
+        plain = read_json(EXPERIMENT / 'cases/ollama-inkling2-mini.example.json')
+        registered = read_json(EXPERIMENT / 'experiment.json')['cases']
+        self.assertEqual(plain['parameters']['max_output_tokens'], 128)      # the first cap of the cohort
+        for cap in (512, 1024):
+            with self.subTest(cap=cap):
+                name = f'ollama-inkling2-mini-cap{cap}'
+                case = read_json(EXPERIMENT / 'cases' / (name + '.example.json'))
+                self.assertEqual(case, {'id': name, 'parameters': {**plain['parameters'], 'max_output_tokens': cap}})
+                self.assertEqual(registered[name], f'cases/{name}.example.json')
+                for mode in ('single-label', 'multi-label'):
+                    validate(dict(case['parameters'], suite=str(EXPERIMENT / 'workloads/original-v1/suite.json')), ROOT, mode)
+
 
 class CampaignTests(unittest.TestCase):
     def test_invalid_fixture_response_fails_the_attempt_without_losing_denominators(self):

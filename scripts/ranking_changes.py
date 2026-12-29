@@ -28,6 +28,9 @@ def tables(text, *, docs=None):
             profile, scope = line[4:], None
         elif line.startswith(STATUS):
             groups.setdefault((experiment, profile), []).append(line)
+        elif line.startswith('Not ranked:'):
+            # The pairs without a row are coverage: compared as a line of their own. The workload description stays the scope.
+            groups.setdefault((experiment, profile), []).append(line)
         elif line.startswith('| Rank |'):
             # The preceding workload description identifies the inputs underlying the scores.
             groups.setdefault((experiment, profile), []).append((scope, line))

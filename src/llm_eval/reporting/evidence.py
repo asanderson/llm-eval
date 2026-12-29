@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from statistics import median
 
+from llm_eval import outcomes
 from llm_eval.common import digest
 from llm_eval.telemetry import gpu_memory_used
 
@@ -99,6 +100,8 @@ class Evidence:
             'visible_s': midpoint('first_visible_s'), 'decode_tps': midpoint('backend_decode_tps'),
             'warmup_failures': self.warmup_failures, 'wall_s': midpoint('elapsed_s'), 'fit': self.fit,
             'artifacts': sorted(self.artifacts), 'suites': {k: sorted(v) for k, v in self.suites.items()},
+            # How the measured requests ended, by class; empty for a job without measured request rows.
+            'outcomes': outcomes.counts(self.requests) if self.requests else {},
         }
 
 

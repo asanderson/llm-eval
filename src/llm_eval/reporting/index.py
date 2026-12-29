@@ -10,7 +10,7 @@ import statistics
 from collections import defaultdict
 from pathlib import Path
 
-from llm_eval import ladders
+from llm_eval import ladders, outcomes
 from llm_eval.common import digest
 from llm_eval.experiments import canonical
 from . import evidence, task_scores
@@ -149,6 +149,20 @@ def _classified(names, manifest, job):
     return kind, kind not in ('invalid', 'legacy') and generic
 
 
+def lane(config):
+    """The output lane of a job, from its `config`: 'json' when `request_options` asks the server for JSON output, which is
+    `format` on Ollama (the word `json` or a schema object) and a `response_format` of type `json_schema` or `json_object`
+    on the OpenAI-protocol servers; 'plain' for a configuration without such an option; None for a job without a `config`."""
+    if not isinstance(config, dict) or not config:
+        return None
+    options = config.get('request_options')
+    options = options if isinstance(options, dict) else {}
+    asked, response = options.get('format'), options.get('response_format')
+    if asked == 'json' or isinstance(asked, dict):
+        return 'json'
+    return 'json' if isinstance(response, dict) and response.get('type') in ('json_schema', 'json_object') else 'plain'
+
+
 def collect(root):
     """One record per published job, newest first."""
     results = Path(root) / 'docs/results'
@@ -173,6 +187,7 @@ def collect(root):
             config = parameters.get('config') or {}
             kind, rankable = _classified(names, manifest, job)
             raw = observations[job['job_id']]
+            observed = raw.measured()
             record = {
                 'date': manifest['created_utc'][:10], 'created': manifest['created_utc'],
                 'experiment': canonical(manifest['experiment_id']), 'mode': job.get('mode'),
@@ -206,11 +221,17 @@ def collect(root):
                 # A decision model's router records the version of the platform serving it.
                 'backend_version': config.get('backend_version', (parameters.get('router') or {}).get('backend_version')),
                 'gpu': (job.get('hardware_profile') or {}).get('gpu') or {},
-                'reason': (coverage.get(job['job_id']) or {}).get('reason'), 'observation': raw.measured(),
+                'reason': (coverage.get(job['job_id']) or {}).get('reason'), 'observation': observed,
+                # The measured requests of the latest attempt by class (llm_eval.outcomes), and whether the job asked for JSON output.
+                'outcomes': observed['outcomes'], 'lane': lane(config),
                 'task_scores': scores[job['job_id']], 'legal': raw.legal, 'legal_rows': [l for l in legal_rows if l.get('job_id') == job['job_id']],
                 'launch': config.get('launch') or {}, 'config_sha256': job.get('config_sha256'),
                 'model_revision': (parameters.get('router') or {}).get('model_revision'),
             }
+            # Why a failed job failed, by its requests. `other`: the published request rows show no cause, because the job
+            # failed before or outside its measured requests or the bundle publishes no request rows (a legal model run).
+            record['failure_cause'] = ((outcomes.failure_cause(record['outcomes']) or 'other')
+                                       if record['status'] == 'failed' else None)
             if record['experiment'] == 'transcription':
                 record['audio_workload'] = task_scores.audio_workload(record, raw.requests)
             controls = evidence.comparison_controls(manifest, job, raw, record)
@@ -235,18 +256,33 @@ def _link(category, value, index_prefix):
     return f"[{_cell(value)}]({index_prefix}{category}/{slug(value)}.md)"
 
 
+def _request_classes(record):
+    """The cell `cut at cap / invalid / wrong`: three request counts of the job, or a dash for a job without request rows."""
+    counted = record.get('outcomes')
+    if not counted:
+        return _cell(None)
+    return ' / '.join(str(counted.get(name, 0)) for name in ('cap_exhausted', 'invalid_output_contract', 'wrong'))
+
+
+def _status(record):
+    """The status of a job; a failed job names its cause where the requests show one."""
+    cause = record.get('failure_cause') if record['status'] == 'failed' else None
+    label = outcomes.CAUSE_LABELS.get(cause) if cause != 'other' else None
+    return _cell(record['status']) + (f': {label}' if label else '')
+
+
 def table(records, index_prefix, report_prefix):
     lines = ['| Date | Experiment | Hardware | Harness | Model | Precision | Case | Output cap | Status | Requests | Errors | '
-             'Median wall s | Output tok/s | Quality | Decisions | Report |',
-             '|---|---|---|---|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|']
+             'Cut at cap / invalid / wrong | Median wall s | Output tok/s | Quality | Decisions | Report |',
+             '|---|---|---|---|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|']
     for r in records:
-        status = _cell(r['status']) + (f" ({r['class']})" if r.get('class') else ' (synthetic)' if r['synthetic'] else '')
+        status = _status(r) + (f" ({r['class']})" if r.get('class') else ' (synthetic)' if r['synthetic'] else '')
         lines.append('| ' + ' | '.join([
             _link('date', r['date'], index_prefix), _link('experiment', r['experiment'], index_prefix),
             _link('hardware', r['hardware'], index_prefix), _link('harness', r['harness'], index_prefix),
             _link('model', r['model'], index_prefix), _cell(r['precision']), _cell(r['case']), _cell(r['output_cap']), status,
-            str(r['requests']), str(r['errors']), _cell(r['wall_s']), _cell(r['tokens_per_s']), _cell(task_scores.headline(r) or r['quality']),
-            _cell(r['decisions']), f"[report]({report_prefix}{r['report']})"]) + ' |')
+            str(r['requests']), str(r['errors']), _request_classes(r), _cell(r['wall_s']), _cell(r['tokens_per_s']),
+            _cell(task_scores.headline(r) or r['quality']), _cell(r['decisions']), f"[report]({report_prefix}{r['report']})"]) + ' |')
     return '\n'.join(lines)
 
 
@@ -356,8 +392,13 @@ def write_results_index(root):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding='utf-8', newline='\n')
 
+    # The sentence on the request classes stands before the one on quality counts: `legend` replaces that last sentence.
     note = ('Generated from the published bundles by `llm-eval index-results`; do not edit by hand. Ranges are the '
-            'lowest and highest category medians of a job. Quality and decision counts are passes over applicable checks.')
+            'lowest and highest category medians of a job. Cut at cap / invalid / wrong counts requests of the latest attempt, '
+            'warmups excluded: cut at cap is an invalid reply with finish reason `length`, invalid is a complete reply in the '
+            'wrong format and wrong is a valid reply that fails the quality check; the first two are part of Errors, and a '
+            'dash marks a job without request rows. '
+            'Quality and decision counts are passes over applicable checks.')
     def legend(group):
         if any(r['experiment'] in task_scores.SUPPLEMENTS for r in group):
             return (note.split(' Quality and decision counts')[0] +

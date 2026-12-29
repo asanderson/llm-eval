@@ -13,6 +13,7 @@ import statistics
 import tempfile
 import zlib
 
+from llm_eval import outcomes
 from llm_eval.common import read_json, digest, sha256_file
 from llm_eval.core.contracts import atomic_json, TERMINAL, identifier
 from llm_eval.report import quantile, safe_cell
@@ -39,7 +40,11 @@ def sanitize(value, removed, include_outputs=False):
     return value
 
 
-def summaries(records):
+def summaries(records,outcome_classes=True):
+    """One row per job, category and benchmark over the measured requests of the latest attempt. The six `outcome_*` counts
+    (llm_eval.outcomes.CLASSES) add up to `requests`; `outcome_cap_exhausted`, `outcome_invalid_output_contract` and
+    `outcome_error` add up to `errors_or_missing`. `outcome_classes=False` leaves them out, for a projection whose
+    summary rows are a fixed allowlist."""
     groups=defaultdict(list)
     for r in records:
         if r['record_type']!='request' or not r['latest_attempt'] or r['data'].get('warmup'):continue
@@ -50,6 +55,7 @@ def summaries(records):
         ok=[r for r in rows if r.get('status')=='ok']
         record={'job_id':job,'category':category,'benchmark':benchmark,'synthetic':any(r.get('synthetic') for r in rows),
                 'requests':len(rows),'successful_requests':len(ok),'errors_or_missing':len(rows)-len(ok)}
+        if outcome_classes:record.update({'outcome_'+name:count for name,count in outcomes.counts(rows).items()})
         for key in ['elapsed_s','router_s','generation_s','first_output_s','first_visible_s','output_tokens_per_wall_second',
                     'quality','oracle_regret','brier_score','estimated_generation_s','estimated_cost_usd']:
             values=[r[key] for r in ok if type(r.get(key)) in {int,float}]
@@ -258,7 +264,7 @@ def build_report(experiment_dir):
         complete=all(x['status'] in {'succeeded','skipped'} for x in coverage)
         synthetic=any(j['parameters'].get('synthetic') for j in jobs)
         status='complete' if complete else 'incomplete'
-        metrics=['| Harness | Model | Category | Tasks | Quality passes by task | Requests | Errors or missing | Decision accuracy | Median seconds | Output tokens/s | Job |','|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|']
+        metrics=['| Harness | Model | Category | Tasks | Quality passes by task | Requests | Errors or missing | Cut at cap / invalid / wrong | Decision accuracy | Median seconds | Output tokens/s | Job |','|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|']
         by_task=task_quality(records)
         who={j['job_id']:identity(j) for j in jobs}
         for row in sorted(summary,key=lambda r:(*who.get(r['job_id'],('unknown','unknown')),r['category'])):
@@ -266,7 +272,8 @@ def build_report(experiment_dir):
             harness,model=who.get(row['job_id'],('unknown','unknown'))
             tasks,checked,passed=by_task.get((row['job_id'],row['category'],row['benchmark']),(None,0,0))
             passes=f'{passed}/{checked}' if checked else 'unavailable'
-            metrics.append(f"| {harness} | {model} | {row['category']} | {'unavailable' if tasks is None else tasks} | {passes} | {row['requests']} | {row['errors_or_missing']} | {fmt(row['decision_accuracy'])} | {fmt(row['elapsed_s_median'])} | {fmt(row['output_tokens_per_wall_second_median'])} | `{row['job_id'][-12:]}` |")
+            classes=' / '.join(str(row['outcome_'+name]) for name in ('cap_exhausted','invalid_output_contract','wrong'))      # requests, as the two columns before
+            metrics.append(f"| {harness} | {model} | {row['category']} | {'unavailable' if tasks is None else tasks} | {passes} | {row['requests']} | {row['errors_or_missing']} | {classes} | {fmt(row['decision_accuracy'])} | {fmt(row['elapsed_s_median'])} | {fmt(row['output_tokens_per_wall_second_median'])} | `{row['job_id'][-12:]}` |")
         image=os.path.relpath(chart_rel,rel).replace(os.sep,'/')
         text=f"# {exp['experiment_id']} results\n\nStatus: **{status}**. Synthetic fixtures: **{str(synthetic).lower()}**.\n\n"
         text+=f"Campaign: `{plan['campaign_id']}`. Experiment run: `{exp['experiment_run_id']}`. Measured code: `{plan['code_revision']}`.\n\n"

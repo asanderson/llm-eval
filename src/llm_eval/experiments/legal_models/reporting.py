@@ -844,7 +844,8 @@ def _project(campaign_dir, plan, state, exp, create_salt):
                 'data_class': data_classes[0], 'suite_lock_sha256': sorted({c['suite_lock_sha256'] for c in classes.values()}),
                 'cohorts': len(cohorts)}
     legal = {'schema_version': 1, 'cohorts': cohorts, 'paired': paired}
-    summary = summaries([r for r in summary_records if r['job_id'] not in small_jobs])
+    # The summary rows of this projection are a fixed allowlist (SUMMARY): the request classes of the generic report stay out.
+    summary = summaries([r for r in summary_records if r['job_id'] not in small_jobs], outcome_classes=False)
     generic = {'campaign_id': plan['campaign_id'], 'experiment_run_id': entry['experiment_run_id'],
                'publication_id': campaign_dir.name + '-' + entry['experiment_run_id'], 'created_utc': state['created_utc'],
                'code_revision': plan['code_revision'], 'coverage': coverage}

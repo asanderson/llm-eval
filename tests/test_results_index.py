@@ -167,8 +167,8 @@ class ResultsIndexTests(unittest.TestCase):
             ('raider-windows', 'hardware-fit', 'another-model', 'Ollama', 'measured', 'succeeded', 'fit-repeat', 'other'),
         ]
         compact = root_readme.read_text(encoding='utf-8')
-        self.assertIn('[1/2 · 1 projection]', compact)
-        self.assertIn('[2/3]', compact)
+        self.assertIn('[1/2 (1 other) · 1 projection]', compact)      # the failed job published no request rows: cause `other`
+        self.assertIn('[2/3 (1 other)]', compact)
         self.assertIn('[1 fixture]', compact)
         self.assertIn('[Code generation](docs/RANKINGS.md#code-generation)', compact)
         self.assertNotIn('campaign-a-routing', compact)
@@ -277,6 +277,123 @@ class ResultsIndexTests(unittest.TestCase):
                 self.assertLess(text.index('## Executive summary'), text.index('### What ran on this hardware?'))
                 self.assertLess(text.index('## Results index'), text.index('### Browse by category'))
                 self.assertLess(text.index('## All published reports'), text.index('campaign-a-routing/README.md)', text.index(LIST_START)))
+
+
+CUT = {'status': 'invalid', 'finish_reason': 'length', 'quality_pass': False}
+MALFORMED = {'status': 'invalid', 'finish_reason': 'stop', 'quality_pass': False}
+RIGHT, WRONG, ERROR = {'status': 'ok', 'quality_pass': True}, {'status': 'ok', 'quality_pass': False}, {'status': 'error', 'quality_pass': False}
+JSON_SCHEMA = {'response_format': {'type': 'json_schema', 'json_schema': {'name': 'answer', 'schema': {'type': 'object'}}}}
+
+
+def content_job(job_id, platform, model, options=None, status='failed'):
+    """A categorization job at an output cap of 128; `options` are its request options."""
+    job = offload_job(job_id, platform, model, cap=128, mode='single-label', _status=status)
+    if options is not None:
+        job['parameters']['config']['request_options'] = options
+    return job
+
+
+def publish_requests(root, experiment, publication, replies):
+    """The raw records of a bundle: {job_id: the request rows of its latest attempt}. A row is measured unless it says `warmup`."""
+    raw = root / 'docs/results' / experiment / publication / 'raw'
+    raw.mkdir()
+    with gzip.open(raw / 'measurements.jsonl.gz', 'wt', encoding='utf-8') as out:
+        for job_id, rows in replies.items():
+            for data in rows:
+                out.write(json.dumps({'record_type': 'request', 'job_id': job_id, 'latest_attempt': True,
+                                      'data': {'warmup': False, **data}}) + '\n')
+
+
+class RequestClassTests(unittest.TestCase):
+    """The request classes of a job, its lane and the cause of its failure, in the records, the index tables and the READMEs."""
+    setUp = ResultsIndexTests.setUp
+
+    def publish(self):
+        jobs = [content_job('cut', 'ollama', 'm-json', {'think': False, 'format': 'json'}), content_job('bad', 'lmstudio', 'm-json', JSON_SCHEMA),
+                content_job('both', 'koboldcpp', 'm', {}), content_job('err', 'llama.cpp', 'm'), content_job('early', 'ollama', 'n'),
+                content_job('fine', 'ollama', 'p', status='succeeded')]
+        bundle(self.root, 'categorization', 'campaign-c-categorization', '2026-11-10T00:00:00+00:00', jobs, [])
+        publish_requests(self.root, 'categorization', 'campaign-c-categorization', {
+            'cut': [CUT, CUT, RIGHT, {**CUT, 'warmup': True}], 'bad': [MALFORMED, WRONG], 'both': [CUT, MALFORMED],
+            'err': [ERROR, CUT], 'fine': [RIGHT, WRONG, {**ERROR, 'warmup': True}]})
+
+    def test_lane_reads_the_request_options_of_a_configuration(self):
+        from llm_eval.reporting.index import lane
+        for config in (None, {}):
+            self.assertIsNone(lane(config))
+        for options in ({'format': 'json'}, {'think': False, 'format': 'json'}, {'format': {'type': 'object'}}, JSON_SCHEMA,
+                        {'response_format': {'type': 'json_object'}}):
+            with self.subTest(options=options):
+                self.assertEqual(lane({'platform': 'x', 'request_options': options}), 'json')
+        for options in ({}, None, {'think': False}, {'format': 'markdown'}, {'response_format': {'type': 'text'}}, {'response_format': 'json'}):
+            with self.subTest(options=options):
+                self.assertEqual(lane({'platform': 'x', 'request_options': options}), 'plain')
+        self.assertEqual(lane({'platform': 'x'}), 'plain')
+
+    def test_records_carry_the_request_classes_the_lane_and_the_cause_of_a_failure(self):
+        self.publish()
+        records = {r['job_id']: r for r in collect(self.root)}
+
+        def classes(job_id):
+            return {name: count for name, count in records[job_id]['outcomes'].items() if count}
+        self.assertEqual(classes('cut'), {'correct': 1, 'cap_exhausted': 2})      # the cut warmup counts nowhere
+        self.assertEqual(list(records['cut']['outcomes']), ['correct', 'wrong', 'cap_exhausted', 'invalid_output_contract', 'error', 'unscored'])
+        self.assertEqual(classes('bad'), {'wrong': 1, 'invalid_output_contract': 1})
+        self.assertEqual(classes('fine'), {'correct': 1, 'wrong': 1})
+        self.assertEqual(records['cut']['observation']['outcomes'], records['cut']['outcomes'])
+        published = ('cut', 'bad', 'both', 'err', 'early', 'fine')
+        self.assertEqual({job_id: (records[job_id]['lane'], records[job_id]['failure_cause']) for job_id in published},
+                         {'cut': ('json', 'cap'), 'bad': ('json', 'invalid'), 'both': ('plain', 'cap_and_invalid'), 'err': ('plain', 'errors'),
+                          'early': ('plain', 'other'), 'fine': ('plain', None)})
+        self.assertEqual(records['early']['outcomes'], {})      # it failed before any request
+        routing = records['r1']      # a job without a `config` has no lane
+        self.assertEqual((routing['lane'], routing['outcomes'], routing['failure_cause']), (None, {}, None))
+        self.assertEqual((records['a2']['status'], records['a2']['failure_cause']), ('failed', 'other'))
+
+    def test_index_tables_show_three_request_classes_and_name_the_cause_of_a_failed_job(self):
+        self.publish()
+        write_results_index(self.root)
+        index = self.root / 'docs/results/index'
+        page = (index / 'experiment/categorization.md').read_text(encoding='utf-8')
+        self.assertIn('| Requests | Errors | Cut at cap / invalid / wrong | Median wall s |', page)
+        header, rule = next((line, page.splitlines()[number + 1]) for number, line in enumerate(page.splitlines())
+                            if line.startswith('| Date | Experiment'))
+        self.assertEqual(header.count('|'), rule.count('|'))
+        cells = [line.split(' | ') for line in page.splitlines() if line.startswith('| [2026-11-10]')]
+        self.assertEqual({row[6]: (row[8], row[11]) for row in cells}, {
+            'm-json-ollama': ('failed: cut at cap', '2 / 0 / 0'), 'm-json-lmstudio': ('failed: invalid output', '0 / 1 / 1'),
+            'm-koboldcpp': ('failed: cut at cap and invalid output', '1 / 1 / 0'), 'm-llama.cpp': ('failed: request errors', '1 / 0 / 0'),
+            'n-ollama': ('failed', '–'), 'p-ollama': ('succeeded', '0 / 0 / 1')})
+        self.assertIn('Cut at cap / invalid / wrong counts requests of the latest attempt, warmups excluded', page)
+        self.assertIn('the first two are part of Errors', page)
+        self.assertIn('Task-specific quality uses the experiment scorer', page)      # the legend of a task-scored experiment keeps its end
+        other = (index / 'experiment/decision-models.md').read_text(encoding='utf-8')
+        self.assertIn('the first two are part of Errors', other)
+        self.assertIn('Quality and decision counts are passes over applicable checks.', other)
+        row, = [line.split(' | ') for line in other.splitlines() if line.startswith('| [2026-11-08]')]
+        self.assertEqual((row[8], row[11]), ('succeeded (synthetic)', '–'))      # the suffix stays, and no request rows give a dash
+
+    def test_the_readme_fractions_name_the_causes_of_the_failed_jobs(self):
+        from llm_eval.reporting.recommend import coverage_map, failure_causes, highlights
+        self.publish()
+        top = self.root / 'README.md'
+        top.write_text(f'{SUMMARY_START}\n{SUMMARY_END}\n', encoding='utf-8')
+        write_results_index(self.root)
+        compact = top.read_text(encoding='utf-8')
+        self.assertIn('[1/6 (1 cap · 1 invalid · 1 cap+invalid · 1 errors · 1 other)]', compact)
+        self.assertIn('The parentheses after a fraction give the cause of each failed job', compact)
+        self.assertIn('| 6 jobs (5 failed: 1 cut at cap, 1 invalid output, 1 cut at cap and invalid output, 1 with request errors, 1 other) |',
+                      self.summary.read_text(encoding='utf-8'))
+        run = next(r for r in collect(self.root) if r['job_id'] == 'b1')      # a succeeded model-offloading job
+        failed = [dict(run, status='failed', failure_cause=cause) for cause in ('errors', 'cap', 'other', 'cap', 'novel')]
+        self.assertEqual(failure_causes(failed + [dict(run, failure_cause='cap')]), {'cap': 2, 'errors': 1, 'other': 2})
+        self.assertIn('[1/6 (2 cap · 1 errors · 2 other)]', coverage_map(failed + [run]))
+        self.assertIn('| 6 model runs (5 failed: 2 cut at cap, 1 with request errors, 2 other) |', highlights(failed + [run], 'index/', ''))
+        # A record built without the key names no cause: the count stays as it was.
+        unknown = {key: value for key, value in dict(run, status='failed').items() if key != 'failure_cause'}
+        self.assertIn('[1/2]', coverage_map([unknown, run]))
+        self.assertIn('| 2 model runs (1 failed) |', highlights([unknown, run], 'index/', ''))
+        self.assertIn('| 1 model run |', highlights([run], 'index/', ''))
 
 
 def legal_job(job_id, kind, harness='fixture', model='fixture', mode='smoke', cohort='a' * 64, os_id='ubuntu-26.04-native', hardware='legal-host',
