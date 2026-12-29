@@ -84,3 +84,14 @@ def safe_relative(root, relative):
     if not path.is_relative_to(root):
         raise ValueError("Artifact path escapes its root")
     return path
+
+
+def repository_root(path):
+    """The root of the checkout of this repository that holds `path`, or None. A checkout is a folder with a `.git` entry,
+    which is a file in a worktree, and the package source `src/llm_eval`. Every folder above the path is tried, so a
+    private repository nested in a checkout does not hide it. The path need not exist."""
+    path = Path(path).resolve()
+    for folder in (path, *path.parents):
+        if (folder / ".git").exists() and (folder / "src" / "llm_eval").is_dir():
+            return folder
+    return None

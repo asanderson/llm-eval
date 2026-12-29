@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "proxies": [
+    {
+      "experiment": "summarization",
+      "proxy": "proxy_pass_rate",
+      "metric": "Proxy passes",
+      "status": "pending"
+    },
+    {
+      "experiment": "legal-models",
+      "proxy": "all_pass_deterministic",
+      "metric": "All checks passed",
+      "status": "pending"
+    }
+  ]
+}

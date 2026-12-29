@@ -94,6 +94,35 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(changes(both, both.replace(label + '\n\n', '')), [place])      # the label goes when the test separates again
         self.assertEqual(changes(both, both.replace('pilot · the whole suite has 3 tasks', 'held-out · the whole suite has 120 tasks')), [place])
 
+    def test_the_proxy_calibration_paragraphs_are_compared_and_never_taken_for_the_workload_description(self):
+        place = ('Hardware fit', 'test-host · native')
+        pending = ('**Proxy not calibrated.** The Checks passed column is an automated check. Its agreement with a human reviewer has not been '
+                   'measured: read the rows as candidates for review.')
+        keep = ('Proxy calibrated: a blind review of 30 of 1,204 outputs agreed with the Checks passed column on 87% of the outputs compared, '
+                'kappa 0.71 ([report](results/proxy-calibration/hardware-fit.md)). Every other output is still awaiting human review.')
+        demote = ('**Candidates only; proxy not validated.** A blind review of 30 of 1,204 outputs did not support the Checks passed column as a '
+                  'measure of quality ([report](results/proxy-calibration/hardware-fit.md)): raw agreement 53%, kappa 0.07. '
+                  'The column stays as a diagnostic.')
+        label = ('**Tied on quality; ordered by speed.** 2 of 2 eligible pairs share the best quality scores, more than 20% of them. '
+                 'This test does not separate them: the order among them is by time alone.')
+        pages = {}
+        for name, paragraph in (('pending', pending), ('keep', keep), ('demote', demote)):
+            with self.subTest(state=name):
+                page = pages[name] = GUIDE.replace('\n\n| Rank |', '\n\n' + paragraph + '\n\n' + label + '\n\n| Rank |')
+                self.assertIn('requests)\n\n' + paragraph + '\n\n' + label, page)      # directly after the scope line, before the tie label
+                self.assertEqual(changes(page, page), [])
+                self.assertEqual(changes(GUIDE.replace('\n\n| Rank |', '\n\n' + label + '\n\n| Rank |'), page), [place])      # the paragraph appears
+                # The line before the paragraph is still the workload description: a change of it alone is seen.
+                self.assertEqual(changes(page, page.replace('9 tasks', '8 tasks')), [place])
+                # The paragraph is an item of its own: a change of its words or its figures alone is seen.
+                self.assertEqual(changes(page, page.replace('Checks passed column', 'Pass rate column')), [place])
+                self.assertEqual(changes(page, page.replace('2 of 2', '3 of 3')), [place])      # and so is the label after it
+        self.assertEqual(changes(pages['keep'], pages['keep'].replace('87%', '88%').replace('kappa 0.71', 'kappa 0.72')), [place])
+        # A decision changes the state of the proxy: every change of state is a change of the page.
+        for before, after in (('pending', 'keep'), ('pending', 'demote'), ('keep', 'demote')):
+            with self.subTest(before=before, after=after):
+                self.assertEqual(changes(pages[before], pages[after]), [place])
+
     def test_equivalent_rerun_repairs_removed_report(self):
         with tempfile.TemporaryDirectory() as tmp:
             docs = Path(tmp)

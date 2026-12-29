@@ -8,7 +8,7 @@ from pathlib import Path
 from statistics import mean
 from urllib.parse import quote
 
-from llm_eval import outcomes, suites
+from llm_eval import outcomes, proxy_calibration, suites
 from llm_eval.common import digest
 from .evidence import number
 from .index import PLATFORMS, _cell, collect, slug
@@ -460,6 +460,38 @@ def tie_lines(rows):
                 f'more than {TIE_SHARE:.0%} of them. This test does not separate them: the order among them is by time alone.']
 
 
+# The sentence of the page introduction on the proxy calibration paragraphs; printed when the catalog holds an entry.
+PROXY_INTRODUCTION = ('Where the quality column of a table is an automated proxy, a paragraph after the scope line says how far a blind human '
+                      'review supports it: "Proxy not calibrated" while no review has been compared with the proxy, "Proxy calibrated" with '
+                      'the agreement that the review found, or "Candidates only; proxy not validated" when the review did not support it. ')
+
+
+def proxy_lines(exp, proxies):
+    """The paragraph that says how far the automated quality score of an experiment is calibrated, after an empty line;
+    nothing for an experiment without an entry in `proxies`, the entries of catalog/proxy-calibration.json. `pending`: no
+    blind review has been compared with the proxy. `demote`: a review did not support it, and the rows are candidates
+    only. `keep` and `re-weight`: the agreement that the review found; `re-weight` adds the note of the entry. The figures
+    are those of the entry, which the published report holds: the outputs reviewed, the outputs the sample was drawn from,
+    and raw agreement and kappa over the outputs compared. A kappa of null prints as undefined."""
+    entry = proxy_calibration.by_experiment(proxies or []).get(exp)
+    if entry is None:
+        return []
+    metric = _cell(entry['metric'])
+    if entry['status'] == 'pending':
+        return ['', f'**Proxy not calibrated.** The {metric} column is an automated check. Its agreement with a human reviewer has not '
+                    'been measured: read the rows as candidates for review.']
+    kappa = 'kappa undefined' if entry['kappa'] is None else f"kappa {entry['kappa']:.2f}"
+    review = f"blind review of {entry['reviewed_items']:,} of {entry['sampled_from']:,} outputs"
+    link = f"[report]({quote(entry['report'].removeprefix('docs/'), safe='/')})"      # the page lies in docs/
+    if entry['status'] == 'demote':
+        return ['', f'**Candidates only; proxy not validated.** A {review} did not support the {metric} column as a measure of quality '
+                    f"({link}): raw agreement {entry['raw_agreement']:.0%}, {kappa}. The column stays as a diagnostic."]
+    note = ' ' + _cell(entry['note']) if entry['status'] == 're-weight' and entry.get('note') else ''
+    # The agreement is over the outputs that were compared: an output on which two reviewers differ is reviewed and not compared.
+    return ['', f"Proxy calibrated: a {review} agreed with the {metric} column on {entry['raw_agreement']:.0%} of the outputs compared, "
+                f'{kappa} ({link}). Every other output is still awaiting human review.{note}']
+
+
 def suite_lines(examples, cards):
     """The Suite line of a table, after an empty line: the card of each suite of its workloads, each card once, with its
     role and the items and independent sources of the whole suite, in the units of the card. A table can run part of a
@@ -525,9 +557,10 @@ def not_ranked_lines(exp, workloads):
     return ['', f"Not ranked: {total} pair{'' if total == 1 else 's'}. {parts}"]
 
 
-def table(exp, workloads, cards=None):
+def table(exp, workloads, cards=None, proxies=None):
     """The lines of one table: the scope line with the best-quality count and its share, then, each as a paragraph of its
-    own where it applies, the tie label, the Suite line of `cards` and the Not ranked line, then up to TOP rows."""
+    own where it applies, the proxy calibration paragraph of `proxies`, the tie label, the Suite line of `cards` and the
+    Not ranked line, then up to TOP rows."""
     first, second = METRICS[exp]
     rows = eligible_pairs(exp, workloads)
     if not rows:
@@ -543,7 +576,7 @@ def table(exp, workloads, cards=None):
         timing = 'Mean of medians (s) ↓'
     source = 'Scores by workload' if len(workloads) > 1 else 'Report'
     headings = ['Rank', 'Model as tested', 'Server or runtime', first, *([second] if second else []), timing, source]
-    lines = [scope, *tie_lines(rows), *suite_lines(examples, cards), *not_ranked_lines(exp, workloads), '',
+    lines = [scope, *proxy_lines(exp, proxies), *tie_lines(rows), *suite_lines(examples, cards), *not_ranked_lines(exp, workloads), '',
              '| ' + ' | '.join(headings) + ' |', '|---:|---|---|' + '---:|' * (len(headings)-4) + '---|']
     for rank, (_, runs, quality, secondary, seconds) in enumerate(rows[:TOP], 1):
         job = runs[0].job
@@ -562,7 +595,7 @@ def table(exp, workloads, cards=None):
     return lines
 
 
-def workload_tables(exp, groups, cards=None):
+def workload_tables(exp, groups, cards=None, proxies=None):
     """Group versions arrive in the order of `cohorts` within each workload: the first of a workload is the selected one.
     For an experiment of ONE_SUITE the selected versions must be of one suite, or an old and a new suite would share the
     combined table."""
@@ -576,14 +609,14 @@ def workload_tables(exp, groups, cards=None):
     else:
         required = [selected[name] for name in AGGREGATES[exp]]
         problem = _no_aggregate(exp, required)
-        lines = [problem] if problem else table(exp, required, cards)
+        lines = [problem] if problem else table(exp, required, cards, proxies)
     lines += ['', '<details><summary>Top five by workload and settings</summary>', '']
     for group in groups:
-        lines += table(exp, [group], cards) + ['']
+        lines += table(exp, [group], cards, proxies) + ['']
     return lines + ['</details>']
 
 
-def render(records, ladder_rungs=False, cards=None):
+def render(records, ladder_rungs=False, cards=None, proxies=None):
     lines = ['# Top 5 model and server combinations by experiment', '',
              '<!-- Generated by python -m llm_eval rank-results -->', '',
              'Choose a hardware profile below to see which combinations to try first. '
@@ -603,6 +636,7 @@ def render(records, ladder_rungs=False, cards=None):
              'the table is labelled "Tied on quality; ordered by speed", because its test does not separate those pairs. '
              'The Suite line of a table names the [suite card](TEST_DATA.md#suite-cards) of its test data, with its role and the items and independent sources of the whole suite; '
              'a table can run part of a suite, and its scope line gives the tasks it ran. '
+             + (PROXY_INTRODUCTION if proxies else '') +      # only a page with entries can carry such a paragraph
              'Some older times are shorter because the server used speculative decoding: Qwen3.5 and Qwen 3.8 on LM Studio, '
              'and Gemma 4 26B and E4B on Ollama '
              '([correction](results/README.md#correction-runs-that-used-speculative-decoding-2026-12-17)). '
@@ -634,12 +668,12 @@ def render(records, ladder_rungs=False, cards=None):
             elif exp == 'legal-models' and not any(r.quality for r in workloads[0].values()):
                 sections.append('No recommendation. No eligible run passed all deterministic checks on any matter.')
             elif exp in AGGREGATES:
-                sections += workload_tables(exp, workloads, cards)
+                sections += workload_tables(exp, workloads, cards, proxies)
             elif exp in SEPARATE:
                 for group in workloads:
-                    sections += table(exp, [group], cards) + ['']
+                    sections += table(exp, [group], cards, proxies) + ['']
             else:
-                sections += table(exp, workloads, cards)
+                sections += table(exp, workloads, cards, proxies)
         lines.append(f'| [{name}](#{exp}) | {" · ".join(links) or "No published jobs"} |')
     return '\n'.join(lines + sections).rstrip() + '\n'
 
@@ -647,10 +681,14 @@ def render(records, ladder_rungs=False, cards=None):
 def update(root, *, check=False, ladder_rungs=False):
     target = Path(root) / PAGE
     cards = suites.load(root)      # the suite cards of the checkout: none without the catalog file
+    proxies = proxy_calibration.load(root)      # the proxy calibration entries of the checkout: none without the catalog file
+    problems = proxy_calibration.check(root, proxies)
+    if problems:      # the page never shows a figure that the published report does not hold
+        raise ValueError('Proxy calibration: ' + '; '.join(problems))
     if ladder_rungs:      # a view on request: printed, never written to the page
-        print(render(collect(root), ladder_rungs=True, cards=cards), end='')
+        print(render(collect(root), ladder_rungs=True, cards=cards, proxies=proxies), end='')
         return 0
-    page = render(collect(root), cards=cards)
+    page = render(collect(root), cards=cards, proxies=proxies)
     if target.exists() and target.read_text(encoding='utf-8') == page:
         print(f'{PAGE} is up to date.')
         return 0
