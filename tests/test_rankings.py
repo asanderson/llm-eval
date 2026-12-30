@@ -865,6 +865,170 @@ class SuiteVersionTests(unittest.TestCase):
         self.assertNotIn('No aggregate', combined)
 
 
+def proxy(status='pending', experiment='summarization', metric='Proxy passes', **changes):
+    """An entry of catalog/proxy-calibration.json; a decided one has the figures of a made-up report."""
+    value = {'experiment': experiment, 'proxy': 'proxy_pass_rate', 'metric': metric, 'status': status}
+    if status != 'pending':
+        value.update(decided_on='2027-02-01', report=f'docs/results/proxy-calibration/{experiment}.md', reviewed_items=30, sampled_from=1204,
+                     reviewers=2, raw_agreement=0.8667, kappa=0.7149)
+    return {**value, **changes}
+
+
+class ProxyCalibrationTests(unittest.TestCase):
+    PENDING = ('**Proxy not calibrated.** The Proxy passes column is an automated check. Its agreement with a human reviewer has not been '
+               'measured: read the rows as candidates for review.')
+    KEEP = ('Proxy calibrated: a blind review of 30 of 1,204 outputs agreed with the Proxy passes column on 87% of the outputs compared, '
+            'kappa 0.71 ([report](results/proxy-calibration/summarization.md)). Every other output is still awaiting human review.')
+    DEMOTE = ('**Candidates only; proxy not validated.** A blind review of 30 of 1,204 outputs did not support the Proxy passes column as a '
+              'measure of quality ([report](results/proxy-calibration/summarization.md)): raw agreement 53%, kappa 0.07. '
+              'The column stays as a diagnostic.')
+    NOTE = 'The word budget no longer counts.'
+
+    def runs(self):
+        """Two tied pairs and a pair that is not ranked: the table has a tie label, a Suite line and a Not ranked line."""
+        return [scored('summarization', 'a'), scored('summarization', 'b'), failed(scored('summarization', 'c-json'), 'invalid')]
+
+    def paragraph(self, entry, runs=None, cards=None):
+        """The table of the summarization runs with this entry, and its proxy calibration paragraph."""
+        lines = rankings.table('summarization', list(rankings.cohorts(runs or self.runs())), cards, [entry])
+        self.assertEqual(lines[1], '')      # a paragraph of its own, directly after the scope line
+        self.assertEqual(lines[3], '')
+        return lines, lines[2]
+
+    def test_each_state_has_its_paragraph(self):
+        for entry, expected in ((proxy(), self.PENDING), (proxy('keep'), self.KEEP),
+                                (proxy('demote', raw_agreement=0.5333, kappa=0.0667), self.DEMOTE),
+                                (proxy('re-weight', note=self.NOTE), self.KEEP + ' ' + self.NOTE),
+                                (proxy('keep', note=self.NOTE), self.KEEP),      # the note is the sentence of a re-weighting
+                                (proxy('keep', kappa=None), self.KEEP.replace('kappa 0.71', 'kappa undefined')),
+                                (proxy('demote', raw_agreement=0.5333, kappa=None), self.DEMOTE.replace('kappa 0.07', 'kappa undefined')),
+                                (proxy('keep', reviewed_items=1204, raw_agreement=1, kappa=1),
+                                 self.KEEP.replace('30 of 1,204', '1,204 of 1,204').replace('87%', '100%').replace('0.71', '1.00'))):
+            with self.subTest(status=entry['status'], kappa=entry.get('kappa'), note=entry.get('note')):
+                self.assertEqual(self.paragraph(entry)[1], expected)
+                self.assertNotIn('\n', expected)      # one line: the nightly comparison reads a paragraph as one item
+        legal = proxy(experiment='legal-models', metric='All checks passed', proxy='all_pass_deterministic')
+        self.assertEqual(rankings.proxy_lines('legal-models', [proxy(), legal]),
+                         ['', self.PENDING.replace('Proxy passes column', 'All checks passed column')])
+        hostile = self.paragraph(proxy('re-weight', metric='A|B', note='See [this](x) <now>.'))[1]      # the words of the catalog are inert text
+        self.assertIn('agreed with the A\\|B column on', hostile)
+        self.assertTrue(hostile.endswith(' See \\[this\\](x) &lt;now&gt;.'))
+
+    def test_the_paragraph_stands_after_the_scope_line_and_before_the_tie_label(self):
+        cards = [card('toy-pilot-v1', 'pilot', 'suite')]
+        for entry in (proxy(), proxy('keep'), proxy('demote'), proxy('re-weight', note=self.NOTE)):
+            with self.subTest(status=entry['status']):
+                lines, paragraph = self.paragraph(entry, cards=cards)
+                self.assertIn('**Best quality · 2 of 2 eligible pairs (100%).**', lines[0])
+                self.assertEqual([line.split(' ')[0] for line in lines[4:9:2]], ['**Tied', 'Suite:', 'Not'])
+                self.assertEqual(lines[9], '')
+                self.assertTrue(lines[10].startswith('| Rank |'))
+                without = rankings.table('summarization', list(rankings.cohorts(self.runs())), cards)
+                self.assertEqual(lines[:1] + lines[3:], without)      # nothing else of the table changes
+        page = rankings.render(self.runs(), proxies=[proxy()])
+        self.assertIn('eligible pairs (100%).**\n\n' + self.PENDING + '\n\n**Tied on quality; ordered by speed.** 2 of 2 eligible pairs', page)
+
+    def test_without_an_entry_the_page_is_as_before(self):
+        runs = self.runs() + [job('m')]
+        workloads = list(rankings.cohorts(self.runs()))
+        plain = rankings.table('summarization', workloads)
+        for proxies in (None, [], [proxy(experiment='legal-models', metric='All checks passed')]):
+            with self.subTest(proxies=proxies):
+                self.assertEqual(rankings.table('summarization', workloads, None, proxies), plain)
+                self.assertEqual(rankings.proxy_lines('summarization', proxies), [])
+        page = rankings.render(runs)
+        self.assertEqual(rankings.render(runs, proxies=None), page)
+        self.assertEqual(rankings.render(runs, proxies=[]), page)
+        for word in ('Proxy not calibrated', 'Candidates only; proxy not validated', 'Proxy calibrated', 'automated proxy'):
+            self.assertNotIn(word, page)      # without an entry the page does not speak of proxies at all
+        # With an entry of another experiment the introduction names the three states, and no table has a paragraph.
+        other = rankings.render(runs, proxies=[proxy(experiment='legal-models', metric='All checks passed')])
+        sentence = ('Where the quality column of a table is an automated proxy, a paragraph after the scope line says how far a blind human '
+                    'review supports it: "Proxy not calibrated" while no review has been compared with the proxy, "Proxy calibrated" with '
+                    'the agreement that the review found, or "Candidates only; proxy not validated" when the review did not support it. ')
+        self.assertEqual(sentence, rankings.PROXY_INTRODUCTION)
+        self.assertEqual(other.count(sentence), 1)
+        self.assertEqual(other.replace(sentence, ''), page)
+        for start in ('\n**Proxy not calibrated.**', '\n**Candidates only; proxy not validated.**', '\nProxy calibrated:'):
+            self.assertNotIn(start, other)
+
+    def test_a_table_of_another_experiment_is_untouched(self):
+        runs = self.runs() + [job('m')]      # a model-offloading job beside the summarization runs
+        page, plain = rankings.render(runs, proxies=[proxy()]), rankings.render(runs)
+
+        def section(text, name, following):
+            return text.split('## ' + name)[1].split('## ' + following)[0]
+        self.assertEqual(section(page, 'Model offloading', 'Summarization'), section(plain, 'Model offloading', 'Summarization'))
+        self.assertIn('| 1 | m |', section(page, 'Model offloading', 'Summarization'))
+        self.assertEqual(page.count('\n' + self.PENDING + '\n'), 1)
+        self.assertEqual(section(page, 'Summarization', 'Tool use').replace('\n\n' + self.PENDING, ''), section(plain, 'Summarization', 'Tool use'))
+
+    def test_every_table_of_an_experiment_gets_the_paragraph_and_a_table_without_rows_gets_none(self):
+        entry = proxy(experiment='categorization', metric='Macro-F1')
+        runs = [labels('a', MULTI), labels('a', SINGLE)]      # the combined table and one table per label mode
+        section = rankings.render(runs, proxies=[entry]).split('## Categorization')[1].split('## Code generation')[0]
+        self.assertEqual((section.count('| Rank |'), section.count('**Proxy not calibrated.** The Macro-F1 column is an automated check.')), (3, 3))
+        empty = both_modes([labels('x', SINGLE), labels('y', MULTI), failed(labels('y', SINGLE), 'cap')])
+        self.assertEqual(rankings.table('categorization', empty, None, [entry]), rankings.table('categorization', empty))
+        self.assertEqual(rankings.table('categorization', empty)[0], 'No model and server combination completed every workload.')
+
+    def test_a_legal_table_carries_the_state_of_its_proxy(self):
+        checks = dict(n=16, missing=0, value=.25)
+        row = dict(arm='lexical-eligible', run_status='complete', suppressed=False,
+                   cohort=dict(suite_lock_sha256='lock', scorer_fingerprint='f', scorer_version='v2'),
+                   metrics={'all_pass_deterministic': checks, 'critical_errors': checks, 'status.ok': {'value': 16}})
+        run = job(experiment='legal-models', mode='generation', legal={'matters': 16}, legal_rows=[row], ranked=False,
+                  observation={**job()['observation'], 'suites': {}}, **{'class': 'measured'})
+        entry = proxy(experiment='legal-models', metric='All checks passed', proxy='all_pass_deterministic')
+        lines = rankings.table('legal-models', list(rankings.cohorts([run])), None, [entry])
+        self.assertEqual(lines[1:4], ['', '**Proxy not calibrated.** The All checks passed column is an automated check. Its agreement with a human '
+                                          'reviewer has not been measured: read the rows as candidates for review.', ''])
+        self.assertTrue(lines[4].startswith('| Rank |'))
+
+    def test_update_reads_the_proxy_calibration_of_the_checkout(self):
+        import contextlib
+        import io
+        import json
+        import tempfile
+        from unittest.mock import patch
+        runs = [scored('summarization', 'a')]
+
+        def catalog(root, *entries):
+            (root / 'catalog/proxy-calibration.json').write_text(json.dumps({'schema_version': 1, 'proxies': list(entries)}), encoding='utf-8')
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'docs').mkdir()
+            (root / 'catalog').mkdir()
+            (root / 'experiments/summarization').mkdir(parents=True)
+            with patch.object(rankings, 'collect', return_value=runs), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(rankings.update(root), 0)      # a checkout without the catalog: the page as before
+                without = (root / rankings.PAGE).read_text(encoding='utf-8')
+                catalog(root, proxy())
+                self.assertEqual(rankings.update(root, check=True), 1)
+                self.assertEqual(rankings.update(root), 0)
+                pending = (root / rankings.PAGE).read_text(encoding='utf-8')
+                # A decision without its published report stops the update, and the page keeps its text.
+                catalog(root, proxy('keep'))
+                with self.assertRaisesRegex(ValueError, '^Proxy calibration: summarization: docs/results/proxy-calibration/summarization.md is missing; '
+                                                        'summarization: docs/results/proxy-calibration/summarization.json is missing$'):
+                    rankings.update(root)
+                self.assertEqual((root / rankings.PAGE).read_text(encoding='utf-8'), pending)
+                folder = root / 'docs/results/proxy-calibration'
+                folder.mkdir(parents=True)
+                (folder / 'summarization.md').write_text('# Proxy calibration: summarization\n', encoding='utf-8')
+                figures = {'experiment': 'summarization', 'reviewed_items': 30, 'sampled_from': 1204, 'reviewers': 2, 'raw_agreement': 0.8667}
+                (folder / 'summarization.json').write_text(json.dumps({**figures, 'kappa': 0.5}), encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, 'kappa is 0.7149 in the catalog and 0.5 in docs/results/proxy-calibration/summarization.json'):
+                    rankings.update(root)      # the page never shows a figure that the report does not hold
+                (folder / 'summarization.json').write_text(json.dumps({**figures, 'kappa': 0.7149}), encoding='utf-8')
+                self.assertEqual(rankings.update(root), 0)
+                kept = (root / rankings.PAGE).read_text(encoding='utf-8')
+        self.assertEqual(without, rankings.render(runs))
+        self.assertIn('eligible pairs (100%).**\n\n' + self.PENDING + '\n\n| Rank |', pending)
+        self.assertIn('eligible pairs (100%).**\n\n' + self.KEEP + '\n\n| Rank |', kept)
+        self.assertEqual(pending, rankings.render(runs, proxies=[proxy()]))
+
+
 class LadderRungTests(unittest.TestCase):
     def jobs(self):
         rung = {'id': 'toy', 'precision': 'Q4_K_M', 'reference': False}

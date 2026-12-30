@@ -235,7 +235,10 @@ attribution and chronological consistency. To retain outputs locally, set case
 `save_outputs: true`; by default only output hashes and metrics are stored. To
 include saved outputs in a report, also set campaign `reporting.include_outputs:
 true`. Default reports redact bodies. This version records review as pending; it
-does not implement a signed human adjudication or LLM-judge workflow.
+does not implement a signed human adjudication or LLM-judge workflow. A blind
+review of a sample of outputs, which measures how far the proxy agrees with a
+reader, is described under [Calibrate the proxy against a blind
+review](#calibrate-the-proxy-against-a-blind-review).
 
 ## Default lane: JSON output
 
@@ -325,10 +328,155 @@ Correct and wrong are the proxy checks of each request. `--worklist` lists the
 configurations whose job at their highest published cap still has requests cut
 at the cap. No such cohort has been measured yet.
 
+## Calibrate the proxy against a blind review
+
+The [top five](../../docs/RANKINGS.md#summarization) rank a model and server by
+the proxy pass rate. Whether a summary that passes the proxy is one that a
+reader would accept is a separate question. This section describes how to
+answer it for a sample: draw outputs blind, have them reviewed with a fixed
+rubric, and compare the reviewers with the proxy. The state of the proxy is
+recorded in [catalog/proxy-calibration.json](../../catalog/proxy-calibration.json).
+The [selection rules](../../docs/RESULTS.md#how-the-top-five-are-selected) say
+what that state is today and how the top five show it.
+
+### Save the outputs
+
+Published bundles hold the hash of each reply and no text. Rerun the cases to
+be sampled with `save_outputs: true`. Each attempt then keeps its replies in
+`requests.jsonl` in its attempt directory under `results/`, which git ignores.
+Raw report records that were built with `reporting.include_outputs: true` hold
+the text too.
+
+### Draw the sample
+
+Run this from the repository root. `--requests` takes one file or more.
+
+```sh
+python -m llm_eval.experiments.summarization.calibrate sample \
+  --requests ATTEMPT_DIR/requests.jsonl OTHER_ATTEMPT_DIR/requests.jsonl \
+  --suite experiments/summarization/workloads/original-v1.json \
+  --output PRIVATE_DIR/summary-review --seed 7 --size 30
+```
+
+A candidate is a measured request, no warmup and no fixture row, that
+succeeded with a valid summary and whose text was saved. Equal outputs of one model on one task count
+once, so the repetitions of a greedy run add nothing. The command reads the
+model of a row from `metadata.json` beside a `requests.jsonl`, or from the
+metadata record of the same job in raw report records. `--model NAME=FILE`
+names the model of a file that has neither. A file without output text is
+refused.
+
+The sample is stratified by proxy outcome and by model. The size is split as
+evenly as possible between the outputs that pass the proxy and those that fail
+it. Within each outcome the draw goes round the models and takes one output per
+model per round. The order of models and outputs is the order of the SHA-256 of
+the seed and their name, so the same seed and the same files give the same
+sample on every system. A size above the number of candidates takes them all.
+
+The command writes three files into `--output`. It refuses a folder inside a
+checkout of this repository and a folder that holds files.
+
+| File | Who gets it | What it holds |
+|---|---|---|
+| `packet.json` | each reviewer | Per item an opaque `item_id`, the source segments with their IDs as the model saw them and the bullets of the summary with their citations. The items are in a shuffled order. Nothing names a model, a server, a job, a time or the proxy outcome. |
+| `review-template.json` | each reviewer | An empty review file for this packet. |
+| `key.json` | the operator only | The digest of the packet, the seed, the sampling table by proxy outcome and model, and per item the model, job, attempt, task, repetition, output hash and what the proxy found. |
+
+The review is blind only while `key.json` stays with the operator. The packet,
+the key and the review files stay outside the repository. They are never
+published.
+
+The blindness has two more limits, which the packet cannot remove. First, a
+reviewer sees the citations and the length of a summary, and they are two of
+the three conditions of the proxy; the word budget itself is not in the packet.
+Second, the pilot suite, the scorer and the published request records are
+public. With them a reviewer could recompute the proxy outcome of an item, or
+match an item to a model and server by the counts of its reply. Tell the
+reviewers not to open the repository or its published results while they
+review. The report states both limits. A sample from a
+[held-out suite](../../docs/TEST_DATA.md#freeze-a-held-out-suite) removes the
+recomputation; matching by counts stays possible once the sampled runs are
+published.
+
+### The rubric
+
+The rubric has the version `summarization-review-1` (`RUBRIC_VERSION`). The
+reviewer reads the whole source of an item, then each bullet, and fills six
+fields. A review file has no free text.
+
+| Field | What the reviewer records |
+|---|---|
+| `supported_claims` | The bullets whose whole claim the source states. Read the cited segments first, then the rest of the source. A claim that the source supports only in part is not supported. |
+| `unsupported_claims` | The other bullets: the source contradicts the claim or does not state it. The two counts add up to the bullets of the summary. |
+| `omissions` | The key points of the source that no bullet states. A key point is a decision, an action with its owner, a date or deadline, an amount, a correction of an earlier statement, or a stated negative such as that no data was lost. Count each key point once. |
+| `critical_errors` | The unsupported claims that reverse or invent a fact that a reader would act on: an owner, a date, an amount, a decision or a negation. Never more than the unsupported claims. |
+| `corrections_needed` | `true` when an editor would have to change the summary before passing it on. It is always `true` when a claim is unsupported or a key point is omitted. It is also `true` for a fault that the counts do not hold, such as events in the wrong order. |
+| `verdict` | `pass` when no correction is needed and there is no critical error. Otherwise `fail`. |
+
+The reviewer does not judge the word budget or the form of the citations.
+Those are checks of the proxy. A claim that the source supports counts as
+supported even when the bullet cites another segment. The command refuses a
+review file that breaks one of these rules, so two reviewers apply the same
+pass rule.
+
+### Review
+
+Give each reviewer `packet.json` and a copy of `review-template.json`. A
+reviewer fills the six fields of each item and sets `reviewer_token` to the 32
+hexadecimal characters that the operator assigned. The token is random. It is
+no name and no hash of one. Use two reviewers where possible. Each reviews
+alone and does not see the other's file. A review may cover a part of the
+packet: an item without an entry counts as not reviewed.
+
+### Report
+
+```sh
+python -m llm_eval.experiments.summarization.calibrate report \
+  --key PRIVATE_DIR/summary-review/key.json \
+  --review PRIVATE_DIR/reviewer-a.json --review PRIVATE_DIR/reviewer-b.json \
+  --output-root .
+```
+
+The command takes one or two human reviews. It writes
+`docs/results/proxy-calibration/summarization.md` and its twin
+`summarization.json` below the checkout that `--output-root` names. It keeps a
+report that is already there and stops, unless `--replace` is given: a decision
+in the catalog may hold the figures of that report. The report is the one thing
+that is published, and it holds counts only:
+
+- the sample: the seed, the size, and per proxy outcome the candidates, the
+  outputs drawn and the number of models;
+- the reviewed denominator: how many of the distinct valid outputs were
+  reviewed. Every other output is still awaiting human review;
+- the confusion table of proxy against reviewer, raw agreement and Cohen's
+  kappa, and the same for each reviewer when there are two;
+- the agreement of the two reviewers with each other, over the outputs that
+  both judged;
+- the means of critical errors, omissions and unsupported claims by proxy
+  outcome.
+
+When two reviewers give one output different verdicts, the output counts as not
+agreed. It is left out of the comparison with the proxy, and the report gives
+the count. Models appear as a count and never by name: a sample of this size
+says nothing about one model. Reviewers appear as A and B.
+
+### Decide
+
+The report does not decide. The owner of the repository reads it and records
+one of three decisions in `catalog/proxy-calibration.json`: `keep`, `re-weight`
+or `demote`. The entry then holds the date, the path of the report and five
+figures copied from `summarization.json`: `reviewed_items`, `sampled_from`,
+`reviewers`, `raw_agreement` and `kappa`. A `re-weight` entry also needs a
+`note` that says what changes. `python -m llm_eval rank-results` refuses an
+entry whose figures differ from the published report; with matching figures it
+rewrites the paragraph of the tables. A demoted proxy stays in the reports as
+a diagnostic, and its table is labelled as candidates only.
+
 ## Validation
 
 ```sh
 python -m unittest discover -s tests -p test_summarization.py -v
+python -m unittest discover -s tests -p test_summarization_calibrate.py -v
 python -m unittest discover -s tests -p test_content_common.py -v
 ```
 
