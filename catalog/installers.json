@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2027-01-01",
+  "checked_on": "2027-01-02",
   "qualification": "Recipe pins, not verified laptop installations. Transitive Python dependencies are captured with pip freeze after installation; not a fully hashed dependency lock.",
   "harness_packages": [
     "psutil==7.2.2"
@@ -105,7 +105,7 @@
     "strata": {
       "kind": "strata",
       "repository": "https://github.com/Niko1221/Strata.git",
-      "revision": "0ad1f3d24c201765f14a0946cff9b4547b2c0daf"
+      "revision": "3a78c82f1db91b6caccec3d5a8b0a4a284372aa0"
     },
     "lmstudio": {
       "kind": "lmstudio",
